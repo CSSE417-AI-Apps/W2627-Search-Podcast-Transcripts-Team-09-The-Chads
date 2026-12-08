@@ -11,7 +11,7 @@ Run every stage from the repo root by path (`python phase_0_command_line_search/
 | Script | Reads | Writes | Notes |
 |---|---|---|---|
 | `s1_discover.py` | `data/podcasts.json`, RSS feeds | `data/{folder_name}/feed.xml`, `show.json`, `episodes.json` | Cheap. Two steps: `fetch_feeds()` saves each feed, then `parse_feeds()` parses the saved file. Always rewrites its outputs; filenames come out the same because they're hashes of the guid. |
-| `s2_download.py` | `episodes.json` | `raw_transcripts/{filename}.vtt` or `audio/{filename}.{mp3,m4a}` | Skip if `transcripts/{filename}.json` exists. VTT if `vtt_url`, else audio (extension from `audio_type`). No `audio_url`: warn, count, continue. Also `--audio-only`, `--transcripts-only`. |
+| `s2_download.py` | `episodes.json` | `raw_transcripts/{filename}.vtt` or `audio/{filename}.{mp3,m4a}` | Skip if `transcripts/{filename}.json` exists. VTT if `vtt_url`, else audio (extension from `audio_type`). No `audio_url`: warn, count, continue. A podcast with `"transcripts": "vtt_only"` in `podcasts.json` never downloads audio. Also `--audio-only`, `--transcripts-only`. |
 | `s3_transcribe.py` | raw VTT or audio | `transcripts/{filename}.json` | The slow one. Also `--whisper-only`. Rerunning refreshes every transcript's header from `episodes.json` (no Whisper). |
 | `s4_chunk.py` | `transcripts/` | `chunks/{size}/{filename}.json` | `--size 500` or `1000`. Seconds for everything. |
 | `s5_index.py` | `chunks/{size}/`, `episodes.json` | `data/chromadb/`, collection `chunks_{size}` | ~10 min for 70k chunks on CPU. `--force` deletes and rebuilds the collection. |
