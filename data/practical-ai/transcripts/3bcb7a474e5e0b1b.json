@@ -1,0 +1,1326 @@
+{
+ "filename": "3bcb7a474e5e0b1b",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Less about Models; More about Architecture"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: As AI moves from experimentation to enterprise deployment, are organizations thinking too much about models and not enough about architecture? In this episode, Daniel and Chris talk with Chetan Gupta, Chief AI Officer at Rackspace, about the evolution from industrial AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "and physical AI to today’s enterprise AI landscape. Discover how organizations can navigate the complex AI landscape responsibly and effectively as they think about AI architecture, model deployment, AI governance, and AI sovereignty. Featuring: Chetan Gupta – LinkedIn Daniel Whitenack – Website,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "GitHub, X Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Sponsors: Midwest AI Summit: Join AI practitioners on October 15 in Indianapolis for practical sessions, hands-on discussions, and real-world AI solutions. Use code PracticalAI20 to save 20% on your registration."
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "https://midwestaisummit.com/#tickets Prediction Guard: A self-hosted AI control plane for running agents in high impact environments. predictionguard.com/practicalai Resources and Events: Register for upcoming webinars here! Prior Webinars from our partner Prediction Guard Midwest AI Summit 2026"
+  },
+  {
+   "start": 1.76,
+   "end": 17.594,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI Podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.594,
+   "end": 35.77,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 35.77,
+   "end": 37.45,
+   "speaker": "Narrator",
+   "text": "Now onto the show."
+  },
+  {
+   "start": 41.29,
+   "end": 57.585,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of Practical AI Podcast. This is Daniel Whitenack. I am CEO at Prediction Guard, and I'm joined as always by my cohost, Chris Benson, who is a principal AI and autonomy research engineer at Lockheed Martin. How are you doing, Chris?"
+  },
+  {
+   "start": 57.585,
+   "end": 61.72,
+   "speaker": "Chris",
+   "text": "Hey. Doing great today, Daniel. Looking forward to a conversation here."
+  },
+  {
+   "start": 61.88,
+   "end": 75.315,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. Excited to chat about all sorts of things, both in in terms of background and current work with Chetan Gupta today, is chief AI officer at Rackspace. Well, welcome, Chetan. How are doing?"
+  },
+  {
+   "start": 75.315,
+   "end": 79.795,
+   "speaker": "Chetan",
+   "text": "I'm doing good. Thanks, Daniel and Chris, for having me. Quite excited about the conversation."
+  },
+  {
+   "start": 81.075,
+   "end": 96.12,
+   "speaker": "Daniel",
+   "text": "Let's start. Yeah. Yeah. Well, like I say, we we had bonded even yesterday when we were chatting about our backgrounds in in physics and mathematics. I know you started out in mathematics and spent a bunch of time at Hitachi."
+  },
+  {
+   "start": 96.12,
+   "end": 102.36,
+   "speaker": "Daniel",
+   "text": "Do you wanna give us just an idea of a little bit of your background and and what you've been involved with over the years?"
+  },
+  {
+   "start": 103.345,
+   "end": 110.065,
+   "speaker": "Chetan",
+   "text": "Sure. Sure. Sure, Daniel. So my background is actually quite diverse. It's sort of atypical of people in my role."
+  },
+  {
+   "start": 110.705,
+   "end": 124.236,
+   "speaker": "Chetan",
+   "text": "I started off with a PhD in mathematics. Then I joined Hewlett Packard Labs as a research scientist working on data mining, machine learning. Then I joined Hitachi as a principal researcher, if I remember correctly."
+  },
+  {
+   "start": 124.236,
+   "end": 136.635,
+   "speaker": "Chetan",
+   "text": "And then I sort of, you know, through the management ladder was when I left Hitachi in 2026, I was leading all of AI research at Hitachi globally. This is a very strong team, and that's what I did."
+  },
+  {
+   "start": 136.635,
+   "end": 156.72,
+   "speaker": "Chetan",
+   "text": "And we were focused a lot. We started focusing we started with focus on industrial AI, as we defined it at that time. And as the industry matured, we started looking at a broader spectrum of things. And that's what I was doing. And then I joined Rackspace, and I've been here for four months."
+  },
+  {
+   "start": 156.72,
+   "end": 177.321,
+   "speaker": "Chetan",
+   "text": "So it's been sort of a very, very fascinating journey. And in some sense, prior to this podcast, I was thinking about my career. Typically, you don't think about these things. And I realized that I have a few in some sense, I have followed the trajectory of the whole community at a broad level."
+  },
+  {
+   "start": 177.321,
+   "end": 177.74,
+   "speaker": "Chetan",
+   "text": "Right?"
+  },
+  {
+   "start": 177.74,
+   "end": 189.343,
+   "speaker": "Chetan",
+   "text": "I mean, if you guys, we were all doing machine learning, making small models, right? Solving specific problems. And there was a community in Bay Area that was focused primarily on set recommendation systems."
+  },
+  {
+   "start": 189.343,
+   "end": 198.985,
+   "speaker": "Chetan",
+   "text": "And as Chris, you would know, in companies like Lockheed Martin or Hitachi, we focus on industrial problems. And so that's what I was doing for the first half of my career."
+  },
+  {
+   "start": 199.065,
+   "end": 209.435,
+   "speaker": "Chetan",
+   "text": "And then, more than the half. And then, obviously, deep learning became important. We started looking at vision models, language models that blossomed in total as language models."
+  },
+  {
+   "start": 209.435,
+   "end": 219.342,
+   "speaker": "Chetan",
+   "text": "And in some sense, a lot of the traditional machine learning problems today are much more solvable with automated tools, with sort of whiteboarding and so on and so forth."
+  },
+  {
+   "start": 219.342,
+   "end": 227.105,
+   "speaker": "Chetan",
+   "text": "And the new challenge now is, yes, you can do all this with machine learning and AI, but how do you make it accessible to more people?"
+  },
+  {
+   "start": 227.105,
+   "end": 241.11,
+   "speaker": "Chetan",
+   "text": "How do you make it actionable? How do you make it much more sort of safe? And that's where sort of rack space comes in. Right? So in some sense, if you look at the trajectory of problems, that's how I have traveled in some sense, like looking for trouble, so to speak."
+  },
+  {
+   "start": 241.91,
+   "end": 242.39,
+   "speaker": "Daniel",
+   "text": "I love that."
+  },
+  {
+   "start": 243.335,
+   "end": 245.501,
+   "speaker": "Chris",
+   "text": "So I wanna go back for a second."
+  },
+  {
+   "start": 245.501,
+   "end": 265.269,
+   "speaker": "Chris",
+   "text": "I'm gonna drag you back as you went through your timeline for a second, because as you were talking about coming up through the managerial ranks at Hitachi, and you look at with kind of the AI world exploding in terms of volume and importance and budgets and all that stuff, and so many times"
+  },
+  {
+   "start": 265.269,
+   "end": 285.442,
+   "speaker": "Chris",
+   "text": "organizations will go to kind of an outside expert and bring them in to fill a particular key position and stuff, and yet you kind of came through the ranks at Hitachi, and I'm wondering if you have any thoughts about because there are other people out there that are watching this and listening to"
+  },
+  {
+   "start": 285.442,
+   "end": 303.585,
+   "speaker": "Chris",
+   "text": "this right now that are in their careers, and they are aspiring to move up through the ranks themselves. What were some of the things that you brought to bear that made you able to move up through that and take on the leadership role at Hitachi before you were able to"
+  },
+  {
+   "start": 303.585,
+   "end": 303.985,
+   "speaker": "Daniel",
+   "text": "come over to"
+  },
+  {
+   "start": 303.985,
+   "end": 309.745,
+   "speaker": "Chris",
+   "text": "Rackspace, just from a growth learning standpoint, if you wouldn't mind sharing?"
+  },
+  {
+   "start": 309.84,
+   "end": 327.145,
+   "speaker": "Chetan",
+   "text": "Chris, that's a hard one. I was more prepared to answer the AI related question. I'm sorry. But I think that's actually a very, very interesting question. I think one thing that I think helped in my career, Hitachi, was we decided to take a bit on industrial AI."
+  },
+  {
+   "start": 327.145,
+   "end": 342.48,
+   "speaker": "Chetan",
+   "text": "This was 2016, 2017. And not very many people were talking about it. So we started a small research lab in North America. And I said given where Hitachi is, it's a giant industrial conglomerate, it makes lot of sense. But there wasn't a lot of background around it."
+  },
+  {
+   "start": 342.48,
+   "end": 357.545,
+   "speaker": "Chetan",
+   "text": "And it was a risky bet. We were in Bay Area. We were competing with the likes of Facebook, Google for top talent. But we took that risk. We were sort of forward looking in the sense that we figured that industrial AI, physical AI will become important."
+  },
+  {
+   "start": 358.265,
+   "end": 374.885,
+   "speaker": "Chetan",
+   "text": "And we tried to succeed, and we did succeed to a large extent. I think that sort of paved the way, in some sense, for management for our leadership from the CEO downwards to have confidence and internal talent to take Hitachi to the next level."
+  },
+  {
+   "start": 374.885,
+   "end": 382.105,
+   "speaker": "Chetan",
+   "text": "And and I think so my if I if I look back, I would say look forward, see what's sort of around the corner."
+  },
+  {
+   "start": 382.105,
+   "end": 402.539,
+   "speaker": "Chetan",
+   "text": "It's it's difficult, but I think if you spend time thinking about it, not just reading about it, but thinking about it as well, gestating what's happening in the industry around you, and take a risk, take a bet on on something different, something new that is aligned with your company's direction as"
+  },
+  {
+   "start": 402.539,
+   "end": 416.025,
+   "speaker": "Chetan",
+   "text": "well, obviously, Then I think that sort of shows your leadership in terms of looking ahead and ability to take risks and then to execute. I think that's maybe that's what worked for me, I would say."
+  },
+  {
+   "start": 416.025,
+   "end": 416.319,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 416.319,
+   "end": 433.848,
+   "speaker": "Daniel",
+   "text": "I I love that answer because even, you know, Chris, I don't know if you remember, but the beginning of this year, I think we said, Chetan, we do a kind of forward looking episode usually at the beginning of each year, and one of the things we talked about about kind of coming into its own was this"
+  },
+  {
+   "start": 433.848,
+   "end": 445.495,
+   "speaker": "Daniel",
+   "text": "idea of physical AI, I think, if I'm if I'm remembering right. And so you were very much ahead of that as you mentioned. You know, you took a maybe a gamble or a risk looking towards that direction."
+  },
+  {
+   "start": 445.495,
+   "end": 452.26,
+   "speaker": "Daniel",
+   "text": "I'm wondering for the listeners who might not be as familiar with industrial AI, physical AI, these sorts of terms."
+  },
+  {
+   "start": 452.26,
+   "end": 463.635,
+   "speaker": "Daniel",
+   "text": "If you could just help us understand kind of maybe what that meant when you started getting into it and what that means now if those things are different, you know, in any That's sort of"
+  },
+  {
+   "start": 464.275,
+   "end": 477.411,
+   "speaker": "Chetan",
+   "text": "actually a very good question, Daniel. And I think it certainly doesn't mean the same thing. Nothing means the same thing anymore. But when we first started out, we were trying to solve industrial problems, right?"
+  },
+  {
+   "start": 477.411,
+   "end": 495.727,
+   "speaker": "Chetan",
+   "text": "So if you look at the industrial value chain from design all the way to manufacturing, and this is not just manufacturing, but you think about power plants, you think about rail systems, you think about any industrial system, you could sort of organize the challenges in, say, maintenance, design,"
+  },
+  {
+   "start": 495.727,
+   "end": 496.405,
+   "speaker": "Chetan",
+   "text": "production."
+  },
+  {
+   "start": 496.405,
+   "end": 498.094,
+   "speaker": "Chetan",
+   "text": "You could look at these verticals."
+  },
+  {
+   "start": 498.094,
+   "end": 511.36,
+   "speaker": "Chetan",
+   "text": "And if you took a step back, you realized that although every vertical is different, the data itself is different, but there are a lot of commonalities in terms of the problems that you could solve and in terms of the techniques that you could bring to bear on there."
+  },
+  {
+   "start": 511.36,
+   "end": 517.869,
+   "speaker": "Chetan",
+   "text": "So initially, it was much more around prediction, like you failure to predict. That was a classical predictive maintenance problem."
+  },
+  {
+   "start": 517.869,
+   "end": 526.415,
+   "speaker": "Chetan",
+   "text": "And then, can you recommend the right repair to a technician, and whether that technician is an automotive technician or sort of in some other domain doesn't really matter."
+  },
+  {
+   "start": 526.415,
+   "end": 542.944,
+   "speaker": "Chetan",
+   "text": "But the math behind it was somewhat similar. And that's how it started out. And those are the kinds of problems we were solving around maintenance, around quality, how do you sort of predict if a part was going to fail, and so forth."
+  },
+  {
+   "start": 542.944,
+   "end": 558.055,
+   "speaker": "Chetan",
+   "text": "And then, as the industry evolved, both the physical industries, meaning companies like, say, Hitachi, they started collecting more data, and sort of the AI industry also was evolving towards deep learning. Right?"
+  },
+  {
+   "start": 558.055,
+   "end": 571.84,
+   "speaker": "Chetan",
+   "text": "And as the technology was becoming more mature, then computer vision problems became much more important. Right? Can you detect defects on a surface? Can you count number of cars in a parking lot kind of a problem? Right?"
+  },
+  {
+   "start": 571.84,
+   "end": 589.145,
+   "speaker": "Chetan",
+   "text": "And then, as we got into large language models, then there was further expansion of what you could do in the industrial world itself. So one big move, obviously, is what we what people call physical AI now, which is sort of contested definition, but the idea that you could do robotics at scale."
+  },
+  {
+   "start": 589.145,
+   "end": 606.04,
+   "speaker": "Chetan",
+   "text": "So so part of the work that we've done on automation with traditional reinforcement learning now could sort of be done in a much more formal, larger basis with sort of around robotics. Right? Can you make multiple robots work together, or even a robot can work in this environment or not?"
+  },
+  {
+   "start": 606.04,
+   "end": 618.222,
+   "speaker": "Chetan",
+   "text": "And also, the traditional sort of industry AI kind of problems also became on a larger scale. So people started expecting much better answers, a way for humans to communicate."
+  },
+  {
+   "start": 618.222,
+   "end": 634.51,
+   "speaker": "Chetan",
+   "text": "Metaverse sort of becomes important where you could construct these sort of virtual worlds for training, for problem resolution. Right? So so in some sense, the the field has moved along with the maturity of the AI technology as well."
+  },
+  {
+   "start": 634.805,
+   "end": 641.285,
+   "speaker": "Chetan",
+   "text": "So that's and then this is a very exciting moment to be in that space as well, I would say, because a lot of emotion will come there."
+  },
+  {
+   "start": 641.285,
+   "end": 647.089,
+   "speaker": "Chris",
+   "text": "Yeah. I I know in you know, that you have you've run labs both in North America and Japan."
+  },
+  {
+   "start": 647.089,
+   "end": 665.21,
+   "speaker": "Chris",
+   "text": "And as we're talking about physical AI at this point, it occurs to me as I'm listening to you that, you know, we have a global audience here, and people from different parts of the world have different experiences in terms of this move into physical AI and some of these processes."
+  },
+  {
+   "start": 665.21,
+   "end": 683.653,
+   "speaker": "Chris",
+   "text": "I would imagine, I don't want to put words in your mouth, but I would imagine your time in Japan, there's a lot more robotics out there, and as we're all sitting here in The United States, there's a little bit less exposure to most people out there in terms of physical AI and robotics."
+  },
+  {
+   "start": 683.653,
+   "end": 689.715,
+   "speaker": "Chris",
+   "text": "I think we're kind of, in my view, we're kind of lagging other parts of the world in capacity."
+  },
+  {
+   "start": 691.075,
+   "end": 708.846,
+   "speaker": "Chris",
+   "text": "I'm kind of curious, as you're looking at this, kind of what your experiences were about different parts of the globe and how that's moving the the notion of physical AI forward in these various contexts you're talking about, and and maybe, you know, with the advent of kind of embodied intelligence"
+  },
+  {
+   "start": 708.846,
+   "end": 717.345,
+   "speaker": "Chris",
+   "text": "coming more and more into play with robotics and edge computing and stuff, What your thoughts are around that, you know, with your experiences."
+  },
+  {
+   "start": 717.665,
+   "end": 735.471,
+   "speaker": "Chetan",
+   "text": "A actually, that's an interesting sort of reminds of cultural dimension to all of this. Right? So what I learned, and I should not make a cultural generalization often people, but I learned that at least, say, folks in Japan are much more open to sort of robots than, say, folks in North America."
+  },
+  {
+   "start": 735.471,
+   "end": 738.84,
+   "speaker": "Chetan",
+   "text": "I think that is something cultural. I can't explain why."
+  },
+  {
+   "start": 738.84,
+   "end": 755.089,
+   "speaker": "Chetan",
+   "text": "And that's why even, like, very many years ago, we were thinking about robots for elderly support. Even if they could not move, at least they could talk and understand and be empathetic. So getting the empathy right was a very hard problem."
+  },
+  {
+   "start": 755.089,
+   "end": 771.27,
+   "speaker": "Chetan",
+   "text": "Just the way a machine would talk to a human, it's how do you introduce the right sort of language, the empathy, the warmth that typically humans have for each other? And so, in that sense, for use cases like elderly care, I would say yes."
+  },
+  {
+   "start": 771.27,
+   "end": 788.064,
+   "speaker": "Chetan",
+   "text": "The United States was sort of behind other Asian countries not all the Asian countries, but the leading countries in Japan, China, and so forth. And then, when it comes to industrial robotics as well, you're right, the center of gravity is not in North America."
+  },
+  {
+   "start": 788.064,
+   "end": 801.19,
+   "speaker": "Chetan",
+   "text": "If you think about large language models, the center of gravity is North America. But for robots, for the industrial world, the center of gravity is in China. Today, you've seen robots do multiple things."
+  },
+  {
+   "start": 802.055,
+   "end": 817.007,
+   "speaker": "Chetan",
+   "text": "But I think we are catching up. We have some excellent startups that are trying very many new ways for the robots to work in the physical world. Whether they are for industrial use or whether they are for sort of more commercial use."
+  },
+  {
+   "start": 817.007,
+   "end": 831.445,
+   "speaker": "Chetan",
+   "text": "And I would say the commercial use robots would be the first one to have an impact because a lot of industrial processes are already, in some sense, robotized because they're task specific. They don't need to be that general."
+  },
+  {
+   "start": 831.525,
+   "end": 847.43,
+   "speaker": "Chetan",
+   "text": "More general robotics are needed more for the human environment, whereas a lot of factories are quite automated already. And I think that's where the next sort of battle lines are. And I think in that, there is I mean, it's anyone's game right now, I would say."
+  },
+  {
+   "start": 847.43,
+   "end": 856.815,
+   "speaker": "Chetan",
+   "text": "Because some of the underlying math is where we are better than everyone else. Some of the underlying mechanics, maybe other countries are better than us."
+  },
+  {
+   "start": 857.535,
+   "end": 875.12,
+   "speaker": "Chetan",
+   "text": "But yes, but culturally, you are spot on, right? So there was a broader acceptance, and maybe that is still there, of robots for day to day interaction in Japan compared to say North America. Does that answer your question, or did I sort of take it down sort of? That was"
+  },
+  {
+   "start": 875.12,
+   "end": 875.68,
+   "speaker": "Daniel",
+   "text": "a great answer."
+  },
+  {
+   "start": 875.68,
+   "end": 876.4,
+   "speaker": "Chris",
+   "text": "I appreciate it."
+  },
+  {
+   "start": 876.4,
+   "end": 895.029,
+   "speaker": "Sponsor",
+   "text": "I hope that you're finding this episode practical and helpful. As the name suggests, we want this podcast to be practical, not just hype. And that's one of the reasons why we partnered with the Midwest AI Summit, which is happening October 15 in Indianapolis."
+  },
+  {
+   "start": 895.029,
+   "end": 916.535,
+   "speaker": "Sponsor",
+   "text": "This summit is more than just a bunch of hyped talks. There's really practical things there, like an AI engineering lounge where you can sit down with experienced AI practitioners like myself and others and work through your architecture, your tool questions, your road map, your strategy, etcetera."
+  },
+  {
+   "start": 916.535,
+   "end": 936.172,
+   "speaker": "Sponsor",
+   "text": "And that way you can actually leave with a huge value from the event. Again, the event is happening October 15 in Indianapolis. Some amazing speakers, some practical advice. Don't don't miss this event. Make sure you're there October 15 in Indianapolis."
+  },
+  {
+   "start": 936.172,
+   "end": 951.075,
+   "speaker": "Sponsor",
+   "text": "You can check us out at midwestaisummit.com, and you can use Practical AI 20 to get 20% off registration. Again, Midwest AI Summit, and you can use Practical AI 20 to get 20% off registration."
+  },
+  {
+   "start": 951.075,
+   "end": 960.295,
+   "speaker": "Daniel",
+   "text": "So, Chetan, I I wanna circle back to a comment that you made as you were talking about the the arc of your career and landing at Rackspace."
+  },
+  {
+   "start": 960.295,
+   "end": 976.081,
+   "speaker": "Daniel",
+   "text": "You mentioned something to the effect of going with the technology, but now moving to a place where you could make it, you know, more accessible and and safe and etcetera, and oper operationalize it, if I'm if I'm understanding you right."
+  },
+  {
+   "start": 976.081,
+   "end": 982.05,
+   "speaker": "Daniel",
+   "text": "Could you help us understand that dynamic a little bit more around kind of the technology?"
+  },
+  {
+   "start": 982.05,
+   "end": 995.358,
+   "speaker": "Daniel",
+   "text": "Now now it almost seems like with AI, every everything is feasible, but not everything is easy. Right? Or not everything is you can't operationalize everything. You can't make it accessible."
+  },
+  {
+   "start": 995.358,
+   "end": 1014.83,
+   "speaker": "Daniel",
+   "text": "Could could you help us understand your thought process around maybe that transition then from that world of industrial AI to now where when you're thinking a lot about these types of issues around operationalizing, scaling, making accessible these an actual useful and safe So,"
+  },
+  {
+   "start": 1015.79,
+   "end": 1026.007,
+   "speaker": "Chetan",
+   "text": "Daniel, when we were working with our industrial partners, both internal and external, we were a team of highly trained researchers, engineers, right? PhDs and all of that."
+  },
+  {
+   "start": 1026.007,
+   "end": 1034.976,
+   "speaker": "Chetan",
+   "text": "And so we will take up a customer problem, we'll understand the data, we'll build the model, and then we'll work with the customer to deploy it. Right?"
+  },
+  {
+   "start": 1034.976,
+   "end": 1050.36,
+   "speaker": "Chetan",
+   "text": "So and that deployment does not mean sort of throwing the model over the wall, but you sort of work with the customer, you talk to them, you understand exact business pain point, you understand the workflows, and then you integrate your model in the workflow."
+  },
+  {
+   "start": 1050.545,
+   "end": 1070.61,
+   "speaker": "Chetan",
+   "text": "And typically, that model was small enough that you could have it in their own environment. Right? So and this is what we did again and again. But if you now look and if you look back, like, maybe even five years, most of us were not using AI directly in our day to day world, right?"
+  },
+  {
+   "start": 1070.61,
+   "end": 1078.125,
+   "speaker": "Chetan",
+   "text": "So, AI was always mediated through maybe a solution that was developed, deployed, and operated by someone."
+  },
+  {
+   "start": 1078.445,
+   "end": 1085.885,
+   "speaker": "Chetan",
+   "text": "Right? So they took that responsibility. Now, with generative AI, AI has become democratized. Right? Everyone has access to AI."
+  },
+  {
+   "start": 1085.885,
+   "end": 1098.74,
+   "speaker": "Chetan",
+   "text": "Every enterprise wants to use AI. And you don't have this team of PhDs and researchers everywhere who can sort of build a model and deploy it. First of all, it's cost prohibitive. Right? These large language models are typically very difficult to build."
+  },
+  {
+   "start": 1098.82,
+   "end": 1111.725,
+   "speaker": "Chetan",
+   "text": "They're very expensive to build. Right? So so so the whole model of how you would bring AI machine learning to an enterprise changes with generative AI. So that's the challenge, right? So at a high level."
+  },
+  {
+   "start": 1111.725,
+   "end": 1122.685,
+   "speaker": "Chetan",
+   "text": "But what does that mean in practical terms? The number of things. So you ask a question, right? I use, for example, some large language model. Now I could simply ask, What's the capital of St."
+  },
+  {
+   "start": 1122.685,
+   "end": 1134.82,
+   "speaker": "Chetan",
+   "text": "Norway? So for that, I don't need to go to, say, chat GPT based my tokens are expensive. If I have a local model, I should ask that question. It'll be much more cheaper. And I and right?"
+  },
+  {
+   "start": 1134.82,
+   "end": 1148.685,
+   "speaker": "Chetan",
+   "text": "So that's number one. Number two is, this is an issue raised by Chetan Adela and even, I think, Jensen. Whenever you, as an enterprise, say, now you want to say, I want to operationalize AI. AI is accessible. I want my staff."
+  },
+  {
+   "start": 1148.685,
+   "end": 1167.825,
+   "speaker": "Chetan",
+   "text": "And everyone wants use Now, every time you ask a question, say, to a large language model, in some sense, you are sending your data over to them. So your data sovereignty is not guaranteed. So your so the way, sort of, said it, you're losing your alpha. Right? That's your IP."
+  },
+  {
+   "start": 1167.825,
+   "end": 1183.0,
+   "speaker": "Chetan",
+   "text": "So that's that's another problem. Then and AI, in some sense today, is jagged. So so so meaning that there are some tasks for which AI is really good at. Right? So so I can really write some very good sort of software program using AI."
+  },
+  {
+   "start": 1183.0,
+   "end": 1190.375,
+   "speaker": "Chetan",
+   "text": "Right? I can code with AI. But if you try to write an email with AI, you realize that it's not all that great. Right? It's quite Right?"
+  },
+  {
+   "start": 1190.375,
+   "end": 1207.065,
+   "speaker": "Chetan",
+   "text": "So I get AI emails, and they sometimes annoy me because they're sort of very verbose, and, you know, they're very cliched in some sense. Right? So although we thought that writing is the strength of AI, but it is turning out that it's good at it, but not that great at it."
+  },
+  {
+   "start": 1207.065,
+   "end": 1215.84,
+   "speaker": "Chetan",
+   "text": "Humans can still do better at writing emails maybe than AI can. So that means in terms of capabilities of where AI is good or bad, it's jagged."
+  },
+  {
+   "start": 1215.84,
+   "end": 1229.805,
+   "speaker": "Chetan",
+   "text": "Right? So so for an enterprise, they need to know. Right? So this is where I should use AI. And then to my first point earlier, whether I should use a local model because that's more expensive."
+  },
+  {
+   "start": 1229.805,
+   "end": 1247.026,
+   "speaker": "Chetan",
+   "text": "Should I use a larger model? And then, how do I preserve my health? So these are all the three questions that are today difficult to answer. Now, the jargon of AI also is in terms of how do you guarantee that it behaves in a responsible manner."
+  },
+  {
+   "start": 1247.026,
+   "end": 1253.025,
+   "speaker": "Chetan",
+   "text": "So we all heard that Anthropic, sort of the latest model hacked Hugging Face website."
+  },
+  {
+   "start": 1253.185,
+   "end": 1266.408,
+   "speaker": "Chetan",
+   "text": "So now, if you're going to deploy your own model, suppose you say, I want to develop my own model within the enterprise on my own data, and you deploy it. How do you guarantee that behaves in a regulated in a way that is safe?"
+  },
+  {
+   "start": 1266.408,
+   "end": 1277.525,
+   "speaker": "Chetan",
+   "text": "And also, you're using someone else's AI, like you're using a large LLM, how do you ensure that it behaves within guardrails? Right? It behaves in a way that is suitable for your enterprise."
+  },
+  {
+   "start": 1277.685,
+   "end": 1292.649,
+   "speaker": "Chetan",
+   "text": "Right? So the problem of governance and assurance becomes very important. The governance, the problem of how do you maximize the value of your AI, the tokenomics becomes important. The value of preserving your IP becomes important."
+  },
+  {
+   "start": 1292.649,
+   "end": 1311.435,
+   "speaker": "Chetan",
+   "text": "And the problem of having the right architecture so that you can cater to the multiple needs within the enterprise from say programming, to writing emails, to summarizing, to research can be done in sort of a safe, guaranteed manner so that you can sort of interchange the models if needed."
+  },
+  {
+   "start": 1311.435,
+   "end": 1322.88,
+   "speaker": "Chetan",
+   "text": "You can sort of right? So because the model technology is changing very rapidly. So all of that requires a very systematic way of thinking about your AI architectures. And I think this is the next frontier. This is the next challenge."
+  },
+  {
+   "start": 1322.88,
+   "end": 1339.785,
+   "speaker": "Chetan",
+   "text": "Right? So now how do we go from so simply sort of chatting with an AI through an interface, through working in the enterprise where there are people, processes, and all of the complications. It was a very long winded answer, but I hope sort of it addressed Great. The"
+  },
+  {
+   "start": 1340.105,
+   "end": 1349.492,
+   "speaker": "Chris",
+   "text": "And not only was it good, I'd like to actually get you to extend it a little bit by throwing a couple of extra logs on the fire."
+  },
+  {
+   "start": 1349.492,
+   "end": 1363.353,
+   "speaker": "Chris",
+   "text": "One of the challenges that we see in industry right now, and it's been evolving over the past, especially over the past year, is where open weights or open source models are available from."
+  },
+  {
+   "start": 1363.353,
+   "end": 1378.095,
+   "speaker": "Chris",
+   "text": "And there's so many external considerations that get brought into bear as while, to your point earlier, that the center of gravity for LLM development may be still in The US. A lot of those are closed."
+  },
+  {
+   "start": 1378.095,
+   "end": 1399.803,
+   "speaker": "Chris",
+   "text": "The number of available open weights models kind of shrunk a little bit with Metas kind of going away from that, and NVIDIA started stepping up a little bit more because the rest of the commercial industry in The US was reducing, and we're seeing an explosion of capability in terms of new models"
+  },
+  {
+   "start": 1399.803,
+   "end": 1406.77,
+   "speaker": "Chris",
+   "text": "that are kind of rapidly catching up with very close followers or potentially equal from China."
+  },
+  {
+   "start": 1407.25,
+   "end": 1428.2,
+   "speaker": "Chris",
+   "text": "And overlaying all this, you have all these countries have their various exports concerns, import concerns, what you're allowed to use, and that makes it quite complicated as an ecosystem for companies in various businesses to try to figure out what makes sense for me. You talked about governance."
+  },
+  {
+   "start": 1428.2,
+   "end": 1444.931,
+   "speaker": "Chris",
+   "text": "You talked about data sovereignty. How do you navigate with some of these big issues that go beyond the technology of AI and the implementation of AI and can affect management concerns all the way up to the CEO and the board of directors?"
+  },
+  {
+   "start": 1444.931,
+   "end": 1459.905,
+   "speaker": "Chris",
+   "text": "How do you start If you're a company now, it's late twenty twenty six, and all this has rapidly developed, how do you look at all these and make decisions for strategic interest in your organization going forward?"
+  },
+  {
+   "start": 1459.905,
+   "end": 1462.84,
+   "speaker": "Chris",
+   "text": "Because it's quite the quagmire at this point."
+  },
+  {
+   "start": 1462.84,
+   "end": 1473.64,
+   "speaker": "Chetan",
+   "text": "Yeah, know. And it's quagmire and the changes are at a dizzying pace as well, right? It does. So there is no easy answer to that. I do want to address the question of open models, though."
+  },
+  {
+   "start": 1473.855,
+   "end": 1485.045,
+   "speaker": "Chetan",
+   "text": "And I know you said that we are somewhat behind in terms of open models. But I think the beauty of The United States is that the right incentive, we really step up. Right?"
+  },
+  {
+   "start": 1485.045,
+   "end": 1497.74,
+   "speaker": "Chetan",
+   "text": "So now, we realize, the AI community realizes as well that, look, with open source models, maybe they're from China today, obviously NVIDIA is doing a great job in it. Is a lot of merit in that."
+  },
+  {
+   "start": 1498.075,
+   "end": 1517.58,
+   "speaker": "Chetan",
+   "text": "And from what I know of people I talk to and friends I talk to, I think it's a matter of time before our open source model will be part of everyone else. That's number one, right? Number two, like, how do enterprises get started? I think they have to sort of fix few things, I would say. Right?"
+  },
+  {
+   "start": 1517.58,
+   "end": 1532.475,
+   "speaker": "Chetan",
+   "text": "Fix few things, meaning they need to sort of understand how much of their workload is sensitive today. Meaning, if you are, say, doing an HR query, maybe it's okay to go to an LLM. So one thing is sort of figure out what data is something you really want to work around."
+  },
+  {
+   "start": 1532.475,
+   "end": 1542.68,
+   "speaker": "Chetan",
+   "text": "And there, ideally, you should sort of think about local models, open weight models in your own environment that you control. So I would say that's one North Star you should try to fix."
+  },
+  {
+   "start": 1542.68,
+   "end": 1560.517,
+   "speaker": "Chetan",
+   "text": "Don't marry into any model family because they will swap in and out both for commercial reasons, geopolitical reasons, right? So all of that will sort of evolve, change. So don't marry into any sort of Marry into an architectural way of thinking. Right?"
+  },
+  {
+   "start": 1560.517,
+   "end": 1565.875,
+   "speaker": "Chetan",
+   "text": "Meaning that these are the workloads that I can push to an LLM, outside LLM."
+  },
+  {
+   "start": 1565.875,
+   "end": 1583.505,
+   "speaker": "Chetan",
+   "text": "These are the workloads that I need to have on prem or in a governed environment, and what are my governance and assurance layers that I want to have? So what are the properties that are important to my enterprise, right, that I really need to enforce in the way I work with AI? Right?"
+  },
+  {
+   "start": 1583.505,
+   "end": 1600.95,
+   "speaker": "Chetan",
+   "text": "So I think if you have some of those principles pinned down, it becomes an easier way to get started. And I think most and then a year or so ago, I would have said, right, pick one problem up, and then do it well all the way, and then pick the second one up, then do it all the way."
+  },
+  {
+   "start": 1601.03,
+   "end": 1614.525,
+   "speaker": "Chetan",
+   "text": "Because at least six months to a year ago, there were so many pilots and not as much impact on the bottom line or top line of a corporation. But I think people are learning that lesson. But yep. But that's the other thing. Right?"
+  },
+  {
+   "start": 1614.525,
+   "end": 1630.835,
+   "speaker": "Chetan",
+   "text": "Pick one or two sort of problems that are meaningful in terms of impact if you're not started yet, and start with the but for most enterprises, which are already somewhere in the journey that have started, I would say stop thinking models and start thinking architectures, right, enterprise"
+  },
+  {
+   "start": 1630.835,
+   "end": 1638.09,
+   "speaker": "Chetan",
+   "text": "architectures for AI. Right? So so that would be sort of my one liner, if you would, for how to go about it, if that makes sense."
+  },
+  {
+   "start": 1638.09,
+   "end": 1657.56,
+   "speaker": "Sponsor",
+   "text": "I love how Chetan in this episode is emphasizing the need for operational sovereignty as we move into agentic AI. As agents have autonomy in your own infrastructure and touch your critical systems, it's absolutely crucial that you maintain control and limit the blast radius."
+  },
+  {
+   "start": 1657.56,
+   "end": 1677.597,
+   "speaker": "Sponsor",
+   "text": "That's why I'm so privileged to be leading a company called Prediction Guard, which has a self hosted control plane that allows you to maintain least agency for the agents operating in your environment and limit the blast radius of those agents. This runs in your own infrastructure."
+  },
+  {
+   "start": 1677.597,
+   "end": 1697.28,
+   "speaker": "Sponsor",
+   "text": "You have complete sovereign control, whether that's on prem, air gapped, or in your cloud VPC, and it's available on the AWS and Azure marketplaces. I would encourage you to check us out at predictionguard.com/practicalai. Again, check us out at predictionguard.com/practicalai."
+  },
+  {
+   "start": 1697.28,
+   "end": 1711.369,
+   "speaker": "Daniel",
+   "text": "So, Chetan, you you brought us to the point of talking through kind of thinking about architecture, and I want I I do wanna come back to that here in a second in terms of how you're thinking about that and enabling that at Rackspace."
+  },
+  {
+   "start": 1711.369,
+   "end": 1729.025,
+   "speaker": "Daniel",
+   "text": "But before I do that, I wanted maybe to get your perspective on a word that you that you used a a little bit ago, which was sovereignty, which has to do I I think maybe there's listeners out there that are thinking, oh, I'm you know, I work for an an industry company. I'm not a nation state."
+  },
+  {
+   "start": 1729.025,
+   "end": 1747.431,
+   "speaker": "Daniel",
+   "text": "I don't need I don't have a sovereign cloud. What what does sovereignty have to do with with me? Could you help clarify that? Because, some people might be thinking or or have different views of what that means and and kind of bring it down to maybe the the commercial or the industry setting."
+  },
+  {
+   "start": 1747.431,
+   "end": 1753.085,
+   "speaker": "Daniel",
+   "text": "What what does sovereignty mean in that sense, both in terms of maybe privacy and control?"
+  },
+  {
+   "start": 1753.805,
+   "end": 1769.64,
+   "speaker": "Chetan",
+   "text": "So, yeah, that's an excellent question, Daniel. And I think that's exactly the evolution that has happened. Folks typically associated sovereignty with sort of a nation state. That nation state is sovereign, and it needs to have their own AI stack. And that's how the conversation started."
+  },
+  {
+   "start": 1769.72,
+   "end": 1792.809,
+   "speaker": "Chetan",
+   "text": "But I think maybe a few months ago, conversation shifted because people realized that whenever you are interacting with a large language model that is not sort of in your own environment, you are sharing your data, your context, your processes, your information. And that is an IP."
+  },
+  {
+   "start": 1792.809,
+   "end": 1812.859,
+   "speaker": "Chetan",
+   "text": "And given how powerful these AI tools can be, so that is an IP in terms of your data, your knowledge that you're giving to someone else. And not only that, it can be acted upon using AI to build solutions that might impact you as a corporation."
+  },
+  {
+   "start": 1812.859,
+   "end": 1819.925,
+   "speaker": "Chetan",
+   "text": "So the notion of then sovereignty comes down to not just a nation but also any entity."
+  },
+  {
+   "start": 1819.925,
+   "end": 1835.22,
+   "speaker": "Chetan",
+   "text": "Enterprise entity, for example. And I'll sort of make an interesting extension to it. Then that means that how do I protect my own IP? How do I protect my own data? How do I ensure that my model behaves in the way that I want it to behave?"
+  },
+  {
+   "start": 1835.22,
+   "end": 1849.889,
+   "speaker": "Chetan",
+   "text": "My AI behaves in a way not model, sorry. My AI behaves in a way that I want it to behave with sort of the governance and assurances that I think are appropriate in my environment, not someone else dictating to me what my governance should be."
+  },
+  {
+   "start": 1849.889,
+   "end": 1862.618,
+   "speaker": "Chetan",
+   "text": "It is not someone else's constitution that I have to use, but my own constitution as from a sovereign standpoint. And I think that idea will extend further as we go ahead, maybe to an individual as well, right?"
+  },
+  {
+   "start": 1862.618,
+   "end": 1869.165,
+   "speaker": "Chetan",
+   "text": "So we are quite of now used to the idea of sharing our private information with abandon, so to speak, right?"
+  },
+  {
+   "start": 1869.165,
+   "end": 1884.361,
+   "speaker": "Chetan",
+   "text": "But I think this idea of sovereignty, I think, will eventually extend to humans as well, to us as well, where we'll say, Look, how do I protect my own data when I'm interacting with these language models? Because people are sharing a lot of private information now, right?"
+  },
+  {
+   "start": 1884.361,
+   "end": 1898.775,
+   "speaker": "Chetan",
+   "text": "They are sort of using them as therapists, as guides, as friends. So this notion of sovereignty will come all the way down. And the idea is I am this entity, I have my own interests that are distinct from someone else's interests, and I need to protect them."
+  },
+  {
+   "start": 1898.775,
+   "end": 1917.918,
+   "speaker": "Daniel",
+   "text": "That's great. And I I love well, I love that definition. I think it gets people thinking in the right direction. But I also loved how you actually kind of made a distinction there when you talked about AI versus model, and you you brought us to the point of thinking about architecture before."
+  },
+  {
+   "start": 1917.918,
+   "end": 1930.135,
+   "speaker": "Daniel",
+   "text": "And I'm wondering if you can help us now that you're kinda you're at Rackspace, you're helping Rackspace think through the architecture that needs to be enabled for different enterprises."
+  },
+  {
+   "start": 1930.215,
+   "end": 1948.815,
+   "speaker": "Daniel",
+   "text": "Actually, that that in itself becomes a little bit complicated because, like you said, models are not the same as, quote, AI that you're deploying in the sense of, oh, maybe there's an agent that uses multiple models. It has a harness. It connects to MCP servers. There's a governance element to it."
+  },
+  {
+   "start": 1948.815,
+   "end": 1952.485,
+   "speaker": "Daniel",
+   "text": "There's an observability element to it, etcetera, etcetera."
+  },
+  {
+   "start": 1952.645,
+   "end": 1964.783,
+   "speaker": "Daniel",
+   "text": "It it's almost like you can look at that AI stack, and it can be very overwhelming to understand, you know, how to put all the pieces together, what what is the right architecture."
+  },
+  {
+   "start": 1964.783,
+   "end": 1984.877,
+   "speaker": "Daniel",
+   "text": "Could you help help us understand maybe how you're think helping Rackspace enable, the architecture the architectures that are important for people now and how you're encouraging your customers, your partners to think about that architecture, not just as a model, but as a whole architecture that's"
+  },
+  {
+   "start": 1984.877,
+   "end": 1987.035,
+   "speaker": "Daniel",
+   "text": "supporting the deployment of AI."
+  },
+  {
+   "start": 1987.035,
+   "end": 1998.696,
+   "speaker": "Chetan",
+   "text": "So in some sense, Rackspace today goes from, as you say, from chip to outcome, right? Because we have a partnership with AMD, we have our own data centers, so our stack goes all the way."
+  },
+  {
+   "start": 1998.696,
+   "end": 2014.182,
+   "speaker": "Chetan",
+   "text": "And for our customers, we provide the whole sort of private AI kind of environment, private cloud kind of environment where they can safely run their AI in their own environment, completely controlled by them. And this is what we are trying to do."
+  },
+  {
+   "start": 2014.182,
+   "end": 2020.765,
+   "speaker": "Chetan",
+   "text": "I'm trying to build this sort of stack out for our customers, partners, and also internally at Rackspace."
+  },
+  {
+   "start": 2021.76,
+   "end": 2037.458,
+   "speaker": "Chetan",
+   "text": "And I know I completely agree that this can be quite overwhelming, but I think it's not all that bad. If think if you take a step back and think systematically about it, it's sort of following the same paradigms of architecture and design that have come before."
+  },
+  {
+   "start": 2037.458,
+   "end": 2050.39,
+   "speaker": "Chetan",
+   "text": "So if you think about, you start with a compute layer, then you have your data, it's fine, then you have a model layer. Now, by the model layer, it could mean not just the large LLMs, but also your own model. Right?"
+  },
+  {
+   "start": 2050.39,
+   "end": 2061.51,
+   "speaker": "Chetan",
+   "text": "There's a model library. And on top of it is an inference layer. So inference layer is how you get some intelligence out of a model. Right? So that is the inference layer."
+  },
+  {
+   "start": 2061.695,
+   "end": 2080.723,
+   "speaker": "Chetan",
+   "text": "And on top of it sits, I would say, the harness. And I think you've read the word harness, Daniel. I think it's very important to think of harness as a sort of key construct in how you deploy your AI. So harness is what, in my mind, ties a machine learning model to an outcome that you can use."
+  },
+  {
+   "start": 2080.723,
+   "end": 2095.545,
+   "speaker": "Chetan",
+   "text": "So when, for example, people use plot code, it's not that you are directly working with the model itself, it is the coding harness, right, around the underlying machine learning model that enables you to do something very useful."
+  },
+  {
+   "start": 2095.785,
+   "end": 2108.379,
+   "speaker": "Chetan",
+   "text": "So you take the same model and you build two different harnesses, you will get two different outcomes. So, it's very important to think through what sort of a harness looks like."
+  },
+  {
+   "start": 2108.379,
+   "end": 2129.25,
+   "speaker": "Chetan",
+   "text": "And harness simply thinks through a harness as sort of the machinery that sort of specifies the logic the underlying underlying AI model to use and setting a set of tool sets that it could use, right, through MCP or whatever. And then, in any enterprise, there will be multiple harnesses. Right?"
+  },
+  {
+   "start": 2129.25,
+   "end": 2141.491,
+   "speaker": "Chetan",
+   "text": "So you will have a coding harness, you might have a harness for your agents for HR, you might have a harness for agents for blah blah blah. And so, ideally, you should think of building an orchestration layer to manage multiple harnesses. Right?"
+  },
+  {
+   "start": 2141.491,
+   "end": 2149.635,
+   "speaker": "Chetan",
+   "text": "And on top of it, you can then think of the consumption layer. And around the whole thing should be wrapped, I would say, with the governance and assurance planes."
+  },
+  {
+   "start": 2150.275,
+   "end": 2167.915,
+   "speaker": "Chetan",
+   "text": "So if you think of this, this is not so different from how we thought about other sort of stacks in the past. It's a matter of just abstracting out the use cases and commonality and things from that point of view. And once you do that, this falls out naturally, at least to me."
+  },
+  {
+   "start": 2167.915,
+   "end": 2181.925,
+   "speaker": "Chetan",
+   "text": "And everything can then be done through sort of the way we have done that in the past, through APIs, through specifications, who says what to whom, how do they interact, and that's how these multiple layers can interact."
+  },
+  {
+   "start": 2181.925,
+   "end": 2191.35,
+   "speaker": "Chetan",
+   "text": "So, yes, I mean, it looks overwhelming, but I think the design principles are the same like in the past, and it should not be all that intimidating."
+  },
+  {
+   "start": 2191.35,
+   "end": 2199.787,
+   "speaker": "Chris",
+   "text": "No. I I think that was I think that's quite an elegant way of describing how architectural components fit together."
+  },
+  {
+   "start": 2199.787,
+   "end": 2221.65,
+   "speaker": "Chris",
+   "text": "I really found myself gravitating to the way that you were explaining it, and in my head, as you were doing that, I had a question which I think you've already started to answer, but I wanted to extend it a little bit, and that is from a customer standpoint, as they are looking at the products and"
+  },
+  {
+   "start": 2221.65,
+   "end": 2232.215,
+   "speaker": "Chris",
+   "text": "services that, whatever their business is, that they're offering their own customers, and there's some sense of stability to achieve that value."
+  },
+  {
+   "start": 2232.215,
+   "end": 2253.785,
+   "speaker": "Chris",
+   "text": "They need the product or service to be reliable to their own customers over time, and yet on the back end, your customer who is providing that service to them is trying to navigate those decisions that you just were describing in terms of what harnesses for what kinds of jobs I wanna get done."
+  },
+  {
+   "start": 2253.785,
+   "end": 2275.428,
+   "speaker": "Chris",
+   "text": "And my question, which maybe I have a glimpse of, was how do you manage the tumultuousness of the evolving set of models, the never ending set of new harnesses and stuff that are always coming out, while keeping that customer experience downstream steady and level based on the value that you're"
+  },
+  {
+   "start": 2275.428,
+   "end": 2284.745,
+   "speaker": "Chris",
+   "text": "trying to provide, I'm guessing that that's somehow being managed through the orchestration layer in terms of how you're Right."
+  },
+  {
+   "start": 2284.745,
+   "end": 2284.985,
+   "speaker": "Chris",
+   "text": "Doing"
+  },
+  {
+   "start": 2285.865,
+   "end": 2299.71,
+   "speaker": "Chetan",
+   "text": "you need to sort of build evals for your own workloads. I think one thing people often gravitate towards is like, Oh, these are benchmark. This model is doing something else. It's better than the other benchmark. But those benchmarks are only guidelines in some sense."
+  },
+  {
+   "start": 2299.71,
+   "end": 2314.869,
+   "speaker": "Chetan",
+   "text": "They don't represent your workloads. And as we said earlier, the boundary of AI is jagged, right? So although a certain model might do very well on a benchmark, it doesn't necessarily translate into that it will do very well for your workloads as well."
+  },
+  {
+   "start": 2314.869,
+   "end": 2325.155,
+   "speaker": "Chetan",
+   "text": "So I would say having your own evals is very important. And once you make that eval layer, then in some sense you can have a very consistent experience for your customers."
+  },
+  {
+   "start": 2325.61,
+   "end": 2340.25,
+   "speaker": "Chetan",
+   "text": "So you can swap in models in and out based on your evaluation results. Right? So so you should say, okay. I have the same Evalids from my previous model to your model. New model is cheaper, lighter, whatever, or, you know, it's it's safe."
+  },
+  {
+   "start": 2340.25,
+   "end": 2349.095,
+   "speaker": "Chetan",
+   "text": "I will use this. Right? So I think you need to build an eval layer as part of the orchestration framework. And that can then help you decide which sort of harness to go to. Sorry, sorry, Daniel."
+  },
+  {
+   "start": 2349.095,
+   "end": 2364.198,
+   "speaker": "Daniel",
+   "text": "No, I was just going to say I think that ties into what you were saying about some of the intuition that we've had from building software over the years and architecture over the years. Certainly, testing end to end testing, etcetera, is a key piece of that."
+  },
+  {
+   "start": 2364.198,
+   "end": 2377.076,
+   "speaker": "Daniel",
+   "text": "And maybe the kinds of tests are slightly different or or there's different ways of testing in in this case, but I I love how you tied that that piece together. And also thinking about the you mentioned the term outcome."
+  },
+  {
+   "start": 2377.076,
+   "end": 2382.11,
+   "speaker": "Daniel",
+   "text": "You know, what outcome are you after, and are you really testing for for that outcome?"
+  },
+  {
+   "start": 2382.27,
+   "end": 2384.51,
+   "speaker": "Daniel",
+   "text": "I think that's a key piece of it."
+  },
+  {
+   "start": 2385.63,
+   "end": 2400.285,
+   "speaker": "Chetan",
+   "text": "I'm wondering Yeah. Just to add to that, Daniel. Right? If you remember, I mean, when we were doing sort of these machine learning models for industrial use cases, we had this golden dataset. So before you could deploy, the customer will say, prove your model works on this golden dataset."
+  },
+  {
+   "start": 2400.285,
+   "end": 2407.485,
+   "speaker": "Chetan",
+   "text": "Right? So I think it's the same. Like, now we call it Evalse. It is more comprehensive. But the basic idea is the same."
+  },
+  {
+   "start": 2407.485,
+   "end": 2416.64,
+   "speaker": "Chetan",
+   "text": "Right? You've got to prove that your model works on data that's relevant to me before you deploy it for my customers in some sense. Right? So sorry. Sorry to interrupt you, but I apologize."
+  },
+  {
+   "start": 2416.64,
+   "end": 2417.2,
+   "speaker": "Daniel",
+   "text": "No. That's great."
+  },
+  {
+   "start": 2417.2,
+   "end": 2418.72,
+   "speaker": "Chetan",
+   "text": "Make make that connection."
+  },
+  {
+   "start": 2418.8,
+   "end": 2436.575,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. I I love that. And I I guess kind of as we as we get closer to the to the end here, I I wanna give you a chance to you know, you're sitting in this chief AI officer role. You've kind of navigated the this career are coming to Rackspace."
+  },
+  {
+   "start": 2437.31,
+   "end": 2455.796,
+   "speaker": "Daniel",
+   "text": "Obviously, I know you can't share, you know, anything that that's not public, but I wonder if you could give us a sense of what are the types of challenges and the and the things that you're encouraging Rackspace to think about as we're going into the rest of this year and next year."
+  },
+  {
+   "start": 2455.796,
+   "end": 2472.265,
+   "speaker": "Daniel",
+   "text": "What's what's on your mind as that chief AI officer for Rackspace? What's what's kind of, yeah. What what sorts of challenges are at kind of the top of your mind as you're as you're laying down to to to sleep at night or or coming to the end of the day?"
+  },
+  {
+   "start": 2472.265,
+   "end": 2490.1,
+   "speaker": "Daniel",
+   "text": "What what's at the top of your mind that that needs to be addressed, you know, within Rackspace and maybe the industry a little bit more broadly to make sure that we move forward to produce the types of AI outcomes and the accessibility and the safety that that we're after?"
+  },
+  {
+   "start": 2490.1,
+   "end": 2496.9,
+   "speaker": "Chetan",
+   "text": "Yeah. I would say a couple of things, Daniel. So one sort of there are couple of things I think about. Right? So one is obviously the architecture."
+  },
+  {
+   "start": 2496.9,
+   "end": 2504.895,
+   "speaker": "Chetan",
+   "text": "Right? So, like, how do you make it better? How do you define it? Who do we partner with for what layer? What are the different types of customers?"
+  },
+  {
+   "start": 2504.895,
+   "end": 2518.138,
+   "speaker": "Chetan",
+   "text": "Like, what makes sense? There's no one answer that fits all. So the general design questions around architecture and all the sort of underlying components of that are of interest and of importance to me, and we think about that."
+  },
+  {
+   "start": 2518.138,
+   "end": 2531.44,
+   "speaker": "Chetan",
+   "text": "The other thing I think about, and I think in this case, in the sense Rackspace is unique, could be like other companies could learn from us as well. I want to build I don't know what the right word for it is, like, a mirror org."
+  },
+  {
+   "start": 2531.755,
+   "end": 2549.019,
+   "speaker": "Chetan",
+   "text": "Meaning, what you're saying now is if you can build it internally and use it internally, then you can go sell it externally. Right? So if I have an AI solution that I have proven on my own workloads, then I can have confidence and go to my customer and say, You could use this."
+  },
+  {
+   "start": 2549.019,
+   "end": 2561.11,
+   "speaker": "Chetan",
+   "text": "And so what I'm trying to do is, from an internal standpoint, build a discipline around it, right? So it's not that the central project is just valuable and it's like a throwaway project, right?"
+  },
+  {
+   "start": 2561.255,
+   "end": 2581.015,
+   "speaker": "Chetan",
+   "text": "The intent should be that if you do it well, then we rotate it out to our customers. So I would say that's number two. And number three is around the governance, assurance, orchestration. I think these three layers are underserved today, and especially in a sovereign sort of environment."
+  },
+  {
+   "start": 2581.015,
+   "end": 2593.845,
+   "speaker": "Chetan",
+   "text": "So how do I bring self sovereignty to our enterprises, to our customers, in a way that it is cost effective, it is safe, it is reliable, and I can orchestrate multiple workloads for them."
+  },
+  {
+   "start": 2594.725,
+   "end": 2606.56,
+   "speaker": "Chetan",
+   "text": "Because any enterprise will require multiple kinds of workloads, AI workloads for them. And I think that is sort of the broader design question I think about. I'm not sure if I answered your question correctly, but those are some of things that yeah."
+  },
+  {
+   "start": 2606.56,
+   "end": 2623.945,
+   "speaker": "Daniel",
+   "text": "Yeah. I think that's great. I I love that perspective. Of of course, from from where you're sitting, you have a a broad view of of what challenges you're trying to address and and what's important, so always eager to to get insight there. This has been a a great conversation, Chetan."
+  },
+  {
+   "start": 2624.105,
+   "end": 2631.365,
+   "speaker": "Daniel",
+   "text": "I would very much encourage our listeners to check out what Rackspace is doing. We'll include some links in our in our show notes."
+  },
+  {
+   "start": 2631.365,
+   "end": 2647.727,
+   "speaker": "Daniel",
+   "text": "Is there anywhere in particular, Chetan, that, obviously, people can go to the website, see what you're doing with AI, but anything to highlight in terms of what Rackspace is doing, kind of a jumping off point for people, or anything to highlight as we close out here in terms of what's what's"
+  },
+  {
+   "start": 2647.727,
+   "end": 2651.245,
+   "speaker": "Daniel",
+   "text": "currently available from Rackspace and what people can explore?"
+  },
+  {
+   "start": 2651.245,
+   "end": 2667.37,
+   "speaker": "Chetan",
+   "text": "So I would say that the questions that Rackspace are trying to answer is where the industry is moving towards. So you should think about those as well. How do you maintain? How do you build AI that is sovereign, that is safe, that meets your outcomes, and all of that. Right?"
+  },
+  {
+   "start": 2667.37,
+   "end": 2683.772,
+   "speaker": "Chetan",
+   "text": "So those are things that everyone should think about. And those are the kind of solutions that is bringing to market. So please visit us, send me an email, or reach out to me on LinkedIn if you have specific questions as to what sort of Rackspace is to it."
+  },
+  {
+   "start": 2683.772,
+   "end": 2694.6,
+   "speaker": "Chetan",
+   "text": "But I would encourage everyone, if there is Rackspace or not, to think systematically about these problems because that's how you can ensure that AI succeeds in your own"
+  },
+  {
+   "start": 2694.6,
+   "end": 2706.36,
+   "speaker": "Daniel",
+   "text": "That's that's great. Well, thank you so much for joining us, Chetan. Look forward to having you back on the show to give us some updates as you continue to advance with Rackspace. Thank you much so much for joining."
+  },
+  {
+   "start": 2706.36,
+   "end": 2711.795,
+   "speaker": "Chetan",
+   "text": "Yeah. Thank you, Chris and Daniel. Fantastic conversation. Thank you for hosting me. Love it."
+  },
+  {
+   "start": 2719.795,
+   "end": 2735.709,
+   "speaker": "Narrator",
+   "text": "All right. That's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2735.709,
+   "end": 2740.605,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner, Prediction Guard, for providing operational support for the show."
+  },
+  {
+   "start": 2740.765,
+   "end": 2750.125,
+   "speaker": "Narrator",
+   "text": "Check them out at predictionguard.com. Also, thanks to Breakmaster Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

@@ -1,0 +1,1674 @@
+{
+ "filename": "8d704b2b46539908",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Rebooting Enterprise AI with MCP and Kubernetes"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: What happens when AI agents start acting less like chatbots and more like coworkers? In this episode, Dan and Chris sit down with Craig McLuckie, CEO of Stacklok to explore MCP, Kubernetes, ToolHive, enterprise AI, and the emerging infrastructure powering AI-native"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "applications. From identity management to agent orchestration and system architecture, this conversation dives into how organizations may soon manage entire fleets of AI agents working behind the scenes. Featuring: Craig McLuckie – LinkedIn Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Daniel"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Whitenack – Website, GitHub, X Links: Stacklok Toolhive Sponsors: Prediction Guard: A self-hosted AI control plane for running agents in high impact environments. predictionguard.com/practicalai Upcoming Events: Register for upcoming webinars here! Midwest AI Summit 2026"
+  },
+  {
+   "start": 1.76,
+   "end": 17.59,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI Podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.59,
+   "end": 35.76,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 35.76,
+   "end": 37.44,
+   "speaker": "Narrator",
+   "text": "Now on to the show."
+  },
+  {
+   "start": 41.2,
+   "end": 57.575,
+   "speaker": "Dan",
+   "text": "Welcome to another episode of the Practical AI Podcast. This is Daniel Whitenack. I am CEO of Prediction Guard, and I'm joined as always by my cohost, Chris Benson, who is a principal AI and autonomy research engineer. How are doing, Chris?"
+  },
+  {
+   "start": 57.575,
+   "end": 59.815,
+   "speaker": "Chris",
+   "text": "Doing great today, Daniel. How's it going?"
+  },
+  {
+   "start": 59.815,
+   "end": 62.624,
+   "speaker": "Dan",
+   "text": "It's it's going it's going really good."
+  },
+  {
+   "start": 62.624,
+   "end": 83.728,
+   "speaker": "Dan",
+   "text": "I I feel like I'm going to, you know, just add a bunch of tools to my to my toolkit today, via via MCP, because today we have with us Craig McLuckie who is CEO of StackLock, which we'll learn a little bit more about and, of course, talk a a good bit about MCP and other things. Welcome, Craig."
+  },
+  {
+   "start": 83.728,
+   "end": 85.385,
+   "speaker": "Dan",
+   "text": "It's great to have you."
+  },
+  {
+   "start": 85.385,
+   "end": 86.825,
+   "speaker": "Craig",
+   "text": "Hey. Thanks for having me on the show."
+  },
+  {
+   "start": 86.825,
+   "end": 100.75,
+   "speaker": "Dan",
+   "text": "Yeah. Well, I I kind of I mean, and people can look, look up the the projects, that you're working on now on StackLock. A lot of that has to do with MCP and AI on top of Kubernetes."
+  },
+  {
+   "start": 100.75,
+   "end": 112.675,
+   "speaker": "Dan",
+   "text": "Do you wanna just give us a a little bit of a of a kind of setup of why you are spending your time thinking about this intersection of AI, MCP, Kubernetes?"
+  },
+  {
+   "start": 112.675,
+   "end": 124.57,
+   "speaker": "Craig",
+   "text": "Yeah. I mean, think for me, it's it's sort of interesting. And my you know, maybe I can just introduce my background a little bit. You know, I'm an infrastructure guy. I've been building infrastructure technology for pretty much the totality of my career."
+  },
+  {
+   "start": 124.57,
+   "end": 140.713,
+   "speaker": "Craig",
+   "text": "You know, I built a lot of infrastructure tech when I was at Microsoft. And then at Google, I was happy to meet my friend Joe, we built out a Google Compute Engine, which is virtual machine infrastructure technology. We started the Kubernetes project, did a few other things inside there."
+  },
+  {
+   "start": 140.713,
+   "end": 152.26,
+   "speaker": "Craig",
+   "text": "Subsequently, we've built a lot of other technologies together either as in the startup context or as part of larger companies. You know, I think for me, there's this sort of a lot of interesting parallels."
+  },
+  {
+   "start": 152.26,
+   "end": 164.938,
+   "speaker": "Craig",
+   "text": "I think, you know, history doesn't repeat itself, but it often rhymes. And, you know, one of the things that, you know, that got me really kind of captivated by this whole MTP thing was, you know, taking me back to my early career. I remember the first time I saw Docker."
+  },
+  {
+   "start": 164.938,
+   "end": 175.932,
+   "speaker": "Craig",
+   "text": "And so Docker is a technology, if if if the audience isn't familiar with it, that enables people to package up an application and all of its dependencies in a single container that's then highly portable and can be deployed everywhere."
+  },
+  {
+   "start": 175.932,
+   "end": 180.33,
+   "speaker": "Craig",
+   "text": "And when I saw Docker, I saw two things that were kind of, you know, occupying the same space."
+  },
+  {
+   "start": 180.33,
+   "end": 190.825,
+   "speaker": "Craig",
+   "text": "Was one of these wonderful technologies where, you know, it solved an obvious problem that developers have, which is how do you package up an application so it can run pretty much anywhere with all of its dependencies. That's fantastic."
+  },
+  {
+   "start": 190.825,
+   "end": 203.544,
+   "speaker": "Craig",
+   "text": "But you could also peer through it, and you could see Kubernetes on the other side of it, meaning an orchestration system that enables you to build more complex applications that you run the way that cloud native organizations like Google ran their applications. And it did double duty."
+  },
+  {
+   "start": 203.544,
+   "end": 211.46,
+   "speaker": "Craig",
+   "text": "And and when I saw MCP, I had that same kind of moment where you could see this technology occupying two spaces at the same time, which is it's very rare and it's very wonderful."
+  },
+  {
+   "start": 211.46,
+   "end": 223.962,
+   "speaker": "Craig",
+   "text": "And, you know, the the one part of it was it hints at what the future of a end tier AI native application might look like, where you start to think of the the LLM as the presentation layer and view model for an application."
+  },
+  {
+   "start": 223.962,
+   "end": 239.099,
+   "speaker": "Craig",
+   "text": "It's starting to describe how you would formalize interfaces, what that middle tier of the application looks like if you if you think about existing databases and and systems being the kind of the the sort of persistence tier for the for these these modern applications."
+  },
+  {
+   "start": 239.099,
+   "end": 254.965,
+   "speaker": "Craig",
+   "text": "But it also, you know, pointed to a set of capabilities that I think are gonna be extremely exciting to not just exciting, extremely necessary to, you know, large organizations. Because as you're bringing agentic systems into your environment, they are stochastic. There's new rules."
+  },
+  {
+   "start": 254.965,
+   "end": 270.769,
+   "speaker": "Craig",
+   "text": "Like, they're very you know, they can be quite difficult to integrate sustainably and securely. And MCP really represents this small, protocol that you can use to start reconciling the behavior of systems that are accessing the real world and also setting up guardrails and controls."
+  },
+  {
+   "start": 270.769,
+   "end": 286.015,
+   "speaker": "Craig",
+   "text": "And so I saw this and I was really captivated by it, and it started, you know, you know, causing me to ask questions like, hey. I think I can see, you know, what the future might look like. And I think that we need to be able to operationalize this layer for organizations."
+  },
+  {
+   "start": 286.015,
+   "end": 289.775,
+   "speaker": "Craig",
+   "text": "And that really motivated me to start working on on the work that we've been doing here at Stackwell."
+  },
+  {
+   "start": 289.93,
+   "end": 308.685,
+   "speaker": "Dan",
+   "text": "And just so people I mean, we've talked about MCP on the show before. Some audience members may remember that some that maybe that's this is their first episode. Could you just give us a kind of high level of maybe maybe a little bit of the why of MCP and then the what of of what it is?"
+  },
+  {
+   "start": 308.685,
+   "end": 323.24,
+   "speaker": "Craig",
+   "text": "Yeah. So I mean, the the why of MCP, like, you have this new technology called the transformer. Right? Like a a large language model, generative AI. And one of the most remarkable and wonderful things about it is that it interacts with you in natural language."
+  },
+  {
+   "start": 323.32,
+   "end": 331.331,
+   "speaker": "Craig",
+   "text": "It's very good at interacting with your natural language. It's very good at dragging semantic meaning out of large quantities of information."
+  },
+  {
+   "start": 331.331,
+   "end": 344.74,
+   "speaker": "Craig",
+   "text": "And and it's it's about, you know, taking data, turning data into knowledge, taking knowledge, turning knowledge into into a decision, and then, you know, turning a decision into an action. Right? You know, it's this new new capability."
+  },
+  {
+   "start": 344.74,
+   "end": 355.784,
+   "speaker": "Craig",
+   "text": "But the trick here is that there are some things as good and there's some things as bad at. It it it is really programmed to work in a kind of natural language format. So asking it to interact with relatively traditional APIs can be very fiddly."
+  },
+  {
+   "start": 355.784,
+   "end": 362.635,
+   "speaker": "Craig",
+   "text": "It's not necessarily set up to deal with the authentication authorization process. You know, it it sometimes isn't necessarily to be completely trusted."
+  },
+  {
+   "start": 362.635,
+   "end": 378.293,
+   "speaker": "Craig",
+   "text": "And so by introducing model context protocol, effectively what Anthropic did was start to describe the outside world in relatively simplistic natural language terms with adjacent schema backing it that would enable large language models to start reasoning about what tools exist and being able to"
+  },
+  {
+   "start": 378.293,
+   "end": 380.938,
+   "speaker": "Craig",
+   "text": "start invoking those tools in a deterministic way."
+  },
+  {
+   "start": 380.938,
+   "end": 396.755,
+   "speaker": "Craig",
+   "text": "And so the way I think about it is effectively the selectively permeable membrane that an organization can wrap around its existing systems that allows value to flow through in both directions, but enables you to start asserting the controls that you need to be able to enable AI systems to actually"
+  },
+  {
+   "start": 396.755,
+   "end": 398.395,
+   "speaker": "Craig",
+   "text": "do real work in the real world."
+  },
+  {
+   "start": 398.395,
+   "end": 415.565,
+   "speaker": "Dan",
+   "text": "Yeah. That that's amazing. And could you give maybe just some concrete examples of some of those kinds of systems within an organization that you might wanna tie in this way? I know there's like innumerable and people could imagine anything, but just so people have some concrete concrete examples."
+  },
+  {
+   "start": 415.565,
+   "end": 428.57,
+   "speaker": "Craig",
+   "text": "Yeah. I mean, so let's let's just imagine the the workflow of a recruiter. Right? Like a recruiter is gonna be doing their work on a day to day basis, and they're gonna be interacting with email. They're gonna be interacting with LinkedIn."
+  },
+  {
+   "start": 428.57,
+   "end": 442.895,
+   "speaker": "Craig",
+   "text": "They're gonna be acting interacting with the CMS system. They're gonna be interacting with the calendaring system, etcetera. Right? Now the way that they would do their work today is they would do a lot of jumping between different SaaS systems. So I might go to Gmail and send a note to a candidate."
+  },
+  {
+   "start": 442.895,
+   "end": 454.762,
+   "speaker": "Craig",
+   "text": "I might go to the Google Calendar app to, you know, calendar something, or I might have my my content my my candidate management system that has some natural integration to support these things. But I'm constantly jumping around."
+  },
+  {
+   "start": 454.762,
+   "end": 468.391,
+   "speaker": "Craig",
+   "text": "And what I'd ideally like to be able to do is have an AI assistant that is able to access my email, is able to access my calendar, is able to access my candidate management system, and but is able to do that in a way that I have some level of control over. Right?"
+  },
+  {
+   "start": 468.391,
+   "end": 471.915,
+   "speaker": "Craig",
+   "text": "Like, I don't want this thing just going rampant and sending things."
+  },
+  {
+   "start": 472.155,
+   "end": 484.78,
+   "speaker": "Craig",
+   "text": "And so what what MCP enables you to do is to start taking all those systems and describing nouns and verbs. Like, what is a candidate? You know? What is a what is a what is a what is a calendar invitation? You know?"
+  },
+  {
+   "start": 484.78,
+   "end": 497.158,
+   "speaker": "Craig",
+   "text": "What are the actions I wanna perform? Schedule an interview. Do this type thing. And start to describe those as discrete resources that the AI model can go and acquire and and tools that the AI can actually invoke to to do work in the real world."
+  },
+  {
+   "start": 497.158,
+   "end": 509.535,
+   "speaker": "Craig",
+   "text": "And by, you know, bubbling it up to a level where these things are described in relatively simplistic terms and then presented to the the the the LLM, they can now discover tools that are available to it, where it's like, oh, you want to do this?"
+  },
+  {
+   "start": 510.0,
+   "end": 525.535,
+   "speaker": "Craig",
+   "text": "Well, let me see if I can access your calendar. Oh, I can because this calendar is now available through through this MCP server. And what it also enables you to do is start dealing with the authentication authorization problem. Right? That that that that recruiter has an identity."
+  },
+  {
+   "start": 525.535,
+   "end": 532.025,
+   "speaker": "Craig",
+   "text": "You know, that could be like an Okta or be an Entro or one of these IDPs. Being able to now set it up to say, like, hey."
+  },
+  {
+   "start": 532.025,
+   "end": 545.437,
+   "speaker": "Craig",
+   "text": "An agent that's working on behalf of this recruiter should be able to access these systems as the recruiter is able to, but also with certain levels of controls in place, because you don't necessarily just wanna give these things unfettered access."
+  },
+  {
+   "start": 545.437,
+   "end": 551.71,
+   "speaker": "Craig",
+   "text": "And so MCP is really the gateway to value for enterprise systems, and and this is why I think people are so excited."
+  },
+  {
+   "start": 551.71,
+   "end": 569.073,
+   "speaker": "Dan",
+   "text": "And yeah, just as a to to, I guess, add add to that, even literally earlier today, like three hours ago, I was I was sitting at my desk in our our open office, and I heard one of our go to market folks go over to one of our engineers and say, hey."
+  },
+  {
+   "start": 569.073,
+   "end": 585.171,
+   "speaker": "Dan",
+   "text": "I'm I need to set up these, I forget how many it was, four or five MCP servers in the agent platform that that we use in our platform. And the engineer would say like, why I I mean, I think his mind was in like Claude Code World."
+  },
+  {
+   "start": 585.171,
+   "end": 601.41,
+   "speaker": "Dan",
+   "text": "It's like, use my agent and all my MCP servers to my technical stuff, but this goes beyond that. Certainly, it applies to developer tools because obviously, agentic things power developers now, but it it certainly goes beyond that."
+  },
+  {
+   "start": 601.41,
+   "end": 610.055,
+   "speaker": "Dan",
+   "text": "I think the ones he was pointing to, I think it was HubSpot and Instantly and LinkedIn or I I forget which ones, but that that level of things."
+  },
+  {
+   "start": 610.055,
+   "end": 622.615,
+   "speaker": "Craig",
+   "text": "And it's it's really interesting because I think, you know, what we're seeing, you know look. Let's be clear. LLMs are really great at writing code. Right? Like, it's it's one of the things that they do tremendously well, but they're getting increasingly good at a lot of other things as well."
+  },
+  {
+   "start": 623.39,
+   "end": 633.962,
+   "speaker": "Craig",
+   "text": "And, you know, like, when I think about, you know, my own personal workflow, you know, how I tend to do work, you know you know, we've been partnering with Anthropic for a while. They introduced a tunnel."
+  },
+  {
+   "start": 633.962,
+   "end": 644.535,
+   "speaker": "Craig",
+   "text": "So we now have all of the the StackLock internal knowledge management systems are available through that tunnel to to to Claude. So it's not necessarily tethered to my desktop. I can use this on my phone."
+  },
+  {
+   "start": 644.535,
+   "end": 656.534,
+   "speaker": "Craig",
+   "text": "I can ask questions on my phone about things that are in my email. You know? It's it's it becomes a very a very powerful way to kind of open up the system in a way that's that's sort of sustainable. And it just fundamentally redefines how people work."
+  },
+  {
+   "start": 656.534,
+   "end": 664.23,
+   "speaker": "Craig",
+   "text": "But I think the key thing here is that, you know, what most people are experiencing today and they assume is that this is really tied to the developer's machine."
+  },
+  {
+   "start": 664.23,
+   "end": 676.517,
+   "speaker": "Craig",
+   "text": "If you look at the way that Claude code is is structured, that's, you know, coworker structured, it's using the developer's desktop as the aggregation point where all of the state is coming in and all of the outbound connections are being terminated."
+  },
+  {
+   "start": 676.517,
+   "end": 682.513,
+   "speaker": "Craig",
+   "text": "And now, you know, what I think we're gonna start to see is this need to be able to move that off the developer's desktop."
+  },
+  {
+   "start": 682.513,
+   "end": 696.57,
+   "speaker": "Craig",
+   "text": "So you actually have this controlled entry point into an environment where an organization can think more holistically about what services you wanna provide, but can also do it for Claude and OpenAI and Gemini and and all of the other technologies. So it's this this great democratizer."
+  },
+  {
+   "start": 696.57,
+   "end": 702.615,
+   "speaker": "Craig",
+   "text": "It's democratizing data access while preserving control, and it's doing it in a way that's not tied to a specific provider."
+  },
+  {
+   "start": 702.615,
+   "end": 712.96,
+   "speaker": "Craig",
+   "text": "So you go through the exercise of of exposing your data once, setting up the policies once, and now you have the ability to, you know, use a a pretty broad cross section of models."
+  },
+  {
+   "start": 712.96,
+   "end": 724.472,
+   "speaker": "Chris",
+   "text": "It occurs to me as we're as we're talking about this, and I think for anyone that's listening or watching that has been kinda in it, this is very, helpful, but I'm also a little bit worried about people joining."
+  },
+  {
+   "start": 724.472,
+   "end": 731.346,
+   "speaker": "Chris",
+   "text": "Could you as we could you kind of take a second and talk about what the stack looks like? You know, now you have MCP in there."
+  },
+  {
+   "start": 731.346,
+   "end": 745.75,
+   "speaker": "Chris",
+   "text": "You've you've kinda talked about some of the virtues of that and some of the problems, but could we could we actually take a second and look at what the whole stack looks like? Because we mentioned a whole bunch of different technologies over the last few minutes."
+  },
+  {
+   "start": 746.195,
+   "end": 759.948,
+   "speaker": "Chris",
+   "text": "And because I think one of the challenges I keep hearing this year is people trying to kinda keep up with all the new things that are in infrastructure. As you roll this world we're all living in this world, but there's a lot of questions and people are hearing things."
+  },
+  {
+   "start": 759.948,
+   "end": 772.167,
+   "speaker": "Chris",
+   "text": "You know, we've we've talked about other technologies that we haven't brought in, things like a claw clawed claw and open claw and all these other things, and people are so confused in conversations that I'm having out outside the podcast."
+  },
+  {
+   "start": 772.167,
+   "end": 787.504,
+   "speaker": "Chris",
+   "text": "Can you take just a little bit of moment before we move forward into some of the specific things that you guys are addressing and just kinda talk about the stack and how does it all fit together and how people should think about that a little bit Just to level set before we dive a little bit deeper,"
+  },
+  {
+   "start": 787.504,
+   "end": 792.77,
+   "speaker": "Chris",
+   "text": "because we've already kinda gone into to some pretty cool stuff, and I don't wanna leave people behind."
+  },
+  {
+   "start": 792.77,
+   "end": 795.09,
+   "speaker": "Craig",
+   "text": "Yeah. Yeah. No. No. I think it's and I totally respect that."
+  },
+  {
+   "start": 795.09,
+   "end": 806.465,
+   "speaker": "Craig",
+   "text": "You know, like everyone's at a different point in the journey. Right? Like a lot of us are geeking about, you know, how do we wire in this specific tool and optimize tool calling and deal tool pollution? And a lot of folks are being like, what is a tool and why would I use one? Right?"
+  },
+  {
+   "start": 806.465,
+   "end": 815.732,
+   "speaker": "Craig",
+   "text": "So I I totally respect that there's a pretty broad cross section. I mean, it's you know, ask me to describe the stack. It's a very open system, and there's lot of different interpretations of what the stack is."
+  },
+  {
+   "start": 815.732,
+   "end": 823.41,
+   "speaker": "Craig",
+   "text": "But let me let me describe, you know, what what problem that we might be solving, and let me describe the set of technologies that might be used to solve that problem. Right?"
+  },
+  {
+   "start": 823.41,
+   "end": 835.544,
+   "speaker": "Craig",
+   "text": "So I think, you know, right now, what most people are experiencing and what works really well for a lot of organizations is just go buy Anthropic. Right? Like like, you know, like, it's like, it's it's almost this world where it's like back in the days of the mainframe."
+  },
+  {
+   "start": 835.544,
+   "end": 842.105,
+   "speaker": "Craig",
+   "text": "Just go buy no one got fired for for buying blue, you know, like big blue. Like, you know, like it's the it's the warm blue blanket that tops you."
+  },
+  {
+   "start": 842.55,
+   "end": 855.061,
+   "speaker": "Craig",
+   "text": "And Anthropic is definitely kind of, you know, starting to look and feel a lot like, you know, IBM did around the dawn of the of the PC. And and for good reasons, they're doing amazing work. Like, you know, like we are, you know, rabid fans of their technology."
+  },
+  {
+   "start": 855.061,
+   "end": 866.565,
+   "speaker": "Craig",
+   "text": "And so for a lot of organizations, the starting point might be, hey, let me go get cloud code, or let me go get x y z. And the starting point for them is like, okay, I've got this system and, you know, it has access to my local file system."
+  },
+  {
+   "start": 866.645,
+   "end": 881.076,
+   "speaker": "Craig",
+   "text": "And so I can, know, if I wanna, you know, develop code, I can go grab some code and copy it locally, and then I can have it futz around with that code. Now I'll get to a point where I need more than the ability to just deliver, you know, this this sort of code."
+  },
+  {
+   "start": 881.076,
+   "end": 897.11,
+   "speaker": "Craig",
+   "text": "I wanna integrate this into, you know, a variety of different other systems. Like, I wanna be able to integrate this into technology like GitHub, or I wanna be able to integrate this into Slack, or I wanna be able to integrate this into to whatever. And the starting point usually is, okay."
+  },
+  {
+   "start": 897.11,
+   "end": 908.597,
+   "speaker": "Craig",
+   "text": "Well, you know, Claude will offer its own kind of native integration system. So they've gone and partnered with Slack, they've gone and partnered with Google, they've partnered with a variety of people. And you get these basic integrations in place, and it works pretty damn well. You know?"
+  },
+  {
+   "start": 908.597,
+   "end": 909.35,
+   "speaker": "Craig",
+   "text": "You you you get it."
+  },
+  {
+   "start": 909.35,
+   "end": 919.811,
+   "speaker": "Craig",
+   "text": "You you you authorize it. Native integration works. But at some point, you're gonna start asking questions about like, well, what about all the other systems, you know, that I used to do my work? How do I start to expose those?"
+  },
+  {
+   "start": 919.811,
+   "end": 928.06,
+   "speaker": "Craig",
+   "text": "And so I to raise questions around like, what do I need to build a bridge between this AI system that I used to do my work and this big wide world of other technologies out there?"
+  },
+  {
+   "start": 928.06,
+   "end": 943.852,
+   "speaker": "Craig",
+   "text": "And so for a lot of organizations, the answer is I need an MCP platform. And I think there's kind of what I think of as being four pieces that go into that. The first piece that goes into that is I need a runtime. I need somewhere where I can run this thing so that it's it's it's hosted."
+  },
+  {
+   "start": 943.852,
+   "end": 947.965,
+   "speaker": "Craig",
+   "text": "In the case of, you know, most development technologies, people go NPX run."
+  },
+  {
+   "start": 947.965,
+   "end": 961.77,
+   "speaker": "Craig",
+   "text": "They basically just pull a package onto the Internet. It runs locally. God help you if that happens to have been exploited by a hack or something like that. And so, you know, having a a secure runtime environment for this kinda makes sense. The second thing you need is a registry."
+  },
+  {
+   "start": 961.77,
+   "end": 974.095,
+   "speaker": "Craig",
+   "text": "Like, what service do I wanna use? Like, how do I know whether they're good or bad? You know, can I actually, you know, provide a list of service to my organization that I might use? So the registry is the next important piece. The the following piece of that is a gateway."
+  },
+  {
+   "start": 974.095,
+   "end": 985.0,
+   "speaker": "Craig",
+   "text": "So, hey. Okay. Here's these service. Like, I wanna run them in an environment. I wanna have a single endpoint that exposes them to something like Claude or to Codex or to any other systems."
+  },
+  {
+   "start": 985.0,
+   "end": 999.174,
+   "speaker": "Craig",
+   "text": "You need that kind of gateway technology. And then the final piece is what I think it was a control plane. And as you go from one to 10 to a 100 to a thousand servers, as you're starting to reason about mapping service to specific user groups, you need to be able to do that."
+  },
+  {
+   "start": 999.174,
+   "end": 1009.74,
+   "speaker": "Craig",
+   "text": "And so that kinda starts building up this this kind of what we think of as the the sort of MCP gateway system, like the the the MCP kind of platform system. But that's not necessarily all that people need."
+  },
+  {
+   "start": 1009.74,
+   "end": 1020.283,
+   "speaker": "Craig",
+   "text": "The other thing that, you know, people start to look at is also, well, what about the LLM gateway? Like, maybe I wanna start building my own agents. Maybe I want to start reasoning about using a variety of different models."
+  },
+  {
+   "start": 1020.283,
+   "end": 1027.705,
+   "speaker": "Craig",
+   "text": "Maybe I want to be able to institute my own tracking and policy management around, you know, we can talk to what. So an LLM gateway is is another compliment."
+  },
+  {
+   "start": 1027.705,
+   "end": 1039.714,
+   "speaker": "Craig",
+   "text": "I think of those as being kind of two bookends to any kind of agentic platform that that a real world, you know, organization wanna use. You need an LLM gateway so you can start to direct traffic to a variety of different models and and and assert controls."
+  },
+  {
+   "start": 1039.714,
+   "end": 1050.275,
+   "speaker": "Craig",
+   "text": "And then you need this kind of MCP gateway so that you can start to connect real world systems. And then between those two bookends, you know, it it gets really fun and interesting. You know, we can talk a lot about harnesses."
+  },
+  {
+   "start": 1050.275,
+   "end": 1056.055,
+   "speaker": "Craig",
+   "text": "We can talk a lot about, like, memory management system session management. Gets you know, there's a lot of, like, moving boxes."
+  },
+  {
+   "start": 1056.055,
+   "end": 1064.228,
+   "speaker": "Craig",
+   "text": "We can talk about agentic frameworks like N8N and how they fit into that or, you know, or crew or Landgraf or, you know, there's this that that gets more and more and more detailed."
+  },
+  {
+   "start": 1064.228,
+   "end": 1072.492,
+   "speaker": "Craig",
+   "text": "But what I tend to think about is and the guidance I tend to give most enterprises is like, look, you know, start with a vertically integrated system and then see how far you can get."
+  },
+  {
+   "start": 1072.492,
+   "end": 1080.53,
+   "speaker": "Craig",
+   "text": "Then start to assert, you know, assert an appetite and ask questions like, as for our developers on cloud code, so for our knowledge workers, what does it look like to get there?"
+  },
+  {
+   "start": 1080.825,
+   "end": 1090.621,
+   "speaker": "Craig",
+   "text": "And you will inevitably, you know, realize that you really do need these two integration bookends. You need an MCP gateway and you need an LM gateway. Those two things, you know, typically you wanna kind of deploy together."
+  },
+  {
+   "start": 1090.621,
+   "end": 1101.691,
+   "speaker": "Craig",
+   "text": "And then there's gonna be a lot of other constituent pieces that you might pull into that to start creating really great experiences for your knowledge workers that that kind of decouple you from your, you know, your vertically integrated AI platforms."
+  },
+  {
+   "start": 1101.691,
+   "end": 1104.81,
+   "speaker": "Craig",
+   "text": "I don't if that's helpful, but that's just how I think about the space."
+  },
+  {
+   "start": 1104.81,
+   "end": 1108.57,
+   "speaker": "Chris",
+   "text": "No. It is a great good explanation there. I appreciate that."
+  },
+  {
+   "start": 1110.895,
+   "end": 1128.586,
+   "speaker": "Sponsor",
+   "text": "If you've been listening to the show over the past few months, you realize just how transformative AgenTic AI is, whether that's Claude Code or Hermes Agent or custom built software that you're deploying for operational efficiencies or as new products to your customers."
+  },
+  {
+   "start": 1128.586,
+   "end": 1135.138,
+   "speaker": "Sponsor",
+   "text": "Regardless of your maturity now, this is the world that we're headed towards, this agentic AI world."
+  },
+  {
+   "start": 1135.138,
+   "end": 1150.339,
+   "speaker": "Sponsor",
+   "text": "And there's a lot of security and governance teams that aren't letting these agents go into production because of risks related to agency and autonomy and how do you take care of things like prompt injections or insecure tool usage."
+  },
+  {
+   "start": 1150.339,
+   "end": 1168.095,
+   "speaker": "Sponsor",
+   "text": "There's a lot to take care of, and that's why I'm personally spending my time outside of the show working with an amazing team of AI engineers to build Prediction Guard. Prediction Guard is an AI control plane that you run-in your own infrastructure behind your firewall."
+  },
+  {
+   "start": 1168.255,
+   "end": 1187.62,
+   "speaker": "Sponsor",
+   "text": "Developers can build on top of this control plane using everything that they want to use OpenAI and Anthropic compatible APIs, MCP servers, frameworks like LangChain, but all of this is plugged into a built in governance harness that enforces your organization's AI policies and all of"
+  },
+  {
+   "start": 1187.62,
+   "end": 1187.78,
+   "speaker": "Craig",
+   "text": "that"
+  },
+  {
+   "start": 1187.78,
+   "end": 1208.398,
+   "speaker": "Sponsor",
+   "text": "telemetry goes to your monitoring and alerting systems. I would encourage you to check out what we're doing at predictionguard.com/practicalai. You can schedule a demo with me and the team, I'd love to get your feedback on what we're doing. So visit us at predictionguard.com/practicalai."
+  },
+  {
+   "start": 1208.398,
+   "end": 1211.19,
+   "speaker": "Sponsor",
+   "text": "That's predictionguard.com/practicalai."
+  },
+  {
+   "start": 1212.87,
+   "end": 1225.385,
+   "speaker": "Dan",
+   "text": "Well, Craig, I I have a bunch of I I I I don't know how many I'll get to fit in, but I have a bunch of selfish questions just as a practical developer of of of some of these things."
+  },
+  {
+   "start": 1225.385,
+   "end": 1245.714,
+   "speaker": "Dan",
+   "text": "I I think one of the things that is some or or or maybe you could help help people understand is you have this, let's say it's an MCP server for, let's say Salesforce or, you know, HubSpot or whatever, that is running somewhere at a run in a run time, like you said, it's it's hosted somewhere."
+  },
+  {
+   "start": 1245.714,
+   "end": 1266.457,
+   "speaker": "Dan",
+   "text": "Then there's this, like, identity, authentication piece that I think is is often very confusing for people or maybe a lot of times if they're building their own MCP server, they say, oh, well, here's this API to x system and I have an API key for that API, so I'll set that as an environment variable"
+  },
+  {
+   "start": 1266.457,
+   "end": 1279.179,
+   "speaker": "Dan",
+   "text": "and just all of my traffic will go to that API, but then you lose that identity piece for who who's using that. Do they have access to the data they should or shouldn't have access to?"
+  },
+  {
+   "start": 1279.179,
+   "end": 1287.615,
+   "speaker": "Dan",
+   "text": "Could you help us understand like how that piece fits in the identity of the user, the authentication with the MCP server?"
+  },
+  {
+   "start": 1287.615,
+   "end": 1292.415,
+   "speaker": "Dan",
+   "text": "What are the kind of best practices around that and some of the things that people could think about?"
+  },
+  {
+   "start": 1292.415,
+   "end": 1299.95,
+   "speaker": "Craig",
+   "text": "Yeah. I mean, I think there's there's there's a lot to unpack here. Right? And I think, you know, there's the the world that is, and there's the world that we hope to move into together. Mhmm."
+  },
+  {
+   "start": 1299.95,
+   "end": 1314.659,
+   "speaker": "Craig",
+   "text": "You know, think this is probably you know, it's funny. My my buddy Joe, who I've worked with for years, you know, we built Compute Engine together and Kubernetes, and Heptio, and Tanzu, and like now he's my CTO here at at StackLock. He wrote the SPIFFE paper. I don't know if you've heard of SPIFFE."
+  },
+  {
+   "start": 1314.659,
+   "end": 1320.365,
+   "speaker": "Craig",
+   "text": "It's it's an identity system that's kind of a sort of the sort of zero trust, you know, kind of an entity framework."
+  },
+  {
+   "start": 1320.365,
+   "end": 1334.423,
+   "speaker": "Craig",
+   "text": "And he wrote that paper about ten years ago. I think we're finally now at a point where AI is the thing that's gonna kick us over the over the line to actually move past, you know, relatively traditional kind of OIDC based systems to something like that."
+  },
+  {
+   "start": 1334.423,
+   "end": 1343.887,
+   "speaker": "Craig",
+   "text": "But let me kind of, you know, tear tear this apart into pieces. So, like, so first and foremost, MCP as a specification was really grounded in, like, all of two workflows."
+  },
+  {
+   "start": 1343.887,
+   "end": 1355.62,
+   "speaker": "Craig",
+   "text": "So the idea being that, you know, the way that sort of AdSropix certainly looked at the world is you have a user, they're using Claude, they have an OIDC token, that token can then get pushed onto an NTP service."
+  },
+  {
+   "start": 1355.62,
+   "end": 1367.509,
+   "speaker": "Craig",
+   "text": "It's basically identifying the user to the server. And then what happens on the back end of that is broadly an exercise to the reader. So basically, you know, like whatever you wanna do. And I think there's really two problems that have to be answered."
+  },
+  {
+   "start": 1367.509,
+   "end": 1371.425,
+   "speaker": "Craig",
+   "text": "The first is an authentication problem, and the second is an authorization problem."
+  },
+  {
+   "start": 1371.425,
+   "end": 1384.806,
+   "speaker": "Craig",
+   "text": "Right? So, you know, and and and you know, obviously, the set of resources that that you're accessing are going to be, you know, sort of varied. The only thing that we really have right now that's that that works on most organizations is the existing OIDC kind of tokens."
+  },
+  {
+   "start": 1384.806,
+   "end": 1392.46,
+   "speaker": "Craig",
+   "text": "And so I think we just have to accept that's where we are. But over time, as we start to build agents, agents are going to have to have their own identity."
+  },
+  {
+   "start": 1392.955,
+   "end": 1405.812,
+   "speaker": "Craig",
+   "text": "And it cannot be, you know, as simplistic as as the way that we've structured identity today, because it's really gonna be this kind of three legged stool. There's what I think of as a service account identity that's effectively identifying the agentic endpoint."
+  },
+  {
+   "start": 1405.812,
+   "end": 1415.136,
+   "speaker": "Craig",
+   "text": "It's like you're speaking to this specific agent. There's a set of claims that are basically provided or presented to that endpoint based on the role that the owner of the agent is provided."
+  },
+  {
+   "start": 1415.136,
+   "end": 1420.78,
+   "speaker": "Craig",
+   "text": "And then there's a set of on behalf of claims that are gonna be inherited from the user who's accessing that agent."
+  },
+  {
+   "start": 1420.935,
+   "end": 1429.706,
+   "speaker": "Craig",
+   "text": "And that could then get changed through a variety of things. So there's a lot of really interesting work being done both in the MCP upstream specification."
+  },
+  {
+   "start": 1429.706,
+   "end": 1443.004,
+   "speaker": "Craig",
+   "text": "You can start looking at things like, you know, the transaction tokens and there's there's there's a lot of innovation happening in the IDP space around this, but that's that's only gonna help us tomorrow. It's not gonna help us today."
+  },
+  {
+   "start": 1443.004,
+   "end": 1448.38,
+   "speaker": "Craig",
+   "text": "Know, we actually have to get through the the definition implementation of these these systems."
+  },
+  {
+   "start": 1448.38,
+   "end": 1461.247,
+   "speaker": "Craig",
+   "text": "And so for for most people today, I think, you know, what what tends to work is you you first need to institute some kind of token exchange. So typically, you don't wanna be in a situation where you you receive a user credential and then you pass it on to another system."
+  },
+  {
+   "start": 1461.247,
+   "end": 1472.31,
+   "speaker": "Craig",
+   "text": "You you we want to make sure that you're descoping the claims to the minimum set of of claims necessary to perform a task. And so typically, what we tend to do when we work with organizations is institute some kind of token exchange."
+  },
+  {
+   "start": 1472.31,
+   "end": 1477.39,
+   "speaker": "Craig",
+   "text": "So it could be, you know, and there's four or five different patterns here that that that might make sense."
+  },
+  {
+   "start": 1477.95,
+   "end": 1489.458,
+   "speaker": "Craig",
+   "text": "You have, you know, straight pass through to, you know, where the API receives an OIDC token. You could have federated trust where you have to basically exchange the token to another federated trust domain."
+  },
+  {
+   "start": 1489.458,
+   "end": 1503.536,
+   "speaker": "Craig",
+   "text": "You have the situation you talked about where you basically have to exchange it for an API key. And you need to be able to make sure that, you know, that that action is actually pulled out of the the the agent's kind of purview as handled individually."
+  },
+  {
+   "start": 1503.536,
+   "end": 1517.055,
+   "speaker": "Craig",
+   "text": "So that's that's what we think of as being one of the primary roles of a technology like Toolhive is that it it starts to formalize that so that the the MCP tool developer doesn't have to deal with all of these mechanics of of token exchange."
+  },
+  {
+   "start": 1517.135,
+   "end": 1526.153,
+   "speaker": "Craig",
+   "text": "That all hand is handled in the proxy layer, you know, for the user, and then you just have to start setting up, you know, and reasoning about how you want this to be handled."
+  },
+  {
+   "start": 1526.153,
+   "end": 1538.16,
+   "speaker": "Craig",
+   "text": "A very common pattern that, you know, we tend to work with people to do is, like, I wanna use the AWS MCP server, and I wanna use in read only mode. Right? Because, god help me. Like, I'm I have an agent that's running on my desktop."
+  },
+  {
+   "start": 1538.465,
+   "end": 1549.977,
+   "speaker": "Craig",
+   "text": "I don't wanna keep watching it and having to scrutinize every time it interacts with the system. But I certainly don't want it deleting my RDS instance, you know, just because on a whim to to clear up an issue. So how do you configure that to support read only mode?"
+  },
+  {
+   "start": 1549.977,
+   "end": 1561.489,
+   "speaker": "Craig",
+   "text": "And one way you can do that is actually just implementing a token exchange where you take your Okta token or whatever, map it to an AWS token, descope the claims, and then hand that to the MCP server or to the to the back end API to actually, you know, pass through."
+  },
+  {
+   "start": 1561.489,
+   "end": 1565.73,
+   "speaker": "Craig",
+   "text": "And that's the kind of pattern that I think a lot of people, you know, wanna be able to institute."
+  },
+  {
+   "start": 1565.73,
+   "end": 1579.267,
+   "speaker": "Craig",
+   "text": "But it's fiddly and requires a fair bit of work. So you really need a platform team that's willing to do this work on behalf of users and and recognize this four or five of these common patterns. The other thing that's that I think is really important is is the authorization side of the house."
+  },
+  {
+   "start": 1579.267,
+   "end": 1587.371,
+   "speaker": "Craig",
+   "text": "You know, I think most authorization schemes today schemas today are already grounded in the idea that, you know, it's you you have deterministic systems that are accessing it."
+  },
+  {
+   "start": 1587.371,
+   "end": 1596.12,
+   "speaker": "Craig",
+   "text": "You know, having an unsupervised system that's starting to access resources means you really wanna start pulling out a lot more policy and and so put a lot more scrutiny on on on tool calls."
+  },
+  {
+   "start": 1596.525,
+   "end": 1608.965,
+   "speaker": "Craig",
+   "text": "And so one of the patterns that we see, you know, being very helpful is, you know, relying on the existing auth auth c systems, you know, to to decide whether the agent should have access to it because the agent's acting on behalf of the user."
+  },
+  {
+   "start": 1608.965,
+   "end": 1619.665,
+   "speaker": "Craig",
+   "text": "But then start to describe additional agent only policy as code capabilities that you apply to all your MTP servers. So you can start to describe those in a in a technology like Cedar or Rego or what have you."
+  },
+  {
+   "start": 1619.665,
+   "end": 1633.795,
+   "speaker": "Craig",
+   "text": "And then if you've got a common proxy, you know, system, you can start to apply that to to every every tool call that you're making. And so I know I know that's maybe like a little bit too, you know, specific, but, know, I I think you do need to separate out those two things."
+  },
+  {
+   "start": 1633.795,
+   "end": 1642.005,
+   "speaker": "Craig",
+   "text": "And unfortunately, there's no easy answer when you start, you know, kind of having to deal with with with with with things like token exchange or or credential mapping."
+  },
+  {
+   "start": 1642.005,
+   "end": 1656.667,
+   "speaker": "Craig",
+   "text": "The the the one piece of hope I could I can give teams is that if you have a platform team that's willing to take this work on, it is relatively easy to get to a point where you can just start to have relatively vanilla servers that rely on platform delivered, auth and auth capabilities, and you can"
+  },
+  {
+   "start": 1656.667,
+   "end": 1658.475,
+   "speaker": "Craig",
+   "text": "just kinda snap them in and use them."
+  },
+  {
+   "start": 1658.475,
+   "end": 1671.827,
+   "speaker": "Dan",
+   "text": "And you you mentioned Toolhive, which I think is is super fascinating. And and I I wanna, I wanna make sure, our our listeners kind of understand also this this proxy layer."
+  },
+  {
+   "start": 1671.827,
+   "end": 1691.97,
+   "speaker": "Dan",
+   "text": "I maybe a way to frame this question is I I could perfectly well in some of the AI APIs, whether that's OpenAI, Anthropic, etcetera, sort of on the fly, insert information about what MCP server I want to call and just handle that at my application layer. Right?"
+  },
+  {
+   "start": 1691.97,
+   "end": 1705.245,
+   "speaker": "Dan",
+   "text": "Why why is a a proxy layer something that is is helpful for people in terms of proxying those MCP connections rather than kind of integrating that at the application level?"
+  },
+  {
+   "start": 1705.565,
+   "end": 1712.425,
+   "speaker": "Craig",
+   "text": "There's there's several different, you know, reasons why you wanna institute a proxy. I mean, first is is basically a visibility and governance. Right?"
+  },
+  {
+   "start": 1712.425,
+   "end": 1723.01,
+   "speaker": "Craig",
+   "text": "So let's imagine you're building a system where, you know, you have your recruiter and they wanna schedule an interview, and that interview is gonna touch three different systems. And something's going wrong and you need to debug it."
+  },
+  {
+   "start": 1723.41,
+   "end": 1730.316,
+   "speaker": "Craig",
+   "text": "Like, it it's it's you know, meetings are showing up on your calendar, but they're not showing up on the candidate's calendar or something else."
+  },
+  {
+   "start": 1730.316,
+   "end": 1744.656,
+   "speaker": "Craig",
+   "text": "And you'd like, you know, like, if you have a if you have a proxy, which is basically and you have a tool, which is now describing a simple system like schedule interview, and it's it's it's it's it's kind of amalgamating those pieces. You can start to, you you see a trace through the whole system."
+  },
+  {
+   "start": 1744.656,
+   "end": 1754.92,
+   "speaker": "Craig",
+   "text": "So, you know, when you have these workflows that are relatively complex and touch multiple systems, by having that single kind of proxy layer, you can start to generate observability. You can start to apply policy."
+  },
+  {
+   "start": 1755.435,
+   "end": 1765.126,
+   "speaker": "Craig",
+   "text": "And so it's just from a general hygiene perspective, it makes a ton of sense. A second reason why you may want to have that kind of that proxy or that that kind of gateway technology is is optimization. Right?"
+  },
+  {
+   "start": 1765.126,
+   "end": 1772.22,
+   "speaker": "Craig",
+   "text": "So one of the things that and I I don't if this is too deep for, general folks, but one of the things that you hear a lot about is tool pollution. Right?"
+  },
+  {
+   "start": 1772.22,
+   "end": 1782.73,
+   "speaker": "Craig",
+   "text": "So an MCP server has a tool description associated with it. So, you know, one of all one MCP server will have multiple tools and resources. Each of those tools and resources has a description associated with it."
+  },
+  {
+   "start": 1782.73,
+   "end": 1794.785,
+   "speaker": "Craig",
+   "text": "When you want to make those tools available, those resources descriptions are in the the context window, you know, all the time. And that might you know, over time, if you pull in three or four different MCP servers, you may have a 150 tools."
+  },
+  {
+   "start": 1794.785,
+   "end": 1804.148,
+   "speaker": "Craig",
+   "text": "You may be burning twenty, thirty thousand tokens every every interaction. Just just saying, hey. By the by the way, here's the tools. Input token caching helps somewhat, but only to a certain point."
+  },
+  {
+   "start": 1804.148,
+   "end": 1809.37,
+   "speaker": "Craig",
+   "text": "And so being able to start, you know, kind of, you know, basically amalgamating that and basically saying, hey."
+  },
+  {
+   "start": 1809.37,
+   "end": 1815.805,
+   "speaker": "Craig",
+   "text": "Here's two endpoints, find tool and bulk tool. Yes. It's gonna be more chatty. Meaning, the LLM is gonna go, okay. I need to use a tool."
+  },
+  {
+   "start": 1815.805,
+   "end": 1827.593,
+   "speaker": "Craig",
+   "text": "What tools are available? You know, find tool with a description we're trying to accomplish. And then, you know, provide back a list of tools that actually meet that description. So it it reduces input token consumption by 80 to 90% when you have these these things."
+  },
+  {
+   "start": 1827.593,
+   "end": 1831.36,
+   "speaker": "Craig",
+   "text": "And so that's a very big deal versus, you know, just allowing the model to access it."
+  },
+  {
+   "start": 1832.0,
+   "end": 1841.708,
+   "speaker": "Craig",
+   "text": "Tool selection, you know, particularly, you know, when you like, when you when you're you're working with OPUS four seven, it's just so damn good. It really doesn't matter. It's gonna figure its stuff out."
+  },
+  {
+   "start": 1841.708,
+   "end": 1853.453,
+   "speaker": "Craig",
+   "text": "But the minute you start dropping down to Sonata or Haiku or one of the smaller systems, or if you're trying to build an autonomous agent, one of the hardest problems is making sure the thing calls the damn tool when it's supposed to call the tool."
+  },
+  {
+   "start": 1853.453,
+   "end": 1856.105,
+   "speaker": "Craig",
+   "text": "And smaller LLMs are notoriously bad at tool invocation."
+  },
+  {
+   "start": 1856.105,
+   "end": 1860.728,
+   "speaker": "Craig",
+   "text": "And if you start putting twenty, thirty tools in there, forget about it. It's just not gonna happen."
+  },
+  {
+   "start": 1860.728,
+   "end": 1874.089,
+   "speaker": "Craig",
+   "text": "But if you if you replace that with a single endpoint that, you know, can provide much more, you know, fine grained guidance and distill it down to just the sort of actions that a a a system wants, you can get back up to the sort of 95, 97% threshold that actually makes the system useful."
+  },
+  {
+   "start": 1874.089,
+   "end": 1879.175,
+   "speaker": "Craig",
+   "text": "So it it drives behavior there. And then finally, less clutter in the context window generates better results."
+  },
+  {
+   "start": 1879.175,
+   "end": 1892.444,
+   "speaker": "Craig",
+   "text": "Context optimization is another big, you know, point of it. And then the final piece of it is just, you know, like, you know, project or user based views. You know, sometimes you want to construct a set of tools that are specific to a task. Let me give you an example."
+  },
+  {
+   "start": 1892.444,
+   "end": 1897.445,
+   "speaker": "Craig",
+   "text": "If you're working on a GIS system as as a developer, that's a, like, you know, kind of mapping thing."
+  },
+  {
+   "start": 1897.445,
+   "end": 1907.285,
+   "speaker": "Craig",
+   "text": "Feature means something very specific. Right? It's a collection of vectors that describes something on the terrain. Right? If you're interacting with a GitHub MCP server, feature means something completely different."
+  },
+  {
+   "start": 1907.46,
+   "end": 1912.998,
+   "speaker": "Craig",
+   "text": "And if that developer's talking about features in Claude code, it's gonna get that thing completely confused. Right?"
+  },
+  {
+   "start": 1912.998,
+   "end": 1926.94,
+   "speaker": "Craig",
+   "text": "So being able to start, you know, formalizing the nomenclature of like, instead of just describing this as a feature, but like describing this as a GIS feature or something like that versus a product feature and being able to kind of, you know, sort of augment the tools with something that's"
+  },
+  {
+   "start": 1926.94,
+   "end": 1940.118,
+   "speaker": "Craig",
+   "text": "semantically more relevant to the task at hand, enables you to improve the behavior. So the other the other reason to kind of institute this type of abstraction is that you can also start to create much more fine grained tuned views for specific agents, user groups, etcetera."
+  },
+  {
+   "start": 1940.118,
+   "end": 1943.46,
+   "speaker": "Craig",
+   "text": "That takes up another tool and makes it far more intrinsically useful."
+  },
+  {
+   "start": 1943.46,
+   "end": 1954.713,
+   "speaker": "Chris",
+   "text": "Such a great explanation there. I really appreciate that. I I think, you know, one of the things that we were were kind of mentioned by name a moment ago was Toolhive."
+  },
+  {
+   "start": 1954.713,
+   "end": 1965.561,
+   "speaker": "Chris",
+   "text": "And as we are kind of taking the concepts that you're sharing with us and and diving into how you guys are approaching, you know, the the proxy issues and stuff."
+  },
+  {
+   "start": 1965.561,
+   "end": 1982.205,
+   "speaker": "Chris",
+   "text": "Could you could you for those who haven't had any exposure to Toolhive, could you could you take us into what that is as a as a solution and kinda define how it fits in with some of the the context that you just now addressed, that'd be fantastic."
+  },
+  {
+   "start": 1982.765,
+   "end": 1992.56,
+   "speaker": "Craig",
+   "text": "And let's be clear. Toolhive is an open source project. It's Apache two licensed. You know, my background ahead of Kubernetes, it was a great open source project. I bootstrap CNCF."
+  },
+  {
+   "start": 1992.56,
+   "end": 2006.0,
+   "speaker": "Craig",
+   "text": "I love open source. I love communities. This is an invitation for people to party on, you know, with us in the open on this technology. There's nothing there's no greater compliment than discovering someone who's using it and and, you know, reaching out later or four k. I don't really care."
+  },
+  {
+   "start": 2006.315,
+   "end": 2020.395,
+   "speaker": "Craig",
+   "text": "It's open. That's what it's there for. Right? And so what we built with Toolhive, the the the philosophy of Toolhive was really this, which is, look, Anthropic, OpenAI, Google are describing the Emerald City. You know, they're telling us about this beautiful place in the future."
+  },
+  {
+   "start": 2020.68,
+   "end": 2033.988,
+   "speaker": "Craig",
+   "text": "Someone needs to build the yellow brick road. You know, someone needs to build the the basic procedural things that enable you to actually get to that that destination. And so we started looking at, you know, a technology like MCP, and we're like, oh gosh. This has to be done right."
+  },
+  {
+   "start": 2033.988,
+   "end": 2036.715,
+   "speaker": "Craig",
+   "text": "It just has to be done, you know, to enterprise standards."
+  },
+  {
+   "start": 2036.715,
+   "end": 2041.604,
+   "speaker": "Craig",
+   "text": "It's such an important thing. So we started asking questions like, well, look. We don't have to reinvent the wheel."
+  },
+  {
+   "start": 2041.604,
+   "end": 2050.702,
+   "speaker": "Craig",
+   "text": "Like, there's a lot of great technology that came out of the cloud native ecosystem, which is something that I was very intimately, you know, kind of a participant in in sort of in in in shepherding into existence."
+  },
+  {
+   "start": 2050.702,
+   "end": 2057.93,
+   "speaker": "Craig",
+   "text": "Can we take a lot of the learnings, a lot of the technologies out of cloud native ecosystem, and just repurpose them so that they work really well in the AI native world?"
+  },
+  {
+   "start": 2058.205,
+   "end": 2068.704,
+   "speaker": "Craig",
+   "text": "And so starting point for us was like, hey, that Linux application container, it's the foundation for Kubernetes. Let's just put our MCP service in a Linux application container. You know what that means?"
+  },
+  {
+   "start": 2068.704,
+   "end": 2078.07,
+   "speaker": "Craig",
+   "text": "Well, for an enterprise, that means that it's an OCI image, and they know how to reason about and harden and scan and validate that that that that that image. We can complement that."
+  },
+  {
+   "start": 2078.07,
+   "end": 2088.049,
+   "speaker": "Craig",
+   "text": "And so what we've done with Toolhive is not just, you know, hey. It it runs through your full SDLC the way any other piece of technology that you're deploying does. We also do a lot of, like, MCP specific scanning and and reasoning."
+  },
+  {
+   "start": 2088.049,
+   "end": 2099.92,
+   "speaker": "Craig",
+   "text": "But, you know, so so we basically provided a pipeline that you can basically generate a container and then deploy it in a runtime environment. The second thing that, you know, we started looking at was like, well, there's you a lot of servers out there that are really useful."
+  },
+  {
+   "start": 2099.92,
+   "end": 2107.44,
+   "speaker": "Craig",
+   "text": "Like, the fetch server is probably one of the most commonly used server. Hey. I have an agent. I wanna be able to access something off the Internet. I wanna use the fetch server."
+  },
+  {
+   "start": 2108.48,
+   "end": 2122.217,
+   "speaker": "Craig",
+   "text": "I might just have given that agent access to the totality of my Internet if it's running behind my firewall. Right? Like, how do I constrain its view to like, I just wanted to fetch documentation. So how do I turn the fetch server into my fetch documentation server?"
+  },
+  {
+   "start": 2122.217,
+   "end": 2126.555,
+   "speaker": "Craig",
+   "text": "And the way to do that would be to constrict which network endpoints it can talk to."
+  },
+  {
+   "start": 2126.635,
+   "end": 2137.955,
+   "speaker": "Craig",
+   "text": "Turns out containers are already great at doing that. So by wrapping it up in a container, you can start to say, hey. I'm running this thing. I don't want it to access my personal photos, you know, so I can describe which portions of the file system can access."
+  },
+  {
+   "start": 2137.955,
+   "end": 2140.21,
+   "speaker": "Craig",
+   "text": "I can describe what network endpoints it can access."
+  },
+  {
+   "start": 2140.21,
+   "end": 2155.325,
+   "speaker": "Craig",
+   "text": "So it becomes a secure environment to run these MCP servers that you can then, you know, control. And you can, you know, turn them up locally on a developer's desktop. You can turn up in the in the cloud with with Kubernetes, and you can run one, ten, or 100 of these things."
+  },
+  {
+   "start": 2155.325,
+   "end": 2169.285,
+   "speaker": "Craig",
+   "text": "The next thing that people tend to encounter is this idea of like, well, I want my developers to be able to find and use MCP servers, but I want them to find servers that are vetted, trusted, etcetera. So the registry becomes a very natural part of that."
+  },
+  {
+   "start": 2169.285,
+   "end": 2177.355,
+   "speaker": "Craig",
+   "text": "So basically, being able to describe to a client that speaks to registry protocol saying, hey. Here's the MCP service for your organization. Here's where you can find them."
+  },
+  {
+   "start": 2177.355,
+   "end": 2187.63,
+   "speaker": "Craig",
+   "text": "And, you know, whether they're being downloaded and run locally or whether they're just being accessed via proxy at a a sort of hosted endpoint, the registry is a very important part. So we've built out an MCP registry."
+  },
+  {
+   "start": 2187.63,
+   "end": 2202.449,
+   "speaker": "Craig",
+   "text": "You know, we provide tools and capabilities that allow you to harden the images to your taste. You know, we'll we'll we'll provide a prepopulated set of of images that we've scrutinized. We scanned. They're they're they're coming in out of the community, but we we stand behind them."
+  },
+  {
+   "start": 2202.449,
+   "end": 2205.015,
+   "speaker": "Craig",
+   "text": "You know, we we we we hold to a certain standard."
+  },
+  {
+   "start": 2205.335,
+   "end": 2210.976,
+   "speaker": "Craig",
+   "text": "But we can also enable people to start layering in their own attribution. Like, hey. I want additional scrutiny on these things."
+  },
+  {
+   "start": 2210.976,
+   "end": 2221.2,
+   "speaker": "Craig",
+   "text": "And the registry becomes that that critical control point, and it becomes the place we start to describe the policy that follows that server down into the destination where it's running and enables clients to discover those servers."
+  },
+  {
+   "start": 2221.2,
+   "end": 2227.37,
+   "speaker": "Craig",
+   "text": "And then the the, you know, the the other piece I talked about is this kind of what we think of as the VMCP gateway, the virtual MCP server."
+  },
+  {
+   "start": 2227.545,
+   "end": 2235.583,
+   "speaker": "Craig",
+   "text": "The ability to say, for this set of users, I want to expose this set of tools, and I want them described this way. And some of those tools might be composite."
+  },
+  {
+   "start": 2235.583,
+   "end": 2249.319,
+   "speaker": "Craig",
+   "text": "You know, I might instead of, you know, saying to the to the the the agent that my recruiter is using, hey, here's Google Calendar, here's whatever, here's whatever. Maybe I wanna build an NTP server, which is where it has a single endpoint, which is schedule interview."
+  },
+  {
+   "start": 2249.319,
+   "end": 2260.155,
+   "speaker": "Craig",
+   "text": "And then there's a a sort of declarative workflow behind the scene that actually goes from system to system and and binds that whole thing in a transactional context so that that either passes or fails atomically."
+  },
+  {
+   "start": 2260.155,
+   "end": 2265.734,
+   "speaker": "Craig",
+   "text": "So you don't have, you know, you know, some calendar invitation showing up here if they're not showing up there."
+  },
+  {
+   "start": 2265.734,
+   "end": 2279.98,
+   "speaker": "Craig",
+   "text": "So you can start to, you know, build out those capabilities where you can take basic MCP services building blocks and create this this virtual view on them that that's that's really tailored to specific user cohort, etcetera. And so that's another part of the platform that we've built."
+  },
+  {
+   "start": 2279.98,
+   "end": 2293.329,
+   "speaker": "Craig",
+   "text": "And then the final piece is just, you know, what we're you know, one of things we've observed is when we built the system, most people were running these servers locally, but we're seeing, you know, 50% month over month growth in the Kubernetes use of this technology."
+  },
+  {
+   "start": 2293.329,
+   "end": 2301.0,
+   "speaker": "Craig",
+   "text": "You know, like, it's it's it's astonishing how quickly we're seeing people actually adopt the ability to run MCP servers in a in a Kubernetes destination."
+  },
+  {
+   "start": 2301.0,
+   "end": 2309.64,
+   "speaker": "Craig",
+   "text": "And so, you know, we're getting millions and millions and millions of of of of tooling vocations from the the Kubernetes side of the house. And so that that that Kubernetes control plane is the the final piece of it."
+  },
+  {
+   "start": 2309.64,
+   "end": 2318.107,
+   "speaker": "Dan",
+   "text": "And you you mentioned some of the, yeah, the the Kubernetes side of things, the declarative nature of some of that."
+  },
+  {
+   "start": 2318.107,
+   "end": 2339.753,
+   "speaker": "Dan",
+   "text": "I think working with Kubernetes at at certain points, I'm certainly no expert, but I one of the things that's always, of course, great feeling is to sort of have that declarative workflow where I say I want I want this to be the the state and that sort of happens on the on the back end. Right?"
+  },
+  {
+   "start": 2339.753,
+   "end": 2358.528,
+   "speaker": "Dan",
+   "text": "I'm I'm wondering how you see that infrastructure side of things developing because now because the interface that we have as developers, infrastructure, DevOps people is a lot of times now in natural language, sort of declarative in its in its own sense."
+  },
+  {
+   "start": 2358.528,
+   "end": 2376.345,
+   "speaker": "Dan",
+   "text": "It seems like that Kubernetes control plane and, you know, maybe the the downstream things like the tool hive and and other things that would be declared that way would be very natural to, to to manage and configure, via via natural language."
+  },
+  {
+   "start": 2376.345,
+   "end": 2389.516,
+   "speaker": "Dan",
+   "text": "Is that is that something that yeah. Yeah. I I guess how do you see that developing and and how do you see that fitting into kind of this? Because these systems, like you say, maybe it's all of a sudden I have 600 agents or I have 900 agents."
+  },
+  {
+   "start": 2389.516,
+   "end": 2394.36,
+   "speaker": "Dan",
+   "text": "Everyone's on a different maturity path here and maybe some people are listening to this."
+  },
+  {
+   "start": 2394.36,
+   "end": 2406.015,
+   "speaker": "Dan",
+   "text": "They have one agent right now. But I think in the future, there is a future where they'll have many many agents running in their in their environment and that that can be very scary infrastructure wise as well."
+  },
+  {
+   "start": 2406.015,
+   "end": 2415.891,
+   "speaker": "Craig",
+   "text": "Yeah. I think, you know, one of the things that was beautiful about Kubernetes, you know, like it's and this is a testament to, you know, like Joe and Brendan and, you know, some of the earlier people that worked on it."
+  },
+  {
+   "start": 2415.891,
+   "end": 2425.135,
+   "speaker": "Craig",
+   "text": "And and then, you know, also a lot of the the sort of hardcore Google engineers that had been sweating the details on this the systems. But this idea of kind of reconciliation driven infrastructure. Right?"
+  },
+  {
+   "start": 2425.135,
+   "end": 2440.899,
+   "speaker": "Craig",
+   "text": "The idea where you basically can chew off something, describe how you want it to be, and then have a system that is, you know, solely responsible for making that true. Right? And so I think there's there's a lot of different directions we can go with this."
+  },
+  {
+   "start": 2440.899,
+   "end": 2449.52,
+   "speaker": "Craig",
+   "text": "You know, one is, you know, those reconcilers today are in principle, like, deterministic systems. I mean, no system's really deterministic."
+  },
+  {
+   "start": 2449.52,
+   "end": 2459.844,
+   "speaker": "Craig",
+   "text": "Anytime you you're you're dealing with the real world, entropy has a way of creeping in to anything that you're building. Right? Just by virtue of the fact that, you know, life is chaotic, that the world is chaotic."
+  },
+  {
+   "start": 2459.844,
+   "end": 2467.575,
+   "speaker": "Craig",
+   "text": "But now we're introducing there's the there's certainly the the the possibility that we can start to have stochastic systems driving reconciliation loops. Right?"
+  },
+  {
+   "start": 2467.575,
+   "end": 2477.063,
+   "speaker": "Craig",
+   "text": "And that's that's the direction we can get, you know, kinda start, like, leaning into, you know, where, you know, we can start to, you know, describe what we wanna have happen."
+  },
+  {
+   "start": 2477.063,
+   "end": 2486.12,
+   "speaker": "Craig",
+   "text": "And then when something goes out of conformance, invoke a stochastic system to reason about why it's out of conformance and then start driving it back into conformance."
+  },
+  {
+   "start": 2486.12,
+   "end": 2497.873,
+   "speaker": "Craig",
+   "text": "So I think one of the things that we will certainly see over the next little while is the ability to have self annealing, self healing, self optimizing systems. So you'll be able to describe what you wanna have happen."
+  },
+  {
+   "start": 2497.873,
+   "end": 2505.69,
+   "speaker": "Craig",
+   "text": "It'll basically generate the YAML and manifest, hand it off to Kubernetes, and then you'll just have very smart systems that are are watching it."
+  },
+  {
+   "start": 2505.69,
+   "end": 2515.965,
+   "speaker": "Craig",
+   "text": "And when something goes out of conformance, it can, you know, potentially pull in. You know? And, obviously, it'll try to reconcile it. And if it gets to a point where the reconciliation's not working, like, hey. This pause and crash, you back off."
+  },
+  {
+   "start": 2515.965,
+   "end": 2522.908,
+   "speaker": "Craig",
+   "text": "I'm at the at the boundaries of what a reconciler can currently do. That's when you will have the opportunity to start pulling in stochastic systems to drive it."
+  },
+  {
+   "start": 2522.908,
+   "end": 2532.05,
+   "speaker": "Craig",
+   "text": "I think that's gonna be a very interesting direction for us as, you know, as we, you know, just get even further out of the infrastructure. We just give it to the infrastructure and let the infrastructure run it."
+  },
+  {
+   "start": 2532.05,
+   "end": 2536.06,
+   "speaker": "Craig",
+   "text": "Now in terms of, like, what's necessary to run agents, I mean, there's a lot to unpack there."
+  },
+  {
+   "start": 2536.06,
+   "end": 2548.507,
+   "speaker": "Craig",
+   "text": "You know, I think that we will certainly see Kubernetes as patterns. I think we do need to start reasoning about, like, what is the packaging, you know, definition for an agent look like? How do we you know, maybe is it is it something as an OCI, you know, entity?"
+  },
+  {
+   "start": 2548.507,
+   "end": 2557.37,
+   "speaker": "Craig",
+   "text": "How do we make other systems available and, you know, like like, hey. I want this thing to be able to, you know, generate and run code as part of its behavior, but it needs to be isolated."
+  },
+  {
+   "start": 2557.69,
+   "end": 2570.293,
+   "speaker": "Craig",
+   "text": "And so I think there are gonna be a number of agent specific platform systems that have to be added that can then be, you know, fit into that control loop system and then described, you know, as as either tools or other, you know, abstractions to to agents that are running."
+  },
+  {
+   "start": 2570.293,
+   "end": 2583.999,
+   "speaker": "Craig",
+   "text": "And then I think that the the harder question, and this one I don't have an answer to, and I think if there's anyone on this podcast that knows the answer to this and and has a really strong theory around this is, you know, like, actually tracking agent behavior and then what a reconciliation loop"
+  },
+  {
+   "start": 2583.999,
+   "end": 2597.108,
+   "speaker": "Craig",
+   "text": "looks like when you want to start bonding agent behavior. You know, certainly, evals are pointing us in one direction, kind of human evaluated, you know, kind of human the loop style systems, you know, being able to signal and, you know, sample aggregate signal on on certain patterns."
+  },
+  {
+   "start": 2597.108,
+   "end": 2608.285,
+   "speaker": "Craig",
+   "text": "You know, having other, you know, sort of agents watching agents where you can start to, you know, have a a sort of a watching agent start to reason about the state of another system or behavior system. There's a lot that has to be done there."
+  },
+  {
+   "start": 2608.41,
+   "end": 2617.73,
+   "speaker": "Craig",
+   "text": "I don't know exactly what that pattern looks like yet. You know, we're certainly playing with ideas. You know, we've we've we've penciled out a few things. We've built a few things ourselves."
+  },
+  {
+   "start": 2617.73,
+   "end": 2629.245,
+   "speaker": "Craig",
+   "text": "But I think we we still are just learning as a community of of, you know, whether, you know, stochastic reconciliation, you know, outside of, you know, you know, performing remediative action is is, you know, like, what that looks like."
+  },
+  {
+   "start": 2629.245,
+   "end": 2633.885,
+   "speaker": "Craig",
+   "text": "And we haven't we haven't yet got there, and I think that's something that we're gonna have to think about as a as a community."
+  },
+  {
+   "start": 2633.885,
+   "end": 2649.842,
+   "speaker": "Dan",
+   "text": "Well, you you've already kind of started going the direction that that we we usually end up the show on with with a guest, which is kind of looking forward to to to what's next. You know, you mentioned some of those challenges that are yet to be yet to be addressed in the community."
+  },
+  {
+   "start": 2649.842,
+   "end": 2666.645,
+   "speaker": "Dan",
+   "text": "What are what are maybe just as we wrap up here, what are some of those things that you're excited about that are maybe coming within the ecosystem and you see developing that you think would be transformative or or things that maybe it is other things that you're kind of when you're laying in bed"
+  },
+  {
+   "start": 2666.645,
+   "end": 2671.72,
+   "speaker": "Dan",
+   "text": "at night, you're you're thinking about these problems. What what's at the top of your mind"
+  },
+  {
+   "start": 2671.72,
+   "end": 2672.6,
+   "speaker": "Craig",
+   "text": "kind Yeah. Of going into"
+  },
+  {
+   "start": 2673.96,
+   "end": 2680.365,
+   "speaker": "Dan",
+   "text": "What what's at the top of your mind going into into this next season of MCP and agents?"
+  },
+  {
+   "start": 2680.845,
+   "end": 2694.536,
+   "speaker": "Craig",
+   "text": "I I think the thing that I'm most excited about is, like, you know, as for developers, for knowledge workers, meaning, you know, what Claude has done, and, like, when you when you look at an individual like, I look at my team of Right? And like, I look at our performance."
+  },
+  {
+   "start": 2694.536,
+   "end": 2709.535,
+   "speaker": "Craig",
+   "text": "And, you know, we we are very deliberate about instrumenting our our our code, you know, like, we we have DevLake deployed, you know, all of the developers have, you know, hooks. We know exactly which agents they're using, how they're using. We can we can, you know, correlate the the the behavior."
+  },
+  {
+   "start": 2709.535,
+   "end": 2721.763,
+   "speaker": "Craig",
+   "text": "We we treat it as a performance it's almost like a performance sport. Like, my developers are not performance athletes, and they're, you know, they kind of wired up, and they're they're they're they're and and we can see what's driving productivity."
+  },
+  {
+   "start": 2721.763,
+   "end": 2727.754,
+   "speaker": "Craig",
+   "text": "And the thing that's driving the most dramatic productivity from our developers is what I think of as agentic concurrency."
+  },
+  {
+   "start": 2727.754,
+   "end": 2740.816,
+   "speaker": "Craig",
+   "text": "So being able to have a system that they set up where they'll have 15 different agents, each with a slightly different configuration recipe role performing a set of tasks with access to tools that are highly controlled so that they're basically running in YOLO mode."
+  },
+  {
+   "start": 2740.816,
+   "end": 2752.16,
+   "speaker": "Craig",
+   "text": "You know, it's it's sort of on on the path that kind of dark factory story, but there's still a a human operator, you know, spinning plates, like, you know, having somewhere between five and and fifteen agents concurrently running."
+  },
+  {
+   "start": 2752.96,
+   "end": 2760.785,
+   "speaker": "Craig",
+   "text": "And the productivity is dramatic. Right? Like, it's look. It's costing us a lot of money. We spend burning a lot of tokens, but it's more than making up for that in terms of productivity."
+  },
+  {
+   "start": 2760.785,
+   "end": 2773.357,
+   "speaker": "Craig",
+   "text": "I mean, I I I track our weekly productivity. This last week, our person our engineering team's throughput went up 60% in a week just because as the team is starting to get better at at sort of systematic, you know, concurrency, our ability to deal with community issues."
+  },
+  {
+   "start": 2773.357,
+   "end": 2782.53,
+   "speaker": "Craig",
+   "text": "You know, we're finally over the threshold where we're actually able to burn down issues faster than they're coming in. Like, everything is changing. What does that look like for knowledge workers?"
+  },
+  {
+   "start": 2782.53,
+   "end": 2793.93,
+   "speaker": "Craig",
+   "text": "And that's the thing that I'm most excited about. Because I'll tell you now, like, there are things that are the same, meaning, you know, we will get knowledge workers at that point where they're able to spin plates and imagine themselves as orchestrating a lot of things."
+  },
+  {
+   "start": 2793.93,
+   "end": 2801.055,
+   "speaker": "Craig",
+   "text": "But there's a lot of things that are different. The developer's desktop the the the desktop just cannot be the aggregation point. Their threshold for pain is a lot lower."
+  },
+  {
+   "start": 2801.055,
+   "end": 2809.62,
+   "speaker": "Craig",
+   "text": "They cannot be trusted to kinda build and run MCP servers. Right? That that has to be provided to them. They really need to be served by a platform team. But I think we can give people superpowers."
+  },
+  {
+   "start": 2809.62,
+   "end": 2823.398,
+   "speaker": "Craig",
+   "text": "I think, you know, the the the productivity gains we're seeing on the development side will translate to every other function. If we can just start to learn from what's really working well and, you know, you know, I I I love what Anthropics done. Like, it they really write letters from the future."
+  },
+  {
+   "start": 2823.398,
+   "end": 2831.535,
+   "speaker": "Craig",
+   "text": "And if you just sit down and bother to read them and then think about what this looks like through the lens of other domains, there's a lot to be there's a lot to be gained in."
+  },
+  {
+   "start": 2831.535,
+   "end": 2847.42,
+   "speaker": "Dan",
+   "text": "That's awesome. Well, I I appreciate you taking time today, and also thank you from from the community for the great work that you and the team are doing on on, Toolhive and and other things. And, we'll look forward to having you back on the show to to talk about it in the future. Thanks, Craig."
+  },
+  {
+   "start": 2847.42,
+   "end": 2848.705,
+   "speaker": "Craig",
+   "text": "Hey. Thanks for having me on."
+  },
+  {
+   "start": 2853.425,
+   "end": 2868.985,
+   "speaker": "Narrator",
+   "text": "Alright. That's our show for this week. If you haven't checked out our website, head to practicalai.fm, and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2868.985,
+   "end": 2873.79,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner, Prediction Guard, for providing operational support for the show."
+  },
+  {
+   "start": 2873.95,
+   "end": 2883.315,
+   "speaker": "Narrator",
+   "text": "Check them out at predictionguard.com. Also, thanks to BreakMaster Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

@@ -1,0 +1,1458 @@
+{
+ "filename": "9de9f8944cab82c0",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Finding Nemotron"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: In this episode, we sit down with Joey Conway to explore NVIDIA's open source AI, from the reasoning-focused Nemotron models built on top of Llama, to the blazing-fast Parakeet speech model. We chat about what makes open foundation models so valuable, how enterprises can"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "think about deploying multi-model strategies, and why reasoning is becoming the key differentiator in real-world AI applications. Featuring: Joey Conway – LinkedIn Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Links: Llama Nemotron Ultra NVIDIA Llama Nemotron Ultra Open Model Delivers"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Groundbreaking Reasoning Accuracy Independent analysis of AI Parakeet Model Parakeet Leaderboard Try the Llama-3.1-Nemotron-Ultra-253B-v1 model here and here"
+  },
+  {
+   "start": 4.0,
+   "end": 19.024,
+   "speaker": "Jerod",
+   "text": "Welcome to the Practical AI podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 19.024,
+   "end": 36.27,
+   "speaker": "Jerod",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 36.27,
+   "end": 37.55,
+   "speaker": "Jerod",
+   "text": "Now, onto the show."
+  },
+  {
+   "start": 48.875,
+   "end": 62.919,
+   "speaker": "Chris",
+   "text": "Welcome to another episode of the Practical AI Podcast. I am your host, Chris Benson, and today we have a wonderful guest from Nvidia. We've had some other guests along the way, as everyone knows."
+  },
+  {
+   "start": 62.919,
+   "end": 73.595,
+   "speaker": "Chris",
+   "text": "And today I would like to introduce Joey Conway, who is the Senior Director of Product Management for AI Models at NVIDIA. Welcome to the show, Joey."
+  },
+  {
+   "start": 73.595,
+   "end": 75.275,
+   "speaker": "Joey",
+   "text": "Yeah, thanks, Chris. Good to be here."
+  },
+  {
+   "start": 75.275,
+   "end": 83.23,
+   "speaker": "Chris",
+   "text": "I'm looking forward to it. I know we're gonna talk about a couple of recently announced models that you guys have have put out there."
+  },
+  {
+   "start": 83.23,
+   "end": 100.755,
+   "speaker": "Chris",
+   "text": "But before we do that, I always like to get a sense of kind of, like, you know, your own your own background, how you came to NVIDIA, and specifically, you know, this particular area of work. I'd love to know how you got into this and what that special sauce about what you do is for yourself."
+  },
+  {
+   "start": 100.915,
+   "end": 109.468,
+   "speaker": "Joey",
+   "text": "Yeah. I think from my background, I have done some software development in the past and also done some product management in the past."
+  },
+  {
+   "start": 109.468,
+   "end": 125.106,
+   "speaker": "Joey",
+   "text": "And I think in looking at opportunities, say maybe ten years back of exciting things in the future, one thing I was personally excited about was machine learning and AI. And I think looking at opportunities, NVIDIA, this is almost a decade back."
+  },
+  {
+   "start": 125.106,
+   "end": 131.425,
+   "speaker": "Joey",
+   "text": "NVIDIA was at great spot of they were involved in many things and things were just getting started."
+  },
+  {
+   "start": 131.505,
+   "end": 146.082,
+   "speaker": "Joey",
+   "text": "So I had a great opportunity to join NVIDIA. And then being here, the company works on all sorts of amazing technologies. I think one space that our team has focused on has been essentially the non vision workloads."
+  },
+  {
+   "start": 146.082,
+   "end": 158.016,
+   "speaker": "Joey",
+   "text": "And so we started many years back with things like BERT and NLP and maybe more simple types of language models that could do classification of intent and those types of things."
+  },
+  {
+   "start": 158.016,
+   "end": 176.39,
+   "speaker": "Joey",
+   "text": "I think we've been on the journey for a while and we've been excited that, there's been great research and breakthroughs the last, say, five years that I think have made, we'll we'll say, exponential improvements and brought it to a much more mainstream type of use case."
+  },
+  {
+   "start": 176.63,
+   "end": 189.989,
+   "speaker": "Joey",
+   "text": "And so I think the the background there on my side of being being familiar with software development and kinda comfortable with new technologies. And then the excitement of new opportunities and places to grow, NVIDIA has been very well positioned at that."
+  },
+  {
+   "start": 189.989,
+   "end": 203.609,
+   "speaker": "Joey",
+   "text": "So I think it's been kind of a few factors coming together at the same time. And if you had asked maybe five, six years ago when we first started on some of this journey, I probably wouldn't have guessed we'd be at such a great inflection point that we are now."
+  },
+  {
+   "start": 203.609,
+   "end": 208.88,
+   "speaker": "Joey",
+   "text": "But I think we're very excited to be here and there's a lot of fun stuff happening we can talk about."
+  },
+  {
+   "start": 209.415,
+   "end": 217.891,
+   "speaker": "Chris",
+   "text": "Gotcha. So I know today we're gonna dive into I'd like you to introduce to the audience the two models that were announced."
+  },
+  {
+   "start": 217.891,
+   "end": 237.944,
+   "speaker": "Chris",
+   "text": "But if you could frame them a little bit in kind of like the current landscape of of open foundation models and kind of where AI research is at this point, and why why NVIDIA is putting these models out at this time. What is it about them that's different from all the other stuff out there?"
+  },
+  {
+   "start": 237.944,
+   "end": 244.215,
+   "speaker": "Chris",
+   "text": "And why have you made some of the choices in terms of open versus closed, things like that?"
+  },
+  {
+   "start": 244.215,
+   "end": 247.255,
+   "speaker": "Chris",
+   "text": "So if you would tell us about these models."
+  },
+  {
+   "start": 247.6,
+   "end": 264.943,
+   "speaker": "Joey",
+   "text": "Yeah. And I'm happy to start with kind of the landscape or where the world is at, and I can give a little bit of context there too. So on the NVIDIA side, we've been working on publishing models and kinda open weight checkpoints and to some degree datasets for many years now."
+  },
+  {
+   "start": 264.943,
+   "end": 272.735,
+   "speaker": "Joey",
+   "text": "It's been quite a while, five, six, seven years, probably even longer. And we've trained many large language models as well."
+  },
+  {
+   "start": 272.735,
+   "end": 286.165,
+   "speaker": "Joey",
+   "text": "I think the first one I'm trying to remember the formal name. I think it was MegatronLM or Megatron NLG. There was a few variations of it, but that was probably four or five years ago. And we do it for kind of a few reasons."
+  },
+  {
+   "start": 286.165,
+   "end": 298.635,
+   "speaker": "Joey",
+   "text": "One is we want to understand how to take the best advantage of our infrastructure, So from compute and storage and networking, we also wanna prove out the software stack and make sure the software runs great."
+  },
+  {
+   "start": 298.955,
+   "end": 307.969,
+   "speaker": "Joey",
+   "text": "And so we do that ourselves. We learn a lot along the way and we can make improvements. And then we also do that because we want the community to benefit and learn."
+  },
+  {
+   "start": 307.969,
+   "end": 317.642,
+   "speaker": "Joey",
+   "text": "And so We publish all that software, those techniques, the papers, and we do that so everyone else has higher confidence and can start from a better beginning spot than we did."
+  },
+  {
+   "start": 317.642,
+   "end": 328.635,
+   "speaker": "Joey",
+   "text": "We've been doing that for many years in many different domains, so things like speech or transcription and large language models and even simpler ones of smaller language models like things like BERT."
+  },
+  {
+   "start": 328.635,
+   "end": 344.42,
+   "speaker": "Joey",
+   "text": "So we've been doing that for quite a while. I think in parallel, there's lots of companies in the space and they all have different business models and our goal is to support them. And so I think there's been a few big moments in kind of the language model space."
+  },
+  {
+   "start": 344.42,
+   "end": 357.685,
+   "speaker": "Joey",
+   "text": "I'd probably say BERT was a big one quite a few years back now. That was where we kind of had an inflection point where language models could do, essential classification tasks that previous to that we weren't able to do."
+  },
+  {
+   "start": 357.765,
+   "end": 371.942,
+   "speaker": "Joey",
+   "text": "And so being able to parse out language from people typing or or speaking and being able to help understand what they want, what they're looking for, what types of actions they're asking for, that was a great breakthrough moment. We're very happy with that."
+  },
+  {
+   "start": 371.942,
+   "end": 387.885,
+   "speaker": "Joey",
+   "text": "We've published lots of software to help support it and make sure it runs efficient on our infrastructure and people can benefit from it. I think probably another big moment for the world was ChatGPT. I think we were super excited to see all that happen, and OpenAI is a wonderful partner."
+  },
+  {
+   "start": 387.885,
+   "end": 400.576,
+   "speaker": "Joey",
+   "text": "And so when that happened, it was an inflection point where many people started to realize the capabilities of what was possible. And there was amazing research that went in behind that. And so that was kind of another big milestone that happened along the way."
+  },
+  {
+   "start": 400.576,
+   "end": 408.55,
+   "speaker": "Joey",
+   "text": "And so as each of these kind of occur, we're always asking how we can help. So how we can help more people take advantage of the technologies and benefit from them."
+  },
+  {
+   "start": 409.205,
+   "end": 416.819,
+   "speaker": "Joey",
+   "text": "And so as kind of that chat GBT moment happened, many companies were starting to ask how they can take advantage of these technologies."
+  },
+  {
+   "start": 416.819,
+   "end": 430.468,
+   "speaker": "Joey",
+   "text": "And as we spend time working in that space, we love to support our partners and we think it's great for companies to use them, we started finding that there were some scenarios that not every company could use some of the solutions out there."
+  },
+  {
+   "start": 430.468,
+   "end": 444.567,
+   "speaker": "Joey",
+   "text": "And so scenarios where, say, a company has proprietary intellectual property that they don't want to leave their premise, that they they need to keep on premise. There might be scenarios where they want control over the model, the model architecture."
+  },
+  {
+   "start": 444.567,
+   "end": 449.305,
+   "speaker": "Joey",
+   "text": "They want control over the data that goes into it as well as what they fine tune it."
+  },
+  {
+   "start": 450.08,
+   "end": 458.471,
+   "speaker": "Joey",
+   "text": "And so in those scenarios, there was a a lot of open source contributions a few years back. Many companies are training foundation models, we're really excited."
+  },
+  {
+   "start": 458.471,
+   "end": 466.809,
+   "speaker": "Joey",
+   "text": "And so we did our best to kind of support that both in the software we published to make sure it runs well and all of these partners can build the best models."
+  },
+  {
+   "start": 466.809,
+   "end": 481.65,
+   "speaker": "Joey",
+   "text": "We also do some of that ourselves too to make sure that we're not just publishing things for others, but we use it ourselves to make sure it runs well too. We're always trying to stretch the scale of things going forward, so we're always trying to push the limits of what's possible."
+  },
+  {
+   "start": 481.81,
+   "end": 495.031,
+   "speaker": "Joey",
+   "text": "And so in kind of that broader effort of pushing the limits, what we found is that there's opportunities for us to contribute that out. So say new infrastructure comes, we can sometimes be the first to show people how to do that."
+  },
+  {
+   "start": 495.031,
+   "end": 503.979,
+   "speaker": "Joey",
+   "text": "In terms of the large scale contributions we've been making over time, that's one of the incentives and reasons we have to keep participating in the space."
+  },
+  {
+   "start": 503.979,
+   "end": 521.242,
+   "speaker": "Joey",
+   "text": "And so going forward from the moments of, say, two years back when lots of companies and partners were publishing open models to where we are today, the biggest breakthrough we've seen happen was probably around January, February in terms of open weight models now supporting reasoning capabilities."
+  },
+  {
+   "start": 521.242,
+   "end": 536.945,
+   "speaker": "Joey",
+   "text": "And this came through DeepSeek as kind of one of the leaders in this space of being able to add reasoning capabilities, meaning we can take complex queries and we can now start to break them down and think through them and come up with answers that previously we couldn't."
+  },
+  {
+   "start": 537.29,
+   "end": 546.951,
+   "speaker": "Joey",
+   "text": "Previously, we often just had one question in and one answer back out, we had to be fast at it. And now with reasoning, the models can take some time and think about it."
+  },
+  {
+   "start": 546.951,
+   "end": 559.755,
+   "speaker": "Joey",
+   "text": "And so that's probably the next big milestone that we're really excited about seeing and one of the main reasons that we're publishing models at this kind of juncture in terms of wanting to help move that technology forward."
+  },
+  {
+   "start": 559.755,
+   "end": 578.502,
+   "speaker": "Chris",
+   "text": "I'm curious. That was a fantastic answer, by the way, and there was so much there that I'd like to dive into with you. I think a very first thing is is we're hearing about reasoning a lot now, you know, you know, from various organizations. Glad to hear it from you."
+  },
+  {
+   "start": 578.502,
+   "end": 586.255,
+   "speaker": "Chris",
+   "text": "But I think that it's one of those phrases that in the context of generative models, what does reasoning mean?"
+  },
+  {
+   "start": 586.495,
+   "end": 593.419,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit about what what is the word reasoning in this context from NVIDIA's standpoint?"
+  },
+  {
+   "start": 593.419,
+   "end": 609.985,
+   "speaker": "Chris",
+   "text": "And how does reasoning in that context differentiate from some of these really powerful models we're seeing from NVIDIA and other organizations that have come that have been able to do amazing things, but weren't necessarily classified as reasoning models?"
+  },
+  {
+   "start": 610.145,
+   "end": 623.44,
+   "speaker": "Joey",
+   "text": "Yeah. And I can give a few answers here. I think there is a little bit of varying in definitions among the community, but I think I'll try and share where I see the most consensus. So maybe I'll go back a few stages. So I think Sure."
+  },
+  {
+   "start": 623.28,
+   "end": 640.046,
+   "speaker": "Joey",
+   "text": "Say going back four or five years, when we had these models, we'll say like GPT type architectures that were autoregressive, meaning that they would go through a loop. And so they generate one word of a sentence and then they feed that back in, generate the next word and the next word."
+  },
+  {
+   "start": 640.046,
+   "end": 652.414,
+   "speaker": "Joey",
+   "text": "And this was kind of the technique they used to be able to generate paragraphs and kind of this long generative content that we hadn't seen before. And and this allowed them to write sentences, to write stories."
+  },
+  {
+   "start": 652.414,
+   "end": 658.98,
+   "speaker": "Joey",
+   "text": "And at that kind of original juncture, the challenge we had is it would just do, say, this next word prediction."
+  },
+  {
+   "start": 659.22,
+   "end": 666.332,
+   "speaker": "Joey",
+   "text": "We had struggles knowing how to control it, how to direct it, how to guide it, and how to keep those answers with a high accuracy."
+  },
+  {
+   "start": 666.332,
+   "end": 677.384,
+   "speaker": "Joey",
+   "text": "And so one of the great breakthroughs that OpenAI achieved with ChatGPT that the world got to experience was you could tell the model or give it better guidance and directions and it would adhere to it."
+  },
+  {
+   "start": 677.384,
+   "end": 688.6,
+   "speaker": "Joey",
+   "text": "And so everyone was very impressed and excited about some of these techniques like alignment and reinforcement learning. It was wonderful breakthrough. And I think we've all benefited from that technology."
+  },
+  {
+   "start": 688.76,
+   "end": 698.289,
+   "speaker": "Joey",
+   "text": "And that next stage then allowed us to take these models instead of just doing the next token, they now would actually stay on topic of what we asked. And so they could follow directions."
+  },
+  {
+   "start": 698.289,
+   "end": 711.946,
+   "speaker": "Joey",
+   "text": "If you said, now take your story and do it in a bullet point format or do an intro, a body, and a conclusion, it would now actually do that instead of just giving you the next word and giving a big paragraph. And so that was one of the big breakthroughs along the way."
+  },
+  {
+   "start": 711.946,
+   "end": 721.73,
+   "speaker": "Joey",
+   "text": "As of this year, the big breakthrough with reasoning, the way we think about this is that there's kind of these sets of questions or challenges that models have been able to solve up to today."
+  },
+  {
+   "start": 722.425,
+   "end": 733.02,
+   "speaker": "Joey",
+   "text": "What we see with reasoning is there's a whole another set of questions and challenges that we couldn't previously solve. And kind of the rationale behind it, and then I'll go into some examples."
+  },
+  {
+   "start": 733.02,
+   "end": 746.292,
+   "speaker": "Joey",
+   "text": "Previously, we usually when we would kind of interact with a model, we would either give it like a prompt, so you give it a question, or you could give it a few examples in the prompt and then a question. You could say like, I want to do math."
+  },
+  {
+   "start": 746.292,
+   "end": 750.06,
+   "speaker": "Joey",
+   "text": "Here's some examples of how math works and now here's a math problem."
+  },
+  {
+   "start": 751.165,
+   "end": 761.054,
+   "speaker": "Joey",
+   "text": "And the models were pretty good at that. What we've seen though is that the more complex the questions are, the more difficult it was for the model to solve it in the first pass."
+  },
+  {
+   "start": 761.054,
+   "end": 769.721,
+   "speaker": "Joey",
+   "text": "And so often people would just give it these complex queries, say like a word problem, the classic of two trains coming at each other with different speeds."
+  },
+  {
+   "start": 769.721,
+   "end": 778.61,
+   "speaker": "Joey",
+   "text": "And the reasoning you have to walk through of the first train is at this speed, the second train is at that speed, what is their directions, what is their rate?"
+  },
+  {
+   "start": 778.61,
+   "end": 787.055,
+   "speaker": "Joey",
+   "text": "The ability to then walk through and ask four or five sub questions that are needed to answer that question, the models weren't very good at doing that."
+  },
+  {
+   "start": 787.055,
+   "end": 799.166,
+   "speaker": "Joey",
+   "text": "And often what we would have to do is we would have to manually ourselves or try and use another model to break down the question into sub questions and then try and find ways to answer each of those sub questions with different models."
+  },
+  {
+   "start": 799.166,
+   "end": 803.682,
+   "speaker": "Joey",
+   "text": "And there was just a lot of manual stitching and kind of ad hoc work that had to happen."
+  },
+  {
+   "start": 803.682,
+   "end": 815.074,
+   "speaker": "Joey",
+   "text": "And with reasoning, what has now the big breakthrough is we're now able to train the models at kind of training time around the skill of we show them here's a question and then here are the different ways to break it down."
+  },
+  {
+   "start": 815.074,
+   "end": 829.34,
+   "speaker": "Joey",
+   "text": "These are sometimes called things like reasoning traces, where we show there are multiple ways to solve it, but we give all those examples in there and then we give the answer. Previously, was very much focused on here's the question, here's the answer, and that's how we teach."
+  },
+  {
+   "start": 829.98,
+   "end": 842.394,
+   "speaker": "Joey",
+   "text": "But it kind of makes sense if you think about how people learn. When you're doing math problems, it's always good to get the right answer, but sometimes it's even better just to understand how to solve it as opposed to the right answer."
+  },
+  {
+   "start": 842.394,
+   "end": 856.28,
+   "speaker": "Joey",
+   "text": "And so that's been the big breakthrough with reasoning is we now can teach the models, here's a way to think through complex problems and be able to not just give the right answer, but give all the supporting thought and process you use to reach that right answer."
+  },
+  {
+   "start": 856.28,
+   "end": 865.275,
+   "speaker": "Joey",
+   "text": "And that applies to like scientific domains, say biology, chemistry, physics, applies to math, applies to software development. It should apply to the majority of domains."
+  },
+  {
+   "start": 865.595,
+   "end": 871.294,
+   "speaker": "Joey",
+   "text": "And it's kind of the next tier of challenging problems that we haven't been able to solve very well."
+  },
+  {
+   "start": 871.294,
+   "end": 884.46,
+   "speaker": "Joey",
+   "text": "And in the open space, these are a big breakthrough in terms of both the data and the techniques of how to teach the model as well as just the model capabilities themselves and the final checkpoint that people can download and use."
+  },
+  {
+   "start": 885.34,
+   "end": 903.162,
+   "speaker": "Chris",
+   "text": "So that was pretty fascinating from my standpoint to kinda hear that laid out. I think that's the best explanation I've ever heard in terms of of what reasoning is in this modern context. Could you kind of dive in a little bit to introducing the actual models themselves?"
+  },
+  {
+   "start": 903.162,
+   "end": 921.115,
+   "speaker": "Chris",
+   "text": "And for each of them, kind of describe how they fit into the ecosystem, what they're trying to solve. I know at least one is a reasoning model, and kind of talk about, you know, why them versus some of the others that they are within their kind of subgenres ecosystem wise."
+  },
+  {
+   "start": 921.275,
+   "end": 923.675,
+   "speaker": "Chris",
+   "text": "Could you go ahead and introduce the models themselves?"
+  },
+  {
+   "start": 923.915,
+   "end": 939.215,
+   "speaker": "Joey",
+   "text": "Yeah. In terms of what we've worked on at NVIDIA and kind of where we wanted to contribute, there's a great, thriving community of open weight models. And there's many great partners out there, from China to The US to Europe. I I think we're in other parts of Asia."
+  },
+  {
+   "start": 939.215,
+   "end": 942.16,
+   "speaker": "Joey",
+   "text": "We're very excited to see these ecosystems growing."
+  },
+  {
+   "start": 942.775,
+   "end": 954.4,
+   "speaker": "Joey",
+   "text": "And where we wanted to focus at NVIDIA were on some of the harder problems that we knew it would be difficult for people to solve for and do it in such a way that we could benefit all of the community."
+  },
+  {
+   "start": 954.4,
+   "end": 971.75,
+   "speaker": "Joey",
+   "text": "And so in in kind of this path of seeing the growing capabilities of open weight models, we tried to think through what all the techniques and skills could be to create even better reasoning models. And so what our focus was is we wanted to be able to take the best of what's open and make it better."
+  },
+  {
+   "start": 971.75,
+   "end": 980.252,
+   "speaker": "Joey",
+   "text": "And so one of the themes you'll see as we go forward is we're constantly evaluating what's the best in the open community and how do we improve it."
+  },
+  {
+   "start": 980.252,
+   "end": 995.0,
+   "speaker": "Joey",
+   "text": "And so kinda leading up to how we, decided to publish these models, I'll share maybe high level some of the key techniques that went into thinking about where we could contribute, and then I'll explain the models that we published and and why we did that."
+  },
+  {
+   "start": 995.0,
+   "end": 995.96,
+   "speaker": "Chris",
+   "text": "That'd be perfect."
+  },
+  {
+   "start": 996.36,
+   "end": 997.037,
+   "speaker": "Joey",
+   "text": "Yeah. Great."
+  },
+  {
+   "start": 997.037,
+   "end": 1013.847,
+   "speaker": "Joey",
+   "text": "So in thinking through what's out there in the community, what we realized is that while there are some great open weight models, often the datasets aren't necessarily all open and the tooling isn't necessarily all there and the techniques aren't necessarily as transparent or published so everyone"
+  },
+  {
+   "start": 1013.847,
+   "end": 1022.309,
+   "speaker": "Joey",
+   "text": "can reproduce them. And so in kind of thinking through these challenges, we took kind of the life cycle of a model, of life cycle of creating a model."
+  },
+  {
+   "start": 1022.309,
+   "end": 1032.745,
+   "speaker": "Joey",
+   "text": "Say you start from some data, you start from some architecture, and then at the end you produce a checkpoint that people can go deploy and use and gain value from in a business setting."
+  },
+  {
+   "start": 1032.905,
+   "end": 1050.069,
+   "speaker": "Joey",
+   "text": "And so kind of walking along that journey, we saw things on the pre training side where it's usually a large set of unlabeled data where we're teaching the model just kind of general knowledge and skills of the world and languages and content, on that side, there's not as much open data there and"
+  },
+  {
+   "start": 1050.069,
+   "end": 1057.467,
+   "speaker": "Joey",
+   "text": "the techniques of how to do that aren't necessarily as public or as published as we'd like. That was one place we thought about."
+  },
+  {
+   "start": 1057.467,
+   "end": 1073.764,
+   "speaker": "Joey",
+   "text": "The kind of next stage we thought about was once this base model that has some set of knowledge of the world and capabilities, often people then take it and fine tune it or make it kind of an expert of how to either interact with people or how to solve a certain domain of problems."
+  },
+  {
+   "start": 1073.764,
+   "end": 1078.85,
+   "speaker": "Joey",
+   "text": "And so we wanted to focus heavily on what we felt was important to enterprise companies."
+  },
+  {
+   "start": 1078.85,
+   "end": 1096.072,
+   "speaker": "Joey",
+   "text": "And so some of the skills that we decided would be really helpful for the community and for enterprise companies, which is kind of our focus in this place is on enterprise adoption and growth, were things like being able to work through scientific question answer problems, things like math, things"
+  },
+  {
+   "start": 1096.072,
+   "end": 1101.505,
+   "speaker": "Joey",
+   "text": "like coding, things like tool calling or instruction following, and then being conversational."
+  },
+  {
+   "start": 1101.92,
+   "end": 1118.02,
+   "speaker": "Joey",
+   "text": "Those are some of the key places that we felt that enterprises would benefit the most from. And kind of the flip side of those challenges are in the enterprise setting, they're very much looking forward to having the most correct answer. They wanna avoid hallucinations or incorrect answers."
+  },
+  {
+   "start": 1118.02,
+   "end": 1125.655,
+   "speaker": "Joey",
+   "text": "They want the models to follow directions. If if I'm asking for three bullets, I I want it in three bullets, not five and not a paragraph."
+  },
+  {
+   "start": 1125.975,
+   "end": 1141.663,
+   "speaker": "Joey",
+   "text": "And then also on the scientific question answer side, there's a whole domain of companies who are working from things like say drug discovery or other kind of domains that are quite technical where they have complex problems that they can benefit from the reasoning capabilities of the model, being"
+  },
+  {
+   "start": 1141.663,
+   "end": 1155.456,
+   "speaker": "Joey",
+   "text": "able to think through and and have more time to run these kind of inference calls and reflect and progress through complex challenges. So those are kind of the on the accuracy side of the capabilities and skills we wanted to make more available to the community."
+  },
+  {
+   "start": 1155.456,
+   "end": 1168.09,
+   "speaker": "Joey",
+   "text": "And then on the infrastructure side, we knew that these models are super capable. And with reasoning, another challenge we introduced is it requires more compute and more iteration. So every time a token is generated, it takes some compute."
+  },
+  {
+   "start": 1168.415,
+   "end": 1182.297,
+   "speaker": "Joey",
+   "text": "And when you think, it generates more tokens. And so the challenge here is that the more the model thinks, the more compute and potentially more expense there is. But the upside and breakthrough is we can now answer more difficult problems we couldn't before."
+  },
+  {
+   "start": 1182.297,
+   "end": 1195.589,
+   "speaker": "Joey",
+   "text": "And so we wanted to think through how to optimize the model to be more efficient on the compute side so that as we spend more time reasoning, we don't actually grow all the expense for the end customer when they want to solve more complex problems."
+  },
+  {
+   "start": 1195.589,
+   "end": 1199.555,
+   "speaker": "Joey",
+   "text": "And so those were kind of the key challenge sets we were thinking through."
+  },
+  {
+   "start": 1199.875,
+   "end": 1217.286,
+   "speaker": "Joey",
+   "text": "And so as we went on this journey with the Nemotron family of models, what we published and what we started publishing back in March and kind of celebrating the beginning of this venture is what we're calling Lama Nemotron, meaning that we started from a base LAMA model and then we use the best of"
+  },
+  {
+   "start": 1217.286,
+   "end": 1231.658,
+   "speaker": "Joey",
+   "text": "the open models and datasets in the community. So we pull data from many of the public models, things like Mistral, things like our own Neumotron, as well as things like DeepSeq and Quen, where there's amazing breakthroughs in the open community."
+  },
+  {
+   "start": 1231.658,
+   "end": 1243.168,
+   "speaker": "Joey",
+   "text": "And we use those to gather the best data and the best knowledge and then took some of the state of the art training techniques in our software stack that's open and available called Nemo Framework."
+  },
+  {
+   "start": 1243.168,
+   "end": 1258.125,
+   "speaker": "Joey",
+   "text": "And we're able to take the LAMA models and improve their capabilities and skills for reasoning and be able to publish and win many of the leaderboards in those domains. And along that way, some of the other work we did was shrinking the model architecture."
+  },
+  {
+   "start": 1258.205,
+   "end": 1274.219,
+   "speaker": "Joey",
+   "text": "So what we call kind of neural architecture search and being able to take what LAMA did as an amazing and quite common and popular transformer architecture. There were ways that we were able to essentially shrink that model architecture while keeping the accuracy the same."
+  },
+  {
+   "start": 1274.219,
+   "end": 1285.365,
+   "speaker": "Joey",
+   "text": "And that allowed us to reduce the cost and the compute footprint a bit as well too. So at the same time, we introduced reasoning and make the model more capable. It also slows it down a bit."
+  },
+  {
+   "start": 1285.365,
+   "end": 1302.717,
+   "speaker": "Joey",
+   "text": "And so we were able to shrink the model architecture to try and keep that speed as quick as we could. And at the end, then we published kind of a family of three models. We have what we call a nano being generally a quite small model that would fit on, maybe a smaller data center GPU."
+  },
+  {
+   "start": 1302.717,
+   "end": 1314.955,
+   "speaker": "Joey",
+   "text": "And then we have the super, which fits in the middle, and that fits on one more common large scale data center GPU, like, say, an h 100 or an a 100. And then we have the Ultra, the third of the family."
+  },
+  {
+   "start": 1315.115,
+   "end": 1326.668,
+   "speaker": "Joey",
+   "text": "The Ultra fits within one node. So eight of the H100s or eight of the A100 GPUs. And the Ultra is often the model that shows the best capabilities, the state of the art accuracy."
+  },
+  {
+   "start": 1326.668,
+   "end": 1342.83,
+   "speaker": "Joey",
+   "text": "And then the nano and the super are often where we see most people begin and start and put into production and build and fine tune on top of. And so as we publish these three models in this family, we also publish the data we use to post train them."
+  },
+  {
+   "start": 1343.285,
+   "end": 1353.212,
+   "speaker": "Joey",
+   "text": "All of that data we made open source and available that includes all the math and the scientific question answers, the chat, the instruction following, reasoning and non reasoning."
+  },
+  {
+   "start": 1353.212,
+   "end": 1367.992,
+   "speaker": "Joey",
+   "text": "One clever thing we wanted to set out to do here was prior the models that were open were either reasoning or non reasoning and they were separate models. And we could kind of empathize with enterprises that deploying two models is twice as much work as deploying one."
+  },
+  {
+   "start": 1367.992,
+   "end": 1376.265,
+   "speaker": "Joey",
+   "text": "And so one thing we did when we first published these was put them into one model. And so that way you can ask the model, can you reason through this?"
+  },
+  {
+   "start": 1376.265,
+   "end": 1387.861,
+   "speaker": "Joey",
+   "text": "This is more complicated. I'm willing to spend the time and wait and invest in the answer. Or this is a super simple answer like what's two plus two? You don't need to reason, just give me the answer and don't spend the compute on it."
+  },
+  {
+   "start": 1387.861,
+   "end": 1392.47,
+   "speaker": "Joey",
+   "text": "And so we published the datasets to support that capability as well as the model checkpoints."
+  },
+  {
+   "start": 1392.47,
+   "end": 1409.515,
+   "speaker": "Joey",
+   "text": "And then some of the software we used inside NeMO framework, things like NeMO RL, there's training techniques inside there we also published as well too. So all of this made this family of models and data and tools that we published under the umbrella we're calling NVIDIA Nemotron."
+  },
+  {
+   "start": 1409.515,
+   "end": 1427.281,
+   "speaker": "Chris",
+   "text": "Gotcha. And just for reference, we often to give people a sense of size and what GPUs, we'll talk about input parameters. Could you assign for each of the three versions the input parameters in terms of how many to are we talking like an 8,000,000,000 for nano or something like that?"
+  },
+  {
+   "start": 1427.281,
+   "end": 1428.97,
+   "speaker": "Chris",
+   "text": "I'll let you run with that."
+  },
+  {
+   "start": 1428.97,
+   "end": 1439.312,
+   "speaker": "Joey",
+   "text": "Yeah. And I'll I'll tell you where we're at today and a little bit about where we see things going. So where we're at today is for the nano, it's an 8,000,000,000 model."
+  },
+  {
+   "start": 1439.312,
+   "end": 1457.61,
+   "speaker": "Joey",
+   "text": "We we do have a smaller 4,000,000,000 variant we just published, but we're likely expect to stay at the 8,000,000,000 parameter size when it's a dense model architecture. And kind of the the rationale there is we're targeting, say, like a 24 gigabyte NVIDIA GPU kind of roughly memory capacity wise."
+  },
+  {
+   "start": 1458.125,
+   "end": 1476.77,
+   "speaker": "Joey",
+   "text": "And in that size range, we wanna maximize the accuracy capabilities. And so likely around 8,000,000,000 dense is probably where we're gonna stay there. Yep. On the super side, we're targeting one more common and larger data center GPUs. So like the h 100 with 80 gigs capacity or a 180 gig."
+  },
+  {
+   "start": 1476.85,
+   "end": 1494.425,
+   "speaker": "Joey",
+   "text": "And so in that space, we expect probably around 50,000,000,000 parameters of a dense model will be the best fit, and we published a 49. So we'll likely stay in that in that ballpark going forward. On the ultra side, what we published and these are all, I should mention, they're variants of LAMA."
+  },
+  {
+   "start": 1494.425,
+   "end": 1502.5,
+   "speaker": "Joey",
+   "text": "So, like, the nano is a eight b. We distilled down to a four b, but we realized, kind of the capabilities of reasoning at a small scale."
+  },
+  {
+   "start": 1502.5,
+   "end": 1515.622,
+   "speaker": "Joey",
+   "text": "There are some challenges there, and so the eight b does do quite well. On the super side, we started from the LAMA 70 b, which was a great size, but we wanted it to fit in one GPU, and so we distilled that down to the 49 b."
+  },
+  {
+   "start": 1515.622,
+   "end": 1532.609,
+   "speaker": "Joey",
+   "text": "And on the ultra side, we started from LAMA's four zero five b from last summer, which running at, say, FP eight precision does roughly fit within one node. But our goal was to see if we could shrink it and maintain the accuracy because one node is still quite a large deployment footprint."
+  },
+  {
+   "start": 1532.609,
+   "end": 1537.53,
+   "speaker": "Joey",
+   "text": "And so with our ULTRA, we have two fifty three billion parameters on the dense side."
+  },
+  {
+   "start": 1537.725,
+   "end": 1553.773,
+   "speaker": "Joey",
+   "text": "And so that fits in roughly four, so about half a node. And so we're excited about those breakthroughs because it does kinda relate to the cost that it takes to run the model, and we're achieving the same, if not better, accuracy, from what we built on."
+  },
+  {
+   "start": 1553.773,
+   "end": 1558.15,
+   "speaker": "Joey",
+   "text": "I think going forward, there'll likely be some changes in this space."
+  },
+  {
+   "start": 1558.15,
+   "end": 1574.007,
+   "speaker": "Joey",
+   "text": "I think there's work that NVIDIA's published on the research side recently around hybrid dense architectures where there's some techniques around, say, SSMs or say, Mamba style architecture where we can make the output generation much more efficient."
+  },
+  {
+   "start": 1574.007,
+   "end": 1584.6,
+   "speaker": "Joey",
+   "text": "And we expect that with reasoning, the longer generations of reasoning traces and the ability to think, that output generation will continue to be more of a challenge."
+  },
+  {
+   "start": 1584.84,
+   "end": 1597.484,
+   "speaker": "Joey",
+   "text": "And so I think we'll likely expect to see on our side say a 10 to 15% throughput speed up on the output generation going forward in kind of newer iterations of this using some of the latest research."
+  },
+  {
+   "start": 1597.484,
+   "end": 1616.354,
+   "speaker": "Joey",
+   "text": "And then the other big exciting thing we're looking forward to is on the mixture of expert side, we expect that at the very large scale, so likely around, say, the ultra size range where we've seen a lot of the community, say, Lama four is there and the DeepSeq and Quinn, they all have mixture of"
+  },
+  {
+   "start": 1616.354,
+   "end": 1622.009,
+   "speaker": "Joey",
+   "text": "experts, especially at the large scale. We expect that will be a new trend going forward."
+  },
+  {
+   "start": 1622.009,
+   "end": 1635.86,
+   "speaker": "Joey",
+   "text": "And we think we'll probably also be participating in that space too of at the very large scale, mixture of experts allow us to get great accuracy, also allow us to be more inference efficient, at that larger scale too."
+  },
+  {
+   "start": 1635.86,
+   "end": 1653.435,
+   "speaker": "Chris",
+   "text": "I'm curious, as as you've talked about kind of building off of that LAMA 3.1 base as you go, are you aware like, are you and the meta teams that produce the LAMA kind of are you targeting the same types of features going forward and performance metrics?"
+  },
+  {
+   "start": 1653.435,
+   "end": 1664.55,
+   "speaker": "Chris",
+   "text": "Because there's so many different places to allocate, you know, the effort. Are you very much in alignment, or do you find yourselves deviating a bit from Meta?"
+  },
+  {
+   "start": 1664.55,
+   "end": 1678.235,
+   "speaker": "Chris",
+   "text": "You know, as as two large corporations that are partners and working together and both producing, you know, the the same line of open source things, at least at at a base level? How does that work?"
+  },
+  {
+   "start": 1678.315,
+   "end": 1689.755,
+   "speaker": "Chris",
+   "text": "And and do you is there any collaboration with Meta, or do you guys each just kinda say, I'm gonna go do my own thing and build off? Because, you know, they had they had built the best base so far for what you guys wanted to build off of next."
+  },
+  {
+   "start": 1690.24,
+   "end": 1704.755,
+   "speaker": "Joey",
+   "text": "Yeah. Meta is a great partner. And so we do work really closely with them in lots of different ways. And so we've been very excited about all the llama work and they did have a conference llama con, probably a month and a half ago now. And we're very supportive."
+  },
+  {
+   "start": 1704.755,
+   "end": 1718.192,
+   "speaker": "Joey",
+   "text": "I think in their keynote there, you'll see there is a slide there on Lama Nemotron kind of celebrating some of the collaboration and achievements. And so I think there's definitely overlap and those are the places where we try and collaborate as much as we can."
+  },
+  {
+   "start": 1718.192,
+   "end": 1732.864,
+   "speaker": "Joey",
+   "text": "And I think that they're also very focused on some of these challenges like reasoning and some of these enterprise use cases. And so we're always excited to see the next iteration of LAMA because it gives us an even better starting point for us to think about where else to contribute."
+  },
+  {
+   "start": 1732.864,
+   "end": 1737.085,
+   "speaker": "Joey",
+   "text": "So I think going forward, I expect that will continue to be a great collaboration."
+  },
+  {
+   "start": 1737.485,
+   "end": 1747.723,
+   "speaker": "Joey",
+   "text": "I think we're always excited for the next versions of their models to come out and we celebrate them both in our software stack, making sure they run efficiently and we can help enterprises deploy them directly."
+  },
+  {
+   "start": 1747.723,
+   "end": 1761.308,
+   "speaker": "Joey",
+   "text": "And then we try on the Nementron side to see what else we can contribute from the rest of the community and some techniques and what kind of breakthroughs we can make. So I think some places where we might see differences going forward could be perhaps in the model architectures."
+  },
+  {
+   "start": 1761.308,
+   "end": 1769.605,
+   "speaker": "Joey",
+   "text": "I think those could be places where there's different research breakthroughs that come at different points in time. And so I think there might be timing differences there."
+  },
+  {
+   "start": 1769.845,
+   "end": 1785.281,
+   "speaker": "Joey",
+   "text": "In terms of, I think, like accuracy or capabilities, generally speaking, we're looking at very similar type of achievements. And so I think that will feel more like an incremental growth, say every few months. And so I think that'll be a place that we publish all the data."
+  },
+  {
+   "start": 1785.281,
+   "end": 1792.235,
+   "speaker": "Joey",
+   "text": "So we make it in such a way that everyone can benefit from. And so I expect going forward, we should see more achievements."
+  },
+  {
+   "start": 1792.795,
+   "end": 1804.514,
+   "speaker": "Joey",
+   "text": "Beyond LAMA, think part of our effort and we did have a conference last week in Europe, in Paris, and there we announced partnerships with a handful of model builders over in Europe, a little bit over 10."
+  },
+  {
+   "start": 1804.514,
+   "end": 1812.9,
+   "speaker": "Joey",
+   "text": "And so our goal over there is also to try and enable a similar ecosystem where there's many different languages and culture and history in Europe."
+  },
+  {
+   "start": 1812.9,
+   "end": 1830.076,
+   "speaker": "Joey",
+   "text": "And so what we'd like to be able to see happen and what our partners over there are super excited to be able to invest and do is take some of these models and these techniques and datasets and say, bring reasoning to Polish or to different languages in the regions there where some of these are more"
+  },
+  {
+   "start": 1830.076,
+   "end": 1835.993,
+   "speaker": "Joey",
+   "text": "nuanced and complicated. They have the history and the culture, and we have kind of the general skills."
+  },
+  {
+   "start": 1835.993,
+   "end": 1851.675,
+   "speaker": "Joey",
+   "text": "And so I think going forward, we expect to see a lot more of that out in the community where people in certain countries, certain languages and cultures can benefit from a lot of the breakthroughs that happen in English first in such a way that they can bring those skills."
+  },
+  {
+   "start": 1851.915,
+   "end": 1860.081,
+   "speaker": "Joey",
+   "text": "There are some things generally transferable like math, generally speaking, is pretty consistent across languages. Software development is another one of those."
+  },
+  {
+   "start": 1860.081,
+   "end": 1869.574,
+   "speaker": "Joey",
+   "text": "We're pretty optimistic that the work that's happened in English and the datasets we publish should be able to help, say, bootstrap, so to say, other languages and get them up and going."
+  },
+  {
+   "start": 1869.574,
+   "end": 1881.414,
+   "speaker": "Joey",
+   "text": "Each of those countries and domains have points that they can celebrate and places that they can adopt and different challenges or obstacles, say scientific question answer in Polish that they're trying to work through, for example."
+  },
+  {
+   "start": 1881.414,
+   "end": 1886.365,
+   "speaker": "Joey",
+   "text": "So I think that'll be the other place we expect to see a bunch of growth and we're excited about."
+  },
+  {
+   "start": 1886.92,
+   "end": 1892.506,
+   "speaker": "Chris",
+   "text": "Alright. So, Joey, that was that was a great introduction to the models and laying them out."
+  },
+  {
+   "start": 1892.506,
+   "end": 1906.776,
+   "speaker": "Chris",
+   "text": "And to build on that a little bit as we as we get kind of get a little bit more in-depth on them at this point, I think it is often cast in the industry as as and maybe depending on the organization, maybe it is, you know, competition."
+  },
+  {
+   "start": 1906.776,
+   "end": 1913.638,
+   "speaker": "Chris",
+   "text": "But there's also, you know, as you've laid out very well, a clear sense of partnership across organizations here."
+  },
+  {
+   "start": 1913.638,
+   "end": 1928.15,
+   "speaker": "Chris",
+   "text": "So if you're someone listening to this right now, and you've and you've you're you're very interested in NeMatron, and maybe you already have Llama 3.1 deployed in your organization, how should people and you may have the proprietary ones."
+  },
+  {
+   "start": 1928.15,
+   "end": 1945.807,
+   "speaker": "Chris",
+   "text": "May have, you know, from Gemini or ChatGPT or whatever deployed as well. How, with the model that you have produced here, how should people think about that in the sense of like, is, you know, there is obviously progress keeps being made and models build on each other."
+  },
+  {
+   "start": 1945.807,
+   "end": 1962.545,
+   "speaker": "Chris",
+   "text": "And so I think everyone's quite used to the fact that you're iterating on the models that are in your deployment in your organization. But now, you know, as you are looking at Neutron, you may have the LAMA model. Where should they be thinking about LAMA?"
+  },
+  {
+   "start": 1962.625,
+   "end": 1975.4,
+   "speaker": "Chris",
+   "text": "Where should they be thinking about Neutron? Where might they think about other things? How do you fit into someone's business today when they have all these different proprietary and open options available? What kind of guidance would you give on that?"
+  },
+  {
+   "start": 1975.48,
+   "end": 1987.663,
+   "speaker": "Joey",
+   "text": "Yeah. I'll give two answers. I think one, I'll talk about generally how we think of just evaluating models and understanding capabilities. Then second, I'll answer specifically for Neutron."
+  },
+  {
+   "start": 1987.663,
+   "end": 1995.785,
+   "speaker": "Joey",
+   "text": "I think generally the mental model we encourage people to have is think about models as say something like a digital employee."
+  },
+  {
+   "start": 1996.06,
+   "end": 2012.045,
+   "speaker": "Joey",
+   "text": "Like there's a set of skills and capabilities that they were taught, that they were trained on and things that they're really good at. And so those could be from say OpenAI or Gemini or Claude. There's amazing models out there. They could be from LAMA, they could be from Mistral, Quen, DeepSeek."
+  },
+  {
+   "start": 2012.045,
+   "end": 2013.935,
+   "speaker": "Joey",
+   "text": "There's a whole variety of options."
+  },
+  {
+   "start": 2014.095,
+   "end": 2028.334,
+   "speaker": "Joey",
+   "text": "And I think the way we think about it internally and where we encourage our customers to think about it is all these models were trained on different datasets, different sets of skills. There are things that their publishers are proud of and excited about."
+  },
+  {
+   "start": 2028.334,
+   "end": 2037.678,
+   "speaker": "Joey",
+   "text": "And the main challenge often is for companies to understand where these models are great and then match them up with where their internal opportunities are to use them."
+  },
+  {
+   "start": 2037.678,
+   "end": 2048.803,
+   "speaker": "Joey",
+   "text": "I think that's kind of the bigger exercise that knowing these iterations will keep happening, we really want enterprises to get comfortable with kind of this discovery and opportunity fitting process."
+  },
+  {
+   "start": 2048.803,
+   "end": 2061.54,
+   "speaker": "Joey",
+   "text": "So to do that, we have software called Nemo Microservices we've been publishing where there's some evaluation techniques and tools in there and some ways for enterprises to take internal data and create evaluation sets out of it."
+  },
+  {
+   "start": 2061.54,
+   "end": 2073.957,
+   "speaker": "Joey",
+   "text": "And so I think that's a great place that we hope to see more people be able to invest in because just like you interview an employee, you're looking for a set of skills and capabilities. You should be able to interview models."
+  },
+  {
+   "start": 2073.957,
+   "end": 2088.296,
+   "speaker": "Joey",
+   "text": "And so we're hoping that's something that, people will become more and more comfortable with over time. And then the the second piece there to talk about NeMotron, the places that we're really excited about NeMotron are gonna be around enterprise agentic tasks."
+  },
+  {
+   "start": 2088.296,
+   "end": 2104.559,
+   "speaker": "Joey",
+   "text": "And so if there are scenarios where you're trying to look at things like complex tool calling or there are scenarios where you have more complex queries that will benefit from the ability to reason through, meaning you have a query that might require answering from different data sources or from"
+  },
+  {
+   "start": 2104.559,
+   "end": 2108.075,
+   "speaker": "Joey",
+   "text": "using say like a calculator plus a search plus a data retrieval."
+  },
+  {
+   "start": 2108.51,
+   "end": 2120.17,
+   "speaker": "Joey",
+   "text": "In those more complex scenarios, I think we're very excited that Neutron should be one of the best models to work out there. The other things we would encourage people to think through are where you're going to deploy it."
+  },
+  {
+   "start": 2120.17,
+   "end": 2135.893,
+   "speaker": "Joey",
+   "text": "If you have constraints around the data or constraints around your compute, maybe it has to be on premise or it has to be in a certain geographic region, or if there's regulatory constraints, I think the Nemotron family of models give a lot of flexibility of being able to move where you need them,"
+  },
+  {
+   "start": 2135.893,
+   "end": 2151.51,
+   "speaker": "Joey",
+   "text": "whether that's on prem or across cloud different types of cloud deployments in different types of regions. And so those are probably the two key places where we would encourage people to think through using them. I think there often are places where we see many enterprises using multiple models."
+  },
+  {
+   "start": 2151.635,
+   "end": 2158.292,
+   "speaker": "Joey",
+   "text": "And I think that's often the way we encourage people to think about it because generally people think, oh, I'm using OpenAI, I'm all set."
+  },
+  {
+   "start": 2158.292,
+   "end": 2172.334,
+   "speaker": "Joey",
+   "text": "And then they don't realize that there is maybe a different set of problems or different set of challenges that there could be another solution to use in addition to. And so our kind of view is we expect the use cases and opportunities to grow. We don't view this as a kind of a fixed pie."
+  },
+  {
+   "start": 2172.334,
+   "end": 2177.63,
+   "speaker": "Joey",
+   "text": "Like every day we see more and more places that models can solve for and more and more opportunities to grow."
+  },
+  {
+   "start": 2177.885,
+   "end": 2190.584,
+   "speaker": "Joey",
+   "text": "And so we expect kind of in the end, there'll be a world where there are many different models all working together on different tasks and enterprises can find the models that work best for them. They might even take, say, a Neutron model and fine tune it."
+  },
+  {
+   "start": 2190.584,
+   "end": 2200.654,
+   "speaker": "Joey",
+   "text": "They might say, hey, here's a task that it's really good at, say tool calling, but I actually have all of my own internal APIs, my own internal tools inside my company. I needed to be an expert at those."
+  },
+  {
+   "start": 2200.654,
+   "end": 2208.095,
+   "speaker": "Joey",
+   "text": "And so they can take some of the dataset we published, mix it with the dataset they can create using some of the Neemo software and then fine tune it."
+  },
+  {
+   "start": 2208.095,
+   "end": 2217.417,
+   "speaker": "Joey",
+   "text": "And then this variation of Neemotron becomes their expert at tool calling across their domain of tools internally. And they still could even use that in a workflow with say OpenAI or Gemini."
+  },
+  {
+   "start": 2217.417,
+   "end": 2223.06,
+   "speaker": "Joey",
+   "text": "So I think we see a world where all of these models get used together to help solve business problems and outcomes."
+  },
+  {
+   "start": 2223.3,
+   "end": 2237.259,
+   "speaker": "Chris",
+   "text": "I love that. I think that's great. I think that is where we're going. But I think a lot of organizations that aren't AI global leader, organizations like NVIDIA and stuff, are trying to find their way into that."
+  },
+  {
+   "start": 2237.259,
+   "end": 2252.74,
+   "speaker": "Chris",
+   "text": "They've kind of gotten into using a model or maybe a couple of models, and they're they're working on that kind of AI maturity level of how do they get their internal processes kind of aligned with this multimodal future that we have."
+  },
+  {
+   "start": 2252.74,
+   "end": 2265.851,
+   "speaker": "Chris",
+   "text": "So I think there's a lot of stories unfolding in that arena. One of the things I wanted to bring up real quick, not to deviate you necessarily off of Nemotron, but you also I know you guys have a new speech model called Parakeet."
+  },
+  {
+   "start": 2265.851,
+   "end": 2273.18,
+   "speaker": "Chris",
+   "text": "And I was wondering if you'd talk a little bit about that as well and kind of share what that is and where that fits in as well."
+  },
+  {
+   "start": 2273.34,
+   "end": 2288.631,
+   "speaker": "Joey",
+   "text": "Yeah. Thank you. We do quite a bit of work and there's a lot of research that comes out of NVIDIA and it varies across model architectures, types, use cases, datasets. And on the speech place, we've been working there for quite a long time as well too."
+  },
+  {
+   "start": 2288.631,
+   "end": 2301.555,
+   "speaker": "Joey",
+   "text": "And in the transcription domain, the challenges have often been, can we transcribe the audio accuracy across different accents and dialects across different languages, and can we do that very fast and efficiently?"
+  },
+  {
+   "start": 2302.14,
+   "end": 2319.042,
+   "speaker": "Joey",
+   "text": "And so in terms of what we've been publishing, we've been on that journey for many years and there's a great leaderboard on Hugging Face, I think called Open ASR, where it's, an English dataset, an English use case, And we've been working very diligently over time to keep improving the models that"
+  },
+  {
+   "start": 2319.042,
+   "end": 2335.434,
+   "speaker": "Joey",
+   "text": "we publish there. And so I think you'll usually see us in the majority of the top 10 with different variations of models. And often we get to trade first place with other companies and we're happy to see kind of the community pushing things forward and we're going to keep working on that."
+  },
+  {
+   "start": 2335.434,
+   "end": 2349.557,
+   "speaker": "Joey",
+   "text": "But I think the of the latest breakthroughs we've had in that space that we've been excited about is on the parakeet side, there is some architectural improvements that have made a significant improve, kind of kind of leap forward for us, so to say."
+  },
+  {
+   "start": 2349.557,
+   "end": 2354.605,
+   "speaker": "Joey",
+   "text": "And I think to talk a minute about those, can go in a little bit of technical depth here."
+  },
+  {
+   "start": 2355.07,
+   "end": 2363.295,
+   "speaker": "Joey",
+   "text": "On the parakeet side, essentially it's based off of a fast conformer architecture, which improves the original conformer from Google."
+  },
+  {
+   "start": 2363.295,
+   "end": 2376.838,
+   "speaker": "Joey",
+   "text": "What we're excited about is that in terms of the model architecture, and you'll see us doing this with LMs too, we always often explore model architecture spaces in terms of what's the most compute efficient on the GPU."
+  },
+  {
+   "start": 2376.838,
+   "end": 2395.329,
+   "speaker": "Joey",
+   "text": "And so on the parakeet side, there's changes we made to the way we do depth wise separable convolutional downsampling, essentially meaning like at the start of the input, there are clever ways to shrink that input so we can cut some of the computational cost as longer audio segments get streamed in"
+  },
+  {
+   "start": 2395.329,
+   "end": 2412.212,
+   "speaker": "Joey",
+   "text": "and we can keep the memory down. So in doing that, we're able to see roughly, in aggregate, a two to three x speed up in inference speed, meaning we can ingest two to three x more audio in the same amount of time and transcribe it without reducing the quality of the audio."
+  },
+  {
+   "start": 2412.212,
+   "end": 2415.18,
+   "speaker": "Joey",
+   "text": "And then there's other work we've done in there."
+  },
+  {
+   "start": 2415.18,
+   "end": 2431.073,
+   "speaker": "Joey",
+   "text": "There's a whole bunch of clever work in there around things like changing the attention window to make that more global. And then there's work we've done around some of the, frame by frame processing in there. So some of being able to chunk audio and properly chunk up that audio."
+  },
+  {
+   "start": 2431.073,
+   "end": 2436.465,
+   "speaker": "Joey",
+   "text": "So I have a long list of great things we've done in there. I'll mention a few other things too."
+  },
+  {
+   "start": 2436.465,
+   "end": 2451.529,
+   "speaker": "Joey",
+   "text": "There's been some work we've done in terms of the decoder part of the model architecture. There's a set of software we call CUDA graphs where we're able to take smaller kernels and more efficiently schedule those on the GPU. That gives us as well another about 3x boost in speed."
+  },
+  {
+   "start": 2451.529,
+   "end": 2462.598,
+   "speaker": "Joey",
+   "text": "And so I think at the end of this, you'll notice, especially in that open ASR leaderboard, kind of the RTF factor there of real time audio were quite high, especially compared to the alternatives up there."
+  },
+  {
+   "start": 2462.598,
+   "end": 2467.835,
+   "speaker": "Joey",
+   "text": "And that's because we spend a lot of time and have a lot of insight of how to do that on the GPU."
+  },
+  {
+   "start": 2468.18,
+   "end": 2478.1,
+   "speaker": "Joey",
+   "text": "We try and do that in such a way that we can open it and publish it so ideally other companies and partners can adopt some of those technologies and pull them into the models that they build and release as well too."
+  },
+  {
+   "start": 2478.66,
+   "end": 2491.49,
+   "speaker": "Chris",
+   "text": "Fascinating. Well, I appreciate that. Thanks for kind of laying that out. As we are starting to wind things up, I know that we have we have already delved a little bit into kind of the future and where things are going and stuff."
+  },
+  {
+   "start": 2491.49,
+   "end": 2508.13,
+   "speaker": "Chris",
+   "text": "But I'm wondering, you know, from from your chair, as you're sitting there driving these efforts forward in with at NVIDIA, and you're looking I mean, this is probably the most fascinating time in history, in my view, when you think about I mean, there's all sorts of things going on in the world."
+  },
+  {
+   "start": 2508.625,
+   "end": 2517.133,
+   "speaker": "Chris",
+   "text": "But in the technology space, the development of AI and related technologies here is just going faster and faster, broader and broader."
+  },
+  {
+   "start": 2517.133,
+   "end": 2532.435,
+   "speaker": "Chris",
+   "text": "And as you are thinking about the future, I often say kind of like when you're going to bed or you're taking the shower at the end of the day and you're kind of relaxing from all the things you've been doing, where does your mind go on this?"
+  },
+  {
+   "start": 2532.435,
+   "end": 2548.055,
+   "speaker": "Chris",
+   "text": "What are the possibilities that you're excited about over the next few years? And what do you think might be possible that isn't today? If you just kind of share as a final thought kind of your aspirations in this space, I'd really appreciate it."
+  },
+  {
+   "start": 2548.44,
+   "end": 2563.342,
+   "speaker": "Joey",
+   "text": "Yeah. And I think I'll probably a little bit higher abstraction level and then tie it back here. I think going forward, what we're really excited about is the idea of having a digital set of employees or digital workforce to help the current workforce."
+  },
+  {
+   "start": 2563.342,
+   "end": 2573.572,
+   "speaker": "Joey",
+   "text": "And so we view going forward the idea that we continue to have people doing great work at great companies and then augmenting and improving that work with digital employees."
+  },
+  {
+   "start": 2573.572,
+   "end": 2591.194,
+   "speaker": "Joey",
+   "text": "And so in in kind of that future view of the world where, say, we interact with these digital employees either for simple things like retrieving information from complex systems across a company, just doing simple data analytics to maybe more complex things of being able to do, say, forecasting or"
+  },
+  {
+   "start": 2591.194,
+   "end": 2604.085,
+   "speaker": "Joey",
+   "text": "helping predict things coming up in the future, I think there'll be a whole massive space around having these digital employees solve more complex tasks and being able to either hire them or rent them across companies."
+  },
+  {
+   "start": 2604.085,
+   "end": 2615.988,
+   "speaker": "Joey",
+   "text": "You can imagine there are certain industries where people are experts in their domain. They might rent out digital employees to other companies who are building products with them as a dependency or with them as a partner."
+  },
+  {
+   "start": 2615.988,
+   "end": 2632.072,
+   "speaker": "Joey",
+   "text": "And so in kind of that future world of having all of these digital employees or agents working together, we view backing into things like like Nemotron, the idea of being able to improve the capabilities across single models, across many models, and across the ecosystem, all of that in the end helps"
+  },
+  {
+   "start": 2632.072,
+   "end": 2642.581,
+   "speaker": "Joey",
+   "text": "us be able to get these more accurate and more productive digital employees. And there's a whole set of software that goes around just not just the model, but having multiple models work together."
+  },
+  {
+   "start": 2642.581,
+   "end": 2650.355,
+   "speaker": "Joey",
+   "text": "There's a whole another set of challenges of as you have these digital employees that are based on these models, how do you keep them up to date?"
+  },
+  {
+   "start": 2650.755,
+   "end": 2658.068,
+   "speaker": "Joey",
+   "text": "How do you ensure they stay current? They know the latest information about your business, if your supply chain changes or if your inventory changes."
+  },
+  {
+   "start": 2658.068,
+   "end": 2672.547,
+   "speaker": "Joey",
+   "text": "And so there's opportunities there we're looking at around data flywheels where we have a set of software we published a month back called NEMO Microservices to help people take these digital employees and keep them current and recent on interactions, enterprise knowledge, and data changes over"
+  },
+  {
+   "start": 2672.547,
+   "end": 2684.964,
+   "speaker": "Joey",
+   "text": "time. But I think going forward, we're really excited for that space because often there's a lot of, difficult or mundane types of challenges and tasks today that prevent us from getting to the things we're more excited about or where we add more value."
+  },
+  {
+   "start": 2684.964,
+   "end": 2688.105,
+   "speaker": "Joey",
+   "text": "And I think we all can kind of relate to that in our day to day."
+  },
+  {
+   "start": 2688.64,
+   "end": 2702.673,
+   "speaker": "Joey",
+   "text": "So I think going forward, expect that these digital agents or employees will be able to help us significantly get past a lot of the mundane repetitive things that we end up having to do because systems are hard or technology is hard or things haven't been built as well as they could."
+  },
+  {
+   "start": 2702.673,
+   "end": 2710.875,
+   "speaker": "Joey",
+   "text": "And then focus more on the more exciting places where we can move efforts forward, move businesses forward, and contribute much more to the community and the economy."
+  },
+  {
+   "start": 2710.875,
+   "end": 2720.757,
+   "speaker": "Chris",
+   "text": "That's an amazing vision you have there. I love that. Thank you for sharing that. You've given me yet again some more things to be thinking about as we as we finish up here."
+  },
+  {
+   "start": 2720.757,
+   "end": 2729.44,
+   "speaker": "Chris",
+   "text": "So I just wanted to to thank you very much, Joey, for coming on to the show, sharing your insight and telling us about the new models that you got here."
+  },
+  {
+   "start": 2729.44,
+   "end": 2737.535,
+   "speaker": "Chris",
+   "text": "And I hope that you will come back when you have, the next things, that you might wanna share, and share them with our audience. Thank you very much."
+  },
+  {
+   "start": 2737.535,
+   "end": 2739.535,
+   "speaker": "Joey",
+   "text": "Yeah. Sounds good. Thanks for having me."
+  },
+  {
+   "start": 2746.015,
+   "end": 2761.334,
+   "speaker": "Jerod",
+   "text": "All right. That's our show for this week. If you haven't checked out our website, head to practicalai.fm, and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2761.334,
+   "end": 2765.925,
+   "speaker": "Jerod",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show."
+  },
+  {
+   "start": 2765.925,
+   "end": 2775.341,
+   "speaker": "Jerod",
+   "text": "Check them out at predictionguard.com. Also, thanks to Breakmaster Cylinder for the Beats, and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

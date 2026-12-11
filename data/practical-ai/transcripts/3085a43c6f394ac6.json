@@ -1,0 +1,1428 @@
+{
+ "filename": "3085a43c6f394ac6",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Agentic AI for Drone & Robotic Swarming"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: In this episode of Practical AI, Chris and Daniel explore the fascinating world of agentic AI for drone and robotic swarms, which is Chris's passion and professional focus. They unpack how autonomous vehicles (UxV), drones (UaV), and other autonomous multi-agent systems"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "can collaborate without centralized control while exhibiting complex emergent behavior with agency and self-governance to accomplish a mission or shared goals. Chris and Dan delve into the role of AI real-time inference and edge computing to enable complex agentic multi-model autonomy, especially in"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "challenging environments like disaster zones and remote industrial operations. Featuring: Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Daniel Whitenack – Website, GitHub, X Links: ROS - Robotic Operating System Gazebo Hugging Face Agents Course Swarm Robotics | Wikipedia Chris's definition"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "of Swarming: Swarming occurs when numerous independent fully-autonomous multi-agentic platforms exhibit highly-coordinated locomotive and emergent behaviors with agency and self-governance in any domain (air, ground, sea, undersea, space), functioning as a single independent logical distributed"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "decentralized decisioning entity for purposes of C3 (command, control, communications) with human operators on-the-loop, to implement actions that achieve strategic, tactical, or operational effects in the furtherance of a mission. © 2025 Chris Benson Sponsors: Outshift by Cisco: AGNTCY is an open"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "source collective building the Internet of Agents. It's a collaboration layer where AI agents can communicate, discover each other, and work across frameworks. For developers, this means standardized agent discovery tools, seamless protocols for inter-agent communication, and modular components to"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "compose and scale multi-agent workflows."
+  },
+  {
+   "start": 4.0,
+   "end": 19.024,
+   "speaker": "Jerod",
+   "text": "Welcome to the Practical AI podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 19.024,
+   "end": 36.27,
+   "speaker": "Jerod",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 36.27,
+   "end": 37.55,
+   "speaker": "Jerod",
+   "text": "Now, onto the show."
+  },
+  {
+   "start": 49.085,
+   "end": 53.868,
+   "speaker": "Daniel",
+   "text": "Welcome to another fully connected episode of the Practical AI Podcast."
+  },
+  {
+   "start": 53.868,
+   "end": 73.941,
+   "speaker": "Daniel",
+   "text": "In these episodes where we don't have a guest, it's just Chris and I, we take some time to deep dive into some interesting AI topics or explore some things in the news related to AI and hopefully give you a little bit of, learning resources or information to help you level up your machine learning"
+  },
+  {
+   "start": 73.941,
+   "end": 87.48,
+   "speaker": "Daniel",
+   "text": "or AI game. I'm Daniel Witenack. I am CEO at Prediction Guard, and I'm joined as always by my cohost, Chris Benson, who is a principal AI research engineer at Lockheed Martin. How are you doing, Chris?"
+  },
+  {
+   "start": 87.48,
+   "end": 89.8,
+   "speaker": "Chris",
+   "text": "Hey. Doing great today, Daniel. How are you today?"
+  },
+  {
+   "start": 89.8,
+   "end": 103.095,
+   "speaker": "Daniel",
+   "text": "I'm I'm doing well. Yeah. I just took a tried to take a run before it gets really, really hot here. So hopefully, you know, that that worked out well. It was still kind of hot."
+  },
+  {
+   "start": 103.095,
+   "end": 104.935,
+   "speaker": "Daniel",
+   "text": "Hopefully, I don't end up with a sunburn, but"
+  },
+  {
+   "start": 105.655,
+   "end": 121.08,
+   "speaker": "Chris",
+   "text": "Absolutely. Yeah. It's it's been hot here in The US, especially in the Southern US where we both are right now. And so yeah. You definitely don't need you don't need you collapsing from heat exhaustion right before we get into a show here."
+  },
+  {
+   "start": 121.56,
+   "end": 131.935,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. For sure. I I definitely say there's fewer people out. There was not in any way a swarm of people running, anywhere that I anywhere that I saw."
+  },
+  {
+   "start": 132.255,
+   "end": 153.476,
+   "speaker": "Daniel",
+   "text": "So, yeah, I guess that leads a little bit into what you teed me up to talk about today, Chris, which I'm excited about, which is an area of of your expertise and and interest, which is swarming, which I guess could be related you know, people might be thinking of animal swarming, robot swarming,"
+  },
+  {
+   "start": 153.476,
+   "end": 158.925,
+   "speaker": "Daniel",
+   "text": "other swarming. Maybe just starting there, what what do we mean by swarming?"
+  },
+  {
+   "start": 159.005,
+   "end": 177.423,
+   "speaker": "Chris",
+   "text": "So before I before I get into that from my side, let me let me set that up a little bit because so because we you actually mentioned several things that knowing me and and also, you know, just the general topic as we've kinda prepped to do this a little bit. You know, you mentioned animal swarming."
+  },
+  {
+   "start": 177.423,
+   "end": 193.87,
+   "speaker": "Chris",
+   "text": "And so it's funny. In the AI world, we we have been talking about, you know, robotics and autonomy and, you know, unmanned aerial and ground vehicles for various things. You hear about Amazon drones and Walmart drones are out there now and various other applications."
+  },
+  {
+   "start": 193.87,
+   "end": 204.563,
+   "speaker": "Chris",
+   "text": "And so even though my background may be in the in kind of military applications because I'm in the defense industry, we're really talking about it in a general say."
+  },
+  {
+   "start": 204.563,
+   "end": 215.125,
+   "speaker": "Chris",
+   "text": "And and one thing I I should say upfront to cover myself is I'm only representing my own personal viewpoint and not that of my employer or any other organization."
+  },
+  {
+   "start": 215.125,
+   "end": 216.085,
+   "speaker": "Daniel",
+   "text": "Point taken."
+  },
+  {
+   "start": 216.085,
+   "end": 230.97,
+   "speaker": "Chris",
+   "text": "Point taken, which is kind of funny because when you talk about swarming, if you put 10 people into a room and ask them each to define swarming, you'll end up with about 17 different definitions of what swarming is. It's one of those types of terms."
+  },
+  {
+   "start": 231.29,
+   "end": 249.158,
+   "speaker": "Daniel",
+   "text": "Yeah. You mentioned you mentioned the delivery drones around where I'm at. I'm I live right by Purdue University and actually for quite a few years now we've had these little little box robots that will deliver you food."
+  },
+  {
+   "start": 249.158,
+   "end": 265.565,
+   "speaker": "Daniel",
+   "text": "So they, drive along the sidewalks and, you know, go through intersections and deliver food to you, through through an app and and all that stuff. So that one definitely hits a little bit close to home."
+  },
+  {
+   "start": 265.565,
+   "end": 284.016,
+   "speaker": "Daniel",
+   "text": "I think for the most part, I have seen them, you know, successfully navigate the terrain and and intersections and all of that. Although I will say I did see one at one point. I didn't see the the collision, but it was definitely run over on the on the road."
+  },
+  {
+   "start": 284.016,
+   "end": 287.02,
+   "speaker": "Daniel",
+   "text": "It was in pieces at an at an intersection."
+  },
+  {
+   "start": 287.5,
+   "end": 289.98,
+   "speaker": "Chris",
+   "text": "Yeah. Somebody didn't get their dinner that night. That sounds"
+  },
+  {
+   "start": 289.98,
+   "end": 290.94,
+   "speaker": "Daniel",
+   "text": "like Exactly."
+  },
+  {
+   "start": 290.94,
+   "end": 299.655,
+   "speaker": "Chris",
+   "text": "Somebody called up hungry. Where's my food? You know? Which, you know, and it and it was the delivery driver once upon a time. Hopefully, that person would not have gotten hit."
+  },
+  {
+   "start": 299.655,
+   "end": 304.89,
+   "speaker": "Chris",
+   "text": "But, yes, having having the the some sort of automated vehicle bringing the stuff."
+  },
+  {
+   "start": 304.89,
+   "end": 320.021,
+   "speaker": "Chris",
+   "text": "So wanted to talk a little bit about and and probably before we get into, you know, talking about what swarming is, kind of distinguishing it because it's one of those autonomy words and, you know, autonomy is another one of those words."
+  },
+  {
+   "start": 320.021,
+   "end": 326.405,
+   "speaker": "Chris",
+   "text": "And we have things like drone and robot and UAV, UGV, UXV, x covering kind of all the things. And so"
+  },
+  {
+   "start": 326.565,
+   "end": 328.645,
+   "speaker": "Daniel",
+   "text": "I don't know what a lot of those things are."
+  },
+  {
+   "start": 328.645,
+   "end": 342.89,
+   "speaker": "Chris",
+   "text": "Okay. So so ground ground, sky. You a US phone, air. Yeah. So like like, UXV would be unmanned or uncrewed is a little bit more modern term for it."
+  },
+  {
+   "start": 342.89,
+   "end": 359.751,
+   "speaker": "Chris",
+   "text": "The x signifies kind of what the domain it's operating in air ground, whatever, and then vehicle. And if you've seen u x s, that would be an unmanned or uncrewed whatever system. And so those are really common lingo things, and they're not specific to military."
+  },
+  {
+   "start": 359.751,
+   "end": 376.805,
+   "speaker": "Chris",
+   "text": "You see those in commercial and industrial applications and stuff. And for the most part, we'll probably for simplicity's sake, mostly talk about drones to to in this conversations, we tend to stay away from jargon, and maybe robots on, you know, for ground stuff."
+  },
+  {
+   "start": 376.805,
+   "end": 383.235,
+   "speaker": "Chris",
+   "text": "And that way, are not trying to get through acronyms while we're talking and stuff just to simplify things a bit."
+  },
+  {
+   "start": 383.235,
+   "end": 400.134,
+   "speaker": "Chris",
+   "text": "But we're having the we're definitely living in this age, as you just pointed out from personal experience, where we're we're starting to see these things, which are, you know, physical embodiments of some sort of AI or or other algorithmic driven, you know, movement around the physical world for"
+  },
+  {
+   "start": 400.134,
+   "end": 412.823,
+   "speaker": "Chris",
+   "text": "various activities and stuff. And it sounds like and I don't know the specific technology for the one that's bringing you the food on how they're how they're approaching that because there's a bunch of different approaches."
+  },
+  {
+   "start": 412.823,
+   "end": 424.26,
+   "speaker": "Chris",
+   "text": "But that is a either a semi autonomous presumably or a fully autonomous, you know, ground vehicle that's bringing you the stuff. Whereas going back to our topic, swarming implies numbers, first of all."
+  },
+  {
+   "start": 424.26,
+   "end": 439.295,
+   "speaker": "Chris",
+   "text": "And so, but it doesn't just imply numbers, it implies the way numbers are working together and collaborating. And I think that's where a lot of people get in trouble with all sorts of different definitions. And it's super popular to talk about swarming now."
+  },
+  {
+   "start": 439.455,
+   "end": 440.015,
+   "speaker": "Daniel",
+   "text": "Yeah. It's"
+  },
+  {
+   "start": 440.015,
+   "end": 442.015,
+   "speaker": "Chris",
+   "text": "it's a crazy buzzword these days."
+  },
+  {
+   "start": 442.175,
+   "end": 459.218,
+   "speaker": "Daniel",
+   "text": "Yeah. I almost wonder, like, there could be some confusion. We hear a lot of talk these days about multi agent systems. And, of course, we've had episodes where we discuss agents specifically and what that term agents mean."
+  },
+  {
+   "start": 459.218,
+   "end": 466.555,
+   "speaker": "Daniel",
+   "text": "But as soon as you soon as you bring in that kind of multi agent side, people might be confused."
+  },
+  {
+   "start": 466.555,
+   "end": 483.634,
+   "speaker": "Daniel",
+   "text": "Is is that what we're talking about? I guess one question would be like swarming, does it imply like, physical, I guess, physical AI or physical autonomy in terms of things that are operating in the physical world, not the digital world?"
+  },
+  {
+   "start": 483.634,
+   "end": 493.435,
+   "speaker": "Daniel",
+   "text": "We've talked a lot about drones and robots in the beginning of this. So is that is that part of that definition or or not really? It is."
+  },
+  {
+   "start": 493.515,
+   "end": 493.915,
+   "speaker": "Daniel",
+   "text": "Okay."
+  },
+  {
+   "start": 493.915,
+   "end": 503.166,
+   "speaker": "Chris",
+   "text": "It is. You know, and we've had across a lot of our episodes recently, especially our fully connected episodes like this where it's you and I discussing a topic."
+  },
+  {
+   "start": 503.166,
+   "end": 514.152,
+   "speaker": "Chris",
+   "text": "You know, we've talked about we're kind of, you know, we've had over the history of of the show, we've saw seen the evolution of AI, and there tend to be specific topics that get really hot."
+  },
+  {
+   "start": 514.152,
+   "end": 528.376,
+   "speaker": "Chris",
+   "text": "And and right now agents are really hot, but there's also the notion of agents applying themselves again, you know, in collaboration with various other AI technologies, whether they be LLMs or reinforcement learning or, you know, computer vision."
+  },
+  {
+   "start": 528.376,
+   "end": 542.08,
+   "speaker": "Chris",
+   "text": "And I think if you take a step farther into this world of autonomy, especially modern autonomy in 2025 agents are a big part of that, and having multiple agents collaborating, and they're using these other models to get these tasks done."
+  },
+  {
+   "start": 542.08,
+   "end": 560.157,
+   "speaker": "Chris",
+   "text": "So you have agents operating with LLMs for different purposes. And you know, so you're able to go and grab the right model for the right task and you're putting a bunch of tasks together to go do something which which I might call a mission, but I don't necessarily mean that in a military esque way."
+  },
+  {
+   "start": 560.157,
+   "end": 567.75,
+   "speaker": "Chris",
+   "text": "Could be, but it could be something that you're that is what the purpose of your company's autonomy is to do. Know? Maybe like"
+  },
+  {
+   "start": 567.75,
+   "end": 570.95,
+   "speaker": "Daniel",
+   "text": "a a goal or a objective or outcome"
+  },
+  {
+   "start": 571.11,
+   "end": 571.51,
+   "speaker": "Chris",
+   "text": "That's right."
+  },
+  {
+   "start": 571.59,
+   "end": 576.125,
+   "speaker": "Daniel",
+   "text": "Could be synonyms. Maybe I'm I'm not that great at the English language, but"
+  },
+  {
+   "start": 576.285,
+   "end": 590.862,
+   "speaker": "Chris",
+   "text": "Those are all those are all loose synonyms that could they could apply. Yeah. And so and we're seeing this, you know, you're we're seeing these individual drones and robots that are starting to do tasks in the commercial and industrial space."
+  },
+  {
+   "start": 590.862,
+   "end": 602.91,
+   "speaker": "Chris",
+   "text": "Certainly, it's been that way in the industrial space and warehouses and robot. I guess the first robot I worked on was 2,000 that personally I was doing were two of them that were autonomous in 2018."
+  },
+  {
+   "start": 602.91,
+   "end": 607.675,
+   "speaker": "Chris",
+   "text": "So this is not new in that capacity. How it's doing it has changed over time."
+  },
+  {
+   "start": 607.755,
+   "end": 608.117,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 608.117,
+   "end": 629.672,
+   "speaker": "Daniel",
+   "text": "Maybe it just taking a moment kind of looking back a little bit because I remember what what year was it that the I forget the year of the Beijing Olympics when they had the It was the first one I had seen where they had a kind of, I guess we could call it a swarm, I don't know, You can correct me"
+  },
+  {
+   "start": 629.672,
+   "end": 647.755,
+   "speaker": "Daniel",
+   "text": "if I'm wrong. Swarm of of drones that were sort of in the sky in the I guess, I think it was the opening ceremony. I'm I'm trying to remember, but that was the first time I had seen that. Of course, I've seen it in other places, you know, after that."
+  },
+  {
+   "start": 648.34,
+   "end": 653.173,
+   "speaker": "Daniel",
+   "text": "But, but yeah, what's what's kind of the The definition of that? Yeah."
+  },
+  {
+   "start": 653.173,
+   "end": 673.745,
+   "speaker": "Daniel",
+   "text": "Well, how would you how would you represent the history of kind of coming to the point where we're at now in these, so I'm getting from you, there's these autonomous, so multiple objects in the physical world that are autonomous or multiple vehicles or robots or whatever in the physical world that"
+  },
+  {
+   "start": 673.745,
+   "end": 687.0,
+   "speaker": "Daniel",
+   "text": "are autonomous trying to accomplish a goal or mission. Now in the Beijing case, I don't know if those were autonomous or not. But, yeah, help me kinda parse through maybe a little bit of that."
+  },
+  {
+   "start": 687.4,
+   "end": 702.655,
+   "speaker": "Chris",
+   "text": "So I should say ahead of time that I don't have any special knowledge of that particular configuration. So I'm making educated guesses on that. Yeah. So I would I would suggest that's not what I what and I'll define a swarm in a moment as a follow-up. But I would not call that a swarm."
+  },
+  {
+   "start": 702.655,
+   "end": 712.31,
+   "speaker": "Chris",
+   "text": "I would call that a large number of individual aerial platforms that are operating in a in a predetermined coordinated manner."
+  },
+  {
+   "start": 712.31,
+   "end": 713.75,
+   "speaker": "Daniel",
+   "text": "Yeah. It's like synchronized"
+  },
+  {
+   "start": 713.75,
+   "end": 716.786,
+   "speaker": "Chris",
+   "text": "They're synchronized from the ground control system."
+  },
+  {
+   "start": 716.786,
+   "end": 734.128,
+   "speaker": "Chris",
+   "text": "So the notion in in flying autonomous vehicles is that you have a ground control station, which might be like a laptop, it might be a bigger thing inside a truck or something, but it has, you know, comms and it has ways of communicating and and so for shows like that, you would use, you know, you"
+  },
+  {
+   "start": 734.128,
+   "end": 744.113,
+   "speaker": "Chris",
+   "text": "would use things like GPS and they would have a each drone would have a three-dimensional path that it's following Mhmm. That's a little bit different from all the others."
+  },
+  {
+   "start": 744.113,
+   "end": 754.915,
+   "speaker": "Chris",
+   "text": "But when you put them all up there at the same time, they look like a big coordinated show, but they're not actually coordinated. It's the human on the ground programming in their path."
+  },
+  {
+   "start": 754.915,
+   "end": 755.315,
+   "speaker": "Chris",
+   "text": "It is"
+  },
+  {
+   "start": 755.555,
+   "end": 759.155,
+   "speaker": "Daniel",
+   "text": "They are not determining their coordination."
+  },
+  {
+   "start": 759.235,
+   "end": 764.115,
+   "speaker": "Chris",
+   "text": "There you go, which is really important. So Okay. Yeah. Yeah. You went right to the heart of it."
+  },
+  {
+   "start": 765.07,
+   "end": 781.07,
+   "speaker": "Chris",
+   "text": "And so there's that, which is really not intelligent at all. It's pre programming these drones to do something and the visual impact is that you have this thing happening among a bunch of things. But it's, it's sort of an illusion. It's really a bunch of individual things on their path."
+  },
+  {
+   "start": 781.07,
+   "end": 786.255,
+   "speaker": "Chris",
+   "text": "And then there's a whole there's a whole continuum of how those kind of vehicles can operate."
+  },
+  {
+   "start": 787.455,
+   "end": 807.731,
+   "speaker": "Chris",
+   "text": "One kind of popular approach today that I that that a lot of people would call swarming and which I don't, and I'll define it right after I say this, is the notion of like giving plays to a group of vehicles that go out and do a task. Sort of like some people the analogy will be a football play."
+  },
+  {
+   "start": 807.731,
+   "end": 825.199,
+   "speaker": "Chris",
+   "text": "It's go go to this location and do this, and there might be some communication with the other platforms in your area that you're doing something with, but I also don't consider that a swarm. Because I think it comes back to the notion of what is swarming."
+  },
+  {
+   "start": 825.199,
+   "end": 828.35,
+   "speaker": "Chris",
+   "text": "It's it's swarming is not an autonomous thing."
+  },
+  {
+   "start": 828.35,
+   "end": 843.877,
+   "speaker": "Chris",
+   "text": "It's a type of behavior exhibited. And we see that in nature. And so I will I'll give the definition and then I'm actually gonna go away from technology for one second and talk about what we see in mother nature that's kind of consistent with that."
+  },
+  {
+   "start": 843.877,
+   "end": 854.145,
+   "speaker": "Chris",
+   "text": "So my definition sounds a little military like, but don't take it don't take it too much that way. It can be it could easily be applied to commercial or industrial."
+  },
+  {
+   "start": 854.145,
+   "end": 858.449,
+   "speaker": "Chris",
+   "text": "So but I think it gets the gist of how I of how I see swarming."
+  },
+  {
+   "start": 858.449,
+   "end": 878.397,
+   "speaker": "Chris",
+   "text": "Mine is, swarming occurs when numerous independent, fully autonomous platforms exhibit highly coordinated locomotive behaviors in any domain, be it air, ground, sea, undersea, space, functioning as a single, independent, logical, distributed, decentralized, decisioning entity for purposes of"
+  },
+  {
+   "start": 878.397,
+   "end": 898.414,
+   "speaker": "Chris",
+   "text": "command, control, and communications with human operators on the loop to implement actions that can achieve strategic, tactical, or operational effects in the furtherance of a mission. Little military sounding, but if you translate those words into commercial and industrial, they still apply."
+  },
+  {
+   "start": 898.414,
+   "end": 906.68,
+   "speaker": "Chris",
+   "text": "You might use it to you might choose a synonym in some of those areas. But that is a is is a pretty high bar right there."
+  },
+  {
+   "start": 906.76,
+   "end": 918.6,
+   "speaker": "Chris",
+   "text": "And, and as we go forward, we can talk a little bit about kind of what in that definition, turn something from a collection of autonomous vehicles into a swarm of autonomous autonomous vehicles."
+  },
+  {
+   "start": 933.965,
+   "end": 951.833,
+   "speaker": "Sponsor",
+   "text": "Well, friends, if you want to build the future of multi agent software, check out Agency. That's AGNTCY. That's an open source collective building the Internet of agents. It is a global collaboration layer where AI agents can discover, connect and work across frameworks."
+  },
+  {
+   "start": 951.833,
+   "end": 962.185,
+   "speaker": "Sponsor",
+   "text": "That means better tools for you, standardized agent discovery, seamless inter agent communication and modular components to scale your multi agent workflows."
+  },
+  {
+   "start": 962.345,
+   "end": 984.195,
+   "speaker": "Sponsor",
+   "text": "And they're teaming up with Crew AI, Langchain, Cisco and many more dropping real code specs and services with no strings attached. Start building alongside engineers who care about high quality multi agent software. Learn more at agency.org. Again, that's agntcy.org. That's agency.org."
+  },
+  {
+   "start": 988.515,
+   "end": 1002.845,
+   "speaker": "Daniel",
+   "text": "Well, Chris, I I really appreciate your definition. Maybe that's even something we can pull out and put into the show notes for people so that they can can read that, if they if they want to."
+  },
+  {
+   "start": 1002.845,
+   "end": 1019.2,
+   "speaker": "Daniel",
+   "text": "I'm actually reminded as we're talking about this as an and as I'm hearing your definition of these things, you know, in the animal kingdom. Actually, I'm remembering a movie that I watched with my wife, The Murmuring."
+  },
+  {
+   "start": 1019.2,
+   "end": 1033.53,
+   "speaker": "Daniel",
+   "text": "I think it was on Netflix and very interesting movie, but kind of at the core of the movie were these, I don't know if I'm using the right terminology, but murmurations of swarms of of birds."
+  },
+  {
+   "start": 1033.77,
+   "end": 1034.49,
+   "speaker": "Daniel",
+   "text": "Star Lake, I'm sure"
+  },
+  {
+   "start": 1034.81,
+   "end": 1035.61,
+   "speaker": "Chris",
+   "text": "famous for it."
+  },
+  {
+   "start": 1035.69,
+   "end": 1055.937,
+   "speaker": "Daniel",
+   "text": "Exactly. Yeah. So you can see in the sky, I'm sure many people have seen this swarms of birds that almost form kind of patterns and synchronizations in the sky and and move around together. Now according to your definition, each of those birds, right?"
+  },
+  {
+   "start": 1055.937,
+   "end": 1079.895,
+   "speaker": "Daniel",
+   "text": "Now I guess in this sense, you know, there's no connection to a, obviously a human command and control type of scenario, but certainly they are autonomous, but they're accomplishing something together, which is maybe a little bit mysterious in this case, although I I'm sure it's a topic of study."
+  },
+  {
+   "start": 1080.375,
+   "end": 1086.97,
+   "speaker": "Daniel",
+   "text": "But, but, yeah, I I that's what came to my mind is is that is that movie and that kind of phenomenon."
+  },
+  {
+   "start": 1087.21,
+   "end": 1098.66,
+   "speaker": "Chris",
+   "text": "Yeah. And that murmuration, if you will, is literally it's called flocking in that case, you know, which is obviously a bird term, but that is definitely consistent with what I would consider to be a swarm."
+  },
+  {
+   "start": 1098.66,
+   "end": 1108.776,
+   "speaker": "Chris",
+   "text": "And if you if you break that down, mean, there's and there are other animals we can talk about too, they have different types of swarming behavior, but that are consistent with that."
+  },
+  {
+   "start": 1108.776,
+   "end": 1124.895,
+   "speaker": "Chris",
+   "text": "If you talk about starlings in particular, you know, they're beautiful when you see those massive, and there could be thousands of starlings moving across, and you see the waves within the system, you know, within the flock as they're doing that. And and so you kinda what's going on there?"
+  },
+  {
+   "start": 1124.895,
+   "end": 1144.698,
+   "speaker": "Chris",
+   "text": "We have thousands of individual beings that are communicating and sensing each other. They have a unified purpose. They're all going someplace together, but there's no there's no one master general or CEO starling that's going, you guys are gonna go that way. Everyone do what I tell you to do."
+  },
+  {
+   "start": 1144.698,
+   "end": 1164.568,
+   "speaker": "Chris",
+   "text": "They are all subscribing to the mission, if you will, but each one has a has a a position, if you will, or a place in that mission where they are communicating and the way they do their sensing of each other and their communications helps them a not collide and and, you know, fail by by through"
+  },
+  {
+   "start": 1164.568,
+   "end": 1165.915,
+   "speaker": "Chris",
+   "text": "collisions and such."
+  },
+  {
+   "start": 1166.075,
+   "end": 1178.721,
+   "speaker": "Chris",
+   "text": "It keeps them together, but they also have a way of of agreeing, if you will, to go do something. They're going to to move from one place on the earth to another place on the earth."
+  },
+  {
+   "start": 1178.721,
+   "end": 1196.957,
+   "speaker": "Chris",
+   "text": "And and that kinda comes down to the crux of it, is that swarm behavior is where you have that a bunch of fully autonomous beings in this case, they're functioning in that murmuration as a single independent logical distributed decentralized decisioning entity."
+  },
+  {
+   "start": 1196.957,
+   "end": 1206.25,
+   "speaker": "Chris",
+   "text": "It's a long mouthful that I use because all of those have a part in that describing it, but they're all working together in that way."
+  },
+  {
+   "start": 1206.25,
+   "end": 1220.695,
+   "speaker": "Daniel",
+   "text": "Do you wanna pick apart maybe each of those words? So just like why why use those multiple words kinda distributed, decentralized? Some people might kind of not know why each of those is is important."
+  },
+  {
+   "start": 1220.935,
+   "end": 1234.09,
+   "speaker": "Chris",
+   "text": "Sure. So so single implies that the joint actions together about how they're communicating and sensing give a rise to one generalized process."
+  },
+  {
+   "start": 1234.09,
+   "end": 1236.25,
+   "speaker": "Daniel",
+   "text": "Kind of an emergent or combined"
+  },
+  {
+   "start": 1236.805,
+   "end": 1248.793,
+   "speaker": "Chris",
+   "text": "process. That's a great way of putting it. And that's kind of that that emergent, you know, we said mission or goal kind of thing is coming out of that. And that process is independent of any one bird."
+  },
+  {
+   "start": 1248.793,
+   "end": 1256.01,
+   "speaker": "Chris",
+   "text": "And it's and it's independent of any controlling authority that saying from afar, y'all shall go do this thing, you know."
+  },
+  {
+   "start": 1256.01,
+   "end": 1273.302,
+   "speaker": "Chris",
+   "text": "And so you have that independence, you have that single emergent characteristic, logical meaning, it's also kind of, it's kind of think about, it's arising a an emergent intelligent notion or a processing notion that's all happening by the unity."
+  },
+  {
+   "start": 1273.302,
+   "end": 1289.117,
+   "speaker": "Chris",
+   "text": "It is distributed across the entire flock or murmuration. It is decentralized. There's no one special bird or group of special birds that are the birds that are in charge of everybody else and you guys have to do what we say."
+  },
+  {
+   "start": 1289.117,
+   "end": 1298.325,
+   "speaker": "Chris",
+   "text": "And finally, it's a decisioning entity that by by this emerging thing happening, choices are made collectively for the whole thing."
+  },
+  {
+   "start": 1298.325,
+   "end": 1315.064,
+   "speaker": "Chris",
+   "text": "And yet, no one bird is saying, everyone's going to go do this thing. So it's all these kinds of characteristics about that emergent, I may add the word emergent into the definition that I have there, because I think that's really a great way of describing that."
+  },
+  {
+   "start": 1315.064,
+   "end": 1333.975,
+   "speaker": "Chris",
+   "text": "But it's that unified collection to do this. Now, that's a far cry from what we're currently doing in the autonomy space at large. I'm not saying that doesn't exist in little pockets, academic pockets and other places, labs, whether they be government labs or university labs and stuff like that."
+  },
+  {
+   "start": 1334.055,
+   "end": 1344.24,
+   "speaker": "Chris",
+   "text": "But you don't see widespread deployment of drones or robots that are acting in this manner as we sit here recording today."
+  },
+  {
+   "start": 1344.24,
+   "end": 1363.505,
+   "speaker": "Daniel",
+   "text": "Okay. That that makes sense. Yeah. Yeah. Part of my what I'm thinking and my questioning in my mind, which maybe you're going to get to as you kind of get get through some of these things is, obviously, we have a kind of inspiration or a model there from the the animal kingdom."
+  },
+  {
+   "start": 1364.065,
+   "end": 1386.325,
+   "speaker": "Daniel",
+   "text": "In the case of, let's say, robots in a warehouse or a manufacturing facility or autonomous vehicles, we have in probably things that people are familiar with, the idea of self driving things or autonomy. So like self like the Waymo cars or that sort of thing."
+  },
+  {
+   "start": 1386.325,
+   "end": 1397.669,
+   "speaker": "Daniel",
+   "text": "And there's certainly, obviously, AI at play there in terms of computer vision and maybe reinforcement learning and decision making."
+  },
+  {
+   "start": 1397.669,
+   "end": 1416.233,
+   "speaker": "Daniel",
+   "text": "So assuming that people might know at least or be exposed to that, in terms of the connection to AI specifically, what about this kind of swarming or, you know, robots or these entities working together to do a task?"
+  },
+  {
+   "start": 1416.233,
+   "end": 1430.93,
+   "speaker": "Daniel",
+   "text": "What is necessary for AI to do in that swarming scenario that's not that's not necessary in just a single, like, self driving car, like a Waymo car or something like that?"
+  },
+  {
+   "start": 1430.93,
+   "end": 1448.844,
+   "speaker": "Chris",
+   "text": "That's a great question. There's a lot of nuance there. So so the self driving car is having to navigate an environment in which it's both sensing and to some degree communicating potentially, although that is evolving over time, with with other actors in that environment around it."
+  },
+  {
+   "start": 1448.844,
+   "end": 1462.96,
+   "speaker": "Chris",
+   "text": "And there is emergent behavior on what to do. There's kind of the classic cases of, you know, kids playing on the sidewalk and the ball bounces into the street, know, and and reacting to various unexpected events like that."
+  },
+  {
+   "start": 1463.28,
+   "end": 1472.579,
+   "speaker": "Chris",
+   "text": "But at the end of the day, that vehicle is still, which may be fully autonomous, is still only having to decision on its own behalf."
+  },
+  {
+   "start": 1472.579,
+   "end": 1490.896,
+   "speaker": "Chris",
+   "text": "And so it has an onboard inference system, the onboard computers, the onboard models, or potentially that in combination with some remote that's doing over some sort of connection, radio connection or cellular connection, but it's still decisioning for itself."
+  },
+  {
+   "start": 1490.896,
+   "end": 1506.254,
+   "speaker": "Chris",
+   "text": "The difference according to my definition of a swarm is that the emergent quality of of the decisioning is arising from participation in many of the platforms that are participating in that unified mission or activity."
+  },
+  {
+   "start": 1506.254,
+   "end": 1526.895,
+   "speaker": "Chris",
+   "text": "But it has to decide for all of them and it may have to decide on platform A, we're looking at something, we're evaluating it, we're sensing it, we're processing based on reinforcement learning and our agents are then saying platform a, you go do this activity. Platform b, you go do that one."
+  },
+  {
+   "start": 1526.895,
+   "end": 1545.12,
+   "speaker": "Chris",
+   "text": "Platform c, you go do that one. And those are all slightly different activities as those platforms collaboratively work together based on the sensing and inferencing that's happened across the swarm to get an activity accomplished. Does that clarify a little bit?"
+  },
+  {
+   "start": 1545.12,
+   "end": 1546.952,
+   "speaker": "Daniel",
+   "text": "Yeah. That that helps."
+  },
+  {
+   "start": 1546.952,
+   "end": 1571.684,
+   "speaker": "Daniel",
+   "text": "And I'm trying maybe this is the decentralized part of what you're talking about, but part of maybe what is a challenge in my mind to think about is how such a thing would happen without a central kinda, so like, so to say like, oh, let's just take a very simple maybe it's simple, you know, in my"
+  },
+  {
+   "start": 1571.684,
+   "end": 1595.75,
+   "speaker": "Daniel",
+   "text": "mind it seems complex as well, but we have 20 robots in a manufacturing facility trying to do something. In one model, I could see where those, each of those robots detects certain things on a number of sensors, maybe cameras or temperature sensors or force sensors or something like that."
+  },
+  {
+   "start": 1595.75,
+   "end": 1601.08,
+   "speaker": "Daniel",
+   "text": "All of that is communicated back to a central processing system."
+  },
+  {
+   "start": 1601.48,
+   "end": 1610.337,
+   "speaker": "Daniel",
+   "text": "And it's really the single entity, the kind of master brain that makes the decision and communicates out the next step to all the robots."
+  },
+  {
+   "start": 1610.337,
+   "end": 1627.47,
+   "speaker": "Daniel",
+   "text": "But in a decentralized way, you talked about how there's not this kind of central there may be a central command where maybe there's oversight or something, but things somehow happen in a decentralized way. That's what I'm trying to connect in my in my brain maybe."
+  },
+  {
+   "start": 1627.47,
+   "end": 1631.139,
+   "speaker": "Chris",
+   "text": "No. That's that's a great nuance that you're pointing out there."
+  },
+  {
+   "start": 1631.139,
+   "end": 1648.278,
+   "speaker": "Chris",
+   "text": "So in the warehouse, that's not really that that's definitely a centralized environment, and you don't even have to have onboard compute for that because your robots can have a highly reliable system of communication over WiFi, you know, with a master server that's there and you're in the distances"
+  },
+  {
+   "start": 1648.278,
+   "end": 1662.38,
+   "speaker": "Chris",
+   "text": "involved or close enough to where you can have them interact with each other without having to do that. And according to the definition of the swarm that we're using here, that would not be a swarm, even though you may have many platforms working"
+  },
+  {
+   "start": 1662.46,
+   "end": 1663.26,
+   "speaker": "Daniel",
+   "text": "Multiple devices."
+  },
+  {
+   "start": 1663.42,
+   "end": 1675.839,
+   "speaker": "Chris",
+   "text": "Collaboratively, they're being controlled by by a local centralized agent. And in swarming, generally, according to this definition, you're really looking at an environment where that's not possible."
+  },
+  {
+   "start": 1675.839,
+   "end": 1690.068,
+   "speaker": "Chris",
+   "text": "You're looking, you know, what we would traditionally call edge or or, you know, far edge is another term that what people have used. Basically, where you can't count on either local or cloud environments to provide the compute."
+  },
+  {
+   "start": 1690.068,
+   "end": 1696.87,
+   "speaker": "Chris",
+   "text": "And so you have to have the compute on board, including all the activities that will arise from that compute."
+  },
+  {
+   "start": 1696.955,
+   "end": 1697.387,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 1697.387,
+   "end": 1723.294,
+   "speaker": "Daniel",
+   "text": "I'm almost imagining moving still kind of in my mind living in the industrial world if I think more to like oil and gas and like certain of the environments that are part of part of working in that industry, whether it be deep under the ocean or in very disconnected remote places where you might not"
+  },
+  {
+   "start": 1723.294,
+   "end": 1729.685,
+   "speaker": "Daniel",
+   "text": "even want to ex want to or even could expose humans to those environments."
+  },
+  {
+   "start": 1729.685,
+   "end": 1730.165,
+   "speaker": "Chris",
+   "text": "That's right."
+  },
+  {
+   "start": 1730.165,
+   "end": 1741.49,
+   "speaker": "Daniel",
+   "text": "But they're also very hard in terms of connectivity and and that sort of thing. You might want to accomplish tasks in in that sort of environment. Am I getting to the right kind of scenarios?"
+  },
+  {
+   "start": 1741.49,
+   "end": 1741.822,
+   "speaker": "Chris",
+   "text": "Okay."
+  },
+  {
+   "start": 1741.822,
+   "end": 1761.483,
+   "speaker": "Chris",
+   "text": "Like, one good one that is commonly used is the notion of disaster recovery, where you might go into an area that is geographic, you know, it may be geographically remote or may not be, but either way the infrastructure has likely things have happened with the infrastructure to where things have"
+  },
+  {
+   "start": 1761.483,
+   "end": 1770.849,
+   "speaker": "Chris",
+   "text": "been torn down, you don't have cell towers, things like that, and you don't have the level of connectivity necessary for centralized control."
+  },
+  {
+   "start": 1770.849,
+   "end": 1786.259,
+   "speaker": "Chris",
+   "text": "And so if you're thinking about disaster recovery in a swarm context, you where you do not have that infrastructure in place to guide those, then you could put drones or robots on the ground that have their own inference capability."
+  },
+  {
+   "start": 1786.259,
+   "end": 1798.414,
+   "speaker": "Chris",
+   "text": "And if you're approaching it with that decisioning entity that is decentralized that I've described then that could occur where they're actually working collaboratively to save lives."
+  },
+  {
+   "start": 1798.414,
+   "end": 1816.88,
+   "speaker": "Chris",
+   "text": "You know if there's buildings in rubble, know one robot that has that ability as maybe pulling rubble off because it has that capability while others that specialize in getting down between the rubble and they're smaller, might be in other words, not all robots may be the same."
+  },
+  {
+   "start": 1816.88,
+   "end": 1831.953,
+   "speaker": "Chris",
+   "text": "You might have a heterogeneous mix of robots with different capabilities, but they're able to dynamically go, here's a rock and it needs to be moved while you go under the rock, you other platform go under the rock looking for a survivor there."
+  },
+  {
+   "start": 1831.953,
+   "end": 1837.08,
+   "speaker": "Chris",
+   "text": "And so you can have a collection of robots that each has an optimal function. Yeah."
+  },
+  {
+   "start": 1837.08,
+   "end": 1852.03,
+   "speaker": "Chris",
+   "text": "Where they're working together to do something and ultimately save a life and you don't have, you know, maybe you've had hurricane come through or tornadoes and you don't have the normal digital infrastructure that we're all so used to today."
+  },
+  {
+   "start": 1852.59,
+   "end": 1874.018,
+   "speaker": "Daniel",
+   "text": "Well well, Chris, that that is really helpful to break down maybe some of the use cases or scenarios that maybe compare and contrast multiple agents or robots or systems that are working in an environment that maybe are in a swarm or are not in a swarm."
+  },
+  {
+   "start": 1874.018,
+   "end": 1892.057,
+   "speaker": "Daniel",
+   "text": "Maybe part of so that's helpful on the use case front. My mind is still kind of wondering on this side of the AI side, what unique AI problems are unique to the swarm environment that aren't encountered elsewhere?"
+  },
+  {
+   "start": 1892.057,
+   "end": 1905.185,
+   "speaker": "Daniel",
+   "text": "And how do those map to kind of maybe open challenges that are that are open or kind of maybe known models that are able to handle certain of these things?"
+  },
+  {
+   "start": 1905.7,
+   "end": 1911.516,
+   "speaker": "Chris",
+   "text": "Yeah. So there's I mean, I think you just kind of alluded to the complexity involved."
+  },
+  {
+   "start": 1911.516,
+   "end": 1931.358,
+   "speaker": "Chris",
+   "text": "And I think the reason we haven't had swarms before now and that they are still something that that is emerging within what is being developed is because not all of the technologies and models that you would need have been mature enough up until this point in in time to be able to do that."
+  },
+  {
+   "start": 1931.358,
+   "end": 1939.91,
+   "speaker": "Chris",
+   "text": "So there's a lot of pieces. And some of that is on the AI side and some of that is on is operating in a physical environment."
+  },
+  {
+   "start": 1940.15,
+   "end": 1950.417,
+   "speaker": "Chris",
+   "text": "And so on the AI side, you know, over the years, we've talked about these different architectures, you know, different models with different purposes."
+  },
+  {
+   "start": 1950.417,
+   "end": 1970.951,
+   "speaker": "Chris",
+   "text": "And swarming ends up taking quite a few of those and making them available to agents so that you can within a complicated physical environment, different agents on platform are working with each other to accomplish the on platform parts, and then be able to communicate and coordinate that with other"
+  },
+  {
+   "start": 1970.951,
+   "end": 1978.275,
+   "speaker": "Chris",
+   "text": "platforms that also each are multi agent multi model configurations. And so and then being able to do that."
+  },
+  {
+   "start": 1978.275,
+   "end": 1979.315,
+   "speaker": "Daniel",
+   "text": "Swarm of swarms."
+  },
+  {
+   "start": 1979.315,
+   "end": 1993.22,
+   "speaker": "Chris",
+   "text": "Yeah, sort of like if you think of all the various technologies that go into just a single platform able to do that. We're only now really getting you know, in the large getting to where these kinds of things are possible."
+  },
+  {
+   "start": 1993.22,
+   "end": 1999.232,
+   "speaker": "Chris",
+   "text": "And where the compute is powerful enough for edge devices and that the models are being reduced."
+  },
+  {
+   "start": 1999.232,
+   "end": 2013.2,
+   "speaker": "Chris",
+   "text": "We've talked a lot over the last year or two about how models are getting smaller and you get a hugging face and, you know, the vast majority of models there are very small models that are useful in a lot of specific tasks."
+  },
+  {
+   "start": 2013.2,
+   "end": 2023.91,
+   "speaker": "Chris",
+   "text": "And so you have to match up small models that can run on edge inference or or even CPUs to do various tasks for specific agents and coordinate that with sensors and comms."
+  },
+  {
+   "start": 2023.99,
+   "end": 2034.813,
+   "speaker": "Chris",
+   "text": "Yeah. To be able to accomplish stuff. So it's quite complicated. And that kind of and I use this kind of in air quotes, that kind of miniaturization of the technology."
+  },
+  {
+   "start": 2034.813,
+   "end": 2046.22,
+   "speaker": "Chris",
+   "text": "I don't mean physical miniaturization, but kind of getting everything to work and run on a remote edge device that is that is likely battery powered is is a bit of a challenge."
+  },
+  {
+   "start": 2046.22,
+   "end": 2054.14,
+   "speaker": "Chris",
+   "text": "So I think, as we look forward right now, there's, you know, we're, we're really at a inflection point in history in terms of being able to do this."
+  },
+  {
+   "start": 2054.38,
+   "end": 2070.586,
+   "speaker": "Daniel",
+   "text": "Yeah. And what just did a very practical level, I'm sure there's a great diversity here, but in some of what you're talking about, there's a unique communication element and goal setting element of these systems."
+  },
+  {
+   "start": 2070.586,
+   "end": 2090.69,
+   "speaker": "Daniel",
+   "text": "And if I look at like AI models that are running on any particular platform within the swarm, what, at a very high level, what kinds of models and tasks need to be accomplished that are associated with the swarming versus just like sensing and that sort of thing?"
+  },
+  {
+   "start": 2090.69,
+   "end": 2103.608,
+   "speaker": "Daniel",
+   "text": "Are these models that are, you know, small SVMs or something that are making a kind of binary decision or gradient boosting machines or neural networks or gen AI models?"
+  },
+  {
+   "start": 2103.608,
+   "end": 2114.31,
+   "speaker": "Daniel",
+   "text": "Like what is the diversity you see and what are the kinds of tasks you just, by way of example, a couple of them that might need to be done?"
+  },
+  {
+   "start": 2114.845,
+   "end": 2123.599,
+   "speaker": "Chris",
+   "text": "Yeah. I I it's a mixture of different models, some of which can be more traditional AI models like what we most often talk about here on the show."
+  },
+  {
+   "start": 2123.599,
+   "end": 2141.166,
+   "speaker": "Chris",
+   "text": "Some of them are more of the classical data science models because, you know, we've talked about this a number of times where you don't need to go to a bigger, harder, you know, expensive model to use if a smaller model will work, but it's very task specific and then and it's bound within the"
+  },
+  {
+   "start": 2141.166,
+   "end": 2146.861,
+   "speaker": "Chris",
+   "text": "software systems of each platform but also the software systems which govern sensing and comms."
+  },
+  {
+   "start": 2146.861,
+   "end": 2161.67,
+   "speaker": "Chris",
+   "text": "And then so you need the ability for different nodes, if you will, of what it you know, different platforms to maybe on behalf of the swarm to take on some of the computation because you can't distribute a model inference across all of the things."
+  },
+  {
+   "start": 2161.67,
+   "end": 2179.297,
+   "speaker": "Chris",
+   "text": "But what you can do is say, if you have a swarm of a dozen, I'm just obviously making this up off the top of my head, have three of the platforms running inference on a particular model for a particular task while three others do another thing and then you can you can have things like election"
+  },
+  {
+   "start": 2179.297,
+   "end": 2182.415,
+   "speaker": "Chris",
+   "text": "algorithms which decide which one you're gonna take."
+  },
+  {
+   "start": 2182.415,
+   "end": 2193.121,
+   "speaker": "Chris",
+   "text": "And so you can you can have evaluation of what who's getting the best sensing information and who has the best comms reach for the entire swarm to ensure that data gets around."
+  },
+  {
+   "start": 2193.121,
+   "end": 2205.104,
+   "speaker": "Chris",
+   "text": "So you can have some redundancy in the computation and all those things and then by election pick and election's just one mechanism. That's one common algorithmic mechanism that that one can apply."
+  },
+  {
+   "start": 2205.104,
+   "end": 2215.749,
+   "speaker": "Chris",
+   "text": "But by election within the swarm, choose who is issuing, you know, the results of the various types of inference that the agents are putting together and deciding upon a task."
+  },
+  {
+   "start": 2215.749,
+   "end": 2227.185,
+   "speaker": "Chris",
+   "text": "So that you can then go and assign specific platforms to do different parts of that task, where not every platform is doing the same thing, but they're all contributing to the larger goal."
+  },
+  {
+   "start": 2227.265,
+   "end": 2241.15,
+   "speaker": "Daniel",
+   "text": "Gotcha. Yeah. That's very helpful. Now I'm sure there's some people out there that are maybe excited by this, disturbed by this topic, maybe. Definitely."
+  },
+  {
+   "start": 2241.15,
+   "end": 2263.116,
+   "speaker": "Daniel",
+   "text": "I mean, one sense, just again, thinking about things outside of the robotic world, we talked about the birds, which are beautiful and you see the patterns which they form. I also think about like in the human context, there's interesting maybe swarm behaviors that are somewhat disturbing."
+  },
+  {
+   "start": 2263.116,
+   "end": 2275.961,
+   "speaker": "Daniel",
+   "text": "Like if you think about a mob mentality, you often hear about people, you know, maybe a a mob of people all accomplish a very disturbing thing, like a destructive thing."
+  },
+  {
+   "start": 2275.961,
+   "end": 2289.187,
+   "speaker": "Daniel",
+   "text": "And then afterwards, you know, individuals that were in that swarm say, I don't know what, you know, the individuals might not ever have done what was done by the mob, right?"
+  },
+  {
+   "start": 2289.187,
+   "end": 2301.12,
+   "speaker": "Daniel",
+   "text": "But because of this emergent behavior, things happen that maybe are outside of the bounds of any individual's, you know, moral compass or that sort of thing."
+  },
+  {
+   "start": 2301.12,
+   "end": 2316.705,
+   "speaker": "Daniel",
+   "text": "So if we take this then to the robotic or drone or industrial side, some people might say, well, how do we push one direction and not the other direction? And what is the oversight related to this?"
+  },
+  {
+   "start": 2317.43,
+   "end": 2331.652,
+   "speaker": "Chris",
+   "text": "So it's a great question. I'm glad I'm glad you brought it up in my enthusiasm for the technology. It's very easy to lose sight of this. And we had a very recent show where we talked a little bit about, know, the anthropic, I would refer people back to that."
+  },
+  {
+   "start": 2331.652,
+   "end": 2337.275,
+   "speaker": "Chris",
+   "text": "And the fact that you had, you know, models that were coming out with what we deem to be bad outcomes."
+  },
+  {
+   "start": 2337.275,
+   "end": 2350.972,
+   "speaker": "Chris",
+   "text": "And that can certainly apply here. And so you have to have some form of guardrails. And so there's two, I want to start with, there's two phrases, one of which I mentioned before. I said human operators on the loop."
+  },
+  {
+   "start": 2350.972,
+   "end": 2356.77,
+   "speaker": "Chris",
+   "text": "And human operators on the loop versus human operators in the loop are two distinct things."
+  },
+  {
+   "start": 2357.01,
+   "end": 2368.952,
+   "speaker": "Chris",
+   "text": "Right now in the in the military space, based on current regulations here in The US and stuff, you you most often are talking about in the loop interactions between humans and stuff."
+  },
+  {
+   "start": 2368.952,
+   "end": 2388.635,
+   "speaker": "Chris",
+   "text": "But as you go forward, and this is not a military specific thing, this is something that you're gonna see in commercial and industrial as well, as you start talking about swarm capabilities with emergent properties happening, then the challenge is that there are sometimes you want a human to be able"
+  },
+  {
+   "start": 2388.635,
+   "end": 2395.787,
+   "speaker": "Chris",
+   "text": "to step in the loop directly into that processing and say yes, no or make a selection or something like that."
+  },
+  {
+   "start": 2395.787,
+   "end": 2415.471,
+   "speaker": "Chris",
+   "text": "But there are other times when you're talking about a larger swarm where you need a human who where the it may be there may be too much going on and there may be too many of these platforms flying around or on the ground for one human to track everything at every moment and interact but you can have"
+  },
+  {
+   "start": 2415.471,
+   "end": 2433.58,
+   "speaker": "Chris",
+   "text": "a human on the loop, can say for the overall goal or for the thing the swarm decides approve or disapprove, you know, if there an emergent behavior comes up, and the swarm makes a decision based on what it's seeing in real time, then you can say, No, that's not going to work."
+  },
+  {
+   "start": 2433.58,
+   "end": 2447.258,
+   "speaker": "Chris",
+   "text": "And that's what a human on the loop does is you can it gives you that guardrail of saying, that's not the emergent behavior I want, you know, it's time to go back or maybe do a full recall and shut down."
+  },
+  {
+   "start": 2447.258,
+   "end": 2462.755,
+   "speaker": "Chris",
+   "text": "So I think if you really want to learn more on these kinds of things you're starting to see I it's, I'm not sure that I can think of a specific swarm. I'll have to do some research and see if there's any specific swarming classes."
+  },
+  {
+   "start": 2462.755,
+   "end": 2475.625,
+   "speaker": "Chris",
+   "text": "A lot of the kind of drone and robot systems that you can get out there in open source. For instance, there's ROS and ROS two, which is the robotic operating system, first and second version."
+  },
+  {
+   "start": 2475.945,
+   "end": 2486.364,
+   "speaker": "Chris",
+   "text": "ROS two takes a slightly different approach to ROS one, so there are some people on each version. I know ROS two has some swarming capabilities in there to build on."
+  },
+  {
+   "start": 2486.364,
+   "end": 2497.351,
+   "speaker": "Chris",
+   "text": "It doesn't instantly give you swarm capability but it has some tools in there that you can start building on and that might be a good place to start to learn about the topic."
+  },
+  {
+   "start": 2497.351,
+   "end": 2516.231,
+   "speaker": "Chris",
+   "text": "But in general, kind of staying tuned into learning sources, including this podcast, where you can learn about multi agent environments and as we increasingly are talking about physical world deployments of AI technologies, those are all good places to to consume because this is a very cutting edge"
+  },
+  {
+   "start": 2516.231,
+   "end": 2517.81,
+   "speaker": "Chris",
+   "text": "area to to be focused on."
+  },
+  {
+   "start": 2518.05,
+   "end": 2529.607,
+   "speaker": "Daniel",
+   "text": "Yeah. It seems like a lot of a lot of things are developing, and I personally am very excited about some of the things happening in robotics."
+  },
+  {
+   "start": 2529.607,
+   "end": 2554.033,
+   "speaker": "Daniel",
+   "text": "Obviously, we've maybe some of us, the more we see chat interfaces, it's like we just wanna see some other application of of AI technology, which that is only that's such a small segment of what is possible with AI, even Gen AI, there's so many more ways that that will, I think, become embedded in"
+  },
+  {
+   "start": 2554.033,
+   "end": 2572.148,
+   "speaker": "Daniel",
+   "text": "our physical spaces. If you just wanna search for kind of this idea of physical AI, I know that's a big topic of kind of AI embedded in our physical spaces, maybe not through chat interfaces, but through other interfaces."
+  },
+  {
+   "start": 2572.148,
+   "end": 2580.59,
+   "speaker": "Daniel",
+   "text": "And one thing that I've really enjoyed seeing is the stuff coming out of, Pollen Robotics, p o l l e n."
+  },
+  {
+   "start": 2580.59,
+   "end": 2591.641,
+   "speaker": "Daniel",
+   "text": "That's a company that I believe if if I'm not mistaken was acquired by Hugging Face and they're releasing a lot of well, I don't know a lot."
+  },
+  {
+   "start": 2591.641,
+   "end": 2611.06,
+   "speaker": "Daniel",
+   "text": "They're releasing robotic systems that are more geared towards experimentation, open source development, integration of open models, integration of apps and exchanging of those apps even within Hugging Face spaces but for actual physical systems."
+  },
+  {
+   "start": 2611.06,
+   "end": 2627.005,
+   "speaker": "Daniel",
+   "text": "Actually, Prediction Guard, our company, we got one of the or ordered one of these, I think it's Ricci Mini, robots. Looking forward to playing around with that in our office. That should be really fun."
+  },
+  {
+   "start": 2627.005,
+   "end": 2647.953,
+   "speaker": "Daniel",
+   "text": "So I think also there's an increasing number of ways that people can access even physical systems or robots in a much more accessible way than before where maybe everything was coming out of whatever it was, Boston Dynamics or or wherever very, very expensive millions of dollars systems here."
+  },
+  {
+   "start": 2647.953,
+   "end": 2659.75,
+   "speaker": "Daniel",
+   "text": "There's ways to access these kind of systems, whether it's drones or robots or that sort of thing in in a in a much more accessible way, which is really encouraging."
+  },
+  {
+   "start": 2659.99,
+   "end": 2675.627,
+   "speaker": "Chris",
+   "text": "It's not expensive anymore. So in the maker space, there is a lot of resources. A lot of it is based on stuff you may already know, like Arduino or Raspberry Pi, and you know, adding a Jetson in their carrier boards where you basically get some basic stuff."
+  },
+  {
+   "start": 2675.627,
+   "end": 2687.37,
+   "speaker": "Chris",
+   "text": "So we're gonna see more and more of this going forward. And as people really kind of get even some of the more advanced topics figured out, It's gonna be in all of our lives in the years ahead."
+  },
+  {
+   "start": 2687.61,
+   "end": 2692.083,
+   "speaker": "Chris",
+   "text": "So we're gonna see a rapid introduction into daily life of these things."
+  },
+  {
+   "start": 2692.083,
+   "end": 2706.805,
+   "speaker": "Chris",
+   "text": "And so if this topic interests you, definitely, I would encourage you just as I do, is to go out and jump into the maker space and and for very little money, you can have some pretty interesting experiences building some of these things."
+  },
+  {
+   "start": 2706.885,
+   "end": 2721.397,
+   "speaker": "Daniel",
+   "text": "Yeah. And I it's occurring to me that after this, we'll we'll put up, maybe a a webinar, that where we could talk about these things a little bit more, maybe even demonstrating some things with with robotics."
+  },
+  {
+   "start": 2721.397,
+   "end": 2738.56,
+   "speaker": "Daniel",
+   "text": "So don't forget to check out practicalai.fm/ webinars for, upcoming times that that will be live where discussions can happen. And, yeah, just really appreciate you helping us deep dive into these subjects, Chris. It's been it's been really good."
+  },
+  {
+   "start": 2738.56,
+   "end": 2741.2,
+   "speaker": "Chris",
+   "text": "It's a fun topic. Happy to do it. Thanks a lot, Daniel."
+  },
+  {
+   "start": 2741.2,
+   "end": 2742.32,
+   "speaker": "Daniel",
+   "text": "Alright. See you soon."
+  },
+  {
+   "start": 2742.32,
+   "end": 2743.2,
+   "speaker": "Chris",
+   "text": "See you later."
+  },
+  {
+   "start": 2749.92,
+   "end": 2765.294,
+   "speaker": "Jerod",
+   "text": "Alright. That's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2765.294,
+   "end": 2769.95,
+   "speaker": "Jerod",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show."
+  },
+  {
+   "start": 2769.95,
+   "end": 2779.271,
+   "speaker": "Jerod",
+   "text": "Check them out at predictionguard.com. Also, thanks to Breakmaster Cylinder for the Beats, and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

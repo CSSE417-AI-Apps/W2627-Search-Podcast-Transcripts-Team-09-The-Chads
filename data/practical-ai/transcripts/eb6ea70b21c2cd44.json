@@ -1,0 +1,1122 @@
+{
+ "filename": "eb6ea70b21c2cd44",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Software and hardware acceleration with Groq"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: How do you enable AI acceleration (at both the hardware and software layers) that stays ahead of rapid industry shifts? In this episode, Dhananjay Singh from Groq dives into the evolving landscape of AI inference and acceleration. We explore how Groq optimizes the"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "serving layer, adapts to industry shifts, and supports emerging model architectures. Featuring: Dhananjay Singh – LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Links: Groq Sponsors: Augment Code - Developer AI that uses deep understanding of your large"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "codebase and how you build software to deliver personalized code suggestions and insights. Augment provides relevant, contextualized code right in your IDE or Slack. It transforms scattered knowledge into code or answers, eliminating time spent searching docs or interrupting teammates."
+  },
+  {
+   "start": 4.0,
+   "end": 22.364,
+   "speaker": "Jerod",
+   "text": "Welcome to Practical AI, the podcast that makes artificial intelligence practical, productive, and accessible to all. If you like this show, you will love the changelog. It's news on Mondays, deep technical interviews on Wednesdays, and on Fridays, an awesome talk show for your weekend enjoyment."
+  },
+  {
+   "start": 22.364,
+   "end": 28.795,
+   "speaker": "Jerod",
+   "text": "Find us by searching for the changelog wherever you get your podcasts. Thanks to our partners at fly.io."
+  },
+  {
+   "start": 28.795,
+   "end": 33.43,
+   "speaker": "Jerod",
+   "text": "Launch your AI apps in five minutes or less. Learn how fly.io."
+  },
+  {
+   "start": 44.685,
+   "end": 61.23,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI podcast. This is Daniel Witenack. I am CEO at Prediction Guard, and I'm joined as always by my cohost, Chris Benson, who is a principal AI research engineer at Lockheed Martin. How are doing, Chris?"
+  },
+  {
+   "start": 61.23,
+   "end": 63.39,
+   "speaker": "Chris",
+   "text": "Doing very well. How's it going today, Daniel?"
+  },
+  {
+   "start": 63.55,
+   "end": 80.715,
+   "speaker": "Daniel",
+   "text": "It's going great. Yeah. It's been fun, productive week in the AI world over here at Prediction Guard, so no complaints. But this is a really I'm excited about this episode because it's one I've been wanting to make happen for quite a while."
+  },
+  {
+   "start": 81.195,
+   "end": 93.89,
+   "speaker": "Daniel",
+   "text": "Today, we'll be talking about both AI hardware and software with DJ Singh, who is a staff machine learning engineer at Grok. How are doing DJ?"
+  },
+  {
+   "start": 94.13,
+   "end": 98.21,
+   "speaker": "DJ",
+   "text": "Hey, Daniel. Thanks for having me. It's been going well, yeah."
+  },
+  {
+   "start": 98.45,
+   "end": 109.61,
+   "speaker": "Daniel",
+   "text": "Yeah, good, good. Yeah. And I guess we should specify for our audience, this is Groq as in G R O Q. I imagine maybe some people get confused these days with that."
+  },
+  {
+   "start": 109.61,
+   "end": 126.695,
+   "speaker": "Daniel",
+   "text": "But yeah, this is one that I've been really excited about, DJ, because I've been observing what Grok has been doing for some time and, of course, innovating in a lot of different ways, like I mentioned on the hardware side and on the software side."
+  },
+  {
+   "start": 127.095,
+   "end": 147.41,
+   "speaker": "Daniel",
+   "text": "Could you maybe just set the stage for us a little bit in terms of the overall ecosystem as you see it in terms of what may be a bloated term of, like, AI accelerator or hardware and also the software that goes along with that and and kinda where Grok fits into that ecosystem."
+  },
+  {
+   "start": 147.65,
+   "end": 169.764,
+   "speaker": "DJ",
+   "text": "Right. So I think I'll first start and just quickly brief about Grok. So Grok is, of course, a company which provides fast AI inference solutions. So whether it's text, image, or audio, we are delivering AI responses at blistering speeds and order of magnitude more than traditional providers."
+  },
+  {
+   "start": 169.764,
+   "end": 177.16,
+   "speaker": "DJ",
+   "text": "Now you spoke of AI accelerators and, traditionally, training and inference has been done on GPUs."
+  },
+  {
+   "start": 177.64,
+   "end": 193.098,
+   "speaker": "DJ",
+   "text": "But I think in the last few years, we've seen all sorts of AI accelerators come in place. So there are those, more mobile device oriented ones that phone companies like Samsung and Apple come up with, right?"
+  },
+  {
+   "start": 193.098,
+   "end": 201.76,
+   "speaker": "DJ",
+   "text": "And then there are more more stuff happening on the server side, part of which is what Grok is also leading towards."
+  },
+  {
+   "start": 202.08,
+   "end": 213.625,
+   "speaker": "Daniel",
+   "text": "Yeah. That's great. And on the server or hardware side, am I correct? Is sort of Grok does have have their own hardware that they've developed over time."
+  },
+  {
+   "start": 214.105,
+   "end": 217.945,
+   "speaker": "Daniel",
+   "text": "Is that right? What's kind of been the progression of that and a current state?"
+  },
+  {
+   "start": 217.945,
+   "end": 239.091,
+   "speaker": "DJ",
+   "text": "Absolutely. So Grok developed this technology which we call as Grok LPU. It's essentially a software and hardware platform which comes together to deliver that breakthrough performance of low latency and high throughput But Grok's how Grok got into it was first to develop that software."
+  },
+  {
+   "start": 239.091,
+   "end": 250.585,
+   "speaker": "DJ",
+   "text": "So we developed the software compiler first before moving on to the hardware side, kind of a shift in how traditional development was being done previously."
+  },
+  {
+   "start": 251.23,
+   "end": 265.47,
+   "speaker": "Daniel",
+   "text": "And did that mean, that does seem very unique to me. So what was the, I guess, the motivation or the thought process behind taking maybe that non standard approach, kind of compiler first, then hardware?"
+  },
+  {
+   "start": 265.805,
+   "end": 279.485,
+   "speaker": "DJ",
+   "text": "Yeah. No. Absolutely. So, traditionally, as I mentioned, development is done and that a new accelerator is developed. So if somebody makes the hardware first and then the software has to deal with the inefficiencies of the hardware."
+  },
+  {
+   "start": 280.17,
+   "end": 302.524,
+   "speaker": "DJ",
+   "text": "Whereas when Grok decided, and now this company is founded by Jonathan Ross, our CEO, who was a co founder of, Google's TPU program, the tensor processing unit program, and based on his learnings from there, one of the key decisions was let's develop the software first. Right?"
+  },
+  {
+   "start": 302.524,
+   "end": 321.246,
+   "speaker": "DJ",
+   "text": "So we have developed this software compiler which helps to convert these, AI models into, this code which runs on the Grok LPU, but specifically, the compiler is responsible for, scheduling each and every operation of that AI model."
+  },
+  {
+   "start": 321.246,
+   "end": 337.305,
+   "speaker": "DJ",
+   "text": "So you can think of it like an AI model in terms of computers made up of, like, additions and multiplications. And, it kind of the software compiler, it, decides where and when to schedule something."
+  },
+  {
+   "start": 338.17,
+   "end": 361.315,
+   "speaker": "DJ",
+   "text": "And that goes into our, you know, various design principles, one of which, of course, I mentioned is to be, software first. Right? Now you might ask, why, do we do this. Right? So one one key consideration is that not only does the software have to deal with hardware inefficiencies."
+  },
+  {
+   "start": 361.315,
+   "end": 383.496,
+   "speaker": "DJ",
+   "text": "Right? But there are other aspects of the hardware which can add on delays, whereas Grok prefers to have a deterministic system in place. So determinism, I would say, is like deterministic compute and networking to kinda have an understanding of where and when to schedule an operation."
+  },
+  {
+   "start": 383.496,
+   "end": 393.035,
+   "speaker": "DJ",
+   "text": "So to understand this, we can consider an analogy. Now imagine a car driving around along the road with several stop signs."
+  },
+  {
+   "start": 393.515,
+   "end": 409.324,
+   "speaker": "DJ",
+   "text": "Stopping at every sign is essential for safety, but it does add some delays. Right? Now what if the world was perfectly scheduled and we knew where to start the car and drive at maximum speeds so that there are no collisions. Right?"
+  },
+  {
+   "start": 409.324,
+   "end": 423.975,
+   "speaker": "DJ",
+   "text": "So there would be no need for these stop signs, no delays as such, and it also makes a more efficient use of the road since you can then have more cars and everybody's, like, going at maximum or near maximum speeds."
+  },
+  {
+   "start": 424.295,
+   "end": 448.255,
+   "speaker": "DJ",
+   "text": "So to reflect this analogy and back to the hardware space, Grok chose to remove components which can add delays. So it could be, let's say, network switches or other even algorithmic delays, some sort of algorithms which control packet switching. These all things add non determinism into the system."
+  },
+  {
+   "start": 448.255,
+   "end": 460.331,
+   "speaker": "Daniel",
+   "text": "I did wanna maybe some of our listeners out there, like you've been talking about this compiler level which, you know, I think of a compiler, similar to what you said as, hey."
+  },
+  {
+   "start": 460.331,
+   "end": 480.964,
+   "speaker": "Daniel",
+   "text": "I'm writing some higher level software code that's compiled to these instructions that run under the hood on the actual hardware components doing, as you said, additions or or whatever those sorts of numerical operations are. But people might sort of be confused also in terms of the software stack."
+  },
+  {
+   "start": 480.964,
+   "end": 490.073,
+   "speaker": "Daniel",
+   "text": "They may be familiar with something like CUDA, which helps, you know, have have drivers to run on certain hardware like NVIDIA GPUs."
+  },
+  {
+   "start": 490.073,
+   "end": 506.635,
+   "speaker": "Daniel",
+   "text": "Or I know, you know, we've we've worked a little bit with, Intel Gaudi processors, and there's driver package Synapse, which is similar in that sort of way, helps translate kind of your higher level code to run on these hardware components."
+  },
+  {
+   "start": 506.635,
+   "end": 519.34,
+   "speaker": "Daniel",
+   "text": "Could you help us kind of map out that software stack, like where this compiler fits in? And are there other components like these drivers that would have a parallel in the Grok world?"
+  },
+  {
+   "start": 519.58,
+   "end": 536.54,
+   "speaker": "DJ",
+   "text": "Yeah. So traditionally, as you've mentioned like on let's say Nvidia ecosystem, there are like tons of engineers who go and create these kernels which are invoked when you have some sort of model operations."
+  },
+  {
+   "start": 536.54,
+   "end": 558.581,
+   "speaker": "DJ",
+   "text": "So there would be maybe even thousands of engineers in the company who would work towards developing this very specialized kernels to go and execute things. However, due to the the structure of the GPU itself architecturally, this is not the best philosophy for design."
+  },
+  {
+   "start": 558.581,
+   "end": 563.005,
+   "speaker": "DJ",
+   "text": "You know, I'm sure the audience is familiar with GPUs."
+  },
+  {
+   "start": 563.65,
+   "end": 579.568,
+   "speaker": "DJ",
+   "text": "I remember playing games on them growing up and editing videos, and these grew up to be more powerful in the recent decades. But, know, GPU started in the nineties and the design hasn't changed all that much."
+  },
+  {
+   "start": 579.568,
+   "end": 601.76,
+   "speaker": "DJ",
+   "text": "We've had an addition of high bandwidth memory and other hardware components to it, but all of it essentially is still the original design, you know, originating from the original design. It does make the system to be again less deterministic, so that goes back to the compiler system here."
+  },
+  {
+   "start": 601.76,
+   "end": 606.505,
+   "speaker": "DJ",
+   "text": "And let's let's talk about the NVIDIA GPU kernels here, right?"
+  },
+  {
+   "start": 606.825,
+   "end": 620.093,
+   "speaker": "DJ",
+   "text": "So they have to deal with the different hierarchies of memories as an example. So for those of the listeners who are familiar with the different memory systems in a computer system, right?"
+  },
+  {
+   "start": 620.093,
+   "end": 637.525,
+   "speaker": "DJ",
+   "text": "So you might be familiar with like an L1 cache, which has like an even time or access time of like one nanosecond, but you do then have these bigger memories which are high bandwidth memories, which are like closer to 50 to one hundred nanosecond."
+  },
+  {
+   "start": 637.525,
+   "end": 654.18,
+   "speaker": "DJ",
+   "text": "And for a task to be processed performantly, data needs to be fetched from between these different memories onto the compute, which is there, and that transfer of data adds in more delays. And since this is a conservative system, right?"
+  },
+  {
+   "start": 654.18,
+   "end": 671.485,
+   "speaker": "DJ",
+   "text": "So let's say you have two operations and one depends on the other, it's waiting on that operation to complete. So it adds on further delays, you know. So one operation is stuck on waiting on the data. The other operation is stuck on the the second operation. Right?"
+  },
+  {
+   "start": 671.725,
+   "end": 686.8,
+   "speaker": "DJ",
+   "text": "So that kinds of just incrementally adds more and more delays into this. So that's the an example of how the traditional, I guess, compiler or the traditional kernel based system, doesn't scale as well."
+  },
+  {
+   "start": 686.8,
+   "end": 700.905,
+   "speaker": "DJ",
+   "text": "What Grok chooses to do, of course, is not have any kernels whatsoever, but have a compiler which controls this at a fine grained level. So a typical system will have multiple chips. Right?"
+  },
+  {
+   "start": 701.35,
+   "end": 715.256,
+   "speaker": "DJ",
+   "text": "So AI, you know, I'm sure people are familiar with models like LAMA 70,000,000,000, right? And these models tend to be spread across multiple GPUs and even on multiple Grok chips, right?"
+  },
+  {
+   "start": 715.256,
+   "end": 731.256,
+   "speaker": "DJ",
+   "text": "And this compiler kind of controls how this model is precisely split across these different chips and how it's executed and to get the best performance out of it down to the level of the chipset and the networking."
+  },
+  {
+   "start": 731.256,
+   "end": 747.405,
+   "speaker": "DJ",
+   "text": "So as I mentioned before, we've removed a lot of the hardware which adds delay and this sort of scheduling is done, by by Grox compiler alongside with some assistance from the, of course, the firmware which is there."
+  },
+  {
+   "start": 747.565,
+   "end": 764.379,
+   "speaker": "Chris",
+   "text": "And I appreciate that. As we talk, I'm trying to get a good sense of kind of how the whole stack looks as you're starting to dive into it. You've talked a bit about the kind of the compiler versus having a kernel at the model layer there."
+  },
+  {
+   "start": 764.379,
+   "end": 785.291,
+   "speaker": "Chris",
+   "text": "But with you guys covering both the hardware and the software, would you say Grok, as I try to understand that whole business model that you're approaching it with, is it more of an integrator that's full stack all the way from the hardware up through the OS and into the model layers, or from an"
+  },
+  {
+   "start": 785.291,
+   "end": 791.72,
+   "speaker": "Chris",
+   "text": "integration layer? Are you writing most of the software stack that's touching the hardware?"
+  },
+  {
+   "start": 791.72,
+   "end": 805.774,
+   "speaker": "Chris",
+   "text": "How do you choose whether to go pick, and I'm just pulling things out of there, not attributing to you, but going and picking Linux and picking CUDA and picking this and picking that versus what you're writing to create your own full stack?"
+  },
+  {
+   "start": 805.774,
+   "end": 812.45,
+   "speaker": "Chris",
+   "text": "How do you, I'm trying to get a sense of kind of how that's distributed, those decisions from a design standpoint."
+  },
+  {
+   "start": 812.45,
+   "end": 829.705,
+   "speaker": "DJ",
+   "text": "Yeah. No. That's a great question. So all the way from our starting stack, right, so let's start at the top. So most folks end up when think about using AI models in production would end up using some sort of API."
+  },
+  {
+   "start": 830.025,
+   "end": 849.484,
+   "speaker": "DJ",
+   "text": "So we our cloud organization designed a REST compatible API. It's compatible with OpenAI spec, which is there, which makes it very easy for developers to really integrate with it. And then that ties into all the way into our, rest of our stack."
+  },
+  {
+   "start": 849.484,
+   "end": 872.85,
+   "speaker": "DJ",
+   "text": "And to answer your question directly, yes, most of the stack has been custom written. We are of course using some, Linux based primitives which are there, underneath our system, and there are of course some components, such as, for the compiler, there is this, MLIR system which is being used."
+  },
+  {
+   "start": 873.57,
+   "end": 886.556,
+   "speaker": "DJ",
+   "text": "MLIR is like a compiler term. I don't want to go super deep into it, but it's like a multi level intermediate representation which kind of helps to transform things in between."
+  },
+  {
+   "start": 886.556,
+   "end": 898.435,
+   "speaker": "DJ",
+   "text": "So overall, I would say this entire design pattern has been thought through from scratch, and it's taken the company a couple of iterations to get to that point."
+  },
+  {
+   "start": 907.34,
+   "end": 924.179,
+   "speaker": "Sponsor",
+   "text": "Well, friends, I am here with a new friend of mine, Scott Dietzen, CEO of Augment Code. I'm excited about this. Augment taps into your team's collective knowledge, your code base, your documentation, your dependencies. It is the most context aware developer AI, so you won't just code faster."
+  },
+  {
+   "start": 924.179,
+   "end": 925.505,
+   "speaker": "Sponsor",
+   "text": "You also build smarter."
+  },
+  {
+   "start": 925.505,
+   "end": 934.68,
+   "speaker": "Sponsor",
+   "text": "It's an ask me anything for your code. It's your deep thinking buddy. It's your StanFlow antidote. Okay, Scott. So for the foreseeable future, AI assisted is here to stay."
+  },
+  {
+   "start": 934.68,
+   "end": 948.735,
+   "speaker": "Sponsor",
+   "text": "It's just a matter of getting the AI to be a better assistant. And in particular, I want help on the thinking part, not necessarily the coding part. Can you speak to the thinking problem versus the coding problem and the potential false dichotomy there?"
+  },
+  {
+   "start": 948.735,
+   "end": 963.35,
+   "speaker": "Sponsor",
+   "text": "A couple of different points to make. You know, AIs have gotten good at making incremental changes, at least when they understand customer software. So first and the biggest limitation that these AIs have today, they really don't understand anything about your code base."
+  },
+  {
+   "start": 963.35,
+   "end": 973.003,
+   "speaker": "Sponsor",
+   "text": "If you take GitHub Copilot, for example, it's like a fresh college graduate understands some programming languages and algorithms, but doesn't understand what you're trying to do."
+  },
+  {
+   "start": 973.003,
+   "end": 980.445,
+   "speaker": "Sponsor",
+   "text": "And as a result of that, something like two thirds of the community on average drops off of the product, especially the expert developers."
+  },
+  {
+   "start": 980.525,
+   "end": 987.997,
+   "speaker": "Sponsor",
+   "text": "Augment is different. We use retrieval augmented generation to deeply mine the knowledge that's inherent inside your code base."
+  },
+  {
+   "start": 987.997,
+   "end": 1001.0,
+   "speaker": "Sponsor",
+   "text": "So we are a copilot that is an expert and that can help you navigate the code base, help you find issues and fix them and resolve them over time much more quickly than you can trying to tutor up a novice on your software."
+  },
+  {
+   "start": 1001.415,
+   "end": 1008.775,
+   "speaker": "Sponsor",
+   "text": "So you're often compared to GitHub Copilot. I got to imagine that you have a hot take. What's your hot take on GitHub Copilot?"
+  },
+  {
+   "start": 1008.775,
+   "end": 1024.732,
+   "speaker": "Sponsor",
+   "text": "I think it was a great one point zero product, and I think they've done a huge service in promoting AI. But I think the game has We have moved from AIs that are new college graduates to, in effect, AIs that are now among the best developers in your code base."
+  },
+  {
+   "start": 1024.732,
+   "end": 1037.424,
+   "speaker": "Sponsor",
+   "text": "And that difference is a profound one for software engineering in particular. If you're writing a new application from scratch, you want a web page that'll play tic tac toe, piece of cake to crank that out."
+  },
+  {
+   "start": 1037.424,
+   "end": 1044.325,
+   "speaker": "Sponsor",
+   "text": "But if you're looking at tens of millions of line code base like many of our customers, Lemonade is one of them."
+  },
+  {
+   "start": 1044.325,
+   "end": 1058.588,
+   "speaker": "Sponsor",
+   "text": "I mean, 10,000,000 line mono repo As they move engineers inside and around that code base and hire new engineers, just the workload on senior developers to mentor people into areas of the code base they're not familiar with is hugely painful."
+  },
+  {
+   "start": 1058.588,
+   "end": 1071.555,
+   "speaker": "Sponsor",
+   "text": "An AI that knows the answer and is available seven by 24, you don't have to interrupt anybody and can help coach you through whatever you're trying to work on, hugely empowering to an engineer working on unfamiliar code."
+  },
+  {
+   "start": 1071.555,
+   "end": 1090.087,
+   "speaker": "Sponsor",
+   "text": "Very cool. Well, friends, AugmentCode is developer AI that uses deep understanding of your large code and how you build software to deliver personalized code suggestions and insights. A good next step is to go to augmentcode.com. That's augmentc0de.com."
+  },
+  {
+   "start": 1090.087,
+   "end": 1097.705,
+   "speaker": "Sponsor",
+   "text": "Request a free trial, contact sales, or if you're an open source project, Augment is free to you to use."
+  },
+  {
+   "start": 1097.865,
+   "end": 1106.97,
+   "speaker": "Sponsor",
+   "text": "Learn more at AugmentCode.com. That's augmentc0de.com. Augment Code Com."
+  },
+  {
+   "start": 1112.49,
+   "end": 1128.278,
+   "speaker": "Daniel",
+   "text": "So, DJ, you you mentioned that the a lot of the focus around, you know, really that design from the hardware layer up through those software layers and and digging into all of those was to achieve fast inference."
+  },
+  {
+   "start": 1128.278,
+   "end": 1148.46,
+   "speaker": "Daniel",
+   "text": "Could you tell us a little bit about the kinds of models that you've run on Grok and just some highlights in terms of when you say fast performance, what does that mean practice? Now I've seen some pretty impressive numbers on your website, so I won't steal your thunder."
+  },
+  {
+   "start": 1148.46,
+   "end": 1156.875,
+   "speaker": "Daniel",
+   "text": "But yeah, just talk a little bit about kind of what is achievable with what kinds of models on the Grok platform."
+  },
+  {
+   "start": 1157.38,
+   "end": 1177.455,
+   "speaker": "DJ",
+   "text": "Yeah. So first of all, you know, I I share some numbers, but we are just getting started. So these numbers are only gonna get better with time. But, like, let's say let's take LAMA $370,000,000,000 as an example tends to be one of those industry standards for comparing performance."
+  },
+  {
+   "start": 1177.455,
+   "end": 1187.92,
+   "speaker": "DJ",
+   "text": "So we've had numbers all the way from like 300 tokens per second to like, multiple thousands tokens per second depending on those use cases, right?"
+  },
+  {
+   "start": 1187.92,
+   "end": 1203.778,
+   "speaker": "DJ",
+   "text": "And, yeah, we've had some smaller models which go up to several thousand tokens per second. We've had our one of our speech to text models called Whisper, which is again an OpenAI model running on on Grok."
+  },
+  {
+   "start": 1203.778,
+   "end": 1212.365,
+   "speaker": "DJ",
+   "text": "And this model, I think we've gotten around 200 x as the speed of factor as they discuss it in the audio world."
+  },
+  {
+   "start": 1212.76,
+   "end": 1224.158,
+   "speaker": "Daniel",
+   "text": "Yeah. And and maybe talk a little bit about and maybe for those out there that aren't they're trying to process these thousands of tokens per second, what does that imply?"
+  },
+  {
+   "start": 1224.158,
+   "end": 1243.62,
+   "speaker": "Daniel",
+   "text": "I would say, you know, if you're using a chat interface, for example, and and something is responding at thousands of tokens a second, it's potentially a wall of text. It's sort of almost all at once as far as our human eyes see it. Could you talk a little bit about the implications of that?"
+  },
+  {
+   "start": 1243.62,
+   "end": 1261.429,
+   "speaker": "Daniel",
+   "text": "So I mentioned the chat interface, which certainly some people are using chat interfaces. Right? But at the enterprise level for true enterprise AI use cases, why is fast inference for these kinds of models why is that important?"
+  },
+  {
+   "start": 1261.429,
+   "end": 1270.139,
+   "speaker": "Daniel",
+   "text": "Because in a chat interface, I can only read so much text so fast with my own human mind as it comes back to me."
+  },
+  {
+   "start": 1270.139,
+   "end": 1290.515,
+   "speaker": "Daniel",
+   "text": "Could you give us some and I certainly have my own thoughts on this, but I'm wondering if you could think about why does that speed matter in enterprise use cases, and why does it matter to push that maybe further you know, our own speed of reading, for example?"
+  },
+  {
+   "start": 1290.595,
+   "end": 1308.354,
+   "speaker": "DJ",
+   "text": "No. Great question. So I think if you were to start with, what Google studies from a decade perception over, like, search results is like if it takes longer than I think it's about two hundred milliseconds or so, somebody, like, lose interest, you know?"
+  },
+  {
+   "start": 1308.354,
+   "end": 1319.655,
+   "speaker": "DJ",
+   "text": "So speed is critical, whether it's for the enterprise or everyday people, right? I mean, we've demonstrated this several times and, you can try out for yourself."
+  },
+  {
+   "start": 1319.655,
+   "end": 1332.844,
+   "speaker": "DJ",
+   "text": "You can have like, let's say you open ChatGPT with something like O1 or you have Grok on the side with one of our reasoning models, and you can try comparing them side by side."
+  },
+  {
+   "start": 1332.844,
+   "end": 1347.682,
+   "speaker": "DJ",
+   "text": "So what becomes more critical as I'm coming to is that we like everybody thinks of speed as as being, yes, it's important for real time applications, but then there is the aspect of accuracy, right?"
+  },
+  {
+   "start": 1347.682,
+   "end": 1369.039,
+   "speaker": "DJ",
+   "text": "So if you could reason for longer, for let's say in the case of our reasoning model, so we've had like deepseq r one for example, right, and these models, they generate a lot of tokens. And if you can reason for longer, you can get higher quality results as a as a consequence of this."
+  },
+  {
+   "start": 1369.039,
+   "end": 1373.535,
+   "speaker": "DJ",
+   "text": "So while not making the system too slow for the user, right?"
+  },
+  {
+   "start": 1373.535,
+   "end": 1381.295,
+   "speaker": "DJ",
+   "text": "So whether again it's enterprise or it's for everyday users, speed can translate to quality as well."
+  },
+  {
+   "start": 1381.77,
+   "end": 1400.971,
+   "speaker": "Chris",
+   "text": "So to extend that just a little bit, if you are, and we kind of been talking directly about inference speed and stuff like that, more from the practitioner standpoint, if you're maybe a business manager or a business owner out there, and you're looking at Grok, and you're kinda comparing it against"
+  },
+  {
+   "start": 1400.971,
+   "end": 1419.979,
+   "speaker": "Chris",
+   "text": "more traditional inference options that are already out there, when you're talking in terms of speed, and for instance, being able to have the time to do the research and stuff, what are some of the use cases from a business standpoint where they need to go, it's time for us to reassess the more"
+  },
+  {
+   "start": 1419.979,
+   "end": 1430.575,
+   "speaker": "Chris",
+   "text": "traditional routes that we've taken on inference, and look at Grok for these solutions? Could you talk a little bit about what some of those business cases would be?"
+  },
+  {
+   "start": 1430.815,
+   "end": 1450.494,
+   "speaker": "DJ",
+   "text": "Yeah. I mean, if you care about accuracy, speed or cost, you should consider Grok. So not only are we fast, the Grok LPO architecture allows us to give really low cost or I would say, our cost per token are really low, and we pass on those savings to all of our customers."
+  },
+  {
+   "start": 1450.494,
+   "end": 1465.615,
+   "speaker": "DJ",
+   "text": "So if you are concerned about any of these cases and you wanna work with different modalities, if you care about image, text, or audio, if you care about rag, if you care about reasoning, we are there for you."
+  },
+  {
+   "start": 1465.615,
+   "end": 1482.146,
+   "speaker": "Daniel",
+   "text": "Yeah. And just to tie into that as well, some people might be listening to this and and thinking in their mind, oh, Grok has this whole platform that they've designed, hardware and software. I don't have a I don't have a I don't have a data center."
+  },
+  {
+   "start": 1482.146,
+   "end": 1491.945,
+   "speaker": "Daniel",
+   "text": "It's going to be expensive for me to spin up racks of of these things. Could you talk a little bit about I could be mistaken, so please correct me."
+  },
+  {
+   "start": 1491.945,
+   "end": 1512.239,
+   "speaker": "Daniel",
+   "text": "I think that is something that can happen. There are physical systems that people can access and use and potentially bring into their infrastructure. But I know also I see a login, I see API as you mentioned, REST API in your previous answer about the developer experience."
+  },
+  {
+   "start": 1512.239,
+   "end": 1531.12,
+   "speaker": "Daniel",
+   "text": "Maybe just talk through some of those access patterns and also how you as a company have thought about which of those you provide. Because certainly there advantages on the hardware side of maybe a fixed cost, but then there's the burden to support that."
+  },
+  {
+   "start": 1531.12,
+   "end": 1545.295,
+   "speaker": "Daniel",
+   "text": "Just talk us through a little bit about the strategy that you all have taken. Because you are deploying this whole platform, how have you thought about providing that to users and in what sort of, what sort of access patterns, I guess?"
+  },
+  {
+   "start": 1545.615,
+   "end": 1565.793,
+   "speaker": "DJ",
+   "text": "Right. So I'd say to start with, one can go to our website grok.com and just experience the speed themselves. It's a chat interface, and then it's trivial to sign up for our, account over there, and on a free tier, we offer like tons of tokens over there for free."
+  },
+  {
+   "start": 1565.793,
+   "end": 1569.157,
+   "speaker": "DJ",
+   "text": "You can sign up and, get access to our APIs."
+  },
+  {
+   "start": 1569.157,
+   "end": 1588.8,
+   "speaker": "DJ",
+   "text": "So, once you get access to our APIs and let's say you've already been using an existing API, let's say you're using OpenAI, it's it's pretty easy for you to switch to, Grok and, it's maybe a single or two line change and just try it out for yourself, right?"
+  },
+  {
+   "start": 1588.96,
+   "end": 1607.133,
+   "speaker": "DJ",
+   "text": "We firmly believe in letting people experience the magic themselves other than us talking about it. I think just actions speak louder. So, yeah. For, of course, our deep enterprise customers, we, of course, do offer other services on that side, right?"
+  },
+  {
+   "start": 1607.133,
+   "end": 1615.17,
+   "speaker": "DJ",
+   "text": "So, we're talking about single tenant and then there's, of course, multi tenant based architectures over there."
+  },
+  {
+   "start": 1615.17,
+   "end": 1634.105,
+   "speaker": "DJ",
+   "text": "So we do offer dedicated instances where there's a real need for that, and we do manage that. So now Grok kind of deploys its own data centers, and we offer those all all over an API. So it's very easy for our customers to go and sign up and use them."
+  },
+  {
+   "start": 1634.105,
+   "end": 1649.04,
+   "speaker": "Chris",
+   "text": "I'm gonna ask you if you would if if you could kinda talk a little bit about it just because as folks are listening and stuff and they will go try that out afterward, and I know that we'll have links in the show notes to the site so that they can do that."
+  },
+  {
+   "start": 1649.04,
+   "end": 1666.083,
+   "speaker": "Chris",
+   "text": "But could you talk a little bit about, and you could pick your example, but you mentioned the OpenAI, and something that they've probably had experience with. It's one of those things that everybody has at least touched at some point out there, and you're providing a better experience here."
+  },
+  {
+   "start": 1666.083,
+   "end": 1669.07,
+   "speaker": "Chris",
+   "text": "And could you talk a little bit about what that is?"
+  },
+  {
+   "start": 1669.07,
+   "end": 1684.59,
+   "speaker": "Chris",
+   "text": "When you talk about go experience this yourself, and you're gonna see how amazing it is, could you talk through what you've seen your customers experience in that way, just so that listeners will kinda get a sense, or maybe a preview of what they should experience?"
+  },
+  {
+   "start": 1685.075,
+   "end": 1693.955,
+   "speaker": "Chris",
+   "text": "Having messed around with OpenAI for a while and now they're going over to Brock and they're doing that and they're going, woah, this is amazing. What is that amazing that you're expecting them to see?"
+  },
+  {
+   "start": 1694.035,
+   "end": 1708.543,
+   "speaker": "DJ",
+   "text": "Well, first of all, people are are just amazed by the speed that they get, like the speed of the output that comes up, you know, whether it's text or audio, you just get the output right away right there."
+  },
+  {
+   "start": 1708.543,
+   "end": 1725.682,
+   "speaker": "DJ",
+   "text": "It's it's really, really fast and it's, I think, really makes people think of new ways of doing things. So, you know, one example from our developer community and, you know, our developer community has grown to over a million developers now."
+  },
+  {
+   "start": 1725.682,
+   "end": 1744.67,
+   "speaker": "DJ",
+   "text": "So one one recent example from a hackathon was that somebody, developed this snowboarding navigation system based on Grok, taking images and kind of trying to guide people while snowboarding. As I mean, my mind was blown by these creative geniuses that are out there."
+  },
+  {
+   "start": 1745.285,
+   "end": 1751.365,
+   "speaker": "DJ",
+   "text": "Just amazing. So all sorts of new applications out there, enabled by the speed."
+  },
+  {
+   "start": 1751.765,
+   "end": 1761.885,
+   "speaker": "Daniel",
+   "text": "Well, DJ, I I do wanna follow-up on some of what you had talked about there on the developer community. So could you maybe clarify one thing for me?"
+  },
+  {
+   "start": 1761.885,
+   "end": 1782.398,
+   "speaker": "Daniel",
+   "text": "So there's the the Grock systems that you have deployed and models that you have deployed in those systems, which it sounds like if I'm interpreting things right, people can just use, I'm assuming your programming language clients or REST API to access that API and build off of those models that are"
+  },
+  {
+   "start": 1782.398,
+   "end": 1793.954,
+   "speaker": "Daniel",
+   "text": "in that environment. So in that case, it's sort of accessing models maybe in a, like you say, in a similar way to they would access OpenAI models and that sort of thing."
+  },
+  {
+   "start": 1793.954,
+   "end": 1804.005,
+   "speaker": "Daniel",
+   "text": "Is there another side of the developer community that is saying, Hey, well, we're actually, we have our own custom models, whatever those might be."
+  },
+  {
+   "start": 1804.165,
+   "end": 1820.47,
+   "speaker": "Daniel",
+   "text": "What is the process? I guess my question is, what is the process of getting a model supported on Grok? You've talked about mainly kind of the Gen AI level models of LLM or vision or transcription."
+  },
+  {
+   "start": 1820.47,
+   "end": 1845.093,
+   "speaker": "Daniel",
+   "text": "How wide is the support for models in terms of, Hey, if I have this model I'm thinking in my mind, in a manufacturing scenario, if I have a model that's a very specific model that needs to run at extremely fast speeds to classify the quality of products coming off of a manufacturing line, right?"
+  },
+  {
+   "start": 1845.093,
+   "end": 1847.09,
+   "speaker": "Daniel",
+   "text": "But it's a custom model."
+  },
+  {
+   "start": 1847.09,
+   "end": 1865.555,
+   "speaker": "Daniel",
+   "text": "I say, Okay, Grok has the fastest inference. What should I expect in terms of model support as of now in terms of architectures and then your vision for that in the future and also how maybe people could contribute there if there is an opportunity."
+  },
+  {
+   "start": 1865.875,
+   "end": 1882.165,
+   "speaker": "DJ",
+   "text": "Yeah. I think right now, one can just reach out to our sales team and we can figure it out. So based on, the workload and, the size of the model and things like that, we could we could figure out what's the best path going forward."
+  },
+  {
+   "start": 1882.165,
+   "end": 1895.635,
+   "speaker": "DJ",
+   "text": "Now going to the future, we have some very exciting developments, but I don't want to spoil that right now since it's still a work in progress. So I guess we'll disclose that whenever we can."
+  },
+  {
+   "start": 1895.715,
+   "end": 1917.242,
+   "speaker": "Daniel",
+   "text": "And maybe kind of along with that, I know we have, you know, even my team, tried out running models on a variety of GPU alternatives. Sometimes what happens there is the latest model comes out on the market, and it's maybe you know, supported in certain driver ecosystems very quickly."
+  },
+  {
+   "start": 1917.242,
+   "end": 1938.92,
+   "speaker": "Daniel",
+   "text": "And then maybe on some of these alternates, there's a there needs to be a kinda longer pathway for support in kind of custom software stacks that aren't, aren't GPU based. How do you all navigate that right now? I know, of course, our team is small and it's hard for us to navigate that."
+  },
+  {
+   "start": 1939.64,
+   "end": 1959.765,
+   "speaker": "Daniel",
+   "text": "Maybe you have people thinking about those things every day. But yeah, how do you navigate that challenge as an engineering team to support all of these different models as they're coming out given that you have a completely different software stack than others are working with in the ecosystem?"
+  },
+  {
+   "start": 1960.39,
+   "end": 1978.601,
+   "speaker": "DJ",
+   "text": "Yeah. If you think about it, we don't have to write kernels per model level, you know? So when a new model comes out, generally on the GPU world and even other custom accelerators, typically, people spend a lot of time writing more optimal versions of it."
+  },
+  {
+   "start": 1978.601,
+   "end": 1988.885,
+   "speaker": "DJ",
+   "text": "So you might hear about, new coder kernels being launched. Let's say, you know, after the original attention, there was the flash attention one."
+  },
+  {
+   "start": 1989.44,
+   "end": 1999.63,
+   "speaker": "DJ",
+   "text": "So that's like more optimal way of running some of these models on the GPU. But we don't have to do this, at a per model level."
+  },
+  {
+   "start": 1999.63,
+   "end": 2023.46,
+   "speaker": "DJ",
+   "text": "What ends up happening is as we enhance our compiler over time, all these enhancements just reflect onto all of the models that we end up supporting, and the process to support, different models on Grok is, kind of similar. We end up spending some time removing vendor specific hardcodings. Right?"
+  },
+  {
+   "start": 2023.46,
+   "end": 2042.811,
+   "speaker": "DJ",
+   "text": "So there tends to be a lot of GPU specific code, which we end up removing. And then we kind of run our compiler to translate this into, you know, finally to the Grok hardware, but there are a lot of knobs we turn, tweak, and turn to give you the best possible performance of of that."
+  },
+  {
+   "start": 2042.811,
+   "end": 2054.23,
+   "speaker": "DJ",
+   "text": "And as the compiler improves with time, we just end up passing on these improvements to all the models right away. So our effort per model is is not as high, you know."
+  },
+  {
+   "start": 2054.47,
+   "end": 2072.887,
+   "speaker": "Daniel",
+   "text": "So, just to clarify on that point, these models would kind of roll out. You would kind of build into the compiler kind of less vendor specific thing or more general functionality over time, which would expand your ability to support certain types of operations."
+  },
+  {
+   "start": 2072.887,
+   "end": 2085.73,
+   "speaker": "Daniel",
+   "text": "But you wouldn't necessarily be able to say, hey. I've got this random model. I created my you know, some research team created their own architecture, right, of of this crazy thing."
+  },
+  {
+   "start": 2085.81,
+   "end": 2101.355,
+   "speaker": "Daniel",
+   "text": "It may take some effort to kind of map that into the Grok software stack, but maybe if I'm hearing right, sort of less burden over time as the ecosystem develops. Is that the right way to inter interpret that?"
+  },
+  {
+   "start": 2101.435,
+   "end": 2117.185,
+   "speaker": "DJ",
+   "text": "Partially, yes. But I would add that if you think about what the Grok system is at the heart of it, right, it's matrix multiplication and vector matrix multiplications. And that's what most machine learning models are there. Right? Yes."
+  },
+  {
+   "start": 2117.185,
+   "end": 2134.021,
+   "speaker": "DJ",
+   "text": "When we have a generational shift like transformers, one might want to go and look at what's the new model type and how well does it map to our hardware. We might want to have some strategies to address some of that, right?"
+  },
+  {
+   "start": 2134.021,
+   "end": 2148.819,
+   "speaker": "DJ",
+   "text": "But fundamentally, models haven't changed all that much, after the transformers have been introduced. Now, you know, you kind of hear about, diffusion models, even in the text world most recently."
+  },
+  {
+   "start": 2148.819,
+   "end": 2161.05,
+   "speaker": "DJ",
+   "text": "But as long as these fundamentals don't change frequently, I think our our core belief of, just supporting this wide ecosystem of models continues to live sturdy."
+  },
+  {
+   "start": 2161.37,
+   "end": 2182.857,
+   "speaker": "DJ",
+   "text": "If you if you look at other AI accelerators, some of them have gone and hard coded, let's say, to the transformer architecture itself, and their bet is that super specialization is the way to go. But our belief is that we would like to support a more wider scale of models."
+  },
+  {
+   "start": 2182.857,
+   "end": 2203.794,
+   "speaker": "DJ",
+   "text": "And that's that's pretty much, what our compiler system would do to kind of map between this high level, let's say, PyTorch model into the Grok platform, converting it to, let's say, intermediate layer where the compiler could work independently of what model it is."
+  },
+  {
+   "start": 2203.794,
+   "end": 2213.475,
+   "speaker": "DJ",
+   "text": "So there's no hard coupling, let's say, to a particular model or to even an architecture type. It's it's very low coupling."
+  },
+  {
+   "start": 2215.11,
+   "end": 2227.126,
+   "speaker": "Chris",
+   "text": "I'm curious. I've been been really kinda spinning on the on kind of the speed of of you're talking about in terms of inference and some of the capabilities that your stack offers."
+  },
+  {
+   "start": 2227.126,
+   "end": 2246.996,
+   "speaker": "Chris",
+   "text": "As in general as the model ecosystem has been developing into second half of last year and into this year, raging into this year, kind of agentic AI, and then that's kind of evolving into physical AI, and so you're dealing with robotics and autonomy and things like that that you're supporting to"
+  },
+  {
+   "start": 2246.996,
+   "end": 2266.934,
+   "speaker": "Chris",
+   "text": "where we're expecting an explosion of devices out there in the world that these systems are supporting, what is your strategy forward and approach for thinking about kind of physical AI that we're evolving into, where you have agents that are interacting with physical devices that are interacting"
+  },
+  {
+   "start": 2266.934,
+   "end": 2277.07,
+   "speaker": "Chris",
+   "text": "with us in the real world, so it's not all in the data center, but the data center's supporting that. How does that fit into your overall view forward?"
+  },
+  {
+   "start": 2277.31,
+   "end": 2281.341,
+   "speaker": "DJ",
+   "text": "Yeah, I think the AI industry revolves very rapidly."
+  },
+  {
+   "start": 2281.341,
+   "end": 2304.131,
+   "speaker": "DJ",
+   "text": "Like personally, I don't think, there can be any long term strategy which will not need adjustments based on developments, but, our belief is still that I think edge based deployments, you know, and calling things over over APIs, will be the preferred, interface, going forward for a long time,"
+  },
+  {
+   "start": 2304.131,
+   "end": 2322.116,
+   "speaker": "DJ",
+   "text": "right? So, sure, your, let's say, mobile chip might be able to perform some basic level tasks over there. But if you need like really high accuracy, high quality, model inference, doing this over an API, I think would get you there."
+  },
+  {
+   "start": 2322.116,
+   "end": 2329.48,
+   "speaker": "DJ",
+   "text": "So compared to the, you know, like, model size which you can actually deploy on a mobile phone."
+  },
+  {
+   "start": 2329.48,
+   "end": 2332.2,
+   "speaker": "DJ",
+   "text": "So just another example for, like, an edge device."
+  },
+  {
+   "start": 2332.28,
+   "end": 2352.93,
+   "speaker": "Daniel",
+   "text": "I have one question for you just as a as an engineer that has been working on at the forefront of this inference technology, what has been some of the challenges that, I guess, you've faced as you've really dug into these problems, maybe that were unexpected or maybe they were expected for you?"
+  },
+  {
+   "start": 2352.93,
+   "end": 2363.99,
+   "speaker": "Daniel",
+   "text": "What have been some of the biggest challenges and maybe some learnings that looking back on your time working on this system, you can share with the audience?"
+  },
+  {
+   "start": 2364.495,
+   "end": 2373.535,
+   "speaker": "DJ",
+   "text": "Yeah. No. Great question. As I said, I think the AI industry moves really fast and sometimes there are these shifts. Right?"
+  },
+  {
+   "start": 2373.535,
+   "end": 2395.451,
+   "speaker": "DJ",
+   "text": "So we saw this shift to large language models and that's when the company itself kind of pivoted to focus on this. So Meta releasing LAMA and the LAMA two series of models was really what got our company to, focus on this side and really push on this, right? So similarly, I think we are a startup."
+  },
+  {
+   "start": 2395.451,
+   "end": 2411.63,
+   "speaker": "DJ",
+   "text": "We are always pushing on all fronts, always trying to improve on things. So whenever there's some new architectural change, we look to see how we could best adapt our system for that to get to maximize throughput, right?"
+  },
+  {
+   "start": 2411.87,
+   "end": 2434.361,
+   "speaker": "DJ",
+   "text": "So sometimes there are these kind of changes and, you know, this is something which actually excites me about Grok and working at such a talent dense company. My colleagues really come up with really great exciting new ways of doing things to really push the bar on some of these things."
+  },
+  {
+   "start": 2434.361,
+   "end": 2449.72,
+   "speaker": "DJ",
+   "text": "So, maybe it's like could be a mixture of experts or reasoning models whenever something new comes up. Right? I think that's getting the maximum performance out of that is something we care about."
+  },
+  {
+   "start": 2450.085,
+   "end": 2455.605,
+   "speaker": "DJ",
+   "text": "We deeply care about. And, yeah, I think that's been, one of the key areas."
+  },
+  {
+   "start": 2455.845,
+   "end": 2474.451,
+   "speaker": "Daniel",
+   "text": "Awesome. Well, as we kind of get close to an endpoint here, this has been fascinating. I'm wondering, DJ, if you could just close us out by sharing some of the things that you think about personally kind of going into this next year. As you mentioned, things are moving so fast."
+  },
+  {
+   "start": 2474.451,
+   "end": 2476.86,
+   "speaker": "Daniel",
+   "text": "There are shifts that are happening."
+  },
+  {
+   "start": 2477.26,
+   "end": 2484.805,
+   "speaker": "Daniel",
+   "text": "What are some of the things that are most exciting for you as you kind of head into this next year of development and work?"
+  },
+  {
+   "start": 2484.805,
+   "end": 2503.211,
+   "speaker": "DJ",
+   "text": "So as a developer and amateur data scientist, I would say that for me, the push on the coding side of the AI world has been very exciting. It helps me kind of think about how can I have more impact, whether it's at Grok or in the world in general?"
+  },
+  {
+   "start": 2503.211,
+   "end": 2517.817,
+   "speaker": "DJ",
+   "text": "So the push of AI on the coding side, reasoning models, multiple modalities and the fusion of all of this, right? I think that's what I really want to look forward to for the next couple of years."
+  },
+  {
+   "start": 2517.817,
+   "end": 2526.61,
+   "speaker": "DJ",
+   "text": "There's of course the robotics bit which we touched upon, but that I feel is probably a couple of years down the line."
+  },
+  {
+   "start": 2526.69,
+   "end": 2540.477,
+   "speaker": "Daniel",
+   "text": "Awesome. Well, thank you, DJ, for for representing Grok, and and, congratulations on what you and the team have achieved, which is which is really amazing and and monumental work. So great work. Keep it going."
+  },
+  {
+   "start": 2540.477,
+   "end": 2547.205,
+   "speaker": "Daniel",
+   "text": "We'll be excited to follow the story and and hope to get an update again on the podcast sometime soon."
+  },
+  {
+   "start": 2547.205,
+   "end": 2547.765,
+   "speaker": "Daniel",
+   "text": "Thanks."
+  },
+  {
+   "start": 2547.845,
+   "end": 2549.685,
+   "speaker": "DJ",
+   "text": "Sounds great, guys. Thanks for having me."
+  },
+  {
+   "start": 2557.07,
+   "end": 2574.355,
+   "speaker": "Jerod",
+   "text": "All right, that is our show for this week. If you haven't checked out our Changelog newsletter, head to changelog.com/news. There you'll find 29 reasons. Yes, 29 reasons why you should subscribe. I'll tell you reason number 17."
+  },
+  {
+   "start": 2574.675,
+   "end": 2577.395,
+   "speaker": "Jerod",
+   "text": "You might actually start looking forward to Mondays."
+  },
+  {
+   "start": 2577.395,
+   "end": 2580.035,
+   "speaker": "DJ",
+   "text": "Sounds like somebody's got a case of the Mondays."
+  },
+  {
+   "start": 2580.59,
+   "end": 2594.11,
+   "speaker": "Jerod",
+   "text": "28 more reasons are waiting for you at changelog.com/news. Thanks again to our partners at Fly.io, to Brakemaster Cylinder for the Beats, and to you for listening. That is all for now, but we'll talk to you again next time."
+  }
+ ]
+}

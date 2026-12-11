@@ -1,0 +1,1302 @@
+{
+ "filename": "d2807d73ca95da76",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: AI at the Edge is a different operating environment"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: What does “AI at the edge” really mean in 2026, and why does it matter now more than ever before? In this episode, we’re joined by Brandon Shibley, Edge AI Solutions Engineering Lead at Qualcomm’s Edge Impulse, to discuss the current state and future of Edge AI in 2026."
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "We discuss Gen AI, Small Models, and Cascades of Models, along with real-world constraints like latency, power, and privacy. We also dive into the role of MLOps, evolving hardware, and how developers can start building practical edge AI systems today. Featuring: Brandon Shibley – LinkedIn Chris"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Benson – Website, LinkedIn, Bluesky, GitHub, X Daniel Whitenack – Website, GitHub, X Links: Read our Ultimate Guide to Edge AI Download your copy of O'Reilly's AI at the Edge Check out the Edge Impulse blog Sign-up for an expert led trial of Edge Impulse Upcoming Events: Register for upcoming"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "webinars here!"
+  },
+  {
+   "start": 1.76,
+   "end": 17.594,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI Podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.594,
+   "end": 35.77,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 35.77,
+   "end": 37.13,
+   "speaker": "Narrator",
+   "text": "Now onto the show."
+  },
+  {
+   "start": 41.855,
+   "end": 57.09,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI Podcast. This is Daniel Whitenack. I am CEO at Prediction Guard, and I'm joined as always by my cohost, Chris Benson, who is a principal AI and autonomy research engineer. How are doing, Chris?"
+  },
+  {
+   "start": 57.09,
+   "end": 64.69,
+   "speaker": "Chris",
+   "text": "Hey. Doing great. You know, looking forward to another show. And like always, we're getting really edgy out there in AI topics, aren't you?"
+  },
+  {
+   "start": 64.69,
+   "end": 83.98,
+   "speaker": "Daniel",
+   "text": "I'm I'm definitely on the edge of my seat for for this discussion. I've I've been been thinking about it a lot, because today, we we have with us Brandon Shibley, who is the edge AI solutions engineering lead at Edge Impulse, which is a Qualcomm company. Welcome, Brandon. How are doing?"
+  },
+  {
+   "start": 83.98,
+   "end": 88.7,
+   "speaker": "Brandon",
+   "text": "Doing great. It's an honor to be here. Been a fan of the podcast, so it's great to join."
+  },
+  {
+   "start": 88.7,
+   "end": 92.3,
+   "speaker": "Daniel",
+   "text": "Oh, that's that's great to hear. That's it's always a good connection to make."
+  },
+  {
+   "start": 92.7,
+   "end": 99.565,
+   "speaker": "Chris",
+   "text": "Any any thanks for putting up with our terrible puns here as we as we, start the show off. We're famous for terrible puns."
+  },
+  {
+   "start": 99.565,
+   "end": 100.045,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 100.045,
+   "end": 100.845,
+   "speaker": "Brandon",
+   "text": "I'm here for it."
+  },
+  {
+   "start": 100.845,
+   "end": 117.136,
+   "speaker": "Daniel",
+   "text": "Nice. Nice. Well, I it's been a while since we've had a full episode talking about edge AI or AI at the edge or machine learning at the edge or however whatever combination of things you you want to make."
+  },
+  {
+   "start": 117.136,
+   "end": 132.148,
+   "speaker": "Daniel",
+   "text": "I'm wondering if you could just give us a little bit of an update or a kind of state of edge AI or AI at the edge in 2026, maybe highlighting first what what does the edge mean in in 2026?"
+  },
+  {
+   "start": 132.148,
+   "end": 147.88,
+   "speaker": "Daniel",
+   "text": "And then maybe ways that if if there are different ways in which AI is being applied at the edge than it has maybe traditionally been applied in in previous, previous years or or eras, if you will."
+  },
+  {
+   "start": 147.88,
+   "end": 160.252,
+   "speaker": "Brandon",
+   "text": "Sure. So, allow me to start with the definition of edge, I take a pretty broad view of the edge and practically speaking, in my mind, it's anything that is not in the cloud."
+  },
+  {
+   "start": 160.252,
+   "end": 171.409,
+   "speaker": "Brandon",
+   "text": "Now, depending on who you ask, they have far more specific definitions and we get into, like, far edge, near edge, edge of network, and all of these things."
+  },
+  {
+   "start": 171.409,
+   "end": 190.146,
+   "speaker": "Brandon",
+   "text": "In my world, we we deal with all of it, so, you know, edge just means we're taking AI, we're gonna embed it somewhere that's that's not in a data center, not in the cloud, but usually close to the real world where real data is captured and where the sensors are."
+  },
+  {
+   "start": 190.146,
+   "end": 193.65,
+   "speaker": "Brandon",
+   "text": "To tech, you know, where is it going at the edge?"
+  },
+  {
+   "start": 193.65,
+   "end": 202.724,
+   "speaker": "Brandon",
+   "text": "The good news is with the, you know, with everything that's going on with AI, we're seeing a lot of innovation around silicon."
+  },
+  {
+   "start": 202.724,
+   "end": 220.441,
+   "speaker": "Brandon",
+   "text": "That's enabling us to embed models at the edge with greater efficiency, more capability, and so we're seeing that, you know, the the industry is adapting to the needs of AI as we're gonna bring it into the real world, and so that's very exciting."
+  },
+  {
+   "start": 220.441,
+   "end": 241.975,
+   "speaker": "Brandon",
+   "text": "We're seeing also some other, you know, we call it pressures or trends, you know, economically speaking, tons of money has been going into AI research, at the same time, you know, the economy is also putting pressure to, you know, to achieve productive outcomes, you know, an ROI on investment, that"
+  },
+  {
+   "start": 241.975,
+   "end": 263.508,
+   "speaker": "Brandon",
+   "text": "pressure's always been there at the edge, by the way, so I think what that means is there is a rationalization that's actually pretty healthy, ensuring that when we apply AI, that, you know, it is doing something productive and ultimately achieving some kind of return on investment, so that's a lot"
+  },
+  {
+   "start": 263.508,
+   "end": 277.84,
+   "speaker": "Brandon",
+   "text": "of what I end up collaborating with companies on, is really understanding what it means to achieve a positive outcome for them, and then we can discuss like the technical methods on which we're going"
+  },
+  {
+   "start": 277.84,
+   "end": 301.54,
+   "speaker": "Daniel",
+   "text": "to get there. And would you character, I I mean, I know the last few three or four years have been dominated by certain types of models, specifically generative AI models, and many people thinking, of course, of these large models. I mean, it's even in the name, large large language model."
+  },
+  {
+   "start": 301.54,
+   "end": 315.76,
+   "speaker": "Daniel",
+   "text": "And and those, you know, I I guess those models people might not think of as living kind of in the in the physical world or or at the edge. Is that is that a fair assumption?"
+  },
+  {
+   "start": 315.84,
+   "end": 324.383,
+   "speaker": "Daniel",
+   "text": "Or I I know we've seen kind of people talking about SLMs, small language models. How how has that shifted over time?"
+  },
+  {
+   "start": 324.383,
+   "end": 345.15,
+   "speaker": "Daniel",
+   "text": "I guess, you know, if we look back five to ten years, the types of models that were being run maybe in disconnected environments or on a factory floor or, at the edge in some sense versus now? Has has there also been that shift as the market has moved to kind of these Gen AI tools?"
+  },
+  {
+   "start": 345.445,
+   "end": 357.746,
+   "speaker": "Brandon",
+   "text": "Yeah, absolutely, I mean, language models are still relatively new phenomenon, right, but they, in the last couple of years, we've seen them kind of explode in different directions."
+  },
+  {
+   "start": 357.746,
+   "end": 371.271,
+   "speaker": "Brandon",
+   "text": "They're getting bigger in the cloud, they're getting smaller at the edge, and that's a good thing, it means that, you know, there's there's a broader range of possibilities to to solve problems with."
+  },
+  {
+   "start": 371.271,
+   "end": 387.787,
+   "speaker": "Brandon",
+   "text": "So we're gonna have trillion plus parameter models that you can never practically fit at the edge that are gonna be in a data center somewhere, and then we're gonna have much smaller versions of LLMs, even SLMs, that we can embed into devices."
+  },
+  {
+   "start": 387.787,
+   "end": 404.03,
+   "speaker": "Brandon",
+   "text": "Know, edge devices are growing to accommodate those small to mid size LLMs. We're talking on the order of, you know, single digit to tens of billions of parameters can be accommodated in some form of edge hardware, even edge AI appliances."
+  },
+  {
+   "start": 404.35,
+   "end": 423.919,
+   "speaker": "Brandon",
+   "text": "These are things that have, you know, let's say, 64 or under 28 gigabytes of memory, for example. They have powerful MPUs or GPUs to be able to do the inference, and they can be embedded into a premise or even into vehicles or things like that to to accommodate these kinds of models."
+  },
+  {
+   "start": 423.919,
+   "end": 436.323,
+   "speaker": "Brandon",
+   "text": "Now, the smaller size of those models makes them, you know, implications of them being small mean that they don't have quite the same kind of like knowledge capacity as we call it."
+  },
+  {
+   "start": 436.323,
+   "end": 452.998,
+   "speaker": "Brandon",
+   "text": "It's kind of a rough term, but the idea means they're not gonna be necessarily great for retaining tons of, like, real world knowledge, but where they shine is where they're specialized and fine tuned for specific specialized, you know, data."
+  },
+  {
+   "start": 452.998,
+   "end": 460.44,
+   "speaker": "Brandon",
+   "text": "And so there, I think this is what the industry is beginning to become more effective at, is achieving that."
+  },
+  {
+   "start": 460.44,
+   "end": 468.517,
+   "speaker": "Brandon",
+   "text": "That means doing more with less, essentially. And it's not just SLMs, it's all kinds of AI models where we see this."
+  },
+  {
+   "start": 468.517,
+   "end": 489.405,
+   "speaker": "Brandon",
+   "text": "I personally work with a lot of other kinds of neural networks as well, and there, it's always been about, you know, curating datasets, training those specialized models for specialized needs, and if anything, what we're seeing now is a lot more of combining these models into really interesting, you"
+  },
+  {
+   "start": 489.405,
+   "end": 510.153,
+   "speaker": "Brandon",
+   "text": "know, cascades or ensembles of models, in order to leverage sort of the best of all of them, and at the edge, we really have to remain pretty lean, so it means, in many cases, what we're doing is a combination of different lean models to get exactly the characteristics we need to solve problems at"
+  },
+  {
+   "start": 510.153,
+   "end": 510.78,
+   "speaker": "Brandon",
+   "text": "the edge."
+  },
+  {
+   "start": 510.94,
+   "end": 528.494,
+   "speaker": "Chris",
+   "text": "I guess one of the things that I'd like to take a moment and maybe back up a little bit, and as we've kind of dived into smaller models at the edge, but maybe for listeners who have not had experience themselves operating at the edge, could we talk a little bit about, or could you kind of explain a"
+  },
+  {
+   "start": 528.494,
+   "end": 546.108,
+   "speaker": "Chris",
+   "text": "little bit about some of the characteristics that you find at the edge that make it kind of a distinct operating environment that you're having to cater to, you know, in terms of, you know, security, latency, comms between things, but just kind of like the the whole set of characteristics that makes"
+  },
+  {
+   "start": 546.108,
+   "end": 557.615,
+   "speaker": "Chris",
+   "text": "it very distinct from the cloud environment. Because I because I think most people probably listening out there that have done stuff have have been operating in cloud environments instead of this."
+  },
+  {
+   "start": 557.615,
+   "end": 573.2,
+   "speaker": "Brandon",
+   "text": "Absolutely. I mean, this is a key point. I'm glad you brought it up because it's these constraints are what we have to live and die by at the edge. So what are those constraints? Size, power, connectivity, which may or may not be there or be reliable."
+  },
+  {
+   "start": 574.385,
+   "end": 586.655,
+   "speaker": "Brandon",
+   "text": "We're dealing also with cost constraints at the edge, as I mentioned, it's, you know, many of these products have to be, you know, sold into very cost sensitive markets, that plays a huge factor."
+  },
+  {
+   "start": 586.655,
+   "end": 599.743,
+   "speaker": "Brandon",
+   "text": "Reliability may be key, latency in the case where we're dealing with, let's say, robots, or anything that's gotta take immediate action in the real world based on the the data that it's, you know, collecting."
+  },
+  {
+   "start": 599.743,
+   "end": 616.355,
+   "speaker": "Brandon",
+   "text": "And then also privacy, so, you know, users are going to be, you know, in many cases, we're talking about systems used by people and the kind of data that's being captured with cameras and microphones and other sensors is sensitive data that should be kept private."
+  },
+  {
+   "start": 616.355,
+   "end": 625.29,
+   "speaker": "Brandon",
+   "text": "And so, that's, another element we're often dealing with. In fact, a lot of these are, you you can think of it almost like double edge issues."
+  },
+  {
+   "start": 625.61,
+   "end": 644.761,
+   "speaker": "Brandon",
+   "text": "Both the challenge that you face at the edge, but it's also the opportunity. Privacy is a good example of that. Edge is an opportunity to keep that private data at the edge and not proliferate it out onto the internet and into the cloud and in places where, you know, users would prefer it not go."
+  },
+  {
+   "start": 644.761,
+   "end": 659.85,
+   "speaker": "Brandon",
+   "text": "And so, to contrast that with the cloud, obviously, we've got far fewer constraints around power, around compute, you know, usually things are compute in the cloud where latency is less of an issue, although it still may be important,"
+  },
+  {
+   "start": 660.25,
+   "end": 662.645,
+   "speaker": "Daniel",
+   "text": "but, yeah, the"
+  },
+  {
+   "start": 662.645,
+   "end": 678.317,
+   "speaker": "Brandon",
+   "text": "pressure to bring things to the edge is often driven by things like latency, privacy, and, you know, there's, in general, the economics as well, because you're thinking about where is it most efficient to do computation, you'd want to do it near the data."
+  },
+  {
+   "start": 678.317,
+   "end": 683.787,
+   "speaker": "Brandon",
+   "text": "I mean, otherwise, we're, we need connectivity, we're gonna be paying for cloud services."
+  },
+  {
+   "start": 683.787,
+   "end": 700.935,
+   "speaker": "Brandon",
+   "text": "A lot of these systems already have some compute, like, at the edge, and a lot of times it's underutilized, right, it's being used to do certain things, but if you've already got compute there, you can also use it to do a lot of your data computation and AIs. You know, there's a"
+  },
+  {
+   "start": 700.935,
+   "end": 711.366,
+   "speaker": "Daniel",
+   "text": "lot of economical, you know, economic benefits of leveraging the compute at the edge, rather than have to pay a lot to compute at scale in the cloud."
+  },
+  {
+   "start": 711.366,
+   "end": 730.339,
+   "speaker": "Daniel",
+   "text": "And how does this, we've talked about sort of real people using this technology in the kind of physical real world, maybe not at their computer screen. I I know one of the big topics kind of coming into this year that I even I just saw LinkedIn post about is physical AI."
+  },
+  {
+   "start": 730.339,
+   "end": 741.89,
+   "speaker": "Daniel",
+   "text": "How does that jargon kind of overlap with edge AI or relate to it, maybe for people that are kind of trying to parse through some of the hype and the and the jargon?"
+  },
+  {
+   "start": 741.89,
+   "end": 758.76,
+   "speaker": "Brandon",
+   "text": "Yeah. It's it's difficult because there's some jargon and buzzwords, and I think in some way, edge AI, physical AI can be a buzzword, but it's also referring to a real, you know, use case and phenomenon, which is that we can put AI out in the real world."
+  },
+  {
+   "start": 758.76,
+   "end": 772.509,
+   "speaker": "Brandon",
+   "text": "And in the case of physical AI, would say it just sometimes is distinguished from edge AI in that it really relates to taking physical action in the real world. Think about robotics or self driving vehicles."
+  },
+  {
+   "start": 772.509,
+   "end": 782.605,
+   "speaker": "Brandon",
+   "text": "Not only are they sensing the world and making predictions about it, but then they're also translating those predictions into taking action at the edge."
+  },
+  {
+   "start": 783.245,
+   "end": 801.13,
+   "speaker": "Brandon",
+   "text": "So, I would say, you know, if there is a distinction, that's generally what the distinction is between edge and physical, but there's also a ton of overlap. Obviously, any physical AI is essentially also about sensing and making predictions of the data that's that's out there in the real world."
+  },
+  {
+   "start": 801.13,
+   "end": 817.607,
+   "speaker": "Daniel",
+   "text": "And could you describe a little bit, I I know there's so many people and, you know, many developers that are probably listening to this show that have primarily interacted with AI through, API endpoints, you know, over over the Internet."
+  },
+  {
+   "start": 817.607,
+   "end": 834.292,
+   "speaker": "Daniel",
+   "text": "Those seem fairly fast in in many cases and there might be some people thinking out there, you know, oh, well, now we have Starlink and we have these these endpoints. What are you talking about with with latency or or these sorts of things?"
+  },
+  {
+   "start": 834.292,
+   "end": 855.149,
+   "speaker": "Daniel",
+   "text": "Could you just kinda drive home on that point and maybe with with, you know, theoretical examples or or something illustrating how how sometimes that's not a not not an assumption that that can be made, that kind of connectivity, and then maybe tie that to, tie that to what what might need to be run"
+  },
+  {
+   "start": 855.149,
+   "end": 861.545,
+   "speaker": "Daniel",
+   "text": "at the edge in order to not operate at at that model or, in that kind of API endpoint model?"
+  },
+  {
+   "start": 861.545,
+   "end": 877.731,
+   "speaker": "Brandon",
+   "text": "Yeah, absolutely. When we talk about real time performance, it means that we need some kind of response or output of a system within a certain timeframe. Now, what that is, is not, you know, it depends very much on the application."
+  },
+  {
+   "start": 877.731,
+   "end": 886.56,
+   "speaker": "Brandon",
+   "text": "So, if we're talking about a high speed manufacturing line, that may be on the order of microseconds. Take a self driving car."
+  },
+  {
+   "start": 886.56,
+   "end": 899.566,
+   "speaker": "Brandon",
+   "text": "Again, maybe it's microseconds or single digit milliseconds. If it's a chat app where I'm chatting to an agent and I need a response, it might be on the order of many microseconds or even seconds is acceptable for latency."
+  },
+  {
+   "start": 899.566,
+   "end": 909.819,
+   "speaker": "Brandon",
+   "text": "So, the application really drives home the the requirement, and so it all comes down to what is the requirement for the type of behavior we're trying to get out of the system."
+  },
+  {
+   "start": 909.819,
+   "end": 926.927,
+   "speaker": "Brandon",
+   "text": "Based on that, we can make a decision about, you know, where should the computing be done, where should the the models live, is it acceptable to send that data over the Internet or not, do we need to do it right at the sensor, can we do it somewhere maybe on premise but somewhere else on the"
+  },
+  {
+   "start": 926.927,
+   "end": 932.61,
+   "speaker": "Brandon",
+   "text": "network? Those are the kinds of things that we can determine based on those latency requirements."
+  },
+  {
+   "start": 933.57,
+   "end": 937.183,
+   "speaker": "Brandon",
+   "text": "Yeah. Again, there's a wide range of different possibilities."
+  },
+  {
+   "start": 937.183,
+   "end": 954.954,
+   "speaker": "Brandon",
+   "text": "You know, the great thing, I I think of AI, edge AI, and, you know, even cloud, it's it's we have many tools in the tool chest, you know, we need to kind of approach this from first principles design thinking, which is what are we trying to accomplish at the end of the day, and then that will inform"
+  },
+  {
+   "start": 954.954,
+   "end": 957.56,
+   "speaker": "Brandon",
+   "text": "us about what tools we can use to get there."
+  },
+  {
+   "start": 957.56,
+   "end": 976.198,
+   "speaker": "Chris",
+   "text": "You made a you made a a comment earlier as we were kinda as as we were getting into the description of that edge environment, and you talked about, if I if I'm I think I I can quote you as cascades of models at the edge, and as we're I think, you know, with most people, even even outside of of the"
+  },
+  {
+   "start": 976.198,
+   "end": 992.397,
+   "speaker": "Chris",
+   "text": "industry itself, just people using, you know, Gemini, ChatGBT, Claude, and and they're kind of they're kind of used to thinking of, I'm gonna go to the AI, you know, that's the large language model that that is gonna solve whatever it is that I want to solve."
+  },
+  {
+   "start": 992.397,
+   "end": 1011.161,
+   "speaker": "Chris",
+   "text": "And yet, on the edge, as you've just kind of described all these characteristics that are that are very common that that teams have to address, and, you know, you have lots of potentially different models coming into bear, and some of those are LLMs, and some of them are small they're kind of moving"
+  },
+  {
+   "start": 1011.161,
+   "end": 1024.17,
+   "speaker": "Chris",
+   "text": "from large language to small language, and some of them may have nothing to do with generative. It may be reinforcement learning in a lot of cases or other types of models that we've talked about on the show."
+  },
+  {
+   "start": 1024.33,
+   "end": 1043.881,
+   "speaker": "Chris",
+   "text": "Can you talk a little bit about the relationships of having that cascade of models to the types of actions that you need to take, you know, the sensing and the actions that you need to take on platform when you're at the edge to kinda give a sense of, you know, the different architectural thinking"
+  },
+  {
+   "start": 1043.881,
+   "end": 1047.03,
+   "speaker": "Chris",
+   "text": "that goes into these edge environments that way?"
+  },
+  {
+   "start": 1047.03,
+   "end": 1061.495,
+   "speaker": "Brandon",
+   "text": "Yeah. So let me start by giving you an example, where I think kind of makes clear why combining models and cascading them, or you can think of it as like a processing pipeline, is a common pattern that you'll see here."
+  },
+  {
+   "start": 1061.495,
+   "end": 1077.287,
+   "speaker": "Brandon",
+   "text": "So, you know, the thing about the edge environment is we're often compute constraints, and we're also trying to minimize power in many cases, which means we don't wanna just use the most powerful processing technique we have at all times."
+  },
+  {
+   "start": 1077.287,
+   "end": 1091.155,
+   "speaker": "Brandon",
+   "text": "If you were using a large language model or maybe a vision language model on camera data and running it continuously on every frame that came through. It's it's a very quick way to burn through a lot of power."
+  },
+  {
+   "start": 1091.155,
+   "end": 1104.932,
+   "speaker": "Brandon",
+   "text": "So what we'll do in many cases is we have this pipeline or cascade where on the front end is some kind of very initial detection that can be done very efficiently. So maybe it's an object detector."
+  },
+  {
+   "start": 1104.932,
+   "end": 1113.045,
+   "speaker": "Brandon",
+   "text": "You've maybe, you know, maybe listeners are are familiar with yellow as a as a common form of an object detector. It"
+  },
+  {
+   "start": 1113.045,
+   "end": 1113.205,
+   "speaker": "Narrator",
+   "text": "can"
+  },
+  {
+   "start": 1113.205,
+   "end": 1130.732,
+   "speaker": "Brandon",
+   "text": "be used to detect objects in the frame and maybe we throw away, you know, 99% of the frames that ever come through based on this initial object detection, but then when we see an object that looks of interest, we can maybe use the the bounding box that we've predicted around this object, crop the"
+  },
+  {
+   "start": 1130.732,
+   "end": 1143.42,
+   "speaker": "Brandon",
+   "text": "image out, and then cascade it into something like a VLM, where we can do maybe much deeper or more dynamic analysis on the image, and it can give us, like, much more detailed, you know, metadata about what's there."
+  },
+  {
+   "start": 1143.42,
+   "end": 1160.77,
+   "speaker": "Brandon",
+   "text": "That's an example of where these cascades are useful, and we don't just use them for image processing. They're they get used for audio. Sometimes we're doing multi stage detection. Sometimes we'll do initial detection, then detect have other object detectors that can detect different features."
+  },
+  {
+   "start": 1161.73,
+   "end": 1181.054,
+   "speaker": "Brandon",
+   "text": "So maybe you detect a vehicle, and then what you wanna do is once you've detected a vehicle, now I wanna detect the license plate, maybe I wanna detect certain features of the vehicle, and then based on that information, maybe I can perform some retrieval augmented generation, for example, I'm"
+  },
+  {
+   "start": 1181.054,
+   "end": 1194.068,
+   "speaker": "Brandon",
+   "text": "looking up information from a database of documentation, and then combining all that information to request a response from an LLM, will craft like a, you know, textual reply to a user, for example."
+  },
+  {
+   "start": 1194.068,
+   "end": 1212.34,
+   "speaker": "Brandon",
+   "text": "So, you know, these are all the tools that we think about using when we're going to solve a real world problem, and, you know, trying to get the best possible performance. I mean, many different constraints and also traits that we're trying to get in the solution that we built."
+  },
+  {
+   "start": 1212.34,
+   "end": 1234.02,
+   "speaker": "Daniel",
+   "text": "And I'm wondering, I'm having flashbacks to maybe, I don't know, like, earlier on in my career where a lot of what I was doing was running kind of models next to data. A lot a lot of that due to just the size of the models and how we wanted to deploy them and and that sort of thing."
+  },
+  {
+   "start": 1234.02,
+   "end": 1240.685,
+   "speaker": "Daniel",
+   "text": "And I remember part of the the the trauma of, not not to, people experience, obviously."
+  },
+  {
+   "start": 1240.685,
+   "end": 1257.616,
+   "speaker": "Daniel",
+   "text": "We were stressed by the time that's but I'm thinking of trying to get all the right dependencies to get TensorFlow to run with this particular model and, like, all, you know, debugging all of that kind of chain of things."
+  },
+  {
+   "start": 1257.616,
+   "end": 1276.155,
+   "speaker": "Daniel",
+   "text": "What is maybe from another perspective, from the developer perspective, what taking a look at the kind of state of tooling around edge AI now and, like, the ability you mentioned the advance in hardware, which we can talk on here in a second."
+  },
+  {
+   "start": 1276.155,
+   "end": 1289.699,
+   "speaker": "Daniel",
+   "text": "I'd love to kind of hear some of that in a little bit more detail, but just in terms of the tooling, what is the state of that? I'm guessing things have advanced and and changed maybe. But yeah, how how has that advanced?"
+  },
+  {
+   "start": 1289.699,
+   "end": 1296.44,
+   "speaker": "Daniel",
+   "text": "How has the kind of tool toolset and and frameworks kind of advanced to support this these kinds of pipelines?"
+  },
+  {
+   "start": 1296.44,
+   "end": 1317.605,
+   "speaker": "Brandon",
+   "text": "Yeah. The good news is the industry has responded with options for tooling, and so, you know, I personally work for a company that builds a platform with this kind of tooling called Edge Impulse, so it is a way of being able to easily work with data, train models, tune and optimize them for target"
+  },
+  {
+   "start": 1317.605,
+   "end": 1335.147,
+   "speaker": "Brandon",
+   "text": "devices, and then generate a deployment that's easy to run on a device. That's the kind of state of the art in terms of simplifying this development. Of course, there are frameworks below that, things like TensorFlow, as you mentioned, and others."
+  },
+  {
+   "start": 1335.147,
+   "end": 1349.21,
+   "speaker": "Brandon",
+   "text": "Those are also, you know, many machine learning developers work directly with these frameworks, but I would say the difference is, you know, people that are and you've seen this in software forever."
+  },
+  {
+   "start": 1349.21,
+   "end": 1350.921,
+   "speaker": "Brandon",
+   "text": "Right? Abstraction layers."
+  },
+  {
+   "start": 1350.921,
+   "end": 1370.602,
+   "speaker": "Brandon",
+   "text": "There are people that specialize at different layers of of this stack, and to reach the general developer, somebody who's not necessarily an expert in TensorFlow or these frameworks, they can leverage, you know, easy to use tools that are out there, and Edge Impulse is a great example of one that's"
+  },
+  {
+   "start": 1370.602,
+   "end": 1386.465,
+   "speaker": "Brandon",
+   "text": "specifically designed for the edge, and the fragmented hardware ecosystem that's out there. The advantage of the cloud is really that there's kind of been largely some, what I wanna say, almost unification around some common hardware. Right?"
+  },
+  {
+   "start": 1386.465,
+   "end": 1401.591,
+   "speaker": "Brandon",
+   "text": "NVIDIA is obviously very dominant there. It means that most developers are using very similar tooling, targeting a various, you know, similar hardware target, and at the edge, things are still very fragmented."
+  },
+  {
+   "start": 1401.591,
+   "end": 1417.875,
+   "speaker": "Brandon",
+   "text": "So, you know, this is where using tools like Edge Impulse really does help developers and helps them make develop models that are highly portable, can still also be optimized for the specific features of the hardware as well."
+  },
+  {
+   "start": 1417.875,
+   "end": 1435.444,
+   "speaker": "Chris",
+   "text": "As you're talking about your kind of the tooling there and recognizing that, you know, as we've moved from cloud to edge and that maybe the workflow is a little bit different, you're trying to develop systems that are planning and executing, you know, multiple tasks with some level of autonomy, you"
+  },
+  {
+   "start": 1435.444,
+   "end": 1439.145,
+   "speaker": "Chris",
+   "text": "know, and and the various support framework to ask around that."
+  },
+  {
+   "start": 1439.145,
+   "end": 1456.597,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit about what you know, most people you know, we're so used to hearing, you know, about inference in the cloud and stuff, and you still have that at the edge, but you hear the word agency a lot more when we get to the edge, and can you talk a little bit about kind of what"
+  },
+  {
+   "start": 1456.597,
+   "end": 1462.59,
+   "speaker": "Chris",
+   "text": "that what that that workflow shift and that objective shift is like, and how the tooling impacts that?"
+  },
+  {
+   "start": 1462.59,
+   "end": 1474.864,
+   "speaker": "Brandon",
+   "text": "Yeah. In a lot of ways, machine learning is is math and it's statistics, and at that level, it's very similar, like Cloud Edge. The similar concepts apply."
+  },
+  {
+   "start": 1474.864,
+   "end": 1497.035,
+   "speaker": "Brandon",
+   "text": "The difference comes in generating efficient run times that are gonna work on a processor at the edge versus, you know, a GPU and server in the cloud. And, you know, also, there are also other differences that I think are pretty important, like, how do you get data from the edge?"
+  },
+  {
+   "start": 1497.275,
+   "end": 1515.939,
+   "speaker": "Brandon",
+   "text": "How do you continuously deploy newer and greater models? We talk about MLOps as, like, a best practice here, which is just because you've deployed a model out into the real world doesn't mean that it's going to be, you know, it's always gonna be good enough. The world changes, right?"
+  },
+  {
+   "start": 1515.939,
+   "end": 1520.146,
+   "speaker": "Brandon",
+   "text": "And sometimes we're also deploying things into new environments."
+  },
+  {
+   "start": 1520.146,
+   "end": 1538.35,
+   "speaker": "Brandon",
+   "text": "Those models will need to be adapted and approved, and the way we do that is collect newer data from, you know, over time, we talked about this concept called drift, where the world changes for whatever reason, and so the model will perform less well in these new environments."
+  },
+  {
+   "start": 1538.91,
+   "end": 1548.603,
+   "speaker": "Brandon",
+   "text": "So we'll have to get new data, you know, train a new version of the model and redeploy it out. And so that's can be challenging in the physical world."
+  },
+  {
+   "start": 1548.603,
+   "end": 1564.886,
+   "speaker": "Brandon",
+   "text": "These devices, they live out in a world where, you know, connectivity may be an issue, the environments vary vastly, unlike the cloud where you have very uniform environment, centrally managed, it's highly distributed and chaotic out in the real world."
+  },
+  {
+   "start": 1564.886,
+   "end": 1569.28,
+   "speaker": "Brandon",
+   "text": "So, that is also one of the major factors that comes into play here."
+  },
+  {
+   "start": 1569.28,
+   "end": 1582.653,
+   "speaker": "Daniel",
+   "text": "And when you're thinking about, I guess, that distributed nature of the environments that you're working with, immediately my mind goes to sort of like complication and control."
+  },
+  {
+   "start": 1582.653,
+   "end": 1592.098,
+   "speaker": "Daniel",
+   "text": "Like, how do you how do you govern and manage both the operational component of that and the governance component of of that?"
+  },
+  {
+   "start": 1592.098,
+   "end": 1614.765,
+   "speaker": "Daniel",
+   "text": "What would have what's been learned, I guess, as some of the best practices and thought process that goes into making sure that you as you have more and more of a distributed set of things out there in the world, you you have some concept of kind of control or governance or however you put put that."
+  },
+  {
+   "start": 1614.765,
+   "end": 1628.268,
+   "speaker": "Brandon",
+   "text": "Yeah. Where possible, where these devices are connected to the Internet, we still leverage, you know, that connectivity in order to manage the devices. That means that, you know, we're still centrally managing a lot of this in the cloud."
+  },
+  {
+   "start": 1628.268,
+   "end": 1643.195,
+   "speaker": "Brandon",
+   "text": "We're obviously aggregating a lot of data to do training in the cloud, be able to generate models from data that's been captured from many different devices. It helps us train more generalized models than if we were to try to train a model on a per device basis."
+  },
+  {
+   "start": 1643.195,
+   "end": 1660.754,
+   "speaker": "Brandon",
+   "text": "Right? Because each device has only got a small sliver of the total universe of data. By bringing all the data together, we can train models that are really more generalized to work broadly throughout the whole world, and and the same goes for how we're gonna manage deployments as well."
+  },
+  {
+   "start": 1660.754,
+   "end": 1678.741,
+   "speaker": "Brandon",
+   "text": "So if we can bring that connectivity of those devices centrally, it means that we can also roll out new versions of the model in a controlled way, often using something like an over the air update framework as a way of helping manage not just the software on the device, but the models as well."
+  },
+  {
+   "start": 1678.741,
+   "end": 1688.04,
+   "speaker": "Brandon",
+   "text": "So revision control, all these best practices that we have from software, and, you know, we at the edge have been dealing with that for quite some time."
+  },
+  {
+   "start": 1688.345,
+   "end": 1692.905,
+   "speaker": "Brandon",
+   "text": "We can now apply also to the models that we're deploying to the edge."
+  },
+  {
+   "start": 1692.905,
+   "end": 1712.379,
+   "speaker": "Chris",
+   "text": "You know, as as we're talking about models at the edge, one of the things that that has definitely been very pronounced has been this this as we've moved to smaller models in terms of number of parameters over time, and you're kinda comparing like where we're at today with that and the advances"
+  },
+  {
+   "start": 1712.379,
+   "end": 1726.704,
+   "speaker": "Chris",
+   "text": "there, which maybe a lot of folks aren't you know, the general public's still focusing very much on the frontier, you know, large language models out there. That's what they read about most of the time in in the news."
+  },
+  {
+   "start": 1726.704,
+   "end": 1732.975,
+   "speaker": "Chris",
+   "text": "And maybe this is one of those topics that kinda gets missed is the advances in smaller models."
+  },
+  {
+   "start": 1732.975,
+   "end": 1752.779,
+   "speaker": "Chris",
+   "text": "Can you talk a little bit about the fact of of, like, what can you do, you know, now that we as we are doing this in 2026, discussing this, and and, you know, you have some incredibly capable models that are small that may have 3,000,000,000 parameters, you know, instead of many times that number of"
+  },
+  {
+   "start": 1752.779,
+   "end": 1755.552,
+   "speaker": "Chris",
+   "text": "some of yesterday's large language models."
+  },
+  {
+   "start": 1755.552,
+   "end": 1775.224,
+   "speaker": "Chris",
+   "text": "Can you talk a little bit about why those smaller models have gotten so effective, and what are the decisions that you have to make when you're using these small models that for both for their strengths and their weaknesses so that you can kind of put them in an architecture that makes it work for"
+  },
+  {
+   "start": 1775.224,
+   "end": 1779.515,
+   "speaker": "Chris",
+   "text": "the mission that you're trying to address in that You're correct."
+  },
+  {
+   "start": 1779.515,
+   "end": 1785.515,
+   "speaker": "Chris",
+   "text": "I think like the what's happening with the state of the art is kind of overshadowing some of the, you know,"
+  },
+  {
+   "start": 1785.8,
+   "end": 1799.371,
+   "speaker": "Brandon",
+   "text": "also advancements that are happening at the the edge and with small models. The good news is also a lot of that is applicable to what we're doing at the edge as well, and so one of those techniques that we use is knowledge distillation."
+  },
+  {
+   "start": 1799.371,
+   "end": 1816.22,
+   "speaker": "Brandon",
+   "text": "So a way of leveraging big powerful models and being able to distill out the knowledge into a small model, and this is one of these techniques that allows us to achieve this. We don't need, like, the whole universe of knowledge into a small model that's meant to do something very specialized."
+  },
+  {
+   "start": 1816.22,
+   "end": 1833.414,
+   "speaker": "Brandon",
+   "text": "We only need the knowledge that's relevant to that specialized thing, and so these knowledge distillation techniques mean that we can use big, models, extract basically their knowledge through a lot of, you know, if it's a language model, then we use a lot of, like, you know, hit it with a bunch of"
+  },
+  {
+   "start": 1833.414,
+   "end": 1840.315,
+   "speaker": "Brandon",
+   "text": "queries where we can get a response, train a simpler model based on that, and there are other techniques we use as well."
+  },
+  {
+   "start": 1840.555,
+   "end": 1850.195,
+   "speaker": "Brandon",
+   "text": "Fine tuning as well, so, you know, taking a model like this, fine tuning it specifically on the data that's gonna work on in its specialized task."
+  },
+  {
+   "start": 1850.195,
+   "end": 1866.569,
+   "speaker": "Brandon",
+   "text": "There's a lot of those techniques, and then of course there's non generative models too, so these classically have always been pretty purpose built on data sets that are targeting specialized use cases and enabling us to generate very small models."
+  },
+  {
+   "start": 1866.569,
+   "end": 1879.642,
+   "speaker": "Brandon",
+   "text": "The Edge Impulse, we've been able to we work with a lot of wearable devices, so this is like the smallest of edge devices you can think of, wearable rings, for example, pointing to microcontrollers."
+  },
+  {
+   "start": 1879.642,
+   "end": 1893.375,
+   "speaker": "Brandon",
+   "text": "We've always been able to do that using, you know, what's been coined TinyML, right, small machine learning models. So, yeah, there's a whole spectrum of possibilities there, many techniques that are applied,"
+  },
+  {
+   "start": 1895.455,
+   "end": 1916.091,
+   "speaker": "Daniel",
+   "text": "and yeah, I think it's great that we've been able to leverage, you know, the advances that continue to come in the frontier of AI. And I I know Brandon that you mentioned that Edge Impulse has their kind of own take on some of the the framework and the tooling used to enable some some Edge AI."
+  },
+  {
+   "start": 1916.091,
+   "end": 1927.953,
+   "speaker": "Daniel",
+   "text": "I I'm also curious, you know, Edge Impulse now being a a part of Qualcomm or a Qualcomm company. There's kind of a vertically integrated, I I I guess, component to that."
+  },
+  {
+   "start": 1927.953,
+   "end": 1937.85,
+   "speaker": "Daniel",
+   "text": "I'm not gonna, you know, put you on the spot to talk through why, you know, Qualcomm would wanna acquire Edge Impulse or something like that."
+  },
+  {
+   "start": 1937.85,
+   "end": 1951.414,
+   "speaker": "Daniel",
+   "text": "But but could you talk a little bit about maybe first kind of Edge Impulse's unique take on or opinionated take on how the the tool set should should look for enabling these kinds of workflows?"
+  },
+  {
+   "start": 1951.414,
+   "end": 1965.61,
+   "speaker": "Daniel",
+   "text": "And then maybe also if there's anything relevant to that kind of vertically integrated, take on on Edge AI that kind of makes makes a a vertically integrated approach maybe appealing in in certain ways?"
+  },
+  {
+   "start": 1965.61,
+   "end": 1984.115,
+   "speaker": "Brandon",
+   "text": "Absolutely. Yeah. So Edge Impulse is the leading Edge AI platform. It's also the reason why. And really the goal for it, I mean, it to be the leading platform really had to deal with the diversity and the fragmentation of the silicon in this space and continues to do so."
+  },
+  {
+   "start": 1986.55,
+   "end": 2004.169,
+   "speaker": "Brandon",
+   "text": "Our, you know, so, like, our opinionated take on how to serve that space has really been to try to, you know, I think of it as kind of a duality when it comes to hardware. Right? We're trying to, like, in some ways, abstract away all the hardware differences."
+  },
+  {
+   "start": 2004.169,
+   "end": 2021.38,
+   "speaker": "Brandon",
+   "text": "The machine learning is essentially math and statistics, and so we, on some level, wanna treat it that way. Then, when it comes time to deploy, we do target aware optimization and, you know, generation and conversion of the models for for those targets."
+  },
+  {
+   "start": 2021.54,
+   "end": 2031.367,
+   "speaker": "Brandon",
+   "text": "Right? So, by kind of thinking about it in those two different terms, we have this flexibility to go and serve the broad market."
+  },
+  {
+   "start": 2031.367,
+   "end": 2053.707,
+   "speaker": "Brandon",
+   "text": "Now, how we bring in and empower, like, the the processors and platforms from Qualcomm is we make sure that Qualcomm is, of course, supported best in class with this optimization and tuning and leveraging all the the competencies that the Qualcomm has, so that means, you know, extreme power"
+  },
+  {
+   "start": 2053.707,
+   "end": 2076.585,
+   "speaker": "Brandon",
+   "text": "efficiency and leveraging their accelerators, you know, we're talking about, like, the Hexagon MPU, for example, that's in Dragon Wing processors used in many different use cases, industrial, and also things like automotive, you know, everything from, like, very low power infrastructure out in the"
+  },
+  {
+   "start": 2076.585,
+   "end": 2096.085,
+   "speaker": "Brandon",
+   "text": "world up to very powerful, like, I mentioned AI appliances. These are, like, basically AI servers that go on prem, So it's a broad portfolio there that they, you know, awesome range of different silicon with and it's not just the MPUs as well. It's DSPs."
+  },
+  {
+   "start": 2096.085,
+   "end": 2115.039,
+   "speaker": "Brandon",
+   "text": "It's ISPs. It's a lot of specialized processing, so it's a lot that we can tap into and leverage in order to bring, you know, the most efficient models out to the edge device. Yeah. So I think in a lot of ways, Edge Impulse hasn't had to change its opinion about the world."
+  },
+  {
+   "start": 2115.039,
+   "end": 2129.41,
+   "speaker": "Brandon",
+   "text": "It's like we understand how we need to be able to go out and bring ML into the edge space, and, you know, it means also being able to accentuate all the different silicon that we can serve with our platform."
+  },
+  {
+   "start": 2129.41,
+   "end": 2146.639,
+   "speaker": "Chris",
+   "text": "I'm curious, kinda to to dive into the hardware again a little bit more, because, again, I think this is a little bit of a new topic for folks that are used to, you know, big servers that you're plugging in in a data center and, you know, or cloud environment."
+  },
+  {
+   "start": 2146.639,
+   "end": 2160.158,
+   "speaker": "Chris",
+   "text": "You know, all of these things are are battery driven out of the edge, know, kind of by definition, if they're a moving platform. You know, we're talking, you know, autonomous vehicles and stuff like that."
+  },
+  {
+   "start": 2160.158,
+   "end": 2172.219,
+   "speaker": "Chris",
+   "text": "When you're when you're looking at trying to do that computation out there, and, you know, you have you have neural processing units that have become quite, you know, quite advanced."
+  },
+  {
+   "start": 2172.219,
+   "end": 2182.755,
+   "speaker": "Chris",
+   "text": "To your point about Qualcomm, and you see that the number of operations per second per watt are really have gotten pretty amazing in terms of what they can do."
+  },
+  {
+   "start": 2182.835,
+   "end": 2196.928,
+   "speaker": "Chris",
+   "text": "How has that how has that changed the math of or or kind of changed the way you think about operations at the edge when you're talking about different platforms that don't have traditional power available?"
+  },
+  {
+   "start": 2196.928,
+   "end": 2206.415,
+   "speaker": "Chris",
+   "text": "That efficiency that you're having there, how has that how is that kind of yielded new capability at the edge for battery powered devices?"
+  },
+  {
+   "start": 2206.415,
+   "end": 2216.878,
+   "speaker": "Brandon",
+   "text": "Yeah. It it certainly means we can do more, and so just the amount of ML that we can bring or the size of the models obviously allows us to scale out."
+  },
+  {
+   "start": 2216.878,
+   "end": 2235.572,
+   "speaker": "Brandon",
+   "text": "And, you know, that's very you know, it's just it means that what we've previously been able to do, we can just keep building on in ways that allow us to do bring more intelligence, more processing. So, you know, I don't think it's anything more than that necessarily."
+  },
+  {
+   "start": 2235.572,
+   "end": 2254.405,
+   "speaker": "Brandon",
+   "text": "It's just that extreme efficiency means, like, when when developers are building a product, they're trying to differentiate, they're trying to do better than the last iteration of the product, they're able to get processors that are both efficient, very power efficient."
+  },
+  {
+   "start": 2254.725,
+   "end": 2272.154,
+   "speaker": "Brandon",
+   "text": "They have the compute so that they can go and deploy models or their software in a way that's gonna give them best in class performance, and that translates to being able to market their end product, you know, competitively or best in class relative to all their competitors."
+  },
+  {
+   "start": 2272.154,
+   "end": 2278.619,
+   "speaker": "Brandon",
+   "text": "So, yeah, that's the way I I look at it, and, you know, it's there's always an opportunity to do more."
+  },
+  {
+   "start": 2278.619,
+   "end": 2293.005,
+   "speaker": "Brandon",
+   "text": "I mean, I think that's the way when once you have sort of AI in the in the tool chest, there's you you kinda just broadens the perspective of, like, what could the world be like if we put intelligence right where the data's at."
+  },
+  {
+   "start": 2293.005,
+   "end": 2308.85,
+   "speaker": "Brandon",
+   "text": "Suddenly, the possibilities start to explode, and that question is like, well, what's actually feasible with the devices that we have there, or that we're gonna put there in the next generation, and so on. And it's usually power and cost constraints."
+  },
+  {
+   "start": 2308.85,
+   "end": 2323.025,
+   "speaker": "Brandon",
+   "text": "So, you know, that's how the calculation usually works out. I hear from folks all the time, like, have really interesting, sometimes crazy ideas about what they want to achieve, and that's exciting, but we also, again,"
+  },
+  {
+   "start": 2323.025,
+   "end": 2335.141,
+   "speaker": "Daniel",
+   "text": "are forced to rationalize a bit. What brings real value to the end users of these products? What can, like, bring, you know, let's face it, revenue for the companies building these products?"
+  },
+  {
+   "start": 2335.141,
+   "end": 2348.915,
+   "speaker": "Daniel",
+   "text": "And that helps, you know, it's a forcing function for making sure that what we're building is actually valuable ultimately. And some of that's really, I mean, I get excited thinking about some of those possibilities."
+  },
+  {
+   "start": 2348.915,
+   "end": 2359.473,
+   "speaker": "Daniel",
+   "text": "Also, I love the idea of kind of creativity that comes when you're working in constraints and, you know, trying to to work through some of those things."
+  },
+  {
+   "start": 2359.473,
+   "end": 2374.823,
+   "speaker": "Daniel",
+   "text": "As, develop if you think of developers or kind of AI practitioners out there, do you have any recommendations for the person who is maybe inspired by this conversation and says, hey, I want to try an AI at the edge thing."
+  },
+  {
+   "start": 2374.823,
+   "end": 2389.34,
+   "speaker": "Daniel",
+   "text": "What might be a way that they could, you know, not necessarily, there's all sorts of use cases as you mentioned, but, you know, create some type of lab environment or maybe it's Arduino or or whatever that is."
+  },
+  {
+   "start": 2389.34,
+   "end": 2406.705,
+   "speaker": "Daniel",
+   "text": "Do something, you know, create a a kind of minimal setup, that would help them explore and experiment with some of these Edge AI things? Where should they start both on the maybe on the hardware side and the software or kind of use case tooling side?"
+  },
+  {
+   "start": 2406.705,
+   "end": 2409.665,
+   "speaker": "Daniel",
+   "text": "What what's a good starting point and how can they get going?"
+  },
+  {
+   "start": 2409.665,
+   "end": 2426.007,
+   "speaker": "Brandon",
+   "text": "Yeah. What I think is awesome about Edge AI is it's you can honestly think about any real world problem out there and and start to think about how can I go and, like, solve it with AI? And we can put these processors anywhere now, so that's the first place to start."
+  },
+  {
+   "start": 2426.007,
+   "end": 2430.983,
+   "speaker": "Brandon",
+   "text": "Is there something interesting or a pain that, you know, somebody's dealing with?"
+  },
+  {
+   "start": 2430.983,
+   "end": 2449.229,
+   "speaker": "Brandon",
+   "text": "There's so many cool projects that people have built just around their homes because they're like, there's not something that does this for me, and so I can take a simple board, maybe it's from Arduino, you know, I can create a simple model in Edge Impulse, by the way, it's free to sign up, so in"
+  },
+  {
+   "start": 2449.229,
+   "end": 2455.065,
+   "speaker": "Brandon",
+   "text": "terms of tooling, you know, that's a great place to start, And then, go and solve your problem."
+  },
+  {
+   "start": 2455.065,
+   "end": 2466.425,
+   "speaker": "Brandon",
+   "text": "Right? Like, do you does your basement link and you wanna know when it leaks? Create a leak detector. Super easy. Do you wanna detect when your cat walks by so you can dispense some food from your cat feeder?"
+  },
+  {
+   "start": 2466.62,
+   "end": 2484.593,
+   "speaker": "Brandon",
+   "text": "You can do that too. It's amazing that so many of these things are readily achievable with commodity, like, maker hardware that's out there. That's a great place to start. And we see this even in enterprises, like, you know, I've been a developer in enterprise, and I've known many of them."
+  },
+  {
+   "start": 2484.593,
+   "end": 2497.36,
+   "speaker": "Brandon",
+   "text": "They also use a lot of this, like, stuff to get started, and it's a easy way to generate a proof of concept, and once you've got a working example, then, of course, you go get some real enterprise hardware."
+  },
+  {
+   "start": 2497.44,
+   "end": 2515.719,
+   "speaker": "Brandon",
+   "text": "Qualcomm's got a lot of it, so definitely check it out, and, you know, you've got tools like Edge Impulse, which also scale into production and can support you when you go up to, you know, serving models at scale with, like, true MLOps, continuous deployments, all of that as well."
+  },
+  {
+   "start": 2515.719,
+   "end": 2529.9,
+   "speaker": "Brandon",
+   "text": "So, you know, long story short, I think there are some great examples. I'll with Arduino here. Great options for getting people started on these projects for very inexpensive amount of money. Check out edgeimpulse.com."
+  },
+  {
+   "start": 2529.9,
+   "end": 2536.805,
+   "speaker": "Brandon",
+   "text": "You can sign up for free. Start using it. And there's also great content to help you get started using these tools."
+  },
+  {
+   "start": 2536.805,
+   "end": 2555.833,
+   "speaker": "Chris",
+   "text": "That's a great answer, and I point out a very fun answer to go implement when you're actually bringing these capabilities into your own life, into your own world, you know, not just through your work or whatever, or through your phone on an app, but actually having things happen that you said I"
+  },
+  {
+   "start": 2555.833,
+   "end": 2570.089,
+   "speaker": "Chris",
+   "text": "wanna go do. So great answer. I guess as we are winding up and we're kind of looking at the future, you know, you have Edge Impulse and Qualcomm and the kinds of work you're doing, and you also have the larger edge space."
+  },
+  {
+   "start": 2570.089,
+   "end": 2579.571,
+   "speaker": "Chris",
+   "text": "And where is is one of the things we like to ask, and you may have heard this on other episodes, is just like, where do you think things are going?"
+  },
+  {
+   "start": 2579.571,
+   "end": 2596.535,
+   "speaker": "Chris",
+   "text": "And and, you know, the the nature of the question's a little bit less structured in the sense of, like, kind of when you're not trying to solve a problem and you're just kinda letting your mind wander, what kinds of things do you think of that might come to pass?"
+  },
+  {
+   "start": 2596.535,
+   "end": 2609.091,
+   "speaker": "Chris",
+   "text": "They might not, but they might come to pass as you're looking at this industry you're in that excites you and you kinda go, that's where I really wanna go. Like like and I know that there are other people that would probably want that too."
+  },
+  {
+   "start": 2609.091,
+   "end": 2615.5,
+   "speaker": "Chris",
+   "text": "What are those kinds of thoughts that you have about where edge where edge compute may be heading over the next few years?"
+  },
+  {
+   "start": 2615.5,
+   "end": 2626.275,
+   "speaker": "Brandon",
+   "text": "Yeah. I think so the way I think about it is, like, what if power and cost and compute, they basically kinda go to almost zero or, like, the the cost of these things, right?"
+  },
+  {
+   "start": 2626.275,
+   "end": 2642.781,
+   "speaker": "Brandon",
+   "text": "It means that we could put intelligence literally anywhere right at the edge, and it what we're where we're at today with a lot of intelligence is it's kind of in the cloud, so it's gated by connectivity, you know, the cost of using the cloud, and things like that."
+  },
+  {
+   "start": 2642.781,
+   "end": 2650.131,
+   "speaker": "Brandon",
+   "text": "I think when you're at the edge, and I think it's also important to think about, like, biological intelligence, right?"
+  },
+  {
+   "start": 2650.131,
+   "end": 2661.965,
+   "speaker": "Brandon",
+   "text": "We've had these incredible organisms, right, that have sensors, have intelligence directly where the sensors are, and like, we see the world around us that we've managed to create with that."
+  },
+  {
+   "start": 2661.965,
+   "end": 2680.952,
+   "speaker": "Brandon",
+   "text": "It's incredible, that's like just the most amazing inspiration. What if we can get closer to that with AI? And so, the realm of possibility is enormous. What I see is that we're gonna continue bringing models to the edge, more of them."
+  },
+  {
+   "start": 2680.952,
+   "end": 2688.305,
+   "speaker": "Brandon",
+   "text": "We talked about cascades and things like that, think is how we one of the techniques we go."
+  },
+  {
+   "start": 2688.305,
+   "end": 2706.966,
+   "speaker": "Brandon",
+   "text": "And then there's also, you know, world models, VLAs, and stuff on that spectrum as well, where we're talking about, you know, very large models, and if those become more economical to the bringing the edge, it means that they bring real more, like, true intelligence about the broader world, and the"
+  },
+  {
+   "start": 2706.966,
+   "end": 2722.008,
+   "speaker": "Brandon",
+   "text": "ability to act in the world. So, you know, I also think that these action models are gonna become more prevalent. We're seeing that in robotics, self driving, but also many other places they could be applied. So, you know, that's what I see."
+  },
+  {
+   "start": 2722.008,
+   "end": 2727.75,
+   "speaker": "Brandon",
+   "text": "I think we're gonna see a lot more robotics, which is gonna be exciting and and interesting."
+  },
+  {
+   "start": 2729.11,
+   "end": 2740.645,
+   "speaker": "Brandon",
+   "text": "And, hopefully, like, even you know, maybe they're, like, robotic like systems, but things that just live around us and can help take action in the world using intelligence."
+  },
+  {
+   "start": 2740.645,
+   "end": 2744.725,
+   "speaker": "Daniel",
+   "text": "It's awesome. Yeah. Well, I I'm certainly excited to"
+  },
+  {
+   "start": 2744.885,
+   "end": 2745.445,
+   "speaker": "Brandon",
+   "text": "see,"
+  },
+  {
+   "start": 2745.925,
+   "end": 2749.809,
+   "speaker": "Daniel",
+   "text": "some some of those things. And, I really encourage, folks out there."
+  },
+  {
+   "start": 2749.809,
+   "end": 2764.887,
+   "speaker": "Daniel",
+   "text": "You you have no excuse to not go experiment and try some things, with all the great hardware and tooling available to, you know, experiment with some of those things in your own you know, that fit your own passions and your home environment or or wherever that is."
+  },
+  {
+   "start": 2764.887,
+   "end": 2775.225,
+   "speaker": "Daniel",
+   "text": "So, really appreciate you coming on the show to to inspire those things, Brandon, and the work that you're doing with Edge Impulse. Appreciate that and and hope to have you back on."
+  },
+  {
+   "start": 2775.225,
+   "end": 2778.105,
+   "speaker": "Brandon",
+   "text": "Yeah. It's been a real pleasure. Thank you for, having me on."
+  },
+  {
+   "start": 2783.25,
+   "end": 2799.225,
+   "speaker": "Narrator",
+   "text": "Alright. That's our show for this week. If you haven't checked out our website, head to Practical AI. Fm, and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2799.305,
+   "end": 2813.101,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner, Prediction Guard, for providing operational support for the show. Check them out at predictionguard.com. Also, thanks to Breakmaster Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}
