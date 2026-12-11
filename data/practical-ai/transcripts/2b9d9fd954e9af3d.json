@@ -1,0 +1,1254 @@
+{
+ "filename": "2b9d9fd954e9af3d",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Implementing Federated Learning to enhance Agentic AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: How can AI models learn from private data without compromising privacy? Chris is joined by Lorenzo Sani, Research Scientist at Flower Labs and PhD researcher at Cambridge, to explore federated learning and privacy-preserving AI. They discuss how collaborative learning"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "can expand access to private data for LLM training, how model trajectories can help improve agentic AI systems, and the benefits of open-weight models. The conversation also explores real-world applications of locally hosted AI agents, from healthcare and robotics to everyday automation (for a"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Halloween party). Featuring: Lorenzo Sani – LinkedIn Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Links: Endeavor model page Introducing Endeavor 1.1 Sponsors: Hostinger: Create your website today. Go to hostinger.com/practical and use practical for 10 percent off now. Perplexity AI: \"Start"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "your free trial of Perplexity Computer today at pplx.ai/practical and experience the next phase of AI. Resources and Events: Register for upcoming webinars here! Prior Webinars from our partner Prediction Guard Midwest AI Summit 2026 Chris’s new book The Art of Swarming will be published soon,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "written to be the seminal foundational book for the fledgling swarming industry, defining the principles and architecture that enable autonomous agentic UxS swarms with emergent distributed embodied intelligence. You can find out more at his website: https://chrisbenson.com"
+  },
+  {
+   "start": 1.76,
+   "end": 17.59,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI Podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.59,
+   "end": 35.76,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 35.76,
+   "end": 37.44,
+   "speaker": "Narrator",
+   "text": "Now onto the show."
+  },
+  {
+   "start": 41.28,
+   "end": 61.325,
+   "speaker": "Chris",
+   "text": "Welcome to another episode of the Practical AI Podcast. I am Chris Benson, your cohost. Daniel Whitenack is out on paternity leave right now, so he won't be joining us. We've got a good conversation coming up today, I know, because with us we have Lorenzo Sani, if I got your name correct there."
+  },
+  {
+   "start": 61.325,
+   "end": 64.79,
+   "speaker": "Chris",
+   "text": "And Lorenzo is a research scientist at Flower Labs."
+  },
+  {
+   "start": 64.79,
+   "end": 69.91,
+   "speaker": "Chris",
+   "text": "He is also finishing up his PhD at Cambridge in computer science. Welcome to the show."
+  },
+  {
+   "start": 69.91,
+   "end": 72.47,
+   "speaker": "Lorenzo",
+   "text": "Hello, Chris. Hello, everybody. Thanks for having me today."
+  },
+  {
+   "start": 72.715,
+   "end": 85.035,
+   "speaker": "Chris",
+   "text": "Hey, absolutely. You have a really interesting set of research that you're working on. We're delighted to have you on the show today. I'm looking forward to talking about it. We got a lot of questions about it."
+  },
+  {
+   "start": 86.14,
+   "end": 101.731,
+   "speaker": "Chris",
+   "text": "But I wanted to actually start off with the fact that a little bit about your background. I know you came from the physics world and moved over, and we've seen that a fair amount in research scientists and AI. Daniel, the cohost, who's not here today, is in the same boat."
+  },
+  {
+   "start": 101.731,
+   "end": 110.615,
+   "speaker": "Chris",
+   "text": "I'm just kinda curious if you could give us a quick, you know, kinda how you arrived at what you're doing now having started on the physics side of things."
+  },
+  {
+   "start": 110.615,
+   "end": 122.49,
+   "speaker": "Lorenzo",
+   "text": "Yeah, of course. You're right. I have a physics background. I've been studying physics for five years after my high school. I was in Bologna, amazing place, amazing people, and very good courses as well."
+  },
+  {
+   "start": 123.29,
+   "end": 140.043,
+   "speaker": "Lorenzo",
+   "text": "And especially during my last year of Master's, I was looking into topics related to machine learning, and the group there was working on medical applications. We needed a way to kind of preserve privacy and looking into those privacy sensitive scenarios."
+  },
+  {
+   "start": 140.043,
+   "end": 153.445,
+   "speaker": "Lorenzo",
+   "text": "And back then, Federated Learning was quite new, so I started looking into it. It was very interesting. I loved the motivations behind it and the way to carry along the privacy preserving component to it."
+  },
+  {
+   "start": 154.085,
+   "end": 173.971,
+   "speaker": "Lorenzo",
+   "text": "And and there's a result. I was one of the very first user of the Flowr framework, and this brought me to meet all the Flowr people as well as the research group in Cambridge that was developing it. And things got along. Luckily enough, the professor, Nick Lane, here was looking for PhD students."
+  },
+  {
+   "start": 173.971,
+   "end": 179.26,
+   "speaker": "Lorenzo",
+   "text": "I was very excited to to join this line of research and whatever was around it."
+  },
+  {
+   "start": 180.255,
+   "end": 200.97,
+   "speaker": "Lorenzo",
+   "text": "And and I got lucky. I got a seat. I I started working with with the team. I started developing my own applications and methods. And over the course of the last few years, I got more familiar with the latest advancements of AI, I would say, like these LMs and everything related to it."
+  },
+  {
+   "start": 200.97,
+   "end": 209.61,
+   "speaker": "Lorenzo",
+   "text": "Now I can say I'm very familiar with everything that goes from collecting the data down to serving the models and using them day to day."
+  },
+  {
+   "start": 209.745,
+   "end": 229.51,
+   "speaker": "Chris",
+   "text": "Can you talk a little bit about, as you dived into those areas, what were some of the specifics that really drew you in? What were some of the first problems that you addressed that kind of got you started in the area, and and what was... What what drove the passion regarding that?"
+  },
+  {
+   "start": 229.51,
+   "end": 249.626,
+   "speaker": "Lorenzo",
+   "text": "Yeah. It's a very good question. I've thought a lot about this after a couple of years that I took this path because, yeah, I wanted just to, you know, go back and try understand better my choices and why did I take them. I think the main reason was related to the complexity behind this technology."
+  },
+  {
+   "start": 249.626,
+   "end": 258.91,
+   "speaker": "Lorenzo",
+   "text": "Because back when I decided to do physics, complexity was the most fascinating thing about studying physics and getting to know the world."
+  },
+  {
+   "start": 258.91,
+   "end": 277.365,
+   "speaker": "Lorenzo",
+   "text": "And for this technology, it's mostly about we have a lot of data. We want to make sure that we have good machine learning technologies to learn from this data and get useful stuff done. But this data is very complex, and the training procedures are very complex. So these things excite me a lot."
+  },
+  {
+   "start": 277.365,
+   "end": 285.31,
+   "speaker": "Lorenzo",
+   "text": "In the Federated Learning kind of area, the complexity goes into the distribution itself because you have all this siloed data."
+  },
+  {
+   "start": 285.47,
+   "end": 298.723,
+   "speaker": "Lorenzo",
+   "text": "It's very scattered, very terogenous, very difficult to deal with in the standard way. But Federated Learning provides a good way to train, to train on this and get the intelligence that you want."
+  },
+  {
+   "start": 298.723,
+   "end": 316.1,
+   "speaker": "Lorenzo",
+   "text": "It's similar to the direction I took when I started my PhD for the LLM pre training stuff that I've done. There, the question was, can we use the Federated Learning Technologies to train these language models? It was, like, something that nobody did before."
+  },
+  {
+   "start": 316.1,
+   "end": 329.104,
+   "speaker": "Lorenzo",
+   "text": "There was a few works from DeepMind that were very interesting, but we wanted to take a much deeper approach. And at the beginning, was challenging, but then, like, we realized, okay, we can do this stuff."
+  },
+  {
+   "start": 329.104,
+   "end": 343.63,
+   "speaker": "Lorenzo",
+   "text": "We spent a lot of months in developing the tools, the basic tools to do it, and now we have plenty of papers showing that we dig deeper into the technology, into the science of these things, and we can get good results out of it."
+  },
+  {
+   "start": 343.63,
+   "end": 360.741,
+   "speaker": "Chris",
+   "text": "So for those who aren't familiar with it, can you talk a bit about what Federated Learning is, what the benefits of Federated Learning are, and specifically, as you talked about developing those tools as you were doing that, what drove you into that?"
+  },
+  {
+   "start": 360.741,
+   "end": 366.97,
+   "speaker": "Chris",
+   "text": "Why was that the thing, and what was the benefit that you were able to achieve out of that?"
+  },
+  {
+   "start": 366.97,
+   "end": 376.81,
+   "speaker": "Lorenzo",
+   "text": "Yeah. Absolutely. So Federated Learning is a semi... Well, for the history of the world, it's a semi new technology. Now we probably, in the eye, it's pretty old."
+  },
+  {
+   "start": 378.615,
+   "end": 392.463,
+   "speaker": "Lorenzo",
+   "text": "But the idea behind Federated Learning is the following. So data is collected in many different places at once. Right? We collect data from our edge devices like phones, or laptops, and so on and so forth."
+  },
+  {
+   "start": 392.463,
+   "end": 408.405,
+   "speaker": "Lorenzo",
+   "text": "And all this data is usually then centralized into the data centers that are doing the machine learning pipelines to train models and to learn from them, and to provide useful insights, to construct applications, and so on and so forth."
+  },
+  {
+   "start": 409.205,
+   "end": 423.762,
+   "speaker": "Lorenzo",
+   "text": "Now, most of this data is openly available. We know that you can scrape the web and gather as much as you can if intellectual property is preserved and so on and so forth. But still, there's a lot of data you can source pretty freely."
+  },
+  {
+   "start": 423.762,
+   "end": 432.16,
+   "speaker": "Lorenzo",
+   "text": "But there's a massive chunk of data that is completely private, is very difficult to source, right? And it's private for a good reason."
+  },
+  {
+   "start": 432.285,
+   "end": 441.115,
+   "speaker": "Lorenzo",
+   "text": "Sometimes it's your medical records, and you don't want everybody to look at it. Or some very personal information that you don't want to disclose."
+  },
+  {
+   "start": 441.115,
+   "end": 453.13,
+   "speaker": "Lorenzo",
+   "text": "But this may be useful for training machine learning models, and of course we have regulations that are protecting our privacy for doing, from from, like, this data collection and whatever comes next."
+  },
+  {
+   "start": 453.13,
+   "end": 468.328,
+   "speaker": "Lorenzo",
+   "text": "And Federated Learning comes into place in order to try to satisfy the regulations, protect your privacy while still being able to learn from your data and construct useful application for the users, for the people who are actually generating this data."
+  },
+  {
+   "start": 468.328,
+   "end": 478.9,
+   "speaker": "Lorenzo",
+   "text": "And in short, Federated Learning tries to move the training pipeline, so all the computations that you need to train your machine learning model to where the data is collected."
+  },
+  {
+   "start": 478.9,
+   "end": 494.515,
+   "speaker": "Lorenzo",
+   "text": "Of course you need to compute there, not just the devices that are collecting the data, but iterating these training procedures. Eventually you will be able to obtain a good machine learning model that can learn from the, that has learned from your data and provides useful insights."
+  },
+  {
+   "start": 494.515,
+   "end": 515.343,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit about, there's a specific point there that I'm really interested in, that is if you're applying Federated Learning to private data, and to your point, there are aspects that you don't want to reveal necessarily to the public, but you want the benefit of the learnings that"
+  },
+  {
+   "start": 515.343,
+   "end": 531.38,
+   "speaker": "Chris",
+   "text": "the data could offer, How does training at that source of the data keep it private? How do you know that the private aspects of that data are not taken into the model themselves in a way? How do you how do you achieve that balance?"
+  },
+  {
+   "start": 531.46,
+   "end": 547.255,
+   "speaker": "Lorenzo",
+   "text": "This is a very good question, and technically speaking, it's still kind of open for for research. There are bounds there. There's there's a lot of research that provides statistical bounds and guarantees of some sort, depending on the setting."
+  },
+  {
+   "start": 547.255,
+   "end": 558.76,
+   "speaker": "Lorenzo",
+   "text": "The first ingredient for protecting your privacy is the fact that your data never moves from where it's collected. So no one can intercept traffic or actually look at your data."
+  },
+  {
+   "start": 558.76,
+   "end": 569.011,
+   "speaker": "Lorenzo",
+   "text": "No one can open a tab on Chrome and just look at your medical records and stuff. So this is a very strong aspect. It's something that is fixed and it's guaranteed at all times."
+  },
+  {
+   "start": 569.011,
+   "end": 581.185,
+   "speaker": "Lorenzo",
+   "text": "The question becomes more when you've trained the machine learning model, does it have, has it memorized something about yourself that you didn't want it to memorize, right? And that's where privacy can break."
+  },
+  {
+   "start": 581.665,
+   "end": 588.922,
+   "speaker": "Lorenzo",
+   "text": "And there's techniques, a lot of techniques to train these machine learning models in order to prevent this from happening."
+  },
+  {
+   "start": 588.922,
+   "end": 603.14,
+   "speaker": "Lorenzo",
+   "text": "Techniques such differential privacy and many other things are providing, these are providing like statistical guarantees that these models are safe, secure, and they are not breaking your privacy. But usually these depend on a case by case."
+  },
+  {
+   "start": 603.14,
+   "end": 609.335,
+   "speaker": "Lorenzo",
+   "text": "Because in some settings you can apply these things very easily. In other settings it's very challenging."
+  },
+  {
+   "start": 609.78,
+   "end": 621.983,
+   "speaker": "Lorenzo",
+   "text": "Other times, you just cannot apply them. There's plenty of industry who's trying to apply Federated Learning to their use cases, and sometimes they abandon this opportunity because they realize that it's not convenient to them."
+  },
+  {
+   "start": 621.983,
+   "end": 631.875,
+   "speaker": "Lorenzo",
+   "text": "Other times this works pretty well, and they use it end to end from when they start collecting the data on the edge device, when they produce the final model that does the application."
+  },
+  {
+   "start": 632.355,
+   "end": 655.312,
+   "speaker": "Chris",
+   "text": "It raises an interesting question from my standpoint in that as you're thinking about industry building the models, you have these big frontier models that are private and closed, and then there's the world of open source, open weight models out there, Does the nature of those models being closed or"
+  },
+  {
+   "start": 655.312,
+   "end": 665.565,
+   "speaker": "Chris",
+   "text": "open or anything affect how we should see the application of Federated Learning maybe from a trust standpoint or a utility standpoint."
+  },
+  {
+   "start": 665.565,
+   "end": 685.155,
+   "speaker": "Chris",
+   "text": "It makes me wonder if you're one of these giant global companies that's producing a large closed model versus some of the open models that are available, should I feel safer with one or another? To your way of thinking, how do you evaluate that personally?"
+  },
+  {
+   "start": 685.155,
+   "end": 703.081,
+   "speaker": "Lorenzo",
+   "text": "Yeah, this is a very tricky question because we know very little, right? Like we don't know how these closed source models are constructed. We know a bit more about the open source ones, but not 100% of it. I tend to be very optimistic on this side of things."
+  },
+  {
+   "start": 703.081,
+   "end": 721.63,
+   "speaker": "Lorenzo",
+   "text": "Like I hope and I kind of trust everybody to do their job and to try to enhance the models and improve them in order to maintain privacy, to maintain the data they can collect and they use for training private, and not to leak anything and to be safe, and all of this."
+  },
+  {
+   "start": 721.95,
+   "end": 740.901,
+   "speaker": "Lorenzo",
+   "text": "Of course, there's techniques to probe models, even though they are closed source. Like, some techniques do actually work by just, you know, doing API calls and just probing the model directly, get the outputs, and see if they are actually containing information that shouldn't be there."
+  },
+  {
+   "start": 740.901,
+   "end": 760.579,
+   "speaker": "Lorenzo",
+   "text": "But with open source models, it's much easier because the amount of techniques that you can use is just many, many more. I would say that if I had to develop a privacy heavy application, I would prefer to use an open source model as a starting point, especially because I have more control over it."
+  },
+  {
+   "start": 760.579,
+   "end": 768.635,
+   "speaker": "Lorenzo",
+   "text": "And in case there's something broken out of this open source model, I know there's a way to fix it, and I can pull it off."
+  },
+  {
+   "start": 768.635,
+   "end": 776.1,
+   "speaker": "Lorenzo",
+   "text": "Otherwise, for closed source models, it's very difficult to say, Okay, 100%, if there's something broken, I'm gonna be able to fix it."
+  },
+  {
+   "start": 777.86,
+   "end": 792.674,
+   "speaker": "Sponsor",
+   "text": "Can you think back to a time when you wanted to share your expertise or maybe an open source project or your resume online in a very compelling way that looks professional. It can be super overwhelming to get to that point."
+  },
+  {
+   "start": 792.674,
+   "end": 803.635,
+   "speaker": "Sponsor",
+   "text": "I know it has been for me over time with my personal website or things that I've put up online for Practical AI. I want those things to match what I have in my mind."
+  },
+  {
+   "start": 803.635,
+   "end": 812.67,
+   "speaker": "Sponsor",
+   "text": "And that's why I love what Hostinger is doing with their AI builder, which lets you get to a working version of your dream website fast."
+  },
+  {
+   "start": 812.67,
+   "end": 831.999,
+   "speaker": "Sponsor",
+   "text": "It allows you to feel confident preparing for your next job interview or hearing from prospective clients of your consulting business. Whatever that is that you're trying to share online, Hostinger's AI builder can help you get there and share that."
+  },
+  {
+   "start": 831.999,
+   "end": 852.57,
+   "speaker": "Sponsor",
+   "text": "And now through December 14, they're running their Black Friday and Cyber Monday pricing where you can get a premium plan for just $1.99 per month. Go to hostinger.com/practical and use code Practical for an additional 10% off Black Friday and Cyber Monday pricing."
+  },
+  {
+   "start": 852.57,
+   "end": 861.73,
+   "speaker": "Sponsor",
+   "text": "That's hostinger.com/practical and use code Practical for an additional 10% off Black Friday and Cyber Monday pricing."
+  },
+  {
+   "start": 863.57,
+   "end": 874.584,
+   "speaker": "Chris",
+   "text": "Alright. Well, in the first segment, we were talking a bit about kind of the background on Federated Learning and some of the issues, privacy and stuff around it."
+  },
+  {
+   "start": 874.584,
+   "end": 892.26,
+   "speaker": "Chris",
+   "text": "Could you, to turn a corner a little bit, could you talk a little bit about how you're applying Federated Learning, some of the use cases, maybe how Agentic fit into the framework, and and some of the the use cases or applications that you've been diving into."
+  },
+  {
+   "start": 892.26,
+   "end": 905.511,
+   "speaker": "Lorenzo",
+   "text": "Absolutely. So in in my first experience, research experience during my Ph. D, we started to develop Federated Learning Technologies for training language models. Back then it was pretty challenging and fairly new."
+  },
+  {
+   "start": 905.511,
+   "end": 911.765,
+   "speaker": "Lorenzo",
+   "text": "Basically, the idea behind it was that we were able to source much more data than what was available."
+  },
+  {
+   "start": 912.06,
+   "end": 923.367,
+   "speaker": "Lorenzo",
+   "text": "Right? So the idea there is I'm not using Federated Learning just to preserve privacy, but also to be able to tap into new data sources that could be very valuable."
+  },
+  {
+   "start": 923.367,
+   "end": 943.292,
+   "speaker": "Lorenzo",
+   "text": "So in the context of language models, right now, what I've seen applied and what I've applied myself is mostly related to this kind of outputs. Like, I really want to use the Federated Learning Technologies so that I could use this massive amount of data that otherwise it's not available."
+  },
+  {
+   "start": 943.292,
+   "end": 952.6,
+   "speaker": "Lorenzo",
+   "text": "And hopefully, I'd be able to construct much better models, or models that can reflect much better what users produce in terms of data."
+  },
+  {
+   "start": 953.635,
+   "end": 963.202,
+   "speaker": "Lorenzo",
+   "text": "When it comes to the most recent kind of advancement for these LLMs and AI technologies, yeah, we've seen a lot of use in Agentic systems."
+  },
+  {
+   "start": 963.202,
+   "end": 983.377,
+   "speaker": "Lorenzo",
+   "text": "These Agentic systems are much more complex than the single model application, because you have interactions, you have multiple users, you have interactions with external services, and you have these kind of trajectories. It's probably a word that everybody has heard recently more and more."
+  },
+  {
+   "start": 983.377,
+   "end": 1001.472,
+   "speaker": "Lorenzo",
+   "text": "And there, the privacy component and the Federated Learning component comes into place because all these trajectories do not just contain outputs from the model, but also the prompts that the user type into the chatbot or the applications they're trying to use."
+  },
+  {
+   "start": 1001.472,
+   "end": 1017.695,
+   "speaker": "Lorenzo",
+   "text": "Or maybe some third component, third party component, like MCP server, rack systems, all these things that are interacting with the language model in order to provide it with more information regarding the prompt that you just passed."
+  },
+  {
+   "start": 1018.415,
+   "end": 1029.6,
+   "speaker": "Lorenzo",
+   "text": "And all these trajectories are super useful to improve these AI systems that are relying on agents. Why they're useful? Because trajectories may get messy. They are very long."
+  },
+  {
+   "start": 1029.6,
+   "end": 1045.515,
+   "speaker": "Lorenzo",
+   "text": "Models can make mistakes, and these mistakes may come from just, I don't know, a word that is misspelled, or a word that is used twice to refer to different things, or a tool that was a little bit broken because the implementation was not that good."
+  },
+  {
+   "start": 1046.715,
+   "end": 1060.129,
+   "speaker": "Lorenzo",
+   "text": "And whenever you have this kind of trajectory, this kind of usage, you want your models to be better at dealing with this, and they can be better if you collect enough data to train them in these adjunctive systems."
+  },
+  {
+   "start": 1060.129,
+   "end": 1078.721,
+   "speaker": "Lorenzo",
+   "text": "And this is what Federated Learning can provide, a way to train on this distributed data that is very private because it contains your prompts. It contains what you like about the work you do, or about the conversation you like to have with LGBT or Claude, right? All these things are very private."
+  },
+  {
+   "start": 1078.721,
+   "end": 1080.78,
+   "speaker": "Lorenzo",
+   "text": "Sometimes, sometimes they're not."
+  },
+  {
+   "start": 1080.78,
+   "end": 1097.215,
+   "speaker": "Lorenzo",
+   "text": "You're maybe just asking about, oh, tell me the news, what's today's news? But other times they are. Sometimes I ask my agents about, you know what? I've been doing this thing and my knee now is not is not feeling good. Should I be contacting the doctor or not?"
+  },
+  {
+   "start": 1097.455,
+   "end": 1102.495,
+   "speaker": "Lorenzo",
+   "text": "These sort of things. And you don't want this data to be available to anybody else, right?"
+  },
+  {
+   "start": 1102.495,
+   "end": 1103.135,
+   "speaker": "Chris",
+   "text": "Sure."
+  },
+  {
+   "start": 1103.375,
+   "end": 1115.1,
+   "speaker": "Lorenzo",
+   "text": "And if you want to improve your agentic systems, the tarry line on this kind of trajectory is Federated Learning is a natural way to train in a distribution these AI systems."
+  },
+  {
+   "start": 1115.1,
+   "end": 1129.314,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit about, like, We've dived into some of the complexity of introducing Agentics and all those trajectories, I think one of the things I'm trying to grasp right now is it's e..."
+  },
+  {
+   "start": 1129.314,
+   "end": 1149.822,
+   "speaker": "Chris",
+   "text": "When what we were talking about just the model before the break, it was easier to grasp the private and stuff like that. As you're talking about introducing agents at some scale, and they are producing these trajectories, and presumably you have many parallel trajectories at the same time."
+  },
+  {
+   "start": 1149.822,
+   "end": 1156.045,
+   "speaker": "Chris",
+   "text": "What does that mean? How do you put that together with Federated Learning in such a way?"
+  },
+  {
+   "start": 1156.045,
+   "end": 1172.9,
+   "speaker": "Chris",
+   "text": "What does that mean in real life? How do you see that? Because it seems like it gets quite complicated quite quickly. Can you bring that together and lay out what that seems to you? Because I'm trying to follow you down different paths, and trying to figure out how they fit together."
+  },
+  {
+   "start": 1173.155,
+   "end": 1193.911,
+   "speaker": "Lorenzo",
+   "text": "Yeah, so things get very messy very quickly, and you're right on that, especially because agents, what's the difference between a single model and an agent is that the agents can take actions, right? Like, that's the definition of an agent, like the simplest definitions that you can get."
+  },
+  {
+   "start": 1193.911,
+   "end": 1211.785,
+   "speaker": "Lorenzo",
+   "text": "Taking actions means that it can read things, it can scrape things, it can modify things, it can remove things. And every of these steps relies on the fact that these agents execute in an environment. And this environment contains part of yourself."
+  },
+  {
+   "start": 1211.945,
+   "end": 1224.461,
+   "speaker": "Lorenzo",
+   "text": "It contains, I don't know, information about your laptop, your PHY system. It may contain information about your camera, your images, what you're doing, and also your props. All these things compound."
+  },
+  {
+   "start": 1224.461,
+   "end": 1242.045,
+   "speaker": "Lorenzo",
+   "text": "So whenever you have a long running trajectory, the amount of information about yourself that retain, that you may think they are private, increases more and more as the agent goes along, right? Because it can take more in, understand more about yourself to produce a final output."
+  },
+  {
+   "start": 1242.23,
+   "end": 1254.095,
+   "speaker": "Lorenzo",
+   "text": "All these things are basically constructed as you have the initial prompt, you let the model do its thing, then maybe you have two calls, you have calling sub agents, so something that branches out."
+  },
+  {
+   "start": 1254.095,
+   "end": 1272.073,
+   "speaker": "Lorenzo",
+   "text": "You can think about like a line that branches out and gather information, you can imagine that I'm getting down from a little database that could be your file system or some webpage or I don't know, your medical records or something like that, And this informs the model, constructing another part of"
+  },
+  {
+   "start": 1272.073,
+   "end": 1287.054,
+   "speaker": "Lorenzo",
+   "text": "the context it's operating with. And then as you go along, this information get always compacted into the main line of work to get you to the final outcome. So this is kind of the way people are usually thinking about these long running trajectories."
+  },
+  {
+   "start": 1287.054,
+   "end": 1298.02,
+   "speaker": "Lorenzo",
+   "text": "So you start with a prompt, then at some point you may have branches out more and more, it's like a tree, and then things get back into the main line when you get to the final answer."
+  },
+  {
+   "start": 1298.02,
+   "end": 1306.26,
+   "speaker": "Chris",
+   "text": "Gotcha. That helps a lot. I appreciate the context on that. Can you talk a little bit about some of the things that you've done? Any interesting projects?"
+  },
+  {
+   "start": 1306.435,
+   "end": 1315.715,
+   "speaker": "Chris",
+   "text": "Any fun things that you've done with this? Things that have caught your attention? I know before the show you relayed something, and I was hoping you might share that as well."
+  },
+  {
+   "start": 1315.715,
+   "end": 1327.26,
+   "speaker": "Lorenzo",
+   "text": "Absolutely. I was looking forward to this question. So, I mean, we are we're just after Halloween. Right? Halloween was on the thirty first."
+  },
+  {
+   "start": 1328.14,
+   "end": 1336.615,
+   "speaker": "Lorenzo",
+   "text": "And I decided to give a party in my house with my flatmates. Hopefully, the landlady doesn't know about this. But anyways"
+  },
+  {
+   "start": 1337.095,
+   "end": 1342.615,
+   "speaker": "Chris",
+   "text": "She... It was a small It on if she watches Practical AI. We hope she does, but, you know,"
+  },
+  {
+   "start": 1342.615,
+   "end": 1352.35,
+   "speaker": "Lorenzo",
+   "text": "We we'll hope she does, yes. But I I won't ask at this point. Fair enough. If she doesn't... Anyway, yeah, we gave we gave a party."
+  },
+  {
+   "start": 1352.35,
+   "end": 1363.123,
+   "speaker": "Lorenzo",
+   "text": "It was it was fun, of course. A lot of friends. But then we, yeah, we we dressed up the house, right, like standard stuff, all the little decorations and everything, lit candles and stuff."
+  },
+  {
+   "start": 1363.123,
+   "end": 1374.755,
+   "speaker": "Lorenzo",
+   "text": "But one thing that we really wanted to do since all of my flatmates are working in computer science, they are working in the department I work in as a PhD student. There are postdocs or students as well."
+  },
+  {
+   "start": 1374.755,
+   "end": 1392.439,
+   "speaker": "Lorenzo",
+   "text": "Like, that's that's a bit problematic because sometimes we spend, like, the entire evenings after dinner discussing research, and it gets a bit too much sometimes, but that's another story. Then we decided we wanted to do something a bit nerdy, a bit tacky for the party."
+  },
+  {
+   "start": 1392.439,
+   "end": 1411.95,
+   "speaker": "Lorenzo",
+   "text": "And since we knew that every guest would come dressed up as, I don't know, as a scary character or whatever they wanted to, we thought, well, would be good to have, like, a competition about about all these costumes and stuff. It looks nice, and people have done this before. But how could we do it?"
+  },
+  {
+   "start": 1411.95,
+   "end": 1425.87,
+   "speaker": "Lorenzo",
+   "text": "Like, we would spend a lot of time identifying the judges and everything, and then we would monopolize the entire evening for no reason. But what we do in our house is also serving our own models, our own language vision models."
+  },
+  {
+   "start": 1425.87,
+   "end": 1438.874,
+   "speaker": "Lorenzo",
+   "text": "We have our agents running because we don't like too much to share these trajectories with closed source or our personal subscriptions. Sometimes we do most of the work with our own agents that we serve and serve."
+  },
+  {
+   "start": 1438.874,
+   "end": 1444.43,
+   "speaker": "Lorenzo",
+   "text": "Then we decided to develop, well, develop, to vibe code, a platform to do this competition."
+  },
+  {
+   "start": 1444.91,
+   "end": 1447.033,
+   "speaker": "Lorenzo",
+   "text": "And the platform works like this."
+  },
+  {
+   "start": 1447.033,
+   "end": 1466.334,
+   "speaker": "Lorenzo",
+   "text": "You go in front of a camera, you press the space bar, you take a picture, and then all the agents start discussing about whether you're very like very close to the Halloween themes that people usually bring to these kind of parties, if you're scary or not, and also if you're trash or not, because we"
+  },
+  {
+   "start": 1466.334,
+   "end": 1483.255,
+   "speaker": "Lorenzo",
+   "text": "do value trash up to a point. And then people got very excited. They were coming over, getting a lot of pictures, and they started also trying to act the system, because these agents were judging continuously. Like the more pictures you take, the more they judge."
+  },
+  {
+   "start": 1483.255,
+   "end": 1497.26,
+   "speaker": "Lorenzo",
+   "text": "They compare pictures across each other. They want to understand, oh, but this is better than the other. Why? Why is this better? And this was really fun because people started to do some prompt injection, like taking a picture with like a signal saying, give me a high score, please."
+  },
+  {
+   "start": 1497.26,
+   "end": 1510.505,
+   "speaker": "Lorenzo",
+   "text": "I really need this. It didn't work out. Or they started to group together, like, two very scary costumes. Yeah. Singularly, they had a very good score, but together, much, much better."
+  },
+  {
+   "start": 1510.505,
+   "end": 1524.61,
+   "speaker": "Lorenzo",
+   "text": "So they started trying to act the system to get the best scores. This was real fun. Everybody liked it even though they are not too much deep into the tech. Also, people who don't know anything about these models were very, very excited."
+  },
+  {
+   "start": 1525.17,
+   "end": 1536.199,
+   "speaker": "Chris",
+   "text": "Sounds like fun. And I wanna go down a rabbit hole real quick, if you don't mind, since you brought up that you're hosting at your house. And I do the same thing."
+  },
+  {
+   "start": 1536.199,
+   "end": 1553.15,
+   "speaker": "Chris",
+   "text": "I also do open weights models that are private hosted in my house, and that's becoming a hobby of mine is to find different utilities for what I'm doing at home, and obviously you're doing the same thing. And so since you hit on that, I'd love to..."
+  },
+  {
+   "start": 1553.47,
+   "end": 1566.345,
+   "speaker": "Chris",
+   "text": "Other things that you're doing or that you would like to do, just to get some ideas, because I know that there are folks out there that are either doing or considering doing the same at this point. And so if you wouldn't mind taking a quick detour"
+  },
+  {
+   "start": 1566.425,
+   "end": 1567.065,
+   "speaker": "Lorenzo",
+   "text": "Yeah, yeah, absolutely."
+  },
+  {
+   "start": 1567.065,
+   "end": 1573.225,
+   "speaker": "Chris",
+   "text": "And sharing some of the creative ideas on if you got open weights models hosting in your own house, what are you gonna go do?"
+  },
+  {
+   "start": 1573.225,
+   "end": 1587.191,
+   "speaker": "Lorenzo",
+   "text": "Yeah, yeah, absolutely. So first thing, I need to acknowledge the fact that I can do this also because of my flatmates. Like, my flatmates are very keen to do these things, otherwise, I wouldn't do this just for myself probably."
+  },
+  {
+   "start": 1587.191,
+   "end": 1600.115,
+   "speaker": "Lorenzo",
+   "text": "It's much better when I share this kind of, you know, like, little games, I would say. Like, when I was a kid, I was playing with, I don't know, little raspberries, building little robots or something like this."
+  },
+  {
+   "start": 1600.115,
+   "end": 1617.51,
+   "speaker": "Lorenzo",
+   "text": "Now, with all these technologies, can write code a website in fifteen minutes, right? I can do all these applications real quick. And when you back them with AI agent, what you can do is also take... Allow them to take actions. So some projects that we're planning to do are..."
+  },
+  {
+   "start": 1618.47,
+   "end": 1636.061,
+   "speaker": "Lorenzo",
+   "text": "Some some of them are related to, like, house management. For example, reminders about the rubbish bins or reminders about the eating. Sometimes we leave the eating gone overnight, and we wake up at 4AM sweating in our bedsheets. That's a bit problematic."
+  },
+  {
+   "start": 1636.061,
+   "end": 1646.34,
+   "speaker": "Lorenzo",
+   "text": "But also, another interesting thing that we're planning to do, but this is not just there yet, would be enable a live recording for all our evenings."
+  },
+  {
+   "start": 1646.34,
+   "end": 1661.379,
+   "speaker": "Lorenzo",
+   "text": "Because as I said earlier, we end up discussing about research and cool ideas over the evening. We have a little whiteboard in the kitchen. This is a bad choice if you want to, you know, like kind of diversify your time over the day, but eventually we like it."
+  },
+  {
+   "start": 1661.379,
+   "end": 1667.915,
+   "speaker": "Lorenzo",
+   "text": "But one thing that we realize is that we have a lot of super interesting conversation. None of these get trapped."
+  },
+  {
+   "start": 1668.38,
+   "end": 1684.315,
+   "speaker": "Lorenzo",
+   "text": "Sometimes we go back to them and we are like, but what did I say about this? There was an interesting bit that we should dig deeper into that we forgot completely. Right? Yeah. So a live recording keeps track of things and maybe ties into, I don't know, the latest research."
+  },
+  {
+   "start": 1684.795,
+   "end": 1702.427,
+   "speaker": "Lorenzo",
+   "text": "Another project that my flatmate proposed this morning was related to the daily news about research papers. Nowadays, like X, Twitter, it's completely blowing up. Like every morning you wake up, there's five new papers out that are worth reading, and it's very difficult to keep the pace."
+  },
+  {
+   "start": 1702.427,
+   "end": 1720.671,
+   "speaker": "Lorenzo",
+   "text": "So what we were thinking about is allowing agents to scrape all these new outcomes, all these new pieces of research, and going out to the kitchen in the morning, making a coffee, and get, you know, an audio play that is basically explaining, look, does this thing interesting because you guys work"
+  },
+  {
+   "start": 1720.671,
+   "end": 1727.65,
+   "speaker": "Lorenzo",
+   "text": "on this particular topic? It's worth reading, or something like that, like the daily news briefing about research."
+  },
+  {
+   "start": 1727.65,
+   "end": 1730.61,
+   "speaker": "Lorenzo",
+   "text": "That would be one of the next projects, yeah."
+  },
+  {
+   "start": 1730.61,
+   "end": 1746.228,
+   "speaker": "Chris",
+   "text": "Oh, that's good, I appreciate that. Yeah, from my standpoint, the house management kind of things, the reminders, the recording that you know is private instead of going into one of these closed source, love all those, and then I'm an animal person."
+  },
+  {
+   "start": 1746.228,
+   "end": 1764.355,
+   "speaker": "Chris",
+   "text": "We have a bunch of dogs, and I live in a place with a lot of wildlife around us, and so I'm starting to, with some of the cameras that we have around outside, to prompt us and say, There's a raccoon climbing on the tree outside the window. You know, things like that. So little fun things."
+  },
+  {
+   "start": 1764.755,
+   "end": 1776.86,
+   "speaker": "Chris",
+   "text": "And I just appreciate you diving into that for a moment because so often we only focus on the work aspects of this, and these are capabilities that can affect your whole life in so many ways."
+  },
+  {
+   "start": 1776.86,
+   "end": 1777.66,
+   "speaker": "Lorenzo",
+   "text": "Yeah. Yeah."
+  },
+  {
+   "start": 1777.66,
+   "end": 1793.115,
+   "speaker": "Sponsor",
+   "text": "Great little rabbit hole. Thanks for going there. Every AI expert seems to recommend a different tool. When I start a project, which one do I use? I'm Chris Benson, and this message is sponsored by Perplexity Computer."
+  },
+  {
+   "start": 1793.595,
+   "end": 1819.379,
+   "speaker": "Sponsor",
+   "text": "Computer breaks projects into tasks, automatically selects models, and coordinates agents I use Computer to research the systems that enable autonomous uncrewed platforms to work together as a swarm toward a shared goal. Its research insights help enhance my own technical creativity."
+  },
+  {
+   "start": 1819.379,
+   "end": 1833.36,
+   "speaker": "Sponsor",
+   "text": "For a limited time only, our listeners can try Perplexity Computer for free. Head to pplx.aipracticalai. That's pplx.ai/practicalai to try computer today."
+  },
+  {
+   "start": 1833.68,
+   "end": 1855.61,
+   "speaker": "Chris",
+   "text": "Most AI tools are still answering questions while Perplexity Computer is completing full projects. So Lorenzo, that was a good dive down into some of the personal aspects. As we come back in and get back to the work world, if you will, and you have folks out there listening."
+  },
+  {
+   "start": 1855.61,
+   "end": 1864.94,
+   "speaker": "Chris",
+   "text": "They've been learning about Federated Learning from you. They've been learning about Agentic's and their integration."
+  },
+  {
+   "start": 1865.18,
+   "end": 1880.145,
+   "speaker": "Chris",
+   "text": "Can you talk a little bit about how people should start thinking about Federated Learning and Agentics to pull this together in different contexts? So they're gonna be running some sort of business or organization out there."
+  },
+  {
+   "start": 1880.145,
+   "end": 1894.91,
+   "speaker": "Chris",
+   "text": "We don't necessarily know what it is, but do you have any way of framing kind of how to get started and the way you think about problem solving so that you can get productive quickly? Do you have any guidance around that?"
+  },
+  {
+   "start": 1894.91,
+   "end": 1908.958,
+   "speaker": "Lorenzo",
+   "text": "Yeah, Yeah, this is a very interesting question. I've recently got exposed much more to this kind of area because when I was doing only research for my PhD, we do have some interaction with industry, but it's not that deep."
+  },
+  {
+   "start": 1908.958,
+   "end": 1927.605,
+   "speaker": "Lorenzo",
+   "text": "Now working with Flower Labs, there's a lot more going on and a lot more discussions and things to to learn from. And one thing that stand out to me was... That stood out to me was that now these models, especially the most capable ones, those that can do things, are getting smaller and smaller."
+  },
+  {
+   "start": 1927.845,
+   "end": 1942.42,
+   "speaker": "Lorenzo",
+   "text": "Easier and easier to deploy, right? The amount of usage that this model have, these models have, is is even bigger and bigger, right? So the scale of usage is increasing, the scale of the models is decreasing. The costs are decreasing as well. Mhmm."
+  },
+  {
+   "start": 1942.42,
+   "end": 1958.081,
+   "speaker": "Lorenzo",
+   "text": "Right? But one more thing that we suddenly realize is that in order to get these models better at doing something, and doing something is what you decide. Right? Like, I decide whether they're better doing what, right, because I use them."
+  },
+  {
+   "start": 1958.081,
+   "end": 1963.74,
+   "speaker": "Lorenzo",
+   "text": "Or companies, enterprises, they decide what models are useful for because they use it."
+  },
+  {
+   "start": 1964.7,
+   "end": 1983.735,
+   "speaker": "Lorenzo",
+   "text": "We realize that this requires deeper analysis. It requires collecting data. It requires identifying failure modes. And this cannot be done very easily if you don't control all these trajectories that we discussed earlier about. Right?"
+  },
+  {
+   "start": 1983.815,
+   "end": 1991.875,
+   "speaker": "Lorenzo",
+   "text": "Sure. Because that's the only way to really inspect how the model breaks, or where the model can be improved on."
+  },
+  {
+   "start": 1991.875,
+   "end": 2010.154,
+   "speaker": "Lorenzo",
+   "text": "So one thing we see pretty frequently nowadays is that people start deploying these models, they start choosing them for a specific use case, but then they have difficulties in setting up applications or improving them or building on top of these things."
+  },
+  {
+   "start": 2010.154,
+   "end": 2023.18,
+   "speaker": "Lorenzo",
+   "text": "But whenever they have control over the data and they can analyze what happened in the past, and what are the things that could break, or did break. There are many ways to fix that."
+  },
+  {
+   "start": 2023.58,
+   "end": 2037.849,
+   "speaker": "Lorenzo",
+   "text": "And fixing that may require some additional training, which is sometimes expensive. Other times it's just a matter of the application side. Maybe you didn't think very carefully about that particular step, or that particular external tool that the model was using."
+  },
+  {
+   "start": 2037.849,
+   "end": 2045.2,
+   "speaker": "Lorenzo",
+   "text": "But the only way to know is by looking at what happened. Like, going back, looking at the trajectory, and try to understand it properly."
+  },
+  {
+   "start": 2045.28,
+   "end": 2058.674,
+   "speaker": "Lorenzo",
+   "text": "So this is why I think we will see an increasing effort, especially for big enterprises who, like, are very cautious about their data, their internal flows, because it's their actual IP, right?"
+  },
+  {
+   "start": 2058.674,
+   "end": 2068.25,
+   "speaker": "Lorenzo",
+   "text": "Like sometimes it's not just your product, it's about like what you do to make your product work, or what should make your product better."
+  },
+  {
+   "start": 2068.25,
+   "end": 2088.445,
+   "speaker": "Lorenzo",
+   "text": "We'll see a lot of these enterprises looking into these trajectories and try to improve models by themselves without relying on external providers that often disclose, that often don't disclose the full traces or the full steps that the model took to get to a particular answer. Right? Mhmm."
+  },
+  {
+   "start": 2089.325,
+   "end": 2109.756,
+   "speaker": "Lorenzo",
+   "text": "And on the other side, there's the interpretability kind of path, right? Like sometimes we, no, now we are trying to use models in very sensitive applications. I've seen models doing surgery for real, like commanding robots to do surgery, and this was super cool to see."
+  },
+  {
+   "start": 2109.756,
+   "end": 2122.545,
+   "speaker": "Lorenzo",
+   "text": "But then I thought, do we know why they did that particular step? Or can we make sure that if they did that particular step, the model knew why this was the best choice?"
+  },
+  {
+   "start": 2123.13,
+   "end": 2136.689,
+   "speaker": "Lorenzo",
+   "text": "And it did evaluate all the potential things to do beforehand. Because there's plenty of sensitive applications where you would really like to have control over the motivations or the reasons behind specific workflows."
+  },
+  {
+   "start": 2136.689,
+   "end": 2146.205,
+   "speaker": "Lorenzo",
+   "text": "And for this, there's the entire interpretability kind of area or path that is getting more and more important, and more and more interesting these days."
+  },
+  {
+   "start": 2146.205,
+   "end": 2159.95,
+   "speaker": "Lorenzo",
+   "text": "And still, it requires a lot of data, it requires a lot of analysis, a lot of deeper analysis, and much more control over the model compared to what you can get out of a standard subscription from any big company product."
+  },
+  {
+   "start": 2159.95,
+   "end": 2160.365,
+   "speaker": "Chris",
+   "text": "Right."
+  },
+  {
+   "start": 2160.365,
+   "end": 2181.113,
+   "speaker": "Chris",
+   "text": "You raised some really interesting points I wanna ask you about there, and that is you talk about that models are getting more capable, but they're also getting both cheaper and easier to deploy as they get smaller, and we're also seeing more models out there toward a given application or a use case"
+  },
+  {
+   "start": 2181.113,
+   "end": 2200.271,
+   "speaker": "Chris",
+   "text": "that one might have, instead of one model driving it, it may have multiple models, and they can be both cloud based, and they can be embodied in robotics or drones or other things that we're talking about that affect the physical world, and so it's kind of getting complicated."
+  },
+  {
+   "start": 2200.271,
+   "end": 2220.881,
+   "speaker": "Chris",
+   "text": "The architecture, not just the computing architecture, but the physical architecture of how these relate. Any thoughts about, with Agentics mixed in and the actions that that implies, any thoughts about how Federated Learning and Agentics and all come together when we are talking about real world?"
+  },
+  {
+   "start": 2220.881,
+   "end": 2225.515,
+   "speaker": "Chris",
+   "text": "And people are, to your point, they are going to go into hospitals."
+  },
+  {
+   "start": 2225.515,
+   "end": 2244.736,
+   "speaker": "Chris",
+   "text": "They are going to have surgeries, and there may be a human surgeon present, but it may be that the actual surgery is conducted by a robot that's being driven by a model with a level of precision that the human probably can't safely do, which touches close to home."
+  },
+  {
+   "start": 2244.736,
+   "end": 2255.294,
+   "speaker": "Chris",
+   "text": "I have a stepdaughter who is a surgeon, I know her husband is involved in that. I'm very curious how you think about how all this comes together."
+  },
+  {
+   "start": 2255.294,
+   "end": 2269.2,
+   "speaker": "Chris",
+   "text": "As we're starting to wind up, you wanna lay out where things are at, and what you're thinking about it in terms of, at least today, for the moment, where we're at now, and what people can do?"
+  },
+  {
+   "start": 2269.76,
+   "end": 2289.723,
+   "speaker": "Lorenzo",
+   "text": "Yeah, so right now, we know that we can collect these traces, as I said, and these can be useful to improve applications, or create new ones as well, because whenever you put a model out of its comfort zone, so something that it's never tried before, it's gonna make a lot of mistakes, and you can"
+  },
+  {
+   "start": 2289.723,
+   "end": 2294.428,
+   "speaker": "Lorenzo",
+   "text": "only correct them if you know where this mistake have happened, right?"
+  },
+  {
+   "start": 2294.428,
+   "end": 2314.525,
+   "speaker": "Lorenzo",
+   "text": "So one thing where Federated Learning, or any collaborative learning technology, because Federated Learning is one of them, could help, is in making sure that we can pull sufficient episodes, sufficient use cases, sufficient situations, well, not environments, but maybe actions in environments that"
+  },
+  {
+   "start": 2314.525,
+   "end": 2331.06,
+   "speaker": "Lorenzo",
+   "text": "would be useful to improve the broader capabilities of these models. For example, in the surgeon kind of area, you can think about, okay, a surgeon does a lot of actions to perform a particular surgery technique, but everybody's different, right?"
+  },
+  {
+   "start": 2331.06,
+   "end": 2343.495,
+   "speaker": "Lorenzo",
+   "text": "Maybe you have one person that has particular features, another person has different features, and all the veins, they're different. So it's never gonna be the same at all times, right?"
+  },
+  {
+   "start": 2344.375,
+   "end": 2354.074,
+   "speaker": "Lorenzo",
+   "text": "And of course, you cannot scale up the amount of trials that you do unless you have a very good way to simulate this world, but we're not just there yet."
+  },
+  {
+   "start": 2354.074,
+   "end": 2368.465,
+   "speaker": "Lorenzo",
+   "text": "So currently, the only way to increase the amount of improvements, like to increase pace of improvement for this model, is getting more and more data, and make sure that you can train on this data in order to improve the model."
+  },
+  {
+   "start": 2368.465,
+   "end": 2387.23,
+   "speaker": "Lorenzo",
+   "text": "And one clear way to get more and more data is sourcing it from many different places at once. Many different hospitals, or many different silos, many different areas. And collaborative learning technologies, Federated Learning Technologies, can help a lot with that, and they can help right now."
+  },
+  {
+   "start": 2387.23,
+   "end": 2401.665,
+   "speaker": "Lorenzo",
+   "text": "Like, for the kind of collection pipelines that we have currently, for the current training methods that we have currently, these collaborative learning techniques can help out of the box."
+  },
+  {
+   "start": 2401.665,
+   "end": 2421.17,
+   "speaker": "Chris",
+   "text": "Fantastic. I'll have to, and that gives me a lot to think about. As we come to a close here, I would like to finish by asking you to think a little bit creatively about the future. We like to finish up episodes with"
+  },
+  {
+   "start": 2421.49,
+   "end": 2421.89,
+   "speaker": "Lorenzo",
+   "text": "a little bit"
+  },
+  {
+   "start": 2421.89,
+   "end": 2427.235,
+   "speaker": "Chris",
+   "text": "of insight into what your dreams are about, what you're thinking about the future."
+  },
+  {
+   "start": 2427.235,
+   "end": 2442.878,
+   "speaker": "Chris",
+   "text": "We often will ask, know, it's kinda like the shower before you go into bed, you're laying down, or you've had a glass of wine, or whatever you do to just chill out and relax, and as your mind flows, like where do you think things are going?"
+  },
+  {
+   "start": 2442.878,
+   "end": 2456.565,
+   "speaker": "Chris",
+   "text": "What are you hoping to see, and what would you like to be part of in the future? Wax a little poetic, whether it happens or not, just the way you say, I'd love to get an idea of where you think things might go."
+  },
+  {
+   "start": 2456.565,
+   "end": 2466.266,
+   "speaker": "Lorenzo",
+   "text": "Yeah. So my strong hope is that the work I am doing right now and the work I did in the past few years is gonna serve as a massive enabler for people."
+  },
+  {
+   "start": 2466.266,
+   "end": 2484.698,
+   "speaker": "Lorenzo",
+   "text": "Like, as models are reduced in size, as time goes, as compute gets better, I hope that everybody will be able to run the same pipelines I've developed and I'm developing on their own laptop, on their own infrastructure, in their own houses, and to enable them to do whatever they want."
+  },
+  {
+   "start": 2484.698,
+   "end": 2489.096,
+   "speaker": "Lorenzo",
+   "text": "Like, whatever they want, whatever they want to improve their house."
+  },
+  {
+   "start": 2489.096,
+   "end": 2508.11,
+   "speaker": "Lorenzo",
+   "text": "As you were saying earlier, one can, you know, apply this to all the cameras to inspect the wildlife going around the house, as well as doing something very useful, but also for work, or for your personal life, or for optimizing some of the processes that you feel they are very, very annoying."
+  },
+  {
+   "start": 2508.11,
+   "end": 2526.261,
+   "speaker": "Lorenzo",
+   "text": "Like, most cases, the best innovations come from, that's my personal opinion, come from two factors. One is the constraints. So when you're under constraint, usually you develop best solutions to to go around them or to work around them. And whenever you find something that is very annoying to you."
+  },
+  {
+   "start": 2526.261,
+   "end": 2531.36,
+   "speaker": "Lorenzo",
+   "text": "Whenever I find something that is very annoying to me, I really want to get it done."
+  },
+  {
+   "start": 2531.36,
+   "end": 2534.88,
+   "speaker": "Lorenzo",
+   "text": "Like, this shouldn't be annoying anymore to me. What can we do to make it better?"
+  },
+  {
+   "start": 2535.125,
+   "end": 2543.525,
+   "speaker": "Chris",
+   "text": "I like that. That's... I I like that a lot. And and I like that perspective that's kind of holistic to you... To life there and towards..."
+  },
+  {
+   "start": 2543.525,
+   "end": 2555.663,
+   "speaker": "Chris",
+   "text": "Yes. You're doing things for work and your job and things like that, but you're also enriching your life, in that way. It's a great perspective. Lorenzo, thank you so much for coming on the show."
+  },
+  {
+   "start": 2555.663,
+   "end": 2565.435,
+   "speaker": "Chris",
+   "text": "I've really enjoyed the I learned a lot from you, and I hope that as you proceed with your research going forward, that you'll come back on the show and some"
+  },
+  {
+   "start": 2565.435,
+   "end": 2565.595,
+   "speaker": "Lorenzo",
+   "text": "of the"
+  },
+  {
+   "start": 2565.595,
+   "end": 2567.115,
+   "speaker": "Chris",
+   "text": "things that you've learned in the future."
+  },
+  {
+   "start": 2567.115,
+   "end": 2569.515,
+   "speaker": "Lorenzo",
+   "text": "Totally. Thanks a lot for having me. It's been a pleasure."
+  },
+  {
+   "start": 2569.515,
+   "end": 2571.115,
+   "speaker": "Chris",
+   "text": "Absolutely. Thank you very much."
+  },
+  {
+   "start": 2571.355,
+   "end": 2572.155,
+   "speaker": "Lorenzo",
+   "text": "Thank you."
+  },
+  {
+   "start": 2576.955,
+   "end": 2592.608,
+   "speaker": "Narrator",
+   "text": "All right. That's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2592.608,
+   "end": 2597.315,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show."
+  },
+  {
+   "start": 2597.555,
+   "end": 2606.88,
+   "speaker": "Narrator",
+   "text": "Check them out at predictionguard.com. Also, thanks to Breakmaster Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

@@ -1,0 +1,1290 @@
+{
+ "filename": "b4a5599de1f1ef3e",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Emailing like a superhuman"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Loïc Houssier, Head of Engineering at Superhuman, joins us to discuss how AI and LLMs are reshaping the email experience. He highlights challenges related to the variability of user prompts and infrastructure optimization. Loïc emphasizes that a deep focus on user"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "experience and real human workflows is key to building AI tools people actually love to use. Featuring: Loïc Houssier – LinkedIn Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Links: Superhuman Referral Code for a Free month Sponsors: Outshift by Cisco – AGNTCY is"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "an open source collective building the Internet of Agents. It's a collaboration layer where AI agents can communicate, discover each other, and work across frameworks. For developers, this means standardized agent discovery tools, seamless protocols for inter-agent communication, and modular"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "components to compose and scale multi-agent workflows."
+  },
+  {
+   "start": 4.0,
+   "end": 22.364,
+   "speaker": "Jerod",
+   "text": "Welcome to Practical AI, the podcast that makes artificial intelligence practical, productive, and accessible to all. If you like this show, you will love the changelog. It's news on Mondays, deep technical interviews on Wednesdays, and on Fridays, an awesome talk show for your weekend enjoyment."
+  },
+  {
+   "start": 22.364,
+   "end": 28.795,
+   "speaker": "Jerod",
+   "text": "Find us by searching for the changelog wherever you get your podcasts. Thanks to our partners at fly.io."
+  },
+  {
+   "start": 28.795,
+   "end": 33.43,
+   "speaker": "Jerod",
+   "text": "Launch your AI apps in five minutes or less. Learn how at fly.io."
+  },
+  {
+   "start": 44.925,
+   "end": 61.92,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI Podcast. This is Daniel Witenack. I am CEO at Prediction Guard, and I'm joined, as always, by my cohost, Chris Benson, who is a principal AI research engineer at Lockheed Martin. How are doing, Chris?"
+  },
+  {
+   "start": 61.92,
+   "end": 67.52,
+   "speaker": "Chris",
+   "text": "Doing very well. Looking forward to talking some fun stuff on this beautiful spring day."
+  },
+  {
+   "start": 68.96,
+   "end": 87.665,
+   "speaker": "Daniel",
+   "text": "Yes. Well, I've always hoped that AI could make me a superhuman. So really excited to hear about maybe something in that realm today from Loic Ussier, who is head of engineering at Superhuman. How are doing, Loic?"
+  },
+  {
+   "start": 87.95,
+   "end": 99.87,
+   "speaker": "Loïc",
+   "text": "I'm doing great. I'm super excited to chat with you guys, I would say with a pretty humbling, I would say, set of guests in the past. So I'm super happy to have this opportunity and discuss in length."
+  },
+  {
+   "start": 100.285,
+   "end": 119.047,
+   "speaker": "Daniel",
+   "text": "Yeah, that's awesome. Well, know this is kind of interesting because I know Superhuman, I think, was one of maybe the sort of first really integrated AI first kind of engineering tools that I remember seeing. And of course, the AI space has advanced a lot in that time."
+  },
+  {
+   "start": 119.047,
+   "end": 132.648,
+   "speaker": "Daniel",
+   "text": "Maybe could you give us a little bit of a state of AI in email or productivity more broadly, if you want to think about But really, obviously, we're going to talk a lot about email and messaging."
+  },
+  {
+   "start": 132.648,
+   "end": 141.785,
+   "speaker": "Daniel",
+   "text": "So could you give us a little bit of a sense of what that landscape looks like right now and kind of how Superhuman fits into that?"
+  },
+  {
+   "start": 141.785,
+   "end": 148.358,
+   "speaker": "Loïc",
+   "text": "Yeah, totally. And and it's like a it's incredible, like the time that we're living right now."
+  },
+  {
+   "start": 148.358,
+   "end": 168.287,
+   "speaker": "Loïc",
+   "text": "Of course, like everyone has been shocked, like, when we had, like, the first version of those LLMs, like, doing some crazy, crazy stuff, and, like, analyzing text, summarizing, and doing, like, all sort of of magic. And and, course, email, I mean, is all text based for the most part."
+  },
+  {
+   "start": 168.287,
+   "end": 175.28,
+   "speaker": "Loïc",
+   "text": "And so it was like a really nice test bed, like to try out, like all the cool stuff that you can do."
+  },
+  {
+   "start": 175.52,
+   "end": 194.42,
+   "speaker": "Loïc",
+   "text": "And interestingly, that's also like, helped like this category, like the email client to thrive, like for quite some time. Superhuman was almost the only one supercharging Gmail and Outlook. We were the only one on the space making like people faster, going through their emails, and all of that."
+  },
+  {
+   "start": 194.42,
+   "end": 209.17,
+   "speaker": "Loïc",
+   "text": "And with the rise of LLM and agents and everything, now there's a bunch of people are like, oh, damn, this is like a great, great, great environment to play around and to make like things better. And right now, this is what we see."
+  },
+  {
+   "start": 209.41,
+   "end": 228.902,
+   "speaker": "Loïc",
+   "text": "We see like a bunch of, I would say, other like tools trying to do stuff with LLM, and to create like a better experience for email, and this is indeed like an interesting time for us, because this is the proof that that category needs to exist, was existing before, but we are the only ones there,"
+  },
+  {
+   "start": 228.902,
+   "end": 234.985,
+   "speaker": "Loïc",
+   "text": "and now that more and more people are getting there showing that there's deep interest in it."
+  },
+  {
+   "start": 234.985,
+   "end": 253.561,
+   "speaker": "Loïc",
+   "text": "And, and it's challenging, and it's like super interesting, and would probably talk about it, but it will also like help us understand what makes like a good product, and is like just the LLM and AI sufficient, or like do you do you need some sort of like a secret sauce on top of it?"
+  },
+  {
+   "start": 253.561,
+   "end": 255.72,
+   "speaker": "Loïc",
+   "text": "And happy to to discuss about it."
+  },
+  {
+   "start": 255.8,
+   "end": 274.588,
+   "speaker": "Chris",
+   "text": "As you I'm curious, following up on on what Daniel was saying with, you know, with you guys being so early into the space. And and obviously, we're you know, the not only LLMs, but just AI in general has been going at light speed, you know, increasing steadily over that time period. How is that?"
+  },
+  {
+   "start": 274.588,
+   "end": 290.52,
+   "speaker": "Chris",
+   "text": "How is the the space change for you guys from being kind of the early only player, you know, into into the space where there's others, you know, it's becoming, you know, somewhat congested across not just the space you're in, but just like everything."
+  },
+  {
+   "start": 290.52,
+   "end": 296.36,
+   "speaker": "Chris",
+   "text": "How has that changed the world for you guys in terms of staying differentiated and all that?"
+  },
+  {
+   "start": 296.815,
+   "end": 314.834,
+   "speaker": "Loïc",
+   "text": "Yeah. So it's very interesting because, like, there's multidimensions that we can talk about. Like, the first one is this is, like, the raise of those AI features and capabilities are bringing, like, a new set of features that you can implement that you couldn't do in the past."
+  },
+  {
+   "start": 314.834,
+   "end": 334.215,
+   "speaker": "Loïc",
+   "text": "In the past, AI was mostly classification, like adding labels and and stuff like this, and that was kind of like the limit of what AI could do really for everything that is text based, so typical classifiers, typical models like this. And more and more now, you can do, like, some intelligent stuff."
+  },
+  {
+   "start": 334.215,
+   "end": 352.605,
+   "speaker": "Loïc",
+   "text": "So we moved from a place where we were making things faster for our users compared to Outlook, compared to Gmail. But now there's like more that we can do, we can make things smarter, which is probably like a parting shift in terms of like the value that we're creating for our users."
+  },
+  {
+   "start": 352.605,
+   "end": 359.081,
+   "speaker": "Loïc",
+   "text": "The other dimension is like, this is raising the expectations for, I would say, the different users."
+  },
+  {
+   "start": 359.081,
+   "end": 378.507,
+   "speaker": "Loïc",
+   "text": "Like, for a long time, they were like, damn, this is so fast, and I'm, know, I'm gonna say, winning like four or four hours a week to go through my emails, but like, everyone is used to chat with GPT, everyone is used to the complexity, everyone is like crafting images, or like even movies with SoHa"
+  },
+  {
+   "start": 378.507,
+   "end": 387.055,
+   "speaker": "Loïc",
+   "text": "and all of that. So like the level of awareness and the level of understanding of what the technology can do is raised dramatically."
+  },
+  {
+   "start": 387.695,
+   "end": 402.268,
+   "speaker": "Loïc",
+   "text": "So for our users, the level of expectations like, hey, superhuman, I expect this now. I expect this now. The other dimension is like from an engineering standpoint and like a building standpoint, our tool set is totally different."
+  },
+  {
+   "start": 402.268,
+   "end": 418.045,
+   "speaker": "Loïc",
+   "text": "Like, the the tool that changed, and engineers that were working like in in some ways three years ago, even two years ago, even six months ago. Like right now, the tool set and like your flow and like all your setup to work has dramatically changed."
+  },
+  {
+   "start": 418.285,
+   "end": 438.436,
+   "speaker": "Loïc",
+   "text": "And maybe like the the last dimension that I think is like really tricky to apprehend is the perceived quality. So Superhuman was seen and built on the kind of like the the one single dimension that was like, it's highly qualitative. We were in charge of the quality because we master everything."
+  },
+  {
+   "start": 438.436,
+   "end": 446.605,
+   "speaker": "Loïc",
+   "text": "So you can be like, have like a zero bug policy. You can take the time to deliver the value, but it needs to be perfect."
+  },
+  {
+   "start": 447.005,
+   "end": 465.389,
+   "speaker": "Loïc",
+   "text": "And now, with LLMs, a bunch of the perceived quality depends on your prompt. So you have users that are prompting with different skills or different level of skills, and the outcome of that prompt may be perceived as low quality. But that's something that is really hard to control."
+  },
+  {
+   "start": 465.389,
+   "end": 477.385,
+   "speaker": "Loïc",
+   "text": "And it's creating like something that is like sort of like mind blowing from an engineering standpoint. I mean, we've all been working in tech, and the craft, the bugs, and everything."
+  },
+  {
+   "start": 477.385,
+   "end": 490.8,
+   "speaker": "Loïc",
+   "text": "There are some processes to limit the number of bugs. But now, quality is not only bugs. Like, it's also like this perceived quality based on the user, and that's an interesting thing to tackle."
+  },
+  {
+   "start": 491.04,
+   "end": 508.367,
+   "speaker": "Chris",
+   "text": "And I'm curious, as you kind of mentioned the fact that with some of the prompts, and having different users' skill level and stuff like that, could you talk a little bit about how you tackle This is one of those interesting things, from my standpoint, to hear about where there's all these little"
+  },
+  {
+   "start": 508.367,
+   "end": 520.093,
+   "speaker": "Chris",
+   "text": "gotchas in this world that a typical person isn't going to ever have thought about going ahead of time. And so as one of those things where prompting itself is fairly diverse in terms of the skill set."
+  },
+  {
+   "start": 520.093,
+   "end": 536.836,
+   "speaker": "Chris",
+   "text": "Can you talk a little bit about like, how do you deal with that, when you're trying to put together a product and focusing on the quality issues and stuff like that? Because I'll be honest with you, that would not have occurred to me to have to think about addressing that kind of issue."
+  },
+  {
+   "start": 536.836,
+   "end": 538.995,
+   "speaker": "Chris",
+   "text": "Can you talk a little bit about that?"
+  },
+  {
+   "start": 539.13,
+   "end": 557.725,
+   "speaker": "Loïc",
+   "text": "No. No. It's it's I will tell you, like, about one specific feature that we released, like, in q one. So we have those auto labels. So automatic labels that will basically flag your emails, and based on the label, you can decide to skip your inbox altogether."
+  },
+  {
+   "start": 557.725,
+   "end": 575.98,
+   "speaker": "Loïc",
+   "text": "Typical stuff, like random pitches from a company that want to get in touch with you to sell their product. I receive like probably like 30 of them every day. Do I want to take look at those, like, 30 and answer, like, all of that? Probably not. Probably not."
+  },
+  {
+   "start": 575.98,
+   "end": 595.354,
+   "speaker": "Loïc",
+   "text": "So I'd love them to to basically, like, be skipped altogether. So for those, we built classifiers that do not rely on user prompts, so that we control the quality, precision recall, like the typical stuff. But we also allow our users to create and craft their own labels."
+  },
+  {
+   "start": 595.354,
+   "end": 611.725,
+   "speaker": "Loïc",
+   "text": "Let's say, like, you want to have like, oh, I want all my podcast invitation to have the same label. But like, cannot just have like a deterministic rule to say it because I don't know all the podcast, like people and everything."
+  },
+  {
+   "start": 611.725,
+   "end": 625.141,
+   "speaker": "Loïc",
+   "text": "So you cannot just do like the filter, like Gmail would do, where you say like, if then, then this. So you have to point it, and you have to basically allow the user to craft a point that will surface all of those."
+  },
+  {
+   "start": 625.141,
+   "end": 639.121,
+   "speaker": "Loïc",
+   "text": "But then, that point is tricky, because like if you have someone that is just like putting just a one liner, you you start having like some issues, because the precision and record based on the one line prompt is not great."
+  },
+  {
+   "start": 639.121,
+   "end": 651.345,
+   "speaker": "Loïc",
+   "text": "And we know, like, as you, I would say, I guess your audience have been working with like, chat GPT, or like prompts in general, the more structured and extensive they are, the better the result."
+  },
+  {
+   "start": 651.345,
+   "end": 660.31,
+   "speaker": "Loïc",
+   "text": "And there's a bunch of isolation hallucination that can happen if you are like just one liner, because lack of context and lack of all of that."
+  },
+  {
+   "start": 660.31,
+   "end": 678.874,
+   "speaker": "Loïc",
+   "text": "So of course, you do like some like system prompt to suit basically surround this user prompt to try to avoid like too much too much issues, but there's also like a part of education that you need to have, and we are working on this now, which is like, your prompt seems interesting, but like"
+  },
+  {
+   "start": 678.874,
+   "end": 685.423,
+   "speaker": "Loïc",
+   "text": "probably you want to structure it that way. So there's some stuff like this that we will be working on."
+  },
+  {
+   "start": 685.423,
+   "end": 702.779,
+   "speaker": "Loïc",
+   "text": "Also sharing prompts, like libraries of prompts is something that we're thinking about more and more, because not everyone is able to craft a nice prompt, and maybe someone in your team will have done like a prompt that you would really use happily if you get access to it."
+  },
+  {
+   "start": 702.779,
+   "end": 720.39,
+   "speaker": "Loïc",
+   "text": "So it's sort of like, mean, it's very product centric, so it's not AI centric, and you need to work around this new problem. And I wish we had a silver bullet, and like the answer to that problem, but I think we are like learning as we walk, and it, but it's super interesting."
+  },
+  {
+   "start": 720.615,
+   "end": 740.74,
+   "speaker": "Daniel",
+   "text": "I'm wondering I'm always intrigued by I read a book by Richard Hamming, and one of the things that he talks about is how if you rethink a process that was very human and manual before, often the way that you would make that an augmented or machine driven process is very different from what the"
+  },
+  {
+   "start": 740.74,
+   "end": 759.428,
+   "speaker": "Daniel",
+   "text": "original human process would look like. I think in the email client, we all sort of expect a certain process, a look and feel to the email client that's developed over time. What have you found in terms of presenting an email client to a user that is drastically different?"
+  },
+  {
+   "start": 759.428,
+   "end": 765.11,
+   "speaker": "Daniel",
+   "text": "What sort of needs to be preserved? What's kind of up for grabs in that experience?"
+  },
+  {
+   "start": 765.83,
+   "end": 771.91,
+   "speaker": "Daniel",
+   "text": "What should stretch the user? What needs to be preserved? How do you think about that?"
+  },
+  {
+   "start": 771.91,
+   "end": 786.976,
+   "speaker": "Loïc",
+   "text": "That's really interesting. That's a really interesting point because we are at that moment where the user interaction with the computer, with the system is, like, dramatically changing. Like, people don't expect to click in different windows anymore."
+  },
+  {
+   "start": 786.976,
+   "end": 798.787,
+   "speaker": "Loïc",
+   "text": "Like, the expectation is different, like ChattyPT to to, like, or I would say the the other like clones, from like different providers, you basically have a chat box, and you ask everything there."
+  },
+  {
+   "start": 798.787,
+   "end": 806.32,
+   "speaker": "Loïc",
+   "text": "Like even if you're working on a document, you ask on the chatbot, and like, modify my document and rewrite my exact summary."
+  },
+  {
+   "start": 806.465,
+   "end": 819.692,
+   "speaker": "Loïc",
+   "text": "Oh, make my tone a bit more like X and Y and Z. You don't expect to have like a button like World would have like Microsoft World back in the days. So, and we are only at the beginning of this shift."
+  },
+  {
+   "start": 819.692,
+   "end": 837.904,
+   "speaker": "Loïc",
+   "text": "So I think that, it's kind of like coming back to like competition and all of that, the barrier to entry to like pretty much any SaaS application, or even the consumer application, is very low now, because it's very easy to, at least to build a POC, at least to build a POC."
+  },
+  {
+   "start": 837.904,
+   "end": 840.895,
+   "speaker": "Loïc",
+   "text": "I wouldn't go like on like further than that."
+  },
+  {
+   "start": 841.135,
+   "end": 851.499,
+   "speaker": "Loïc",
+   "text": "And what will make the difference is the product test, and how you want to understand your users, and how you understand their user interaction."
+  },
+  {
+   "start": 851.499,
+   "end": 871.22,
+   "speaker": "Loïc",
+   "text": "And this is where like I feel pretty, pretty proud to work at Superhuman, because our CEO is a freak in terms of like user interaction and vision, and he's already thinking about that, and like how the future of interaction will be, and it will change. It will be different."
+  },
+  {
+   "start": 871.22,
+   "end": 881.44,
+   "speaker": "Loïc",
+   "text": "So like what will stay, what will, what will be slightly different? I'm pretty sure that the conversational aspect would be a strong paradigm."
+  },
+  {
+   "start": 881.6,
+   "end": 897.233,
+   "speaker": "Loïc",
+   "text": "Like right now, you don't talk, whether it is like through your keyboard or through a mic, you don't really talk to your system. You don't talk to the application. Maybe you start talking with Charge ept because they have this nice voice interaction."
+  },
+  {
+   "start": 897.233,
+   "end": 910.24,
+   "speaker": "Loïc",
+   "text": "Maybe you use Whisker Flow, or like these type of tools to basically write your email, or like write in Slack and your messages. But you're not exactly commanding the device to do things as you talk just yet."
+  },
+  {
+   "start": 910.24,
+   "end": 925.363,
+   "speaker": "Loïc",
+   "text": "But more and more people are doing so. Like, I probably talk to my computer now more than I type, interestingly. So there's a change. And everything that we've done in the past was mostly click and click and click."
+  },
+  {
+   "start": 925.363,
+   "end": 938.72,
+   "speaker": "Loïc",
+   "text": "Superhuman started with like the Common K and keyboard centric access to things for people that wanted really productivity, because like switching like with a mouse is like, is pretty slow."
+  },
+  {
+   "start": 939.04,
+   "end": 954.364,
+   "speaker": "Loïc",
+   "text": "And now more and more people are starting to engage with the voice. So all of that will change the way you think the way you face the data, the way you interact with the data, the way you bring the focus. So this is an interesting, I would say, area."
+  },
+  {
+   "start": 954.364,
+   "end": 972.63,
+   "speaker": "Loïc",
+   "text": "One thing that I do believe will stay though, to your point, Daniel, and I would talk about email especially, The concept of inbox, like the concept of having like some sort of like a timeline of things that you need to go through, and get rid of the stuff that are top of mind, some sort of like a"
+  },
+  {
+   "start": 972.63,
+   "end": 982.805,
+   "speaker": "Loïc",
+   "text": "task list to some extent will stay. Now, how it will be surfaced, how you will go through it, will dramatically change over time, and we are already like seeing this."
+  },
+  {
+   "start": 998.49,
+   "end": 1015.853,
+   "speaker": "Sponsor",
+   "text": "Okay, friends. Build the future of multi agent software with Agency, AGNTCY. The Agency is an open source collective building the Internet of agents. It is a collaboration layer where AI agents can discover, connect, and work across frameworks."
+  },
+  {
+   "start": 1015.853,
+   "end": 1028.59,
+   "speaker": "Sponsor",
+   "text": "For developers, this means standardized agent discovery tools, seamless protocols for inter agent communication, and modular components to compose and scale multi agent workflows."
+  },
+  {
+   "start": 1029.125,
+   "end": 1052.05,
+   "speaker": "Sponsor",
+   "text": "Join Crew AI, LangChain, Lambda Index, Browserbase, Cisco, and dozens more. The agency is dropping code, specs, and services. No strings attached. You can now build with other engineers who care about high quality multi agent software. Visit agency.org and add your support."
+  },
+  {
+   "start": 1052.05,
+   "end": 1056.215,
+   "speaker": "Sponsor",
+   "text": "That's agntcy.org."
+  },
+  {
+   "start": 1060.375,
+   "end": 1069.343,
+   "speaker": "Chris",
+   "text": "So as we were kind of going into the break, we were talking about kind of, you know, the the notion of rethinks on that."
+  },
+  {
+   "start": 1069.343,
+   "end": 1090.493,
+   "speaker": "Chris",
+   "text": "And I'm curious, as you're thinking about not only the rethinks, but you're also having to respond to the evolution of the technology itself that's available for your teams to implement stuff. And one of the things that we've seen over time is kind of, it's not this smooth increase."
+  },
+  {
+   "start": 1090.493,
+   "end": 1100.208,
+   "speaker": "Chris",
+   "text": "You may have evolutionary increase in the model capabilities for a bit, But you also have these jumps that'll occur along the way."
+  },
+  {
+   "start": 1100.208,
+   "end": 1116.425,
+   "speaker": "Chris",
+   "text": "And with your product teams, as you're looking at what the future of your products are going to be, and you hit these moments where it kind of goes from predictable improvement in the models, and you make these jumps."
+  },
+  {
+   "start": 1116.825,
+   "end": 1132.228,
+   "speaker": "Chris",
+   "text": "How does that affect the product development cycle that you have internally when you're saying, are those moments, you know, we're talking about rethinks, do you have moments where you kind of go, maybe it's time for kind of a deliberate rethink because something just happened in terms of the"
+  },
+  {
+   "start": 1132.228,
+   "end": 1139.745,
+   "speaker": "Chris",
+   "text": "technology capability that we weren't expecting last week. And we're gonna do that. How do you guys handle this kind of an industry being in it"
+  },
+  {
+   "start": 1139.745,
+   "end": 1149.544,
+   "speaker": "Loïc",
+   "text": "for that? No, it's it's very interesting. Okay. And so Danielle, you were mentioning a book, but one book that comes to mind as you're asking this question is Zone to Win by Geoffrey Moore."
+  },
+  {
+   "start": 1149.544,
+   "end": 1156.18,
+   "speaker": "Loïc",
+   "text": "And he talks about, like, continuous innovation and, like, disruptive innovation, and this is probably what we're talking about."
+  },
+  {
+   "start": 1156.18,
+   "end": 1174.993,
+   "speaker": "Loïc",
+   "text": "Like, we continuously innovate, and we continuously add more features and new stuff into the product, and sometimes, you have this opportunity to provide something that is disruptive, whether it is like the underlying technology that is disruptive, or because you have like some sort of a wow moment,"
+  },
+  {
+   "start": 1174.993,
+   "end": 1192.615,
+   "speaker": "Loïc",
+   "text": "and you are like someone, I would say with a vision that is like, this is the duration to take, and we need to either pivot, or we need to do something like drastically different. What we've seen, especially with AI, is like the rate of those disruptive innovation is mind blowing."
+  },
+  {
+   "start": 1192.615,
+   "end": 1206.662,
+   "speaker": "Loïc",
+   "text": "I would say before AI, to some extent, like the technical innovation where maybe once a year, once every two year, like you have something that is like brand new and like, holy shit, I need to use this, and pardon my French."
+  },
+  {
+   "start": 1206.662,
+   "end": 1222.59,
+   "speaker": "Loïc",
+   "text": "But what is interesting with like LLMs, like every two weeks or three weeks, if you're not on Twitter, you're not on Hacker News, like, you can miss like the new big stuff. Like LLM, like multi models, reasoning, MCPs, like every that came in six months."
+  },
+  {
+   "start": 1223.195,
+   "end": 1240.917,
+   "speaker": "Loïc",
+   "text": "And all of that is coming with like a new set of capabilities that you can decide to implement in your product. So to come back on your early question, what is the impact on the product development? How do you handle this? One, you better be agile, meaning like the true agile."
+  },
+  {
+   "start": 1240.917,
+   "end": 1248.53,
+   "speaker": "Loïc",
+   "text": "So you better be able to stop what you do and say, wow, focus, we need to sit down for a moment because this is coming."
+  },
+  {
+   "start": 1248.53,
+   "end": 1263.272,
+   "speaker": "Loïc",
+   "text": "What do we do about it? And you need to have like and that's why I love like a small companies to some extent, because it's very easy to have like everyone, listen, there's this new thing. We need to do something about it. Let's change the roadmap right now."
+  },
+  {
+   "start": 1263.272,
+   "end": 1275.5,
+   "speaker": "Loïc",
+   "text": "When you're in a bigger company, it's way harder to do it because you have your early planning that is like coming into quarterly planning, and you have all those OKRs that you you need to report on and everything."
+  },
+  {
+   "start": 1275.5,
+   "end": 1287.93,
+   "speaker": "Loïc",
+   "text": "So like you need basically like almost a six months business plan to explain why you want to to pivot into something else, which is obviously not the case when you're a company that is of a small size."
+  },
+  {
+   "start": 1287.93,
+   "end": 1301.597,
+   "speaker": "Loïc",
+   "text": "Superhuman engineering and product and design is probably like, don't know, I don't have the strict number, but like forty, forty, six, maybe 50, but that's about it. That's the the size where you can be like super agile."
+  },
+  {
+   "start": 1301.597,
+   "end": 1309.575,
+   "speaker": "Loïc",
+   "text": "You can stop everyone doing something because something is coming up, and we need to to focus on it. Of course, we can do better."
+  },
+  {
+   "start": 1309.575,
+   "end": 1316.775,
+   "speaker": "Loïc",
+   "text": "If my engineers are listening to this podcast, they would say, like, maybe you're like your caricaturing a bit. So probably I'm caricaturing a bit."
+  },
+  {
+   "start": 1316.775,
+   "end": 1320.935,
+   "speaker": "Chris",
+   "text": "And of course they are, right? I mean, Of course, they're right. Of course they're listening to you."
+  },
+  {
+   "start": 1321.255,
+   "end": 1340.315,
+   "speaker": "Loïc",
+   "text": "And of course they are listening to it. No, so it's having this understanding that everything is changing right now. So you will you need to reassess your priorities like almost every two weeks, almost every two weeks. MCP is coming, people are standardizing on it right now. What do we do with it?"
+  },
+  {
+   "start": 1340.395,
+   "end": 1354.52,
+   "speaker": "Loïc",
+   "text": "What do we do with it? Should we like invest like crazy? Should we stop everything that we are doing? Should we, I will say, we still believe in the vision, and it's providing more value, you need to make those decisions every two weeks. So, or like almost every week."
+  },
+  {
+   "start": 1354.52,
+   "end": 1364.2,
+   "speaker": "Loïc",
+   "text": "So being close to, I would say, the close knit team that is talking like basically on a daily basis to make sure that you're making the right decision is key."
+  },
+  {
+   "start": 1364.555,
+   "end": 1380.235,
+   "speaker": "Chris",
+   "text": "And by the way, just for listeners, you may have heard MCP in there if we did an episode explaining what MCP is. So anyone who's not familiar with it, you should jump back a few episodes and hear that out. It'll give you some context around that."
+  },
+  {
+   "start": 1380.46,
+   "end": 1384.62,
+   "speaker": "Loïc",
+   "text": "Yeah, thanks. Thanks, Chris. And I'm sorry, if I use, I would say some jargons, but"
+  },
+  {
+   "start": 1384.62,
+   "end": 1389.18,
+   "speaker": "Chris",
+   "text": "Jargon jargon is fine. But we all we always try to jump in and point people to it."
+  },
+  {
+   "start": 1389.26,
+   "end": 1391.42,
+   "speaker": "Loïc",
+   "text": "So this is perfect. This is perfect."
+  },
+  {
+   "start": 1391.42,
+   "end": 1401.555,
+   "speaker": "Chris",
+   "text": "And I think, of looking forward, one of the things that that I'm really curious about is we've tackled some of the bigger issues of AI and email."
+  },
+  {
+   "start": 1401.555,
+   "end": 1417.702,
+   "speaker": "Chris",
+   "text": "But I'm curious, if we dive down into specific functionality at Superhuman, how do you see kind of the most, maybe the most useful AI email functions that you're currently either kind of releasing or kind of thinking about forward?"
+  },
+  {
+   "start": 1417.702,
+   "end": 1425.6,
+   "speaker": "Chris",
+   "text": "You know, how do you, when you get kind of granular on the product, how are you starting to think about that now?"
+  },
+  {
+   "start": 1425.975,
+   "end": 1435.52,
+   "speaker": "Loïc",
+   "text": "The I would just like like the the the feature that all our users are basically talking about because they just love it is a feature called auto draft."
+  },
+  {
+   "start": 1435.52,
+   "end": 1452.966,
+   "speaker": "Loïc",
+   "text": "You receive an email as part of a thread, someone is asking you some questions, and or you send an email basically saying like, hey, can we meet next week or whatever, and after two days, you don't have an answer. You usually want to bump that into their inbox and everything."
+  },
+  {
+   "start": 1452.966,
+   "end": 1457.833,
+   "speaker": "Loïc",
+   "text": "We build this feature where we create those drafts for you, ready to be sent."
+  },
+  {
+   "start": 1457.833,
+   "end": 1474.52,
+   "speaker": "Loïc",
+   "text": "It's, it's not mind blowing in terms of like usage of LLMs, like you provide the context, you use the tone of like you're with that person and everything, and you craft a draft that could sound like a good way to reply to it, and the results are just mind blowing."
+  },
+  {
+   "start": 1474.52,
+   "end": 1495.83,
+   "speaker": "Loïc",
+   "text": "Like the users find it like so addictive, because it's relatively accurate, and they win a lot of time. Like, it's just about like winning time. Our users are mostly CEOs, CXOs, on the sales side, as well as some consultancy firm. They leave, like, basically day in and day out, like in their emails."
+  },
+  {
+   "start": 1495.83,
+   "end": 1505.42,
+   "speaker": "Loïc",
+   "text": "So every ten seconds that you can make them win in their day, it's a huge win for them, given like the amount of emails that they have."
+  },
+  {
+   "start": 1505.66,
+   "end": 1511.74,
+   "speaker": "Loïc",
+   "text": "So this is like one of those feature that is super effective, even if it sounds simple."
+  },
+  {
+   "start": 1512.595,
+   "end": 1533.379,
+   "speaker": "Daniel",
+   "text": "So, Loic, even with what you're just describing there, creating an auto draft per email, maybe an LLM call, doing classifications, auto labeling, maybe other calls. I don't know how many calls or chains of LM calls are happening per email, but that could potentially be a lot."
+  },
+  {
+   "start": 1533.379,
+   "end": 1548.515,
+   "speaker": "Daniel",
+   "text": "And if you do that for one email, that's fine. You do that for all my emails, that's more. If you do that for all emails of thousands or hundreds of thousands of people, that's a lot of GenAI workload."
+  },
+  {
+   "start": 1548.995,
+   "end": 1568.77,
+   "speaker": "Daniel",
+   "text": "How does Superhuman as more of a AI application company think about that in terms of optimizing infrastructure or AI, Gen AI use, consumption, hosting your own models, fine tuning your own models, using smaller models? How do you think through some of that?"
+  },
+  {
+   "start": 1568.77,
+   "end": 1586.172,
+   "speaker": "Loïc",
+   "text": "So this is a great question, and this is a real challenge to some extent, if not a problem sometimes indeed. I guess, like, my engineers are, like, very much into, like, the finance. Like, they understand, like, the cost of inference, the cost of the input, the cost of the output."
+  },
+  {
+   "start": 1586.172,
+   "end": 1601.84,
+   "speaker": "Loïc",
+   "text": "They understand the difference between the different models. So we we have to put some some sort of like a high level principles to keep moving fast so that they know, I would say, how to default, and only like escalate if they they have some questions."
+  },
+  {
+   "start": 1601.84,
+   "end": 1619.25,
+   "speaker": "Loïc",
+   "text": "I will give you some example, but if it's a new feature, we don't know if it would be working or whatever, so still testing. We want it to be great. So we take the most expensive model. It's working, and we have traction. Great, good problem to have."
+  },
+  {
+   "start": 1619.65,
+   "end": 1633.806,
+   "speaker": "Loïc",
+   "text": "And now this is the moment where you start thinking about like optimizing the cost, and maybe you will switch to like a cheaper model, maybe more fine tuned, maybe you would switch to like a different type of model altogether."
+  },
+  {
+   "start": 1633.806,
+   "end": 1648.464,
+   "speaker": "Loïc",
+   "text": "So for example, like the classification that we discussed, LLMs are okay with classifications, but you can have way cheaper for the same quality with like a BERT type of models. And inference cost is like a fraction of it, a fraction."
+  },
+  {
+   "start": 1648.464,
+   "end": 1657.86,
+   "speaker": "Loïc",
+   "text": "So long story short, this is the way we provide, I would say, value to our end users. We try with the best working, we do optimization after the fact."
+  },
+  {
+   "start": 1657.86,
+   "end": 1659.677,
+   "speaker": "Loïc",
+   "text": "Does that answer your question?"
+  },
+  {
+   "start": 1659.677,
+   "end": 1677.259,
+   "speaker": "Loïc",
+   "text": "But this is like, more generally, I think this is like always like the right approach is like, don't care about the cost right now if it's not becoming a problem, because you always want to provide like the best experience, and and if you don't have traction, too bad, because the risk, if you try to"
+  },
+  {
+   "start": 1677.259,
+   "end": 1693.669,
+   "speaker": "Loïc",
+   "text": "start small because you're afraid of the cost, you will use like a cheaper model, and the feedback from the users would be meh, and they won't use your feature. And then you don't know if it's because the feature is, I would say not well targeted, or if it's because of the model."
+  },
+  {
+   "start": 1693.669,
+   "end": 1698.475,
+   "speaker": "Loïc",
+   "text": "So targeting the best, you have like better answers and better on better insights."
+  },
+  {
+   "start": 1699.05,
+   "end": 1714.783,
+   "speaker": "Chris",
+   "text": "That was a really interesting answer from my standpoint. You explicitly called out, as you're getting to the feature and going ahead and going with the best, the most expensive thing, and then pulling it back to what the efficiency will be."
+  },
+  {
+   "start": 1714.783,
+   "end": 1734.45,
+   "speaker": "Chris",
+   "text": "And once again, one of the things that we often call out on the show is kind of the fact of kind of software engineering being applied and kind of the analogies on that on the AI side. So I just, I really wanted to kind of call that out because I thought that was a great insight that you made there."
+  },
+  {
+   "start": 1734.45,
+   "end": 1750.975,
+   "speaker": "Loïc",
+   "text": "And it does impact. So I'm sorry to cut you off, Chris, but like it has like significant impact on the way you build your application, because you want to be able to switch models to switch, like, the heuristic associated with the output that you want to have."
+  },
+  {
+   "start": 1750.975,
+   "end": 1769.852,
+   "speaker": "Loïc",
+   "text": "So you have to invest some time to have like a way to do this switch relatively easily, potentially do AB testing with different population to measure like the difference of perception, because again, there's not everything is like black or white, like there's like nuances of gray now in terms of"
+  },
+  {
+   "start": 1769.852,
+   "end": 1779.131,
+   "speaker": "Loïc",
+   "text": "perceived quality. So you need to have like more of statistical approach in terms of understanding the impact of like one model versus the others."
+  },
+  {
+   "start": 1779.131,
+   "end": 1796.355,
+   "speaker": "Loïc",
+   "text": "And of course, we have internal evals and all of that to do our own testing in terms of with our golden dataset, but the reality is we have a diverse set of customers, and everyone is different, so we need to have broader perspective than just relying on our own dataset."
+  },
+  {
+   "start": 1796.675,
+   "end": 1806.709,
+   "speaker": "Daniel",
+   "text": "Yeah, Loic, I appreciate you getting into the technical side of things a bit and talking through some of those optimizations and how you think about them."
+  },
+  {
+   "start": 1806.709,
+   "end": 1825.475,
+   "speaker": "Daniel",
+   "text": "Obviously, you're leading the technical efforts with Superhuman, and I'm wondering if you have any sort of hard lessons learned from doing AI engineering over time. We have a lot of practitioners that listen in. Any kind of general principles or lessons learned that you'd want to impart?"
+  },
+  {
+   "start": 1825.475,
+   "end": 1837.65,
+   "speaker": "Loïc",
+   "text": "That's a good question. Maybe one thing that I've learned is to, like as a CTO, I need to discuss with the rest of my leadership team, and we talk about the the success of features and everything."
+  },
+  {
+   "start": 1837.65,
+   "end": 1853.615,
+   "speaker": "Loïc",
+   "text": "And the typical way to talk about, like, quality is typically in terms of, like, number of bugs and everything. Now and and I I would say touch on it early on, but the perceived quality depends now. Like we are in a world with way more subtleties with LLMs."
+  },
+  {
+   "start": 1853.615,
+   "end": 1866.908,
+   "speaker": "Loïc",
+   "text": "So setting the right expectation, basically explaining that the way the feature can be built, and sometimes failing because the feedback is not great, might not be because it's not well implemented. But maybe there's, I would say more to it."
+  },
+  {
+   "start": 1866.908,
+   "end": 1882.188,
+   "speaker": "Loïc",
+   "text": "Maybe there's a part of the perception, maybe there's too much latitude that is offered to the end user, maybe there's some work on the prompt side. So that's something that hit me in the beginning, where perception of the feature was like, like this is, this is terrible work."
+  },
+  {
+   "start": 1882.188,
+   "end": 1884.725,
+   "speaker": "Loïc",
+   "text": "Like it's not working, people are complaining."
+  },
+  {
+   "start": 1884.725,
+   "end": 1901.013,
+   "speaker": "Loïc",
+   "text": "Guys, what have you done? And the work was done properly. It was like well implemented and everything, but the perceived quality of such, I would say, some of those feature can be completely different based on like the, those new aspects."
+  },
+  {
+   "start": 1901.013,
+   "end": 1921.475,
+   "speaker": "Loïc",
+   "text": "So maybe like my lesson learned was to, is now to just like be very explicit when you basically launch a new feature about the risk of that perceived quality, and like the source of the mistakes being a bit less on the engineering side, and maybe a bit more on the user, and there's a lot of work to"
+  },
+  {
+   "start": 1921.475,
+   "end": 1937.9,
+   "speaker": "Loïc",
+   "text": "be done to control that in terms of like user education, in product education. So putting a bit more effort on like the product led growth, typical aspect of the business that will have like a tremendous impact on the success of the future."
+  },
+  {
+   "start": 1937.9,
+   "end": 1949.062,
+   "speaker": "Loïc",
+   "text": "So that's probably one. The second one is, and it's interesting because I see it every day, we are moving upmarket, right? We, like we have a lot of startups that are moving upmarket."
+  },
+  {
+   "start": 1949.062,
+   "end": 1960.103,
+   "speaker": "Loïc",
+   "text": "So you start having like your companies that are like part of the Fortune 500, and they want to use your product, and I come from a world where moving to enterprise is pretty heavy."
+  },
+  {
+   "start": 1960.103,
+   "end": 1976.755,
+   "speaker": "Loïc",
+   "text": "You need a lot of features, you need to have like a lot of compliance, you need to have like a, basically a lot of things that are not directly improving your product, but improving the confidence of those companies that you are the right partner to work on those for them."
+  },
+  {
+   "start": 1977.555,
+   "end": 1978.862,
+   "speaker": "Loïc",
+   "text": "There's a shift now."
+  },
+  {
+   "start": 1978.862,
+   "end": 1998.339,
+   "speaker": "Loïc",
+   "text": "There's clearly a shift in those Fortune 500, and by extension, all the enterprise market, where, especially with AI, the risk associated with lesser compliance, or you're a small company, should we trust you, is completely counterbalanced by the risk of missing out, like the cost, the opportunity"
+  },
+  {
+   "start": 1998.339,
+   "end": 2010.626,
+   "speaker": "Loïc",
+   "text": "cost is too big, and now we see definitely push from CXOs on their security teams for the, like those AI tools and productivity tools, basically saying, hey guys, you need to make it work."
+  },
+  {
+   "start": 2010.626,
+   "end": 2030.103,
+   "speaker": "Loïc",
+   "text": "You need to make it work, because it's improving so much the efficiency of the C level, and by extension of the rest of the company, you know what, we're probably ready to make the risk, to take the risk, even if it's like a series A, series B, series C company, and it's not like fully established"
+  },
+  {
+   "start": 2030.103,
+   "end": 2044.285,
+   "speaker": "Loïc",
+   "text": "maybe, or like maybe the, yes, they are processing our emails, which is like a core data set of our business, and we need to be like straight about it, like maybe they are more okay. Of course, we need to do the work."
+  },
+  {
+   "start": 2044.285,
+   "end": 2053.37,
+   "speaker": "Loïc",
+   "text": "You need to be like, you need to prove that you're the right partner, and, but the first approach is changing, and the dynamic is changing."
+  },
+  {
+   "start": 2053.715,
+   "end": 2068.41,
+   "speaker": "Loïc",
+   "text": "So it's basically a bias toward let's make it work compared to two years before, where it was probably prove us that you are a reliable partner, and then we'll see if we do this POC. It's completely the reverse right now."
+  },
+  {
+   "start": 2068.41,
+   "end": 2074.66,
+   "speaker": "Loïc",
+   "text": "So yeah, that's an interesting dynamic that is useful in the way to build a product right now."
+  },
+  {
+   "start": 2074.66,
+   "end": 2094.715,
+   "speaker": "Chris",
+   "text": "I'm curious, and, you know, we get to talk about all these really cool things happening in the AI space and how they're affecting products and services. And, you know, LLMs can do so much now. And, you know, we're kind of moving into the agentic age, you know, of AI, and that's increasing."
+  },
+  {
+   "start": 2094.715,
+   "end": 2110.62,
+   "speaker": "Chris",
+   "text": "But, you know, there's still a human being in the workflow. And, kind of what are the critical factors that the human's still bringing into the workflow as opposed to all this amazing technology that we're able to utilize on that?"
+  },
+  {
+   "start": 2110.62,
+   "end": 2118.985,
+   "speaker": "Chris",
+   "text": "How do you see the human in the workflow going forward, given the fact that you have so much capability from technology playing all around them?"
+  },
+  {
+   "start": 2118.985,
+   "end": 2128.871,
+   "speaker": "Loïc",
+   "text": "That's an interesting question. And I guess the answer is almost in the question. Like, it's like the human part that is hard to replicate."
+  },
+  {
+   "start": 2128.871,
+   "end": 2146.225,
+   "speaker": "Loïc",
+   "text": "And so I mean, creativity, ability to define, like, to detect patterns and stuff, like so I I think that the the rise of LLMs is helping us get rid of everything that is mundane. Like, spent, like, was, I used to, I I will give you one example."
+  },
+  {
+   "start": 2146.625,
+   "end": 2160.953,
+   "speaker": "Loïc",
+   "text": "I I do a lot of interviews, because I hire, like, engineers, and as part of every interview process, you used to write up like a debrief for the team to consume, and so, and writing a debrief, like a thoughtful debrief, like takes time. It takes time."
+  },
+  {
+   "start": 2160.953,
+   "end": 2172.256,
+   "speaker": "Loïc",
+   "text": "Like I would, I was like probably spending like between twenty and thirty minutes after each interview to basically put like the pause, the pause, and I can like question mark, like area to dive in."
+  },
+  {
+   "start": 2172.256,
+   "end": 2185.214,
+   "speaker": "Loïc",
+   "text": "Now we are pretty much all using like meeting minutes that are like, you know, using the transcript, formatting that the way you want, and you just have to add your quick thoughts here and there, and on the lightning like that."
+  },
+  {
+   "start": 2185.214,
+   "end": 2193.72,
+   "speaker": "Loïc",
+   "text": "So now, like from twenty to thirty minutes, this is taking me three minutes, and boom, this is uploaded in the whatever ATS, like tools like Form HR."
+  },
+  {
+   "start": 2193.96,
+   "end": 2205.115,
+   "speaker": "Loïc",
+   "text": "That's an example. Meeting minutes with my people, like I have one to ones. I do one to one, like meetings with my people. I want to keep track of everything that we said. I used to take notes."
+  },
+  {
+   "start": 2205.755,
+   "end": 2222.344,
+   "speaker": "Loïc",
+   "text": "I'm still to some extent taking some notes, but like the transcript itself is so good now that I don't have to take notes of everything. So I just like to put notes on like the the two key highlights that I want to keep somewhat private. The rest is already shared."
+  },
+  {
+   "start": 2222.344,
+   "end": 2237.43,
+   "speaker": "Loïc",
+   "text": "And now it's building like a database for me, like of information on my desktop that I can query anytime to find information. So this is replacing all the mundane work that I was doing, and I can just focus on like brainpower to some extent."
+  },
+  {
+   "start": 2237.51,
+   "end": 2255.336,
+   "speaker": "Loïc",
+   "text": "And that's, that's definitely changing. So same for my engineers, my engineers, they've lived like, I would say padding shift to padding shift and like changing the way they build software over time. They keep increasing their velocity because of those like new tools."
+  },
+  {
+   "start": 2255.336,
+   "end": 2264.715,
+   "speaker": "Loïc",
+   "text": "They have also to, to think differently. But like, it's still stupid to some extent, like all these toolings, like, it's basically an intern."
+  },
+  {
+   "start": 2265.74,
+   "end": 2266.661,
+   "speaker": "Loïc",
+   "text": "It's an intern."
+  },
+  {
+   "start": 2266.661,
+   "end": 2284.959,
+   "speaker": "Loïc",
+   "text": "So you need to review, you need to spend the time, like you're reviewing the, what has been output, what's the output of like your new ID being cursor, being C Line, being what, whatever, like those those tools, you need to review everything, because sometimes it will make like some crazy mistakes"
+  },
+  {
+   "start": 2284.959,
+   "end": 2301.599,
+   "speaker": "Loïc",
+   "text": "that like a regular engineer won't do. But I think that it's saving a ton of time for our engineers that they can just focus on the core of their job, which is like understanding the user, understanding what needs to happen, and what is the smartest way to get it happen."
+  },
+  {
+   "start": 2301.599,
+   "end": 2307.555,
+   "speaker": "Loïc",
+   "text": "LLMs are just a nice helper to go faster, but so far, it's about it. But it's changing every day."
+  },
+  {
+   "start": 2307.555,
+   "end": 2308.835,
+   "speaker": "Loïc",
+   "text": "It's changing every day."
+  },
+  {
+   "start": 2309.155,
+   "end": 2328.468,
+   "speaker": "Daniel",
+   "text": "Yeah, Loic, you mentioned kind of coding and vibe coding, you know, to mind. And I almost wonder, there's going to be a new reality for email with all of these AI features coming in. I know when I'm using Vibe coding tools, I have to learn a new way of working."
+  },
+  {
+   "start": 2328.468,
+   "end": 2343.045,
+   "speaker": "Daniel",
+   "text": "There's different types of mental loads that I have to manage, like a lot of context switching, guiding the model in different ways. It's a different kind of mental load, a different kind of skill."
+  },
+  {
+   "start": 2343.125,
+   "end": 2366.885,
+   "speaker": "Daniel",
+   "text": "Do you see a similar thing developing in terms of my interaction with email and learning a different way of working through those things in good ways, but also in challenging ways to retool my mind or retrain my mind of how to work in this kind of vibe emailing way?"
+  },
+  {
+   "start": 2368.085,
+   "end": 2380.841,
+   "speaker": "Loïc",
+   "text": "No, no, this is a good question. And then we are talking about like the user interaction and how this is evolving. And our work is to make that transition, if there's any transition, like the smoothest possible."
+  },
+  {
+   "start": 2380.841,
+   "end": 2395.955,
+   "speaker": "Loïc",
+   "text": "We need to take the user where they are to bring them where they will be eventually with this vibe emailing, if that even mean a thing. I'm not sure what would be behind it, but but clearly, there's a there's a change that we are, what we are facing."
+  },
+  {
+   "start": 2395.955,
+   "end": 2410.658,
+   "speaker": "Loïc",
+   "text": "And interestingly, I was talking lately, but right now, startups, I would say, startup typically over index on seniority for engineers, because you need people to be able to manage the noise, manage the shit, like it's always changing."
+  },
+  {
+   "start": 2410.658,
+   "end": 2427.425,
+   "speaker": "Loïc",
+   "text": "Like you need people with like a tough skin to be able to to manage that. That said, and when we see it, it's harder right now for like a new grads to get into this market. So, but they have like one asset that makes them probably different. It's the brain plasticity."
+  },
+  {
+   "start": 2427.425,
+   "end": 2445.881,
+   "speaker": "Loïc",
+   "text": "The new grads of this year, like for the last three years, they've seen so many different technologies coming like every six months, they had to readapt, they had to relearn. So their brain is used to this mental shift, like every six months, like, oh, damn, this is the new way to code."
+  },
+  {
+   "start": 2445.881,
+   "end": 2463.373,
+   "speaker": "Loïc",
+   "text": "Oh, damn, this is the new, new way to code. Like in my days, like the biggest shift was moving from SVN to Git, that was about it, or like you have a new framework, or you have like a new language, but like it's same old, same old, like different flavor of the same thing."
+  },
+  {
+   "start": 2463.373,
+   "end": 2474.82,
+   "speaker": "Loïc",
+   "text": "So I do think that the people that aren't like just born with it, can like, we were born with internet, they are born with LLMs, and with AI, and they have this brain plasticity."
+  },
+  {
+   "start": 2474.82,
+   "end": 2492.16,
+   "speaker": "Loïc",
+   "text": "And I think this will be like probably the challenge for like practitioners, like engineers globally, is how to adapt to that, because I'm 45, I'm not sure that my brain plasticity is still there, so I need to keep up, I need to still try new stuff and everything, and challenge myself every day,"
+  },
+  {
+   "start": 2492.16,
+   "end": 2509.265,
+   "speaker": "Loïc",
+   "text": "compared to even like five years ago where, like, I was just like tuning my own ways, and like making it like slightly better over time. Like this is a part of the shift. And if I don't take the wagon, I'm probably lost. And same applies for engineers. So it's definitely an interesting time."
+  },
+  {
+   "start": 2509.265,
+   "end": 2525.98,
+   "speaker": "Chris",
+   "text": "Definitely an interesting time. I gotta say, you hadn't, if you hadn't dated yourself intentionally, revealing your name, I was gonna say the the SVN to git switch would have done that for you. I don't think anyone out there under 30 is is going to know what SVN is anyway."
+  },
+  {
+   "start": 2527.26,
+   "end": 2531.5,
+   "speaker": "Loïc",
+   "text": "I'm sorry. I'm sorry if that it's kind of like my gray hair that we're talking."
+  },
+  {
+   "start": 2531.58,
+   "end": 2544.029,
+   "speaker": "Chris",
+   "text": "I'm just definitely a brain plasticity is on my mind as well. I'm older than you are even. I'm curious, as we wind up here, there's so much ground is getting covered right now."
+  },
+  {
+   "start": 2544.029,
+   "end": 2553.79,
+   "speaker": "Chris",
+   "text": "And you've talked about the evolution of the product and new technologies slamming into your current plans and having to adjust and stuff."
+  },
+  {
+   "start": 2553.79,
+   "end": 2574.373,
+   "speaker": "Chris",
+   "text": "If you take a step back or done for the day, and you're thinking about the future, and you're thinking on a little bit longer timeframe than kind of what we've been talking about, kind of where can email and messaging and stuff, where can it go with these technologies in a little bit longer"
+  },
+  {
+   "start": 2574.373,
+   "end": 2582.72,
+   "speaker": "Chris",
+   "text": "timeframe, when you kind of get into kind of just letting your mind wonder and kind of kind of dreaming what could be."
+  },
+  {
+   "start": 2583.36,
+   "end": 2597.915,
+   "speaker": "Chris",
+   "text": "What are what are your thoughts around the future around that, you know, in the large? What should we be thinking about that's not necessarily going to be science fiction going forward, but, you know, day to day life given where things are are kind of generally headed?"
+  },
+  {
+   "start": 2597.915,
+   "end": 2614.19,
+   "speaker": "Loïc",
+   "text": "No. This is a I I wish I knew. I wish I knew. But, like, if I have to to do, like, a bit of science fiction, like, clearly, I see the the communication globally, communication between people is so fragmented, so fragmented. Like with my family, I use WhatsApp."
+  },
+  {
+   "start": 2614.75,
+   "end": 2628.123,
+   "speaker": "Loïc",
+   "text": "At work, I use, and with my partners, and all of that, we use emails internally. We use Slack, but we also like discuss in like Google Docs, threads, like in comments, and all of that."
+  },
+  {
+   "start": 2628.123,
+   "end": 2642.295,
+   "speaker": "Loïc",
+   "text": "So communication is so spread out, and so in different places that it's really hard to make sure that you have everything that belongs to the same topic into this, the sort of like unified inbox."
+  },
+  {
+   "start": 2642.295,
+   "end": 2653.124,
+   "speaker": "Loïc",
+   "text": "So if I have to to guess where we would be like in, I don't know, I would say ten years, but like maybe with like AI, it would be like in six months."
+  },
+  {
+   "start": 2653.124,
+   "end": 2665.77,
+   "speaker": "Loïc",
+   "text": "I would say that there's probably a need of a unified and central way to communicate for you, which is your preferred preferred interface, regardless of where this will land."
+  },
+  {
+   "start": 2666.41,
+   "end": 2669.415,
+   "speaker": "Loïc",
+   "text": "And doing so like in a way that brings focus."
+  },
+  {
+   "start": 2669.415,
+   "end": 2687.644,
+   "speaker": "Loïc",
+   "text": "When I want to work on a specific partnership with like, in AI, with like all those like big providers and everything, I want to focus only on this, but I don't care if like the the information is in my email, is in Google Doc, is in Notion, is in in WhatsApp, or whatever."
+  },
+  {
+   "start": 2687.644,
+   "end": 2703.67,
+   "speaker": "Loïc",
+   "text": "I want this to be consolidated, so that I know everything that is happening in one place. So I think there would be like a lot of work around this. The other aspect that is really interesting is the, where LLM sits, what is the entry point?"
+  },
+  {
+   "start": 2704.15,
+   "end": 2725.173,
+   "speaker": "Loïc",
+   "text": "We see Charge pity being like one entry point, but like all the tools have like an embedded CHA GPT equivalent. So whether you use like Confluence, Notion, whether you use like Salesforce, whether you use like any kind of b to b application, have their like own specific chatbot."
+  },
+  {
+   "start": 2725.173,
+   "end": 2739.565,
+   "speaker": "Loïc",
+   "text": "And then you have like actors like Glyn, for example, and and some others that try to, yeah, like unify everything. Where is this going? And so that's something that I'm really curious about."
+  },
+  {
+   "start": 2739.885,
+   "end": 2753.964,
+   "speaker": "Loïc",
+   "text": "Do we want to be where people work, or do you want to have like some sort of like a unified experience regardless of the the vertical people are working in? I'm curious. Like, I I have more questions than answer."
+  },
+  {
+   "start": 2753.964,
+   "end": 2770.765,
+   "speaker": "Loïc",
+   "text": "What's for sure is it will evolve, and that I I do believe that Superhuman is doing that in a nice way, and people tend to love it. So building on that experience and that empathy with users, I believe we'll be like well placed for that race, basically."
+  },
+  {
+   "start": 2770.925,
+   "end": 2772.685,
+   "speaker": "Loïc",
+   "text": "But interesting race."
+  },
+  {
+   "start": 2772.685,
+   "end": 2789.58,
+   "speaker": "Chris",
+   "text": "I appreciate the insights. And thank you so much for coming on the show today, and kind of sharing, and not only where superhuman's at, but kind of, you know, how you're how you're tackling the challenges and thinking about the future. A lot of insight there. I really appreciate it."
+  },
+  {
+   "start": 2789.58,
+   "end": 2792.62,
+   "speaker": "Loïc",
+   "text": "Thanks, Chris. I appreciate the time with you and Daniel."
+  },
+  {
+   "start": 2799.715,
+   "end": 2817.1,
+   "speaker": "Jerod",
+   "text": "All right, that is our show for this week. If you haven't checked out our Changelog newsletter, head to changelog.com/news. There you'll find 29 reasons. Yes, 29 reasons why you should subscribe. I'll tell you reason number 17."
+  },
+  {
+   "start": 2817.5,
+   "end": 2833.3,
+   "speaker": "Jerod",
+   "text": "You might actually start looking forward to Mondays. Sounds like somebody's got a case of the Mondays. 28 more reasons are waiting for you at changelog.com/news. Thanks again to our partners at Fly.io, to Brakemaster Cylinder for the Beats, and to you for listening."
+  },
+  {
+   "start": 2833.3,
+   "end": 2836.805,
+   "speaker": "Jerod",
+   "text": "That is all for now, but we'll talk to you again next time."
+  }
+ ]
+}
