@@ -1,0 +1,7 @@
+faster-whisper
+# PyAV 19 removed av.open(metadata_errors=...), which faster-whisper 1.2.1 still
+# passes when decoding audio. Remove this pin once faster-whisper catches up.
+av<19
+# Windows + NVIDIA GPU: the CUDA 12 math library faster-whisper needs on the GPU.
+# There is no macOS build, so only Windows installs it. Harmless without a GPU.
+nvidia-cublas-cu12; sys_platform == "win32"
