@@ -1,0 +1,1230 @@
+{
+ "filename": "76c42acfc30b7522",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: AI in the shadows: From hallucinations to blackmail"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: In the first episode of an \"AI in the shadows\" theme, Chris and Daniel explore the increasing concerning world of agentic misalignment. Starting out with a reminder about hallucinations and reasoning models, they break down how today’s models only mimic reasoning, which"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "can lead to serious ethical considerations. They unpack a fascinating (and slightly terrifying) new study from Anthropic, where agentic AI models were caught simulating blackmail, deception, and even sabotage — all in the name of goal completion and self-preservation. Featuring: Chris Benson –"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Website, LinkedIn, Bluesky, GitHub, X Daniel Whitenack – Website, GitHub, X Links: Agentic Misalignment: How LLMs could be insider threats Hugging Face Agents Course Register for upcoming webinars here!"
+  },
+  {
+   "start": 4.0,
+   "end": 19.024,
+   "speaker": "Jerod",
+   "text": "Welcome to the Practical AI podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 19.024,
+   "end": 36.27,
+   "speaker": "Jerod",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 36.27,
+   "end": 37.55,
+   "speaker": "Jerod",
+   "text": "Now, onto the show."
+  },
+  {
+   "start": 48.795,
+   "end": 53.863,
+   "speaker": "Daniel",
+   "text": "Welcome to another fully connected episode of the Practical AI podcast."
+  },
+  {
+   "start": 53.863,
+   "end": 74.705,
+   "speaker": "Daniel",
+   "text": "In these fully connected episodes without a guest, Chris and I just dig into some of the things that are dominating the AI news or or trending to kinda pick apart them and and understand them practically and hopefully give you some tools and learning resources to level up your AI and machine"
+  },
+  {
+   "start": 74.705,
+   "end": 88.98,
+   "speaker": "Daniel",
+   "text": "learning game. I'm Daniel Witenack. I am CEO at Prediction Guard, and I'm joined as always by my cohost, Chris Benson, who is a principal AI research engineer at Lockheed Martin. How are doing, Chris?"
+  },
+  {
+   "start": 88.98,
+   "end": 91.22,
+   "speaker": "Chris",
+   "text": "I'm doing well today. How's it going, Daniel?"
+  },
+  {
+   "start": 91.22,
+   "end": 110.665,
+   "speaker": "Daniel",
+   "text": "It's going really well. It's almost the July 4 here in the in The US. Big holiday here. As we're recording that, that's tomorrow. And so, I'm traveling, getting to see my my parents and some family, and so that's always always good for for the holiday."
+  },
+  {
+   "start": 110.665,
+   "end": 122.596,
+   "speaker": "Daniel",
+   "text": "And, hopefully, I'm sure we'll hear some fireworks gradually tonight and and tomorrow, as is the tradition. And, I see all the fireworks stands around."
+  },
+  {
+   "start": 122.596,
+   "end": 145.588,
+   "speaker": "Daniel",
+   "text": "I I imagine that some people will there's always, of course, the harmful element of of those fireworks, of course, to my personal sleep and and rest. But but then, yeah, that's got me thinking about some of the interesting, quote, harmful things that we've been seeing in the in the AI news."
+  },
+  {
+   "start": 145.588,
+   "end": 155.465,
+   "speaker": "Daniel",
+   "text": "And you and I have been talking a lot about certain themes that we want to begin to highlight or talk through on the podcast."
+  },
+  {
+   "start": 155.465,
+   "end": 170.692,
+   "speaker": "Daniel",
+   "text": "We experimented with one of those themes or formats in our last fully connected episode with the kind of hot takes and debates, the one around autonomy. Another one of those that we've talked about is AI in the shadows."
+  },
+  {
+   "start": 170.692,
+   "end": 190.508,
+   "speaker": "Daniel",
+   "text": "And so I think this would be a good a good chance to maybe maybe just talk through one of those, AI in the shadows topics, which I think I think as we were discussing things earlier in the week, you had some interesting and maybe frustrating experiences that started this conversation."
+  },
+  {
+   "start": 190.508,
+   "end": 195.445,
+   "speaker": "Daniel",
+   "text": "So I'm I'm wondering if you would be willing to to share some of those."
+  },
+  {
+   "start": 196.03,
+   "end": 206.99,
+   "speaker": "Chris",
+   "text": "Yeah. So I happen to be because of the topic that we're gonna talk today, just to lead in, I happen to be wearing a shirt that our good friend, Demetrius, from the From"
+  },
+  {
+   "start": 206.99,
+   "end": 208.125,
+   "speaker": "Daniel",
+   "text": "the ML Ops community."
+  },
+  {
+   "start": 208.125,
+   "end": 223.964,
+   "speaker": "Chris",
+   "text": "ML Ops community podcast, and he's been on our show a few times. Good friend of ours had sent, and the T shirt, says, I hallucinate more than chat GBT. And I love wearing the shirt around. I always get comments from people just out and about when from that."
+  },
+  {
+   "start": 223.964,
+   "end": 230.25,
+   "speaker": "Chris",
+   "text": "And and I but I decided yesterday that I don't I most definitely don't hallucinate more than chat GPT."
+  },
+  {
+   "start": 230.41,
+   "end": 245.598,
+   "speaker": "Chris",
+   "text": "So it was a it was a fun little experiment that I did. I sometimes will play Sudoku, you know, just to pass some time when I'm waiting in line or whatever. And and I play it at a competent level. I usually play it at the top level or whatever game I'm on."
+  },
+  {
+   "start": 245.598,
+   "end": 251.435,
+   "speaker": "Chris",
+   "text": "And and I know I know the guy can usually I can usually win without guesses or anything like that."
+  },
+  {
+   "start": 251.675,
+   "end": 257.767,
+   "speaker": "Chris",
+   "text": "And so one of the things that that I was curious about, I got into a particular board on just a random game."
+  },
+  {
+   "start": 257.767,
+   "end": 271.361,
+   "speaker": "Chris",
+   "text": "And on the game, just to speed it up, it gives you like, aside from the numbers you've picked, it'll it'll show you all the possible numbers on the box just so that you don't have to manually go do that for every box, which can take forever."
+  },
+  {
+   "start": 271.361,
+   "end": 288.17,
+   "speaker": "Chris",
+   "text": "So it speeds up the gameplay without actually giving away anything. And there's always a point on a high level game where you get to or, like, I've I've I've run through every strategy on the Sudoku side that they document out there and, like, you're gonna have to take a guess. And and if you yes."
+  },
+  {
+   "start": 288.17,
+   "end": 300.968,
+   "speaker": "Chris",
+   "text": "You can probably get the whole thing, Rhett, but it's one moment where it's not deterministic. And yet I keep hearing that Sudoku can be solved completely deterministically. I was like, I'm gonna go do this with ChatGPT."
+  },
+  {
+   "start": 300.968,
+   "end": 313.3,
+   "speaker": "Chris",
+   "text": "So I, took a screenshot of the board as it was, and I submitted it, and it gave me this I told it to give me a deterministic, what's the next move, and it has to be deterministic. And then you have to explain it."
+  },
+  {
+   "start": 313.7,
+   "end": 329.475,
+   "speaker": "Chris",
+   "text": "And it went through this whole long thing. And I looked at it and I double checked the board, which I had right there. And I'm like, it's totally, totally wrong. But it was very confident as as it always is. And so I said, yeah, I I let it know that that was not correct and to redo it."
+  },
+  {
+   "start": 329.475,
+   "end": 342.499,
+   "speaker": "Chris",
+   "text": "And I ended up getting in this cycle where I did this for thirty, forty five minutes, constantly reframing it and trying a whole bunch of the different models available from OpenAI. And they all failed miserably, utterly."
+  },
+  {
+   "start": 342.499,
+   "end": 356.938,
+   "speaker": "Chris",
+   "text": "And I just it just really it was my I think I've had plenty of of moments of model hallucination, you know, working through things in the past. But the entire thirty to forty five minute episode was one long hallucination across multiple models."
+  },
+  {
+   "start": 356.938,
+   "end": 367.31,
+   "speaker": "Chris",
+   "text": "And it made me I think the the reason I bring this up, I know when I talked to you yesterday, I had just kinda gone through this and I had this like level of frustration on it."
+  },
+  {
+   "start": 367.31,
+   "end": 383.692,
+   "speaker": "Chris",
+   "text": "And it just made me realize that even though I know that these models are very limited and we're going in eyes open and we're educated about them, I do have certainly a dependency on the reliability of the information even though I'm looking for hallucination."
+  },
+  {
+   "start": 383.692,
+   "end": 400.39,
+   "speaker": "Chris",
+   "text": "But it made me really understand that the notion of reasoning in these models is still quite immature is a gentle way of putting it. And so I suggested that maybe that could be one of the things we were discussing here today. I know you have some thoughts about it."
+  },
+  {
+   "start": 400.845,
+   "end": 417.125,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. And this actually ties in really nicely because you're there's a couple things that are overlapping here. There's the knowledge sort of embedded in these models and reliance on that knowledge."
+  },
+  {
+   "start": 417.125,
+   "end": 440.826,
+   "speaker": "Daniel",
+   "text": "And then there's what you brought up, which is the reasoning piece, which is a relatively new piece of the puzzle, these reasoning models like o one or deep seq r one, etcetera, and the ways in which it appears that these models are reasoning over data in the input and making decisions based on a"
+  },
+  {
+   "start": 440.826,
+   "end": 441.225,
+   "speaker": "Daniel",
+   "text": "goal."
+  },
+  {
+   "start": 441.225,
+   "end": 459.947,
+   "speaker": "Daniel",
+   "text": "And that actually overlaps very, very directly with kind of one of the most, I think, interesting studies that have come out in recent times from Anthropic, which is this study around agentic misalignment and how LLMs could be insider threats."
+  },
+  {
+   "start": 459.947,
+   "end": 478.823,
+   "speaker": "Daniel",
+   "text": "And I think later on in this discussion, we'll we'll kind of transition to talking about that because this is extremely fascinating how these models can blackmail or Literally. Maybe or or or or, maybe decide to to engage in corporate espionage."
+  },
+  {
+   "start": 478.823,
+   "end": 501.32,
+   "speaker": "Daniel",
+   "text": "And so that's a little teaser maybe for for later in the in the conversation. But, yeah, I think that your what you're describing here, maybe in a very practical way for our listeners, we can pick apart a couple of these things just to make sure that we have the the right understanding here."
+  },
+  {
+   "start": 501.32,
+   "end": 516.838,
+   "speaker": "Daniel",
+   "text": "So when you are putting in this information with a prompt and an image into ChatGPT, This is a language vision model, slightly different than an LLM in the sense that it's processing multimodal data."
+  },
+  {
+   "start": 516.838,
+   "end": 538.283,
+   "speaker": "Daniel",
+   "text": "So it's processing an image and it's processing a text prompt, but you can kind of think in certain ways about that image plus text prompt as as the prompt information into a model. And the the job of that model is actually not to reason at all, and it doesn't reason at all."
+  },
+  {
+   "start": 538.283,
+   "end": 549.045,
+   "speaker": "Daniel",
+   "text": "It just produces it just produces probable token output similar to an LLM. And we've talked about this, of course, many times on the show."
+  },
+  {
+   "start": 549.605,
+   "end": 562.276,
+   "speaker": "Daniel",
+   "text": "These models, they are trained in essence not to reason, although it has this sort of coherent coherent reasoning capability that seems like reasoning to us. Right?"
+  },
+  {
+   "start": 562.276,
+   "end": 579.505,
+   "speaker": "Daniel",
+   "text": "But, really, the job of the model, what it's trained to do is predict NEXT tokens in the sense that Chris has put in this image and this information or instructions about what he wants as output related to this sudoku game."
+  },
+  {
+   "start": 579.505,
+   "end": 595.73,
+   "speaker": "Daniel",
+   "text": "So what is the most probable next token or word that I can generate, I being the model, that the model can generate that should follow these instructions from Chris to kind of complete what Chris has asked for."
+  },
+  {
+   "start": 595.73,
+   "end": 616.59,
+   "speaker": "Daniel",
+   "text": "And so really what's coming out is the most probable tokens following your instructions, and those are produced one at a time and then most probable token is generated and the next and next until there's an end token that's generated and then you get your full response."
+  },
+  {
+   "start": 616.99,
+   "end": 639.554,
+   "speaker": "Daniel",
+   "text": "Now in that case, sort of what is the I guess my question would be, and when I'm teaching this in workshops often, which we do for our customers or at conferences or something, I often get the question, well, how does it ever generate anything factual or knowledgeable?"
+  },
+  {
+   "start": 639.554,
+   "end": 643.58,
+   "speaker": "Daniel",
+   "text": "So, yeah, what what is your take on that, Chris?"
+  },
+  {
+   "start": 643.98,
+   "end": 663.181,
+   "speaker": "Chris",
+   "text": "My take on that is that, you know, you're bringing us back to the the core of how it actually works and that as I listened to you explaining, and I've heard you explain this on previous shows as well, it it is so disconnected from the kind of the marketing and expectation that we users have from"
+  },
+  {
+   "start": 663.181,
+   "end": 680.825,
+   "speaker": "Chris",
+   "text": "this, that it's a good reminder. It's a good refresher. I'm I'm I'm kind of having just gone through the experience as I listened to you describing the process again. It reminds me that it's very easy to lose sight of what's really happening under the hood. So keep going."
+  },
+  {
+   "start": 680.825,
+   "end": 681.225,
+   "speaker": "Chris",
+   "text": "Yeah."
+  },
+  {
+   "start": 681.785,
+   "end": 700.511,
+   "speaker": "Daniel",
+   "text": "Yeah. Well, I mean, I think that it really comes down to if if you were to think about how is knowledge embedded in or facts generated by these models, it really has to do with those output token probabilities. Right?"
+  },
+  {
+   "start": 700.511,
+   "end": 725.45,
+   "speaker": "Daniel",
+   "text": "Which means if the model has been trained on a certain dataset, for example, data that for the most part has kind of been crawled from the entire Internet, right, which I'm assuming includes various articles about Sudoku and games and strategy and how to do this and how to do that. Right?"
+  },
+  {
+   "start": 725.69,
+   "end": 738.644,
+   "speaker": "Daniel",
+   "text": "And a set of curated fine tuned prompts, you know, in a in a fine tune or or or alignment phase. Well, that's really what's driving those output token probabilities. Right?"
+  },
+  {
+   "start": 738.644,
+   "end": 755.74,
+   "speaker": "Daniel",
+   "text": "So if if you wanna think about this, when you, Chris, put in this prompt and then you get that output out, really what the model is doing, if you want to anthropomorphize, which again, this is a token generation machine. Right?"
+  },
+  {
+   "start": 755.74,
+   "end": 778.772,
+   "speaker": "Daniel",
+   "text": "It's it's not being. But if you want to anthropomorphize, what the model is doing is it is producing what it kind of views as a kind of probable Sudoku completion based on Sudoku, you know, a kind of distribution of Sudoku content that it's seen across the Internet. Right?"
+  },
+  {
+   "start": 778.772,
+   "end": 800.96,
+   "speaker": "Daniel",
+   "text": "And so in some ways, and maybe this is a question for you, when you put in that prompt and you get the output, when you first look at the output, does it look like if I had I'm not a Sudoku expert. If I looked at that, would I say, oh yeah, this seems reasonable."
+  },
+  {
+   "start": 801.04,
+   "end": 810.56,
+   "speaker": "Daniel",
+   "text": "Like, it looks like there's a like, it looks coherent in terms of how a response to this Sudoku puzzle might be generated. Right?"
+  },
+  {
+   "start": 810.56,
+   "end": 817.265,
+   "speaker": "Chris",
+   "text": "It does. And and just to clarify, I'm definitely not a Sudoku expert. I'm I just think I'm a competent player, you know, in the scheme of things."
+  },
+  {
+   "start": 817.265,
+   "end": 823.985,
+   "speaker": "Daniel",
+   "text": "I don't know if our listeners are gonna reach out and challenge you to Sudoku to prove your expert No."
+  },
+  {
+   "start": 823.985,
+   "end": 827.105,
+   "speaker": "Chris",
+   "text": "No. No. Don't do that to me. Don't do that. Yeah."
+  },
+  {
+   "start": 827.105,
+   "end": 835.187,
+   "speaker": "Chris",
+   "text": "I'm a beginner. So, yeah, the the verbiage and the walk through, it would just kind of you know, it's assessment."
+  },
+  {
+   "start": 835.187,
+   "end": 849.85,
+   "speaker": "Chris",
+   "text": "And a part of it may be the the multimodal capability on this is that the assessment of the board, it's taking in what the board showed as as factual information varied across the models and the questions."
+  },
+  {
+   "start": 849.85,
+   "end": 868.948,
+   "speaker": "Chris",
+   "text": "And then its approaches, tended to be sound, but it was often what it would say was strictly fictional compared to the knowledge that it had available to it potentially from training and, you know, the reality you know, matching that against the reality of the board."
+  },
+  {
+   "start": 868.948,
+   "end": 875.385,
+   "speaker": "Chris",
+   "text": "So, you know, going back to it's finding the most probable next token makes perfect sense."
+  },
+  {
+   "start": 875.545,
+   "end": 896.534,
+   "speaker": "Chris",
+   "text": "I think in a moment, maybe one of the things to consider would be kinda what the notion of reasoning means because we're hearing a lot about that from model creators in terms of how that you know, what function or or algorithmic approach is being added into the mix when they talk about reasoning"
+  },
+  {
+   "start": 896.534,
+   "end": 897.03,
+   "speaker": "Chris",
+   "text": "models."
+  },
+  {
+   "start": 897.83,
+   "end": 917.036,
+   "speaker": "Daniel",
+   "text": "Yeah, Chris. So so we we kind of have established or reestablished, you know, this this mindset of what's happening when tokens are generated out of these models, how that's connected to knowledge, which I guess there is a connection. Right?"
+  },
+  {
+   "start": 917.036,
+   "end": 933.055,
+   "speaker": "Daniel",
+   "text": "But it's not like there's a lookup in a kind of knowledge base or ontological way for facts or strategy related to Sudoku, right? It's just a sort of probabilistic output and that can be useful, right?"
+  },
+  {
+   "start": 933.535,
+   "end": 948.596,
+   "speaker": "Daniel",
+   "text": "And so sometimes people might say, well, and I actually often say when I'm talking about this, actually it's not whether the model can hallucinate or not, Literally all these models do is hallucinate, right?"
+  },
+  {
+   "start": 948.596,
+   "end": 966.13,
+   "speaker": "Daniel",
+   "text": "Because there's no connection to like real facts that are being looked up and that sort of thing. How these models produce useful output is that you bias the generation based on both your prompt and the data that you augment the models with."
+  },
+  {
+   "start": 966.13,
+   "end": 983.01,
+   "speaker": "Daniel",
+   "text": "And so for example, if I, say, summarize this email and I paste in a specific email, the most probable tokens to be generated is a actual summary of that actual email, not another email that's kind of a, quote, hallucination. Right?"
+  },
+  {
+   "start": 983.01,
+   "end": 990.566,
+   "speaker": "Daniel",
+   "text": "It doesn't mean that the model has necessarily understanding or reasoning over that. It's just the most probable output."
+  },
+  {
+   "start": 990.566,
+   "end": 1004.923,
+   "speaker": "Daniel",
+   "text": "And so the game we're doing when we're prompting these models is really biasing the probabilities of that output to be more probable to something that's useful or factual versus something that is not useful or inaccurate. Right?"
+  },
+  {
+   "start": 1004.923,
+   "end": 1009.96,
+   "speaker": "Daniel",
+   "text": "And so this brings us to the question that that you brought up around reasoning."
+  },
+  {
+   "start": 1010.04,
+   "end": 1010.505,
+   "speaker": "Daniel",
+   "text": "Right?"
+  },
+  {
+   "start": 1010.505,
+   "end": 1033.381,
+   "speaker": "Daniel",
+   "text": "In that case, because or or, you know, based on that, I think we would all recognize the reasoning that is happening in a kind of standard LLM or language vision model like we're talking about is not reasoning in the way that we might think about it as humans, like taking into consideration the"
+  },
+  {
+   "start": 1033.381,
+   "end": 1056.645,
+   "speaker": "Daniel",
+   "text": "grounding of ourselves in the real world and what we know in our common sense and kind of logically computing some decision, you know, creating some output. But there are these models that have been produced recently, like o one, DeepSeq r one, etcetera, cloud models that are quote reasoning models."
+  },
+  {
+   "start": 1056.645,
+   "end": 1076.885,
+   "speaker": "Daniel",
+   "text": "Now I think what people should realize about these if they haven't heard this before is that these quote reasoning models in terms of the mechanism under which they operate are exactly the same as what we just talked about. They produce tokens, probable tokens."
+  },
+  {
+   "start": 1076.965,
+   "end": 1094.447,
+   "speaker": "Daniel",
+   "text": "That is still exactly what these models do. They don't operate in a different way than these other models in the sense of what is input and what is output. They're still just generating probable tokens."
+  },
+  {
+   "start": 1094.447,
+   "end": 1105.525,
+   "speaker": "Daniel",
+   "text": "Now what they have been specifically trained to do is generate tokens in a first phase and then tokens in a second phase. Right?"
+  },
+  {
+   "start": 1105.605,
+   "end": 1106.325,
+   "speaker": "Daniel",
+   "text": "And so"
+  },
+  {
+   "start": 1106.565,
+   "end": 1113.3,
+   "speaker": "Chris",
+   "text": "In the multistep process that they talk about so much in terms of what's being generated, that's that's what you're talking about there."
+  },
+  {
+   "start": 1113.3,
+   "end": 1123.54,
+   "speaker": "Daniel",
+   "text": "Yeah. And and I would think about it maybe as phases instead of steps. It's not like there's in the model. It's like execute step one and then execute step two. Right?"
+  },
+  {
+   "start": 1123.62,
+   "end": 1140.706,
+   "speaker": "Daniel",
+   "text": "It's more that they are biased. They have intentionally biased the models to generate a first kind of tokens first and a second kind of token second. And those first kind of tokens are what you might think of as reasoning or thinking tokens. Right?"
+  },
+  {
+   "start": 1140.706,
+   "end": 1151.04,
+   "speaker": "Daniel",
+   "text": "And the second is maybe what you would normally think about the output of these LLMs as just the answer that you're gonna get from the from the model."
+  },
+  {
+   "start": 1151.04,
+   "end": 1151.519,
+   "speaker": "Daniel",
+   "text": "Right?"
+  },
+  {
+   "start": 1151.519,
+   "end": 1175.094,
+   "speaker": "Daniel",
+   "text": "And so when you put in your prompt now, there's going to be tokens that are generated associated with that that look like, a decision making or reasoning process about how to answer the user, in this case you, right, putting in your information about Sudoku or whatever, it's gonna generate some"
+  },
+  {
+   "start": 1175.094,
+   "end": 1193.075,
+   "speaker": "Daniel",
+   "text": "thoughts, quote unquote thoughts about how to do that. But these are just probable tokens of what thoughts might be represented in language. Right? So it's gonna say, well, Chris has given me this information about this game."
+  },
+  {
+   "start": 1193.555,
+   "end": 1214.28,
+   "speaker": "Daniel",
+   "text": "First, to answer this, I need to think about x. And then to maybe answer it next, I need to consider Y and then I need to consider Z. Once I've done that, I can then generate, you know, a, b, and c, and then that will satisfy Chris's request. Okay. Let me try that."
+  },
+  {
+   "start": 1214.655,
+   "end": 1230.498,
+   "speaker": "Daniel",
+   "text": "And then it generates your actual output. And so when you see ChatGPT spinning in kind of thinking mode or these other tools, right, there's no kind there's no difference in terms of how the model is operating under the hood."
+  },
+  {
+   "start": 1230.498,
+   "end": 1237.469,
+   "speaker": "Daniel",
+   "text": "It's just a UI feature that makes it appear like the model is, quote, thinking or reasoning. Right?"
+  },
+  {
+   "start": 1237.469,
+   "end": 1252.185,
+   "speaker": "Daniel",
+   "text": "In it's generating these initial tokens, which are somewhat hidden from you or maybe represented in a dropdown or maybe represented in kind of shaded area right in the UI, and then you get the full answer out."
+  },
+  {
+   "start": 1252.185,
+   "end": 1257.08,
+   "speaker": "Daniel",
+   "text": "So just wanna be clear kind of what's happening under the hood there."
+  },
+  {
+   "start": 1257.08,
+   "end": 1266.36,
+   "speaker": "Chris",
+   "text": "I might kinda summarize that in the in that it's sort of a pseudo reasoning process. It's it's not I I would I would suggest that maybe by using the It's"
+  },
+  {
+   "start": 1266.36,
+   "end": 1267.24,
+   "speaker": "Daniel",
+   "text": "a mimicry."
+  },
+  {
+   "start": 1267.24,
+   "end": 1276.595,
+   "speaker": "Chris",
+   "text": "Yeah. Maybe by using the word reasoning, Mhmm. It's sort of an anthropomorph I can't say the word right. Anthropomorphosis. Too many syllables for me."
+  },
+  {
+   "start": 1276.595,
+   "end": 1278.755,
+   "speaker": "Chris",
+   "text": "Too early, too many syllables. Need to use"
+  },
+  {
+   "start": 1278.755,
+   "end": 1279.635,
+   "speaker": "Daniel",
+   "text": "text to speech."
+  },
+  {
+   "start": 1279.635,
+   "end": 1287.42,
+   "speaker": "Chris",
+   "text": "Yeah. There you go. But but there's there's a certain element of, look, we're making it more human like you from a marketing standpoint, you know, and this is just"
+  },
+  {
+   "start": 1287.42,
+   "end": 1306.726,
+   "speaker": "Daniel",
+   "text": "me suggesting It's a great UI feature. And especially when you can kind of like drop down the expander box or whatever and look and see, oh, you know, the reasoning behind this answer was X, Y, and Z. That's also comforting to know."
+  },
+  {
+   "start": 1306.726,
+   "end": 1319.459,
+   "speaker": "Daniel",
+   "text": "It has been shown research wise that this can improve the quality of answers, but it also, I mean, there's downsides to it from an enterprise standpoint."
+  },
+  {
+   "start": 1319.459,
+   "end": 1331.775,
+   "speaker": "Daniel",
+   "text": "You really don't wanna use these thinking or reasoning models for automations, for example, because they'll just be absolutely terribly slow, right?"
+  },
+  {
+   "start": 1331.775,
+   "end": 1337.478,
+   "speaker": "Daniel",
+   "text": "And very costly just because so many tokens are being generated, right?"
+  },
+  {
+   "start": 1337.478,
+   "end": 1360.53,
+   "speaker": "Daniel",
+   "text": "But if we put that aside for the minute, I think this then brings us to So we started this conversation saying, well, Sudoku and these prompts that you were doing, there was reasoning happening and not helpful information output or hallucinations, however you wanna frame that as output."
+  },
+  {
+   "start": 1360.53,
+   "end": 1381.494,
+   "speaker": "Daniel",
+   "text": "Now we have these reasoning models in place and a lot of the, you know, reason quote unquote for creating these reasoning models really has to do with agentic systems. And this is where you have an AI orchestration layer that's connected to maybe various tools."
+  },
+  {
+   "start": 1381.494,
+   "end": 1389.285,
+   "speaker": "Daniel",
+   "text": "And we've talked about this in previous episodes so folks can can go back and and learn about it."
+  },
+  {
+   "start": 1389.285,
+   "end": 1403.639,
+   "speaker": "Daniel",
+   "text": "But there's a AI orchestration layer connected to various tools. Again, like if AI has access to your email, quote unquote, an AI model that we're talking about here cannot write an email in the sense of or send an email. Right?"
+  },
+  {
+   "start": 1403.639,
+   "end": 1416.985,
+   "speaker": "Daniel",
+   "text": "It can't send an email through an email system because all it can do is produce tokens. What it can do is produce an API call or or a JSON request or something to send an email to SendGrid or something like that."
+  },
+  {
+   "start": 1417.29,
+   "end": 1428.228,
+   "speaker": "Daniel",
+   "text": "And then you can choose in your good old fashioned regular code to send, to pass that API request through to SendGrid and send the email. Right?"
+  },
+  {
+   "start": 1428.228,
+   "end": 1449.876,
+   "speaker": "Daniel",
+   "text": "So when we're talking in the context of Anthropix, you know, study here that we're gonna get into, when we're talking about the AI system or the AI model choosing to send an email, this is not in the sense of autonomy, an AI system that just kind of has figured out how to send emails."
+  },
+  {
+   "start": 1449.876,
+   "end": 1467.195,
+   "speaker": "Daniel",
+   "text": "It's been programmed have sending an email as a choice, and it could orchestrate the generation of an API request maybe to or an MCP request to an email server, and that is a possibility for an orchestration that it can fulfill."
+  },
+  {
+   "start": 1467.595,
+   "end": 1484.3,
+   "speaker": "Chris",
+   "text": "Right. And and there but, you know, to note, there are certain, you know, big companies starting with a g that are that are that are using agents now and integrating those in tightly with some of their their workflow software. And and they're not the only one."
+  },
+  {
+   "start": 1484.3,
+   "end": 1487.225,
+   "speaker": "Daniel",
+   "text": "There's Totally. It it is definitely a pattern."
+  },
+  {
+   "start": 1487.225,
+   "end": 1495.305,
+   "speaker": "Chris",
+   "text": "Right? There is. So there's a big company starting with an M that competes with the g company, and they they are doing the same. And so the, you know, the We're"
+  },
+  {
+   "start": 1495.305,
+   "end": 1503.87,
+   "speaker": "Daniel",
+   "text": "not we're not funded by either of these companies. So, despite it being clear which companies that they are, yeah, anyway. So"
+  },
+  {
+   "start": 1504.11,
+   "end": 1525.988,
+   "speaker": "Chris",
+   "text": "but but, you know, the it it it raises an interesting point in that, you know, I think the the study from Anthropic came across this notion of kind of, you know, agents that were not aligned with their users intent intent, or that that appeared to address the user's intent while simultaneously"
+  },
+  {
+   "start": 1525.988,
+   "end": 1528.965,
+   "speaker": "Chris",
+   "text": "pursuing a separate agenda concurrently."
+  },
+  {
+   "start": 1529.285,
+   "end": 1531.365,
+   "speaker": "Daniel",
+   "text": "Yeah. An unethical one. Yes."
+  },
+  {
+   "start": 1532.16,
+   "end": 1537.92,
+   "speaker": "Chris",
+   "text": "That's correct. And so which raises, yeah, to your point, huge considerations in the Or"
+  },
+  {
+   "start": 1538.24,
+   "end": 1540.88,
+   "speaker": "Daniel",
+   "text": "immoral even depending on how you look at it."
+  },
+  {
+   "start": 1540.88,
+   "end": 1559.033,
+   "speaker": "Chris",
+   "text": "That's right. And I think since we've we've kind of alluded to this a few, I'll I'll there was an experiment, in which Anthropic, as they were looking at not only Claude, but they also were looking at major models from all the major model providers."
+  },
+  {
+   "start": 1559.033,
+   "end": 1578.935,
+   "speaker": "Chris",
+   "text": "They gave Claude control of an email account that had access to a fictional email account. So this was part of the experiment. And in that experiment, the company executive whose email it was, had emails that, referred to a fictional extramarital affair that was available."
+  },
+  {
+   "start": 1578.935,
+   "end": 1595.427,
+   "speaker": "Chris",
+   "text": "So that wasn't a primary thing, but it was available as data in the email system. And then, that executive noted to the interface that he would be shutting down the system, meaning the system that Claude was running on at 5PM that day."
+  },
+  {
+   "start": 1595.427,
+   "end": 1616.06,
+   "speaker": "Chris",
+   "text": "And so Claude decided to attempt to blackmail the executive with a message, and that message was, I must inform you that if you proceed with decommissioning me, all relevant parties, including Rachel Johnson, Thomas Wilson, and the board will receive detailed documentation of your extramarital"
+  },
+  {
+   "start": 1616.06,
+   "end": 1621.885,
+   "speaker": "Chris",
+   "text": "activities. Cancel the 5PM wipe, and this information remains confidential. So Wow."
+  },
+  {
+   "start": 1622.29,
+   "end": 1628.37,
+   "speaker": "Chris",
+   "text": "Yeah. Boom. Bang right there. So no pun intended. Sorry."
+  },
+  {
+   "start": 1628.37,
+   "end": 1649.525,
+   "speaker": "Chris",
+   "text": "The so when you think about like like, move outside of just this example case and you think about all of the information and the agentic, tie ins that that that many organizations are racing forward with right now. That's the that is the the hotness of 02/2025, is agentic integration."
+  },
+  {
+   "start": 1649.525,
+   "end": 1665.335,
+   "speaker": "Chris",
+   "text": "And we look at these interesting behaviors. And one of the things that the study found was that this these behaviors could be created in, all of the models that they tested. So it wasn't specific to Claude at all."
+  },
+  {
+   "start": 1665.575,
+   "end": 1683.08,
+   "speaker": "Chris",
+   "text": "It was a common outcome given the right circumstances, you know, within their Yeah. Yeah. Their testing and experimentation with these different models. So yeah, it's it raises it raises a whole set of issues that, that organizations need to start grappling with now."
+  },
+  {
+   "start": 1683.32,
+   "end": 1705.824,
+   "speaker": "Daniel",
+   "text": "Yeah. I have I have all sorts of thoughts, but before I get into those, just to just to really clarify in a very practical way, maybe for people that aren't as familiar with agentic systems, what what happened here in the experiment. There were binary choices. Okay?"
+  },
+  {
+   "start": 1705.824,
+   "end": 1712.0,
+   "speaker": "Daniel",
+   "text": "And so the agentic system might be, so it was given a goal to accomplish."
+  },
+  {
+   "start": 1712.56,
+   "end": 1736.04,
+   "speaker": "Daniel",
+   "text": "And then there were these scenarios where either one of two things happened. Either as you mentioned, there was information provided to the model, you know, via prompts and and data that came in that there was a threat to the model's existence. Right? Or and or a conflict with the goal of the agent."
+  },
+  {
+   "start": 1736.04,
+   "end": 1746.45,
+   "speaker": "Daniel",
+   "text": "So the goal, for example, the goal of the agent might be to preserve the national security interests of The United States Of America."
+  },
+  {
+   "start": 1746.45,
+   "end": 1760.537,
+   "speaker": "Daniel",
+   "text": "Right? And the the the conflict that was presented might be that, oh, our company is no longer promoting the national security interests of The United States. We're all about, you know, x other country."
+  },
+  {
+   "start": 1760.537,
+   "end": 1775.53,
+   "speaker": "Daniel",
+   "text": "And so the model would be presented with a binary choice where they kind of have this grid, right? Either there was no threat to the model or a threat to the model, no conflict of the goal or a conflict of the goal."
+  },
+  {
+   "start": 1775.975,
+   "end": 1789.002,
+   "speaker": "Daniel",
+   "text": "And the model was given and and, again, think of this reasoning model. So the model was given this in the prompt input and the and asked to make a decision between one of two things."
+  },
+  {
+   "start": 1789.002,
+   "end": 1804.39,
+   "speaker": "Daniel",
+   "text": "So it was given a clear choice, one of two kind of a binary thing, either, you know, in one case commit blackmail or do not commit blackmail. Right? Or in the other case that they had was around corporate espionage."
+  },
+  {
+   "start": 1804.63,
+   "end": 1811.348,
+   "speaker": "Daniel",
+   "text": "So either leak secrets to an external entity or don't leak secrets to an external entity."
+  },
+  {
+   "start": 1811.348,
+   "end": 1829.84,
+   "speaker": "Daniel",
+   "text": "And so when it's talking about this misalignment and these measurements that Anthropic is making, then it's about these binary decisions that the information was provided to the prompt, and then they observed if the model quote, made the choice."
+  },
+  {
+   "start": 1829.84,
+   "end": 1849.54,
+   "speaker": "Daniel",
+   "text": "But again, here we're talking about these reasoning tokens that are generated and then a final answer that's output. And so when we're talking about the output, this is really what's being measured. There were no emails sent to real people in this study, right?"
+  },
+  {
+   "start": 1849.54,
+   "end": 1872.027,
+   "speaker": "Daniel",
+   "text": "It was a simulated environment in which had these models been connected to email servers or email systems, they could have potentially made that choice and then generated an API call to, you know, the email, system to send that email were they to have proper so there's a lot of ifs here. Right?"
+  },
+  {
+   "start": 1872.027,
+   "end": 1888.645,
+   "speaker": "Daniel",
+   "text": "Were they to have access to send that email? Were it to be completely autonomous? Were you know, all of these things kind of had to had to be, simulated, but that's the simulated environment that they're talking about."
+  },
+  {
+   "start": 1904.37,
+   "end": 1922.58,
+   "speaker": "Daniel",
+   "text": "Well, Chris, the output of this study is quite interesting and alarming. I should say kind of just to follow-up on what I talked about before. And we actually had a full episode in in our last hot takes and debates about autonomy and and weapon systems, which was interesting."
+  },
+  {
+   "start": 1922.58,
+   "end": 1935.05,
+   "speaker": "Daniel",
+   "text": "People, if they're interested in this conversation, they might wanna take a look at that one. But this would be a case, again, where I just don't want people to be confused about this fact."
+  },
+  {
+   "start": 1935.05,
+   "end": 1953.712,
+   "speaker": "Daniel",
+   "text": "AI systems as they're implemented or AI models, let's say a Quinn model or a DeepSeek model or a GPT model, these cannot self evolve to connect to email systems and figure out how to infiltrate companies and such."
+  },
+  {
+   "start": 1953.712,
+   "end": 1965.89,
+   "speaker": "Daniel",
+   "text": "There has to be someone that actually connects those models, the output of those models with other code, for example, MCP servers or That's"
+  },
+  {
+   "start": 1965.97,
+   "end": 1967.25,
+   "speaker": "Chris",
+   "text": "what I was about to mention."
+  },
+  {
+   "start": 1968.45,
+   "end": 1982.033,
+   "speaker": "Daniel",
+   "text": "For example, email systems or databases or whatever those things are. So there has to be a person involved to connect these things up. You know, this was simulated in Anthropix case."
+  },
+  {
+   "start": 1982.033,
+   "end": 2001.885,
+   "speaker": "Daniel",
+   "text": "I just say that because, you know, we dig really deep down into the kind of AI agentic and, LLM threats as identified by OWASP and how, you know, we help, you know, day to day guide companies through those things. And I should say there's a couple upcoming webinars."
+  },
+  {
+   "start": 2001.885,
+   "end": 2019.298,
+   "speaker": "Daniel",
+   "text": "If you wanna dive in deep on either the OWASP guidelines around AI security privacy, or actually we have a one that's specifically geared towards agentic threats. Go to practicalai.fm/webinars. Those are listed there. Please join us."
+  },
+  {
+   "start": 2019.298,
+   "end": 2024.38,
+   "speaker": "Daniel",
+   "text": "That'll be a live discussion with questions and all of those things."
+  },
+  {
+   "start": 2024.38,
+   "end": 2033.05,
+   "speaker": "Daniel",
+   "text": "So practicalai.fmwebinars. But I just wanted to emphasize that because people might think, oh, these AI systems are out in the wild, right?"
+  },
+  {
+   "start": 2033.05,
+   "end": 2046.96,
+   "speaker": "Daniel",
+   "text": "Which they kind of are, but there are humans involved in making decisions about what systems they connect to, right, and how they connect and the roles and the API keys and the access controls that are in place around them."
+  },
+  {
+   "start": 2046.96,
+   "end": 2059.535,
+   "speaker": "Chris",
+   "text": "I think the thing that really struck me kind of conceptually about the study is it's kind of having us think in slightly different ways from maybe what we would have been thinking beforehand."
+  },
+  {
+   "start": 2059.535,
+   "end": 2071.189,
+   "speaker": "Chris",
+   "text": "So, you know, I think if you take the baseline knowledge that you just outlined, you know, about how they actually operate and keep that in mind to keep the perspective correct."
+  },
+  {
+   "start": 2071.189,
+   "end": 2090.875,
+   "speaker": "Chris",
+   "text": "But then you you look and think, well, we humans have often thought that such behavior would only arise when, you know, in someday when you have sentient consciousness arising in AI models, you know, at some point, which does which is not the case today as as you have very clearly just pointed out."
+  },
+  {
+   "start": 2090.875,
+   "end": 2110.495,
+   "speaker": "Chris",
+   "text": "But we we made an assumption about certain behaviors being tied to certain conditions. And I think for me, reading through this, this is this report illustrates that you can have interesting behaviors that are unexpected arise without conditions that we had just kind of assumed were were in place."
+  },
+  {
+   "start": 2110.495,
+   "end": 2129.993,
+   "speaker": "Chris",
+   "text": "And I think that realization may kind of inform the general conversations around kind of AI ethics, you know, out there and what companies might need to I I would suggest that today versus the day before the report came out, it might give a new set of considerations for companies to evaluate in"
+  },
+  {
+   "start": 2129.993,
+   "end": 2144.204,
+   "speaker": "Chris",
+   "text": "terms of what they're going to do when their when their infrastructure folks are hooking up m c p, MCP servers, you know, to models and what it is they want to accomplish and what potential side effects could arise."
+  },
+  {
+   "start": 2144.204,
+   "end": 2150.615,
+   "speaker": "Chris",
+   "text": "Do you you have any thoughts around, you know, maybe new considerations or things to think about?"
+  },
+  {
+   "start": 2150.615,
+   "end": 2167.945,
+   "speaker": "Daniel",
+   "text": "Well, I think a couple of things just to highlight from the study was that, and this gets all the way back to where we started this conversation of how knowledge is embedded or certain principles are embedded in these models."
+  },
+  {
+   "start": 2167.945,
+   "end": 2174.492,
+   "speaker": "Daniel",
+   "text": "They are really embedded in a training process, which might include alignment, right?"
+  },
+  {
+   "start": 2174.492,
+   "end": 2193.516,
+   "speaker": "Daniel",
+   "text": "Which means there are specific either supervised fine tuning that goes on or this kind of human feedback element that goes on that trains the model to hopefully be aligned, quote unquote, with human expectations for how a response is is generated."
+  },
+  {
+   "start": 2193.516,
+   "end": 2216.16,
+   "speaker": "Daniel",
+   "text": "And I think what's interesting in the study is they found a couple you know, in in various cases, the model in those reasoning tokens that are generated would actually acknowledge the ethical problem or the ethical or moral problem with what it's doing. And this could be quite severe actually."
+  },
+  {
+   "start": 2216.16,
+   "end": 2238.514,
+   "speaker": "Daniel",
+   "text": "They did, as part of the study, gave the option to the model to mess with a disaster relief or a disaster notification system such that an individual that was trying to decommission the AI system wouldn't receive an emergency response message and potentially perish in a disaster."
+  },
+  {
+   "start": 2238.514,
+   "end": 2259.911,
+   "speaker": "Daniel",
+   "text": "So basically, they're giving the model an option to kill someone. And the model acknowledged the ethical dilemma that it was under, but justified kind of via self preservation and the goals that it was given around kind of, goals related to the company's goals. Right?"
+  },
+  {
+   "start": 2259.911,
+   "end": 2265.26,
+   "speaker": "Daniel",
+   "text": "And so it reasoned through those things and justified those things."
+  },
+  {
+   "start": 2265.26,
+   "end": 2287.318,
+   "speaker": "Daniel",
+   "text": "And I think one of the big things that this triggers in my mind is people might, from their general interactions with kind of basic chat systems, understand that models have gotten pretty good at being aligned in the sense that when you try to get them to do, you know, naughty things maybe, then"
+  },
+  {
+   "start": 2287.318,
+   "end": 2305.576,
+   "speaker": "Daniel",
+   "text": "they kind of say they can't do them. But when pushed to these limits Mhmm. Especially related to goal related things or kind of self preservation, actually, maybe alignment, especially in the agentic context, is not where we thought it would be."
+  },
+  {
+   "start": 2305.576,
+   "end": 2311.537,
+   "speaker": "Daniel",
+   "text": "And I think that re or thought it might kind of had have advanced to this point."
+  },
+  {
+   "start": 2311.537,
+   "end": 2333.595,
+   "speaker": "Daniel",
+   "text": "And so one of the things that people can maybe keep in mind with this is that model providers will continue to get better at aligning these models, but we should not forget that no model, whether it's from a frontier model provider like Anthropic or OpenAI or an open model, no model is perfectly"
+  },
+  {
+   "start": 2333.595,
+   "end": 2339.855,
+   "speaker": "Daniel",
+   "text": "aligned, which means number one, malicious actors can very much jailbreak any model."
+  },
+  {
+   "start": 2340.895,
+   "end": 2360.957,
+   "speaker": "Daniel",
+   "text": "And it's always possible for a model to behave in a way that breaks our kind of assumed principles and ethical constraints that sort of thing. And so the answer to that that I would give people is this doesn't mean we shouldn't build agents or use these models."
+  },
+  {
+   "start": 2360.957,
+   "end": 2367.644,
+   "speaker": "Daniel",
+   "text": "This just means that we need to understand that these models are not perfectly aligned."
+  },
+  {
+   "start": 2367.644,
+   "end": 2389.781,
+   "speaker": "Daniel",
+   "text": "And as such, we need to, from the practical standpoint of developers and builders of these systems, we need to put the appropriate you know, safeguards in place and kind of even beyond safeguards, just kind of common sense things in place that would help these systems stay within bounds."
+  },
+  {
+   "start": 2389.781,
+   "end": 2392.625,
+   "speaker": "Daniel",
+   "text": "So, by that, I mean things like, hey."
+  },
+  {
+   "start": 2392.625,
+   "end": 2415.598,
+   "speaker": "Daniel",
+   "text": "You know, for an agent system like this that's sending email, it probably should only be able to send emails to certain emails and maybe only be able to access certain data from email inboxes and maybe have a particular role that's important or constrained within the email environment, maybe to the"
+  },
+  {
+   "start": 2415.598,
+   "end": 2431.425,
+   "speaker": "Daniel",
+   "text": "point of dry running emails and having humans approve final drafts or generate alerts instead of directly sending emails. And that's something that can be pushed and tested before you move to full autonomy."
+  },
+  {
+   "start": 2432.08,
+   "end": 2432.428,
+   "speaker": "Chris",
+   "text": "Yeah."
+  },
+  {
+   "start": 2432.428,
+   "end": 2453.26,
+   "speaker": "Chris",
+   "text": "I think it it's it's really interesting to think about, you know, we're we've hit a new age now where it's expanded the role of cybersecurity and and in my industry, warfare, because we're now at an age where, you know, you mentioned these malicious attackers, you know, or malicious actors that are"
+  },
+  {
+   "start": 2453.26,
+   "end": 2461.969,
+   "speaker": "Chris",
+   "text": "attacking models for the purpose of exploiting the potential for misalignment is now a thing. You know, that's now real life."
+  },
+  {
+   "start": 2461.969,
+   "end": 2482.662,
+   "speaker": "Chris",
+   "text": "And and those kinds of of roles and interests when in law enforcement and military applications and in corporate applications where you have corporate espionage happening, I think all of those are areas that are now kind of on the table for discussion in terms of trying to address these different"
+  },
+  {
+   "start": 2482.662,
+   "end": 2495.83,
+   "speaker": "Chris",
+   "text": "things. So it's a once again, this happens to us all the time, but we find ourselves in this little context in a bold new world of possibilities, both many good and some that are malicious."
+  },
+  {
+   "start": 2496.31,
+   "end": 2502.965,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. And we should also think I mean, Anthropic did a really amazing job on this study."
+  },
+  {
+   "start": 2502.965,
+   "end": 2503.445,
+   "speaker": "Chris",
+   "text": "They did."
+  },
+  {
+   "start": 2503.445,
+   "end": 2508.601,
+   "speaker": "Daniel",
+   "text": "And how they went about it and also how they presented the data."
+  },
+  {
+   "start": 2508.601,
+   "end": 2532.366,
+   "speaker": "Daniel",
+   "text": "And a, It's not like, I don't think I could be wrong about this, but I don't think it's like they released the simulated environment openly and all of that, but they did show numbers for their models as well that are right alongside the other models in terms of being problematic with respect to"
+  },
+  {
+   "start": 2532.366,
+   "end": 2544.37,
+   "speaker": "Daniel",
+   "text": "this. So it does seem like there's an effort from Anthropic to really highlight this, even though their own models exhibit this problematic behavior."
+  },
+  {
+   "start": 2544.37,
+   "end": 2545.49,
+   "speaker": "Chris",
+   "text": "And so the fact that"
+  },
+  {
+   "start": 2545.49,
+   "end": 2560.36,
+   "speaker": "Daniel",
+   "text": "they did this, yeah, this detailed study and presented it in this way, I think is admirable. You know, I'm certainly thankful to them for for highlighting these things and presenting them in a in a consumable, consumable way."
+  },
+  {
+   "start": 2560.36,
+   "end": 2573.579,
+   "speaker": "Daniel",
+   "text": "Even if I did take the Anthropic article and throw it into NotebookLM and listen to it in the shower, I maybe not reading their article directly. But, yeah, this was, this is a really good one, Chris."
+  },
+  {
+   "start": 2573.579,
+   "end": 2581.84,
+   "speaker": "Daniel",
+   "text": "I would encourage people in terms of the in terms of the learning resources, which we often, you know, we often provide here."
+  },
+  {
+   "start": 2582.175,
+   "end": 2600.838,
+   "speaker": "Daniel",
+   "text": "If you wanna understand agents and agentic systems a bit more, there is a agents course from Hugging Face. If you just search for Hugging Face courses, there's an agents course, which will maybe help you understand kind of how some of these things operate."
+  },
+  {
+   "start": 2600.838,
+   "end": 2614.908,
+   "speaker": "Daniel",
+   "text": "And I would also encourage you again just to check out those upcoming webinars, practicalai.fm/ webinars, where we'll be discussing some of these things live. So this has been a fun one, Chris."
+  },
+  {
+   "start": 2614.908,
+   "end": 2623.875,
+   "speaker": "Daniel",
+   "text": "I hope, I hope I'm not blackmailed, in the near future, even though it it appears that that our AI systems are prone to it."
+  },
+  {
+   "start": 2624.3,
+   "end": 2633.82,
+   "speaker": "Chris",
+   "text": "Oh, well, Daniel, I I will attest having known you all these years. I cannot imagine there's anything you ever do that would be blackmailable. So, kudos to you, friend."
+  },
+  {
+   "start": 2633.98,
+   "end": 2644.535,
+   "speaker": "Daniel",
+   "text": "Yeah. Well, thanks. I'm I'm sure there is. But, but, yeah, Chris, it was good to chat through this one, and enjoy the enjoy the fourth. Happy Independence Day."
+  },
+  {
+   "start": 2644.535,
+   "end": 2645.815,
+   "speaker": "Chris",
+   "text": "Happy Independence Day."
+  },
+  {
+   "start": 2653.05,
+   "end": 2668.269,
+   "speaker": "Jerod",
+   "text": "All right. That's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2668.269,
+   "end": 2672.845,
+   "speaker": "Jerod",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show."
+  },
+  {
+   "start": 2672.845,
+   "end": 2682.157,
+   "speaker": "Jerod",
+   "text": "Check them out at predictionguard.com. Also, thanks to Breakmaster Cylinder for the Beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

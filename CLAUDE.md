@@ -20,7 +20,7 @@ Each phase folder stands alone: no shared module across phases, so some duplicat
 | Podcast | Proposed by | Episodes | Transcripts | Whisper cost |
 |---|---|---|---|---|
 | Tech Won't Save Us | rhys14 | ~340 | `.vtt` in the RSS feed | none |
-| Practical AI | evmyclipz | 79 used (of 385) | `.vtt` in the RSS feed for #305–#383 only; older episodes skipped | none |
+| Practical AI | evmyclipz | 179 used (of 385) | `.vtt` in the RSS feed for the newest 79; Whisper for the 100 before them (2023-01-03 to 2025-02-24); older episodes skipped | ~76 h audio, ~4.5 h Whisper |
 | The Impossible State (CSIS) | rhit-has | 167 | audio only | ~87 h audio, ~5 h Whisper |
 
 That covers both transcript paths: feed VTT (Tech Won't Save Us, Practical AI) and Whisper (The Impossible State). Check each feed for `<podcast:transcript type="text/vtt">` before transcribing anything.

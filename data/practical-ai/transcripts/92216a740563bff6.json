@@ -1,0 +1,1722 @@
+{
+ "filename": "92216a740563bff6",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: How to get discovered in AI search"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: AI search is changing how people discover information and how brands need to think about visibility. Daniel and Chris talk with Liam Dunne and Ben Moore, co-founders of Discovered Labs, about the shift from traditional SEO to AI search, what happens behind the scenes"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "when an LLM generates an answer, and why retrieval and citations don't always tell the whole story. They dig into AI visibility, Reddit strategy, query fan-out, representation in model weights, and consensus. They also look ahead to a world where AI agents don't just discover websites, but interact"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "with them and take actions on behalf of users. Featuring: Liam Dunne – LinkedIn Ben Moore – LinkedIn Daniel Whitenack – Website, GitHub, X Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Links: What AI models know about 1,000 B2B SaaS brands before web search Discovered Labs Sponsors: Midwest"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "AI Summit: Join AI practitioners on October 15 in Indianapolis for practical sessions, hands-on discussions, and real-world AI solutions. Use code PracticalAI20 to save 20% on your registration. https://midwestaisummit.com/#tickets Framer: The enterprise-grade website builder that lets your team"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "ship faster. Get 30% off at framer.com/practicalai Resources and Events: Register for upcoming webinars here! Prior Webinars from our partner Prediction Guard Midwest AI Summit 2026"
+  },
+  {
+   "start": 1.76,
+   "end": 17.576,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI Podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.576,
+   "end": 35.73,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 35.81,
+   "end": 37.41,
+   "speaker": "Narrator",
+   "text": "Now onto the show."
+  },
+  {
+   "start": 41.41,
+   "end": 56.455,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI Podcast. This is Daniel Whitenack. I am CEO at Prediction Guard, and I'm joined as always by my cohost, Benson, is a principal AI and autonomy research engineer. How are doing, Chris?"
+  },
+  {
+   "start": 56.455,
+   "end": 58.855,
+   "speaker": "Chris",
+   "text": "Hey. Doing great today, Daniel. Cliff, how's it going?"
+  },
+  {
+   "start": 58.855,
+   "end": 69.251,
+   "speaker": "Daniel",
+   "text": "It's it's going great. It's good to see you. You're visible to me, and and that that that's an interesting part of the topic today."
+  },
+  {
+   "start": 69.251,
+   "end": 85.282,
+   "speaker": "Daniel",
+   "text": "An awkward segue into how how do things become visible to us on the Internet these days, which seems to be increasingly through AI platforms, AI, chat interfaces, answer engines, whatever you call them."
+  },
+  {
+   "start": 85.282,
+   "end": 96.71,
+   "speaker": "Daniel",
+   "text": "And today, we're privileged to have with us Liam Dunne and Ben Moore, who are cofounders at Discover Labs, to talk through some of these things."
+  },
+  {
+   "start": 96.71,
+   "end": 98.71,
+   "speaker": "Daniel",
+   "text": "Welcome, Liam and Ben. Great to have you."
+  },
+  {
+   "start": 98.71,
+   "end": 99.75,
+   "speaker": "Liam",
+   "text": "Good to be here. Thank you."
+  },
+  {
+   "start": 100.165,
+   "end": 101.285,
+   "speaker": "Ben",
+   "text": "Likewise. Thanks."
+  },
+  {
+   "start": 101.365,
+   "end": 116.242,
+   "speaker": "Daniel",
+   "text": "Well, for for those, that maybe are less familiar with this topic in general around AEO, GEO, answer engine optimization, AI visibility, whatever kind of term is around this, and maybe there are differences between those terms."
+  },
+  {
+   "start": 116.242,
+   "end": 123.583,
+   "speaker": "Daniel",
+   "text": "But for those that aren't as familiar, could could you all give us a context for kind of what those things mean?"
+  },
+  {
+   "start": 123.583,
+   "end": 137.805,
+   "speaker": "Daniel",
+   "text": "And then also, like, how how you're involved in those topics day to day, what what you're kind of doing at Discover Labs and which is kind of the context that you're doing some of the work that we'll we'll talk about."
+  },
+  {
+   "start": 137.805,
+   "end": 153.25,
+   "speaker": "Liam",
+   "text": "Cool. Yeah. So I would say and everyone's got a different opinion on this, so feel free to take mine with a pinch of salt. So I would say AI search is like the broad category. And then within that, you'd have answer engine optimization."
+  },
+  {
+   "start": 153.97,
+   "end": 163.405,
+   "speaker": "Liam",
+   "text": "Some people say, which is a EEO. Some people say GEO generative engine optimization. I view those as the same thing and I just call"
+  },
+  {
+   "start": 163.405,
+   "end": 163.565,
+   "speaker": "Ben",
+   "text": "it"
+  },
+  {
+   "start": 163.565,
+   "end": 181.692,
+   "speaker": "Liam",
+   "text": "AEO. Honestly, for a very simple reason, there are a lot of venture funded companies that have spent a lot of money on that term. And so I'm just gonna fly behind them and lean into it. Background of us, so how we involved with this."
+  },
+  {
+   "start": 181.692,
+   "end": 187.06,
+   "speaker": "Liam",
+   "text": "So we're co founders at Discover Labs, it's an organic search agency."
+  },
+  {
+   "start": 187.62,
+   "end": 201.681,
+   "speaker": "Liam",
+   "text": "So we provide end to end services. Now, organic search for us splits into two buckets. You've got like traditional SEO and you have AI search. So traditional SEO, we want our clients to be at the top of Google whenever people are searching related keywords."
+  },
+  {
+   "start": 201.681,
+   "end": 206.55,
+   "speaker": "Liam",
+   "text": "AI search, we want our clients to be appearing inside LLMs in a way that they want to be."
+  },
+  {
+   "start": 207.27,
+   "end": 210.39,
+   "speaker": "Liam",
+   "text": "And so we view that as like the AI search side of things."
+  },
+  {
+   "start": 210.39,
+   "end": 227.975,
+   "speaker": "Daniel",
+   "text": "Gotcha. And I I guess maybe for context, people might be familiar with, like, SEO, search engine optimization. And is it maybe help, orient us. Is, like, SEO is is that still a thing? Is this topic basically replacing that?"
+  },
+  {
+   "start": 227.975,
+   "end": 241.609,
+   "speaker": "Daniel",
+   "text": "Is it kind of, how do the how do the two interact? I I mean, this is always I guess this is also a fluid thing, but if I am a company, this you know, I'm I'm a company in 2026."
+  },
+  {
+   "start": 241.609,
+   "end": 256.56,
+   "speaker": "Daniel",
+   "text": "Like, what, what what is most important and what how are people thinking about the effort they're they're putting into maybe traditional SEO versus these topics. Do you have any thoughts there?"
+  },
+  {
+   "start": 256.56,
+   "end": 270.495,
+   "speaker": "Liam",
+   "text": "I do. Feel free to but I, you know, I can waffle too much, so feel free to ask me questions. I'll go deeper. But ultimately, you won't hear me say that SEO is dead. Not an opinion I hold."
+  },
+  {
+   "start": 270.495,
+   "end": 276.13,
+   "speaker": "Liam",
+   "text": "I just think the space has grown. We're doing the same three jobs that's on page."
+  },
+  {
+   "start": 276.13,
+   "end": 293.87,
+   "speaker": "Liam",
+   "text": "So, you know, looking after your owned website, We're doing off page, which is building brand authority and we're doing technical, which is making sure agents and Google systems can access your website and understand information. It's the same three jobs."
+  },
+  {
+   "start": 293.87,
+   "end": 297.835,
+   "speaker": "Liam",
+   "text": "For me, it comes down to a matter of tactical priorities."
+  },
+  {
+   "start": 297.835,
+   "end": 314.86,
+   "speaker": "Liam",
+   "text": "And I think this is where people will like get lost. I do think there are some things like depending on what the goal is, right? Like to rank number one on Google for a commercial keyword, you're probably going to use different tactics than if you were to optimize for a surface area like ChatGeepti."
+  },
+  {
+   "start": 314.86,
+   "end": 319.23,
+   "speaker": "Liam",
+   "text": "Again, you're gonna be doing the same jobs. You're gonna be creating content."
+  },
+  {
+   "start": 319.31,
+   "end": 336.475,
+   "speaker": "Liam",
+   "text": "You're gonna be building the brand of your company. You're gonna be optimizing for for technical SEO, but the tactical priorities is where it changes. Like for example, what does good content actually mean from a perspective of Google versus ChatGPT? So ultimately SEO is still a thing."
+  },
+  {
+   "start": 336.475,
+   "end": 337.555,
+   "speaker": "Liam",
+   "text": "It's now expanded."
+  },
+  {
+   "start": 337.555,
+   "end": 348.1,
+   "speaker": "Liam",
+   "text": "We now have AEO. Those together I call organic search. We're doing the same three jobs, but the tactical priorities have just changed a bit, would say."
+  },
+  {
+   "start": 348.1,
+   "end": 360.444,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit about, like, if you are, you know, a business owner out there and you're marketing, you have your website out there, you got your social, how has this changed?"
+  },
+  {
+   "start": 360.444,
+   "end": 377.805,
+   "speaker": "Chris",
+   "text": "If you were to take a snapshot of the industry, and a long time ago I was in the digital marketing industry for a while, and that was obviously before AI came a thing. You were focused on these things minus the AI engine optimization, and so how has that changed?"
+  },
+  {
+   "start": 377.805,
+   "end": 389.555,
+   "speaker": "Chris",
+   "text": "How is the thinking of the marketing department changing to accommodate the fact that you now have this whole way that people are going out and searching? All of us are AI first."
+  },
+  {
+   "start": 389.635,
+   "end": 400.09,
+   "speaker": "Chris",
+   "text": "That's very different from maybe fifteen years ago. How should business owners listening be thinking about that in terms of how they approach the whole thing?"
+  },
+  {
+   "start": 400.09,
+   "end": 416.545,
+   "speaker": "Liam",
+   "text": "Yeah, so broad topic. So It is, sorry. I'd say No, no, no, it's all good. So I would say the first thing is buyer behavior, right? So people researching and consuming information inside LLMs has changed buyer behavior, right?"
+  },
+  {
+   "start": 416.545,
+   "end": 430.0,
+   "speaker": "Liam",
+   "text": "And so the symptom of this is people will see that, hey, like where's all my organic traffic gone? And it's because that organic traffic, a big chunk of it was created by people consuming information on your website."
+  },
+  {
+   "start": 430.0,
+   "end": 444.95,
+   "speaker": "Liam",
+   "text": "But if people are consuming information inside an LLM, the LLM is the new website visitor. They're taking that information, they're chewing it up and they're spitting it back out to the user inside an LM and so you've now lost those clicks."
+  },
+  {
+   "start": 444.95,
+   "end": 451.055,
+   "speaker": "Liam",
+   "text": "As I think that's the first thing and so the implications there are, well, how do we measure that?"
+  },
+  {
+   "start": 451.055,
+   "end": 468.426,
+   "speaker": "Liam",
+   "text": "And that's really challenging. Like I'm a marketer, Ben is the engineer and measurement has always been like a nightmare for marketers. And so this concept of zero click researchers has been around for a while. I think AI has just sped that up a bit."
+  },
+  {
+   "start": 468.426,
+   "end": 472.525,
+   "speaker": "Liam",
+   "text": "You know, we've been dealing with that on social platforms."
+  },
+  {
+   "start": 473.005,
+   "end": 489.72,
+   "speaker": "Liam",
+   "text": "I think now organic search is starting to feel that. So definitely a change in buyer behavior. You know, it's probably very similar as like when the mobile came around. I think we're seeing some changes there. And then also I kind of touched on it there."
+  },
+  {
+   "start": 490.12,
+   "end": 508.085,
+   "speaker": "Liam",
+   "text": "There is now just a new visitor to your website. So websites for the last however many decades they've been around have really been optimized around the human visitor. That's why we have like user experience. How do we make the navigate? That's why websites look the way they do today, right?"
+  },
+  {
+   "start": 508.085,
+   "end": 518.309,
+   "speaker": "Liam",
+   "text": "Like how do we shape the navigation bar, like conversion rate optimization, all of these things for human visitor. Whereas now it sees agents visiting your website."
+  },
+  {
+   "start": 518.309,
+   "end": 536.075,
+   "speaker": "Liam",
+   "text": "And so I think there's some interesting considerations there of, well, what are they looking for and what state does your website need to be in for them to be able to access information and understand you. And so I think there's some considerations there. I don't know where this ends."
+  },
+  {
+   "start": 536.235,
+   "end": 552.464,
+   "speaker": "Liam",
+   "text": "I know there are a lot of companies out there that are building towards this. I you have like one version of your website for humans, one website version for agents. But I'd say those are like the and then obviously there's a bunch of implications like downstream of all of those things."
+  },
+  {
+   "start": 552.464,
+   "end": 556.705,
+   "speaker": "Liam",
+   "text": "So does that answer your question? I'm happy to go too deep deeper into any"
+  },
+  {
+   "start": 556.705,
+   "end": 563.985,
+   "speaker": "Chris",
+   "text": "of that. No. It's a great start. I appreciate it kinda laid laid the landscape out there. And I know Daniel has one, but after that, got plenty more."
+  },
+  {
+   "start": 563.985,
+   "end": 571.377,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. I I think my what triggered in my mind, Liam, as you were talking about that is is that measurement piece."
+  },
+  {
+   "start": 571.377,
+   "end": 588.667,
+   "speaker": "Daniel",
+   "text": "One of the things that I think I appreciate about your all's approach and both from a both from a company standpoint, but also a research standpoint is you're interested in knowing actually how the mechanics work around these things and and understanding it at a deeper level."
+  },
+  {
+   "start": 588.667,
+   "end": 597.5,
+   "speaker": "Daniel",
+   "text": "Ben, I'm I'm wondering if kinda turning to that technical side, you've published a variety of research over time and you'll have more coming."
+  },
+  {
+   "start": 597.74,
+   "end": 608.811,
+   "speaker": "Daniel",
+   "text": "Heard a little bit about that before the interview when we were talking. But, for example, like, citations or mentions in these answer engines or in AI systems."
+  },
+  {
+   "start": 608.811,
+   "end": 620.575,
+   "speaker": "Daniel",
+   "text": "From a technical standpoint, like, obviously, I, as a human, can go into chat GPT or or Gemini or Cloud or whatever, and I can test out some prompts and see what's cited."
+  },
+  {
+   "start": 620.575,
+   "end": 638.635,
+   "speaker": "Daniel",
+   "text": "How from a technical stamp like, what's required from the technical standpoint to actually have have a scaffolding and a mechanism that you can track your like, what does it mean to track your visibility in these systems over time? What are the relevant things?"
+  },
+  {
+   "start": 638.635,
+   "end": 651.28,
+   "speaker": "Daniel",
+   "text": "Like, I mentioned a couple of things, citations, mentions. Like, what are the relevant things that you're looking at? And at a high level, like, what does it take to put the right tooling in place to actually measure and track that?"
+  },
+  {
+   "start": 651.28,
+   "end": 667.346,
+   "speaker": "Ben",
+   "text": "Yeah. As Liam said, it's a big question, but it's a great one. So I would say this is probably the thing that has probably shaken a lot of the SEO industry at its core a lot in the sense that everyone kind of showed up, you know, in the past with traditional SEO and said, look, great."
+  },
+  {
+   "start": 667.346,
+   "end": 674.505,
+   "speaker": "Ben",
+   "text": "Let's like kind of color by, is it like paint by numbers kind of thing? Like you fill in the colors and we do this, we do that."
+  },
+  {
+   "start": 674.81,
+   "end": 680.696,
+   "speaker": "Ben",
+   "text": "Everything's great, everyone's happy. And no one really actually thinks about what's going on here."
+  },
+  {
+   "start": 680.696,
+   "end": 697.521,
+   "speaker": "Ben",
+   "text": "And you could go into like, essentially unless there was a Google core update, you essentially like, the rankings were essentially very deterministic and you had a set of keywords and it was like pretty finite, pretty manageable, all pretty controllable, and again, paint by numbers."
+  },
+  {
+   "start": 697.521,
+   "end": 710.899,
+   "speaker": "Ben",
+   "text": "And now we've kind of like gone into a system and go really deep on this as needed, but we've gone to a space where there are sources of a like non determinism or stochastic elements that people need to start modeling around."
+  },
+  {
+   "start": 710.899,
+   "end": 719.46,
+   "speaker": "Ben",
+   "text": "And the SEO industry, and we've seen it as a whole, doesn't have like great statisticians or like great data science literacy, just means blunt."
+  },
+  {
+   "start": 720.265,
+   "end": 736.333,
+   "speaker": "Ben",
+   "text": "And if you're any serious statistician or control engineer, you would look at the system you're probing and you would say, Well, what are the requirements on the signals I'm trying to measure here in order to bound the noise on these measurements essentially, and the quantities you're trying to"
+  },
+  {
+   "start": 736.333,
+   "end": 748.48,
+   "speaker": "Ben",
+   "text": "measure. And then you would say, okay, well, then you'd set up your model of the system. Essentially, lot of these LLM agents are essentially gray boxes. They're not totally black boxes. There are research papers out there."
+  },
+  {
+   "start": 748.48,
+   "end": 762.537,
+   "speaker": "Ben",
+   "text": "There are hints in the network traffic and some of the, if you can decrypt the packets, there's also information there. And there's also like distilled models, so when I look at the training data, you can also figure out like some information from the distilled models."
+  },
+  {
+   "start": 762.537,
+   "end": 774.242,
+   "speaker": "Ben",
+   "text": "And so the thing is to set up basically an experimentation, a kind of engine or pipeline, whatever you want to call it, and then say, well, how do I bound the you mentioned there, citation rate, mention rate, share of voice?"
+  },
+  {
+   "start": 774.242,
+   "end": 781.557,
+   "speaker": "Ben",
+   "text": "How do I bound the uncertainty on those metrics and what do I need to basically bring that uncertainty under, let's say, 5% margin of error."
+  },
+  {
+   "start": 781.557,
+   "end": 792.74,
+   "speaker": "Ben",
+   "text": "And to be honest, no one in the industry is really doing this, or even really thinking about it, people go on, they buy a ProFound or some other thing, and they're like, Here's my prompt, let's go away, go do this."
+  },
+  {
+   "start": 792.74,
+   "end": 801.532,
+   "speaker": "Ben",
+   "text": "And ProFound aren't interested in it either, just like to sell you something. And then everyone says, oh look, number goes up, how lovely."
+  },
+  {
+   "start": 801.532,
+   "end": 815.931,
+   "speaker": "Ben",
+   "text": "And then the SEO industry has like an incredible ability to point at numbers going up and claim that it was them, and then has an also incredible ability to point at a number that's going down and claim its Google core update."
+  },
+  {
+   "start": 815.931,
+   "end": 834.98,
+   "speaker": "Ben",
+   "text": "So, yeah, I just think in general I can go into how we think about this and how the various systems are displaced here and how we think about bounding this randomness, but in general, you need to approach it like how am I going to model this system that I know hints about and with the data we have,"
+  },
+  {
+   "start": 834.98,
+   "end": 835.745,
+   "speaker": "Ben",
+   "text": "and then how"
+  },
+  {
+   "start": 835.745,
+   "end": 835.905,
+   "speaker": "Daniel",
+   "text": "do we"
+  },
+  {
+   "start": 835.905,
+   "end": 851.379,
+   "speaker": "Ben",
+   "text": "bound uncertainty on those quantities we're trying to measure for, as you mentioned there, Chris, like for the business that has whatever they're selling, you know, gardening tools, whatever it is, right? That's what people need to be getting to, and no one's really talking about that."
+  },
+  {
+   "start": 851.379,
+   "end": 864.58,
+   "speaker": "Ben",
+   "text": "Having said that, it does take a lot of time. But I also think we've got to the point where it's like we've got to like stock market dynamics. Like there was a change in Reddit recently and, you know, no one also really knows, is it meaningful?"
+  },
+  {
+   "start": 864.735,
+   "end": 878.154,
+   "speaker": "Ben",
+   "text": "So, lots of times we have to come to our clients and say so let's say I'll give you a pro example, right? There'll be like, you'll play a CNN on the background there and someone will say like or ABC News, whatever it is and then they come down and say, Oh, Dow Jones is down 5%. Everyone freaks out."
+  },
+  {
+   "start": 878.154,
+   "end": 888.79,
+   "speaker": "Ben",
+   "text": "If you actually looked at the data, basing the standard deviation over the last year, you'd be like, Well, this is not statistically significant. I think a very basic check, like it's very basic, but we need to print news, so we do that."
+  },
+  {
+   "start": 888.79,
+   "end": 901.386,
+   "speaker": "Ben",
+   "text": "And the SEO community has a bit around that, And also people just want to like get eyeballs on stuff. But again, you know, a lot of people waste a lot of marketing hours and a lot of engineering time around things that aren't statistically significant. That's a very basic thing that we can check."
+  },
+  {
+   "start": 901.386,
+   "end": 904.525,
+   "speaker": "Ben",
+   "text": "Like, that's not that's not broad sense. But that's a very simple example."
+  },
+  {
+   "start": 904.74,
+   "end": 911.06,
+   "speaker": "Ben",
+   "text": "Anyway, that's why I think we're, like, kind of, like, state of attrition SEO where we are now and where people are freaking out around it and where we need to add."
+  },
+  {
+   "start": 916.82,
+   "end": 930.715,
+   "speaker": "Sponsor",
+   "text": "I don't know about you, but I'm sick and tired of showing up at AI or technology events and immediately realizing that they're just gonna be full of sales pitches or things that aren't useful for my day to day."
+  },
+  {
+   "start": 930.715,
+   "end": 945.073,
+   "speaker": "Sponsor",
+   "text": "I have more than enough to fill my time, and I really need to focus on bringing back value to my company and my day to day work. That's exactly what the Midwest AI Summit is about, October 15 in Indianapolis, Indiana."
+  },
+  {
+   "start": 945.073,
+   "end": 957.578,
+   "speaker": "Sponsor",
+   "text": "We we as the podcast are partnering as a media partner with the Midwest AI Summit, and there's just an amazing amount of practical value that you'll get if you attend the Midwest AI Summit."
+  },
+  {
+   "start": 957.578,
+   "end": 972.73,
+   "speaker": "Sponsor",
+   "text": "There's actually an AI engineering lounge where you can sit down with folks like me and other AI experts to get feedback on your road map, your architecture, tooling, how you're going about your AI transformation in your company."
+  },
+  {
+   "start": 972.73,
+   "end": 993.613,
+   "speaker": "Sponsor",
+   "text": "And there's amazing speakers, great food. This is one not to miss. This is gonna happen in Indianapolis, October fifteenth of this year, twenty twenty six. We already had one last year. It was an amazing success, and you're not gonna want to miss the one this year."
+  },
+  {
+   "start": 993.613,
+   "end": 1008.585,
+   "speaker": "Sponsor",
+   "text": "Check it out at midwestaisummit.com, and you can get 20% off with the code Practical AI 20. So check it out at midwestaisummit.com, and use the code Practical AI 20 for 20% off registration."
+  },
+  {
+   "start": 1010.745,
+   "end": 1026.302,
+   "speaker": "Daniel",
+   "text": "So, Ben, I I wanna ask a follow-up question. You did a great job at kind of laying a foundation for maybe some of the things that we should be some of the things that we should be thinking about statistically as we approach this topic."
+  },
+  {
+   "start": 1026.302,
+   "end": 1041.395,
+   "speaker": "Daniel",
+   "text": "I'm wondering if you could help our listeners understand, like, if I put in a prompt to one of these systems and a brand shows up or a thing that I want to show up shows up, how what are the mechanisms by which that can show up?"
+  },
+  {
+   "start": 1041.395,
+   "end": 1059.328,
+   "speaker": "Daniel",
+   "text": "And I I know you've done, some research across, like, citations and web search versus Reddit versus training data. Before we get into any of those, like, very specifically, could you help us understand, like, what what do those like, what happens behind the hood?"
+  },
+  {
+   "start": 1059.328,
+   "end": 1063.215,
+   "speaker": "Daniel",
+   "text": "How might I show up mechanically in one of these systems?"
+  },
+  {
+   "start": 1063.215,
+   "end": 1081.106,
+   "speaker": "Ben",
+   "text": "Yeah. So let me dig into it. Just before I do, would say to anyone anyone listening for sure do not run down the rabbit hole of being like, is this one prompt and I would love to rank on it. You wanna basically model like, from like, basically a topical domain standpoint and get into more of that."
+  },
+  {
+   "start": 1081.106,
+   "end": 1088.19,
+   "speaker": "Ben",
+   "text": "But basically, yeah, what happens is, essentially, your prompt is fed in, it's tokenized and then ingested by the LLM."
+  },
+  {
+   "start": 1089.555,
+   "end": 1104.491,
+   "speaker": "Ben",
+   "text": "And then there's essentially a reasoning stage, right? So basically, the transformer basically has embedded your prompt and now looks at all those tokens and starts generating its reasoning stage based on its training weights, and basically it has a it's running this forward pass."
+  },
+  {
+   "start": 1104.491,
+   "end": 1115.76,
+   "speaker": "Ben",
+   "text": "And there's typically two sources of randomness, and the reason I mentioned this is kind of important, it's like the kernel function. So there's like floating point error in GPUs. That's one source of randomness."
+  },
+  {
+   "start": 1115.76,
+   "end": 1129.354,
+   "speaker": "Ben",
+   "text": "And the second source of randomness is the actual temperature itself, like deliberate temperature randomness that generates the next token. And then the final part of this is like, it's also speaking with Liam about this, there's now fingerprinting on these LMs."
+  },
+  {
+   "start": 1129.354,
+   "end": 1143.103,
+   "speaker": "Ben",
+   "text": "So they will also nudge and create hashing functions in the background to know where the content came from. Anyway, so it goes through this reasoning phase, let's say, you say, like, a best gardening service in, let's say, Dublin and Ireland, I'll use that example."
+  },
+  {
+   "start": 1143.103,
+   "end": 1151.405,
+   "speaker": "Ben",
+   "text": "And it'll then start reasoning and say, oh, it'll have a certain set of criteria, it'll do some reasoning before it makes any queries with its retrieval engine."
+  },
+  {
+   "start": 1151.405,
+   "end": 1164.33,
+   "speaker": "Ben",
+   "text": "And it's exposed to a series of tools, and one of them has also got to be the retrieval engine. I'm saying a series of tools because when we get to agents, they could be exposed to a whole host of other things that you're not aware of."
+  },
+  {
+   "start": 1164.33,
+   "end": 1176.815,
+   "speaker": "Ben",
+   "text": "Then it accesses this retrieval engine, creates a set of, basically, query fan outs, you've probably heard the term, and then pulls back in basically a set of initial candidates essentially to be pulled into the context window."
+  },
+  {
+   "start": 1176.815,
+   "end": 1188.255,
+   "speaker": "Ben",
+   "text": "But before that happens, essentially, they look basically it's not always exactly the same algorithm, but DeepMind had an agree style algorithm, it's called. And basically, it's a way to avoid hallucinations."
+  },
+  {
+   "start": 1188.36,
+   "end": 1203.708,
+   "speaker": "Ben",
+   "text": "And so once they pulled in these, let's say, to 60 sources from various places, it's done as, let's say, another set of analysis on it, is almost across the board very similar to the AgriFrame algorithm from DeepMind. It's very similar in Anthropix models."
+  },
+  {
+   "start": 1203.708,
+   "end": 1214.319,
+   "speaker": "Ben",
+   "text": "It's obviously, it's in Gemini's models and also ChatMatee, and we've seen this in our own analysis. And also Claude moved to it recently when they moved to Fable and Fable 5.1."
+  },
+  {
+   "start": 1214.319,
+   "end": 1225.41,
+   "speaker": "Ben",
+   "text": "Essentially, it's doing now, trying to see like, well, what is the consensus so I can basically use majority voting systems so I don't make a mistake or I don't come up with a solution."
+  },
+  {
+   "start": 1226.05,
+   "end": 1241.158,
+   "speaker": "Ben",
+   "text": "And then it says, okay, cool, great. This is our kind of like distilled set of context we want to work with. Now, let's say generate the final response essentially from that cleaned up context. And this actually kind of ties back to like Reddit people freaking out about the final citation."
+  },
+  {
+   "start": 1241.158,
+   "end": 1248.66,
+   "speaker": "Ben",
+   "text": "And again, the way I look at like AI visibility, everyone's like, oh, we'd love to know about citations and mentions in the final, like, output."
+  },
+  {
+   "start": 1248.74,
+   "end": 1258.96,
+   "speaker": "Ben",
+   "text": "But there's all this other part before we got there. So I talked about, you know, the weights, how you're showing up in the weights, we did some research on this recently. How is the model reasoning? Like, what is what is it thinking?"
+  },
+  {
+   "start": 1258.96,
+   "end": 1263.895,
+   "speaker": "Ben",
+   "text": "Like, when it makes core decisions around your domain or be that bottom of funnel, top of funnel, whatever it is."
+  },
+  {
+   "start": 1263.895,
+   "end": 1270.565,
+   "speaker": "Ben",
+   "text": "It has a criteria it's going through its internal logic, just like a human would, essentially. It's not like human, but you get my point."
+  },
+  {
+   "start": 1270.565,
+   "end": 1281.13,
+   "speaker": "Ben",
+   "text": "And then finally, you have like your retrieval engine and response, but you really need to be looking across all of those four pillars in order to dominate your domain. That's how we look at it for all of our clients."
+  },
+  {
+   "start": 1281.13,
+   "end": 1286.048,
+   "speaker": "Chris",
+   "text": "There are lots of things to dive into, but before we do that, I'm curious."
+  },
+  {
+   "start": 1286.048,
+   "end": 1305.851,
+   "speaker": "Chris",
+   "text": "I actually wanna go back to Liam for a second, as I'm listening to Ben explain these things, the thing in my head was kind of something that you were saying early on about how it changes behavior, and I'm curious, as a marketer, I like the ability to go back and forth between the technical and the"
+  },
+  {
+   "start": 1305.851,
+   "end": 1307.18,
+   "speaker": "Chris",
+   "text": "human behavior side."
+  },
+  {
+   "start": 1307.18,
+   "end": 1327.116,
+   "speaker": "Chris",
+   "text": "How is that changing how the human, now that you have the agent going and doing this, what does that mean for the human that now has this proxy in the agent going out and doing that, and how is that changing the behavior and potentially the transactions that are following up on that, just to kind of"
+  },
+  {
+   "start": 1327.116,
+   "end": 1329.11,
+   "speaker": "Chris",
+   "text": "come full circle for a moment."
+  },
+  {
+   "start": 1329.11,
+   "end": 1345.651,
+   "speaker": "Liam",
+   "text": "Yeah. So I guess I'll look at this from like demand and supply side. So from a demand side, the buyer, I think this is just a much better deal, right? Because if we look at search behavior pre LLM, trying to find relevant information on Google is just a nightmare, right?"
+  },
+  {
+   "start": 1345.651,
+   "end": 1348.215,
+   "speaker": "Liam",
+   "text": "Because Us marketers just ruin everything."
+  },
+  {
+   "start": 1349.015,
+   "end": 1367.95,
+   "speaker": "Liam",
+   "text": "And you'd look for things and like you just get the list of 10 URLs that you then have to go visit and research. Right. And whereas if we compare that today to like chat based LLMs, it's more conversational. So I could be like, hey, I'm Liam. This is my company."
+  },
+  {
+   "start": 1367.95,
+   "end": 1374.845,
+   "speaker": "Liam",
+   "text": "It's in this industry. We're doing this revenue. We're really struggling. These are our core constraints at the moment. We're looking for this solution."
+  },
+  {
+   "start": 1374.845,
+   "end": 1387.002,
+   "speaker": "Liam",
+   "text": "These are the attributes of the solution, you know, we're looking for a piece of software, must have a free trial, must charge monthly, must integrate with hub spot or CRM. All of these requirements, I can front load that."
+  },
+  {
+   "start": 1387.002,
+   "end": 1403.212,
+   "speaker": "Liam",
+   "text": "And then the LLM does its thing and it comes back with personalized recommendations. Now I'm not saying that marked as a, you know, that's our job to influence those recommendations, but it's just a far better deal than like clicking through all those websites and finding the information myself."
+  },
+  {
+   "start": 1403.212,
+   "end": 1409.565,
+   "speaker": "Liam",
+   "text": "Like me personally, I just use it for everything, Date night, you know, meal prep, like buying software, everything."
+  },
+  {
+   "start": 1409.87,
+   "end": 1424.447,
+   "speaker": "Liam",
+   "text": "From So a demand side, I think it's a greater deal. And so therefore, I think more people are gonna take the deal. From a supply side, the people who are the vendors, I would say I probably look at this from two ways."
+  },
+  {
+   "start": 1424.447,
+   "end": 1440.77,
+   "speaker": "Liam",
+   "text": "So number one, if people are front loading all of that context, that now creates a really long tail distribution of queries that those models are using. It's no longer just best cold email software, which is what people would search on Google."
+  },
+  {
+   "start": 1440.85,
+   "end": 1460.98,
+   "speaker": "Liam",
+   "text": "It's all of these entities and things are kind of hang, you know, appended onto the end, right? The integrations, the business model, all of these unique requirements. So that creates this long tail distribution of queries. Now, great thing about long tails is they're less competitive."
+  },
+  {
+   "start": 1460.98,
+   "end": 1472.1,
+   "speaker": "Liam",
+   "text": "And so I think this has really been where the opportunity has been over the last year is where ultimately I would simplify it down to relevancy, be authority."
+  },
+  {
+   "start": 1472.26,
+   "end": 1492.453,
+   "speaker": "Liam",
+   "text": "Now there's some nuance in there but this is really where the edge was and this is where say if I'm competing against HubSpot who has dominated Google search for all the money keywords I'd love to rank for, well now I can create relevant content for those super niche queries that my buyer is"
+  },
+  {
+   "start": 1492.453,
+   "end": 1513.2,
+   "speaker": "Liam",
+   "text": "searching inside an LLM. So I think there's that perspective is the long tail distribution means we can create relevant content that targets there. And then I think there's the authority consideration is, okay, well, if everyone has relevant content, how does the model then reason over who to trust?"
+  },
+  {
+   "start": 1513.2,
+   "end": 1523.85,
+   "speaker": "Liam",
+   "text": "Who does it decide who to trust? Historically with traditional SEO, we look at page rank, it's how we know Google assesses authority of pages and domains."
+  },
+  {
+   "start": 1523.93,
+   "end": 1532.81,
+   "speaker": "Liam",
+   "text": "Again, it's it comes down to consensus. It's not as weighted. It is my understanding. You know, Google Google have publicly said this. It's not as weighted nowadays."
+  },
+  {
+   "start": 1534.41,
+   "end": 1545.275,
+   "speaker": "Liam",
+   "text": "What's like the LLM's version of of that? And this is what seems to be changing a lot at the moment. Right? Because marketers use a bunch of tactics. They work well."
+  },
+  {
+   "start": 1545.675,
+   "end": 1560.949,
+   "speaker": "Liam",
+   "text": "Everyone starts using those tactics. Law of shitty click throughs kicks in, and so then they diminish. And then we need to find the next edge or, like, you know, the these vendors, like, patch patch the vulnerability, basically. This is basically what we're doing is we're exploiting systems."
+  },
+  {
+   "start": 1560.949,
+   "end": 1561.42,
+   "speaker": "Liam",
+   "text": "You know?"
+  },
+  {
+   "start": 1561.82,
+   "end": 1577.695,
+   "speaker": "Liam",
+   "text": "SEO is just exploiting Google systems. So I think there's like a whole thing there of like, well, how do I ensure that my brand brand's information is chosen as a candidate and the position I want is communicated back to the user inside the LLM."
+  },
+  {
+   "start": 1577.695,
+   "end": 1582.62,
+   "speaker": "Liam",
+   "text": "Like that's how I'm viewing at the moment from like a marketing perspective."
+  },
+  {
+   "start": 1582.62,
+   "end": 1597.138,
+   "speaker": "Daniel",
+   "text": "Yeah. That's really helpful. And I guess to that point, there can be you mentioned this Liam, or or maybe it was Ben, like, trying to get people to think more about, like, oh, here's the prompt I want to optimize around."
+  },
+  {
+   "start": 1597.138,
+   "end": 1608.224,
+   "speaker": "Daniel",
+   "text": "And I know something that, like, people have talked about to me from various aspects is, oh, you need, like, a Reddit strategy to to be to to do great in AI visibility."
+  },
+  {
+   "start": 1608.224,
+   "end": 1628.022,
+   "speaker": "Daniel",
+   "text": "And, we are we are chatting a bit about this before the conversation came about, but I know you all have done some research, both earlier research on, like, what actually gets cited in these l l LM systems, but then more recent research around the the weight that and the weight and the importance of"
+  },
+  {
+   "start": 1628.022,
+   "end": 1638.58,
+   "speaker": "Daniel",
+   "text": "kind of a Reddit strategy and how that surfaced visibly versus influencing some of that behinds behind the scenes activity that you were mentioning before, Ben."
+  },
+  {
+   "start": 1638.58,
+   "end": 1653.395,
+   "speaker": "Daniel",
+   "text": "Do you wanna just kinda help us understand some of the research that you've done there and maybe that Reddit piece or or other things that kinda influence that that citation that are that are relevant in in relation to Reddit."
+  },
+  {
+   "start": 1653.395,
+   "end": 1665.249,
+   "speaker": "Ben",
+   "text": "Sure. Yeah. So on the Reddit front, so obviously, as I mentioned there, there's obviously the the fourth pillar of AI visibility, the actual response, there's the reasoning or retrieval stage."
+  },
+  {
+   "start": 1665.249,
+   "end": 1676.795,
+   "speaker": "Ben",
+   "text": "And then we did a piece of research on the ChatBeti retrieval engine at the time, and it had allocated, like, an inset about, like, almost a third of its basic retrieval slots for Reddit."
+  },
+  {
+   "start": 1676.795,
+   "end": 1685.315,
+   "speaker": "Ben",
+   "text": "So if it could find relevant threads for for that topic or that query, it would basically inject that into the context window at the time."
+  },
+  {
+   "start": 1686.28,
+   "end": 1700.15,
+   "speaker": "Ben",
+   "text": "And then, obviously, as it does, like as it gets those those Reddit threads, let's say 30% of it's retrieval, let's say 60 slots, 20% of them are allocated to Reddit, most of those were actually rejected at citation time."
+  },
+  {
+   "start": 1700.15,
+   "end": 1711.823,
+   "speaker": "Ben",
+   "text": "So they basically are kinda used to ground the model and formulate its thinking, but also not actually cited in the final response. And then there's also been so that's one aspect of it."
+  },
+  {
+   "start": 1711.823,
+   "end": 1727.89,
+   "speaker": "Ben",
+   "text": "And then there's also the long form Reddit like AMAs questions and Reddit training data is also used within the training itself. I think it's maybe around it's typically around the oral HF stage where it's like a reinforcement learning from human feedback."
+  },
+  {
+   "start": 1728.93,
+   "end": 1741.063,
+   "speaker": "Ben",
+   "text": "And that's basically golden training data for that. And we actually see when we looked at this, there is traces of basically that is showing up in the waste, particularly from Chat and Key as well as Gemrite."
+  },
+  {
+   "start": 1741.063,
+   "end": 1752.613,
+   "speaker": "Ben",
+   "text": "When we looked at the BTD open source models, it's not like super present, you can see it's there. So with those in mind, I think, you know, as I said, people say, oh, well, quotations have dropped."
+  },
+  {
+   "start": 1752.613,
+   "end": 1758.68,
+   "speaker": "Ben",
+   "text": "It's kind of like saying, you know, it's one signal on the engine, I would say, but it's not everything."
+  },
+  {
+   "start": 1759.635,
+   "end": 1775.306,
+   "speaker": "Ben",
+   "text": "And ultimately, if you wanna, as I said, you wanna, basically, you know, move the narrative for your brand or own in a certain direction, you need to look at all sides. The reasoning engine, the retrieval side of it, as well as the response and the weights."
+  },
+  {
+   "start": 1775.306,
+   "end": 1779.27,
+   "speaker": "Ben",
+   "text": "So, yeah, I would say it readily is still very much a big player."
+  },
+  {
+   "start": 1779.27,
+   "end": 1783.143,
+   "speaker": "Daniel",
+   "text": "Yeah. And may maybe just to check my understanding here."
+  },
+  {
+   "start": 1783.143,
+   "end": 1801.399,
+   "speaker": "Daniel",
+   "text": "If I'm understanding what you're saying, this would be like, oh, in that retrieval and query fan out stage, let's say I retrieve 20 sources and 10 of them are from Reddit saying a very similar thing, and maybe one of them is from TechCrunch talking about the same."
+  },
+  {
+   "start": 1801.399,
+   "end": 1812.81,
+   "speaker": "Daniel",
+   "text": "Like, it confirms the 10 Reddit things. It could be that the answer engine uses those 11 sources as confirming the same thing, and that's what it's gonna talk about."
+  },
+  {
+   "start": 1813.05,
+   "end": 1823.945,
+   "speaker": "Daniel",
+   "text": "But it doesn't cite the Reddit things. It cites the TechCrunch thing because it's, like, I don't know, for whatever reasons behind the scenes, cites Do I have the right understanding here?"
+  },
+  {
+   "start": 1823.945,
+   "end": 1841.052,
+   "speaker": "Ben",
+   "text": "Exactly, yeah. That's exactly it. So essentially, it's like at that, basically, once we retrieve those, that set of, let's say, 20 sources that you mentioned, and let's say 10 on Reddit, There's a series of processes that go on, like, some of that could be, like, re ranking versus the query."
+  },
+  {
+   "start": 1841.052,
+   "end": 1848.785,
+   "speaker": "Ben",
+   "text": "And then there's also some later research around basically, like, domain authority and where ChattingTee wants to send users itself."
+  },
+  {
+   "start": 1848.785,
+   "end": 1859.155,
+   "speaker": "Ben",
+   "text": "But yeah, all of those can basically compound to say, look, we've used Reddit to ground the answer here, we're confident to move forward with this one, but we actually cited it."
+  },
+  {
+   "start": 1859.155,
+   "end": 1860.595,
+   "speaker": "Ben",
+   "text": "That's exactly what's going on there."
+  },
+  {
+   "start": 1862.63,
+   "end": 1882.49,
+   "speaker": "Sponsor",
+   "text": "If you're like me, you need a good amount of help keeping your website updated, launching new websites, landing pages, etcetera. And you need an actual platform for your company, not just a builder of websites, but a platform where you can launch and continue improving your site."
+  },
+  {
+   "start": 1882.49,
+   "end": 1900.08,
+   "speaker": "Sponsor",
+   "text": "I'm excited to share with you about Framer, our partner, and what they're doing to actually enable this sort of work. They have agents integrated into their website platform that help streamline collaboration. They can build custom code components."
+  },
+  {
+   "start": 1900.08,
+   "end": 1918.147,
+   "speaker": "Sponsor",
+   "text": "They can manage CMS content and much more. They they work side by side with humans. Framer is the pro site builder that's for creatives, teams, and businesses that want a professional site and care enough to get every detail right."
+  },
+  {
+   "start": 1918.147,
+   "end": 1934.885,
+   "speaker": "Sponsor",
+   "text": "Learn how you can get more out of your site from a Framer specialist or get started building for free today at framer.com/practicalai for 30% off a Framer Pro annual plan. That's framer.com/practicalai for 30% off."
+  },
+  {
+   "start": 1934.885,
+   "end": 1940.165,
+   "speaker": "Sponsor",
+   "text": "Framer.com/practicalai. Rules and restrictions may apply."
+  },
+  {
+   "start": 1942.02,
+   "end": 1952.912,
+   "speaker": "Chris",
+   "text": "Ben, I want to do a quick follow-up on what you were just talking about, and that's kind of that relationship between retrieval and citation a little bit."
+  },
+  {
+   "start": 1952.912,
+   "end": 1972.503,
+   "speaker": "Chris",
+   "text": "So it seems like intuitively I might have thought that there was a positive relationship between them and that retrievals would lead to citations. You just talked about the fact that that isn't necessarily the case. Could you talk I mean, seems like that's a significant thing."
+  },
+  {
+   "start": 1972.503,
+   "end": 1985.305,
+   "speaker": "Chris",
+   "text": "I would guess that if you're a marketer out there and going with that intuitive approach, that that would be kind of a substantial pivot that you'd have to make to accommodate that."
+  },
+  {
+   "start": 1985.305,
+   "end": 1999.67,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit about what that means? What does it mean, the fact that the retrieval and the citations don't necessarily line up that way? And Liam, I'd also love to hear what you have to say about that on the marketing side."
+  },
+  {
+   "start": 1999.67,
+   "end": 2013.403,
+   "speaker": "Ben",
+   "text": "So, yeah, so what I would say is, yeah, it is a big change, because typically it's like, look, again, traditional SEO would say basically, look, query an index, we get something back and it's reasonably stable minus a Google core update."
+  },
+  {
+   "start": 2013.403,
+   "end": 2028.237,
+   "speaker": "Ben",
+   "text": "And now we have essentially, yeah, multiple multiple steps, multiple query financing on. And not only that, we have, like, re ranking involved as well as, like, DLM basically critiquing the information itself in this agree style algorithm that I mentioned."
+  },
+  {
+   "start": 2028.237,
+   "end": 2044.925,
+   "speaker": "Ben",
+   "text": "So, I think basically just to kind of link back all the possible sources of that citation time we talked about like basically citation time optimization to say, like, well, how did we end up in the final citation? And then one of the things is obviously consistency, like, or a consensus."
+  },
+  {
+   "start": 2044.925,
+   "end": 2060.955,
+   "speaker": "Ben",
+   "text": "Like, so if I have if I have this long tail query, basically, one of the query files we've been retrieved on, what other supporting materials are out there that are likely to get ranked on that query to support it. So that's like consensus. We have a number of audits we do on this, etcetera."
+  },
+  {
+   "start": 2060.955,
+   "end": 2076.545,
+   "speaker": "Ben",
+   "text": "And then the other side of it is, so once I pull in that, like, before, so I pull in that set of sources that basically add consensus that'll help. And also you want to avoid saying, let's say there's some like anti consensus information out there, you want to avoid that building up."
+  },
+  {
+   "start": 2076.545,
+   "end": 2089.07,
+   "speaker": "Ben",
+   "text": "So let's say there's something about your brand where it's actually like negative, let's say reviews, and that seems to be like it's published in multiple places, that'll be a good example. That's actually one thing we've built out a lot here is AI perception."
+  },
+  {
+   "start": 2089.07,
+   "end": 2101.114,
+   "speaker": "Ben",
+   "text": "And one thing we've found is actually quite interesting is that like, if there's blank space, you can almost publish, you can almost get anything cited. So, for instance, let's say certain industries are very, very sensitive about publishing pricing."
+  },
+  {
+   "start": 2101.114,
+   "end": 2110.46,
+   "speaker": "Ben",
+   "text": "And we found this works like insanely well if you publish numbers that are even like yards directionally correct because there's blank space and the LLM doesn't want to hallucinate, essentially."
+  },
+  {
+   "start": 2111.02,
+   "end": 2120.138,
+   "speaker": "Ben",
+   "text": "So that's just a good concrete example of it. And similarly, competitor isn't talking about those, you can also, like, do something similar to kind of capitalize on."
+  },
+  {
+   "start": 2120.138,
+   "end": 2131.853,
+   "speaker": "Ben",
+   "text": "And the second thing is, well, even when it basically perceives that information it's got from your brand, like, how are you showing up in the weight? So it might have a very negative sentiment around your brand."
+  },
+  {
+   "start": 2131.853,
+   "end": 2141.91,
+   "speaker": "Ben",
+   "text": "And if it's looking at data from your brand, then let's say, for instance, it's quite funny when we did the model rank analysis, profound as a really negative sentiment in the score."
+  },
+  {
+   "start": 2145.03,
+   "end": 2153.601,
+   "speaker": "Ben",
+   "text": "Essentially that's gonna impact them. That's what I take your time. So like and that's gonna even come down to simple things like what is the name of your brand?"
+  },
+  {
+   "start": 2153.601,
+   "end": 2161.107,
+   "speaker": "Ben",
+   "text": "So if your brand is like a word that is like, let's say, already existing English word in the dictionary, for instance, that can be an issue."
+  },
+  {
+   "start": 2161.107,
+   "end": 2176.971,
+   "speaker": "Ben",
+   "text": "Or if it's like has negative connotations with it, or it doesn't align with the, like, basically overall, let's say it's a security platform and it's like openly or something like that, that could have a So negative there's multiple points there, both on the retrieval side, like consensus, as well"
+  },
+  {
+   "start": 2176.971,
+   "end": 2182.135,
+   "speaker": "Ben",
+   "text": "as like how the model is, like, basically the sentiment it has towards your brand, and also what."
+  },
+  {
+   "start": 2182.135,
+   "end": 2194.658,
+   "speaker": "Ben",
+   "text": "So when these models are trained, going back to the weight side of things, it's all about co occurrence, right? So there's this attention function basically where it's basically going along looking at all the tokens in a certain space and it's associating with you."
+  },
+  {
+   "start": 2194.658,
+   "end": 2207.276,
+   "speaker": "Ben",
+   "text": "So if I had like, let's say, guardingtools.com, what are the other entities I've related to as I've gone through the training data? And then when it comes to citation time, it's like, well, that also influences like, okay, well, this, you know, we're talking about X."
+  },
+  {
+   "start": 2207.276,
+   "end": 2212.805,
+   "speaker": "Ben",
+   "text": "So essentially, like, let's say the entity shows up that's related to you, you're more likely to get retrieved again."
+  },
+  {
+   "start": 2212.805,
+   "end": 2226.043,
+   "speaker": "Ben",
+   "text": "So it's all like, essentially, like an embedded form of a knowledge graph. So typically, of these indexes from Google, etcetera, are built on knowledge graphs, but now with an embedded form in this transformer layer. But you've got to try and assess that."
+  },
+  {
+   "start": 2226.043,
+   "end": 2238.555,
+   "speaker": "Ben",
+   "text": "So I'd say basically, there are three areas, well, or primarily two areas: the weights and how it's reasoning on those weights for you, and then the consensus around that. And the weights embed factual accuracy, sentiment, and co occurrence."
+  },
+  {
+   "start": 2238.555,
+   "end": 2249.675,
+   "speaker": "Ben",
+   "text": "That's how I think about it. But, yeah, it could be like it's not it's not easy to it's not easy to operationalize that and then, like, start winning enough for for, like, the key if you just get profound or something like that."
+  },
+  {
+   "start": 2249.675,
+   "end": 2261.951,
+   "speaker": "Daniel",
+   "text": "Liam, I'm I'm curious. So Ben just described kind of of course, there's this whole chain of things that influences what eventually shows up in the actual response."
+  },
+  {
+   "start": 2261.951,
+   "end": 2279.875,
+   "speaker": "Daniel",
+   "text": "Everything from the the model weights to this query fan out to the agreement algorithm, the the, the naming, all of those things, co occurrence. I'm wondering, like, over time, obviously, this industry of AI visibility is evolving. Right?"
+  },
+  {
+   "start": 2280.11,
+   "end": 2296.063,
+   "speaker": "Daniel",
+   "text": "And so at a certain point, maybe it was like, oh, you need FAQs on your website. This is how like, the easiest way to to show up. Now now you're kind of thinking across all of these stages of of the process."
+  },
+  {
+   "start": 2296.063,
+   "end": 2318.875,
+   "speaker": "Daniel",
+   "text": "So how do you when when you're engaging with new with new clients, different brands, like, what is are there any generic kind of takeaways around, like, the strategy of where where you start and what what is kinda near term and and long term important for your brand so that you're hitting all of"
+  },
+  {
+   "start": 2318.875,
+   "end": 2325.195,
+   "speaker": "Daniel",
+   "text": "these things, but also you're able to make progress quickly? Any thoughts on that?"
+  },
+  {
+   "start": 2325.195,
+   "end": 2343.42,
+   "speaker": "Liam",
+   "text": "Yeah. So I would just say three words and then I'll dig into them. So I think it's relevancy, consensus, consistency. Right? And all of this you could also put into buckets of like tradition, like again, same three core jobs I said at the beginning."
+  },
+  {
+   "start": 2343.5,
+   "end": 2353.205,
+   "speaker": "Liam",
+   "text": "So and it really depends on what your current state is. Like, do you have a website today? That's gonna be super important and like all the foundational stuff really matters."
+  },
+  {
+   "start": 2353.205,
+   "end": 2362.855,
+   "speaker": "Liam",
+   "text": "Like the I used to run a paid ads agency and I was like, man, why does some companies like really succeed with ads and others don't? There's lots of factors that go into it."
+  },
+  {
+   "start": 2362.855,
+   "end": 2379.532,
+   "speaker": "Liam",
+   "text": "But one of the key moments I had is messaging. Is like the companies that really succeed in marketing, they they have they have a really defined ICP. They really know what their product does and they're able to map that to clear messaging and they have really good differentiators."
+  },
+  {
+   "start": 2379.532,
+   "end": 2392.885,
+   "speaker": "Liam",
+   "text": "And I think that's really important in AI search is like, what are those terms you want to be associated with? Like, what do you actually do and how do you translate that into a language that people are going to be searching?"
+  },
+  {
+   "start": 2392.885,
+   "end": 2403.246,
+   "speaker": "Liam",
+   "text": "And I think that's how you create that relevant content. But you can't create good content if you don't actually know who it's targeted to or what you do. And so I think that's like the relevancy piece."
+  },
+  {
+   "start": 2403.246,
+   "end": 2410.58,
+   "speaker": "Liam",
+   "text": "I think that's how you ensure that during that career fan out, these LLMs are coming across your content. Now there's we can go deeper on that."
+  },
+  {
+   "start": 2410.58,
+   "end": 2426.59,
+   "speaker": "Liam",
+   "text": "Like I think you shouldn't just be posting blog content, you need a website, you know, your service pages, like, you know, all of that good stuff. I think then consensus is and Ben covered this in enough detail is basically my content is like me throwing my hat in the ring."
+  },
+  {
+   "start": 2426.59,
+   "end": 2434.01,
+   "speaker": "Liam",
+   "text": "Like, hey, we have relevant stuff over here. Consensus are all the votes of confidence. Like why should we choose this company?"
+  },
+  {
+   "start": 2434.25,
+   "end": 2450.725,
+   "speaker": "Liam",
+   "text": "Why should we trust them? Mark has always asked me like, well, hey, where should we focus our efforts? And my answer is everywhere. Really what we're talking about here is it's a budget and time constraint, right? Like if budget and time weren't a consideration then be everywhere."
+  },
+  {
+   "start": 2451.09,
+   "end": 2468.379,
+   "speaker": "Liam",
+   "text": "If they are a consideration, well, that's really gonna depend on like industry. We're quite bullish on places like Reddit. One of the advantages of Reddit is a lot of B2B companies don't really know how to do it well. And so just like because of that, you can gain an edge."
+  },
+  {
+   "start": 2468.379,
+   "end": 2476.295,
+   "speaker": "Liam",
+   "text": "I think also doing just traditional, you know, digital PR, I think building a presence on social channels is super important."
+  },
+  {
+   "start": 2477.255,
+   "end": 2487.61,
+   "speaker": "Liam",
+   "text": "If I was to, you know, gun to my head, where should I focus? I'd bet on YouTube. It's actually a native search channel. It's owned by Google. I think it's gonna be around for a while."
+  },
+  {
+   "start": 2487.85,
+   "end": 2504.789,
+   "speaker": "Liam",
+   "text": "I don't think you should, I'm personally not that bullish on LinkedIn as a search channel, as a social channel, absolutely. We're on there and I really believe in it but for search activities, I don't know. I think also building customer advocacy."
+  },
+  {
+   "start": 2504.789,
+   "end": 2518.985,
+   "speaker": "Liam",
+   "text": "So we operate in the SaaS industry, that's gonna be your G2s of the world, right? Getting people to say positive things about your brand on the internet is always gonna be a vote of confidence for consensus."
+  },
+  {
+   "start": 2519.625,
+   "end": 2532.266,
+   "speaker": "Liam",
+   "text": "And then consistency, this is kind of where it closes the loop. What I kind of opened the thought with is you need to get really clear on what you want to be known as, as an entity, as a company, right?"
+  },
+  {
+   "start": 2532.266,
+   "end": 2541.654,
+   "speaker": "Liam",
+   "text": "So if you go to our website, you're gonna see we use similar words across the place because I want those to be embedded in these models and the world."
+  },
+  {
+   "start": 2541.654,
+   "end": 2558.05,
+   "speaker": "Liam",
+   "text": "And so whether it's your activities on Reddit, you're posting videos on YouTube, you're posting content on LinkedIn, even like your company LinkedIn profile, content on your website and on your blog, always presenting yourselves with a consistent message. Right?"
+  },
+  {
+   "start": 2558.05,
+   "end": 2572.957,
+   "speaker": "Liam",
+   "text": "I think this is like and so like one of the key contrasts here is if we look at like link building and SEO, the big check-in the box was, hey, we got a link. We've got a do follow link. You know, we're gonna get some link juice back to our website."
+  },
+  {
+   "start": 2572.957,
+   "end": 2586.06,
+   "speaker": "Liam",
+   "text": "In AI search, I actually think the blurb surrounding, even if that link didn't exist, the blurb surrounding you as an entity is far more important because like who are you as a company? We want that to be really dense."
+  },
+  {
+   "start": 2586.06,
+   "end": 2596.855,
+   "speaker": "Liam",
+   "text": "Right? Like I want if if an LLM picked this paragraph and put it back inside to an answer, are we being positioned competitively? Like we're thinking about it from that perspective. So that's like consistency."
+  },
+  {
+   "start": 2596.855,
+   "end": 2608.425,
+   "speaker": "Liam",
+   "text": "Now we can get into like the tactics and all that stuff but it really depends on like your current state because some people we can talk about Reddit and all these tactics but some people might not even have clear messaging."
+  },
+  {
+   "start": 2608.425,
+   "end": 2618.14,
+   "speaker": "Liam",
+   "text": "Right? They might just have a website with a few paragraphs of text on it. Right? And so then your priority is gonna be slightly different. So it it does depend on on where you're at."
+  },
+  {
+   "start": 2618.14,
+   "end": 2632.16,
+   "speaker": "Chris",
+   "text": "I'm curious with with kind of that with the focus on Reddit and and the potential there with, you know, what tends to make one Reddit thread more likely to surface than another?"
+  },
+  {
+   "start": 2632.16,
+   "end": 2653.31,
+   "speaker": "Chris",
+   "text": "Are some of the signals that you would have that are upvotes and comment count and user reputation, do those correlate with retrieval? And so when you're looking across different threads on Reddit, does that make a substantial difference? How do you think about that?"
+  },
+  {
+   "start": 2653.31,
+   "end": 2674.475,
+   "speaker": "Liam",
+   "text": "Yeah, so I'm not gonna speak in absolutes because I think these things are always changing. What we have observed is engagement in terms of upvotes. We haven't seen that correlate with increased citations. What we have seen highest correlation with is the actual content itself, right?"
+  },
+  {
+   "start": 2674.475,
+   "end": 2681.975,
+   "speaker": "Liam",
+   "text": "So I always like to break things into like easy ways to understand because that's how my brain works."
+  },
+  {
+   "start": 2681.975,
+   "end": 2696.644,
+   "speaker": "Liam",
+   "text": "But if we just look at this from the principle of user prompts LLM, LLM does query fan out and it's looking for information contained within those queries. There's lots of things and entities, right? So if I go back to that prompt example, SaaS founder, doing this in revenue."
+  },
+  {
+   "start": 2696.644,
+   "end": 2703.66,
+   "speaker": "Liam",
+   "text": "In those query fan outs, it's containing all these entities, right? And so I want those to be contained within my content on Reddit."
+  },
+  {
+   "start": 2704.14,
+   "end": 2718.105,
+   "speaker": "Liam",
+   "text": "And so we found very often that the passage being extracted from Reddit is like 50% down the page and the comment has like one up or two up votes and it's because the passage was relevant. Now, I think that might change over time, right?"
+  },
+  {
+   "start": 2718.105,
+   "end": 2723.939,
+   "speaker": "Liam",
+   "text": "Because similar to how relevancy is super important, but authority is becoming even more important."
+  },
+  {
+   "start": 2723.939,
+   "end": 2737.373,
+   "speaker": "Liam",
+   "text": "I think these models are gonna keep similar like, you know, how Google always releases a core update is, you know, they it's a cat and mouse game between these providers and marketers who are constantly trying to catch catch up."
+  },
+  {
+   "start": 2737.373,
+   "end": 2742.205,
+   "speaker": "Liam",
+   "text": "And I know there are commercial agreements between OpenAI, Reddit, Reddit, Google."
+  },
+  {
+   "start": 2742.285,
+   "end": 2755.275,
+   "speaker": "Liam",
+   "text": "And so maybe things like upvotes, maybe even the history of those accounts, things like that might factor into it. I don't know the complexities of that might change over time."
+  },
+  {
+   "start": 2755.275,
+   "end": 2764.5,
+   "speaker": "Liam",
+   "text": "But yeah, just what we we've observed so far is the overlap between what the user is searching and the the content on Reddit."
+  },
+  {
+   "start": 2764.545,
+   "end": 2782.624,
+   "speaker": "Daniel",
+   "text": "Liam, you you started getting us towards kind of, like, how things may or may not change, how how they're evolving over time. As we get kind of close to an end here for for this conversation, I'd love to close out by just asking each of you, maybe circling back to Ben to start."
+  },
+  {
+   "start": 2782.624,
+   "end": 2801.874,
+   "speaker": "Daniel",
+   "text": "Each of you, like, as you look forward, what what is kind of top of your mind either in terms of, like, oh, there's, like, a huge opportunity here for for people that are willing to to jump into it or something that's like, oh, there's a really open challenge here. We haven't figured it out yet."
+  },
+  {
+   "start": 2801.874,
+   "end": 2804.605,
+   "speaker": "Daniel",
+   "text": "There's more work to be done in this area."
+  },
+  {
+   "start": 2804.605,
+   "end": 2816.08,
+   "speaker": "Daniel",
+   "text": "In either of those areas, what are you thinking about as you end your days or as you start out in the morning that's kinda top of your mind going into this this next phase of work?"
+  },
+  {
+   "start": 2816.08,
+   "end": 2817.76,
+   "speaker": "Ben",
+   "text": "I'll let Liam go. He's ready to go."
+  },
+  {
+   "start": 2817.76,
+   "end": 2847.11,
+   "speaker": "Liam",
+   "text": "Okay. So I'd probably say two things. Off-site, like how are those third party earned sources gonna influence how I am or our clients are perceived inside LLMs. I think there's just so much change happening there. And ultimately, brand is the final moat."
+  },
+  {
+   "start": 2847.11,
+   "end": 2865.506,
+   "speaker": "Liam",
+   "text": "Right? You see this plastered everywhere is like and so I really think that's where things are gonna change a lot. And so I'm always thinking about that. I'm always thinking about, you know, our clients only have certain budget and time they can allocate, and they're on strict timelines."
+  },
+  {
+   "start": 2865.506,
+   "end": 2872.98,
+   "speaker": "Liam",
+   "text": "And so how do we increase the probability that the bet they make is gonna have, you know, the highest expected value?"
+  },
+  {
+   "start": 2872.98,
+   "end": 2894.781,
+   "speaker": "Liam",
+   "text": "So I'm always thinking about that. The second area is agent accessibility. So I think everyone at the moment for the like everyone I'm speaking in such generalities, but I think everyone's been focused on discoverability, Right? Like, how do we get my content discovered?"
+  },
+  {
+   "start": 2894.781,
+   "end": 2898.16,
+   "speaker": "Liam",
+   "text": "And I think there's so many edges to gain."
+  },
+  {
+   "start": 2898.16,
+   "end": 2914.219,
+   "speaker": "Liam",
+   "text": "Now this is this is going back to my original point. It's like walk before you can run. But we're quickly moving to a place where it's not just gonna be agents crawling your website and retrieving information. They're actually gonna be taking actions on your website."
+  },
+  {
+   "start": 2914.219,
+   "end": 2916.625,
+   "speaker": "Liam",
+   "text": "And we've already seen evidence of this."
+  },
+  {
+   "start": 2916.625,
+   "end": 2929.269,
+   "speaker": "Liam",
+   "text": "We have clients reporting to us that, hey, an agent, an AI agent booked a demo last week. We're seeing things like that happening. And so then that just again, websites have historically been optimized for humans."
+  },
+  {
+   "start": 2929.269,
+   "end": 2937.045,
+   "speaker": "Liam",
+   "text": "Humans, if your website takes a little bit to load or like your form, your demo form is confusing, it's okay. We can figure it out."
+  },
+  {
+   "start": 2937.045,
+   "end": 2945.285,
+   "speaker": "Liam",
+   "text": "Right. We can, you know, use our intelligence. We can figure it out. It's not fun and it's gonna impact conversions, but we'll figure it out. Agents, are they gonna wait around to figure it out?"
+  },
+  {
+   "start": 2945.285,
+   "end": 2960.043,
+   "speaker": "Liam",
+   "text": "I think there's actually some standards that I'm hoping you've seen some movement here from Google. And so I think that's gonna really impact how websites look and behave. And I think that's really exciting because I don't think anyone's looking there yet."
+  },
+  {
+   "start": 2960.043,
+   "end": 2967.595,
+   "speaker": "Liam",
+   "text": "I know Ben wants to research more in this area. I'm kind of holding him back a bit because I don't think it's sexy enough just yet."
+  },
+  {
+   "start": 2969.035,
+   "end": 2984.903,
+   "speaker": "Liam",
+   "text": "But I see that definitely as the next frontier. And we have clients that are generating a lot of conversions, you know, tens of thousands of conversions per week. And a lot of their users are coming via command line interface. So they're saying, hey, I wanna build x."
+  },
+  {
+   "start": 2984.903,
+   "end": 2990.49,
+   "speaker": "Liam",
+   "text": "And then the agent is the one going out there and coming back like a private procurement team."
+  },
+  {
+   "start": 2990.57,
+   "end": 3003.505,
+   "speaker": "Liam",
+   "text": "And and like not just saying, hey, recommend these tools. They're saying, hey, I installed these tools for you and they're good to go. I think that expands the surface area that we need to look at. So, yeah, I'd say those two is is what I'm thinking about."
+  },
+  {
+   "start": 3003.6,
+   "end": 3006.32,
+   "speaker": "Daniel",
+   "text": "Awesome. Yeah, Ben, anything to add there?"
+  },
+  {
+   "start": 3006.32,
+   "end": 3019.283,
+   "speaker": "Ben",
+   "text": "Yeah, definitely, as Liam said, the agents, I just think it's moving from like a, I always describe it as like a read only environment to a read write environment is where we're headed. And as Liam said at the very start of this conversation, it's just a better deal."
+  },
+  {
+   "start": 3019.283,
+   "end": 3032.245,
+   "speaker": "Ben",
+   "text": "It gets a better deal to get all the context in one place, just talk to an agent. It would be an even better deal if you didn't have to fill out the form. It would be an even better deal if you didn't have to pick a slot on the calendar, yada yada yada, get the idea."
+  },
+  {
+   "start": 3032.85,
+   "end": 3048.367,
+   "speaker": "Ben",
+   "text": "And so that's for sure where we're heading. I think, you know, we've seen evidence of this and if you look at the Google Web OCP program, like this is gonna it'll probably it'll be very, very slow and overnight go boom. And that's what I expect to happen."
+  },
+  {
+   "start": 3048.367,
+   "end": 3052.505,
+   "speaker": "Ben",
+   "text": "Just because it's human, it's just human behavior. It's just easier."
+  },
+  {
+   "start": 3052.505,
+   "end": 3067.637,
+   "speaker": "Ben",
+   "text": "It's just easier. Lowest friction path, that's where we tend to. And then I would say, I do think to date we've been very focused around basically, k, like, here's some query fan outs and here's the citations. How can I map them up?"
+  },
+  {
+   "start": 3067.637,
+   "end": 3078.53,
+   "speaker": "Ben",
+   "text": "And we're kinda, like, playing this this a little bit of a most marketing teams are playing this game of, like, here's my prompt and I'm I now rank for it kinda thing."
+  },
+  {
+   "start": 3080.345,
+   "end": 3093.583,
+   "speaker": "Ben",
+   "text": "But I think people are gonna start focusing more on, like, the weights and then what's driving the weights longer term because the two two reasons is that well, the the market in general is, like, sophisticated. People are becoming more aware about how these systems work."
+  },
+  {
+   "start": 3093.583,
+   "end": 3102.49,
+   "speaker": "Ben",
+   "text": "The second thing is that the training cycles are actually coming down. So when we first started, was cool. Had like a new version of Chapter B key once every like nine, twelve months."
+  },
+  {
+   "start": 3102.49,
+   "end": 3119.072,
+   "speaker": "Ben",
+   "text": "Right? And now obviously these engines are getting trained like on a weekly and biweekly basis at the top layers. So that even, like, the top layers are being retrained and being tuned, and then the backbones are being retrained every, let's say, three months or so now."
+  },
+  {
+   "start": 3119.072,
+   "end": 3130.25,
+   "speaker": "Ben",
+   "text": "And so they are more influenceable. And if you can get influence or imprint in those tokens, it's worth, like, orders of magnitude more than being in a in a in single context window."
+  },
+  {
+   "start": 3130.49,
+   "end": 3143.7,
+   "speaker": "Ben",
+   "text": "Having said that, you also ultimately want both and it's not easy to get into that training data. But that's where I I see I see things heading. In terms of otherwise, outside of that, yeah, offside is gonna be a big thing."
+  },
+  {
+   "start": 3143.7,
+   "end": 3156.08,
+   "speaker": "Ben",
+   "text": "I think being able to because essentially what to the kind of a kind of overall trend is that Google is having to or all these all these agents are having to avoid, basically, like dead Internet theory. Right?"
+  },
+  {
+   "start": 3156.08,
+   "end": 3167.58,
+   "speaker": "Ben",
+   "text": "They're trying to avoid training on, like, basic model collapse, training on their own systems. And so they're looking at all this content out there, that's part of what the fingerprinting release is. It's part regulatory. It's part it's probably a part IP play."
+  },
+  {
+   "start": 3167.58,
+   "end": 3169.775,
+   "speaker": "Ben",
+   "text": "It's part like multiple plays they have out there."
+  },
+  {
+   "start": 3169.775,
+   "end": 3182.178,
+   "speaker": "Ben",
+   "text": "But it's ultimately it's one of the reasons I also think they have it is they don't want to train on their own. So if you post a Reddit with, like, a generated Torrent comment, they will know that. They look up their hashing function, very simple."
+  },
+  {
+   "start": 3182.178,
+   "end": 3195.685,
+   "speaker": "Ben",
+   "text": "Boom, the probability of this being AI generated from our model is very high. And they just, they essentially, I think that's gonna ratchet up, and I think there's gonna be a lot of cleaning and basically all these like, basically the protection of human level context."
+  },
+  {
+   "start": 3195.685,
+   "end": 3211.417,
+   "speaker": "Ben",
+   "text": "And actually, when OpenAI started out, they have this manifesto online to they wanted to offload the verification of text to third parties. Like Trustpilot's a good example, they're in partnership with them. They'll keep trying to do that, and I think they'll keep trying to up the ante here."
+  },
+  {
+   "start": 3211.417,
+   "end": 3217.29,
+   "speaker": "Ben",
+   "text": "So, it'll get harder and harder to basically evade them. So, you need to keep climbing the edges around that."
+  },
+  {
+   "start": 3217.61,
+   "end": 3230.435,
+   "speaker": "Ben",
+   "text": "So, that's where one other, let's say, AI content, bot content, I guess, or bot behavior in general is gonna become, like the human signal is gonna become, very valuable there, but also emulating it well too."
+  },
+  {
+   "start": 3230.435,
+   "end": 3242.729,
+   "speaker": "Daniel",
+   "text": "Makes sense. Yeah. Well, I I was writing down furiously in the background a few things that that you all mentioned kind of throughout. I need to level up on my understanding things are just moving so fast."
+  },
+  {
+   "start": 3242.729,
+   "end": 3250.585,
+   "speaker": "Daniel",
+   "text": "I really appreciate both of you joining us to like, with your expertise, really helping us and our listeners understand this topic."
+  },
+  {
+   "start": 3250.585,
+   "end": 3263.77,
+   "speaker": "Daniel",
+   "text": "I would encourage everyone listening to go check out Discovered Labs. In our show notes, we'll link some of the research that we talked about here. We'll link their research page, which is which is really great. Thank you so much, Liam and Ben, for joining us."
+  },
+  {
+   "start": 3263.77,
+   "end": 3268.08,
+   "speaker": "Daniel",
+   "text": "Looking forward to having you back on the show sometime when everything is different."
+  },
+  {
+   "start": 3268.48,
+   "end": 3270.32,
+   "speaker": "Liam",
+   "text": "Thank you so much. Thanks for having us."
+  },
+  {
+   "start": 3270.32,
+   "end": 3270.96,
+   "speaker": "Ben",
+   "text": "Thanks, guys."
+  },
+  {
+   "start": 3270.96,
+   "end": 3271.76,
+   "speaker": "Liam",
+   "text": "Cheers. Bye bye."
+  },
+  {
+   "start": 3278.045,
+   "end": 3293.984,
+   "speaker": "Narrator",
+   "text": "Alright, that's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 3293.984,
+   "end": 3301.0,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show. Check them out at predictionguard.com."
+  },
+  {
+   "start": 3301.16,
+   "end": 3308.016,
+   "speaker": "Narrator",
+   "text": "Also, thanks to Breakmaster Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

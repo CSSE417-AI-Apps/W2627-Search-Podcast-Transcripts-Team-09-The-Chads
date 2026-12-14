@@ -1,345 +1,343 @@
 """Stage 3: turn each episode's VTT or audio into a transcript JSON.
 
 For every episode in data/{folder_name}/episodes.json:
-  - if transcripts/{filename}.json exists, only refresh its header from
-    episodes.json (cheap, never re-transcribes)
-  - else if raw_transcripts/{filename}.vtt exists, convert it (seconds)
-  - else if audio/{filename}.mp3 or .m4a exists, run Whisper (minutes)
+  - raw_transcripts/{filename}.vtt  -> parse the feed's VTT        (source "feed_vtt")
+  - audio/{filename}.mp3|.m4a       -> run Whisper on it            (source "whisper")
+Whisper only runs when there's no VTT. Both write the same shape to
+transcripts/{filename}.json:
+    {"filename": ..., "source": ..., "segments": [{"start", "end", "speaker", "text"}, ...]}
+Every transcript starts with header segments (episode title and description,
+speaker "Episode info", start = end = 0).
 
-Every transcript has the same shape, whichever path made it:
-    {"filename": ..., "source": "feed_vtt" or "whisper",
-     "segments": [{"start": 0.0, "end": 0.0, "speaker": ..., "text": ...}, ...]}
-It starts with header segments (title, then description) at 0:00, with
-speaker "Episode info", so a search for an episode's topic can find it even
-if nobody says the title out loud. No segment's text is over 300 characters.
+Runs in two passes: every VTT first (seconds), then Whisper (hours).
+Finished transcripts are skipped, but their header is refreshed from
+episodes.json, so a rerun picks up edited titles/descriptions with no Whisper.
+Ctrl-C finishes the current episode, then stops (press it twice to quit now).
 
-Whisper uses the GPU (CUDA) when there is one, else the CPU (much slower).
-Ctrl-C finishes the current episode, then stops; press it again to quit now.
-Everything printed also goes to data/logs/s3_transcribe_{date-time}.log.
-
-Run from the repo root (with the project's venv active):
-    python phase_0_command_line_search/s3_transcribe.py --limit 3
-    python phase_0_command_line_search/s3_transcribe.py --podcast the-impossible-state --whisper-only
+Run from the repo root (Whisper needs the project .venv):
+    python3 phase_0_command_line_search/s3_transcribe.py --vtt-only
+    .venv/bin/python phase_0_command_line_search/s3_transcribe.py --whisper-only --podcast practical-ai --limit 1
+    caffeinate -i .venv/bin/python phase_0_command_line_search/s3_transcribe.py --whisper-only --podcast practical-ai
 """
 
 import argparse
-import datetime
 import html
 import json
 import os
 import re
 import signal
 import sys
+import textwrap
 import time
 
 PODCASTS_FILE = "data/podcasts.json"
 DATA_DIR = "data"
-LOG_DIR = "data/logs"
-MAX_SEGMENT_CHARS = 300
-HEADER_SPEAKER = "Episode info"
+LOG_FILE = "data/logs/s3_transcribe.log"
 
-WHISPER_MODEL = "large-v3-turbo"
+MAX_SEGMENT_CHARS = 300   # longer VTT cues / description lines are split
+HEADER_SPEAKER = "Episode info"
 AUDIO_EXTENSIONS = (".mp3", ".m4a")
 
-whisper_model = None   # loaded on first use, so a VTT-only run never loads it
-stop_requested = False  # set by the first Ctrl-C
-log_file = None
+# Whisper settings from the Phase 0 spec.
+WHISPER_MODEL = "large-v3-turbo"
+
+# Set by the Ctrl-C handler; checked between episodes.
+stop_requested = False
 
 
 def transcribe_all(args):
-    """Make or refresh the transcript of every episode of every podcast."""
-    global log_file
-    os.makedirs(LOG_DIR, exist_ok=True)
-    stamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    log_file = open(os.path.join(LOG_DIR, f"s3_transcribe_{stamp}.log"), "a", encoding="utf-8")
+    """Run the VTT pass, then the Whisper pass, over every podcast."""
     signal.signal(signal.SIGINT, handle_ctrl_c)
-
     podcasts = load_podcasts()
     if args.podcast:
         podcasts = [p for p in podcasts if p["folder_name"] == args.podcast]
         if not podcasts:
-            log(f"No podcast with folder_name '{args.podcast}' in {PODCASTS_FILE}")
+            print(f"No podcast with folder_name '{args.podcast}' in {PODCASTS_FILE}")
             return
 
+    if not args.whisper_only:
+        for podcast in podcasts:
+            run_pass(podcast, "vtt", args)
+    if args.vtt_only:
+        return
+    whisper = None  # loaded only if some episode needs it
     for podcast in podcasts:
-        counts = transcribe_podcast(podcast, args)
-        log(f"{podcast['title']}: " + ", ".join(f"{n} {what}" for what, n in counts.items()))
         if stop_requested:
-            log("Stopped by Ctrl-C. Rerun the same command to continue where it left off.")
             break
+        whisper = run_pass(podcast, "whisper", args, whisper)
 
 
-def transcribe_podcast(podcast, args):
-    """Handle one podcast's episodes and return counts of what happened."""
+def run_pass(podcast, kind, args, whisper=None):
+    """Make transcripts of one kind ("vtt" or "whisper") for one podcast.
+
+    Returns the Whisper model (loaded on first use) so the next podcast
+    can reuse it instead of loading it again.
+    """
     folder = os.path.join(DATA_DIR, podcast["folder_name"])
-    with open(os.path.join(folder, "episodes.json"), encoding="utf-8") as f:
+    episodes_path = os.path.join(folder, "episodes.json")
+    if not os.path.exists(episodes_path):
+        print(f"Skipping {podcast['title']}: no {episodes_path} (run s1_discover.py first)")
+        return whisper
+    with open(episodes_path, encoding="utf-8") as f:
         episodes = json.load(f)
 
-    counts = {"from VTT": 0, "from Whisper": 0, "header refreshed": 0,
-              "unchanged": 0, "no VTT or audio": 0}
+    counts = {"transcribed": 0, "header refreshed": 0, "already done": 0, "failed": 0}
     for episode in episodes:
         if stop_requested:
             break
-        if args.limit is not None and counts["from VTT"] + counts["from Whisper"] >= args.limit:
+        if args.limit is not None and counts["transcribed"] >= args.limit:
             break
-        filename = episode["filename"]
-        out_path = os.path.join(folder, "transcripts", filename + ".json")
-        vtt_path = os.path.join(folder, "raw_transcripts", filename + ".vtt")
-        audio_path = find_audio(folder, filename)
+
+        source_path = find_source(folder, episode["filename"], kind)
+        if source_path is None:
+            continue
+        out_path = os.path.join(folder, "transcripts", episode["filename"] + ".json")
 
         if os.path.exists(out_path) and not args.force:
             changed = refresh_header(out_path, episode)
-            counts["header refreshed" if changed else "unchanged"] += 1
+            counts["header refreshed" if changed else "already done"] += 1
             continue
 
-        if os.path.exists(vtt_path) and not args.whisper_only:
-            body = parse_vtt(vtt_path)
-            source = "feed_vtt"
-        elif audio_path:
-            log(f"  whisper: {episode['title'][:60]}")
-            body = run_whisper(audio_path)
-            source = "whisper"
-        else:
-            counts["no VTT or audio"] += 1
-            continue
+        try:
+            started = time.time()
+            if kind == "vtt":
+                body = parse_vtt(source_path)
+                source = "feed_vtt"
+            else:
+                if whisper is None:
+                    whisper = load_whisper()
+                log(f"Whisper: {podcast['folder_name']} '{episode['title'][:60]}'")
+                body = run_whisper(whisper, source_path)
+                source = "whisper"
+            write_transcript(out_path, episode, source, body)
+            counts["transcribed"] += 1
+            if kind == "whisper":
+                minutes = (time.time() - started) / 60
+                audio_min = (episode.get("duration_seconds") or 0) / 60
+                log(f"  done in {minutes:.1f} min ({audio_min:.0f} min of audio, {len(body)} segments)")
+        except Exception as error:
+            log(f"  FAILED {episode['filename']} ({episode['title'][:60]}): {error}")
+            counts["failed"] += 1
 
-        transcript = {"filename": filename, "source": source,
-                      "segments": make_header(episode) + body}
-        write_json(out_path, transcript)
-        counts["from VTT" if source == "feed_vtt" else "from Whisper"] += 1
-        if source == "feed_vtt":
-            log(f"  feed_vtt: {episode['title'][:60]} ({len(body)} segments)")
-    return counts
+    if any(counts.values()):
+        label = "VTT" if kind == "vtt" else "Whisper"
+        print(f"{podcast['title']} [{label}]: " + ", ".join(f"{n} {what}" for what, n in counts.items()))
+    return whisper
 
 
-def find_audio(folder, filename):
-    """Path of the episode's downloaded audio, or None.
+def find_source(folder, filename, kind):
+    """Return the VTT or audio path this pass should use, or None.
 
-    Only exact names match, so a half-downloaded "{filename}.mp3.part"
-    from an interrupted s2 run is never transcribed.
+    Whisper only runs when there's no VTT for the episode.
     """
+    vtt_path = os.path.join(folder, "raw_transcripts", filename + ".vtt")
+    if kind == "vtt":
+        return vtt_path if os.path.exists(vtt_path) else None
+    if os.path.exists(vtt_path):
+        return None
     for extension in AUDIO_EXTENSIONS:
-        path = os.path.join(folder, "audio", filename + extension)
-        if os.path.exists(path):
-            return path
+        audio_path = os.path.join(folder, "audio", filename + extension)
+        if os.path.exists(audio_path):
+            return audio_path
     return None
 
 
-def run_whisper(audio_path):
-    """Transcribe one audio file with Whisper and return its segments.
+# ---------- VTT ----------
 
-    Settings from CLAUDE.md: vad_filter skips silence and music (fewer
-    made-up words), and condition_on_previous_text=False stops one mistake
-    from repeating through the rest of the episode. Whisper doesn't know
-    who is speaking, so speaker is None.
-    """
-    model = load_whisper()
-    started = time.time()
-    pieces, info = model.transcribe(audio_path, language="en", vad_filter=True,
-                                    condition_on_previous_text=False)
-    segments = []
-    for piece in pieces:  # pieces is a generator: the real work happens in this loop
-        text = piece.text.strip()
-        if text:
-            segments.extend(split_segment(piece.start, piece.end, None, text))
-    took = time.time() - started
-    log(f"    {info.duration / 60:.1f} min of audio in {took / 60:.1f} min "
-        f"({info.duration / took:.1f}x real time), {len(segments)} segments")
-    return segments
-
-
-def load_whisper():
-    """Load the Whisper model the first time it's needed, on the GPU if possible."""
-    global whisper_model
-    if whisper_model is None:
-        add_windows_cuda_dlls()
-        import ctranslate2
-        from faster_whisper import WhisperModel  # imported here: slow, and only Whisper needs it
-
-        if ctranslate2.get_cuda_device_count() > 0:
-            device, compute_type = "cuda", "float16"
-        else:
-            device, compute_type = "cpu", "int8"
-        log(f"Loading Whisper {WHISPER_MODEL} on {device} ({compute_type}). "
-            "The first time, this downloads about 1.6 GB.")
-        whisper_model = WhisperModel(WHISPER_MODEL, device=device, compute_type=compute_type)
-    return whisper_model
-
-
-def add_windows_cuda_dlls():
-    """On Windows, let CTranslate2 find cublas64_12.dll for the GPU.
-
-    The DLL comes from the nvidia-cublas-cu12 pip package (requirements.txt)
-    and sits in site-packages/nvidia/cublas/bin, where Windows doesn't look
-    by default. Does nothing on macOS or if the package isn't installed.
-    """
-    if sys.platform != "win32":
-        return
-    try:
-        import nvidia.cublas
-    except ImportError:
-        return
-    for package_dir in nvidia.cublas.__path__:
-        bin_dir = os.path.join(package_dir, "bin")
-        if os.path.isdir(bin_dir):
-            os.add_dll_directory(bin_dir)
-            os.environ["PATH"] = bin_dir + os.pathsep + os.environ["PATH"]
-
-
-def handle_ctrl_c(signum, frame):
-    """First Ctrl-C: finish the current episode, then stop. Second: quit now."""
-    global stop_requested
-    if stop_requested:
-        raise KeyboardInterrupt
-    stop_requested = True
-    log("\nCtrl-C: finishing the current episode, then stopping (Ctrl-C again to quit now).")
-
-
-def log(message):
-    """Print a message and append it to this run's log file."""
-    print(message, flush=True)
-    if log_file:
-        log_file.write(message + "\n")
-        log_file.flush()
+TIMING_LINE = re.compile(r"^\s*(\S+)\s+-->\s+(\S+)")
+VOICE_TAG = re.compile(r"<v(?:\.[^\s>]*)?\s+([^>]*)>")
 
 
 def parse_vtt(path):
-    """Read a WebVTT file and return its cues as segments.
+    """Parse a WebVTT file into segments [{start, end, speaker, text}].
 
-    A cue looks like:
-        00:01:02.560 --> 00:01:12.719
-        <v Daniel>Welcome to another episode...
-    The <v NAME> tag gives the speaker. A cue with no <v> tag keeps the
-    previous cue's speaker (in our feeds it's the same person still talking).
-    Long cues are split into pieces of at most 300 characters.
+    A cue's speaker comes from its <v NAME> tag; a cue with no tag keeps the
+    previous cue's speaker (it's almost always the same person still talking).
+    Cues longer than MAX_SEGMENT_CHARS are split into sentences.
     """
-    with open(path, encoding="utf-8-sig") as f:  # utf-8-sig drops a BOM if present
+    with open(path, encoding="utf-8-sig") as f:
         blocks = f.read().replace("\r\n", "\n").split("\n\n")
 
     segments = []
     speaker = None
     for block in blocks:
-        lines = block.strip().split("\n")
-        # The timing line is the one with "-->". Blocks without one (the
-        # WEBVTT line, NOTE and STYLE blocks) aren't cues. A cue may also
-        # have an ID line before its timing line, which this skips.
-        timing = next((i for i, line in enumerate(lines) if "-->" in line), None)
-        if timing is None:
-            continue
-        start_text, end_text = lines[timing].split("-->")
-        start = vtt_seconds(start_text)
-        end = vtt_seconds(end_text.split()[0])  # drop cue settings like "align:start"
+        lines = [line for line in block.split("\n") if line.strip()]
+        # The timing line is first, or second after an optional cue id.
+        timing_index = next((i for i, line in enumerate(lines[:2]) if TIMING_LINE.match(line)), None)
+        if timing_index is None:
+            continue  # the WEBVTT header, NOTE or STYLE blocks
+        match = TIMING_LINE.match(lines[timing_index])
+        start, end = parse_timestamp(match.group(1)), parse_timestamp(match.group(2))
 
-        text = " ".join(lines[timing + 1:])
-        voice = re.match(r"<v(?:\.[^\s>]*)?\s+([^>]+)>", text)
+        raw_text = " ".join(lines[timing_index + 1:])
+        voice = VOICE_TAG.search(raw_text)
         if voice:
             speaker = voice.group(1).strip()
-        text = html.unescape(re.sub(r"<[^>]+>", "", text))  # drop tags, decode &amp;
-        text = " ".join(text.split())
+        text = clean_cue_text(raw_text)
         if text:
-            segments.extend(split_segment(start, end, speaker, text))
+            segments.extend(split_cue(start, end, speaker, text))
     return segments
 
 
-def vtt_seconds(timestamp):
-    """'01:02:03.500' or '02:03.500' -> seconds as a float."""
+def parse_timestamp(value):
+    """Turn "HH:MM:SS.mmm" or "MM:SS.mmm" into seconds."""
     seconds = 0.0
-    for part in timestamp.strip().split(":"):
+    for part in value.split(":"):
         seconds = seconds * 60 + float(part)
-    return seconds
+    return round(seconds, 3)
 
 
-def make_header(episode):
-    """The header segments at 0:00: the episode's title, then its description."""
-    header = [segment(0, 0, HEADER_SPEAKER, f"Podcast episode title: {episode['title']}")]
-    description = episode.get("description") or ""
-    paragraphs = [line for line in description.split("\n") if line.strip()]
-    for i, paragraph in enumerate(paragraphs):
-        if i == 0:
-            paragraph = "Podcast episode description: " + paragraph
-        for piece in split_text(paragraph):
-            header.append(segment(0, 0, HEADER_SPEAKER, piece))
-    return header
+def clean_cue_text(raw_text):
+    """Drop VTT tags (<v ...>, <c>, <i>, inline timestamps) and unescape &amp; etc."""
+    text = re.sub(r"<[^>]*>", "", raw_text)
+    return " ".join(html.unescape(text).split())
 
 
-def refresh_header(path, episode):
-    """Rebuild an existing transcript's header from episodes.json.
+def split_cue(start, end, speaker, text):
+    """Split one cue into segments of at most MAX_SEGMENT_CHARS.
 
-    Lets a fixed title or description reach every transcript without
-    re-running Whisper. Returns True if the file changed.
+    Splits on sentence ends, packing whole sentences together. The cue's
+    time is shared out by each piece's share of the characters, so pieces
+    get different (estimated) start times instead of all the same one.
     """
-    with open(path, encoding="utf-8") as f:
-        transcript = json.load(f)
-    body = [s for s in transcript["segments"] if s["speaker"] != HEADER_SPEAKER]
-    segments = make_header(episode) + body
-    if segments == transcript["segments"]:
-        return False
-    transcript["segments"] = segments
-    write_json(path, transcript)
-    return True
+    if len(text) <= MAX_SEGMENT_CHARS:
+        return [{"start": start, "end": end, "speaker": speaker, "text": text}]
 
-
-def split_segment(start, end, speaker, text):
-    """Split one timed piece of speech into segments of at most 300 characters.
-
-    Used for both VTT cues and Whisper segments. We only know when the whole
-    piece starts and ends, so each part's times are estimated in proportion
-    to its length (a part with 40% of the characters gets 40% of the time).
-    """
-    pieces = split_text(text)
+    pieces = pack(re.split(r"(?<=[.!?])\s+", text), MAX_SEGMENT_CHARS)
     total_chars = sum(len(p) for p in pieces)
     segments = []
     t = start
-    for i, piece in enumerate(pieces):
-        piece_end = end if i == len(pieces) - 1 else t + (end - start) * len(piece) / total_chars
-        segments.append(segment(t, piece_end, speaker, piece))
+    for piece in pieces:
+        piece_end = t + (end - start) * len(piece) / total_chars
+        segments.append({"start": round(t, 3), "end": round(piece_end, 3),
+                         "speaker": speaker, "text": piece})
         t = piece_end
+    segments[-1]["end"] = end  # avoid rounding drift on the last piece
     return segments
 
 
-def split_text(text, max_chars=MAX_SEGMENT_CHARS):
-    """Split text into pieces of at most max_chars, at sentence ends if possible.
+def pack(sentences, limit):
+    """Join sentences into pieces of at most `limit` characters.
 
-    Sentences are packed together while they fit. A single sentence that is
-    still too long is cut at the last space before the limit.
+    A single sentence longer than the limit is wrapped at word boundaries.
     """
-    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
     pieces = []
     current = ""
     for sentence in sentences:
-        while len(sentence) > max_chars:
-            if current:
+        for part in textwrap.wrap(sentence, limit) or [""]:
+            if current and len(current) + 1 + len(part) > limit:
                 pieces.append(current)
-                current = ""
-            cut = sentence.rfind(" ", 0, max_chars)
-            if cut <= 0:
-                cut = max_chars
-            pieces.append(sentence[:cut].strip())
-            sentence = sentence[cut:].strip()
-        if current and len(current) + 1 + len(sentence) > max_chars:
-            pieces.append(current)
-            current = sentence
-        else:
-            current = f"{current} {sentence}".strip()
+                current = part
+            else:
+                current = f"{current} {part}".strip()
     if current:
         pieces.append(current)
     return pieces
 
 
-def segment(start, end, speaker, text):
-    """One transcript segment, with times rounded to milliseconds."""
-    return {"start": round(start, 3), "end": round(end, 3), "speaker": speaker, "text": text}
+# ---------- Whisper ----------
+
+def load_whisper():
+    """Load faster-whisper's large-v3-turbo for this machine.
+
+    NVIDIA GPU: cuda + float16. Otherwise CPU + int8 on every core (int8 is
+    the fastest CPU type; Macs have no GPU support in faster-whisper).
+    Uses the cached model if there is one, so no network is needed.
+    """
+    import ctranslate2
+    from faster_whisper import WhisperModel
+
+    if ctranslate2.get_cuda_device_count() > 0:
+        device, compute_type = "cuda", "float16"
+    else:
+        device, compute_type = "cpu", "int8"
+    log(f"Loading Whisper {WHISPER_MODEL} on {device} ({compute_type})")
+    options = dict(device=device, compute_type=compute_type, cpu_threads=os.cpu_count() or 0)
+    try:
+        return WhisperModel(WHISPER_MODEL, local_files_only=True, **options)
+    except Exception:
+        log("  model not cached yet, downloading it (~1.6 GB, once)")
+        return WhisperModel(WHISPER_MODEL, **options)
 
 
-def write_json(path, data):
-    """Write JSON via a .part file, renamed only when complete, with "\\n"
-    line endings on every OS (clean git diffs; transcripts are committed)."""
+def run_whisper(model, audio_path):
+    """Transcribe one audio file into segments [{start, end, speaker, text}].
+
+    Whisper doesn't tell speakers apart, so speaker is None.
+    """
+    whisper_segments, _info = model.transcribe(
+        audio_path,
+        language="en",
+        vad_filter=True,
+        condition_on_previous_text=False,
+    )
+    segments = []
+    for s in whisper_segments:  # a generator: the work happens as we loop
+        text = s.text.strip()
+        if text:
+            segments.append({"start": round(s.start, 2), "end": round(s.end, 2),
+                             "speaker": None, "text": text})
+    return segments
+
+
+# ---------- Transcript files ----------
+
+def make_header(episode):
+    """The header segments: title, then the description in lines of at most 300 characters."""
+    lines = [f"Podcast episode title: {episode['title']}"]
+    description = (episode.get("description") or "").strip()
+    if description:
+        lines += textwrap.wrap(f"Podcast episode description: {description}", MAX_SEGMENT_CHARS)
+    return [{"start": 0, "end": 0, "speaker": HEADER_SPEAKER, "text": line} for line in lines]
+
+
+def write_transcript(path, episode, source, body):
+    """Write header + body to path, via a .part file so a crash never leaves half a transcript."""
+    transcript = {
+        "filename": episode["filename"],
+        "source": source,
+        "segments": make_header(episode) + body,
+    }
     os.makedirs(os.path.dirname(path), exist_ok=True)
     part_path = path + ".part"
-    with open(part_path, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+    with open(part_path, "w", encoding="utf-8") as f:
+        json.dump(transcript, f, ensure_ascii=False, indent=1)
         f.write("\n")
     os.replace(part_path, path)
+
+
+def refresh_header(path, episode):
+    """Rebuild a finished transcript's header from episodes.json. Returns True if it changed."""
+    with open(path, encoding="utf-8") as f:
+        transcript = json.load(f)
+    segments = transcript["segments"]
+    body_start = 0
+    while body_start < len(segments) and segments[body_start]["speaker"] == HEADER_SPEAKER:
+        body_start += 1
+    new_header = make_header(episode)
+    if segments[:body_start] == new_header:
+        return False
+    write_transcript(path, episode, transcript["source"], segments[body_start:])
+    return True
+
+
+# ---------- Helpers ----------
+
+def handle_ctrl_c(signum, frame):
+    """First Ctrl-C: finish the current episode, then stop. Second: quit now."""
+    global stop_requested
+    if stop_requested:
+        sys.exit("\nStopped.")
+    stop_requested = True
+    print("\nCtrl-C: finishing the current episode, then stopping (Ctrl-C again to quit now).")
+
+
+def log(message):
+    """Print a message and append it, timestamped, to data/logs/s3_transcribe.log."""
+    print(message, flush=True)
+    os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {message}\n")
 
 
 def load_podcasts():
@@ -350,12 +348,13 @@ def load_podcasts():
 
 def parse_args():
     """Read command-line options."""
-    parser = argparse.ArgumentParser(description="Make transcript JSON from VTT or audio.")
+    parser = argparse.ArgumentParser(description="Turn VTTs and audio into transcript JSON.")
     parser.add_argument("--podcast", help="only this folder_name from podcasts.json")
-    parser.add_argument("--limit", type=int, help="stop after N new transcripts per podcast")
-    parser.add_argument("--force", action="store_true", help="remake transcripts that exist")
-    parser.add_argument("--whisper-only", action="store_true",
-                        help="only episodes that need Whisper (skip VTT conversion)")
+    parser.add_argument("--limit", type=int, help="stop after N new transcripts per podcast, per pass")
+    parser.add_argument("--force", action="store_true", help="redo transcripts that already exist")
+    kind = parser.add_mutually_exclusive_group()
+    kind.add_argument("--whisper-only", action="store_true", help="skip the VTT pass")
+    kind.add_argument("--vtt-only", action="store_true", help="skip the Whisper pass")
     return parser.parse_args()
 
 

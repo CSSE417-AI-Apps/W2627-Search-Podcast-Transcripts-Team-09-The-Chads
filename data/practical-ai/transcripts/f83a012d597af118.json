@@ -1,0 +1,1140 @@
+{
+ "filename": "f83a012d597af118",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Reimagining actuarial science with AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: In this episode, Chris sits down with Igor Nikitin, CEO and co-founder of Nice Technologies, to explore how AI and modern engineering practices are transforming the actuarial field and setting the stage for the future of actuarial modeling. We discuss the introduction of"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "programming into insurance pricing workflows, and how their Python-based calc engine, AI copilots, and DevOps-inspired workflows are enabling actuaries to collaborate more effectively across teams while accelerating innovation. Featuring: Igor Nikitin – LinkedIn Chris Benson – Website, LinkedIn,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Bluesky, GitHub, X Links: Nice Technologies Sponsors: Shopify – The commerce platform trusted by millions. From idea to checkout, Shopify gives you everything you need to launch and scale your business—no matter your level of experience. Build beautiful storefronts, market with built-in AI tools,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "and tap into the platform powering 10% of all U.S. eCommerce. Start your one-dollar trial at shopify.com/practicalai Register for upcoming webinars here!"
+  },
+  {
+   "start": 4.0,
+   "end": 19.024,
+   "speaker": "Jerod",
+   "text": "Welcome to the Practical AI podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 19.024,
+   "end": 36.27,
+   "speaker": "Jerod",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 36.27,
+   "end": 37.55,
+   "speaker": "Jerod",
+   "text": "Now, onto the show."
+  },
+  {
+   "start": 48.795,
+   "end": 62.96,
+   "speaker": "Chris",
+   "text": "Welcome to another episode of the Practical AI podcast. My name is Chris Benson, your co host. And with me today, we have Igor Nikotin, who is the CEO and co founder of NICE Technologies. Welcome to the show, Igor."
+  },
+  {
+   "start": 62.96,
+   "end": 64.16,
+   "speaker": "Igor",
+   "text": "Thank you, Chris."
+  },
+  {
+   "start": 64.16,
+   "end": 80.086,
+   "speaker": "Chris",
+   "text": "So one of the things that we love doing on the show is to get into different industries and explore how different industries are implementing and using AI in different ways. And you are an actuary, or at least the CEO of an actuarial modeling company."
+  },
+  {
+   "start": 80.086,
+   "end": 98.74,
+   "speaker": "Chris",
+   "text": "And that, we may have certain folks in the audience who are not intimately familiar with your industry, and I was wondering if we could start with, kinda tell us a little bit about what your industry is, as well as kind of how you got into it, and then kind of into why the technology around it"
+  },
+  {
+   "start": 98.74,
+   "end": 99.565,
+   "speaker": "Chris",
+   "text": "specifically?"
+  },
+  {
+   "start": 99.805,
+   "end": 118.352,
+   "speaker": "Igor",
+   "text": "Sure. So Actuary, not to be confused with ACTR, is a risk management professional. We work at insurance companies, and we are the people who figure out how much insurance costs, what are the terms of insurance, and various aspects of managing insurance companies."
+  },
+  {
+   "start": 118.352,
+   "end": 126.885,
+   "speaker": "Igor",
+   "text": "So if you go to any insurance company, people there would tell you that it is really run by actuaries in in that company."
+  },
+  {
+   "start": 126.885,
+   "end": 131.765,
+   "speaker": "Chris",
+   "text": "You're the folks with the power in it there. You're you're the ones that are actually making the wheels turn."
+  },
+  {
+   "start": 131.845,
+   "end": 140.41,
+   "speaker": "Igor",
+   "text": "Well, us and sales. Because people don't wake up in the morning thinking, Oh, you know what, today I'm gonna buy myself some life insurance."
+  },
+  {
+   "start": 141.21,
+   "end": 155.718,
+   "speaker": "Chris",
+   "text": "That's good. Given the fact that it's risk management of this, could you talk a little bit about what is involved? If your job is to wake up, you're an actuary, and you're going to work at an insurance company, what does that look like?"
+  },
+  {
+   "start": 155.718,
+   "end": 168.69,
+   "speaker": "Chris",
+   "text": "What is it that you're doing for the insurance company to do, like how do you implement risk management? What are the traditional tools, aside from some of the technologies that we're about to get into with you?"
+  },
+  {
+   "start": 168.85,
+   "end": 170.61,
+   "speaker": "Chris",
+   "text": "What does that world look like?"
+  },
+  {
+   "start": 170.85,
+   "end": 187.164,
+   "speaker": "Igor",
+   "text": "It usually looks like a lot of Excel spreadsheets. And for various items, there are more sophisticated models. So you may see proprietary software being used for certain things like projecting benefits."
+  },
+  {
+   "start": 187.164,
+   "end": 206.466,
+   "speaker": "Igor",
+   "text": "You may see some software specialized on the projecting of your investments and on your And in general, your day looks like doing a lot of financial modeling to answer questions or to satisfy various regulations or to develop new products."
+  },
+  {
+   "start": 206.466,
+   "end": 215.835,
+   "speaker": "Igor",
+   "text": "But in the end of the day, most of what actuaries do are some form of modeling or regulation research or compliance."
+  },
+  {
+   "start": 216.75,
+   "end": 221.951,
+   "speaker": "Chris",
+   "text": "Gotcha, so that is the wheels behind the scene in that industry that makes it turn."
+  },
+  {
+   "start": 221.951,
+   "end": 240.501,
+   "speaker": "Chris",
+   "text": "So I guess that when an insurance company, for instance, is going to price its products, know, the insurance that a consumer might buy, I assume that all the aspects that go into that are part of what the actuary figures out in terms of like, they can't price it without knowing all the different"
+  },
+  {
+   "start": 240.501,
+   "end": 255.04,
+   "speaker": "Chris",
+   "text": "types of risks and how those play into the model. And so I'm curious, how did you find yourself? Did you start yourself as an actuary and then go into technology? Or did you come from the other side as a technologist into the space?"
+  },
+  {
+   "start": 255.04,
+   "end": 257.12,
+   "speaker": "Chris",
+   "text": "How did you find yourself in this field?"
+  },
+  {
+   "start": 257.535,
+   "end": 273.521,
+   "speaker": "Igor",
+   "text": "It was actually quite an interesting story. So I was programming since I was the age of 13 because I told my parents that I must have computer to learn programming. That was a ruse. I just wanted to play video games like all the other cool kids."
+  },
+  {
+   "start": 273.521,
+   "end": 278.35,
+   "speaker": "Igor",
+   "text": "But I think they get the last laugh because here I am a software engineer."
+  },
+  {
+   "start": 278.83,
+   "end": 301.65,
+   "speaker": "Igor",
+   "text": "So it was a hobby of mine. Then I moved to US and I kind of lost my circle of friends who were into programming. And so thinking what I want to do, my parents were telling me, well, maybe you should be a lawyer. So I looked up, okay, to be a lawyer, what major do I need? And it was English."
+  },
+  {
+   "start": 301.89,
+   "end": 319.239,
+   "speaker": "Igor",
+   "text": "I did one semester of English. I hated it with lots of passion because somehow there is no wrong answer, but all of my answers were somehow wrong. And so I did a bit more soul searching and I decided that I want to become a high school teacher for mathematics."
+  },
+  {
+   "start": 319.239,
+   "end": 334.12,
+   "speaker": "Igor",
+   "text": "At the end of my college, I taught for one semester in American high school and I decided that I need to switch a profession. So next thing I know, I'm sitting in a coffee shop Googling what to do with a mathematics degree."
+  },
+  {
+   "start": 334.6,
+   "end": 343.205,
+   "speaker": "Igor",
+   "text": "And that's when I discovered actuaries. And I said, oh, okay. Interesting. So there are some exams to take. I took my first exam."
+  },
+  {
+   "start": 343.205,
+   "end": 351.685,
+   "speaker": "Igor",
+   "text": "It was probability. And I was like, oh, probability. I'm great at probability. So I went in. I got two out of 10 on that exam."
+  },
+  {
+   "start": 353.28,
+   "end": 363.36,
+   "speaker": "Igor",
+   "text": "That is not a good grade. And I was like, Oh, you know, that is actually challenging enough of a profession for me. I like it. So how do people pass this thing? It is absolutely brutal."
+  },
+  {
+   "start": 364.48,
+   "end": 382.18,
+   "speaker": "Igor",
+   "text": "Turns out you get a manual that is about thousand pages sick with about 2,000 practice problems. You solve through all of that and then you show up to examine, it's easy at that point. So I did that. So I applied to a bunch of entry level actuarial jobs, but that was in January."
+  },
+  {
+   "start": 382.18,
+   "end": 387.7,
+   "speaker": "Igor",
+   "text": "And some of you may remember that there was a financial crisis right at about that time"
+  },
+  {
+   "start": 387.78,
+   "end": 389.38,
+   "speaker": "Chris",
+   "text": "when some Yes. People got laid"
+  },
+  {
+   "start": 390.9,
+   "end": 408.285,
+   "speaker": "Igor",
+   "text": "So I discovered that getting a job as an actuary was very, very difficult as an entry level actuary. And then I said, Okay, what else do I know how to do programming? So I applied to a bunch of insurance companies with my resume for both actuary and programming jobs."
+  },
+  {
+   "start": 408.285,
+   "end": 420.33,
+   "speaker": "Igor",
+   "text": "And I got invited by Prudential Financial actually for an interview for a programming position. On my resume, it said, I have introduction to C plus plus as the only programming course."
+  },
+  {
+   "start": 420.73,
+   "end": 438.651,
+   "speaker": "Igor",
+   "text": "And then I also brought a portfolio of things I've done. And they said, Okay, you have done a whole lot of stuff. And so they hired me as a programmer. Pretty quickly, realized that as an actuary focusing on modeling, I can continue to do programming but get paid twice as much."
+  },
+  {
+   "start": 438.651,
+   "end": 457.925,
+   "speaker": "Igor",
+   "text": "And so I joined their actual leadership development program and rotated through a bunch of different departments, learning how insurance works, won an innovation competition along the way there with the idea of kind of future of modeling, what does it look like, and what should a firm do to prepare"
+  },
+  {
+   "start": 457.925,
+   "end": 458.505,
+   "speaker": "Igor",
+   "text": "for that?"
+  },
+  {
+   "start": 459.065,
+   "end": 461.865,
+   "speaker": "Igor",
+   "text": "So that's how I ended up being an actuary."
+  },
+  {
+   "start": 462.265,
+   "end": 470.464,
+   "speaker": "Chris",
+   "text": "Gotcha. So I'm curious, while the current age of AI had kicked off again by that time, it was really before anybody was doing it."
+  },
+  {
+   "start": 470.464,
+   "end": 486.545,
+   "speaker": "Chris",
+   "text": "So I'm kinda curious as you were looking at models of the day that you're actually working with in real life at the job, just to draw a distinction, you know, as we as we talk of modeling over this past decade plus. What were you typically working with?"
+  },
+  {
+   "start": 486.545,
+   "end": 499.32,
+   "speaker": "Chris",
+   "text": "What kinds of models, what were the algorithmic things that you cared about in your day job when you were doing that, as you moved into software development, but within that actuarial modeling context?"
+  },
+  {
+   "start": 499.56,
+   "end": 507.157,
+   "speaker": "Igor",
+   "text": "So coming from a software background, I was actually very surprised by a lot of things that I've seen."
+  },
+  {
+   "start": 507.157,
+   "end": 524.66,
+   "speaker": "Igor",
+   "text": "Because quite often models, instead of being this kind of software that is very rigorously tested and optimized, you discover that there is a lot of quality controls that is commonplace in the software industry that just doesn't exist."
+  },
+  {
+   "start": 524.66,
+   "end": 538.365,
+   "speaker": "Igor",
+   "text": "Part of it is because how do you version control an Excel workbook? And that is very challenging. But coming from background of using Git and DevOps, you're like, Well, there is a way."
+  },
+  {
+   "start": 538.365,
+   "end": 558.085,
+   "speaker": "Igor",
+   "text": "We just need to get away from Excel somehow. But that runs into a different problem of there was no programming training for actuaries. There was no required programming training for actuaries prior to 2018. In 2018, there was actually programming added to the actuarial exams."
+  },
+  {
+   "start": 558.085,
+   "end": 566.485,
+   "speaker": "Igor",
+   "text": "And since then, the profession became overall much more knowledgeable on programming and programming tools in general."
+  },
+  {
+   "start": 567.365,
+   "end": 587.64,
+   "speaker": "Igor",
+   "text": "Because the situation was kind of interesting that we all do modeling, but none of us had some sort of like very hands on modeling course that is very kind of operations based as opposed to understanding the theory behind insurance and all of the probability calculations and things."
+  },
+  {
+   "start": 587.96,
+   "end": 611.655,
+   "speaker": "Chris",
+   "text": "I'm curious, is the field in 2018 updated itself, as you said, and you started seeing programming as a requirement, how did that lead into, now that it's kind of recognized as part of the field, and over the years since 2018, not too long here, seven years, how has that affected the field itself in"
+  },
+  {
+   "start": 611.655,
+   "end": 635.27,
+   "speaker": "Chris",
+   "text": "terms of getting up to the kinds of things that you're doing at this point where you're having AI capabilities and kind of modern algorithms directly implemented for actuarial fields? What did that look like, that evolution? Because that's not a lot of time between 2018 and 2025 as we record this."
+  },
+  {
+   "start": 635.35,
+   "end": 649.306,
+   "speaker": "Igor",
+   "text": "It is actually very different. And it was actually driven not so much by technology, but by regulation. Regulations became much more sophisticated and that kind of forced everybody to use better technology."
+  },
+  {
+   "start": 649.306,
+   "end": 658.655,
+   "speaker": "Igor",
+   "text": "Because if you need to run stochastic runs with thousands of scenarios, you cannot possibly do that in Excel. It's going to run for weeks."
+  },
+  {
+   "start": 659.68,
+   "end": 679.926,
+   "speaker": "Igor",
+   "text": "And so that forced the industry to upgrade their systems and to adopt quite a few of the practices that are much more typical in software development. So seeing things like DevOps and unit tests, it became much more common nowadays. It's still not on every insurance company."
+  },
+  {
+   "start": 679.926,
+   "end": 686.625,
+   "speaker": "Igor",
+   "text": "And it really depends kind of what insurance company how insurance company operates. Right?"
+  },
+  {
+   "start": 687.15,
+   "end": 704.556,
+   "speaker": "Igor",
+   "text": "Because some of them, they focus just on sales and they kind of outsource all of the product development to other companies. And the others are much more focused on kind of the mechanics of producing the insurance and then letting other companies care about sales."
+  },
+  {
+   "start": 704.556,
+   "end": 720.38,
+   "speaker": "Igor",
+   "text": "As far as AI, there is still very little adoption of it. Chief problem is the fact that AI is not reliable in a sense that it doesn't necessarily give you the truth. And when you're complying with regulations, you do have to have the truth."
+  },
+  {
+   "start": 720.78,
+   "end": 746.101,
+   "speaker": "Igor",
+   "text": "So there is quite a lot of experiments of what is it useful for in summarizing the data. There is some experiments in model development assistance. And yeah, I would say and in providing a second opinion to the data analysis that is being done."
+  },
+  {
+   "start": 746.101,
+   "end": 757.62,
+   "speaker": "Igor",
+   "text": "So I would say those are the three areas where we see AI actually having some real world value that we observe."
+  },
+  {
+   "start": 773.65,
+   "end": 788.355,
+   "speaker": "Sponsor",
+   "text": "Well, friends, when you're building and shipping AI products at scale, there's one constant, complexity. Yes. You're wrangling models, data pipelines, deployment infrastructure, and then someone says, let's turn this into a business. Cue the chaos."
+  },
+  {
+   "start": 788.355,
+   "end": 796.775,
+   "speaker": "Sponsor",
+   "text": "That's where Shopify steps in whether you're spinning up a storefront for your AI powered app or launching a brand around the tools you built."
+  },
+  {
+   "start": 796.775,
+   "end": 806.276,
+   "speaker": "Sponsor",
+   "text": "Shopify is the commerce platform trusted by millions of businesses and 10% of all US ecommerce from names like Mattel, Gymshark to founders just like you."
+  },
+  {
+   "start": 806.276,
+   "end": 823.058,
+   "speaker": "Sponsor",
+   "text": "With literally hundreds of ready to use templates, powerful built in marketing tools, and AI that writes product descriptions for you, headlines, even polishes your product photography. Shopify doesn't just get you selling, it makes you look good doing it. And we love it."
+  },
+  {
+   "start": 823.058,
+   "end": 824.785,
+   "speaker": "Sponsor",
+   "text": "We use it here at Changelog."
+  },
+  {
+   "start": 824.785,
+   "end": 843.695,
+   "speaker": "Sponsor",
+   "text": "Check us out merch.changelog.com. That's our and it handles the heavy lifting too. Payments, inventory, returns, shipping, even global logistics. It's like having an ops team built into your stack to help you sell. So if you're ready to sell, you are ready for Shopify."
+  },
+  {
+   "start": 843.855,
+   "end": 856.7,
+   "speaker": "Sponsor",
+   "text": "Sign up now for your $1 per month trial and start selling today at shopify.com/practicalai. Again, that is shopify.com/practicalai."
+  },
+  {
+   "start": 861.34,
+   "end": 876.215,
+   "speaker": "Chris",
+   "text": "So as you got to this point in your career where where technology is changing, you know, and it's evolving, How did you get from that point into where you're at now with NICE technologies and and the capabilities that you provide?"
+  },
+  {
+   "start": 876.215,
+   "end": 883.135,
+   "speaker": "Chris",
+   "text": "What was the the remaining part of the journey into as you were kind of getting closer to the modern point?"
+  },
+  {
+   "start": 883.61,
+   "end": 904.801,
+   "speaker": "Igor",
+   "text": "It really was born out of necessity. So our platform is kind of two pieces. There's calculation engine and data, and those are kind of two major parts. The data management part was really born at 2AM as I was working on pricing reinsurance deals."
+  },
+  {
+   "start": 904.801,
+   "end": 913.415,
+   "speaker": "Igor",
+   "text": "And in that job, you deal with a lot of reruns and with a lot of tool chains that are rather manual."
+  },
+  {
+   "start": 914.31,
+   "end": 925.137,
+   "speaker": "Igor",
+   "text": "So new piece of information comes in for a meeting that you have tomorrow at 9AM. This piece of information comes in at 5PM the day before."
+  },
+  {
+   "start": 925.137,
+   "end": 945.856,
+   "speaker": "Igor",
+   "text": "And then the tool chain to incorporate this piece of information into the final quote can take four or five hours of different combinations of Excel models, Python models, different proprietary models. One reason for that is that reinsurance pricing is very bespoke."
+  },
+  {
+   "start": 945.856,
+   "end": 950.53,
+   "speaker": "Igor",
+   "text": "And so it's difficult to automate a process that is bespoke."
+  },
+  {
+   "start": 951.17,
+   "end": 965.987,
+   "speaker": "Igor",
+   "text": "And because of that, you end up actually sitting in the office until you're done incorporating this and checking this. And then you send your boss a message at like 2AM saying, hey, it's done. Can you review it by 9AM?"
+  },
+  {
+   "start": 965.987,
+   "end": 984.61,
+   "speaker": "Igor",
+   "text": "And they would actually be there knowing that they do need to review it because there's a lot of money, a lot of eyes on the quote and a lot of responsibility. So that's when I came up with the idea of, all right, how there must be some sort of engineering solution to this."
+  },
+  {
+   "start": 985.515,
+   "end": 1007.183,
+   "speaker": "Igor",
+   "text": "And the solution is really what if you make your tool chain remember the steps you took in your original pricing. Right? Because if you have that and it can recreate those steps without making mistakes that humans tend to make when they work at 2AM for the fifth night in a row."
+  },
+  {
+   "start": 1007.183,
+   "end": 1015.445,
+   "speaker": "Igor",
+   "text": "That's where that idea was born. The other part of it was I've done modeling in several different systems."
+  },
+  {
+   "start": 1015.445,
+   "end": 1030.368,
+   "speaker": "Igor",
+   "text": "And I realized that for certain products, some systems are far easier and quicker and cheaper to use than others. The challenge there is what if the cheapest system and the best system to use for a given product is an in house system?"
+  },
+  {
+   "start": 1030.368,
+   "end": 1044.845,
+   "speaker": "Igor",
+   "text": "And that's where I took where I realized that we can take a page from the video game development industry. So in video game development industry in the '90s, they had the same problems. They had a bunch of proprietary software."
+  },
+  {
+   "start": 1044.845,
+   "end": 1062.769,
+   "speaker": "Igor",
+   "text": "As complexity of games took off with compute power, you said, Oh, three d graphics are great. Your development costs also skyrocketed, but you can't sell video games more expensively because your customer refuses to pay more than $50 So how do you solve it? Well, Unreal Engine and Unity, right?"
+  },
+  {
+   "start": 1062.769,
+   "end": 1080.875,
+   "speaker": "Igor",
+   "text": "They basically provide a core functionality that everybody builds off of to build the actual video games. And that makes the process much cheaper, and hence, you can actually have games that cost $50 as opposed to $5,000 So we said, okay, can we take that similar concept and apply it to insurance?"
+  },
+  {
+   "start": 1081.65,
+   "end": 1100.806,
+   "speaker": "Igor",
+   "text": "So we would need a software that provides access to the underlying code, but at the same time, we need to make sure that it is commercially viable and well supported and industrial grade. And that's how we came up with idea for our calc engine, which is source available business model."
+  },
+  {
+   "start": 1100.806,
+   "end": 1105.695,
+   "speaker": "Igor",
+   "text": "Meaning we provide source code to our clients, but not to general public."
+  },
+  {
+   "start": 1105.935,
+   "end": 1118.518,
+   "speaker": "Chris",
+   "text": "Gotcha. So it's interesting that I I love you're kind of there's a little bit of kind of a classic entrepreneurial story there, and that you're a, kind of scratching your own itch."
+  },
+  {
+   "start": 1118.518,
+   "end": 1139.28,
+   "speaker": "Chris",
+   "text": "Like, you're recognizing my job would be easier if I were to recreate what I was doing before and have that immediately available. And then that's interesting inspiration. Would not I don't think I would have expected you to the analogy between the actuary in field and also gaming is pretty cool."
+  },
+  {
+   "start": 1139.28,
+   "end": 1155.466,
+   "speaker": "Chris",
+   "text": "So it sounds like you're building an app kind of in the same spirit as you mentioned, Unreal Engine and Unity, which are the two biggies in that industry. So in the end, could you talk a little bit about what your calc engine became and how it was received in the industry?"
+  },
+  {
+   "start": 1155.466,
+   "end": 1165.072,
+   "speaker": "Chris",
+   "text": "Like what you know, I know, a sense, Daniel, who is my cohost, who is not able to make it here today, is also the CEO of a small company that's growing very fast."
+  },
+  {
+   "start": 1165.072,
+   "end": 1175.981,
+   "speaker": "Chris",
+   "text": "And I love hearing kind of how he's gotten through the steps of how his company has developed from kind of the the challenges at the very beginning, and and he gets traction and stuff."
+  },
+  {
+   "start": 1175.981,
+   "end": 1185.705,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit about what your what your pathway has been like as you've been developing the the calc engine and the other features at NICE Industries?"
+  },
+  {
+   "start": 1185.785,
+   "end": 1188.025,
+   "speaker": "Chris",
+   "text": "What has that pathway looked like for you?"
+  },
+  {
+   "start": 1188.345,
+   "end": 1207.855,
+   "speaker": "Igor",
+   "text": "So we we always leaned on feedback. Even before we started a company, we we did went to several executives in the industry and said, would this be interesting? You know? We went to heads of pricing, heads of modeling, and said, you know, what if this thing existed? Would you care?"
+  },
+  {
+   "start": 1208.255,
+   "end": 1218.113,
+   "speaker": "Igor",
+   "text": "And the answer was we would love to see a demo. Pretty much every single person we spoke with said, we would love to see a demo. We said, okay, great."
+  },
+  {
+   "start": 1218.113,
+   "end": 1234.28,
+   "speaker": "Igor",
+   "text": "But to build a demo, we need like a year of work because this is pretty complicated thing to to build if you want a demo that looks somewhat realistic. So with that knowledge, we said, okay, well, let's let's see if anybody else believes in this."
+  },
+  {
+   "start": 1234.52,
+   "end": 1248.735,
+   "speaker": "Igor",
+   "text": "We reached out to several people that we wanted to cofound a company with, and only two of them did not join. One of them did not join because she had a baby five days before we called her. So that was understandable."
+  },
+  {
+   "start": 1248.735,
+   "end": 1251.455,
+   "speaker": "Chris",
+   "text": "That's a pretty good reason for anything, quite honestly, in the world."
+  },
+  {
+   "start": 1251.6,
+   "end": 1270.218,
+   "speaker": "Igor",
+   "text": "But the others joined, and that was a very defining moment of saying, Oh, okay, I'm not the only person who believes in this. And then we went to investors and we said, Well, would you be willing to invest in this kind of venture? And we discovered that the answer was also yes."
+  },
+  {
+   "start": 1270.218,
+   "end": 1277.585,
+   "speaker": "Igor",
+   "text": "So we said, okay, well, apparently there's quite a few people who are interested. So then we developed a demo."
+  },
+  {
+   "start": 1277.585,
+   "end": 1295.926,
+   "speaker": "Igor",
+   "text": "We showed it to the original group of people that we were working with. They said, okay, great. When is it going to be commercially available? We said, well, probably for another year or so because there's a lot of work to go from prototype to a production grade system."
+  },
+  {
+   "start": 1295.926,
+   "end": 1301.225,
+   "speaker": "Igor",
+   "text": "And then we launched publicly in this February with a production grade system."
+  },
+  {
+   "start": 1301.225,
+   "end": 1308.665,
+   "speaker": "Igor",
+   "text": "And right now we're in talks with a lot of different insurance companies in various stages of negotiations."
+  },
+  {
+   "start": 1309.21,
+   "end": 1322.999,
+   "speaker": "Chris",
+   "text": "So it sounds like right now you're kind of the hot new thing in that field. Because if you just came out a few months ago, you've got this great new thing that's gonna revolutionize the industry with a capability it didn't have before."
+  },
+  {
+   "start": 1322.999,
+   "end": 1330.04,
+   "speaker": "Chris",
+   "text": "I'm just curious, as an industry that hasn't had this kind of capability in the past, what's the reception like on that?"
+  },
+  {
+   "start": 1330.04,
+   "end": 1343.711,
+   "speaker": "Chris",
+   "text": "I see in a lot of industries that we'll talk to people who, you know, there's a bit of a struggle to shift mindset into recognizing it, and then there are other industries where people are just waiting for the leap forward and stuff."
+  },
+  {
+   "start": 1343.711,
+   "end": 1361.255,
+   "speaker": "Chris",
+   "text": "Is it, or some combination of the two, what is it like changing an industry, you know, in that way at such a fundamental level as you're trying to get traction on that and bring in for you as a as a business owner, bringing new customers on board, but kind of giving them a new way of of doing that?"
+  },
+  {
+   "start": 1361.6,
+   "end": 1380.403,
+   "speaker": "Igor",
+   "text": "It's a lot of explaining how we're different. Because on one hand, people quickly catch on that our business model is completely different from everybody else in the market. On the other hand, the most common question I get is, do I require to know Python to use your system? The answer is no."
+  },
+  {
+   "start": 1380.403,
+   "end": 1385.345,
+   "speaker": "Igor",
+   "text": "But that is like the number one question the most common question that I get."
+  },
+  {
+   "start": 1385.505,
+   "end": 1403.685,
+   "speaker": "Igor",
+   "text": "And so it is a bit of a process, especially at big companies where there are many stakeholders, a lot of different vetting processes, and a lot of coordinating between a lot of parties. So you need to have pricing on board and valuation on board and modeling on board and IT on board."
+  },
+  {
+   "start": 1403.685,
+   "end": 1418.665,
+   "speaker": "Igor",
+   "text": "And it just takes a lot of time to coordinate everything between those. Just like life insurance policies, insurance companies usually don't wake up in the morning and say, Oh, you know what? We're going to swap our modeling platform."
+  },
+  {
+   "start": 1418.825,
+   "end": 1432.53,
+   "speaker": "Igor",
+   "text": "That's a big undertaking, and it is not taken lightly. And having been in those shoes, I realize that there's a lot of work and you would only do it for very, very compelling business reasons."
+  },
+  {
+   "start": 1433.49,
+   "end": 1450.956,
+   "speaker": "Chris",
+   "text": "It sounds I I like, when if you look at like, speaking about one of your customers, that they're really it's really to to get the benefits and to leap forward, they they have their workflows, which is and as you kinda pointed out, the different components of their business, the different"
+  },
+  {
+   "start": 1450.956,
+   "end": 1467.877,
+   "speaker": "Chris",
+   "text": "departments, you will, have to all kinda get on board. It reminds me a little bit as you say that, and I don't know that this is a good analogy, so I'll it out of kinda when you put in like like an SAP implementation in a in a company, and it hits many different functions of it."
+  },
+  {
+   "start": 1467.877,
+   "end": 1486.071,
+   "speaker": "Chris",
+   "text": "It seems to have where the workflows themselves at those the at the customers will change. It sounds like different software, but within your industry, like you're, there's a bunch of plugin points where people have to buy in and workflows change so that they can get the benefits of surging forward."
+  },
+  {
+   "start": 1486.071,
+   "end": 1488.8,
+   "speaker": "Chris",
+   "text": "Is that an accurate way of representing that?"
+  },
+  {
+   "start": 1488.8,
+   "end": 1508.544,
+   "speaker": "Igor",
+   "text": "Oh, yeah, it is somewhat similar. I would agree that it does change the way people work for some people more than others. So if you look at it from a model developer perspective, you used to use proprietary software where you had a bunch of dropdowns where you could edit some formulas."
+  },
+  {
+   "start": 1508.544,
+   "end": 1516.69,
+   "speaker": "Igor",
+   "text": "Fun fact, those formulas look suspiciously similar to code. And now you use something like Visual Studio, for example."
+  },
+  {
+   "start": 1517.01,
+   "end": 1537.88,
+   "speaker": "Igor",
+   "text": "Now, looking at it from perspective of an actuary, you would say, okay, that's a big difference. Now I have to understand Python. But looking at it from kind of an actuary who also has experience in programming, I see it as, oh, I finally have Git for version control. I finally have DevOps."
+  },
+  {
+   "start": 1537.88,
+   "end": 1542.47,
+   "speaker": "Igor",
+   "text": "I finally can automatically merge code from multiple developers."
+  },
+  {
+   "start": 1543.43,
+   "end": 1554.826,
+   "speaker": "Igor",
+   "text": "I finally have amazing capabilities and breakpoints and a lot of these tools that I did not have before that allow me to understand things quicker."
+  },
+  {
+   "start": 1554.826,
+   "end": 1573.82,
+   "speaker": "Igor",
+   "text": "And in today's world, that also means that you can have an AI code assistance that can explain how things work, that can make variants of different calculations, that can create unit tests for you, and do all of those things actually quite well."
+  },
+  {
+   "start": 1574.685,
+   "end": 1578.702,
+   "speaker": "Chris",
+   "text": "So that is pretty fascinating to me in terms of the description."
+  },
+  {
+   "start": 1578.702,
+   "end": 1597.343,
+   "speaker": "Chris",
+   "text": "As you're talking about tools like Git and Visual Studio and stuff like that, and those are things that I obviously know coming at it as a developer, Could you talk a little bit about recognizing that not every actuary is a developer and everything, could you do a deep dive into kind of what your"
+  },
+  {
+   "start": 1597.343,
+   "end": 1609.834,
+   "speaker": "Chris",
+   "text": "workflow looks like? Like from the customer's perspective, what does that turn their reality into? And can you draw out some of those points about why this is better than it was before by doing that?"
+  },
+  {
+   "start": 1609.834,
+   "end": 1620.19,
+   "speaker": "Chris",
+   "text": "Because we've talked a bit about the investment in learning new stuff, the investment in getting the different departments of the insurance company working together."
+  },
+  {
+   "start": 1621.63,
+   "end": 1639.225,
+   "speaker": "Chris",
+   "text": "Take me through it, and if you could draw out some of the benefits of the technology and specifically the AI bits that you have into it, I'd love to understand what that looks like. What does a modern actuarial workflow look like for a company that's now out on the leading edge of that?"
+  },
+  {
+   "start": 1639.225,
+   "end": 1658.34,
+   "speaker": "Igor",
+   "text": "Sure, so a simple example would be, let's say you have an Excel model that does something. Right? So imagine a dozen or so tabs full of Excel formulas, and that does some sort of calculation. Right? So the number one question you would get is, well, how does it work?"
+  },
+  {
+   "start": 1658.995,
+   "end": 1677.86,
+   "speaker": "Igor",
+   "text": "If I want to understand how this works, I would spend some time digging through all of these formulas and tracing and kinda understanding how they all connect. Now in the in our platform, right, you literally just ask the AI system, hey, can you explain this how this calculation works?"
+  },
+  {
+   "start": 1677.86,
+   "end": 1685.38,
+   "speaker": "Igor",
+   "text": "Can you point me to where in the code is it? And you get an exact location in the code and the calculation. Right?"
+  },
+  {
+   "start": 1685.62,
+   "end": 1698.524,
+   "speaker": "Igor",
+   "text": "Then you say, okay. Well, I need to modify this model to support a new product. And there is maybe several pieces of that product that would need to be modified. In Excel, it's very difficult to merge models."
+  },
+  {
+   "start": 1698.524,
+   "end": 1707.83,
+   "speaker": "Igor",
+   "text": "So if you have three people working in parallel, it's very difficult to put all of their changes together and make sure that you didn't miss anything."
+  },
+  {
+   "start": 1708.71,
+   "end": 1730.379,
+   "speaker": "Igor",
+   "text": "Versus if you work in Python, you have Git. You just say, hey, can you merge this? And if your platform is well organized, meaning it's object oriented, you would have very little problems with that. And there's good chance it'll just auto merge in seconds and say, okay, there is no conflicts."
+  },
+  {
+   "start": 1730.379,
+   "end": 1743.13,
+   "speaker": "Igor",
+   "text": "So it enables development of functionalities as a team as opposed to being forced to be in a single developer because working in parallel is simply too complicated to merge."
+  },
+  {
+   "start": 1744.255,
+   "end": 1764.5,
+   "speaker": "Igor",
+   "text": "And then you say, okay, so now I have this functionality. It kinda sorta works. I wanna make sure that it's production grade, so I need to test it. In Excel, you have a limited number of tests that you would hopefully come up with. I've seen dozens usually being kind of a decent number."
+  },
+  {
+   "start": 1764.9,
+   "end": 1785.96,
+   "speaker": "Igor",
+   "text": "With the help of AI, you can create a lot more than that. And with unit test functionality in Visual Studio or DevOps, You can have literally thousands or even millions of unit tests to make sure that your software does exactly what you want and can handle all of the edge cases correctly."
+  },
+  {
+   "start": 1785.96,
+   "end": 1801.555,
+   "speaker": "Igor",
+   "text": "And then the next step would be to say, okay, well, it works in Excel, but this is glacially slow. What can I do? And at that point, you're quite often just stuck because there's simply no way of getting it faster."
+  },
+  {
+   "start": 1801.555,
+   "end": 1818.928,
+   "speaker": "Igor",
+   "text": "Now, in our world, you can ask your AI assistant, Hey, can you check my code for Well, first of all, you have the performance benchmarks and those would get triggered if you've done something that tripled the runtime all of a sudden."
+  },
+  {
+   "start": 1818.928,
+   "end": 1830.186,
+   "speaker": "Igor",
+   "text": "But second, you can ask AI assistant to say, hey, can you tell me which part of my code is slow and can you give me some ideas of how to do it quicker?"
+  },
+  {
+   "start": 1830.186,
+   "end": 1851.511,
+   "speaker": "Igor",
+   "text": "And quite often you will get, at the very least, will identify where you're doing same calculation over and over or doing other things that are suboptimal. Overall, it's just much nicer experience, which requires some knowledge of Python to be effective at it from modeling perspective."
+  },
+  {
+   "start": 1851.511,
+   "end": 1859.265,
+   "speaker": "Igor",
+   "text": "But at the same time, with AI systems, that threshold of how much Python you need to know is much lower."
+  },
+  {
+   "start": 1859.745,
+   "end": 1868.225,
+   "speaker": "Igor",
+   "text": "As well as it is just so much faster to ask AI assistant for like, Hey, can you explain something? Or can you find something in the code base?"
+  },
+  {
+   "start": 1868.74,
+   "end": 1887.722,
+   "speaker": "Chris",
+   "text": "It sounds like, just as an analogy on another topic that we brought in, common buzz phrase these days is vibe programming, vibe development, where you're working with a LLM on your code, and that it sounds like there's sort of an analogy in that the actuary is going to know some Python to use the"
+  },
+  {
+   "start": 1887.722,
+   "end": 1905.618,
+   "speaker": "Chris",
+   "text": "system, but the system helps with that. Is that is that a fair assessment to where the system itself is kind of working in that vibe coding manner of saying, I can show you the challenge in the code that you need to address or and maybe I can help you fix it and things like that."
+  },
+  {
+   "start": 1905.618,
+   "end": 1924.728,
+   "speaker": "Chris",
+   "text": "What are can you differentiate a little bit about which parts of the workflow the actuary is getting into the Python and what kinds of things are able to be done through a GUI or through an agentic approach, for instance, where you have an agent that may have taken on a task that was historically a"
+  },
+  {
+   "start": 1924.728,
+   "end": 1933.42,
+   "speaker": "Chris",
+   "text": "very manual task or anything like that. Do you have anything that you can share along those lines just in terms of how workflows evolve?"
+  },
+  {
+   "start": 1933.66,
+   "end": 1950.665,
+   "speaker": "Igor",
+   "text": "Right, so I'm mostly talking from a modeler perspective. Now, if you are a user like pricing actuary or valuation actuary, so you use models, but you don't alter their functionality. You're just putting inputs in and getting outputs out."
+  },
+  {
+   "start": 1950.665,
+   "end": 1964.37,
+   "speaker": "Igor",
+   "text": "For that, you actually don't need to know any Python at all because all of that is done through a GUI. Now, a great thing about a source available approach is that you can bring your own GUI."
+  },
+  {
+   "start": 1965.525,
+   "end": 1989.071,
+   "speaker": "Igor",
+   "text": "And in fact, you can have multiple GUIs. So instead of a single desktop application that's used by pricers and modelers and tries to do well for both of them, we say, well, why not allow use of third party tools? So a modeler can use Visual Studio or PyCharm or whichever IDE they prefer."
+  },
+  {
+   "start": 1989.071,
+   "end": 2004.605,
+   "speaker": "Igor",
+   "text": "Now the pricer can use Excel or web interface or some other media that integrates well with their particular systems and workflows. And you can swap those out or you can even build your own."
+  },
+  {
+   "start": 2005.38,
+   "end": 2016.82,
+   "speaker": "Igor",
+   "text": "So it helps a lot when your system is source available with the ideas that you can build anything you want in it, and that could include your GUIs."
+  },
+  {
+   "start": 2017.075,
+   "end": 2030.395,
+   "speaker": "Chris",
+   "text": "So it sounds like you're really focused on kind of maximizing the actuary's time and minimizing the amount of effort to get compared to what it was prior to them having this kind of capability available to them."
+  },
+  {
+   "start": 2030.395,
+   "end": 2036.897,
+   "speaker": "Chris",
+   "text": "How does that, like if you're the actuary using it, like what is the impression of how it changes jobs?"
+  },
+  {
+   "start": 2036.897,
+   "end": 2049.46,
+   "speaker": "Chris",
+   "text": "I ask that in terms of the requirements of doing the job because that's one of the first things that people are always asking is kind of how does the technology change what it means to be an actuary?"
+  },
+  {
+   "start": 2049.46,
+   "end": 2061.518,
+   "speaker": "Chris",
+   "text": "Like in as a software developer myself, that's in the AI space, people are always talking about what the quality of software development is with our with the all these cool new tools we have."
+  },
+  {
+   "start": 2061.518,
+   "end": 2069.03,
+   "speaker": "Chris",
+   "text": "And often the results there's been a lot of conversations about it, you know, depressing the software development need."
+  },
+  {
+   "start": 2069.03,
+   "end": 2085.005,
+   "speaker": "Chris",
+   "text": "But in actuality, I actually disagree. I find the tools to be very helpful, and I'm still very engaged in it. What is the actuary experiencing now, having ramped up on your process versus the process of doing it fairly manually with spreadsheets and everything before?"
+  },
+  {
+   "start": 2085.005,
+   "end": 2094.84,
+   "speaker": "Chris",
+   "text": "What's the feedback you get on that in terms of what people are how do they perceive this new way of doing it now that they're kinda fully ramped in and up to speed?"
+  },
+  {
+   "start": 2095.24,
+   "end": 2110.347,
+   "speaker": "Igor",
+   "text": "So from pricing perspective, I think this would be most vivid. So as a pricer, you basically take the request for proposal for a certain insurance contract. You figure out how to plug it into your models."
+  },
+  {
+   "start": 2110.347,
+   "end": 2119.455,
+   "speaker": "Igor",
+   "text": "And ultimately, you produce a quote that says, okay, we will do this reinsurance for this much money on these terms. Right?"
+  },
+  {
+   "start": 2120.12,
+   "end": 2135.582,
+   "speaker": "Igor",
+   "text": "If you ask a pricing actuary today, what are they doing during their day? They would say, Oh, I'm pricing. Now, if you ask them, Okay, so what exactly does that mean? Mechanically, what are you doing?"
+  },
+  {
+   "start": 2135.582,
+   "end": 2144.395,
+   "speaker": "Igor",
+   "text": "They would say, Well, about 50% to 70% of my time, I'm literally moving numbers from one model into another model."
+  },
+  {
+   "start": 2145.275,
+   "end": 2151.61,
+   "speaker": "Igor",
+   "text": "And then run the next model and then takes the outputs and plug them into the next model."
+  },
+  {
+   "start": 2151.61,
+   "end": 2167.626,
+   "speaker": "Igor",
+   "text": "The remaining time I'm spending checking the results and making sure that they make sense and that everything looks good and there is no strange things happening as far as the results that I expect versus what I actually got."
+  },
+  {
+   "start": 2167.626,
+   "end": 2185.137,
+   "speaker": "Igor",
+   "text": "And then I'd say about 10 to 15% of time is also spent on hunting down answers to various ambiguities that were presented in this contract. So you would reach out to the party requesting and saying, Hey, there is a bunch of people missing gender."
+  },
+  {
+   "start": 2185.137,
+   "end": 2190.12,
+   "speaker": "Igor",
+   "text": "Do you know what gender they are or their birthdays are in the future?"
+  },
+  {
+   "start": 2190.12,
+   "end": 2201.725,
+   "speaker": "Igor",
+   "text": "We're pretty sure that's wrong. So that's the world today. Right? Once you implement a platform like ours, what happens is you set up your pricing process once."
+  },
+  {
+   "start": 2201.725,
+   "end": 2213.04,
+   "speaker": "Igor",
+   "text": "And then from there, at any point, if you get any data updates or changes or you want to try something, you change your original inputs, you click a button."
+  },
+  {
+   "start": 2213.04,
+   "end": 2238.388,
+   "speaker": "Igor",
+   "text": "And because the system remembers the steps you took, it'll actually do the full repricing for you in about ten, fifteen minutes. So it's a good amount of time to go get a coffee. And that frees up your time to do more analytical things or to price more quotes. Management loves the second one."
+  },
+  {
+   "start": 2238.388,
+   "end": 2242.54,
+   "speaker": "Igor",
+   "text": "But as a pricer myself, I like the third option."
+  },
+  {
+   "start": 2242.7,
+   "end": 2247.66,
+   "speaker": "Igor",
+   "text": "It gives you an option to go home at 5PM as opposed to 2AM."
+  },
+  {
+   "start": 2248.055,
+   "end": 2263.261,
+   "speaker": "Chris",
+   "text": "That's a good answer, actually, a really good answer. So you've taken it this far, you've really made an impact in terms of the capabilities you're offering to the companies in your industry as you're taking on new customers and stuff."
+  },
+  {
+   "start": 2263.261,
+   "end": 2274.325,
+   "speaker": "Chris",
+   "text": "As you're looking forward in time, and and over some period, you know, not not immediately, but, know, over a year or two, maybe longer, depending on what your horizon is."
+  },
+  {
+   "start": 2274.325,
+   "end": 2286.619,
+   "speaker": "Chris",
+   "text": "How are you envisioning the industry changing, and do you have any ideas for the future that you would like to see either yourself implement or the industry at large change and develop into?"
+  },
+  {
+   "start": 2286.619,
+   "end": 2304.995,
+   "speaker": "Chris",
+   "text": "What kind of future you know, when you're when you're kind of done for the day and you're having, you know, a glass of wine or just kind of chilling and your mind's wandering a little bit, what's the future that you're excited to see that you're wanting to help build or be a part of?"
+  },
+  {
+   "start": 2305.315,
+   "end": 2323.021,
+   "speaker": "Igor",
+   "text": "Yes. So I see the future we wanna change the way actual modeling is done. Instead of current proprietary softwares that are being used, we envision a future that is built on common technologies. So particularly Python and tooling around that."
+  },
+  {
+   "start": 2323.021,
+   "end": 2332.24,
+   "speaker": "Igor",
+   "text": "And we think that that future will be much more efficient and it will make our profession even more valuable than it is today."
+  },
+  {
+   "start": 2332.745,
+   "end": 2345.166,
+   "speaker": "Igor",
+   "text": "Reason for that is if you learn a proprietary software today, you go to a different company or even a different department within the same company and they use different software."
+  },
+  {
+   "start": 2345.166,
+   "end": 2357.101,
+   "speaker": "Igor",
+   "text": "And then you have to relearn everything you learn because all the buttons are different, all the menus are different, the logic is different, and many things are different."
+  },
+  {
+   "start": 2357.101,
+   "end": 2376.045,
+   "speaker": "Igor",
+   "text": "If you build modeling on a common technology like Python and Visual Studio and DevOps, you learn it once and those skills will be just as applicable to any other company where you go. In fact, they apply beyond just modeling. You can do automation, you can do data science."
+  },
+  {
+   "start": 2376.65,
+   "end": 2387.13,
+   "speaker": "Igor",
+   "text": "And in fact, they apply even outside of actuarial professions. They're just generally more and more valuable as our society becomes much more technologically advanced."
+  },
+  {
+   "start": 2387.37,
+   "end": 2392.014,
+   "speaker": "Chris",
+   "text": "Fantastic. Well, Igor, thank you so much for coming on Practical AI today."
+  },
+  {
+   "start": 2392.014,
+   "end": 2409.899,
+   "speaker": "Chris",
+   "text": "I learned a lot and really appreciate you sharing, not only kind of teaching us a bit about the industry you're in, but telling us how NICE Technologies is starting to change the face of the industry in terms of actuaries are able to kinda level up and go home at 05:00 instead of 2AM."
+  },
+  {
+   "start": 2409.899,
+   "end": 2414.48,
+   "speaker": "Chris",
+   "text": "Definitely a big bonus there. Thank you very much for coming on the show."
+  },
+  {
+   "start": 2421.725,
+   "end": 2421.965,
+   "speaker": "Igor",
+   "text": "All"
+  },
+  {
+   "start": 2421.965,
+   "end": 2436.958,
+   "speaker": "Jerod",
+   "text": "right. That's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2436.958,
+   "end": 2441.53,
+   "speaker": "Jerod",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show."
+  },
+  {
+   "start": 2441.53,
+   "end": 2450.831,
+   "speaker": "Jerod",
+   "text": "Check them out at predictionguard.com. Also, thanks to Breakmaster Cylinder for the Beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

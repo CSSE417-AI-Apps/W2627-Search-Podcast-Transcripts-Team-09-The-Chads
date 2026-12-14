@@ -1,0 +1,1596 @@
+{
+ "filename": "d4a2b21fd73e06a0",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Abundant Intelligence at the Midwest AI Summit"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: In this special episode, we bring you highlights from three talks at the Midwest AI Summit. Heidi Porter explores how to build reliable AI-augmented workflows using the right tools, evaluations, and guardrails. Kevin Solorio shares why building AI with frontline workers,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "not just for them, is key to earning trust and driving adoption, emphasizing collaboration and continuous feedback. And Chris Shinkle and Andrew Dunlap of SEP discuss how software teams can find the right level of AI autonomy based on their goals, constraints, and verification needs, sharing lessons"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "from teams using AI to build software more effectively. Featuring: Heidi Porter – LinkedIn Kevin Solorio – LinkedIn Chris Shinkle – LinkedIn Andrew Dunlap – LinkedIn Daniel Whitenack – Website, GitHub, X Links: Moyer Group AI SEP Focused Sponsors: Hostinger: Create your website today. Go to"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "hostinger.com/practical and use practical for 10 percent off now. Resources and Events: Register for upcoming webinars here! Prior Webinars from our partner Prediction Guard Midwest AI Summit 2026 Chris’s new book The Art of Swarming will be published soon, written to be the seminal foundational"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "book for the fledgling swarming industry, defining the principles and architecture that enable autonomous agentic UxS swarms with emergent distributed embodied intelligence."
+  },
+  {
+   "start": 1.76,
+   "end": 17.59,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI Podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.59,
+   "end": 35.76,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 35.84,
+   "end": 37.44,
+   "speaker": "Narrator",
+   "text": "Now, onto the show."
+  },
+  {
+   "start": 41.44,
+   "end": 59.922,
+   "speaker": "Daniel",
+   "text": "I had the privilege of being the emcee at this year's second annual Midwest AI Summit, and it was amazing to see everyone there at the summit just engage in a really useful practical way around subjects like AI agents and decision models and AI security."
+  },
+  {
+   "start": 59.922,
+   "end": 79.713,
+   "speaker": "Daniel",
+   "text": "And I arranged with the conference organizers for us to be able to share a few snippets from speakers at the Midwest AI Summit. So today's episode is gonna be a very special one where you'll get to hear a selection of a few snippets from speakers at the Midwest AI Summit."
+  },
+  {
+   "start": 79.713,
+   "end": 95.43,
+   "speaker": "Daniel",
+   "text": "We'll have Heidi Porter, who is a principal at Moyer Group AI, and then Chris Shinkle, Andrew Dunlap, who are with SEP, and then Kevin Solorio, who is a staff software engineer at Focus. I hope you enjoy the content."
+  },
+  {
+   "start": 95.43,
+   "end": 116.445,
+   "speaker": "Daniel",
+   "text": "I know I certainly did. And, yeah, would love to see you at next year's Midwest AI Summit. We'll be sure to update our audience here when the details of that are shared from the conference organizers. So enjoy this selection of a few talks from the Midwest AI Summit. We have with us Heidi Porter."
+  },
+  {
+   "start": 116.445,
+   "end": 127.477,
+   "speaker": "Daniel",
+   "text": "She's a tech technology professional with decades of experience in networking, data analytics, machine learning, AI, and on premise cloud deployments at large companies."
+  },
+  {
+   "start": 127.477,
+   "end": 144.645,
+   "speaker": "Daniel",
+   "text": "Her company, Moyer Group AI, provides education, strategy, and consulting on AI tools and where it belongs in your tasks and workflows. And it's those workflows that she's gonna talk about how to make, durable AI augmented workflows. Help me welcome Heidi Porter."
+  },
+  {
+   "start": 146.27,
+   "end": 152.11,
+   "speaker": "Heidi",
+   "text": "Alright. Thank you. Got the clicker here. Good morning. I'm Heidi Porter."
+  },
+  {
+   "start": 152.35,
+   "end": 173.235,
+   "speaker": "Heidi",
+   "text": "Quick show of hands. Who has had an AI pilot that did not make it past the demo stage or stalled at the start of production. So there's a good amount, and congratulations to all the rest of you who just, you know, hit it on the first time. Right? So a lot of times these workflows fail because..."
+  },
+  {
+   "start": 173.235,
+   "end": 185.473,
+   "speaker": "Heidi",
+   "text": "It's not because the model was the problem. It's because the LM was asked to do too much. And Don and Jeff just gave great talks about when to say no to AI and when to say yes to AI."
+  },
+  {
+   "start": 185.473,
+   "end": 204.1,
+   "speaker": "Heidi",
+   "text": "And so sometimes people ask it to hold the data, be the system of record, it's not a database, make the decision, and check its own work. The question I want you to come away with today is to look at the task in the workflow and decide what is the right mechanism for the task."
+  },
+  {
+   "start": 204.1,
+   "end": 215.84,
+   "speaker": "Heidi",
+   "text": "Okay? And then how to evaluate right answers and how to catch it when it's wrong. So evaluation, guardrails, etcetera. But before we begin to look at workflows, we need to say a word about data."
+  },
+  {
+   "start": 215.84,
+   "end": 222.315,
+   "speaker": "Heidi",
+   "text": "So the data that goes into your workflow, I think everybody knows this a bit, but we have to talk about it."
+  },
+  {
+   "start": 222.315,
+   "end": 236.69,
+   "speaker": "Heidi",
+   "text": "It sets the ceiling on how reliable your tasks and workflows can be. And the question isn't whether your data is good, It's whether... You know, good in general. It's whether it's good enough for the task you're doing. So we check four things."
+  },
+  {
+   "start": 236.69,
+   "end": 243.81,
+   "speaker": "Heidi",
+   "text": "You know? Is it accurate complete? There's a whole list here. Is it consistent? And as Jeff talked about, maybe your agent can help with some of this."
+  },
+  {
+   "start": 244.405,
+   "end": 259.654,
+   "speaker": "Heidi",
+   "text": "But, you know, if the data is stale, it'll throw an error and just quietly give you the wrong answers. I don't know if an agent can help with that. So when there's an LLM in the loop, you need to ground it in your data at runtime, and we talk about systems of records."
+  },
+  {
+   "start": 259.654,
+   "end": 263.58,
+   "speaker": "Heidi",
+   "text": "So you're grounding your LLM in your data. You're fetching the facts."
+  },
+  {
+   "start": 263.58,
+   "end": 278.677,
+   "speaker": "Heidi",
+   "text": "You're using the query to query a database or, some kind of knowledge graph. You're letting the evidence drive the answer, and you have its cited sources so people can check if they need to. Right? Grounding is only as good as the data behind it."
+  },
+  {
+   "start": 278.677,
+   "end": 283.955,
+   "speaker": "Heidi",
+   "text": "So fix the data later first because everything downstream inherits its quality, right?"
+  },
+  {
+   "start": 284.195,
+   "end": 292.929,
+   "speaker": "Heidi",
+   "text": "So now let's get into what a working system needs behind good, clean, integrated data. So four words we'll use for the rest of the talk."
+  },
+  {
+   "start": 292.929,
+   "end": 304.424,
+   "speaker": "Heidi",
+   "text": "Mechanism, that's what we're going to call what actually performs a step, whether it's rules, classical ML, a decision model like JEV, and I'll talk about what that is, or an LLM."
+  },
+  {
+   "start": 304.424,
+   "end": 321.25,
+   "speaker": "Heidi",
+   "text": "And an LLM has a large range of, you know, directly querying, you know, using an LLM to generate, using it to call tools, using it in an agentic architecture like Jeff talked about, or using it with human review. And you pick that step per task, not per project."
+  },
+  {
+   "start": 321.97,
+   "end": 337.375,
+   "speaker": "Heidi",
+   "text": "And then there's three safeguards that surround it. Right? And so you have guardrails that are runtime controls on each output. They can catch problems, escalate it to a person, constrain answers when something... You know, and then recover when something gets through anyways."
+  },
+  {
+   "start": 337.775,
+   "end": 351.437,
+   "speaker": "Heidi",
+   "text": "And then evals are repeatable tests. Evals are really important, and they're not talked about as much as they should be because they are determined whether the answer you're getting is right, whether you get a good outcome."
+  },
+  {
+   "start": 351.437,
+   "end": 364.303,
+   "speaker": "Heidi",
+   "text": "And one of the things I want to call out is when you're looking at a workflow, don't just look at the averages because averages can hide a bad result, and you need to know how bad your bat is so you can fix it."
+  },
+  {
+   "start": 364.303,
+   "end": 378.21,
+   "speaker": "Heidi",
+   "text": "And then observability, we won't have too much time to get into today, but Jeff talked about this a bit, being able to recover and replay and catch drift before an incident. So build each step right and then safeguard everyone."
+  },
+  {
+   "start": 378.37,
+   "end": 397.778,
+   "speaker": "Heidi",
+   "text": "And what we're gonna do today is show some examples of workflows across manufacturing, agriculture, and health care that actually worked and the lessons they learned. But first, let's look at building them. So for every task, there's a lot on this slide, I know. There are really three decisions."
+  },
+  {
+   "start": 397.778,
+   "end": 408.99,
+   "speaker": "Heidi",
+   "text": "So the first one is what performs it, and we just talked about that here, and we talked about the fact that the LLM mechanism has a wide range of how you can implement it."
+  },
+  {
+   "start": 409.31,
+   "end": 421.987,
+   "speaker": "Heidi",
+   "text": "Second is how the work is coordinated. So if you know the steps, you probably just wanna use a fixed workflow with programming. Right? Or you can use an LM or decision model to chick..."
+  },
+  {
+   "start": 421.987,
+   "end": 432.54,
+   "speaker": "Heidi",
+   "text": "A branch at a decision point, or you can have an agentic architecture where the agent works and is constrained and bounded by your cost or time, etcetera."
+  },
+  {
+   "start": 432.54,
+   "end": 440.7,
+   "speaker": "Heidi",
+   "text": "And we'll show one example of that. And then there's third. This is where we start get... To get into guardrails. So what's allowed to execute?"
+  },
+  {
+   "start": 441.355,
+   "end": 456.175,
+   "speaker": "Heidi",
+   "text": "And think of it as in a dial. Right? So if it's consequential uncertain actions, a person approves it. If it's high volume with mixed confidence, let the system act above a confidence threshold and escalate the rest or vice versa."
+  },
+  {
+   "start": 456.175,
+   "end": 464.23,
+   "speaker": "Heidi",
+   "text": "Time sensitive work, act now and give a person a window to veto or undo it, and automate outright only what is cheap to undo."
+  },
+  {
+   "start": 464.23,
+   "end": 478.465,
+   "speaker": "Heidi",
+   "text": "So, you know, using like an agentic architecture. And whatever you pick first for these different questions, test it. Treat it as a hypothesis. And on the output of each of these tasks, you need to think about the guardrails. Right?"
+  },
+  {
+   "start": 478.465,
+   "end": 495.604,
+   "speaker": "Heidi",
+   "text": "That's what we've said was very important. To make sure that you get the outcomes you're looking for, you need guardrails around every mechanism. They raise the odds of a good result, and you won't get a perfect one, so you need to measure quality against your own baselines. Okay?"
+  },
+  {
+   "start": 495.604,
+   "end": 504.265,
+   "speaker": "Heidi",
+   "text": "And the first thing to really realize, and it's been talked about a bit, is that a rule written in a prompt is not deterministically enforced."
+  },
+  {
+   "start": 504.825,
+   "end": 520.495,
+   "speaker": "Heidi",
+   "text": "A guardrail is actual machinery, a gate, a check, a human, a limit in code. And on this slide, you can see that the guardrails scale with the mechanism. And I want to call out a couple of these. One is, you know, you think, well, programming, we don't need guardrails."
+  },
+  {
+   "start": 520.495,
+   "end": 529.265,
+   "speaker": "Heidi",
+   "text": "You should do, traditional programming has always needed guardrails, you know, not to push a bug into the code, you know, to have some change control."
+  },
+  {
+   "start": 529.905,
+   "end": 547.437,
+   "speaker": "Heidi",
+   "text": "And then another one is we we think, well, you know, if we have a human review the LLMs, and Jeff talked about this, how there'll be thousands of things to review, the human can get tired. Right? They can just have rubber stamping fatigue, and, you know, that's not a good guardrail."
+  },
+  {
+   "start": 547.437,
+   "end": 556.915,
+   "speaker": "Heidi",
+   "text": "So you have to be really careful about these kind of things, and we've list some, you know, possible mitigations, etcetera. And then the column I want..."
+  },
+  {
+   "start": 556.915,
+   "end": 568.931,
+   "speaker": "Heidi",
+   "text": "Really wanna call out is recover because something will get through eventually, and recover is how you contain it and get back to a safe state. Roll back, retract the output, undo the write, etcetera."
+  },
+  {
+   "start": 568.931,
+   "end": 583.17,
+   "speaker": "Heidi",
+   "text": "And so you should make actions reversible where you can and where you can't require approval before they run and be careful of that human fatigue. And then I've all sit over all of this. Like I said, this often isn't talked about enough."
+  },
+  {
+   "start": 583.385,
+   "end": 601.901,
+   "speaker": "Heidi",
+   "text": "They tell you whether it's working, and they gate everything towards more autonomy. So if the valves aren't working, you don't want to promote to production because you will soon not have a working system. So I'm gonna show you some examples in real deployments that are kind of fun."
+  },
+  {
+   "start": 601.901,
+   "end": 606.35,
+   "speaker": "Heidi",
+   "text": "So this is a published peer reviewed study. So it's not a company..."
+  },
+  {
+   "start": 606.35,
+   "end": 617.509,
+   "speaker": "Heidi",
+   "text": "You know, it's not from a company. It's not marketed. It's a peer reviewed study of a rubber hose production line. And so a camera watches the line, and a modified you only look once vision model finds the defects."
+  },
+  {
+   "start": 617.509,
+   "end": 623.715,
+   "speaker": "Heidi",
+   "text": "And if you take a look at what they're looking at, you can appreciate the difficulty of this task, especially at speed."
+  },
+  {
+   "start": 624.195,
+   "end": 644.825,
+   "speaker": "Heidi",
+   "text": "So it detects the defects, and there's no LLM in this. And then a detected defect triggers the diagnosis. The system then retrieves evidence from a knowledge graph, and it searches relevant SOPs and maintenance history. The LLM then just gets the evidence and from the systems of record. Right?"
+  },
+  {
+   "start": 644.985,
+   "end": 662.057,
+   "speaker": "Heidi",
+   "text": "Not the whole knowledge base, and it drafts a candidate explanation and corrective actions. But here's the thing. Now we have this additional guardrails, right, where they use rule based checks, traditional programming, to check whether the draft stayed within the evidence that it pulled."
+  },
+  {
+   "start": 662.057,
+   "end": 668.91,
+   "speaker": "Heidi",
+   "text": "So it's checking the LLM. And if it looks thin, if the evidence doesn't have enough support, it sends it to a human."
+  },
+  {
+   "start": 668.91,
+   "end": 684.985,
+   "speaker": "Heidi",
+   "text": "So there's two different guardrails on this. The other thing is about this example is that operators can accept, override, and comment on any of these, not just the ones that are escalated. So they have that control. So what did we learn? You know, notice what they didn't do."
+  },
+  {
+   "start": 685.13,
+   "end": 698.616,
+   "speaker": "Heidi",
+   "text": "They didn't ask the LM to look at the hose and figure everything out. The LM explains, and there's additional checks and guardrails. And the results on this are good, but they're not perfect. So, you know, grounding still needs checking."
+  },
+  {
+   "start": 698.616,
+   "end": 705.445,
+   "speaker": "Heidi",
+   "text": "And what they did as far as observability was they monitored this for fifty two weeks to make sure it was working right."
+  },
+  {
+   "start": 705.845,
+   "end": 720.038,
+   "speaker": "Heidi",
+   "text": "So let's look at an ag example, and I like this one a lot. So I think this... Actually, I'm I'm gonna add this little note that I think this use case could be useful across a wide variety. So think about it for some of your situations."
+  },
+  {
+   "start": 720.038,
+   "end": 727.95,
+   "speaker": "Heidi",
+   "text": "So this is a seed company called Syngenta that has a big seed catalog, and sometimes farmers select the wrong seed for their field."
+  },
+  {
+   "start": 728.415,
+   "end": 744.281,
+   "speaker": "Heidi",
+   "text": "So the salespeople or the grower bring this solution, Cropwise AI, on-site, and they do on-site seed selection based on local conditions. So the person asks the question in plain language, and then LLM interprets it. Good use of LLM."
+  },
+  {
+   "start": 744.281,
+   "end": 762.395,
+   "speaker": "Heidi",
+   "text": "Before anything else, the user is authorized by the identity service in AWS, an application code not in the LLM. Then the Bedrock agent routes the request to knowledge bases, APIs, Python actions, data agents, and it pulls weather, soil, product, and agronomic data."
+  },
+  {
+   "start": 762.875,
+   "end": 777.193,
+   "speaker": "Heidi",
+   "text": "And when the question needs a prediction, Sedenta's existing seed and agronomy models produce it. The LLM does not do agronomy. Okay? Its second job is explain the result in plain language, and the rep or grower makes the decision."
+  },
+  {
+   "start": 777.193,
+   "end": 784.755,
+   "speaker": "Heidi",
+   "text": "So this agent, you know, is pulling from systems of record, getting the agents it needs, and is sending out the sub agent."
+  },
+  {
+   "start": 784.755,
+   "end": 801.611,
+   "speaker": "Heidi",
+   "text": "We'll see a diagram in a second. So if you look at this, you can see blue is where the LM or agent works, gray is rules and or ML, and yellow are the guardrails. So in this case, the LM is the interface, the router, and the explainer, not the agronomist."
+  },
+  {
+   "start": 801.611,
+   "end": 820.325,
+   "speaker": "Heidi",
+   "text": "And this is not as nice a picture as Jeff had of of the knowledge system, but you can see that, you know, there's several knowledge bases, lots of documents is pulled in. And the reason I wanted to show this kind of diagram here is because of one of the big lessons learned in this."
+  },
+  {
+   "start": 820.325,
+   "end": 838.853,
+   "speaker": "Heidi",
+   "text": "We talked about the first two already here, but the third is that the way they did not... Design that system, it doesn't just survive a model change, you know, swapping out a model. You can also swap out the knowledge bases or some of the other data sources. And so that makes that really..."
+  },
+  {
+   "start": 838.853,
+   "end": 857.318,
+   "speaker": "Heidi",
+   "text": "You know, you have to reevaluate afterwards, and, you know, if you look at the evaluation note here, they had a 100 question and answer pairs from actual sales rep, scored it by human reviewers, used an LMS judge, So they really, you know, did all these abells to make sure the workflow was"
+  },
+  {
+   "start": 857.318,
+   "end": 863.94,
+   "speaker": "Heidi",
+   "text": "successful, but it is a useful thing to know that you can swap out these different pieces pretty easily."
+  },
+  {
+   "start": 864.1,
+   "end": 875.56,
+   "speaker": "Heidi",
+   "text": "So that's our takeaway here is design so the model and knowledge bases are the easiest part of the system to replace. Now the next one I also really love is from health care. It's..."
+  },
+  {
+   "start": 875.56,
+   "end": 886.138,
+   "speaker": "Heidi",
+   "text": "Stanford Health Care built a tool called Surgical Co Management Navigator, and it screens next day elective surgeries to see which patients need surgical co management."
+  },
+  {
+   "start": 886.138,
+   "end": 895.96,
+   "speaker": "Heidi",
+   "text": "So surgical co management, I had to look it up, is when clinicians share the practice of patient care responsibilities during pre op, inter op, and post op."
+  },
+  {
+   "start": 896.695,
+   "end": 915.226,
+   "speaker": "Heidi",
+   "text": "And before launch, routine human triage missed half of eligible patients. And so, you know, if I'm having surgery and I'm eligible for co management, think everyone in here would want that oversight there. So this system is really a big deal for them, for the patients especially."
+  },
+  {
+   "start": 915.226,
+   "end": 933.095,
+   "speaker": "Heidi",
+   "text": "So the new system pulls the pre op anesthesia notes and the medication list from the electronic health record, and the criteria it uses are a rubric that the institution owns, written from their own literature, their own faculty expertise, and fixed in the prompt. Okay?"
+  },
+  {
+   "start": 933.175,
+   "end": 947.014,
+   "speaker": "Heidi",
+   "text": "And we talked about how the prompt is, you know, readable, not enforcement. But in this case, the ELMs' only job is to apply the rubric and say yes, maybe, or no. So can't hallucinate anything. Yes, maybe, or no, that's the answers."
+  },
+  {
+   "start": 947.014,
+   "end": 957.035,
+   "speaker": "Heidi",
+   "text": "Again, just like rubber hose, every case shows up in the EHR list, flagged or not, and the physician can, you know, look at all of them and confirm decline or override."
+  },
+  {
+   "start": 957.355,
+   "end": 970.565,
+   "speaker": "Heidi",
+   "text": "The clinician keeps the decision here. So before launch, the other thing they did was they benchmarked five different LMs against consensus chart review and picked o three minutei because it performed competitively at a lower cost."
+  },
+  {
+   "start": 970.565,
+   "end": 984.462,
+   "speaker": "Heidi",
+   "text": "The model is again the replaceable part, not the center of the system. And what's really interesting about this case that I like is in the analysis of false negative cases, this is a small sample, but there were a minimal amount of LLM errors."
+  },
+  {
+   "start": 984.462,
+   "end": 992.125,
+   "speaker": "Heidi",
+   "text": "What happened is they found a lot of other errors in their process, and then they were able to work to fix some of those other errors."
+  },
+  {
+   "start": 993.405,
+   "end": 1007.63,
+   "speaker": "Heidi",
+   "text": "And, of course, look at the LLM errors as well. So three lessons from Stanford, and it's all about who owns the protocol. So the institution owns the criteria. They compared candidate models. And then third, they checked..."
+  },
+  {
+   "start": 1007.63,
+   "end": 1024.027,
+   "speaker": "Heidi",
+   "text": "This is the one I want to call out is they checked why it disagreed. Right? And so what they typically did was overflag, you know, be more false positives. And when they looked at the nose, the physicians agreed 97% of the time."
+  },
+  {
+   "start": 1024.027,
+   "end": 1033.16,
+   "speaker": "Heidi",
+   "text": "So it overflags by design, and physicians declined about four in 10 flagged patients basically saying it wasn't complex enough."
+  },
+  {
+   "start": 1033.48,
+   "end": 1049.753,
+   "speaker": "Heidi",
+   "text": "So these are three running workflows and an overview of using the LM for the right task or the orchestration piece. And so, you know, back to these four words we were talking about, the four parts we started with, we can map these to something you just saw in these examples. Right?"
+  },
+  {
+   "start": 1049.753,
+   "end": 1053.215,
+   "speaker": "Heidi",
+   "text": "So does each step use a simple... Simplest thing that works?"
+  },
+  {
+   "start": 1053.215,
+   "end": 1072.425,
+   "speaker": "Heidi",
+   "text": "Syngenta used the agronomy models, guardrails, the hose line escalated when evidence was weak. The system withholds the answer and escalates. And then third, the evals. You know, we just talked about Stanford benchmarked five models. Syngenta tested against a 100 real questions."
+  },
+  {
+   "start": 1072.825,
+   "end": 1087.93,
+   "speaker": "Heidi",
+   "text": "And fourth, observability. We talked about the rubber hose line. They observed it for fifty two weeks. So if you can answer yes to all four of these questions, you have a system that most likely keeps working after the demo. Thank you very much."
+  },
+  {
+   "start": 1088.09,
+   "end": 1098.635,
+   "speaker": "Daniel",
+   "text": "Some... Thank you so much, Heidi. That was that was great. I love I love how you digged in or dug into each of those those workflows. Super practical."
+  },
+  {
+   "start": 1100.395,
+   "end": 1124.245,
+   "speaker": "Sponsor",
+   "text": "Whether you're an early stage startup or a Fortune 500, it's critical that you have an amazing website that looks handcrafted, but where you ship that website, updates to that website, landing pages, etcetera, in minutes, not days, to keep up with SEO and AEO and to make sure that your content is"
+  },
+  {
+   "start": 1124.245,
+   "end": 1142.715,
+   "speaker": "Sponsor",
+   "text": "fresh. Framer is the AI website builder that helps creators, teams, and businesses ship production ready sites faster than ever while getting every detail right. Prompt, inspect, edit, and publish in one place at a whole new pace."
+  },
+  {
+   "start": 1142.715,
+   "end": 1161.345,
+   "speaker": "Sponsor",
+   "text": "Learn how you can get more out of your site from a Framer specialist or get started building for free today at framer.com/practicalai for 30% off a Framer Pro annual plan. That's framer.com/practicalai. Rules and restrictions apply."
+  },
+  {
+   "start": 1163.665,
+   "end": 1178.95,
+   "speaker": "Daniel",
+   "text": "I'm really excited for our next speaker here, Kevin Solorio. He's a staff software engineer at Focus. They're one of our our sponsors out here. I got to meet Kevin, yeah, probably a couple years ago."
+  },
+  {
+   "start": 1180.23,
+   "end": 1191.219,
+   "speaker": "Daniel",
+   "text": "He was he was here last year at the Midwest AI Summit. Their team at Focus is an amazing just set of AI engineers that, they build agents all day, every day."
+  },
+  {
+   "start": 1191.219,
+   "end": 1210.256,
+   "speaker": "Daniel",
+   "text": "They engage with a variety of types of companies and actually get agents into production, evaluate those agents as we as we learned about this morning. Kevin is a self taught engineer and AI consultant, again, building custom agents, mainly using the the Langchains stack."
+  },
+  {
+   "start": 1210.256,
+   "end": 1219.705,
+   "speaker": "Daniel",
+   "text": "Today, he's gonna be sharing with us how to build AI with workers, not for them, which is part of that earning trust on the front line."
+  },
+  {
+   "start": 1219.705,
+   "end": 1223.51,
+   "speaker": "Daniel",
+   "text": "So please join me in welcoming Kevin. My name is"
+  },
+  {
+   "start": 1223.51,
+   "end": 1242.23,
+   "speaker": "Kevin",
+   "text": "Kevin Solorio. Most of this talk I am going to be speaking from is coming from one of my most recent clients at Focus. Started a new engagement, and the CEO immediately told us adoption is key. No matter what we build, adoption has to be the number one thing that happens."
+  },
+  {
+   "start": 1242.23,
+   "end": 1250.695,
+   "speaker": "Kevin",
+   "text": "And we're building an app for some blue collar workers, which he upfront said are notoriously slow to adopt new technology."
+  },
+  {
+   "start": 1250.97,
+   "end": 1265.13,
+   "speaker": "Kevin",
+   "text": "They don't trust it. They don't like it. They don't see it. They don't want it. So in order to accomplish that, we wanted to take a few minutes and say, okay, we need to get this group of users to use a tool that they may or may not want to use."
+  },
+  {
+   "start": 1265.795,
+   "end": 1285.19,
+   "speaker": "Kevin",
+   "text": "So let's dive in to discover why some of these tools may have failed in the past. And so surprisingly, some of the first things that come up is it doesn't work. So when you talk to someone and they start using a tool and it doesn't meet their needs, they don't like it. They don't use it."
+  },
+  {
+   "start": 1285.19,
+   "end": 1287.48,
+   "speaker": "Kevin",
+   "text": "But it doesn't work is very vague."
+  },
+  {
+   "start": 1287.48,
+   "end": 1303.781,
+   "speaker": "Kevin",
+   "text": "So diving into that with them, you start uncovering, well, it's slow, it crashes, it might not meet their needs. It might do the thing that it's supposed to do, but that doesn't mean it's doing the thing that they need it to. So sometimes there's just a just lack of connectivity there."
+  },
+  {
+   "start": 1303.781,
+   "end": 1317.86,
+   "speaker": "Kevin",
+   "text": "The other thing that might happen is that the tool's not really helping them. Sometimes technology is adopted from several layers up in the management stream, and it's there to solve a different problem or to track a thing that they have going on."
+  },
+  {
+   "start": 1318.185,
+   "end": 1335.192,
+   "speaker": "Kevin",
+   "text": "And it has nothing to do with their day to day job. And if anything, it just adds more work for them to actually go into the system and update it with all the information they have to. The other thing is cumbersome. So if the tool is cumbersome to use, they're not going to, they don't want to."
+  },
+  {
+   "start": 1335.192,
+   "end": 1347.745,
+   "speaker": "Kevin",
+   "text": "If they have to go into three or four different systems and extract information, and then come back to this system and put it in there, and then do that whole process, it's just not gonna be something that catches on."
+  },
+  {
+   "start": 1347.745,
+   "end": 1365.609,
+   "speaker": "Kevin",
+   "text": "And so that's one of the other things that happens with tools, specifically when they are built for someone. So all of these things are symptoms when you have tools that are being built on behalf of someone else. So it didn't work means typically we didn't research the requirements enough."
+  },
+  {
+   "start": 1365.609,
+   "end": 1372.2,
+   "speaker": "Kevin",
+   "text": "We didn't dive into the use cases. We didn't understand exactly what we needed to build in the first place."
+  },
+  {
+   "start": 1373.555,
+   "end": 1375.028,
+   "speaker": "Kevin",
+   "text": "It was not built for them."
+  },
+  {
+   "start": 1375.028,
+   "end": 1391.798,
+   "speaker": "Kevin",
+   "text": "If it's for someone else's, what is it, KPIs, OKRs, any of those other metrics, like if it's not really there for them, it's just in their way, they'll use it because they have to, but they might do it like at the end of the day, oh, I'll just go log everything at the end of the day, which means"
+  },
+  {
+   "start": 1391.798,
+   "end": 1403.695,
+   "speaker": "Kevin",
+   "text": "they've forgotten half of what's important to log. So it's not getting into your system anyway. And then the last one is the cumbersome. It's likely because it was designed by someone that wasn't doing the job."
+  },
+  {
+   "start": 1403.695,
+   "end": 1421.189,
+   "speaker": "Kevin",
+   "text": "They didn't understand how much of a pain it would be to go to four different systems and then go into yet another one. So if we stop building for someone, and then we actually start, I'll start going back to that a little bit more. The big thing with building for is it's always through a proxy."
+  },
+  {
+   "start": 1421.189,
+   "end": 1428.28,
+   "speaker": "Kevin",
+   "text": "Most of the time, when you have a user that you're working with, like a product owner, they're interpreting the results."
+  },
+  {
+   "start": 1428.28,
+   "end": 1440.455,
+   "speaker": "Kevin",
+   "text": "They're having conversations with users, but they're adding their interpretation of it, which may oversimplify things, it may take things out, it may miss very important use cases that they just gloss over."
+  },
+  {
+   "start": 1442.055,
+   "end": 1456.689,
+   "speaker": "Kevin",
+   "text": "It's also, again, going back to when you build for someone, you're kind of sending a signal of, I know what's best for you. This is how this work should be done, which if you're anything like my partner, she does not like it if I say, Hey, do this thing. But if I ask her nicely, no problem."
+  },
+  {
+   "start": 1456.689,
+   "end": 1466.345,
+   "speaker": "Kevin",
+   "text": "So it's one of those situations where you come in and you say, do this thing, and this is how you're gonna do it. You're kinda coming back at saying, I know how to do your job better than you."
+  },
+  {
+   "start": 1466.345,
+   "end": 1476.018,
+   "speaker": "Kevin",
+   "text": "So it just sends a weird signal with that. And then also this tends to codify the standard operating procedures that might just be like those in theory types of cases."
+  },
+  {
+   "start": 1476.018,
+   "end": 1491.135,
+   "speaker": "Kevin",
+   "text": "So in theory, all of our requests fall into one of these nice little buckets and you never go outside of that, which is rarely what happens. Contrasting that with building with someone. So when you start building with someone, you're going to start with a goal."
+  },
+  {
+   "start": 1491.135,
+   "end": 1506.823,
+   "speaker": "Kevin",
+   "text": "Instead of saying exactly what you're gonna do, you're gonna start by addressing what problem it is that you're really trying to solve. And by having them in the room and starting to share information across both the silos, you start to build respect and trust with each other."
+  },
+  {
+   "start": 1506.823,
+   "end": 1523.135,
+   "speaker": "Kevin",
+   "text": "So I know that they know their job well. In this particular case, we were dealing with field technicians that were repairing equipment from meat grinders to ATMs. Like literally the same person being dispatched to fix your meat grinder might be the same person dispatched to fix your ATM."
+  },
+  {
+   "start": 1523.295,
+   "end": 1536.68,
+   "speaker": "Kevin",
+   "text": "So they have a wide breadth of knowledge. That is stuff I do not have. And when I build a system, using an AI agent that's gonna generate something, it will generate for sure. It will give me an answer. Is it right or not?"
+  },
+  {
+   "start": 1536.68,
+   "end": 1555.137,
+   "speaker": "Kevin",
+   "text": "I have no idea. So I really need to lean on them to help correct me where I'm wrong. And this is where those in practice things come in. Now, when building with people in the day of web apps and pre AI, so like three years ago, this would largely take the form of looking at paper prototypes."
+  },
+  {
+   "start": 1555.137,
+   "end": 1557.16,
+   "speaker": "Kevin",
+   "text": "You'd get in the room with them."
+  },
+  {
+   "start": 1557.16,
+   "end": 1572.662,
+   "speaker": "Kevin",
+   "text": "You might do some drawings on a whiteboard or some big markers and just start drawing things out. What we're really trying to define here is what information needs to be surfaced, at what time, at what fidelity. Are we getting the right information to them? Are we giving them escape patches?"
+  },
+  {
+   "start": 1572.662,
+   "end": 1577.175,
+   "speaker": "Kevin",
+   "text": "Is there a way for them to drill down into details that might not be there right now?"
+  },
+  {
+   "start": 1579.575,
+   "end": 1596.219,
+   "speaker": "Kevin",
+   "text": "Now, when you start going into agents, it's less about layout because a lot of us, if you've seen anything, it's a lot of chat boxes. So there's not a lot of layout to discuss. You're gonna work with an agent. So how do you make sure that it's doing the right thing?"
+  },
+  {
+   "start": 1596.219,
+   "end": 1599.535,
+   "speaker": "Kevin",
+   "text": "And with the agent, your goal is the right behaviors."
+  },
+  {
+   "start": 1599.535,
+   "end": 1614.6,
+   "speaker": "Kevin",
+   "text": "It's calling the right tools at the right time. It's using the right guardrails. It's respecting the boundaries there. So it's not about the design as much as far as like the layouts and things like that. It's really diving into, is it doing the thing I want it to do?"
+  },
+  {
+   "start": 1615.08,
+   "end": 1631.237,
+   "speaker": "Kevin",
+   "text": "And evals really provide the perfect scene for that. So this might be a bit of a bold statement, but an agent without evals is a proof of concept. And this doesn't matter what infrastructure it's been deployed onto."
+  },
+  {
+   "start": 1631.237,
+   "end": 1645.14,
+   "speaker": "Kevin",
+   "text": "If you do not have evaluations, you cannot confirm for sure that the agent is behaving as expected. And so in this case, I'll always say that's more of a proof of concept at this phase."
+  },
+  {
+   "start": 1646.98,
+   "end": 1654.726,
+   "speaker": "Kevin",
+   "text": "And the nice thing is with evals, one of the nice... You can actually start testing your agent again and again and again."
+  },
+  {
+   "start": 1654.726,
+   "end": 1667.145,
+   "speaker": "Kevin",
+   "text": "When I typically kick off a project like this, I will maybe synthesize a dataset where I'll take what I know about it and then create a dataset to just get something wired up and in their hands."
+  },
+  {
+   "start": 1667.145,
+   "end": 1680.14,
+   "speaker": "Kevin",
+   "text": "I want someone to be able to look at it, touch it, tell me if it's working right or not, and give me that feedback. The interesting thing working with blue collar workers, they don't have traces as much."
+  },
+  {
+   "start": 1680.14,
+   "end": 1696.611,
+   "speaker": "Kevin",
+   "text": "If you're working with white collar workers, you might be able to get by doing most of this without truly interacting with them, though I do highly recommended having them involved. But with blue collar workers, there's not that trail. There's not the list of emails. There's not the list of traces."
+  },
+  {
+   "start": 1696.611,
+   "end": 1702.23,
+   "speaker": "Kevin",
+   "text": "You don't have everything that you would normally have if you were working with a white collar worker."
+  },
+  {
+   "start": 1702.47,
+   "end": 1714.882,
+   "speaker": "Kevin",
+   "text": "And so to really start building for people, the first thing is to get everybody in the room, start talking about it. And going back to what I was saying earlier, that synthesized dataset, something for them to look at, I want to be wrong here."
+  },
+  {
+   "start": 1714.882,
+   "end": 1725.303,
+   "speaker": "Kevin",
+   "text": "One of the things I found as a consultant is getting information from people can sometimes be very hard. But if you show them something that's wrong, they are very quick to tell you where it is incorrect."
+  },
+  {
+   "start": 1725.303,
+   "end": 1731.33,
+   "speaker": "Kevin",
+   "text": "And so if you start with something knowing that, hey, this isn't gonna be right and nothing's right on the first pass."
+  },
+  {
+   "start": 1731.33,
+   "end": 1741.09,
+   "speaker": "Kevin",
+   "text": "So you go ahead and start with an idea. This is what I have proposed that we work on here. Let it be wrong. It's okay. Get that feedback, get that flowing in."
+  },
+  {
+   "start": 1742.625,
+   "end": 1749.18,
+   "speaker": "Kevin",
+   "text": "One of my early mentors used to tell me, Mary, the problem, not the solution. And that was because the problem is what's important."
+  },
+  {
+   "start": 1749.18,
+   "end": 1761.09,
+   "speaker": "Kevin",
+   "text": "If you get too hung up on a solution, especially if it's one that you created, when someone comes up with a new idea that might be better or more efficient, you might feel a little hurt that your solution wasn't the one that was selected."
+  },
+  {
+   "start": 1761.09,
+   "end": 1772.55,
+   "speaker": "Kevin",
+   "text": "So in this process, it's really important to realize that you're there to solve a problem and not just promote what it is that you came up with. So as you present that idea, be wrong, take the feedback and begin to iterate on it."
+  },
+  {
+   "start": 1773.055,
+   "end": 1786.581,
+   "speaker": "Kevin",
+   "text": "And that's where that comes together. And I feel like this is where you really start to build that trust, is when they can see how wrong it was at first. And then through some level of interaction with them, they start giving you that feedback."
+  },
+  {
+   "start": 1786.581,
+   "end": 1793.51,
+   "speaker": "Kevin",
+   "text": "You can then make it so that your agent is now performing the task that you're expecting. Or it's like starting to get there."
+  },
+  {
+   "start": 1793.51,
+   "end": 1805.455,
+   "speaker": "Kevin",
+   "text": "The responses are making a lot more sense. With this, you are gonna start to want to get that feedback from them regularly. So in this case, you might wanna make it as easy as possible for them to give you that feedback."
+  },
+  {
+   "start": 1805.455,
+   "end": 1820.55,
+   "speaker": "Kevin",
+   "text": "So if you have a dataset that you want them to label, give them a Google spreadsheet, they can go and label it on their own time, get it ready. Or if you have the time, vibe code up an app that's fun, make it gamify it, do something, get them a way to get that feedback for you."
+  },
+  {
+   "start": 1820.63,
+   "end": 1828.8,
+   "speaker": "Kevin",
+   "text": "And then you can use that in your evaluations. And then this is a part where you're going to iterate a lot with them, but then you might broaden the circle."
+  },
+  {
+   "start": 1828.8,
+   "end": 1840.845,
+   "speaker": "Kevin",
+   "text": "So initially you might start with a handful of representatives that are going to showcase their knowledge and help you get on the right track, but they might not see every case. So then you're gonna widen that circle a little bit."
+  },
+  {
+   "start": 1840.845,
+   "end": 1844.72,
+   "speaker": "Kevin",
+   "text": "So this is where you're gonna want to start creating those data flywheels."
+  },
+  {
+   "start": 1844.88,
+   "end": 1859.125,
+   "speaker": "Kevin",
+   "text": "If you've not used the data flywheel before, what that is, is you create an offline dataset, and that's what you're going to use for your development practices. This is what you're going to use to develop your agent against, you're going to measure against that data set."
+  },
+  {
+   "start": 1859.125,
+   "end": 1866.957,
+   "speaker": "Kevin",
+   "text": "And then when you deploy it, you're going to have online evaluators that are consistently going to look at a sample of traces and kind of score them."
+  },
+  {
+   "start": 1866.957,
+   "end": 1879.73,
+   "speaker": "Kevin",
+   "text": "And that could be code based evaluators, it's very deterministic, or it could be an element as judge that can then help you find and flag certain cases that were not covered by your agent before. So those that get added to an annotation queue."
+  },
+  {
+   "start": 1880.195,
+   "end": 1893.036,
+   "speaker": "Kevin",
+   "text": "And in that queue, you can review and discover what went wrong on that particular case. You can then add that back to your offline dataset. And now you have a constantly flowing dataset that is evolving with the use cases."
+  },
+  {
+   "start": 1893.036,
+   "end": 1905.24,
+   "speaker": "Kevin",
+   "text": "So you get that flywheel set up, and then you invite more people to the platform and you start seeing how they're using it. And you rely on that data flywheel to capture those additional cases and keep building."
+  },
+  {
+   "start": 1905.8,
+   "end": 1920.491,
+   "speaker": "Kevin",
+   "text": "And then when you're ready, you're confident in the product, you can go ahead and release it. The big thing here, keep the loop running. You're always gonna iterate. You're gonna find cases that you didn't anticipate through the initial discovery."
+  },
+  {
+   "start": 1920.491,
+   "end": 1929.77,
+   "speaker": "Kevin",
+   "text": "You're gonna find cases that you didn't anticipate through the initial release, through the first couple rounds of beta users, through the widening of that."
+  },
+  {
+   "start": 1930.33,
+   "end": 1945.402,
+   "speaker": "Kevin",
+   "text": "And so here is where it's really important to get that going. And then the people that participated in this, if you've ever heard of that IKEA effect, that is where you really add a lot of value to something that you help build, specifically if it went well. You know, those..."
+  },
+  {
+   "start": 1945.402,
+   "end": 1958.46,
+   "speaker": "Kevin",
+   "text": "That IKEA furniture that's your masterpiece in your living room, you actually prescribe a lot of value to that thing because you got your hands dirty, you built it, you were part of it. So that's one of the things that can happen with this."
+  },
+  {
+   "start": 1958.46,
+   "end": 1969.26,
+   "speaker": "Kevin",
+   "text": "And so then the people that you had helped build it become your champions. They're gonna really be happy with what happened. They're gonna be like, oh yeah, see this tool, I helped build this. I contributed to it. I made this better."
+  },
+  {
+   "start": 1971.555,
+   "end": 1990.86,
+   "speaker": "Kevin",
+   "text": "Now, one of the things with blue collar workers specifically is that they're craftspeople. They want to see that you respected them and that you also have a craft. So with this, dive in. These evaluation data sets are typically very curated. You're not gonna have millions of them."
+  },
+  {
+   "start": 1990.86,
+   "end": 2002.671,
+   "speaker": "Kevin",
+   "text": "You're gonna have enough that represents the use cases and make sure that you can cover all the things that you expect the agent to do. You dove into the details. There's a lot of nuance, specifically in blue collar work."
+  },
+  {
+   "start": 2002.671,
+   "end": 2010.473,
+   "speaker": "Kevin",
+   "text": "It might be a thousand different things that come up and you really need to dive in and understand what made this case different from another one."
+  },
+  {
+   "start": 2010.473,
+   "end": 2021.91,
+   "speaker": "Kevin",
+   "text": "And taking the time to dive into their process and understand their flow, and then be able to come back and show them that the system understands it because you took that time to say like, Hey, let me hear you out."
+  },
+  {
+   "start": 2021.91,
+   "end": 2034.549,
+   "speaker": "Kevin",
+   "text": "Share with me what you've learned. And also show it improving. Touching base on a frequent basis where you're able to show like, hey, I heard you, I made those changes, here's the feedback, let's keep this going."
+  },
+  {
+   "start": 2034.549,
+   "end": 2050.17,
+   "speaker": "Kevin",
+   "text": "That all ends up building a really nice robust trust between the engineers and that team. And I've been fortunate enough, like right now we have a former designer, I would say former designer, he still does designing, but he's now one of our lead AI strategists."
+  },
+  {
+   "start": 2050.17,
+   "end": 2055.973,
+   "speaker": "Kevin",
+   "text": "And he comes in and he really listens and helps look for these nuances and helps lead that process."
+  },
+  {
+   "start": 2055.973,
+   "end": 2071.741,
+   "speaker": "Kevin",
+   "text": "And it's been really great seeing how when you start working with people and really meeting where they are, that you can start building a system that everybody's really proud of and actually starts using. That is all I have, and I'm the last thing before you and lunch."
+  },
+  {
+   "start": 2071.741,
+   "end": 2074.32,
+   "speaker": "Kevin",
+   "text": "So I will not keep you here for much longer."
+  },
+  {
+   "start": 2074.4,
+   "end": 2091.365,
+   "speaker": "Daniel",
+   "text": "That was great. Thank you so much, Kevin. I love the the... How focused this was, on on building for people. AI agents are everywhere now, and it's so easy to get access to one."
+  },
+  {
+   "start": 2091.765,
+   "end": 2112.66,
+   "speaker": "Sponsor",
+   "text": "However, if you're an enterprise and you're considering having this digital workforce of agents within your organization, there's a whole new level of things to consider both around human identities and agent identities. Like, let's say Bob, an employee, is onboarded into my AI platform."
+  },
+  {
+   "start": 2112.66,
+   "end": 2131.16,
+   "speaker": "Sponsor",
+   "text": "How do I scope his access to various models, MCP servers, tools within those MCP servers? And then if he creates an agent, can he delegate access to that same scope of things? And what if he shares that agent with Alice who has a greater level of scoping?"
+  },
+  {
+   "start": 2131.16,
+   "end": 2151.292,
+   "speaker": "Sponsor",
+   "text": "Can she expand the scope of delegation to this agent? And what happens if Bob leaves the organization? Does that agent identity survive? These are a lot of the challenging things that are addressed if you have a powerful sovereign self hosted control layer like Prediction Guard."
+  },
+  {
+   "start": 2151.292,
+   "end": 2172.939,
+   "speaker": "Sponsor",
+   "text": "I'm so proud of what my team that I'm leading at Prediction Guard has built and has deployed in production at various organizations that helps you manage your fleet of agents with complete confidence, knowing what they have access to, what they have access, how their runs have developed, how they've"
+  },
+  {
+   "start": 2172.939,
+   "end": 2182.32,
+   "speaker": "Sponsor",
+   "text": "interacted with human identities, and how you have intervened through control mechanisms in their behavior and their various runs."
+  },
+  {
+   "start": 2182.4,
+   "end": 2189.04,
+   "speaker": "Sponsor",
+   "text": "I encourage you to check out what we're doing at predictionguard.com/practicalai. Go"
+  },
+  {
+   "start": 2189.04,
+   "end": 2207.215,
+   "speaker": "Sponsor",
+   "text": "ahead and schedule a demo with myself and the team to figure out how you can scale your digital workforce of agents without losing control. That's predictionguard.com/practicalai. Predictionguard.com/practicalai."
+  },
+  {
+   "start": 2209.91,
+   "end": 2225.27,
+   "speaker": "Daniel",
+   "text": "So this is this is, a talk from, two folks from SAP, Chris and Andrew. If you're not familiar with SEP, they've been building projects with clients across aerospace, medical, health care, finance, and and other industries."
+  },
+  {
+   "start": 2225.565,
+   "end": 2228.445,
+   "speaker": "Daniel",
+   "text": "So welcome Chris and Andrew from SEP."
+  },
+  {
+   "start": 2228.445,
+   "end": 2231.791,
+   "speaker": "Chris",
+   "text": "Click here right here. Okay. All right. Welcome."
+  },
+  {
+   "start": 2231.791,
+   "end": 2250.68,
+   "speaker": "Chris",
+   "text": "I'm sure a lot of you by now have seen the demos, the videos of people operating what they call a dark factory, hands off the keyboard, agents writing all the code, agents reviewing the code, agents reviewing the agents, agents testing the code, agents shipping the code."
+  },
+  {
+   "start": 2252.44,
+   "end": 2273.409,
+   "speaker": "Chris",
+   "text": "Some of that's pretty impressive and makes sense in some situations. But I'm guessing somewhere somebody in your organization has seen that demo and has asked you, Hey, when are we gonna start working like that? Like, Hey, when do we turn off the lights and kick up the dark factory? Right?"
+  },
+  {
+   "start": 2273.409,
+   "end": 2276.59,
+   "speaker": "Chris",
+   "text": "So that's what we're gonna talk about today."
+  },
+  {
+   "start": 2276.59,
+   "end": 2282.885,
+   "speaker": "Chris",
+   "text": "And I know the picture looks like the lights are on in the factory. They're not. They're not. It's the glow of the crazy robots in there."
+  },
+  {
+   "start": 2282.885,
+   "end": 2284.565,
+   "speaker": "Andrew",
+   "text": "There's no humans. Yeah."
+  },
+  {
+   "start": 2284.805,
+   "end": 2296.842,
+   "speaker": "Chris",
+   "text": "So my name is Chris Shinkle. I'm the director of innovation at SEP, and this is Andrew Dunlap. He's one of our senior AI engineers. And today we really wanna leave you with two things."
+  },
+  {
+   "start": 2296.842,
+   "end": 2304.43,
+   "speaker": "Chris",
+   "text": "One is sort of a sense making framework, a mental model for how to make sense of how your teams should work with AI."
+  },
+  {
+   "start": 2304.43,
+   "end": 2316.689,
+   "speaker": "Chris",
+   "text": "We've heard talks already about how people are incorporating AI into the product. We're talking a little bit about how do you equip your teams to better make use of AI to write software. We want to give you a sense making framework."
+  },
+  {
+   "start": 2316.689,
+   "end": 2327.68,
+   "speaker": "Chris",
+   "text": "And then the second thing we really want to do is give you a set of principles that help you get started. So if you're going into a team and it's like, We wanna use more AI or we wanna do something different."
+  },
+  {
+   "start": 2327.68,
+   "end": 2339.695,
+   "speaker": "Chris",
+   "text": "How do you get started? Where do you go? We're gonna give you a set of principles to hopefully help with that. Now, if you've paid attention, there's lots of studies around AI. Here's three relatively recent ones."
+  },
+  {
+   "start": 2339.695,
+   "end": 2357.624,
+   "speaker": "Chris",
+   "text": "The 2025 door report is the oldest, but lots of studies about how people are using AI and making use of AI. And I think it's interesting that these three sort of have the same pattern, or what comes out of it is the same. And they all essentially say, AI is not gonna fix your team."
+  },
+  {
+   "start": 2357.624,
+   "end": 2361.82,
+   "speaker": "Chris",
+   "text": "It amplifies what's already there. That's really important for us."
+  },
+  {
+   "start": 2362.215,
+   "end": 2376.4,
+   "speaker": "Chris",
+   "text": "It's a question we have to ask when we start enabling teams with AI. See, we build software for companies where being wrong matters. Looking around a lot of regulated space, we work healthcare, pharma, aerospace."
+  },
+  {
+   "start": 2376.4,
+   "end": 2388.11,
+   "speaker": "Chris",
+   "text": "And so we think long and hard around what it looks like to enable a team with AI, and that's where the title comes from. We don't believe that every team needs a dark factory."
+  },
+  {
+   "start": 2389.305,
+   "end": 2406.227,
+   "speaker": "Chris",
+   "text": "We don't think you need to be all the way there to have some significant productivity gains from AI. And in fact, I would argue if you are trying to move there and you're operating in the wrong mode, even the best of teams are gonna struggle. It's gonna feel a little clunky."
+  },
+  {
+   "start": 2406.227,
+   "end": 2412.75,
+   "speaker": "Chris",
+   "text": "And so what does it look like to struggle? What does it look like that you're operating in the wrong mode?"
+  },
+  {
+   "start": 2412.75,
+   "end": 2432.07,
+   "speaker": "Chris",
+   "text": "So you may hear something like this, We're shipping AI slop and nobody knows what right looks like. Or, We should be using more AI. Well, I don't know what more is, but we should be doing more. Or, the joy's all gone. All I do all day is review code."
+  },
+  {
+   "start": 2433.03,
+   "end": 2453.622,
+   "speaker": "Chris",
+   "text": "And if you've heard one of those things in the last week or been in a meeting or heard something like that, you are in the right session. When the way you work doesn't fit your situation, more AI is not gonna fix that. More AI won't fix the AI fit."
+  },
+  {
+   "start": 2453.622,
+   "end": 2475.625,
+   "speaker": "Chris",
+   "text": "And Andrew is going to walk through three examples from three different customers of ours, three different teams that are all using AI in a slightly different way or enabled with AI in in different ways. And we're gonna get into a little bit, like, why why that is."
+  },
+  {
+   "start": 2475.625,
+   "end": 2475.945,
+   "speaker": "Chris",
+   "text": "And we..."
+  },
+  {
+   "start": 2475.945,
+   "end": 2494.25,
+   "speaker": "Andrew",
+   "text": "I think all three are operating where they should be. Thanks, Chris. So let's talk about a client we have, their transmission operator. And so they have these simulations, and the simulations have these models that convert from one form to another. This is a legacy system."
+  },
+  {
+   "start": 2494.25,
+   "end": 2506.065,
+   "speaker": "Andrew",
+   "text": "It's been used by the business for a long time. It gets the job done, but they wanna improve it. And so they had a clever engineer One day said, hey. I got these input models. I got these output models, and I got a whole bunch of agents."
+  },
+  {
+   "start": 2506.065,
+   "end": 2519.47,
+   "speaker": "Andrew",
+   "text": "So I can just reverse engineer them and figure out the process in the middle. Makes sense. Two days later, lo and behold, he has a working prototype. So they wanna get the prototype to prime time. Gotta get to production."
+  },
+  {
+   "start": 2519.55,
+   "end": 2527.47,
+   "speaker": "Andrew",
+   "text": "That's when we get the call. We bring in a team. They get started. A week passes. We haven't delivered any software yet."
+  },
+  {
+   "start": 2528.445,
+   "end": 2535.965,
+   "speaker": "Andrew",
+   "text": "What happened? What happened was there's new forces at play. There's some new constraints the team's facing."
+  },
+  {
+   "start": 2536.285,
+   "end": 2544.12,
+   "speaker": "Chris",
+   "text": "Yeah. So you're saying the constraints are what impacted the team's ability to to move as fast as we wanted?"
+  },
+  {
+   "start": 2544.28,
+   "end": 2562.735,
+   "speaker": "Andrew",
+   "text": "Exactly. So there's six constraints that we found all our teams wanna review when they're pinpointing the forces acting on them. So we have token budget. This is a really common one. Maybe an organization is all in on AI, but how comfortable are they spending $10 a day for tokens?"
+  },
+  {
+   "start": 2562.815,
+   "end": 2570.19,
+   "speaker": "Andrew",
+   "text": "A 100? A thousand? 10,000? That changes the conversation for the team. Organizational readiness."
+  },
+  {
+   "start": 2570.67,
+   "end": 2579.23,
+   "speaker": "Andrew",
+   "text": "Do you have a sponsor? Do you have someone that's willing to back this effort? Goal definition. Do we know where we're going with this? Are we trying something out?"
+  },
+  {
+   "start": 2579.23,
+   "end": 2591.535,
+   "speaker": "Andrew",
+   "text": "Are we experimenting? Domain knowledge. How much of the domain is written down versus how much is in people's heads? That will affect the outcome when agents can play a lot. Verifiability."
+  },
+  {
+   "start": 2592.015,
+   "end": 2601.91,
+   "speaker": "Andrew",
+   "text": "Can you automate how... If you've gotten to write yet? Do the agents know? Do you need subject matter experts? And then code oversight."
+  },
+  {
+   "start": 2601.91,
+   "end": 2617.495,
+   "speaker": "Andrew",
+   "text": "This is a big one for regulated industries. If you need eyes on the code, that's gonna change how you interact with the agents. Right? So if we go back to our two day prototype, what happened? At organizational level, they had some token budget constraints."
+  },
+  {
+   "start": 2617.495,
+   "end": 2634.725,
+   "speaker": "Andrew",
+   "text": "When we moved to our team, they had a budget that only allowed a couple days of work before the devs ran out of tokens. At product level, there was too much domain knowledge in heads, so they weren't able to have the agents get to what the right answer was because you had to ask a person."
+  },
+  {
+   "start": 2634.725,
+   "end": 2649.869,
+   "speaker": "Andrew",
+   "text": "Then at the product level, they found out, yeah, the prototype could be verified by one person, but when we scaled it to production, now we had millions of input parameters, and we didn't have a great way to scale that up to verify every output was good."
+  },
+  {
+   "start": 2649.869,
+   "end": 2657.5,
+   "speaker": "Andrew",
+   "text": "So what these end up being are kinda knobs or dials that your team can can hone in on. Now some of the dials are gonna be fixed."
+  },
+  {
+   "start": 2657.5,
+   "end": 2673.109,
+   "speaker": "Andrew",
+   "text": "You may not have a say over token budget, but pinpointing that constraint brings up conversations that happened for our team, highlighting that these token budgets were an issue, highlight it to the organization that this is something that they need to weigh in on."
+  },
+  {
+   "start": 2673.109,
+   "end": 2686.421,
+   "speaker": "Andrew",
+   "text": "For the domain knowledge, it changes who becomes interacting with the with the project. Okay. Now we need subject matter experts here because we don't have enough information to the level of automation with the agents we want."
+  },
+  {
+   "start": 2686.421,
+   "end": 2693.96,
+   "speaker": "Andrew",
+   "text": "So pinpointing these constraints is the first step of what leads into the next section, which is what mode the team operates in."
+  },
+  {
+   "start": 2694.52,
+   "end": 2708.043,
+   "speaker": "Andrew",
+   "text": "So there's four modes that we commonly find our teams operating in. And now there may be more, there may be less, but this is a good delineation of very distinct different modes of operation, and they're spread out by a level of agent autonomy."
+  },
+  {
+   "start": 2708.043,
+   "end": 2719.46,
+   "speaker": "Andrew",
+   "text": "So on the left, we have this in visual mode where there's gonna be a human in the loop. Quite often, they're gonna be doing their own thing. As we move to the right, you can see we land on the dark factory."
+  },
+  {
+   "start": 2719.62,
+   "end": 2732.895,
+   "speaker": "Andrew",
+   "text": "The humans have left. The lights turned off. The robots are running the place, and our products coming out the end full autonomy. So for our two day prototype, they're working in individual agentic coding mode. Right?"
+  },
+  {
+   "start": 2733.375,
+   "end": 2744.53,
+   "speaker": "Andrew",
+   "text": "Because they were just getting a prototype out. They didn't have to worry about scaling too much. They could verify one output and say, yeah. We got a process working. Once our team scaled, that kinda broke down."
+  },
+  {
+   "start": 2744.53,
+   "end": 2760.425,
+   "speaker": "Andrew",
+   "text": "Right? That was bad fit. There was there was friction there now. So let's look at a different example for a different mode. So the team I'm working on, we work on some software that designs building components for a client that manufactures them."
+  },
+  {
+   "start": 2760.425,
+   "end": 2772.89,
+   "speaker": "Andrew",
+   "text": "So building components, this broom's actually fantastic. If you look around, we got some concrete blocks and there's some steel beams. And if you look up, there's some joists and HVAC units, so building building components. So high cost of failure. Right?"
+  },
+  {
+   "start": 2772.89,
+   "end": 2788.803,
+   "speaker": "Andrew",
+   "text": "We don't want buildings falling down. How do you weave agents into that? Because I bet you won't be too happy if I told you, yeah, the building will stand up because our agents verified it. So we started in an individual mode, and we wanted to move to the shared mode."
+  },
+  {
+   "start": 2788.803,
+   "end": 2792.425,
+   "speaker": "Andrew",
+   "text": "And to do that, we had to build a shared pile of information."
+  },
+  {
+   "start": 2792.745,
+   "end": 2809.47,
+   "speaker": "Andrew",
+   "text": "So what that looks like is we have domain elements, architecture. We may have workflows, rules for how to implement, code, plan, but it's all in one body of knowledge that everyone has access to. Now the the developers day to day may still kinda work on their own."
+  },
+  {
+   "start": 2809.47,
+   "end": 2813.905,
+   "speaker": "Andrew",
+   "text": "They may pair with the agent, but now we know what we're doing. Right?"
+  },
+  {
+   "start": 2813.905,
+   "end": 2826.539,
+   "speaker": "Andrew",
+   "text": "We're all... We all have the same domain rules. So the point of this is now we're giving the agents a little bit more autonomy here, and the shape of that organization differs based on the constraints that our project allowed."
+  },
+  {
+   "start": 2826.539,
+   "end": 2832.52,
+   "speaker": "Andrew",
+   "text": "We could have gone further, but we didn't want to because verifiability was really important for us. Right?"
+  },
+  {
+   "start": 2832.52,
+   "end": 2838.885,
+   "speaker": "Andrew",
+   "text": "Buildings don't fall down. That's the goal. So we weren't comfortable going further. We made that choice. This was a good fit for us."
+  },
+  {
+   "start": 2839.765,
+   "end": 2850.245,
+   "speaker": "Andrew",
+   "text": "Okay. What if we wanted to go further? We have a team that did that. So we have a team that worked on mobile banking app for Forum. If you're not familiar, Forum's a local credit union here."
+  },
+  {
+   "start": 2850.82,
+   "end": 2859.54,
+   "speaker": "Andrew",
+   "text": "So they had a banking app. It worked. It was in c sharp, and they said, hey. We wanted to go to iOS and Android native. Yeah."
+  },
+  {
+   "start": 2859.54,
+   "end": 2864.42,
+   "speaker": "Andrew",
+   "text": "Great. Wonderful. What about tokens? Oh, we don't care about tokens. Spend all the money you want."
+  },
+  {
+   "start": 2864.42,
+   "end": 2870.855,
+   "speaker": "Andrew",
+   "text": "Let's just see what we can do. Okay. So you have all the requirements set up here. Just wanna come... Go to another code base."
+  },
+  {
+   "start": 2870.855,
+   "end": 2884.79,
+   "speaker": "Andrew",
+   "text": "There's no cost. We have backing by the organization. So we built something that looks like what you see on the screen now. Now you can see that we're losing individuality. We're talking about a team here and a workflow of agents."
+  },
+  {
+   "start": 2884.79,
+   "end": 2897.315,
+   "speaker": "Andrew",
+   "text": "Agents are starting to take on roles of their own. They're talking to an orchestrator. The team is providing con... Intent, maybe some context. They're checking on the repo, but all the individually has been lost."
+  },
+  {
+   "start": 2897.875,
+   "end": 2910.23,
+   "speaker": "Andrew",
+   "text": "And what we saw here was we had a greater level of autonomy, and that was reflected in a six x reduction of effort for the project. So you can kinda see there how we're moving up in the steps. Right?"
+  },
+  {
+   "start": 2910.23,
+   "end": 2917.03,
+   "speaker": "Chris",
+   "text": "Right. So the goal then, you went from individual to shared door. Like, the goal is to get to dark factory. That's what we're trying to do. Right?"
+  },
+  {
+   "start": 2917.75,
+   "end": 2925.495,
+   "speaker": "Andrew",
+   "text": "Maybe maybe not necessarily. Because the goal here is fit. Right? That's how we started. Constraints lead to modes."
+  },
+  {
+   "start": 2925.495,
+   "end": 2942.72,
+   "speaker": "Andrew",
+   "text": "The mode is your fit. So what we do with our teams is we have our six constraints. We have them evaluate them. Depending on how the constraints evaluate, you may have a growing level of area that you can operate in. More constrained areas, you're gonna work in a more individualistic mode."
+  },
+  {
+   "start": 2942.72,
+   "end": 2953.605,
+   "speaker": "Andrew",
+   "text": "Maybe you're working on a prototype. Maybe you have a lot of constraints. Maybe you need to make sure every line of code is right. Maybe you just don't have access to the Internet. Probably doing something more individual."
+  },
+  {
+   "start": 2953.685,
+   "end": 2965.125,
+   "speaker": "Andrew",
+   "text": "As your constraints grow, we get that higher level autonomy like we saw with the forum team. But it's about identifying those constraints and picking the mode that best operates for you. Right?"
+  },
+  {
+   "start": 2965.205,
+   "end": 2983.775,
+   "speaker": "Chris",
+   "text": "So you might be asking, what does this look like for me or my team? What should I be considering if I understand these constraints? How does that actually play out? I spent many years coaching teams and clients on Lean and Lean software development. It turns out Lean has an answer to this problem."
+  },
+  {
+   "start": 2984.015,
+   "end": 2997.34,
+   "speaker": "Chris",
+   "text": "Lean, first off, would say there's no single blueprint. There's no one right answer for everybody. Again, the reason why we don't all need a dark factory. And so Toyota never told anyone to hang an Andon cord. And you don't know what that is."
+  },
+  {
+   "start": 2997.34,
+   "end": 3013.043,
+   "speaker": "Chris",
+   "text": "It's a cord they would put into the factory next to a line, and anybody could pull the cord and stop the line. If they saw a problem manifested, they could stop the line, fix the problem, continue on. And that's sort of tied to Toyota's principle of build quality in."
+  },
+  {
+   "start": 3013.043,
+   "end": 3029.57,
+   "speaker": "Chris",
+   "text": "Like, don't wait till the end to inspect it, but stop, fix the problem right now, and build quality into the process as we're going. Now, interestingly enough, you may have heard of an and on cord before, may not, but Toyota did not put those on every single line in every factory."
+  },
+  {
+   "start": 3030.13,
+   "end": 3046.435,
+   "speaker": "Chris",
+   "text": "It was very constraint based. Based on the constraints of that situation or line, they might implement this. The principle build quality in, that applied everywhere. So principles, think about this, are true everywhere. The practices aren't."
+  },
+  {
+   "start": 3046.595,
+   "end": 3067.823,
+   "speaker": "Chris",
+   "text": "The practices will vary depending on, like Andrew said, your constraints. And so in twenty minutes, I can't tell you exactly what your practices should look like, but what we can do, I think, is walk through a set of principles that's gonna help you get started. Exactly. Okay."
+  },
+  {
+   "start": 3067.823,
+   "end": 3069.815,
+   "speaker": "Chris",
+   "text": "So we got five principles."
+  },
+  {
+   "start": 3070.135,
+   "end": 3074.295,
+   "speaker": "Chris",
+   "text": "Good news. They're easy to learn. Hard part... Hard to master, but we're"
+  },
+  {
+   "start": 3074.295,
+   "end": 3088.76,
+   "speaker": "Andrew",
+   "text": "gonna go through them right here. So we're gonna start with the foundation, shared infrastructure. Call back to my team. We went from individual to shared. We started pulling the knowledge into the code base so everyone had access to it, that shared infrastructure."
+  },
+  {
+   "start": 3089.16,
+   "end": 3103.625,
+   "speaker": "Andrew",
+   "text": "Next, we have deliberate iteration. So this is a key one I see a lot of teams fall through. They are doing things. They may even have shared infrastructure, but they're not talking about it. Maybe one person is having a terrible experience with the model."
+  },
+  {
+   "start": 3103.71,
+   "end": 3118.118,
+   "speaker": "Andrew",
+   "text": "Maybe one person thinks the security audit on the review is just noise. Until you schedule a block of time in the week for that and talk about it, it's not going to improve. Next is making it safe, which is verification before velocity."
+  },
+  {
+   "start": 3118.118,
+   "end": 3122.575,
+   "speaker": "Andrew",
+   "text": "That's exactly what happened to our team in the prototype example. Right?"
+  },
+  {
+   "start": 3122.575,
+   "end": 3137.307,
+   "speaker": "Andrew",
+   "text": "We slowed down. That's because the scale change, the constraints change, and we needed to make sure that we were getting the right answer before we went fast. Once we're ready to go fast, next, we're looking for systematic bottlenecks. Review is gonna be a sticking point."
+  },
+  {
+   "start": 3137.307,
+   "end": 3140.99,
+   "speaker": "Andrew",
+   "text": "If review is a sticking point, you need to make it not a bottleneck."
+  },
+  {
+   "start": 3141.31,
+   "end": 3157.875,
+   "speaker": "Andrew",
+   "text": "And once you do that, it's gonna move somewhere else. You have to keep chasing them. Remember when we called back to the research? The the team gets amplified in all their attributes. So the the bottlenecks are just gonna be worse than whatever they were before, and you're gonna feel the pain."
+  },
+  {
+   "start": 3157.875,
+   "end": 3171.07,
+   "speaker": "Andrew",
+   "text": "You have to keep chasing those to make the team fast. Finally, remove the toil. Script the things that happen over and over again. Save the thinking for the humans. Save the analytical processes for the LLMs."
+  },
+  {
+   "start": 3171.07,
+   "end": 3183.255,
+   "speaker": "Andrew",
+   "text": "It's gonna save you tokens. It's gonna be faster. It's going to just make life better for the team. Five principles. Three teams, same principles, different modes, different practices."
+  },
+  {
+   "start": 3183.495,
+   "end": 3185.815,
+   "speaker": "Andrew",
+   "text": "Get it? So that's it. Thank you."
+  },
+  {
+   "start": 3185.975,
+   "end": 3204.195,
+   "speaker": "Daniel",
+   "text": "Let's go. That was awesome. I think I think, basically, here who manages a dev team, should make that talk required listening. That that was that was awesome. And, yeah, the the the..."
+  },
+  {
+   "start": 3204.195,
+   "end": 3212.915,
+   "speaker": "Daniel",
+   "text": "Those sorts of questions are really the questions that we're all asking as we're advancing our team and understanding how to work together, work together again."
+  },
+  {
+   "start": 3218.24,
+   "end": 3233.813,
+   "speaker": "Narrator",
+   "text": "All right. That's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 3233.813,
+   "end": 3238.605,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner, Prediction Guard, for providing operational support for the show."
+  },
+  {
+   "start": 3238.765,
+   "end": 3248.154,
+   "speaker": "Narrator",
+   "text": "Check them out at predictionguard.com. Also, thanks to Break Master Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

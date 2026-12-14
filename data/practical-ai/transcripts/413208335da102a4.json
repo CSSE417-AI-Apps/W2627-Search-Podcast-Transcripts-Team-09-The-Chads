@@ -1,0 +1,1470 @@
+{
+ "filename": "413208335da102a4",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: AI Street Cred in 4 Bits or Less — How to Talk Quantization at a Holiday Party"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: When Chris Benson wants to know what’s moving in his driveway, he can ask the house. It can tell him when deer are crossing the yard, recognize family members as they move from room to room, and turn down the heat when he asks. Frigate supplies the camera footage, Home"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Assistant connects the devices, and Chris gave the local AI a personality of its own. Nemotron is the house. How does a model with a 249 GB full-size release fit on his 128 GB DGX Spark? Chris walks through the math behind the 75.1 GB quantized version of NVIDIA’s Nemotron 3.5 Super VL. You’ll learn"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "what you trade in precision when you store model weights in fewer bits, and how to tell what will fit in your own GPU’s memory before you hit download. On his everyday laptop, a smaller model sifts through two years of research for the books he's writing: The Art of Swarming and Humans in a Post-"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Human World. It can bring up an old note just as Chris starts following a related idea. He writes the books himself and turns to frontier models when he wants to explore a whole new line of research. Got an older laptop and a folder of notes you keep meaning to revisit? With llama.cpp, that laptop’s"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "CPU may be all you need to try this yourself. Featuring: Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Sponsors: NordLayer AI Scout- provides visibility into AI activity, helps detect sensitive data exposure, and gives organizations control over the MCP servers their AI agents access. Learn"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "more at https://nordlayer.com/ai-scout/practicalai/ Granola: An AI-powered notepad that makes your meeting notes useful. It captures what happens in your meetings and turns it into clean, structured notes with decisions and action items pulled out and made easy to find. You can try it totally"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "free—head to granola.ai/PRACTICALAI. ARCA: Got hundreds of Claude Code, Codex or Cursor sessions sitting on your computer? Arca pays you for the ones you choose to share. Try it: https://arca.market/?utm_source=practicalai&utm_medium=podcast&utm_campaign=relaunch Resources and Events: Register for"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "upcoming webinars here! Prior Webinars from our partner Prediction Guard Chris’s new book The Art of Swarming will be published soon, written to be the seminal foundational book for the fledgling swarming industry, defining the principles and architecture that enable autonomous agentic UxS swarms"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "with emergent distributed embodied intelligence. You can find out more at his website: https://chrisbenson.com"
+  },
+  {
+   "start": 1.92,
+   "end": 17.966,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI podcast, where we break down the real-world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.966,
+   "end": 36.321,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 36.321,
+   "end": 37.57,
+   "speaker": "Narrator",
+   "text": "Now, on to the show."
+  },
+  {
+   "start": 41.33,
+   "end": 59.3,
+   "speaker": "Chris Benson",
+   "text": "Welcome to another episode of the Practical AI podcast. I'm Chris Benson, your co-host, and Daniel is still off at the time on paternity leave with his wife, Brittany. and their beautiful baby daughter Dot and wishing them well. And so I'm gonna go solo here today."
+  },
+  {
+   "start": 60.18,
+   "end": 76.294,
+   "speaker": "Chris Benson",
+   "text": "Wanted to start off by doing a little bit of housekeeping and say thank you for all the feedback we got from last week's episode. We released the most recent episode before this one on Thursday, November 26, 2026."
+  },
+  {
+   "start": 76.294,
+   "end": 96.04,
+   "speaker": "Chris Benson",
+   "text": "that was Thanksgiving in the United States for reference and that was called Humans in a Posthuman World and it was a little bit of an experiment a little bit different from your regular show and so ended up being where I shared some of the concerns that I had."
+  },
+  {
+   "start": 96.6,
+   "end": 114.23,
+   "speaker": "Chris Benson",
+   "text": "I'll leave you to go look at that if you haven't already seen it. But from my standpoint out of the many years I've been podcasting and guests on other podcasts and given dozens of talks, keynotes and otherwise. I felt like that was probably the most important talk I ever gave."
+  },
+  {
+   "start": 114.95,
+   "end": 120.44,
+   "speaker": "Chris Benson",
+   "text": "So I welcome you to, if you haven't listened to it, I hope you'll go back too."
+  },
+  {
+   "start": 120.44,
+   "end": 138.74,
+   "speaker": "Chris Benson",
+   "text": "If you did, I hope that it s kind of spun up a lot of thinking about what if and the world that we live in and maybe you started creating some causal chains of thought in your head that allowed you to kinda go, well, if this, then that, and if that, then that."
+  },
+  {
+   "start": 139.54,
+   "end": 158.02,
+   "speaker": "Chris Benson",
+   "text": "So anyway, thank you for all the amazing feedback I've gotten from that. This week we're gonna kinda spin things back around and get down to some really practical AI, always trying to make AI practical, productive and accessible to everyone."
+  },
+  {
+   "start": 158.18,
+   "end": 180.966,
+   "speaker": "Chris Benson",
+   "text": "And with that in mind, and the holiday season being upon us it's December and a variety of holiday parties going and I don't know about you but I have I have holiday parties I go to that are more of the traditional version and then I have lots of AI friends and colleagues and I will invariably find"
+  },
+  {
+   "start": 180.966,
+   "end": 186.91,
+   "speaker": "Chris Benson",
+   "text": "myself talking AI in a group in the corner and having a great time doing that."
+  },
+  {
+   "start": 187.07,
+   "end": 207.88,
+   "speaker": "Chris Benson",
+   "text": "And I thought I would share some of the things that have been coming up in conversation with me lately that maybe you can use in those holiday party conversations or just to level up a little bit in terms of some of your practical AI skills. Some of those are around feedback I've gotten."
+  },
+  {
+   "start": 207.88,
+   "end": 213.01,
+   "speaker": "Chris Benson",
+   "text": "I've shared a good bit lately about hosting models locally on hardware."
+  },
+  {
+   "start": 213.25,
+   "end": 233.41,
+   "speaker": "Chris Benson",
+   "text": "So, you know, all of us are using us the different frontier, you know, chatbots and different tools that we can to write software and such with frontier models. And I think that's probably where, you know, 99% of most folks are getting their AI interactions from."
+  },
+  {
+   "start": 234.14,
+   "end": 253.939,
+   "speaker": "Chris Benson",
+   "text": "and you know they don't have to host any systems that there's no cost associated with it other than the subscription which can be hefty to acknowledge that but there's the other world of AI that a lot of practitioners are involved in and that is self-hosting and there's a number of there's a whole"
+  },
+  {
+   "start": 253.939,
+   "end": 261.58,
+   "speaker": "Chris Benson",
+   "text": "set of buzzwords around that and a whole set of kind of thoughts and principles and processes on how to set one up."
+  },
+  {
+   "start": 261.74,
+   "end": 276.22,
+   "speaker": "Chris Benson",
+   "text": "And I thought it would be a good thing to dive into, which definitely, in my experience, makes for good holiday party conversation when you can talk about what you're doing on your own laptop or on your own desktop."
+  },
+  {
+   "start": 277.66,
+   "end": 294.64,
+   "speaker": "Chris Benson",
+   "text": "And that's a little bit different, sharing things with folks that they may not have done. So With that said, one of the very first things that comes up when we get into this topic is, you know, how do you manage to understand like what will fit on a given machine?"
+  },
+  {
+   "start": 294.96,
+   "end": 310.36,
+   "speaker": "Chris Benson",
+   "text": "You know, I have, let's say, you know, a laptop with a certain amount of VRAM and a, you know, you know, or you know, maybe a larger system that's designed for AI stuff and you know, how do I know what model will fit what and what can I do and that kind of thing."
+  },
+  {
+   "start": 310.44,
+   "end": 327.444,
+   "speaker": "Chris Benson",
+   "text": "And there's a whole lot of things that if you're only dealing with frontier models in an existing chatbot or something that you're not really, you know, you're kind of picking the level which model you want, what version and the level of effort. And that's kind of the extent of what you're doing."
+  },
+  {
+   "start": 327.444,
+   "end": 341.47,
+   "speaker": "Chris Benson",
+   "text": "Whereas if you're hosting it yourself, you're gonna have to dive into a lot of the simple mathematics it takes to figure out what'll work and where. We're gonna cover a bit about that today. I'm gonna share some of my own experiences along that."
+  },
+  {
+   "start": 341.95,
+   "end": 361.292,
+   "speaker": "Chris Benson",
+   "text": "And so that will kind of dive into it. So I've shared before on the show that of the machines that I have one of them is a it's a 128 gigabyte of pooled RAM on an NVIDIA DGX Spark. I love this machine. I haven't had it very long, but I've been using it in a context."
+  },
+  {
+   "start": 361.292,
+   "end": 371.69,
+   "speaker": "Chris Benson",
+   "text": "Wanted to talk, we'll dive into that in just a moment, but wanted to talk about like, you know, people say, well, how do you know it'll fit in?"
+  },
+  {
+   "start": 371.77,
+   "end": 389.347,
+   "speaker": "Chris Benson",
+   "text": "Like you want to use a good model, but you know, I keep hearing about people using models like a, you know, a 240 gigabit model in terms of the weights of the model. And you know, how does that fit onto your Spark? Because, you know, you said your Chris, you said your Spark was 128 gigabit."
+  },
+  {
+   "start": 389.347,
+   "end": 398.89,
+   "speaker": "Chris Benson",
+   "text": "That doesn't make sense to me. And so, you know, and so I part of this is kind of talking about like how does that even work? How can you do things like that?"
+  },
+  {
+   "start": 399.85,
+   "end": 405.66,
+   "speaker": "Chris Benson",
+   "text": "And share some of that knowledge with your friends and stuff."
+  },
+  {
+   "start": 405.66,
+   "end": 429.283,
+   "speaker": "Chris Benson",
+   "text": "And so for me, I have the DGX that I just talked about, also have a new System76 serval laptop comes with a Nvidia RTX 5070 that has 12 gigabytes of VRAM in it, and that's a different platform with a different set of limitations associated with it."
+  },
+  {
+   "start": 429.283,
+   "end": 437.76,
+   "speaker": "Chris Benson",
+   "text": "That's my day-to-day laptop that's not my work laptop, but my personal laptop that I use."
+  },
+  {
+   "start": 437.92,
+   "end": 457.316,
+   "speaker": "Chris Benson",
+   "text": "And so wanted to kind of talk a little bit about where those come in, but before we can really dive into how to use each one, wanted to talk a little bit about that kind of terminology and set up the process about, you know, what does it mean to have a model of, you know, we see these like eight"
+  },
+  {
+   "start": 457.316,
+   "end": 465.9,
+   "speaker": "Chris Benson",
+   "text": "billion parameters, for instance, which is a common, it's kind of one of those common ranges that people are at. What does it mean?"
+  },
+  {
+   "start": 466.68,
+   "end": 481.08,
+   "speaker": "Chris Benson",
+   "text": "to be able to run that on a certain number of gigabytes of VRAM. What is VRAM versus RAM? How does all that relate? Does that have anything to do with hard drive? Or how does that, you know, that kind of thing? We want to hit all those things really quick."
+  },
+  {
+   "start": 481.72,
+   "end": 500.07,
+   "speaker": "Chris Benson",
+   "text": "So you could think of the weights as the model's learn number and so learn numbers. And so a model is a neural network. We don't tend to use that phrase as often these days because we use ever everything as an AI model. But these AI models are neural networks."
+  },
+  {
+   "start": 500.79,
+   "end": 521.22,
+   "speaker": "Chris Benson",
+   "text": "They have a bunch of inputs, a an architecture of how of how the data flows through, the training data will flow through, and then ultimately the inference data after it's trained. And an 8 billion model has 8 billion weights that are trained into it and they become learned numbers."
+  },
+  {
+   "start": 521.46,
+   "end": 537.122,
+   "speaker": "Chris Benson",
+   "text": "So the training phase is adjusting those numbers with practice through a bunch of iterations and eventually training will arrive at the notion of a checkpoint, which is a saved set of weights that have been derived through training."
+  },
+  {
+   "start": 537.122,
+   "end": 544.21,
+   "speaker": "Chris Benson",
+   "text": "And if you think of it this way, like Any one of those weights really doesn't tell us anything by itself."
+  },
+  {
+   "start": 544.37,
+   "end": 565.31,
+   "speaker": "Chris Benson",
+   "text": "But if you have a whole collection of weights relative to a type of data that it's taking in, those weights optimize on being able to process the data through that so that you can turn the data going in into a model that knows how to handle that data and is able to ultimately, when it's done, do"
+  },
+  {
+   "start": 565.31,
+   "end": 575.78,
+   "speaker": "Chris Benson",
+   "text": "very accurate inferences based on the type of model that it is. And so with that said, we want to talk a little bit about like how do you get there?"
+  },
+  {
+   "start": 576.1,
+   "end": 592.9,
+   "speaker": "Chris Benson",
+   "text": "And like how do you know if I have, you know, an 8 billion 8 billion parameter model, since we're kind of talking 8 billion at this point, you know, does that fit on, like how do I know if that would fit onto a machine I'm using? And how does that do?"
+  },
+  {
+   "start": 592.98,
+   "end": 609.233,
+   "speaker": "Chris Benson",
+   "text": "So let's talk a little bit about what that means. So as baseline, just going back to some really basic computer science for a second, the notion of bits and bytes. And if you've been, if you are a technical person, you probably already know that."
+  },
+  {
+   "start": 609.233,
+   "end": 619.87,
+   "speaker": "Chris Benson",
+   "text": "If you're not super technical and getting into to being an AI practitioner without kind of the deep computer science background, bits are basically binary units."
+  },
+  {
+   "start": 620.03,
+   "end": 638.554,
+   "speaker": "Chris Benson",
+   "text": "You could think of it if I'm holding up my hand and I and I say, well, each hand is a bit and a finger is either up or down it's either on or off and that's all it can do and so if I have one bit I can I can basically have two states. If I have two bits then I actually have four."
+  },
+  {
+   "start": 638.554,
+   "end": 640.87,
+   "speaker": "Chris Benson",
+   "text": "Every bit I add doubles the amount."
+  },
+  {
+   "start": 641.03,
+   "end": 651.51,
+   "speaker": "Chris Benson",
+   "text": "So three bits becomes eight, four bits becomes 16 and so on. And so if you get up to eight bits that it be that is called a byte. That's where bits and bytes are different."
+  },
+  {
+   "start": 651.8,
+   "end": 673.653,
+   "speaker": "Chris Benson",
+   "text": "a byte is simply eight bits and if you put you put a byte out there and that is kind of the basic unit of computing and so when we talk about gigabytes that's what we're talking we're talking about billions of bytes giga means billion and so as we're talking about an eight billion parameter model we"
+  },
+  {
+   "start": 673.653,
+   "end": 687.42,
+   "speaker": "Chris Benson",
+   "text": "have to talk about well How many bytes does that take up? Because I have a machine with a certain availability of bytes in terms of the memory it's going to use and how do those two relate."
+  },
+  {
+   "start": 687.74,
+   "end": 705.49,
+   "speaker": "Chris Benson",
+   "text": "So to know that you kind of have to know how what kind of format is used when you if I'm gonna be a creator of a model and I'm gonna put a model out there, then I need to know like How am I going to codify that model? What kind of format am I going to use?"
+  },
+  {
+   "start": 705.57,
+   "end": 711.668,
+   "speaker": "Chris Benson",
+   "text": "And there's a whole bunch of different formats that get used. And we don't need to dive into the specifics of each one."
+  },
+  {
+   "start": 711.668,
+   "end": 721.352,
+   "speaker": "Chris Benson",
+   "text": "But what we do need to know is that when we, you may have heard the phrase quantization regarding models like, oh, it's a quanticized model at a four-bit rate, blah, blah, blah, blah, blah."
+  },
+  {
+   "start": 721.352,
+   "end": 732.42,
+   "speaker": "Chris Benson",
+   "text": "And you're you probably, if you've heard people talking like that or read stuff online, you're probably going, what does all that mean? if you've not been exposed to it. And that's what we're about to hit right here."
+  },
+  {
+   "start": 732.74,
+   "end": 755.06,
+   "speaker": "Chris Benson",
+   "text": "So what we're talking about first is that we need to know what kind of format, like how many bytes is going to be used by a given weight in a model. So if I have 8 billion weights, well on a per byte basis and more specifically on a bit basis, which is remember, a byte's, one byte equals eight bits."
+  },
+  {
+   "start": 755.81,
+   "end": 777.528,
+   "speaker": "Chris Benson",
+   "text": "if i'm going to have a model that's uncompressed meaning it's not quanticized as all quantized at all it's going to typically use two bytes it's uncompressed and so every one of those weights is two bytes so if i'm using a model that has 8 billion weights to it then each of those is going to take"
+  },
+  {
+   "start": 777.528,
+   "end": 789.74,
+   "speaker": "Chris Benson",
+   "text": "two bytes and so if i'm looking at the VRAM that I'm using And I'm gonna come back to that in a minute to clarify any confusion around RAM versus VRAM versus bold RAM."
+  },
+  {
+   "start": 789.98,
+   "end": 809.419,
+   "speaker": "Chris Benson",
+   "text": "But just let's say the VRAM for the moment. And I'm saying, well, it comes down to the fact that if I have, for instance, only for an 8 billion, I have a machine like my System 76 that I mentioned, which comes with 12 gigabytes of VRAM."
+  },
+  {
+   "start": 809.419,
+   "end": 828.2,
+   "speaker": "Chris Benson",
+   "text": "and I take an 8 billion parameter, each one of those parameters is using two bytes, then I can kinda say 8 times 2 is 16 gigabytes, but I only have a machine that has 12 gigabytes of VRAM, which is what I need to hold the model."
+  },
+  {
+   "start": 828.36,
+   "end": 846.71,
+   "speaker": "Chris Benson",
+   "text": "So right off the bat, that 8 billion parameter model uncompressed isn't gonna fit into the VRAM on my machine. So like we've, you know, I have 12 gigabytes of VRAM for a model that uncompressed is going to require 16 gigabytes. That's a no-go."
+  },
+  {
+   "start": 847.03,
+   "end": 863.319,
+   "speaker": "Chris Benson",
+   "text": "So at that point, I do though have an option that I can potentially look for a quantized model that has reduced the is by is compressed the model down through a method we're gonna talk in just a moment."
+  },
+  {
+   "start": 863.319,
+   "end": 878.64,
+   "speaker": "Chris Benson",
+   "text": "And it gives us the ability to take the kind of the general benefit of that model and use some compression on it. There are trade-offs to be made and still run it on the machine that I have."
+  },
+  {
+   "start": 878.96,
+   "end": 887.033,
+   "speaker": "Chris Benson",
+   "text": "And that is still incredibly powerful despite some of the trade-offs that we're gonna have to make, but we're gonna talk a little bit about that."
+  },
+  {
+   "start": 887.033,
+   "end": 899.17,
+   "speaker": "Chris Benson",
+   "text": "So if we're going to take an uncompressed model, then I mentioned before that there are a bunch of different model types and the I'm sorry, not model types, the different formats that are used to quantize these models."
+  },
+  {
+   "start": 900.05,
+   "end": 919.301,
+   "speaker": "Chris Benson",
+   "text": "And so I have to start choosing what formats do I want to do to reduce the number of bits that the weight can fill. So instead of filling that two bytes, which is 16 bits, if you recall, then maybe I want to reduce that in half, and I instead of two bytes, I'm using one byte, which is eight bits."
+  },
+  {
+   "start": 919.301,
+   "end": 925.07,
+   "speaker": "Chris Benson",
+   "text": "Or I want to reduce it farther, which is down to four bits, which is only half of a byte."
+  },
+  {
+   "start": 925.15,
+   "end": 941.79,
+   "speaker": "Chris Benson",
+   "text": "And in that case, it's kind of instead of going to the uncompressed where I have a weight that is requiring two full bytes to measure that one weight, if I go all the way down to four bits, and I can actually put two weights into a single byte."
+  },
+  {
+   "start": 941.79,
+   "end": 945.95,
+   "speaker": "Chris Benson",
+   "text": "It's been reduced it, I've reduced it from 16 bits to 4 bits."
+  },
+  {
+   "start": 946.27,
+   "end": 958.99,
+   "speaker": "Chris Benson",
+   "text": "And in doing that, I've reduced some of the precision that's available on that. And we'll talk a little bit about what that means in a couple of minutes, as I keep saying, pushing different topics down the road here."
+  },
+  {
+   "start": 959.15,
+   "end": 976.555,
+   "speaker": "Chris Benson",
+   "text": "But I want to get that it you by through compression, you're able to use certain types of formats to compress that model down so it will fit onto the machine that you have available to run that. And that's really important and the different types of formats are important."
+  },
+  {
+   "start": 976.555,
+   "end": 986.41,
+   "speaker": "Chris Benson",
+   "text": "We won't dive too far into it, but I will note that if you're a model creator out there choosing different formats, some formats serve different purposes."
+  },
+  {
+   "start": 986.57,
+   "end": 1003.685,
+   "speaker": "Chris Benson",
+   "text": "If you There are, if you want to go down to four bits and you're looking for you know, a set of weights that are kind of spread out across a range, then there are some formats that handle that spread better and are able to codify that into a smaller number of bits."
+  },
+  {
+   "start": 1003.685,
+   "end": 1016.15,
+   "speaker": "Chris Benson",
+   "text": "And there are some formats that might say, well, the distribution is really quite tight between these things, so I'm going to pick a format that handles that really well and is able to do that."
+  },
+  {
+   "start": 1016.31,
+   "end": 1028.669,
+   "speaker": "Chris Benson",
+   "text": "So What I'm getting at here is that if you're a model creator, there's a number of choices that you have to make on formats. And you can mix and match to some degree the formats. It's not just one format to rule them all."
+  },
+  {
+   "start": 1028.669,
+   "end": 1036.61,
+   "speaker": "Chris Benson",
+   "text": "You can actually have different parts of your model that use different formats within the model to kind of optimize the different areas there."
+  },
+  {
+   "start": 1036.85,
+   "end": 1049.791,
+   "speaker": "Chris Benson",
+   "text": "So there's a lot of pretty cool techniques that are used in this process of compressing a model down. to make it as efficient as possible so that you can try to reduce it down to get that space."
+  },
+  {
+   "start": 1049.791,
+   "end": 1058.53,
+   "speaker": "Chris Benson",
+   "text": "Now, coming back for a moment and let's talk about those trade-offs again, there's this notion of kind of like what am I giving up?"
+  },
+  {
+   "start": 1058.69,
+   "end": 1080.231,
+   "speaker": "Chris Benson",
+   "text": "And I mentioned it was precision. So you could kind of think of it as maybe like a ruler and the ruler has let's say centimeters on it and it's measuring a bunch of centimeters in a row and then by quantitizing it I I've reduced it from having one, two, three, four, five."
+  },
+  {
+   "start": 1080.231,
+   "end": 1086.25,
+   "speaker": "Chris Benson",
+   "text": "And let's say, by way of example, I'm only letting you have a mark every 10."
+  },
+  {
+   "start": 1086.41,
+   "end": 1106.81,
+   "speaker": "Chris Benson",
+   "text": "So you only get 10, 20, 30, 40, 50 centimeters. There's no 73. There's that doesn't exist. So if your uncompressed model, you know, might have been in our abstract kind of analogy here at a 73 mark on the centimeter, well, that's not gonna work because we've taken away some of the bits."
+  },
+  {
+   "start": 1107.05,
+   "end": 1129.39,
+   "speaker": "Chris Benson",
+   "text": "So it's closer to 70 than 80, and so you gotta move that 73 down to a 70. And if you had a 74 that was also there that would also have to be moved to a 70. A 76 might have been moved to an 80. And so you're kind of getting less precision on what those weights are going to be."
+  },
+  {
+   "start": 1129.63,
+   "end": 1140.099,
+   "speaker": "Chris Benson",
+   "text": "But in the large you have 8 billion weights as we talked about and you're still getting 8 billion parameters. They're just kind of a little bit approximate there in terms of what they're doing."
+  },
+  {
+   "start": 1140.099,
+   "end": 1146.12,
+   "speaker": "Chris Benson",
+   "text": "But in reality, you can still get tremendous benefit out of the model, even though that you have compressed it."
+  },
+  {
+   "start": 1146.28,
+   "end": 1160.81,
+   "speaker": "Chris Benson",
+   "text": "And that's quant that is what quantization is all about, is being able to kind of round to the new allowed value, round that 73 to an allowed 70 or up to 80 to get that. And that is what model creators do."
+  },
+  {
+   "start": 1160.81,
+   "end": 1175.34,
+   "speaker": "Chris Benson",
+   "text": "And so they'll not only put out maybe an uncompressed model, but they'll put out some different versions of the same model with different quantizations and so that you can use those on different platforms."
+  },
+  {
+   "start": 1175.5,
+   "end": 1191.121,
+   "speaker": "Chris Benson",
+   "text": "And so the more it's quanticized, the more it's compressed down, you know, you have to establish whether or not it's still good for your use case, but it also allows you more flexibility in terms of using models or maybe m you know models that are more quanticized."
+  },
+  {
+   "start": 1191.121,
+   "end": 1201.26,
+   "speaker": "Chris Benson",
+   "text": "You could have multiple models within the same hardware instead of just one. So there's a whole bunch of different options that that's essentially buying you along the way."
+  },
+  {
+   "start": 1202.94,
+   "end": 1216.94,
+   "speaker": "Sponsor",
+   "text": "Each week after our Practical AI production team call, I want to know what I need to prepare. Which ad is coming up? Do we have a guest? Am I researching an interview or planning a fully connected episode with my co host Daniel?"
+  },
+  {
+   "start": 1217.18,
+   "end": 1228.128,
+   "speaker": "Sponsor",
+   "text": "I want to get on with making the show, and granola is the tool I choose to help turn that conversation into a plan. Granola is an AI-powered notepad that makes your meeting notes useful."
+  },
+  {
+   "start": 1228.128,
+   "end": 1236.84,
+   "speaker": "Sponsor",
+   "text": "It captures what happens in your meetings and turns it into clean structured notes with decisions and action items pulled out and made easy to find."
+  },
+  {
+   "start": 1237.08,
+   "end": 1259.813,
+   "speaker": "Sponsor",
+   "text": "I can use it to keep my next steps clear while I stay focused on the discussion. Once you try it on a first meeting, you'll find it's pretty hard to go without. You can try it totally free. Head to granola.ai slash practicalai. That's granola.ai slash practicalai to get your time back."
+  },
+  {
+   "start": 1259.813,
+   "end": 1264.9,
+   "speaker": "Sponsor",
+   "text": "Go to granola.ai slash practicalai and try it on your next call."
+  },
+  {
+   "start": 1266.98,
+   "end": 1278.529,
+   "speaker": "Chris Benson",
+   "text": "So, you know, to kind of dive into what that might mean, if I was going, you know, we've talked about the laptop case on my Spark."
+  },
+  {
+   "start": 1278.529,
+   "end": 1304.913,
+   "speaker": "Chris Benson",
+   "text": "I currently and I'll dive into my use case in a moment but I currently use Anematron 3.5 Super VL which is a model from Nvidia that is a vision and language model and it has 120 billion weights in that model which is quite large and 120 billion And so, you know, of those, and it's called and just"
+  },
+  {
+   "start": 1304.913,
+   "end": 1309.71,
+   "speaker": "Chris Benson",
+   "text": "for reference, it's called a mixture of experts model."
+  },
+  {
+   "start": 1310.27,
+   "end": 1327.07,
+   "speaker": "Chris Benson",
+   "text": "And it uses like 12 billion active weights, typically for a, you know, a typical inference that it's doing. And so it's able to kind of reduce the number. We'll get into some of that maybe later in terms of the specifics of what that means."
+  },
+  {
+   "start": 1327.49,
+   "end": 1352.994,
+   "speaker": "Chris Benson",
+   "text": "But when you're looking at a model like that and you're saying, well, I have 120 billion and then it's gonna be, you know, two bytes for every one of that. That's 240 gigabytes right there that I would need. And that's that nematron is from the get-go larger than my Spark is able to support."
+  },
+  {
+   "start": 1352.994,
+   "end": 1355.09,
+   "speaker": "Chris Benson",
+   "text": "So significantly larger."
+  },
+  {
+   "start": 1355.41,
+   "end": 1380.995,
+   "speaker": "Chris Benson",
+   "text": "But one of the nice things about it is in addition to NVIDIA publishing that what's called a BF16 release of that model, which is one of the formats that I was kind of referring to earlier, which actually the actual number comes to 249 gigabytes, which is way too big for my Spark, they also publish"
+  },
+  {
+   "start": 1380.995,
+   "end": 1386.3,
+   "speaker": "Chris Benson",
+   "text": "a compressed one that's been quantized down to 75.1 gigabytes."
+  },
+  {
+   "start": 1386.54,
+   "end": 1393.977,
+   "speaker": "Chris Benson",
+   "text": "And that is the for that one's called the NV FP4 release. And so it has mixed precision."
+  },
+  {
+   "start": 1393.977,
+   "end": 1419.163,
+   "speaker": "Chris Benson",
+   "text": "It uses a bunch of different formats in it to have mixed precision in different parts of the model but it brings the whole model it compresses it down to where I can run that Nematron on my Spark and it works it and it's able to not only run there but at the 75.1 gigabytes that it's actually using"
+  },
+  {
+   "start": 1419.163,
+   "end": 1432.01,
+   "speaker": "Chris Benson",
+   "text": "to run, then it has room to run the operating system and it has room to run other software that's on it, some of which I'll talk about in a few minutes."
+  },
+  {
+   "start": 1432.97,
+   "end": 1450.848,
+   "speaker": "Chris Benson",
+   "text": "And I want to finish up this segment by pointing out that when I talk about video RAM. We talked about that on the laptop because traditional laptops come with hard drive, which is storage. It's not RAM. If you think of RAM, that's the part that you're actually working with."
+  },
+  {
+   "start": 1450.848,
+   "end": 1460.08,
+   "speaker": "Chris Benson",
+   "text": "It's random access memory. It's the work you can do right now and you can pull things out of storage and use it in your RAM and get work done."
+  },
+  {
+   "start": 1460.32,
+   "end": 1474.602,
+   "speaker": "Chris Benson",
+   "text": "And if it is running AI or video workloads, then we do that in VRAM. Which is what we were talking about. So there's RAM, there's VRAM, video RAM, and then there's the hard drive, all of which are separate things."
+  },
+  {
+   "start": 1474.602,
+   "end": 1481.71,
+   "speaker": "Chris Benson",
+   "text": "Now, I wanna point out before we before we let this confuse everyone on the Spark, there's a unified pool."
+  },
+  {
+   "start": 1481.87,
+   "end": 1494.642,
+   "speaker": "Chris Benson",
+   "text": "So the VRAM and the RAM are all the same thing. There is no difference in the two. And it does have different hard drive that it's pulling from, but in from a RAM and VRAM standpoint, it's all one pool."
+  },
+  {
+   "start": 1494.642,
+   "end": 1509.69,
+   "speaker": "Chris Benson",
+   "text": "The operating system is running in the same space as any applications as well as the model that you're running. So just to avoid any confusion, I wanted to call that out. And with that, we'll talk about how I use that in the next segment."
+  },
+  {
+   "start": 1510.89,
+   "end": 1530.54,
+   "speaker": "Sponsor",
+   "text": "I have AI helping control my smart home on a DGX Spark. When I give an agent a job, I want a record of what it accessed. Which files did it read, which servers did it contact? For a team using AI at work, that's what draws me to Nordlayer AI Scout, the visibility layer for Enterprise AI."
+  },
+  {
+   "start": 1530.78,
+   "end": 1550.094,
+   "speaker": "Sponsor",
+   "text": "It captures AI activity across web and desktop tools and keeps a searchable audit trail, who used which tool, what they shared, and when. It helps detect sensitive data exposure and lets teams see agents' MCP connections and block specific ones."
+  },
+  {
+   "start": 1550.094,
+   "end": 1572.01,
+   "speaker": "Sponsor",
+   "text": "I'd use that visibility to investigate unexpected activity and decide where controls belong. The first step to AI governance is visibility. Explored Nordlayer AI Scout at Nordlayer.com slash AI-scout slash practicalai. That's Nordlayer.com slash AI dash scout slash practicalai."
+  },
+  {
+   "start": 1574.51,
+   "end": 1590.721,
+   "speaker": "Chris Benson",
+   "text": "So in this segment, I wanted to talk a few minutes about like how I use the Spark in particular. And so for those of you who've turned in to tuned in to multiple episodes, you've probably heard me at different times talking about home automation."
+  },
+  {
+   "start": 1590.721,
+   "end": 1595.07,
+   "speaker": "Chris Benson",
+   "text": "It's a bit of a hobby of mine and the integration of AI into that."
+  },
+  {
+   "start": 1595.31,
+   "end": 1612.108,
+   "speaker": "Chris Benson",
+   "text": "And so wanted to talk a little bit about our setup and just, you know, maybe give you some ideas on how you can take your newfound knowledge in AI and if you want to do some self-hosting, maybe you're already doing home automation without AI and kind of talk about that use case."
+  },
+  {
+   "start": 1612.108,
+   "end": 1615.48,
+   "speaker": "Chris Benson",
+   "text": "And if not, I hope it's just a fun topic that you enjoy."
+  },
+  {
+   "start": 1616.6,
+   "end": 1636.76,
+   "speaker": "Chris Benson",
+   "text": "So one of the things that I really wanted to do was to egg to use AI to have an in-home personality for my house so that it wasn't just an automated house in a bunch of different ways. but that the house itself took on a persona that I'm talking to."
+  },
+  {
+   "start": 1636.84,
+   "end": 1653.095,
+   "speaker": "Chris Benson",
+   "text": "And so you may have used Frontier model chats, you know, OpenAI and other competitors, Gemini, you know, who whatever you're using, and you may have put it into the speaking mode that it has where you're just talking verbally and it's talking back at you."
+  },
+  {
+   "start": 1653.095,
+   "end": 1670.88,
+   "speaker": "Chris Benson",
+   "text": "And if you were to think about taking that, and hosting it locally instead of hosting it remotely and then giving it access to all of the resources and let it literally manage the resources that constitute your house, then that's the kind of thing that I was interested in doing."
+  },
+  {
+   "start": 1671.12,
+   "end": 1684.612,
+   "speaker": "Chris Benson",
+   "text": "So in addition to the Spark and the Nematron model that I was talking about, my home setup includes Home Assistant, which is a really popular open source smart home control software."
+  },
+  {
+   "start": 1684.612,
+   "end": 1696.77,
+   "speaker": "Chris Benson",
+   "text": "It also includes Frigate, which is software that we use to handle video streams of the many security cameras that we have around our house, both inside and outside."
+  },
+  {
+   "start": 1697.49,
+   "end": 1704.483,
+   "speaker": "Chris Benson",
+   "text": "We have Nematron is able to interpret the video that it's able to get from Frigate and analyze that."
+  },
+  {
+   "start": 1704.483,
+   "end": 1725.463,
+   "speaker": "Chris Benson",
+   "text": "In addition, Nematron is able to do things like control you know lights and control the you know the thermostat and a number of electronics in the house that we have different appliances that are connected into the smart home, things like CAS that maybe some of you are familiar with and historically"
+  },
+  {
+   "start": 1725.463,
+   "end": 1746.303,
+   "speaker": "Chris Benson",
+   "text": "we've been able to use apps and turn all those things on and off but I wanted to be able to speak to the house and be able to say it with through a voice path and be able to speak out loud in the house or do it on my phone, either through chat or through speaking to the phone and have the model of"
+  },
+  {
+   "start": 1746.303,
+   "end": 1759.38,
+   "speaker": "Chris Benson",
+   "text": "the house, which is currently Nematron, that's yeah, that's subject to change, be able to speak back to me just the way you would if you're talking to one of the Frontier model chat apps."
+  },
+  {
+   "start": 1759.54,
+   "end": 1779.96,
+   "speaker": "Chris Benson",
+   "text": "And so I'll point out up front that Numotron is not as capable as a Frontier model. It's an incredibly capable model, but it's not as capable as the latest Frontier model that the Frontier labs, you know, the Anthropics and the Googles and the Open AIs out there are putting out."
+  },
+  {
+   "start": 1780.76,
+   "end": 1797.254,
+   "speaker": "Chris Benson",
+   "text": "But it's still quite amazing what it can do. It can do contextual analysis of the video. And since I have it on a limited set of use cases in terms of what I wanted to address, I can kind of tune it toward those and get it."
+  },
+  {
+   "start": 1797.254,
+   "end": 1809.68,
+   "speaker": "Chris Benson",
+   "text": "So I've actually given the model a personality and it and talking and able to have conversations with it just like you would if you were talking to the frontier models."
+  },
+  {
+   "start": 1810.4,
+   "end": 1826.151,
+   "speaker": "Chris Benson",
+   "text": "But it like the personality and the house and you know, the resources within the house are all conceptually the same thing in the setup and the model understands it to be all the same thing."
+  },
+  {
+   "start": 1826.151,
+   "end": 1850.856,
+   "speaker": "Chris Benson",
+   "text": "And then I have voice speakers with mics in places around the house so that as someone is moving around the house, well, they are recognized through different types of identification, be it Bluetooth, recognizing devices that they're carrying, be it voice print, be it recognition in terms of video"
+  },
+  {
+   "start": 1850.856,
+   "end": 1852.1,
+   "speaker": "Chris Benson",
+   "text": "identification."
+  },
+  {
+   "start": 1852.34,
+   "end": 1867.231,
+   "speaker": "Chris Benson",
+   "text": "So the family members or people that are commonly here at the house are actually known and can be addressed specifically and the model knows what room they're in. and understands a certain amount of context about what's going on in those."
+  },
+  {
+   "start": 1867.231,
+   "end": 1877.43,
+   "speaker": "Chris Benson",
+   "text": "It can also, if they're going back to the idea of security cameras, if it detects somebody that's unknown coming up, it can identify what's happening contextually."
+  },
+  {
+   "start": 1877.59,
+   "end": 1892.63,
+   "speaker": "Chris Benson",
+   "text": "Like it can notify me, Chris, there is a strange man walking up your driveway who is holding a gun. you might I thought you'd want to know that was happening and we can take we can take you know measures against that from a security perspective."
+  },
+  {
+   "start": 1892.95,
+   "end": 1911.27,
+   "speaker": "Chris Benson",
+   "text": "So we have a whole bunch of different capabilities around the smart home that are built around the model and so like enjoying tinkering I like to be able to the model may change over time and I've got a whole bunch of things to set up new models pretty quickly on that and see what they can do."
+  },
+  {
+   "start": 1912.09,
+   "end": 1918.49,
+   "speaker": "Chris Benson",
+   "text": "But that's a pretty cool use case from my standpoint where I'm able to try to do that."
+  },
+  {
+   "start": 1920.41,
+   "end": 1938.882,
+   "speaker": "Sponsor",
+   "text": "Ever had to talk a coding agent out of a bad idea? Our sponsor, ARCA, pays you for sharing conversations you've had with AI coding tools. Those sessions help ARCA build better training exercises for AI. A few days ago, I built the new Practical AI website with Claude Code."
+  },
+  {
+   "start": 1938.882,
+   "end": 1943.01,
+   "speaker": "Sponsor",
+   "text": "More than once, Claude suggested a plan with one small catch."
+  },
+  {
+   "start": 1943.25,
+   "end": 1958.713,
+   "speaker": "Sponsor",
+   "text": "I couldn't log into the system it wanted me to use, so I explained what I could access and asked it to find another way. That's the kind of conversation I share with ARCA that I love a coding agent that asks what I have access to before it makes a plan."
+  },
+  {
+   "start": 1958.713,
+   "end": 1962.93,
+   "speaker": "Sponsor",
+   "text": "ARCA's free desktop app finds coding sessions saved on your computer."
+  },
+  {
+   "start": 1963.17,
+   "end": 1978.21,
+   "speaker": "Sponsor",
+   "text": "You pick one, that you're comfortable sharing and you submit it for a quote. If ARCA approves the session, you get paid. Use the link in the show notes to go straight to ARCA, download it for free, and start getting paid for the AI work you already do."
+  },
+  {
+   "start": 1982.53,
+   "end": 1998.961,
+   "speaker": "Chris Benson",
+   "text": "So you know, one of the things that I think is really important is that like doing a lot of these things are using resources in the Nematron model that I'm currently using or whatever I might be using at the point where you're listening to this podcast episode."
+  },
+  {
+   "start": 1998.961,
+   "end": 2006.83,
+   "speaker": "Chris Benson",
+   "text": "And so I wanted to point out that like everything you're doing has a cost. There's a performance criteria associated with it."
+  },
+  {
+   "start": 2007.55,
+   "end": 2029.659,
+   "speaker": "Chris Benson",
+   "text": "When you're doing voice activation, it has to all the things that happen in real life were like I speak, I stop speaking, The system has to recognize I've stopped speaking, it has to take what it's heard, it has to process that and convert it into tokens and through the computing process, you know,"
+  },
+  {
+   "start": 2029.659,
+   "end": 2034.17,
+   "speaker": "Chris Benson",
+   "text": "give me, it evaluates that, gives me speech back and process."
+  },
+  {
+   "start": 2034.25,
+   "end": 2039.938,
+   "speaker": "Chris Benson",
+   "text": "So all and all these things then have to sound something that works well for a human conversation."
+  },
+  {
+   "start": 2039.938,
+   "end": 2057.178,
+   "speaker": "Chris Benson",
+   "text": "So there's a whole bunch of fine-tuning, which I'm not gonna get into today, that allows harder processing to be deferred, little things that the things like, you know, where I may have the model say, one moment, Chris, while I address something, if it needs more time to process, depending on the"
+  },
+  {
+   "start": 2057.178,
+   "end": 2057.7,
+   "speaker": "Chris Benson",
+   "text": "activity."
+  },
+  {
+   "start": 2057.86,
+   "end": 2069.78,
+   "speaker": "Chris Benson",
+   "text": "And then there's all sorts of priorities around what's more important and how do we handle something and if we need compute from happening or inference happening from different sources at the same time."
+  },
+  {
+   "start": 2070.49,
+   "end": 2090.689,
+   "speaker": "Chris Benson",
+   "text": "what gets preference and why and how what's a lot of the nuance but there's a whole bunch of different kind of configuration that happens in that so you know going through that and i know i mentioned the word token a moment ago if you're not familiar with that it means kind of a piece of text"
+  },
+  {
+   "start": 2090.689,
+   "end": 2106.82,
+   "speaker": "Chris Benson",
+   "text": "because remember even if i'm talking with voice my voice is transcribed into tokens which are able to be processed and that represents a little piece of text along the way, just to give a quick definition of how that's how that works."
+  },
+  {
+   "start": 2107.06,
+   "end": 2114.252,
+   "speaker": "Chris Benson",
+   "text": "So there is a cost to each of these activities and performance criteria around those."
+  },
+  {
+   "start": 2114.252,
+   "end": 2136.76,
+   "speaker": "Chris Benson",
+   "text": "And so you have to hone the system to be able to accommodate all those things so that each one of the required functions that I'm asking the house to do can be addressed and they're all quanticized and safety concerns are addressed above and beyond all other things."
+  },
+  {
+   "start": 2137.32,
+   "end": 2151.441,
+   "speaker": "Chris Benson",
+   "text": "You know, human conversation is fairly high in the priority list to make it natural, whereas if, you know, just like if I ask a really hard question on a Frontier chatbot, It might take a little while as, you know, you'll sit there and wait."
+  },
+  {
+   "start": 2151.441,
+   "end": 2159.82,
+   "speaker": "Chris Benson",
+   "text": "And I have it to where, you know, there might be a quick response of let me work on that, like I mentioned, and then it goes off and does that."
+  },
+  {
+   "start": 2159.9,
+   "end": 2172.426,
+   "speaker": "Chris Benson",
+   "text": "And that's actually a lower priority, even though it might be a really important technical job I have it doing, because the expectation is that could take quite a long time to go address."
+  },
+  {
+   "start": 2172.426,
+   "end": 2185.22,
+   "speaker": "Chris Benson",
+   "text": "So as we integrate this in, it it's able to really be effective at the human interfacing that we're doing in terms of how the model is able to serve not only me, but remember, it's my family."
+  },
+  {
+   "start": 2185.62,
+   "end": 2192.502,
+   "speaker": "Chris Benson",
+   "text": "It reca it has to recognize dogs, because I have dogs and we and we have wild animals outside the house."
+  },
+  {
+   "start": 2192.502,
+   "end": 2212.157,
+   "speaker": "Chris Benson",
+   "text": "The cameras have to be able to understand that that's actually a group of deer going across and, you know, with the you know with the antlers and stuff and not necessarily a human with a you know a weapon or something like that so that kind of contextual nuance matters when you place these models"
+  },
+  {
+   "start": 2212.157,
+   "end": 2218.51,
+   "speaker": "Chris Benson",
+   "text": "into these real situations and are tuning them for the specific use case that you're looking at."
+  },
+  {
+   "start": 2218.99,
+   "end": 2240.27,
+   "speaker": "Chris Benson",
+   "text": "I think the that's really added quite an amazing dimension by using a model like Nematron, which is large enough for context, because we could have done object identification with much smaller models. There are things and they that you can actually, there are models that don't even need a GPU."
+  },
+  {
+   "start": 2240.43,
+   "end": 2254.539,
+   "speaker": "Chris Benson",
+   "text": "You can do them on a CPU and with they have a library of objects that they can identify and, you know, you can say, I see a person with a with a thing and stuff like that, but it doesn't give you the context."
+  },
+  {
+   "start": 2254.539,
+   "end": 2272.65,
+   "speaker": "Chris Benson",
+   "text": "Whereas when you have the larger model that's actually able to understand the scene that things are occurring within, it really, it really makes a big difference in terms of the quality of AI kind of integrating in with, with what you're, you know, what you're doing."
+  },
+  {
+   "start": 2272.97,
+   "end": 2282.33,
+   "speaker": "Chris Benson",
+   "text": "And the fact that it's able to do that in the voice mechanism where it understands the performance criteria and the priorities that have to happen."
+  },
+  {
+   "start": 2283.35,
+   "end": 2303.985,
+   "speaker": "Chris Benson",
+   "text": "you know and you know you know much of which is clock based you know where you're when that spoken you know when I talked about that process of speaking and you know you can you kind of start the clock as you finish speaking the model's taking the request in the model is trying to decode the words"
+  },
+  {
+   "start": 2303.985,
+   "end": 2313.68,
+   "speaker": "Chris Benson",
+   "text": "and the remaining tokens are coming out all of these things in the context of something happening on my driveway or in my yard or something."
+  },
+  {
+   "start": 2313.84,
+   "end": 2324.561,
+   "speaker": "Chris Benson",
+   "text": "And we live on several acres, so there's quite a lot to be assessed by the security cameras. And all that's tied in as well with frigate and with Home Assistant and some other systems."
+  },
+  {
+   "start": 2324.561,
+   "end": 2333.36,
+   "speaker": "Chris Benson",
+   "text": "I have some custom systems that I've written in Rust that offer some custom functionality in addition to the different plugins that Home Assistant has."
+  },
+  {
+   "start": 2333.52,
+   "end": 2353.524,
+   "speaker": "Chris Benson",
+   "text": "So all of those things really make quite a robust experience. And so with that I will stop boring you with my with my intelligent home automation setup and we will turn to another use case in the next segment."
+  },
+  {
+   "start": 2353.524,
+   "end": 2379.08,
+   "speaker": "Chris Benson",
+   "text": "So let's return to I talked earlier about that just my day-to-day laptop is a system 76 serval WS as 32 gigs RAM, 2 terabyte smart drive, it has 12 gigabytes of VRAM, so it's very different from the Spark that has that open pool. And that really limits what I can do."
+  },
+  {
+   "start": 2379.24,
+   "end": 2404.213,
+   "speaker": "Chris Benson",
+   "text": "So we're down to assessing models by that 12 terabyte limit, though with some big with some big considerations take into account, I can use the RAM by moving things into RAM, not VRAM if it's a model that's larger than it'll work and some and most of the model might be running in VRAM and then there"
+  },
+  {
+   "start": 2404.213,
+   "end": 2409.79,
+   "speaker": "Chris Benson",
+   "text": "could be a part, but there are performance characteristics on that."
+  },
+  {
+   "start": 2409.95,
+   "end": 2428.512,
+   "speaker": "Chris Benson",
+   "text": "And so because it's a very different much more constrained than my Spark environment, I really focus on different types of models that are very different from the home automation use case. that I can run on the laptop in a productive way."
+  },
+  {
+   "start": 2428.512,
+   "end": 2443.72,
+   "speaker": "Chris Benson",
+   "text": "And so, you know, kind of turning toward that, I can, I, I am really looking at things that will work productively for me in that 12 gigabyte VRAM constraint and that are on my day-to-day laptop."
+  },
+  {
+   "start": 2443.88,
+   "end": 2452.087,
+   "speaker": "Chris Benson",
+   "text": "And keep in mind, I still have subscriptions to Frontier models that I use regularly. You know, I use Cloud Code."
+  },
+  {
+   "start": 2452.087,
+   "end": 2472.06,
+   "speaker": "Chris Benson",
+   "text": "literally every day, for writing code and it's brilliant at that, though I am more and more, I just as an aside, starting to turn toward sort some of the non-frontier models for coding as these models are getting better for some of the coding needs that aren't way out there."
+  },
+  {
+   "start": 2472.22,
+   "end": 2484.602,
+   "speaker": "Chris Benson",
+   "text": "So if I'm looking for incredible design and really novel architecture or something where I'm using Claud code, maybe fable, for that and backing it down to opus for some of that implementation."
+  },
+  {
+   "start": 2484.602,
+   "end": 2495.06,
+   "speaker": "Chris Benson",
+   "text": "But now I'm also starting to include some of the things that I can run either on my laptop or turning to Nematron to do some of the stuff, depending on what it is."
+  },
+  {
+   "start": 2495.7,
+   "end": 2511.043,
+   "speaker": "Chris Benson",
+   "text": "And so that also keeps me from using up my subscriptions to those Frontier models too early and potentially saves me a little bit of money there over time. And so I wanted to talk a little bit about the kind of thing. So as I've mentioned before, I'm writing a couple of books."
+  },
+  {
+   "start": 2511.043,
+   "end": 2517.8,
+   "speaker": "Chris Benson",
+   "text": "I know I it seems like I'm forever saying I'm writing and not have written, have published or whatever, very close on one."
+  },
+  {
+   "start": 2518.6,
+   "end": 2537.523,
+   "speaker": "Chris Benson",
+   "text": "The two books are The Art of Swarming and one is the same as the episode title from last week, which is Humans in a Posthuman World, where the book goes into much more detail. about what I discussed in last w last week's episode, which I mentioned at the top of the show."
+  },
+  {
+   "start": 2537.523,
+   "end": 2542.55,
+   "speaker": "Chris Benson",
+   "text": "So, but having said that, as an author, so I have to write my own words."
+  },
+  {
+   "start": 2542.71,
+   "end": 2554.07,
+   "speaker": "Chris Benson",
+   "text": "So the actual words that go in the book have to be human generated and there's tons of AI text detectors out there and it's very it's not hard to do that. So that has to happen."
+  },
+  {
+   "start": 2554.15,
+   "end": 2574.565,
+   "speaker": "Chris Benson",
+   "text": "But I'm able to use AI in all sorts of ways as a research assistant to accelerate my understanding of the topic and how I perceive my own topics that I'm writing into these books and to get materials for me and to consolidate them into so anyone who's written a book, you tend to use software to"
+  },
+  {
+   "start": 2574.565,
+   "end": 2586.33,
+   "speaker": "Chris Benson",
+   "text": "write a book and you'll kind of have the manuscript, but you'll have a whole bunch of kind of research folders around it and different software handles it different ways."
+  },
+  {
+   "start": 2586.89,
+   "end": 2607.097,
+   "speaker": "Chris Benson",
+   "text": "But your notes and connections between different things and for me with especially with two books they're very different books but there are connections between them and I'm also connecting material. And so all of these ancillary activities are great things to use to use an AI model for."
+  },
+  {
+   "start": 2607.097,
+   "end": 2612.43,
+   "speaker": "Chris Benson",
+   "text": "while saving the actual writing of the manuscript itself for you, the human."
+  },
+  {
+   "start": 2612.75,
+   "end": 2619.638,
+   "speaker": "Chris Benson",
+   "text": "But it makes a huge difference on your productivity to be able to do that, to be able to get a lot of those connections with the models."
+  },
+  {
+   "start": 2619.638,
+   "end": 2630.83,
+   "speaker": "Chris Benson",
+   "text": "And that leaves you as an author to get things faster, understand how to put it together, run some experiments on what how you want to put it together to make it better, and then be able to focus on getting the words out."
+  },
+  {
+   "start": 2630.99,
+   "end": 2642.846,
+   "speaker": "Chris Benson",
+   "text": "And so wanted to talk a little bit about kind of what's involved in that and some of the things that I've done. And in that capacity, I've used I've used various models."
+  },
+  {
+   "start": 2642.846,
+   "end": 2653.58,
+   "speaker": "Chris Benson",
+   "text": "I've been trying out different models with different formats and stuff, but wanted to walk through a little bit about, you know, kind of what that means."
+  },
+  {
+   "start": 2653.74,
+   "end": 2670.95,
+   "speaker": "Chris Benson",
+   "text": "And so when I'm looking at a model, one of the things I didn't talk about in the last section, which I probably should about, is like before I even, you know, download a model, I'll look at the file name and the card, like it's on Hugging Face or something, and learn about the model ahead of time."
+  },
+  {
+   "start": 2671.11,
+   "end": 2690.922,
+   "speaker": "Chris Benson",
+   "text": "And so there you can learn about kind of the different quantization options that are available which download do you want what are the sizes you know how much room do you have you can start thinking about well I can find the ones that are gonna fit onto my platform, some of which aren't, some of"
+  },
+  {
+   "start": 2690.922,
+   "end": 2694.67,
+   "speaker": "Chris Benson",
+   "text": "which are. And of the ones that fit, do they make sense?"
+  },
+  {
+   "start": 2694.91,
+   "end": 2709.71,
+   "speaker": "Chris Benson",
+   "text": "Can I reasonably run other things that need the VRAM on my laptop in addition to that? I can probably use most of the VRAM in most cases, but there's a lot of decisions and you can decide that ahead of time in terms of, you know, what you're trying to do."
+  },
+  {
+   "start": 2709.87,
+   "end": 2723.787,
+   "speaker": "Chris Benson",
+   "text": "And you can also make decisions on things like run times where you can you know, I mentioned earlier about the notion of like splitting a model between GPU and CPU if you want to do that."
+  },
+  {
+   "start": 2723.787,
+   "end": 2732.57,
+   "speaker": "Chris Benson",
+   "text": "And there are common inference engines or runtimes and those two terms mean the same thing for all practical purposes."
+  },
+  {
+   "start": 2732.57,
+   "end": 2748.05,
+   "speaker": "Chris Benson",
+   "text": "One that's well known is called llama.cpp and llama.cpp is a runtime that can use both CPU and GPU and so there's a lot of models and in some cases you can just use that to run very small models just on CPUs."
+  },
+  {
+   "start": 2748.13,
+   "end": 2763.865,
+   "speaker": "Chris Benson",
+   "text": "So for those of you who think an AI model, maybe you have an older laptop that doesn't have a GPU or not a m not much of a GPU on it and you're thinking I can't really do that. Well you may be able to by running models on la with llama.cpu I'm sorry llama.cpp."
+  },
+  {
+   "start": 2763.865,
+   "end": 2766.77,
+   "speaker": "Chris Benson",
+   "text": "I may have said CPU before if I did I apologize."
+  },
+  {
+   "start": 2766.85,
+   "end": 2781.811,
+   "speaker": "Chris Benson",
+   "text": "I'm going too fast on your laptop so that gives you a bunch of capabilities but you can look at the different options on the, you know, you know, what how the weights are formatted and kind of pick."
+  },
+  {
+   "start": 2781.811,
+   "end": 2800.02,
+   "speaker": "Chris Benson",
+   "text": "So as you're doing that, you know, I wanted to talk a little bit about like how some of this really plays in to my workflow and how I actually use it. I talked a little bit about kind of like the notes and grouping notes and stuff like that."
+  },
+  {
+   "start": 2801.03,
+   "end": 2814.961,
+   "speaker": "Chris Benson",
+   "text": "And for me, another thing in addition to managing notes and organizing the work that I talked about, particularly in humans in a post-human world, which is a book that makes lots of predictions."
+  },
+  {
+   "start": 2814.961,
+   "end": 2824.87,
+   "speaker": "Chris Benson",
+   "text": "And those of you who listened last week got some of those, i at a very high level, at least at a and the book goes into a lot more detail."
+  },
+  {
+   "start": 2825.03,
+   "end": 2830.282,
+   "speaker": "Chris Benson",
+   "text": "And so One of the thing I like to use the models for is organizing predictions."
+  },
+  {
+   "start": 2830.282,
+   "end": 2850.093,
+   "speaker": "Chris Benson",
+   "text": "I may make some predictions and then I'll go to frontier models also to help with some of my prediction the predictions that I'm making in the books, the because there's a lot and there's a lot of causal chains of predictions in there that, you know, if that happens, then this is likely to happen,"
+  },
+  {
+   "start": 2850.093,
+   "end": 2852.42,
+   "speaker": "Chris Benson",
+   "text": "then if that, then that can happen."
+  },
+  {
+   "start": 2852.58,
+   "end": 2870.69,
+   "speaker": "Chris Benson",
+   "text": "And so I spread that, some of the stuff I'll do off in a service, in a subscription that I'm using, but more and more I'm doing that on, especially as I hone it down. So I may kinda arrive at what I think is going to happen and provide the supports and justification."
+  },
+  {
+   "start": 2870.93,
+   "end": 2883.354,
+   "speaker": "Chris Benson",
+   "text": "And then I'm able to fine-tune some of those predictions using the local models, which is a lot more convenient to just have it there. It breaks my workflow up a lot less."
+  },
+  {
+   "start": 2883.354,
+   "end": 2905.078,
+   "speaker": "Chris Benson",
+   "text": "And I think that's something to note about why I wouldn't just go to a frontier model is the ability to kind of break is to get the work done without breaking my workflow where the model can be doing concurrently what I'm working on and making suggestions at the same time almost collaboratively and"
+  },
+  {
+   "start": 2905.078,
+   "end": 2914.16,
+   "speaker": "Chris Benson",
+   "text": "I can decide which way I want to go with the narrative before I ever get to the manuscript writing manuscript writing itself."
+  },
+  {
+   "start": 2914.29,
+   "end": 2937.01,
+   "speaker": "Chris Benson",
+   "text": "And so that can really help. Plus, with that, I have a fairly extensive set of notes because I've been working on these books between the two of them for more than two years in my own time. They're not re neither book itself is actually related to my day job. This is my nights and weekends stuff."
+  },
+  {
+   "start": 2937.09,
+   "end": 2939.99,
+   "speaker": "Chris Benson",
+   "text": "And I have a bunch of documents on the laptop."
+  },
+  {
+   "start": 2939.99,
+   "end": 2958.9,
+   "speaker": "Chris Benson",
+   "text": "that I use retrieval augmented generation rag which we've talked about on previous episodes to go in and look at some of the stuff that I've either written in the past or notes I've put together that may not be part of the book but they have a broader implication over a couple of years and it'll say"
+  },
+  {
+   "start": 2958.9,
+   "end": 2977.18,
+   "speaker": "Chris Benson",
+   "text": "hey you were addressing this a while back you may want to bring that in that might have an appropriate place And so I can use a local model to do that kind of in real time as I'm working on the process instead of stopping, going to a frontier model, letting it go off, letting it come back."
+  },
+  {
+   "start": 2977.9,
+   "end": 2988.072,
+   "speaker": "Chris Benson",
+   "text": "It so I the way that I use each one, you know, is really the what frontier versus the local on my laptop is really quite different."
+  },
+  {
+   "start": 2988.072,
+   "end": 3011.134,
+   "speaker": "Chris Benson",
+   "text": "And so But I do still be, you know, before I do still go to those frontier chats that if I have like something that's beyond the local model, like a whole new area of research within swarming and swarming being my area of technical expertise, as many people know, I bring it up on the podcast very"
+  },
+  {
+   "start": 3011.134,
+   "end": 3011.91,
+   "speaker": "Chris Benson",
+   "text": "regularly."
+  },
+  {
+   "start": 3012.07,
+   "end": 3028.47,
+   "speaker": "Chris Benson",
+   "text": "And so if it is a truly like I go, what about this whole thing? I want to go explore, I want to ask questions, I want to talk about the technologies. then that's bigger than my than the smaller model on the laptop can do. And so I'll run out and do that. And so that's part of that workflow."
+  },
+  {
+   "start": 3029.11,
+   "end": 3040.24,
+   "speaker": "Chris Benson",
+   "text": "And so I guess in general, I really just wanted to kind of describe what the utility, like how one makes judgments about what models to use."
+  },
+  {
+   "start": 3040.24,
+   "end": 3064.091,
+   "speaker": "Chris Benson",
+   "text": "how they fit into your different environments and like how one's workflow can take into account the fact that you have models on different platforms with different capabilities and have yet a cohesive workflow that lets you move through those things and integrates frontier models wherever that makes"
+  },
+  {
+   "start": 3064.091,
+   "end": 3069.1,
+   "speaker": "Chris Benson",
+   "text": "sense because I still do use frontier models for lots of stuff."
+  },
+  {
+   "start": 3069.91,
+   "end": 3075.579,
+   "speaker": "Chris Benson",
+   "text": "despite the fact that I've been focusing on the local ones in this particular show."
+  },
+  {
+   "start": 3075.579,
+   "end": 3095.59,
+   "speaker": "Chris Benson",
+   "text": "So, you know, going back, I hope that if you end up in, you know, going back full circle, you end up in that holiday party scenario where you are having a discussion with your friends and you're talking about what you're doing on your laptop or whatever hardware you have available for models."
+  },
+  {
+   "start": 3096.04,
+   "end": 3103.744,
+   "speaker": "Chris Benson",
+   "text": "And or maybe somebody brings up a quantized model and you're like and in your head you're able to go, I know exactly what that is."
+  },
+  {
+   "start": 3103.744,
+   "end": 3121.228,
+   "speaker": "Chris Benson",
+   "text": "They're talking about compression and you can turn back and ask about what formats are in use, what kind of models, whether they're doing mixed formats on it and how they made the choices on what models to use and what, you know, like if they're looking at different options, how are they making"
+  },
+  {
+   "start": 3121.228,
+   "end": 3125.08,
+   "speaker": "Chris Benson",
+   "text": "their choices and how do those choices relate to their use cases?"
+  },
+  {
+   "start": 3126.04,
+   "end": 3142.744,
+   "speaker": "Chris Benson",
+   "text": "And all of this makes a whole lot more sense in terms of being a productive AI practitioner, whether you're a professional or an amateur, that is able to productively use models to get the work done, whatever your passion is."
+  },
+  {
+   "start": 3142.744,
+   "end": 3158.26,
+   "speaker": "Chris Benson",
+   "text": "And, you know, I've covered the book writing and I've covered the home automation scenarios that I spend a lot of my time on and hopefully you have some ideas on really what you might be able to do with these."
+  },
+  {
+   "start": 3158.5,
+   "end": 3175.731,
+   "speaker": "Chris Benson",
+   "text": "But I would be delighted if you are simply walking away with the notion of maybe your future isn't just frontier model software with a subscription anymore, but maybe you're going to take advantage of hardware you already have or you maybe you're it maybe it changes what laptop you buy next."
+  },
+  {
+   "start": 3175.731,
+   "end": 3180.57,
+   "speaker": "Chris Benson",
+   "text": "in terms of what you could do because there may be something that this is spawned."
+  },
+  {
+   "start": 3180.73,
+   "end": 3194.176,
+   "speaker": "Chris Benson",
+   "text": "So I hope that you will let us know that we have a brand on Thanksgiving. I did not I don't think I previously announced this but on Thanksgiving we launched the new practicalai website at practicalai.show."
+  },
+  {
+   "start": 3194.176,
+   "end": 3213.693,
+   "speaker": "Chris Benson",
+   "text": "Again that's practicalai.show it has both the video it has the audio you can choose how you want to listen to us it has the ability to link to all of our different social channels as well as all of our different podcasting channels because there are different platforms different folks are listening"
+  },
+  {
+   "start": 3213.693,
+   "end": 3215.39,
+   "speaker": "Chris Benson",
+   "text": "to this on or watching on."
+  },
+  {
+   "start": 3216.03,
+   "end": 3236.983,
+   "speaker": "Chris Benson",
+   "text": "And so it also has some other features that I'll let you discover on your own on that. But I hope that you go there, maybe link into some of our social channels, share what Your ideas for how you're using different open weights models that are locally hosted. Can't wait to hear some of those."
+  },
+  {
+   "start": 3236.983,
+   "end": 3250.57,
+   "speaker": "Chris Benson",
+   "text": "And we're looking forward to having you back on another episode here to talk about some more stuff next week. Until then, this is Chris Benson, your co-host. I am signing off. And take care."
+  },
+  {
+   "start": 3255.29,
+   "end": 3270.887,
+   "speaker": "Narrator",
+   "text": "Alright, that's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 3270.887,
+   "end": 3285.33,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show. Check them out at predictionguard.com. Also, thanks to Breakmaster Cylinder for the beats and to you for listening. That's all for now. But you'll hear from us again next week."
+  }
+ ]
+}
