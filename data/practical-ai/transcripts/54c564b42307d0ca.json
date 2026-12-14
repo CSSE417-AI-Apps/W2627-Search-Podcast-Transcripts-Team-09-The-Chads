@@ -1,0 +1,1410 @@
+{
+ "filename": "54c564b42307d0ca",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Models, Harnesses, and Multi-Agent Systems"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: AI has moved far beyond chatbots, but what exactly are AI models, agents, agent harnesses, and multi-agent systems, and why do they matter? In this episode, Daniel and Chris break down the terminology behind today's AI landscape, explain the differences between AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "features and autonomous agents, and explore why organizations are shifting toward fleets of AI agents powered by multiple models. They also discuss open vs. closed models, enterprise AI architectures, vendor lock-in, and practical ways to begin adopting agentic AI in your own organization. If you"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "feel left behind by this ongoing agentic AI revolution that has rapidly accelerated to warp speed, then this episode is the catch-up primer you've been waiting for! Featuring: Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Daniel Whitenack – Website, GitHub, X Sponsors: Framer: The enterprise-"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "grade website builder that lets your team ship faster. Get 30% off at framer.com/practicalai Midwest AI Summit: Join AI practitioners on October 15 in Indianapolis for practical sessions, hands-on discussions, and real-world AI solutions. Use code PracticalAI20 to save 20% on your registration."
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "https://midwestaisummit.com/#tickets Prediction Guard: A self-hosted AI control plane for running agents in high impact environments. predictionguard.com/practicalai Resources and Events: Register for upcoming webinars here! Prior Webinars from our partner Prediction Guard Midwest AI Summit 2026"
+  },
+  {
+   "start": 1.76,
+   "end": 17.58,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI Podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.58,
+   "end": 35.74,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 35.82,
+   "end": 37.42,
+   "speaker": "Narrator",
+   "text": "Now onto the show."
+  },
+  {
+   "start": 41.18,
+   "end": 55.727,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI Podcast. This is Daniel Whitenack. I am CEO at Prediction Guard, and I'm joined as always by my cohost, Benson, who is a principal AI and autonomy research engineer."
+  },
+  {
+   "start": 55.727,
+   "end": 76.313,
+   "speaker": "Daniel",
+   "text": "And on these episodes where it's just the two of us, no no guests, we like to take take a moment to really, sometimes talk about just a topic we wanna talk about and learn about, sometimes be more educational, dig into specific details, and I think that's more of the direction we wanted to go today."
+  },
+  {
+   "start": 76.313,
+   "end": 77.205,
+   "speaker": "Daniel",
+   "text": "Right, Chris?"
+  },
+  {
+   "start": 77.445,
+   "end": 83.603,
+   "speaker": "Chris",
+   "text": "It is, and actually, we've done several of these recently, and I think it's important to call out."
+  },
+  {
+   "start": 83.603,
+   "end": 97.74,
+   "speaker": "Chris",
+   "text": "If you've been listening to some of the recent episodes, there's so much happening right now that one of the priorities for us in the show is to try to help people really stay up with what's going on, not just from a newsy In"
+  },
+  {
+   "start": 97.74,
+   "end": 98.38,
+   "speaker": "Daniel",
+   "text": "practical way"
+  },
+  {
+   "start": 98.38,
+   "end": 109.01,
+   "speaker": "Chris",
+   "text": "so that you can actually go do this yourself in your organizations. We kind of realized that while there are some We always have a huge funnel of guests to come in."
+  },
+  {
+   "start": 109.01,
+   "end": 128.13,
+   "speaker": "Chris",
+   "text": "We realized we needed to kind of pause and take a few episodes and try to just get people caught up to where they need to be, because so much is happening right now, and so that's a big part of why we're doing this right now, and so we hope this is gonna be helpful for a lot of folks out there."
+  },
+  {
+   "start": 128.13,
+   "end": 138.787,
+   "speaker": "Daniel",
+   "text": "Yeah, This is always evolving, and the way people use terms is always evolving, so it's it's useful to even sometimes redefine some of those terms."
+  },
+  {
+   "start": 138.787,
+   "end": 150.459,
+   "speaker": "Daniel",
+   "text": "And I I promise we won't belabor this point too long, but I do I do think it's worth us defining a few terms here up up front so we're just all on the same page."
+  },
+  {
+   "start": 150.459,
+   "end": 170.903,
+   "speaker": "Daniel",
+   "text": "We're talking about the same thing, and some of these we've defined before in other episodes, like you said, but again, the semantic variance of terms changes over time, and it's, it's worth just updating and and reminding. So the the first term obviously is an AI model or a model."
+  },
+  {
+   "start": 170.903,
+   "end": 179.53,
+   "speaker": "Daniel",
+   "text": "And very often, and this actually hasn't changed, although maybe some of the things we refer to as models have changed."
+  },
+  {
+   "start": 179.53,
+   "end": 195.24,
+   "speaker": "Daniel",
+   "text": "But an AI model is really if if you're more coming from, like, the technical side, you might think about this like a function or a software function. Maybe if you're coming from another angle, really, it's just a transformation of data. Right?"
+  },
+  {
+   "start": 195.24,
+   "end": 201.77,
+   "speaker": "Daniel",
+   "text": "Like, I give you an image and you tell me what's in the image. It transforms to objects in the image."
+  },
+  {
+   "start": 201.77,
+   "end": 214.81,
+   "speaker": "Daniel",
+   "text": "That's an object recognition model. Right? Or I give you a series of words and you tell me what words should come next. So that's a large language model. It's a transformation of input to output."
+  },
+  {
+   "start": 215.215,
+   "end": 233.527,
+   "speaker": "Daniel",
+   "text": "It's a function implemented in software, and these models generally do a a single type of transformation. So a large language model does that transformation that I mentioned. It takes input words or text and then generates text output."
+  },
+  {
+   "start": 233.527,
+   "end": 251.995,
+   "speaker": "Daniel",
+   "text": "Language vision model changes the input side changes, so it might take language or text plus images or just images and then produces text output. An image generation model, as the name might suggest, takes in text and goes the other way."
+  },
+  {
+   "start": 251.995,
+   "end": 271.164,
+   "speaker": "Daniel",
+   "text": "It generates an image out out the other side of the function or data transformation. There's, you know, image basically, any combination. Just think of the model as that data transformation, and then you could have a lot of things on the input side. You could have a lot of things on the output side."
+  },
+  {
+   "start": 271.164,
+   "end": 280.685,
+   "speaker": "Daniel",
+   "text": "And depending what type of type of data is coming in on the input side coming out on the output side, we refer to these as different types of models."
+  },
+  {
+   "start": 280.685,
+   "end": 302.008,
+   "speaker": "Daniel",
+   "text": "So an LLM, a language vision model, an image generation model, a video generation model, forecasting model, an autoregressive model in that case, an anomaly detection model, etcetera, etcetera. There there's all sorts of types of models, and not all these are neural network based models."
+  },
+  {
+   "start": 302.008,
+   "end": 323.48,
+   "speaker": "Daniel",
+   "text": "A lot of the ones we typically think of today are, but a model itself could be composed of guts that take a variety of forms, and the the way that that function does the transformation, that could take a variety of forms. But at the end of the day, it's a function or a data transformation."
+  },
+  {
+   "start": 323.48,
+   "end": 338.345,
+   "speaker": "Chris",
+   "text": "No. That's a great explanation. And and it really like, the architectures have gotten much more complicated over the years able to do a lot more functionally, but at the end of the day, you mentioned neural networks and stuff."
+  },
+  {
+   "start": 338.345,
+   "end": 357.618,
+   "speaker": "Chris",
+   "text": "It's still neural networks kind of plus plus architecturally in terms of how that function is, but I really like the notion of a function because you give it an input and you get an output, which in this case we call an inference, and kinda keeping that in your mind as to what it is is pretty"
+  },
+  {
+   "start": 357.618,
+   "end": 375.18,
+   "speaker": "Chris",
+   "text": "important because it's not magic. We get a lot of that in mass media about AI, and so yeah, we're talking neural network based architectures that are able to do transformations along the way, and now we're building all sorts of stuff around it, like agents, you know?"
+  },
+  {
+   "start": 375.18,
+   "end": 386.94,
+   "speaker": "Daniel",
+   "text": "Yeah. Exactly. And and maybe one distinction too that's really important with these models is some are what's called open weight or or open source models. Some are closed models."
+  },
+  {
+   "start": 386.94,
+   "end": 387.58,
+   "speaker": "Chris",
+   "text": "Good point."
+  },
+  {
+   "start": 387.58,
+   "end": 399.37,
+   "speaker": "Daniel",
+   "text": "And and so these models can take at the end of the day, they're all kind of doing the same the same sort of thing, but the way that you can access them as a user might be different."
+  },
+  {
+   "start": 399.37,
+   "end": 411.42,
+   "speaker": "Daniel",
+   "text": "And some people might have seen in the news, even just in recent days, NVIDIA and others making pleas to the community around the importance of open weight models or open source models."
+  },
+  {
+   "start": 411.42,
+   "end": 427.444,
+   "speaker": "Daniel",
+   "text": "So what this means is if you're gonna run that function, if you're gonna run that data transformation, so you're gonna take text in and generate text, or you're gonna take text in and generate an image. Some there's really two components to that."
+  },
+  {
+   "start": 427.444,
+   "end": 432.59,
+   "speaker": "Daniel",
+   "text": "One is you have to have software that runs that model and actually executes it."
+  },
+  {
+   "start": 432.59,
+   "end": 449.87,
+   "speaker": "Daniel",
+   "text": "The other thing is that you need what are called parameters or weights and biases. These are just a dataset of numbers that configures that software function to operate in the way that it operates. And so you need both of those things."
+  },
+  {
+   "start": 449.87,
+   "end": 464.43,
+   "speaker": "Daniel",
+   "text": "And sometimes you you as a user may have act direct access to both of those things for a given model. So let's take, for example, an an open model, like a maybe a Gemma model or something like that."
+  },
+  {
+   "start": 464.43,
+   "end": 484.232,
+   "speaker": "Daniel",
+   "text": "You can go to Hugging Face. You can download the weights of that, and there is software that runs it, the transformers library from from Hugging Face, for example. And so you can have both of those components. You can run it, you know, on your own laptop in your cloud environment wherever."
+  },
+  {
+   "start": 484.232,
+   "end": 499.39,
+   "speaker": "Daniel",
+   "text": "Other models are not released, either the software component or the and or the data component of the weights are not released, and those are generally called closed models often kind of just accessed through a managed API."
+  },
+  {
+   "start": 499.39,
+   "end": 509.279,
+   "speaker": "Daniel",
+   "text": "So programmatic interface or a chat interface or other interfaces. And those are sitting behind a company's proprietary infrastructure. They're still running the software."
+  },
+  {
+   "start": 509.279,
+   "end": 520.21,
+   "speaker": "Daniel",
+   "text": "They they still have the same thing that they're running on their end, just their version of it, and they keep that proprietary as their IP. So that's what we mean by open weight or closed."
+  },
+  {
+   "start": 520.21,
+   "end": 542.319,
+   "speaker": "Chris",
+   "text": "One more thing to throw in that, because it's relevant to the rest of the conversation, is these models can be of many different sizes, What we call frontier models, which are the largest, most complicated, and produce the most sophisticated output often require hardware that is going to be"
+  },
+  {
+   "start": 542.319,
+   "end": 560.706,
+   "speaker": "Chris",
+   "text": "prohibitively expensive, and so that is a huge investment if you're gonna go that way. The cloud providers and these top tier model creators have enormous data centers filled with server racks to manage this. Not all models are at that level."
+  },
+  {
+   "start": 560.706,
+   "end": 578.56,
+   "speaker": "Chris",
+   "text": "You mentioned Gemma, which is some of the gradually smaller models that can be downloaded and run locally with whatever hardware you have available. If they're open, well, Gemas are open, and there's others as well, both out of Europe."
+  },
+  {
+   "start": 578.56,
+   "end": 583.52,
+   "speaker": "Chris",
+   "text": "There's a lot out of China, which is kind of the palette house of open models Can"
+  },
+  {
+   "start": 583.52,
+   "end": 584.72,
+   "speaker": "Daniel",
+   "text": "be. Yep."
+  },
+  {
+   "start": 584.72,
+   "end": 599.335,
+   "speaker": "Chris",
+   "text": "And And so, it's interesting that we're in a moment where if you're wanting to run a fairly sophisticated model on your own, on your own server, you're probably most likely going to a Chinese model these days."
+  },
+  {
+   "start": 599.735,
+   "end": 600.135,
+   "speaker": "Daniel",
+   "text": "They're the best."
+  },
+  {
+   "start": 601.0,
+   "end": 614.745,
+   "speaker": "Chris",
+   "text": "They're the best right now. Or if you're willing to do APIs for closed models, the American based ones are still leading in that space. So that's just a general shakeout of where things are at this moment."
+  },
+  {
+   "start": 614.745,
+   "end": 627.385,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah. Okay, so model, open weight, closed. What the agent, and or the agent harness, Chris? What are we talking about there?"
+  },
+  {
+   "start": 627.53,
+   "end": 645.057,
+   "speaker": "Chris",
+   "text": "Yeah, we're like, if you just, we've used this before. If you think about the model, that function that's trying to do something fairly sophisticated, its output is kind of being the brain, then historically we've had these chatbots, and there wasn't a lot."
+  },
+  {
+   "start": 645.057,
+   "end": 655.627,
+   "speaker": "Chris",
+   "text": "It was more of the Oracle was sitting there and you gave it some input and it gave you some output. It was still like, Oh, okay, I'm having a conversation."
+  },
+  {
+   "start": 655.627,
+   "end": 667.63,
+   "speaker": "Chris",
+   "text": "But the big change in the last year has been AgenTx, and that's where you have one or more agents that is a type of software that is a task to go do something out in the world."
+  },
+  {
+   "start": 667.63,
+   "end": 684.541,
+   "speaker": "Chris",
+   "text": "It might be on your system. It might be in robotics. It could be almost anything that you want it to be, and you can have one or more that are working together, and they are managed by that agentic harness that you referenced, which is a software system."
+  },
+  {
+   "start": 684.541,
+   "end": 691.598,
+   "speaker": "Chris",
+   "text": "I've heard it described as an operating system for AI, where it is accessing the models that you're using."
+  },
+  {
+   "start": 691.598,
+   "end": 706.445,
+   "speaker": "Chris",
+   "text": "It is managing the agents and orchestrating what they are doing and how they're working on that, and so it kind of gives you a body of software that you're able to use to get productivity done, to get productive tasks done."
+  },
+  {
+   "start": 706.605,
+   "end": 716.47,
+   "speaker": "Chris",
+   "text": "So agents are smaller bits of that that are in the harness, but it's all just software, including the model at the end of the day, and that's important to keep."
+  },
+  {
+   "start": 716.47,
+   "end": 727.445,
+   "speaker": "Chris",
+   "text": "Some of these can require sophisticated hardware, but at the end of the day, the model, the agent, the harness, all these are just different types of software that work together."
+  },
+  {
+   "start": 727.445,
+   "end": 741.748,
+   "speaker": "Daniel",
+   "text": "Yeah. May maybe one way to think about it is you have that one model, which is a function, an input output, and the amount of code and software surrounding that to do various things can vary. Right?"
+  },
+  {
+   "start": 741.748,
+   "end": 758.146,
+   "speaker": "Daniel",
+   "text": "So initially in the very early or or in the earlier days, and earlier days, I'm meaning, you know, a couple of years ago or or whenever it was, we we had software that was basically just a chat interface, a thin chat interface."
+  },
+  {
+   "start": 758.146,
+   "end": 765.225,
+   "speaker": "Daniel",
+   "text": "And to your point, there wasn't a lot of business logic between that chat interface and the model."
+  },
+  {
+   "start": 765.225,
+   "end": 782.407,
+   "speaker": "Daniel",
+   "text": "Basically, what you put into the chat interface, that was almost exactly what went into the model and what came out of the model was almost exactly what came back to you. Now the amount of business logic that you can apply on top of that model can vary widely. Right?"
+  },
+  {
+   "start": 782.407,
+   "end": 786.782,
+   "speaker": "Daniel",
+   "text": "And the but that would be kind of like AI embedded in your software."
+  },
+  {
+   "start": 786.782,
+   "end": 802.87,
+   "speaker": "Daniel",
+   "text": "Think the distinction of the agent, which is very interesting is and what I would consider an AI application or an AI feature within your software is really something that is meant to have a one to one interaction with you as a user of that software."
+  },
+  {
+   "start": 802.87,
+   "end": 811.975,
+   "speaker": "Daniel",
+   "text": "So a chat interface, go in and I type something in and I expect a response back, and then I type something in. It's turn based."
+  },
+  {
+   "start": 811.975,
+   "end": 827.89,
+   "speaker": "Daniel",
+   "text": "Or maybe there's things like in financial software where you go in and there's an AI model that makes a prediction for a future, you know, cash flow, variance or or something like that. Right? And so those are AI features."
+  },
+  {
+   "start": 827.89,
+   "end": 848.004,
+   "speaker": "Daniel",
+   "text": "What I think is different about the agent, again, it to your point, is not fundamentally different in terms of how you it's still software that surrounds the model. Right? But it the what the software is meant to do is to accomplish a goal and in many cases to operate with autonomy."
+  },
+  {
+   "start": 848.004,
+   "end": 857.03,
+   "speaker": "Daniel",
+   "text": "And that's where I think the agent is different. So it's tied into systems that are within your company or within your context."
+  },
+  {
+   "start": 857.03,
+   "end": 868.895,
+   "speaker": "Daniel",
+   "text": "So if it's a personal agent, maybe it's tied into your email. It's tied into your WhatsApp. It's tied into your Google Drive. It's tied into your messaging interfaces. It's tied into your calendar."
+  },
+  {
+   "start": 868.895,
+   "end": 880.861,
+   "speaker": "Daniel",
+   "text": "Right? If it's a company agent, maybe it's tied into your NetSuite, and it's tied into your Workday, and it's tied into your transactional databases, etcetera."
+  },
+  {
+   "start": 880.861,
+   "end": 899.149,
+   "speaker": "Daniel",
+   "text": "And you express an outcome to that agent and or encode a goal with that agent, and it operates at least with some level of autonomy without a back and forth with a human to accomplish that outcome or maintain that goal or accomplish that goal."
+  },
+  {
+   "start": 899.149,
+   "end": 908.33,
+   "speaker": "Daniel",
+   "text": "I I think that's that's really a a key differentiator when it comes to an AI application or an AI feature versus an agent."
+  },
+  {
+   "start": 909.37,
+   "end": 925.285,
+   "speaker": "Sponsor",
+   "text": "It's more important than ever for businesses to move super fast with updates to their website, to their landing pages, to their SEO, to their AEO content that is surfacing things and answer engines."
+  },
+  {
+   "start": 925.685,
+   "end": 947.617,
+   "speaker": "Sponsor",
+   "text": "And it's just not sustainable when a new landing page or website update turns into a pile of tickets and handoffs. Our our partner Framer actually makes that process move so much faster. Teams can collaborate in real time, iterate on the same pages, and publish instantly."
+  },
+  {
+   "start": 947.617,
+   "end": 970.597,
+   "speaker": "Sponsor",
+   "text": "Thousands of businesses already use Framer as a pro website builder, I'd really encourage you to check them out. You can learn more and get more out of your site from a Framer specialist or get started building free today at framer.com/practicalai for 30% off a Framer Pro annual plan."
+  },
+  {
+   "start": 970.597,
+   "end": 978.66,
+   "speaker": "Sponsor",
+   "text": "That's framer.com/practicalai for 30% off. Framer.com/practicalai. Rules and restrictions may apply."
+  },
+  {
+   "start": 978.905,
+   "end": 997.609,
+   "speaker": "Daniel",
+   "text": "Well, Chris, the the that was, I think, a great a great set of hopefully hopefully, we didn't muddy the water within any within any of our definitions of of things, but I think that was that was some good context setting when it comes to some of the terms that we're about to to use."
+  },
+  {
+   "start": 997.609,
+   "end": 1001.31,
+   "speaker": "Daniel",
+   "text": "Did did we miss anything, and what what is your thought?"
+  },
+  {
+   "start": 1001.31,
+   "end": 1005.55,
+   "speaker": "Daniel",
+   "text": "What what kind kinds of questions have been on your mind recently in terms of clarification?"
+  },
+  {
+   "start": 1006.51,
+   "end": 1021.075,
+   "speaker": "Chris",
+   "text": "Yeah. I think you set the stage really well, and I think in terms of that connection that the agent has to kind of real world things that a person's company or it could be in their house. It doesn't have to be a business."
+  },
+  {
+   "start": 1021.075,
+   "end": 1032.872,
+   "speaker": "Chris",
+   "text": "There's all sorts of different contexts here, but you're giving those agents access to things that matter is the bottom line, and you're giving them tasks to do on how to do that."
+  },
+  {
+   "start": 1032.872,
+   "end": 1046.185,
+   "speaker": "Chris",
+   "text": "And you were kind of addressing the single agent moment, but the next level above that is to start having multiple agents that each have purposes to a task level, and then they are starting to interact."
+  },
+  {
+   "start": 1046.265,
+   "end": 1068.056,
+   "speaker": "Chris",
+   "text": "And when you get to that level, you really start That's where the autonomy of what agents are, or the potential of what agents can do is really realized, because instead of you as a human kind of being the recipient of each thing there that the agent is doing, and it's really almost an assistant to"
+  },
+  {
+   "start": 1068.056,
+   "end": 1081.466,
+   "speaker": "Chris",
+   "text": "you, you can actually assign agents to go out and work together to accomplish multiple tasks in a complex environment, and where different agents have different purposes and expertise."
+  },
+  {
+   "start": 1081.466,
+   "end": 1092.835,
+   "speaker": "Chris",
+   "text": "And so they are gonna be able to kind of focus with that, and then after that, they're going to be able to, interact with each other and get this work done."
+  },
+  {
+   "start": 1093.395,
+   "end": 1112.292,
+   "speaker": "Sponsor",
+   "text": "If you're listening to the Practical AI podcast, I'm guessing that you value practicality, not just the hype around AI, which is why I think you should check out the Midwest AI Summit. This is an amazing event. I'm gonna be there this year. It's happening October 15 in Indianapolis."
+  },
+  {
+   "start": 1112.292,
+   "end": 1115.23,
+   "speaker": "Sponsor",
+   "text": "This is an event like no other I've been to."
+  },
+  {
+   "start": 1115.23,
+   "end": 1129.046,
+   "speaker": "Sponsor",
+   "text": "There's actually an AI engineering lounge where for free, you can go up and get expert advice from practitioners and get feedback on your architecture, your design, your agentic harness."
+  },
+  {
+   "start": 1129.046,
+   "end": 1150.737,
+   "speaker": "Sponsor",
+   "text": "Whatever you're looking at, you can get feedback on in real time in between amazing speakers that are on the main stage. So don't miss this event, again, October 15 in Indianapolis, and you can use the code Practical AI 20 for 20% off. So go to midwestaisummit.com and grab your ticket today."
+  },
+  {
+   "start": 1150.737,
+   "end": 1153.485,
+   "speaker": "Sponsor",
+   "text": "Use code Practical AI 20 for 20% off."
+  },
+  {
+   "start": 1153.485,
+   "end": 1155.725,
+   "speaker": "Sponsor",
+   "text": "Midwestaisummit.com."
+  },
+  {
+   "start": 1155.725,
+   "end": 1175.192,
+   "speaker": "Chris",
+   "text": "So that was a great explanation of getting us kind of, you know, from basic models into the world of human model of chatbot and into the world of agents and what's different there if you introduce the agent into the process. After that, you can start multiplying out these resources."
+  },
+  {
+   "start": 1175.192,
+   "end": 1181.039,
+   "speaker": "Chris",
+   "text": "So by virtue of having that agent, you have the harness that the agent is working in."
+  },
+  {
+   "start": 1181.039,
+   "end": 1201.332,
+   "speaker": "Chris",
+   "text": "It might be fairly trivial if you're just barely getting into it, but you can actually start expanding those and looking at what different types of more complicated tasks you want to address where you have not just one agent, but you might have multiple agents that are each addressing different"
+  },
+  {
+   "start": 1201.332,
+   "end": 1217.773,
+   "speaker": "Chris",
+   "text": "specialties, if you will, and potentially each of those agents has access to different resources within maybe a larger enterprise, where not one agent can go everywhere and do everything, but they have to start interacting to get job done."
+  },
+  {
+   "start": 1217.773,
+   "end": 1228.16,
+   "speaker": "Chris",
+   "text": "And you mentioned prior to the break that as you get agents, you start moving into some level of autonomy and permissions in terms of what they can do."
+  },
+  {
+   "start": 1228.16,
+   "end": 1248.584,
+   "speaker": "Chris",
+   "text": "And so as you get multiple agents and you start deciding what agent roles are going to be and how those agents should interact and what they have access to, then you can really start getting a lot of productive work done through your group of agents at this point that is largely autonomous, and you"
+  },
+  {
+   "start": 1248.584,
+   "end": 1269.076,
+   "speaker": "Chris",
+   "text": "can give the system instructions that have specific outcomes that you're looking for, and you either encode those into that, and they're gonna go and work within the parameters, as we've learned with some of the security breaches lately, within the parameters that you set, assuming that you set them"
+  },
+  {
+   "start": 1269.076,
+   "end": 1282.533,
+   "speaker": "Chris",
+   "text": "effectively enough at this point or you have agents doing that for you, then they're gonna go do a certain number of tasks that you've identified as productive with specific outcomes tied to those."
+  },
+  {
+   "start": 1282.533,
+   "end": 1289.978,
+   "speaker": "Chris",
+   "text": "And you can get lots of really productive work done this way, and this is kind of where things are right now."
+  },
+  {
+   "start": 1289.978,
+   "end": 1308.08,
+   "speaker": "Chris",
+   "text": "The one other thing I'll throw in before throwing it back over to you, Daniel, is that along with multiple agents, people are starting to recognize that different types of models can contribute. You can have larger models for some things, smaller models for others."
+  },
+  {
+   "start": 1308.08,
+   "end": 1321.235,
+   "speaker": "Chris",
+   "text": "Some are more specialized, some are more general, and depending on what you need to get done, you can start having an architecture with multiple models and many agents doing this. What's your experience so far in this realm?"
+  },
+  {
+   "start": 1321.555,
+   "end": 1336.283,
+   "speaker": "Daniel",
+   "text": "Well, I might have a follow-up question for you because I know you obviously spend a lot of time thinking about autonomy and even you know, fleets or or swarms of of agents or, autonomous entities."
+  },
+  {
+   "start": 1336.283,
+   "end": 1358.711,
+   "speaker": "Daniel",
+   "text": "But, I I'm wondering, people may be very familiar with the, you know, some listeners may have used AI systems a lot where there there was that turn based thing, like, oh, I'm gonna I'm gonna always have my chat GBT tab up or my Claude tab or, you know, Claude code, and there's a back and forth going"
+  },
+  {
+   "start": 1358.711,
+   "end": 1360.654,
+   "speaker": "Daniel",
+   "text": "on with with those things."
+  },
+  {
+   "start": 1360.654,
+   "end": 1382.335,
+   "speaker": "Daniel",
+   "text": "What could you do you have any examples in your mind of things that might be impossible in that mode for, like, a single agent maybe interacting with a single human, but that would be possible for a fleet or a swarm of agents that's operating, you know, more autonomously in the background."
+  },
+  {
+   "start": 1382.335,
+   "end": 1391.53,
+   "speaker": "Daniel",
+   "text": "Do you have any examples that come to mind or or things that you can think of that that people could grasp onto concretely?"
+  },
+  {
+   "start": 1391.53,
+   "end": 1406.118,
+   "speaker": "Chris",
+   "text": "Yeah. I'll try to do that. A little tricky because of the the space that I work in, but I'm gonna try to genericize this a little bit. You mentioned the notion of fleets and swarms of agents, and those are actually two different things."
+  },
+  {
+   "start": 1406.118,
+   "end": 1410.26,
+   "speaker": "Chris",
+   "text": "A swarm is usually a fleet, but a fleet is not necessarily a swarm."
+  },
+  {
+   "start": 1410.26,
+   "end": 1413.78,
+   "speaker": "Chris",
+   "text": "And I don't want to get us off into an autonomy conversation about what this"
+  },
+  {
+   "start": 1413.78,
+   "end": 1419.78,
+   "speaker": "Daniel",
+   "text": "There's a changelog episode about this, so maybe we'll link that in the show notes."
+  },
+  {
+   "start": 1420.26,
+   "end": 1421.46,
+   "speaker": "Chris",
+   "text": "We could do that."
+  },
+  {
+   "start": 1421.46,
+   "end": 1442.501,
+   "speaker": "Chris",
+   "text": "So when you have a lot of agents, and you're giving them each certain capabilities and access to certain things, then you can start thinking about situations that you might have been afraid to use systems in before and places where you definitely want a person controlling everything because of the"
+  },
+  {
+   "start": 1442.501,
+   "end": 1446.525,
+   "speaker": "Chris",
+   "text": "time sensitivity or care that they have to bring to bear."
+  },
+  {
+   "start": 1446.525,
+   "end": 1467.707,
+   "speaker": "Chris",
+   "text": "And so we talked about cybersecurity in last week's episode, and that's a good place where if you're under an attack and your organization is needing to defend, it might very well be there are many agents, as we saw in the last episode, that were involved, but your defense against that as well might"
+  },
+  {
+   "start": 1467.707,
+   "end": 1484.794,
+   "speaker": "Chris",
+   "text": "be many agents that are operating either as a bunch of individuals with some crossover or a swarm where there's a lot of crossover communication and task sharing between them, because you're humans that suddenly your systems are under attack."
+  },
+  {
+   "start": 1484.794,
+   "end": 1498.845,
+   "speaker": "Chris",
+   "text": "Maybe it starts with a denial of service or something that you notice, but then you notice that there are breaches in different systems, and it's happening very rapidly in 2026 compared to even 2025."
+  },
+  {
+   "start": 1498.845,
+   "end": 1506.47,
+   "speaker": "Chris",
+   "text": "And so at this point, it's very difficult for the humans to keep up with that, as we talked about last week."
+  },
+  {
+   "start": 1506.47,
+   "end": 1522.992,
+   "speaker": "Chris",
+   "text": "And so you can have agents assigned to operate your cybersecurity defenses in different aspects of your organization and each one to be responsible for different parts of that so that as breaches occur, you have different agents responsible for that."
+  },
+  {
+   "start": 1522.992,
+   "end": 1537.465,
+   "speaker": "Chris",
+   "text": "So that is kind of a broad use case because everyone needs some level of cyber in today's world, and if you're not addressing cyber, you're gonna feel pain at some point. So that's something that goes across industries."
+  },
+  {
+   "start": 1537.465,
+   "end": 1556.895,
+   "speaker": "Chris",
+   "text": "Another quick example, without diving too far into it, is that though most people are not used to pervasive robotics everywhere now, at least in most Western countries they're not, we're right on the cusp of that, and as production capabilities are getting less and less expensive to do it, and"
+  },
+  {
+   "start": 1556.895,
+   "end": 1570.245,
+   "speaker": "Chris",
+   "text": "capabilities of what different types of robots and drones can do, we're seeing more of that. And I mean, case in point, Walmart advertises drone delivery, as does Amazon, and we're seeing more of those."
+  },
+  {
+   "start": 1570.245,
+   "end": 1578.847,
+   "speaker": "Chris",
+   "text": "You'll start to see robots popping up around. I know you have already done that near your house. I remember talking about that, and this will happen more and more."
+  },
+  {
+   "start": 1578.847,
+   "end": 1594.521,
+   "speaker": "Chris",
+   "text": "And agents in robotics are incredibly useful because there's a lot of things that have to happen, both from a functional standpoint, from what I would call a mission standpoint, but you could call it an objective standpoint, and from a safety standpoint in terms of not accidentally doing harm out"
+  },
+  {
+   "start": 1594.521,
+   "end": 1604.811,
+   "speaker": "Chris",
+   "text": "there in the world, which is easy because you have a physical device that's doing something and interacting with real world things, including people, and so there's a whole set of considerations."
+  },
+  {
+   "start": 1604.811,
+   "end": 1619.535,
+   "speaker": "Chris",
+   "text": "And having agents that are designed to handle those tasks and having the resources on board so that they don't lose contact, they don't have to worry about losing contact with a cloud provider or something, is becoming increasingly important, and we'll see more and more of that."
+  },
+  {
+   "start": 1619.535,
+   "end": 1638.501,
+   "speaker": "Chris",
+   "text": "So these are all One is kind of out in the world with us, and one is cyber, but there's a lot of places that I'll bet people can find in their own industry where the necessities may be real time or near real time or just such complexity that having lots of agents interoperating together is gonna"
+  },
+  {
+   "start": 1638.501,
+   "end": 1639.59,
+   "speaker": "Chris",
+   "text": "become necessary."
+  },
+  {
+   "start": 1639.59,
+   "end": 1646.792,
+   "speaker": "Daniel",
+   "text": "Yeah. And I think you can start to think through some of those flows in your own business as well."
+  },
+  {
+   "start": 1646.792,
+   "end": 1664.137,
+   "speaker": "Daniel",
+   "text": "Like, if you think in manufacturing, for example, you may get notifications from some of your suppliers that then create a trigger for a first agent to actually process that notification and realize, oh, we've got a vendor problem here."
+  },
+  {
+   "start": 1664.137,
+   "end": 1679.423,
+   "speaker": "Daniel",
+   "text": "And then maybe there's another agent that does research for, you know, vendors to replace your raw materials that are now at risk within your supply chain, and that's automatically triggered and just happens."
+  },
+  {
+   "start": 1679.423,
+   "end": 1690.08,
+   "speaker": "Daniel",
+   "text": "And then that generates something that is then output into orders or or draft information that goes into NetSuite and interacts with that system."
+  },
+  {
+   "start": 1690.24,
+   "end": 1694.194,
+   "speaker": "Daniel",
+   "text": "And all of these things could be happening in the background."
+  },
+  {
+   "start": 1694.194,
+   "end": 1711.304,
+   "speaker": "Daniel",
+   "text": "One of the things that I'm experimenting with, Chris, and I forget if I our listeners will will forgive me if I'm repeating an example that I already used, but I've been experimenting with this, with this example in workshops and discussions that I've been having."
+  },
+  {
+   "start": 1711.304,
+   "end": 1719.665,
+   "speaker": "Daniel",
+   "text": "Over the last over the last few years, I've got into to motor racing quite a bit, not myself, doing any of it, but just as a fan."
+  },
+  {
+   "start": 1719.665,
+   "end": 1733.275,
+   "speaker": "Daniel",
+   "text": "And I remember always throughout my career, everyone would use the example of the f one pit stop as in kind of like leadership discussions and team discussions about how a team should work together well. Right?"
+  },
+  {
+   "start": 1733.275,
+   "end": 1743.142,
+   "speaker": "Daniel",
+   "text": "And and often how that would go is, like, you'd look at how the pit stop evolved over time from, like, whatever, twenty seconds down to two seconds."
+  },
+  {
+   "start": 1743.142,
+   "end": 1761.21,
+   "speaker": "Daniel",
+   "text": "And then you realize, well, the the way that they're able to do that is they literally have a single person do a very specific task and nothing else, like move the tire from here to here. And that's all that's all they do, and everybody coordinates well with one another."
+  },
+  {
+   "start": 1761.21,
+   "end": 1771.744,
+   "speaker": "Daniel",
+   "text": "And it used to be in those leadership or team building discussions, they would talk about, you know, how the team could work together well when it was people."
+  },
+  {
+   "start": 1771.744,
+   "end": 1791.745,
+   "speaker": "Daniel",
+   "text": "Now I think what's interesting is every individual human working in a business, like me as a CEO or you as a research engineer, whoever that is, we're actually elevated from doing a a single task really well in our position to we're actually elevated more to the team principal or strategist level of"
+  },
+  {
+   "start": 1791.745,
+   "end": 1792.745,
+   "speaker": "Daniel",
+   "text": "the f one team."
+  },
+  {
+   "start": 1792.745,
+   "end": 1809.579,
+   "speaker": "Daniel",
+   "text": "And now each person can actually have a high performing team of agents under them, each of which do various tasks very well. And you're now thinking more at the strategic or outcome based level like that team principle, like that strategist. Right?"
+  },
+  {
+   "start": 1809.579,
+   "end": 1827.77,
+   "speaker": "Daniel",
+   "text": "So I think actually if you think about it this way, it does a couple things. One is it it kind of empowers people to maybe think about all of those elements in their job where they might have this team of of agents to to help them and actually operate on their behalf."
+  },
+  {
+   "start": 1827.77,
+   "end": 1845.983,
+   "speaker": "Daniel",
+   "text": "It helps you understand maybe, like, the level at which you should be thinking, and I think it actually elevates the human in the situation because now they're able to actually apply their domain knowledge, their strategy, their their kind of outcome based thinking, towards towards the goals that"
+  },
+  {
+   "start": 1845.983,
+   "end": 1862.848,
+   "speaker": "Daniel",
+   "text": "matter for the for the business. Now that's the more positive side of things. Obviously, you could argue, well, not everybody's gonna be operating at that strategy outcome level. Then how many strategists do you need, and do you need less humans, and what is everybody's job?"
+  },
+  {
+   "start": 1862.848,
+   "end": 1866.895,
+   "speaker": "Daniel",
+   "text": "And there's a whole series of questions that could come from that."
+  },
+  {
+   "start": 1866.895,
+   "end": 1880.06,
+   "speaker": "Daniel",
+   "text": "Right? But I find it, at least to be a useful, you know, a a useful tool to think about how this might operate in terms of your immediate surroundings and your business."
+  },
+  {
+   "start": 1880.06,
+   "end": 1880.91,
+   "speaker": "Chris",
+   "text": "That's right."
+  },
+  {
+   "start": 1880.91,
+   "end": 1900.47,
+   "speaker": "Chris",
+   "text": "And it's important to recognize that this is you know, one of the reasons, like I said at the beginning of the episode, we're doing some of these episodes, addressing some of these are this is happening really fast in terms of the availability, but so is the understanding that we really wanna bring"
+  },
+  {
+   "start": 1900.47,
+   "end": 1915.778,
+   "speaker": "Chris",
+   "text": "all people along so everyone can benefit from this capability. But this is changing global economics gradually, and so it's not something It can seem very esoteric to a lot of people who aren't familiar with where AgenTicks are today."
+  },
+  {
+   "start": 1915.778,
+   "end": 1935.273,
+   "speaker": "Chris",
+   "text": "If I sit down with my extended family at a family outing and try to have that, and they're aware that something's happening, but they don't know it super well, and so we'll talk a little bit about that, but this is the kind of thing you really want to get on top of, because it's moving quickly and"
+  },
+  {
+   "start": 1935.273,
+   "end": 1949.665,
+   "speaker": "Chris",
+   "text": "it's creating huge competitive advantage in some organizations, while others it's diminishing rapidly. So I just wanted to draw the importance of kind of grabbing what the agentic economy looks like as early as possible."
+  },
+  {
+   "start": 1950.145,
+   "end": 1960.806,
+   "speaker": "Sponsor",
+   "text": "As you're listening to this episode, you can tell that there's a lot to think about. There's a lot to know when you're scaling up your digital workforce of agents."
+  },
+  {
+   "start": 1960.806,
+   "end": 1971.403,
+   "speaker": "Sponsor",
+   "text": "I'm leading a company called Prediction Guard, which provides an AI control plane to help you actually scale your digital workforce in a governed, controlled way."
+  },
+  {
+   "start": 1971.403,
+   "end": 1981.148,
+   "speaker": "Sponsor",
+   "text": "We help you look at your supply chain, including models, MCP servers, making sure that you know what's in your supply chain, that you can track that."
+  },
+  {
+   "start": 1981.148,
+   "end": 2000.444,
+   "speaker": "Sponsor",
+   "text": "We institute runtime governance over all agent interactions, controlling that behavior as agents operating in your environment, and we provide observability around what those agents are doing and any policies that they're violating so you can be sure that your agents are under control and being"
+  },
+  {
+   "start": 2000.444,
+   "end": 2017.515,
+   "speaker": "Sponsor",
+   "text": "scaled in a way that's governed. Please check us out at predictionguard.com and book a call with myself and my team this week to talk through how you can scale your digital workforce while applying zero trust and maintaining control. That's predictionguard.com."
+  },
+  {
+   "start": 2017.515,
+   "end": 2029.263,
+   "speaker": "Daniel",
+   "text": "Well, Chris, I I, of course, you know, it's probably no secret to our listeners. We're always using AI to help us do these interviews or do research or or whatever."
+  },
+  {
+   "start": 2029.263,
+   "end": 2042.945,
+   "speaker": "Daniel",
+   "text": "One of the things that that I did in prepping for this conversation, Chris, was just get get a few prompts and maybe questions that people are wrestling with right now for for us to consider."
+  },
+  {
+   "start": 2043.505,
+   "end": 2051.974,
+   "speaker": "Daniel",
+   "text": "And so I don't know how many of these we'll get through, but I thought that they were interesting prompts to to us. Okay."
+  },
+  {
+   "start": 2051.974,
+   "end": 2071.431,
+   "speaker": "Daniel",
+   "text": "Which, one one of them which I thought was interesting is is multi agent architecture, so these fleet swarms, whatever you consider, is that really the future, or are we just compensating for limitations that better models will remove? Meaning, models seemingly will get better."
+  },
+  {
+   "start": 2071.431,
+   "end": 2078.99,
+   "speaker": "Daniel",
+   "text": "So do we really need multi agent systems, or is the better model just gonna be able to solve those problems?"
+  },
+  {
+   "start": 2079.07,
+   "end": 2096.365,
+   "speaker": "Chris",
+   "text": "So I think it's an apples and oranges thing, and that is, we've talked about A third route. Yeah, there you go. I think will be Models will get better, and there may be some models that can do quite a bit for you without deploying multiple models in your system."
+  },
+  {
+   "start": 2096.365,
+   "end": 2099.467,
+   "speaker": "Chris",
+   "text": "Depends on the nature of the system, obviously."
+  },
+  {
+   "start": 2099.467,
+   "end": 2116.96,
+   "speaker": "Chris",
+   "text": "There will be other systems, especially as you're moving away from where you can host giant frontier models of the future to where your resources are more limited, where I think you're going to be dealing with lots of smaller models that are more specific on tasks."
+  },
+  {
+   "start": 2118.0,
+   "end": 2132.797,
+   "speaker": "Chris",
+   "text": "And at the end of the day though, you're still talking about those are functions. At the beginning of the episode, you gave us a great way of understanding what models are, and at the end of the day, those are functions, and they gotta do stuff."
+  },
+  {
+   "start": 2132.797,
+   "end": 2150.009,
+   "speaker": "Chris",
+   "text": "And so I personally am quite convinced that multi agent architectures not only are where things are going, I think they will be absolutely and completely pervasive in the future, to the point where we won't wanna talk about them at all because they'll just be so built into the fabric."
+  },
+  {
+   "start": 2150.009,
+   "end": 2158.585,
+   "speaker": "Chris",
+   "text": "And so I'm actually actively writing a book on this topic, among other things. So yes, we are going into a world where this is not going away."
+  },
+  {
+   "start": 2160.01,
+   "end": 2160.97,
+   "speaker": "Chris",
+   "text": "I'll leave it there."
+  },
+  {
+   "start": 2160.97,
+   "end": 2184.038,
+   "speaker": "Daniel",
+   "text": "Yeah. I I think that's a great perspective. And another prompt here, well, another one I I found interesting is, do we think we're moving towards a future of more interchangeable models in these agents, or are we gonna see a future where most things are very vertically integrated agent stacks."
+  },
+  {
+   "start": 2184.038,
+   "end": 2207.42,
+   "speaker": "Daniel",
+   "text": "And just to kind of highlight for people maybe that don't aren't aren't as familiar with some of these dynamics happening right now, there's one side of things which maybe is lives in the world of it's sometimes more open, not always open, though, open source agent, harnesses, but things like, for"
+  },
+  {
+   "start": 2207.42,
+   "end": 2218.64,
+   "speaker": "Daniel",
+   "text": "example, Landgraf or Pydantic agents or Hermes agent or open claw, etcetera, etcetera. Name name your favorite one, framework or agent harness."
+  },
+  {
+   "start": 2218.64,
+   "end": 2234.195,
+   "speaker": "Daniel",
+   "text": "And within these frameworks or agent harnesses, you can interchange the model like the brain as as you mentioned. So that could be a closed brain model. It could be an open one. You could use multiple, etcetera, etcetera."
+  },
+  {
+   "start": 2234.195,
+   "end": 2241.445,
+   "speaker": "Daniel",
+   "text": "But there there's a distinction there between that harness and framework layer and the the model layer."
+  },
+  {
+   "start": 2241.445,
+   "end": 2261.757,
+   "speaker": "Daniel",
+   "text": "Then then you can look at other stacks, like maybe you look more towards, in built agent features in Anthropic or OpenAI's platform, but also others, whether it's like IBM Watson agent thingy. I forget what it's called or, you know, the hyperscalers."
+  },
+  {
+   "start": 2261.757,
+   "end": 2269.72,
+   "speaker": "Daniel",
+   "text": "AWS has that agent core thing, I think, like others. These are very opinionated approaches. Right?"
+  },
+  {
+   "start": 2269.72,
+   "end": 2277.96,
+   "speaker": "Daniel",
+   "text": "To say, hey. We're gonna do all the different things of the stack. We're gonna do them in an opinionated way. We're vertically integrated. We maybe even have the compute."
+  },
+  {
+   "start": 2277.96,
+   "end": 2287.095,
+   "speaker": "Daniel",
+   "text": "We have the models. We have the agent harness. We have the the, interface. We have the console just like take everything in our vertical stack. Right?"
+  },
+  {
+   "start": 2287.095,
+   "end": 2295.29,
+   "speaker": "Daniel",
+   "text": "So we we do see the both of those dynamics very clearly in the market right now. So what does what does that prompt in your mind?"
+  },
+  {
+   "start": 2295.29,
+   "end": 2316.335,
+   "speaker": "Chris",
+   "text": "Well, think we're gonna see all of them, because we're already seeing all of them, and I don't think that this is a winner or loser side. I don't think one falls away. I think that they fill different needs for different purposes, and in my own life, I use all of the above."
+  },
+  {
+   "start": 2316.335,
+   "end": 2338.379,
+   "speaker": "Chris",
+   "text": "It really depends on what my need is and what is the sensible architecture and strategy around what it is I'm building, and some of that is using closed frontier models that you would find at, whether it's the Geminis and the Claude's and the OpenAI models, and there's a place for them."
+  },
+  {
+   "start": 2338.379,
+   "end": 2361.344,
+   "speaker": "Chris",
+   "text": "And then others, I might be going for the JEMAs and the other smaller models where you can run inference on a device, for instance, or maybe an application that just doesn't need I mean, why spend the money on closed model APIs when you can do a lot of what they do at much, much, much reduced costs"
+  },
+  {
+   "start": 2361.344,
+   "end": 2365.645,
+   "speaker": "Chris",
+   "text": "and host it yourself and get the economics on your side."
+  },
+  {
+   "start": 2365.645,
+   "end": 2383.45,
+   "speaker": "Chris",
+   "text": "So it's an interesting question that you pose, because yes, all of them are gonna happen, but there's such an economic incentive for all the different versions depending on what it is that you need, And I think what we're starting to see now in recent days is really a drive."
+  },
+  {
+   "start": 2383.45,
+   "end": 2396.982,
+   "speaker": "Chris",
+   "text": "We saw the explosion of usage. We were talking about this a few months ago on the show, about just token maxing, and that has already It came and it went, because suddenly the cost of that caught up to people."
+  },
+  {
+   "start": 2396.982,
+   "end": 2408.83,
+   "speaker": "Chris",
+   "text": "So now what we're seeing is we're seeing people going, How do we get there at the most affordable cost for what it is that we need to accomplish? Which I think is a lot more sensible."
+  },
+  {
+   "start": 2409.15,
+   "end": 2424.315,
+   "speaker": "Chris",
+   "text": "I'm glad we're past the token maxing moment into more of a sensible, Let's think about this architecturally and strategically going forward on what we need to do. So yes, all of the above with a sensible planning process guiding you."
+  },
+  {
+   "start": 2424.315,
+   "end": 2445.835,
+   "speaker": "Daniel",
+   "text": "Yeah. And the you know, we when we have agents that could be operating autonomously for hours or days or months, obviously, then that makes a totally different impact to your your costs of operating that type of system than just a chat back and forth. Right? So that that's certainly a part of it."
+  },
+  {
+   "start": 2445.835,
+   "end": 2453.515,
+   "speaker": "Daniel",
+   "text": "I I do actually think, you know, you mentioned that maybe both of these will exist, for different reasons."
+  },
+  {
+   "start": 2453.515,
+   "end": 2470.728,
+   "speaker": "Daniel",
+   "text": "In my mind, just to draw one of those reasons right now would be if you look at, you know, most businesses utilize some sort of drive workspace document ecosystem. Right? Mostly Microsoft or Google, although there's others. Right?"
+  },
+  {
+   "start": 2470.728,
+   "end": 2488.315,
+   "speaker": "Daniel",
+   "text": "So if you're primarily using Google Drive and Google Docs, then you're automatically gonna get one of these very opinionated AI integrations across those various apps in a way that is incredibly integrated into that, and that's Gemini."
+  },
+  {
+   "start": 2488.64,
+   "end": 2506.159,
+   "speaker": "Daniel",
+   "text": "But you would not be able to use that opinionated Gemini stack within Microsoft three sixty and documents and SharePoint, etcetera, because the one that is integrated in a very opinionated way there is, you know, Copilot, etcetera, across Microsoft applications."
+  },
+  {
+   "start": 2506.159,
+   "end": 2515.32,
+   "speaker": "Daniel",
+   "text": "And so there's this suite of applications, and, obviously, they have their opinionated very tightly integrated way of doing those things."
+  },
+  {
+   "start": 2515.32,
+   "end": 2533.174,
+   "speaker": "Daniel",
+   "text": "However, whether you're a Google shop or a Microsoft shop, if you're creating this, what I think of as your digital workforce of agents, right, you're not gonna have that digital workforce of agents be run by the little widget in your Google Doc Gemini widget. Right?"
+  },
+  {
+   "start": 2533.174,
+   "end": 2538.055,
+   "speaker": "Daniel",
+   "text": "And there's a whole variety of reasons that you wouldn't want to do that."
+  },
+  {
+   "start": 2538.055,
+   "end": 2545.016,
+   "speaker": "Daniel",
+   "text": "One one of them being, you know, just maybe cost and the the how much it would take to build that out."
+  },
+  {
+   "start": 2545.016,
+   "end": 2559.62,
+   "speaker": "Daniel",
+   "text": "But I think to use a different I'm trying to think through all these examples right now because I love, I I do love teaching, and I'm I'm trying to think of better examples as as I teach more of this agentic stuff."
+  },
+  {
+   "start": 2559.62,
+   "end": 2573.747,
+   "speaker": "Daniel",
+   "text": "But I think an example that I could use here is that may connect with some people is that most businesses, or many businesses at some point in the life of their business engage with a consulting firm. Right?"
+  },
+  {
+   "start": 2573.747,
+   "end": 2582.55,
+   "speaker": "Daniel",
+   "text": "Whether that's the big consulting firms like, Mackenzie or an Accenture or something like that or midsize or smaller or whatever."
+  },
+  {
+   "start": 2582.55,
+   "end": 2596.946,
+   "speaker": "Daniel",
+   "text": "Those firms have highly, highly opinionated takes on how to do things. They have their own systems. Right? If you engage with them, they're gonna do things in a very specific way to accomplish your goals."
+  },
+  {
+   "start": 2596.946,
+   "end": 2604.285,
+   "speaker": "Daniel",
+   "text": "But most businesses do not say, we're going to staff our entire business and workforce through McKinsey."
+  },
+  {
+   "start": 2604.285,
+   "end": 2621.128,
+   "speaker": "Daniel",
+   "text": "One reason is no one would have that much money to to do that because it would be an ungodly amount of money. And two, like, what what what is your worth as a biz like, what is your what value are you providing other than the business entity?"
+  },
+  {
+   "start": 2621.128,
+   "end": 2641.66,
+   "speaker": "Daniel",
+   "text": "And that's where you can really build up the value of your business and your agility as a business over time, both from an IP perspective, but also your control, your flexibility, your ability to pivot and under economic pressures or under, marketplace pressures or pivots or that sort of thing."
+  },
+  {
+   "start": 2641.66,
+   "end": 2646.81,
+   "speaker": "Daniel",
+   "text": "You wanna have control of that of that main part of your workforce. Right?"
+  },
+  {
+   "start": 2646.81,
+   "end": 2665.258,
+   "speaker": "Daniel",
+   "text": "And I so I think that control and longevity element of being able to build agents within your digital workforce in a way that is definitely more vendor agnostic, less tied into the strict opinion of a vertically integrated agent stack, I think, does have advantages."
+  },
+  {
+   "start": 2665.258,
+   "end": 2680.515,
+   "speaker": "Daniel",
+   "text": "Now will everybody be able to do that, or should everybody do that? I'm not necessarily saying that, but I I'm that's one example that I've been trying to think through as I'm thinking of what some of these dynamics are."
+  },
+  {
+   "start": 2680.515,
+   "end": 2695.632,
+   "speaker": "Chris",
+   "text": "I think that's a great insight that you had, and that is having specific vertical stacks, because those are already developing. You named a couple of them. There are more out there, and they own a certain amount of the business."
+  },
+  {
+   "start": 2695.632,
+   "end": 2715.39,
+   "speaker": "Chris",
+   "text": "But I think the realities of business is that the ability to move across those verticals as well as into your own domain of your own the models and agents that you are managing on behalf of your business that are very specific to your business is a reality that everyone's facing at this point, and"
+  },
+  {
+   "start": 2715.39,
+   "end": 2724.871,
+   "speaker": "Chris",
+   "text": "every aspect of business is going to have both the different types of models and the different types of agents having to do those interactions."
+  },
+  {
+   "start": 2724.871,
+   "end": 2742.375,
+   "speaker": "Chris",
+   "text": "So I think your point is really well founded that you can't think about just going and getting like, I'm gonna be an all in on Google, or I'm gonna be all in on Microsoft, or some stack like that, because I don't think in most cases it's gonna meet your full need."
+  },
+  {
+   "start": 2742.375,
+   "end": 2754.013,
+   "speaker": "Chris",
+   "text": "I'm sure those companies will disagree with that, but the realities of life are too complex. So the key is to be I think this is the role over the next few years."
+  },
+  {
+   "start": 2754.013,
+   "end": 2772.979,
+   "speaker": "Chris",
+   "text": "There's a lot of people out there on LinkedIn calling themselves AI strategists and such, and if you fancy yourself with that title, then you've gotta figure out how to apply these different resources to the needs of the business given this very complex ecosystem."
+  },
+  {
+   "start": 2772.979,
+   "end": 2777.72,
+   "speaker": "Chris",
+   "text": "And so I think that is where things are going. I think it's messy."
+  },
+  {
+   "start": 2778.28,
+   "end": 2778.76,
+   "speaker": "Chris",
+   "text": "Yeah."
+  },
+  {
+   "start": 2779.56,
+   "end": 2795.529,
+   "speaker": "Daniel",
+   "text": "Well, I do think that, well, life is messy, so everything that we deal with in the future is gonna be messy, I'm sure. But there there is some there's definitely some patterns emerging that are helpful for people."
+  },
+  {
+   "start": 2795.529,
+   "end": 2802.426,
+   "speaker": "Daniel",
+   "text": "I hope we've been able to highlight a couple of those today or even just clarify some terms."
+  },
+  {
+   "start": 2802.426,
+   "end": 2820.344,
+   "speaker": "Daniel",
+   "text": "As we as we kind of get towards the end here, Chris, I think one question that might be interesting to just wrap us up here is how how should people evaluate their agentic AI efforts as they dig in and try to accomplish things with agents?"
+  },
+  {
+   "start": 2820.344,
+   "end": 2831.44,
+   "speaker": "Daniel",
+   "text": "Is that is that by, you know, how do they how do they measure measure success maybe in terms of a successful agentic adoption or that sort of thing?"
+  },
+  {
+   "start": 2831.44,
+   "end": 2832.16,
+   "speaker": "Daniel",
+   "text": "Any thoughts?"
+  },
+  {
+   "start": 2832.56,
+   "end": 2848.799,
+   "speaker": "Chris",
+   "text": "I would start small with the expectation of rapid iteration, and just experiment your way into what's working. Be thoughtful about as we've talked about all these different options that are out there, be thoughtful about what makes sense."
+  },
+  {
+   "start": 2848.799,
+   "end": 2869.131,
+   "speaker": "Chris",
+   "text": "I see a lot of companies that are tied very tightly into specific vendors or vertical integrations, and all it takes is one of those vertical integrations to change something or to take something that may be a high value thing that your company does, and suddenly they provide that, and it can kind"
+  },
+  {
+   "start": 2869.131,
+   "end": 2887.007,
+   "speaker": "Chris",
+   "text": "of crash a whole business. So there are times when looking at verticals might make sense, but maybe you should be thinking about how you can do it in a different, bound to a particular vendor so that your business survives as people are negotiating these things."
+  },
+  {
+   "start": 2887.007,
+   "end": 2902.495,
+   "speaker": "Chris",
+   "text": "So start small, experiment your way, and have a backup plan, maybe several backup plans as you're experimenting so that when you because you will run into problems, and you will run into limitations, and you'll run into models."
+  },
+  {
+   "start": 2902.575,
+   "end": 2913.256,
+   "speaker": "Chris",
+   "text": "I run into models all the time on the frontier side that won't let me do things I wanna do because I'm trying to do novel things a lot of the time, and I hit guardrails all over the place."
+  },
+  {
+   "start": 2913.256,
+   "end": 2929.845,
+   "speaker": "Chris",
+   "text": "And so I'm doing that, and the other night I was sitting here at home working on a side project of mine, and that happened, and I'm like, Okay, well Fable won't help me, and I started downgrading. Have backup plans, figure out what will work for what you're trying to accomplish, and and see."
+  },
+  {
+   "start": 2929.845,
+   "end": 2948.14,
+   "speaker": "Daniel",
+   "text": "Yeah. Great great way to close it out. Appreciate your insights, Chris, and it was a fun discussion today. I hope our everyone listening engages with us throughout the throughout the week until next episode. We are on YouTube now along with all the other socials, so go check us out."
+  },
+  {
+   "start": 2948.14,
+   "end": 2956.575,
+   "speaker": "Daniel",
+   "text": "You you may or may not want to know what we look like, but you can now if you want to. And so, yeah, we'll we'll talk to you again soon, Chris. Have a good one."
+  },
+  {
+   "start": 2961.535,
+   "end": 2977.257,
+   "speaker": "Narrator",
+   "text": "Alright. That's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2977.257,
+   "end": 2982.18,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner, Prediction Guard, for providing operational support for the show."
+  },
+  {
+   "start": 2982.34,
+   "end": 2991.705,
+   "speaker": "Narrator",
+   "text": "Check them out at predictionguard.com. Also, thanks to Break Master Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

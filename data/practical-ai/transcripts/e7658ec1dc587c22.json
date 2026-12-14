@@ -1,0 +1,1614 @@
+{
+ "filename": "e7658ec1dc587c22",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: From AGENTS.md to Enterprise Deployment"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: AI agents are moving beyond laptops and prototypes and into enterprise environments where security, compliance, scalability, and reliability matter. Nick Kuhn from VMware Tanzu Platform joins Daniel and Chris to discuss what changes (and what doesn’t) when deploying"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "agents alongside traditional applications. They explore agent build packs, MCP gateways, shared memory, identity, sandboxing, and what enterprises can learn from years of platform engineering. Nick also shares practical advice for organizations adopting agents today and looks at what the future of"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "AI could mean for enterprise teams and software development. Featuring: Nick Kuhn – LinkedIn Daniel Whitenack – Website, GitHub, X Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Sponsors: Midwest AI Summit: Join AI practitioners on October 15 in Indianapolis for practical sessions, hands-on"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "discussions, and real-world AI solutions. Use code PracticalAI20 to save 20% on your registration. https://midwestaisummit.com/#tickets Prediction Guard: A self-hosted AI control plane for running agents in high impact environments. predictionguard.com/practicalai Resources and Events: Register for"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "upcoming webinars here! Prior Webinars from our partner Prediction Guard Midwest AI Summit 2026"
+  },
+  {
+   "start": 1.76,
+   "end": 17.576,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI Podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.576,
+   "end": 35.73,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 35.81,
+   "end": 37.41,
+   "speaker": "Narrator",
+   "text": "Now onto the show."
+  },
+  {
+   "start": 41.49,
+   "end": 56.835,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI podcast. This is Daniel Whitenack. Am I CEO at Prediction Guard, and I'm joined as always by my cohost, Benson, who is a principal AI and autonomy research engineer. How are doing, Chris?"
+  },
+  {
+   "start": 56.835,
+   "end": 58.595,
+   "speaker": "Chris",
+   "text": "Hey. Doing great today. How's it going?"
+  },
+  {
+   "start": 58.595,
+   "end": 75.841,
+   "speaker": "Daniel",
+   "text": "It's it's going great, and I and I know this is gonna be a great conversation for a few different reasons today. One of those being our our guest is one of the speakers at the upcoming Midwest AI Summit, which is gonna be amazing. There's gonna be a bunch of amazing speakers there."
+  },
+  {
+   "start": 75.841,
+   "end": 85.015,
+   "speaker": "Daniel",
+   "text": "I'm gonna do a bit of emceeing, see if I don't mess that up. Would encourage our encourage our listeners to check that out October 15 in Indianapolis."
+  },
+  {
+   "start": 85.175,
+   "end": 109.335,
+   "speaker": "Daniel",
+   "text": "You can, get 20% off with Practical AI 20, so check that out. So, amazing speaker, gonna be at the Midwest AI Summit. Also, a fellow podcaster, which is is great. One of the hosts of Cloud Foundry weekly and, a tech marketing, whiz at Broadcom Tanzu VMware. So welcome, Nick."
+  },
+  {
+   "start": 109.335,
+   "end": 110.135,
+   "speaker": "Daniel",
+   "text": "Great to have you."
+  },
+  {
+   "start": 110.535,
+   "end": 117.175,
+   "speaker": "Nick",
+   "text": "Thanks for having me. Great to be on the show. Excited. Also excited to see y'all in person in Indianapolis."
+  },
+  {
+   "start": 117.52,
+   "end": 127.2,
+   "speaker": "Daniel",
+   "text": "Yeah. It's gonna be fun. We're representing the good good representation of the Silicon Prairie here. I I like it. So, yeah."
+  },
+  {
+   "start": 127.2,
+   "end": 151.249,
+   "speaker": "Daniel",
+   "text": "Nick, I I know you're gonna be talking one of the things I thought was cool about your talk at the Midwest AI Summit is you bring in this concept of taking, like, agents.md and shipping that to a production environment where you run, you know, an actual agent in an, quote, enterprise environment,"
+  },
+  {
+   "start": 151.249,
+   "end": 168.82,
+   "speaker": "Daniel",
+   "text": "which seems to be, really fascinating. We recently had on, someone from is kind of stewarding the model context protocol and Agents. Md and those sorts of things. Very relevant kind of carry on from that conversation."
+  },
+  {
+   "start": 168.82,
+   "end": 177.97,
+   "speaker": "Daniel",
+   "text": "But I'm wondering as we set that up, what what exactly does it mean to be operating in an enterprise environment?"
+  },
+  {
+   "start": 177.97,
+   "end": 194.683,
+   "speaker": "Daniel",
+   "text": "So the customers that you're working with, that you're kind of day to day, what are what makes an enterprise environment an enterprise environment? What are some of the concerns or characteristics of that type of environment? And I know you you're always experimenting."
+  },
+  {
+   "start": 194.683,
+   "end": 211.21,
+   "speaker": "Daniel",
+   "text": "You do a lot of home lab stuff as well, so always have a whole range of experience in working in different sorts of environments. So, yeah, if you could just help us understand from a general perspective, what what what does that mean, when you say kinda enterprise?"
+  },
+  {
+   "start": 211.21,
+   "end": 226.222,
+   "speaker": "Nick",
+   "text": "Right. So, yeah, if we think about the enterprise, we think about, you know, a few things. One, let's just assume you're gonna have not Internet limited or no Internet access. And, you know, I've been at VM Martens here for about five years."
+  },
+  {
+   "start": 226.222,
+   "end": 231.33,
+   "speaker": "Nick",
+   "text": "And before that, I was at one of these large enterprises for about fourteen years."
+  },
+  {
+   "start": 231.33,
+   "end": 241.473,
+   "speaker": "Nick",
+   "text": "So when we had vendors come in, it would always be like they would always assume that we could just go to the Internet. And it was always like, well, try again because that's not gonna work here."
+  },
+  {
+   "start": 241.473,
+   "end": 254.217,
+   "speaker": "Nick",
+   "text": "So that's kind of always like the biggest hurdle where you're gonna be regulated and or, you know, you know, you're not gonna your what you can do at home is not gonna be what you can do at work, so to speak. So you're gonna be highly regulated."
+  },
+  {
+   "start": 254.217,
+   "end": 265.92,
+   "speaker": "Nick",
+   "text": "You're gonna have to deal with, you know, potential, like, you know, PCI or SOX compliance or HIPAA or FIPS or, you know and I could probably go on and on about all the different compliance tiers that you'd have to deal with."
+  },
+  {
+   "start": 265.92,
+   "end": 280.782,
+   "speaker": "Nick",
+   "text": "So it's just a whole different ballgame where, you know, you could potentially do something that has dramatic consequences. And you have a, you know, highly controlled, highly regulated environment where even some of the customers I work with are like, know, they actually have the real air gap."
+  },
+  {
+   "start": 280.782,
+   "end": 292.823,
+   "speaker": "Nick",
+   "text": "Like, we're carrying in things, you know, physically into the data center because there is no Internet access type of thing. So it's it's it's a wild world, but and it and it frustrates a lot of, I think, new folks to the enterprise space."
+  },
+  {
+   "start": 292.823,
+   "end": 299.07,
+   "speaker": "Nick",
+   "text": "But if you've been in it a while, you know you know you know how to deal with it and and how how to handle it type of thing."
+  },
+  {
+   "start": 300.175,
+   "end": 318.061,
+   "speaker": "Daniel",
+   "text": "And I guess, you know, people have been dealing with these types of environments for quite a while. Right? Because there have been enterprises for for quite a while. Maybe just give us a sense of, like, leading up to AI agents, and we'll talk about agents here in a second."
+  },
+  {
+   "start": 318.061,
+   "end": 329.985,
+   "speaker": "Daniel",
+   "text": "But leading up to AI agents, like, what were some of the ways that you could, I I guess, ease you know, put some ointment on those those pains of working in that sort of environment?"
+  },
+  {
+   "start": 329.985,
+   "end": 342.385,
+   "speaker": "Daniel",
+   "text": "How do you how would you get an application into that sort of environment or or have it be enterprise ready, quote unquote? And then we can shift and talk about, you know, what changes with with agents."
+  },
+  {
+   "start": 342.385,
+   "end": 342.684,
+   "speaker": "Nick",
+   "text": "Yeah."
+  },
+  {
+   "start": 342.684,
+   "end": 360.518,
+   "speaker": "Nick",
+   "text": "So, I mean, I think so, you know, I currently work for VMware Tanzu, and we run a a, you know, a platform or a platform as a service, you know, geared for private cloud, whether that be on your, like, on your own bare metal in your data center, or you could deploy it on a private cloud in your own"
+  },
+  {
+   "start": 360.518,
+   "end": 375.3,
+   "speaker": "Nick",
+   "text": "VPC on a hyperscaler, that type of thing. But we think about that. Wanna in the scope of an enterprise, right, you have all these regulations, controls, etcetera. You wanna make that path to production kind of the least resistant and easiest path."
+  },
+  {
+   "start": 375.3,
+   "end": 381.45,
+   "speaker": "Nick",
+   "text": "And if you make that path to production, like all the check boxes and everything good to go, that's gonna be a highly adopted path."
+  },
+  {
+   "start": 381.45,
+   "end": 390.698,
+   "speaker": "Nick",
+   "text": "So the whole concept of, you know, Teensy platform, and it's actually based on an open source project called Cloud Foundry, which is, I think I mean, it's I mean, it predates Kubernetes and Docker."
+  },
+  {
+   "start": 390.698,
+   "end": 397.318,
+   "speaker": "Nick",
+   "text": "So, you know, twenty eleven ish is when it kinda started originally out of VMware and spun out and then became part of a open source project."
+  },
+  {
+   "start": 397.318,
+   "end": 411.167,
+   "speaker": "Nick",
+   "text": "So it's been around and battle tested and seen a lot of things where you have that concept of, like, I just wanna take my code and send it to the platform, and the platform's gonna know, like, the best practices for it's gonna build a container for the developer so the developer doesn't have to"
+  },
+  {
+   "start": 411.167,
+   "end": 416.425,
+   "speaker": "Nick",
+   "text": "worry about, like, you know, securing the container or anything like that. That platform will take care of that."
+  },
+  {
+   "start": 417.145,
+   "end": 429.898,
+   "speaker": "Nick",
+   "text": "It will handle, you know, ingress, like certs, certificates, all of the you know, load balancers, all of those things just handle health monitoring, potentially even kind of like sandboxing the apps from each other."
+  },
+  {
+   "start": 429.898,
+   "end": 436.72,
+   "speaker": "Nick",
+   "text": "Something that, you know, maybe some of these labs may learn from, but so that the apps can't escape type of thing."
+  },
+  {
+   "start": 436.72,
+   "end": 453.566,
+   "speaker": "Nick",
+   "text": "And, you know, if it if the app needs services like a database or messaging, middleware, any type of thing, even maybe a large language model, it can what we call bind or it kind of connects to a service on the fly, and that that's all kinda handled under other underneath the covers."
+  },
+  {
+   "start": 453.566,
+   "end": 462.76,
+   "speaker": "Nick",
+   "text": "So it's just a few commands, like you push, bind, scale your app with just a few simple constructs. And that's that's like that's how you go to production."
+  },
+  {
+   "start": 462.76,
+   "end": 470.978,
+   "speaker": "Nick",
+   "text": "And what we see with Enterprise is once that path like, once they take this, like, this is Tanzu platform, it's been certified through all these different standards."
+  },
+  {
+   "start": 470.978,
+   "end": 483.63,
+   "speaker": "Nick",
+   "text": "It's just kind of like an unlock for these enterprises because it's so easy and so simple to use, and they don't have to, you know, they don't have to recertify everything. It's it's just like this framework that they can use to get apps into production."
+  },
+  {
+   "start": 483.63,
+   "end": 496.58,
+   "speaker": "Nick",
+   "text": "And then the biggest thing is that you want these the enterprises or the businesses, the they don't want their developers, you know, handcrafting a a new platform or a new way to deploy apps for every sub team and have, like, a 100 different snowflakes. Right?"
+  },
+  {
+   "start": 496.835,
+   "end": 506.596,
+   "speaker": "Nick",
+   "text": "They want the same repeatable pattern across the board so that they can audit it and secure it and have their developers actually spend time writing the business logic versus like fiddling with infrastructure."
+  },
+  {
+   "start": 506.596,
+   "end": 514.91,
+   "speaker": "Nick",
+   "text": "So that's kinda like the whole premise behind, you know, the the whole platform as a service construct and, you know, attains a platform. As you So, can yeah. Oh, go ahead. Yeah."
+  },
+  {
+   "start": 514.91,
+   "end": 517.55,
+   "speaker": "Chris",
+   "text": "No, no. Go ahead. Finish up, then I'll follow-up. All good."
+  },
+  {
+   "start": 517.55,
+   "end": 525.805,
+   "speaker": "Nick",
+   "text": "Okay. As as you could imagine, those principles when we're talking about apps could probably play nicely into this agent world that we're living in."
+  },
+  {
+   "start": 525.805,
+   "end": 545.045,
+   "speaker": "Chris",
+   "text": "So it sounds like you're drawing a lot of commonality between kind of traditional app development and all of the structure that we're all used to, that we've been doing forever, and kind of now we're into this agentic world, and maybe people have been thinking about that in a different way, but it"
+  },
+  {
+   "start": 545.045,
+   "end": 560.283,
+   "speaker": "Chris",
+   "text": "sounds like you've really kind of said, and correct me if I'm wrong, I'm gonna throw something out here, like it's kind of the same thing in the sense of there are differences, but agents and apps should sort of be treated the same way."
+  },
+  {
+   "start": 560.283,
+   "end": 573.26,
+   "speaker": "Chris",
+   "text": "Am I getting that correctly in terms of how you're structuring that, and that maybe people need to look at what they've been doing for years and make that work for agents in the same way. Is that fair?"
+  },
+  {
+   "start": 573.26,
+   "end": 586.181,
+   "speaker": "Nick",
+   "text": "Yeah. Mean, I think it's a pretty fair assessment, and we're starting to see that more and more just within our customer base. You know, even like, if you think about, like, apps back in the day, like, someone would write some app on their laptop and, like, run it on their laptop."
+  },
+  {
+   "start": 586.181,
+   "end": 590.595,
+   "speaker": "Nick",
+   "text": "But it's like, we can't just run it. You know, like, you gotta get it off your laptop somewhere."
+  },
+  {
+   "start": 590.595,
+   "end": 597.38,
+   "speaker": "Nick",
+   "text": "And the same thing with agents. You're like, I got this I've got all these agents run on my laptop. If I shut my lid, everything stops. Like, I I don't really want that to happen. Right?"
+  },
+  {
+   "start": 597.38,
+   "end": 604.5,
+   "speaker": "Nick",
+   "text": "I don't want them to run twenty four seven, you know, three sixty five, and do all the work I give them. So, yeah. I think that's kinda precisely what we're going with."
+  },
+  {
+   "start": 604.5,
+   "end": 616.83,
+   "speaker": "Daniel",
+   "text": "So so I guess then it begs the question, why why are people kind of throwing out what maybe their intuition? Like, in in certain ways, people are saying, oh, we have agents now."
+  },
+  {
+   "start": 616.83,
+   "end": 637.589,
+   "speaker": "Daniel",
+   "text": "We need to do something totally different, which is maybe driven by some things that make an agent not an app not just a sort of simple application, but also it doesn't necessarily mean you know, obviously, we have to throw out everything we've learned about platform engineering and and and how to"
+  },
+  {
+   "start": 637.589,
+   "end": 653.68,
+   "speaker": "Daniel",
+   "text": "deploy things. So from your from your mindset, what where does the kind of agent equals just another app? Where where might that fall apart, or what are the kind of unique characteristics that you're dealing with on the Agents side"
+  },
+  {
+   "start": 653.76,
+   "end": 654.0,
+   "speaker": "Nick",
+   "text": "Yeah."
+  },
+  {
+   "start": 654.0,
+   "end": 660.88,
+   "speaker": "Daniel",
+   "text": "On on the deployment pathway that you might not have had to consider before or at least are considering in a new way?"
+  },
+  {
+   "start": 660.88,
+   "end": 674.271,
+   "speaker": "Nick",
+   "text": "Well, I mean, I I think some of the biggest differences, right, where, like, you talk about Cloud Foundry and Teensy platform, it was kinda based on this premise of a 12 factor application where storage and state are a little decoupled cleanly from the actual apps."
+  },
+  {
+   "start": 674.271,
+   "end": 688.673,
+   "speaker": "Nick",
+   "text": "You could I can scale up to a thousand instances and be fine, and you handle session state and things. The traditional harnesses or agents were kinda built originally just to be like, oh, I've got file system access, and I can just write a bunch of MD files, and that's like my memory."
+  },
+  {
+   "start": 688.673,
+   "end": 697.92,
+   "speaker": "Nick",
+   "text": "Everything's great. And they're like, well, you start to get into a cloud cloud world that things spin up and down and are ephemeral, you're gonna wanna save those MD files somewhere."
+  },
+  {
+   "start": 697.92,
+   "end": 713.956,
+   "speaker": "Nick",
+   "text": "They're gonna go off into the ether. So that's probably the, I think, the biggest challenge when we start talking about how do we take the app deployment methodology, right, and then push that into an agent running on a of a cloud platform per se. It's probably the biggest challenge."
+  },
+  {
+   "start": 713.956,
+   "end": 719.546,
+   "speaker": "Nick",
+   "text": "And then just kinda getting the fact that there's some valid use cases for your laptop or whatever."
+  },
+  {
+   "start": 719.546,
+   "end": 734.565,
+   "speaker": "Nick",
+   "text": "But then also, as we're starting to see more and more, like enterprise was Enterprises want agents to be on demand and usable kind of in a, like, say in a CICD pipeline or like on you know, within part of their, you know, ecommerce suite or just normal applications."
+  },
+  {
+   "start": 734.565,
+   "end": 737.515,
+   "speaker": "Nick",
+   "text": "And you want those to be kinda really close to the apps. Right?"
+  },
+  {
+   "start": 737.515,
+   "end": 751.469,
+   "speaker": "Nick",
+   "text": "Because if you're if you have them way off, you know, even just from a pure networking perspective, if you have, you know, the agent or the LLM or whatever that's like, you know, 30 hops away from the the microservices try to call it, there's, you know, physics that are gonna add on to all of that"
+  },
+  {
+   "start": 751.469,
+   "end": 760.975,
+   "speaker": "Nick",
+   "text": "latency and potentially at scale even be problematic. So they they kinda wanna collate all the intel co locate the intelligence with the app and the data as close as possible. That's what we've seen too."
+  },
+  {
+   "start": 760.975,
+   "end": 774.976,
+   "speaker": "Nick",
+   "text": "That that's something that I didn't expect, really, because some of these some of these responses are kinda long, but it's like you what we've seen with our customers at scale. Like, we wanna get the LLMs and the agents closer to us and our actual apps using them and the people using them as well."
+  },
+  {
+   "start": 774.976,
+   "end": 785.548,
+   "speaker": "Nick",
+   "text": "And not to mention, if you're using some of these SaaS providers, they're maybe not the most reliable in terms of what traditional enterprises expect and demand. So you can't just have them, you know, going offline for hours."
+  },
+  {
+   "start": 785.548,
+   "end": 791.515,
+   "speaker": "Nick",
+   "text": "Because, you know, even even at my past job, the fur the very first thing I did there was work on a warehouse inventory system."
+  },
+  {
+   "start": 791.515,
+   "end": 807.132,
+   "speaker": "Nick",
+   "text": "And now let's just say it was for a large retailer that was a grocery retailer in The US. And I was an intern out of college, and the app was older than me at the time, still older than me. And it was a bunch of C and shell scripts on Unix systems."
+  },
+  {
+   "start": 807.132,
+   "end": 823.82,
+   "speaker": "Nick",
+   "text": "And if that thing went down, like, within five minutes, like, the warehouse was backing up trucks, like, on the interstate. So it's like, you have to like, the scale of enterprise versus just, you know, have you know, like, consumer is a completely different scale."
+  },
+  {
+   "start": 823.82,
+   "end": 833.18,
+   "speaker": "Nick",
+   "text": "So that's why some of all the things we're trying to make them a little bit more enterprise grade and, more more used to what, these enterprises expect from software."
+  },
+  {
+   "start": 835.18,
+   "end": 853.955,
+   "speaker": "Daniel",
+   "text": "Some mornings, as I'm drinking my morning coffee, I listen to live news updates to figure out what's going on in the world, and it seems like recently everyone is talking about AI kill switches. But the reality is that there is no one AI kill switch. We've moved from models to agents."
+  },
+  {
+   "start": 853.955,
+   "end": 858.83,
+   "speaker": "Daniel",
+   "text": "Those agents are connected to multiple models. They have an agent harness."
+  },
+  {
+   "start": 858.83,
+   "end": 869.307,
+   "speaker": "Sponsor",
+   "text": "They're connected to MCP servers and tools. And those agents are acting within a fleet, delegating to one another and interacting with one another."
+  },
+  {
+   "start": 869.307,
+   "end": 880.353,
+   "speaker": "Sponsor",
+   "text": "In that environment, what you don't have is a single kill switch that solves all of your problems, but that doesn't mean that you can't exert your control."
+  },
+  {
+   "start": 880.353,
+   "end": 899.026,
+   "speaker": "Sponsor",
+   "text": "You just have to exert that control across various layers of that stack through, of of course, component input output safeguards, but also controls on agents tied to their agent identity, things that track tool misuse or memory poisoning or goal drift, etcetera."
+  },
+  {
+   "start": 899.026,
+   "end": 917.2,
+   "speaker": "Sponsor",
+   "text": "And what we're providing at Prediction Guard, the company that I lead personally, is an AI control plane that you self host in your own infrastructure that gives you that control plane or control layer for the relevant stack that agents operate on top of."
+  },
+  {
+   "start": 917.2,
+   "end": 940.169,
+   "speaker": "Sponsor",
+   "text": "I'd encourage you to check out what we're doing at predictionguard.com/practicalai. Go ahead and book a call with myself and the team to learn more about how you can gain control of the agents operating in your environment and exert zero trust principles in the way that you operate those agents."
+  },
+  {
+   "start": 940.169,
+   "end": 947.23,
+   "speaker": "Sponsor",
+   "text": "So check us out at predictionguard.com/practicalai. That's predictionguard.com/practicalai."
+  },
+  {
+   "start": 949.185,
+   "end": 955.671,
+   "speaker": "Chris",
+   "text": "So Nick, I would love to dive back. I wanna kinda build on what been sharing so far."
+  },
+  {
+   "start": 955.671,
+   "end": 978.757,
+   "speaker": "Chris",
+   "text": "And part of that is that we're all diving into this multi agentic world where late last year you'd have an agent, then for most people I think getting into multi agents it was probably developers in the environments that the AI providers were making available, and you had multiple agents working on"
+  },
+  {
+   "start": 978.757,
+   "end": 979.529,
+   "speaker": "Chris",
+   "text": "a project."
+  },
+  {
+   "start": 979.529,
+   "end": 1002.384,
+   "speaker": "Chris",
+   "text": "But now we're really seeing, with these work products and other things that have come out, we're seeing agents really multiplying across many different contexts and with a lot of different utility, it's moved out of being just frontier services, and we're now doing that with our hosted agents as"
+  },
+  {
+   "start": 1002.384,
+   "end": 1010.105,
+   "speaker": "Chris",
+   "text": "well that we're running. This multiegenthic world has just taken off in a very short amount of time."
+  },
+  {
+   "start": 1013.705,
+   "end": 1034.266,
+   "speaker": "Chris",
+   "text": "I guess I'm asking if you can paint a picture as you start scaling this out in the enterprise and what that looks like. Could you describe And we have analogies, as you've pointed out, with the traditional software development world, the containers, and how you're structuring deployment and stuff."
+  },
+  {
+   "start": 1034.266,
+   "end": 1053.24,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit about what that looks like? Kind of paint a picture so that somebody can really get that in their head, me first of all, about what that multi agent world looks like when you were doing all these right things that you need to do in the Enterprise."
+  },
+  {
+   "start": 1053.24,
+   "end": 1068.669,
+   "speaker": "Nick",
+   "text": "Yeah, so I think the first thing that we wanna focus on is that the enterprise, you know, needs to get whatever technology approved throughout their system. And then we so we are providing a harness, called the, Tainzu Agent Build Pack, and that helps to that process."
+  },
+  {
+   "start": 1068.669,
+   "end": 1085.135,
+   "speaker": "Nick",
+   "text": "So our existing customers already have our customer you know, we're already approved so that we can help provide them those tools. And we just make that process just another app deployment on the on the platform. So I probably haven't covered this, but I'll explain what a buildpack is."
+  },
+  {
+   "start": 1085.135,
+   "end": 1085.855,
+   "speaker": "Nick",
+   "text": "Right? So when you when"
+  },
+  {
+   "start": 1085.855,
+   "end": 1091.295,
+   "speaker": "Chris",
+   "text": "you Yeah. I was about to I was about to ask you that. You could kinda dive into what the specifics of each of those things does."
+  },
+  {
+   "start": 1091.295,
+   "end": 1102.137,
+   "speaker": "Nick",
+   "text": "Sure. So when I would do demos before AI and before, you know, a year or two ago or whatever, we would I would always take, like, a Java app, and it was like a simple, like, kind of, like, you know, music album called a spring music or whatever."
+  },
+  {
+   "start": 1102.137,
+   "end": 1113.465,
+   "speaker": "Nick",
+   "text": "But we take that Java code to be like a JAR file, like compiled Java code, and we're like, alright. Now we're gonna take this. We have a little simple manifest file that tells us what the what the name of the app is, how many how much resources to give it."
+  },
+  {
+   "start": 1113.465,
+   "end": 1123.229,
+   "speaker": "Nick",
+   "text": "And we just run a command called c f push. And that would then just take that that code, the JAR file, and upload it to platform. And the platform would be like, oh, it's it's a Java app."
+  },
+  {
+   "start": 1123.229,
+   "end": 1131.427,
+   "speaker": "Nick",
+   "text": "So I'm gonna use the Java buildpack, and the buildpack is a it's basically a kind of a command set to make a best practice container based off that use case."
+  },
+  {
+   "start": 1131.427,
+   "end": 1140.93,
+   "speaker": "Nick",
+   "text": "So the Java buildpack knows to do all the JVM memory calculators, do the JDK and certificates, and all everything that's best practice to run Java in a container on a cloud platform."
+  },
+  {
+   "start": 1141.705,
+   "end": 1153.385,
+   "speaker": "Nick",
+   "text": "And that would be great. And then we would, you know, we would attach a database and then, you know, all these things and show how that that scales. Now we've taken that same concept and then said, hey. We're gonna have this agent. We're gonna just see if push an agent."
+  },
+  {
+   "start": 1153.385,
+   "end": 1165.639,
+   "speaker": "Nick",
+   "text": "And instead of, like, you know, machine readable code, we have a human readable language, the AgentsMD. So, basically, you tell what the agent it's gonna do, and then you just push it to the platform. And it starts up with, you know, within a minute type of thing."
+  },
+  {
+   "start": 1165.639,
+   "end": 1175.015,
+   "speaker": "Nick",
+   "text": "And you can scale that up, and, you know, push as many agents as you want. And I think the the coolest thing that I've seen is that once we're on the platform, then we we can run models on the platform."
+  },
+  {
+   "start": 1175.015,
+   "end": 1186.334,
+   "speaker": "Nick",
+   "text": "So, you know, obviously, a lot of our customers are air gapped, and some of them were smart enough to buy GPUs a few years ago. So some of them have lots of GPUs that can run all these local models and have a great experience."
+  },
+  {
+   "start": 1186.334,
+   "end": 1196.05,
+   "speaker": "Nick",
+   "text": "Some are wishing that they bought GPUs and, you know, hardware as as the pricing of of all this hardware goes through the roof. But then they can run local models and then tie the agent to that."
+  },
+  {
+   "start": 1196.05,
+   "end": 1205.415,
+   "speaker": "Nick",
+   "text": "Or if they don't have, you know, they might have a contract with one of their cloud providers or one of their, you know, one of their approved LLMs of choice, and we can to register that."
+  },
+  {
+   "start": 1205.415,
+   "end": 1215.864,
+   "speaker": "Nick",
+   "text": "Then that kinda gave us a simple, like, here's your out of box agent with chat experience. And then, you know, along the way, like, we've done a lot of things with MCP, so, you know, the model context protocol."
+  },
+  {
+   "start": 1215.864,
+   "end": 1222.78,
+   "speaker": "Nick",
+   "text": "You guys covered that on the show before, but it's, know, basically a way for an app to talk to an LLM. Like, very, very high level. Right?"
+  },
+  {
+   "start": 1222.995,
+   "end": 1228.099,
+   "speaker": "Nick",
+   "text": "So we that's become, you know, useful as well as we then give the agent tools via MCP servers."
+  },
+  {
+   "start": 1228.099,
+   "end": 1244.063,
+   "speaker": "Nick",
+   "text": "And even at Broadcom, like, the only way approved way to use for our developers is to deploy MCP servers on Tansy platform so that we have a whole set of MCP servers that are approved and hosted, and they're kind of secured and maintained. Because they are very similar to applications as well."
+  },
+  {
+   "start": 1244.063,
+   "end": 1253.565,
+   "speaker": "Nick",
+   "text": "And then we have a a concept of like the MCP gateway service that kinda registers that and secures all those the servers. So then we can then extend the gateway to that agent."
+  },
+  {
+   "start": 1253.645,
+   "end": 1270.075,
+   "speaker": "Nick",
+   "text": "So then the gateway this agent now has, like, secure access to a runtime, you know, battle test runtime. It can talk to an LLM that's approved and, get tools via and gateway. And then we're starting to add in like the memory service as well to have a kind of a shared memory service."
+  },
+  {
+   "start": 1270.075,
+   "end": 1278.725,
+   "speaker": "Nick",
+   "text": "So we're kind of expanding all of that out where we're seeing all those best practice app lifecycle go to, you know, see a push, go. Here's an agent."
+  },
+  {
+   "start": 1278.725,
+   "end": 1290.405,
+   "speaker": "Nick",
+   "text": "Here here's all the things it wants to do. And then, you know, it can be a it can be a security review agent. And like one of the things I I showed, I was at a I think a week or two ago. I can't quite remember. I was at was in Las Vegas for a conference VM or Explorer."
+  },
+  {
+   "start": 1290.405,
+   "end": 1302.818,
+   "speaker": "Nick",
+   "text": "And I had like a five phase demo where I walked through this. Maybe I'll show a little bit of this at the at the Midwest Summit here. But the you know, push the agent, bind bind all these services. But the end the end goal was like the the boss level was like, alright."
+  },
+  {
+   "start": 1302.818,
+   "end": 1309.555,
+   "speaker": "Nick",
+   "text": "Now we have these these agents sitting in there, and I can hook up hook them up to a repo with like an event listener or webhook and say, alright."
+  },
+  {
+   "start": 1309.555,
+   "end": 1323.8,
+   "speaker": "Nick",
+   "text": "Now do a sick like, you know, issue five on my repo. Do a security review on this repository. And then like, it sends it off to the agent via webhook and, oh, the Tainzu agent. And, like, it just fires up, gets it. It, you know, fires up from the platform."
+  },
+  {
+   "start": 1323.96,
+   "end": 1334.335,
+   "speaker": "Nick",
+   "text": "It gets a request, and it just immediately pulls down the repo and starts doing a a security review and then publishes or pushes up to the issue that I created on GitHub and says, this this is security review."
+  },
+  {
+   "start": 1334.335,
+   "end": 1348.978,
+   "speaker": "Nick",
+   "text": "So you could see how that flow would be really useful in Enterprise where, like, maybe on every Git commit, you can just have all these agents spinning up on the fly that could be a security review agent, you know, potentially like a, you know, a style or, you know, code quality review agent or"
+  },
+  {
+   "start": 1348.978,
+   "end": 1360.792,
+   "speaker": "Nick",
+   "text": "potentially even like a, I don't know, like maybe a design review agent, all firing up on the fly as things like call. So it's kinda like and then they all have their they're all in their own little sandbox and everything's proper. Right?"
+  },
+  {
+   "start": 1360.792,
+   "end": 1368.685,
+   "speaker": "Nick",
+   "text": "Because part of, you know, the platform, for a while, it's been this very secured container runtime where they can't talk to each other unless you enable them."
+  },
+  {
+   "start": 1368.685,
+   "end": 1382.74,
+   "speaker": "Nick",
+   "text": "So they can't go to the internet. Unless it's enabled, they can't escalate. Otherwise, they only get access to what you give them. So it's kind of that benefit as well. And then obviously they're containerized, so they don't have access to the underlying host system as well."
+  },
+  {
+   "start": 1382.74,
+   "end": 1396.835,
+   "speaker": "Nick",
+   "text": "So that, you know, as we've seen, you know, some of these things of uncontrolled agent forms, I think we have some remedies here that some of these AI labs could maybe take into account and implement some best practices that's learned throughout the past two decades."
+  },
+  {
+   "start": 1397.475,
+   "end": 1401.151,
+   "speaker": "Chris",
+   "text": "The unplanned swarms, swarms that you don't necessarily want."
+  },
+  {
+   "start": 1401.151,
+   "end": 1418.99,
+   "speaker": "Chris",
+   "text": "I actually have a two second follow-up, and that is it's for my benefit, and we've talked a lot on the show over various episodes about agents using MCP to get access to different apps and services and tools and stuff We like that out haven't really talked about what an MCP gateway is, and I was"
+  },
+  {
+   "start": 1418.99,
+   "end": 1429.115,
+   "speaker": "Chris",
+   "text": "wondering if you could share that for a moment just as a detail because that's kind of the one little new piece of architecture that we've never touched on on the show."
+  },
+  {
+   "start": 1429.115,
+   "end": 1446.31,
+   "speaker": "Nick",
+   "text": "Sure. Yeah. So if you think about an MCP gateway as a way to easily control and scale access to MCP servers, especially within you're in a cloud, I guess, platform. So we may have, like, 30 or 40 MCP servers that we run, or I don't even I don't even know how many it is. Right?"
+  },
+  {
+   "start": 1446.655,
+   "end": 1459.167,
+   "speaker": "Nick",
+   "text": "And then those get bound those get registered and and bound to certain specific MCP gateways. So maybe there's like a you know? And the MCP gateway is something we can spit up on the fly on on the platform. There are many different MCP gateways out there."
+  },
+  {
+   "start": 1459.167,
+   "end": 1461.375,
+   "speaker": "Nick",
+   "text": "There's many different AI gateways out there."
+  },
+  {
+   "start": 1461.375,
+   "end": 1476.503,
+   "speaker": "Nick",
+   "text": "Some of some of them are the same, you know, the one in the same. But you basically register MCP servers to this gateway, and the gateway kinda controls access, so to speak, and regulates that. So it may say, like, you can bind to this gateway, you only get these these MCP servers."
+  },
+  {
+   "start": 1476.503,
+   "end": 1479.668,
+   "speaker": "Nick",
+   "text": "You only get these MCP tools within it, that type of thing."
+  },
+  {
+   "start": 1479.668,
+   "end": 1495.01,
+   "speaker": "Nick",
+   "text": "So it's a way to easily abstract all the different MCP servers that may be in an organization and kinda direct them into a certain either a certain agent, or we even have a flow where, like, you can take we'll we'll take those MCP gateways that we run that front all of our MCP servers."
+  },
+  {
+   "start": 1495.01,
+   "end": 1507.497,
+   "speaker": "Nick",
+   "text": "And then you can say, hey, go. Give me a give me a way to connect this to my cursor or my cloud code or my whatever. And then it just injects it in there. And then then your local agent has all the tools that are approved as well for your organization."
+  },
+  {
+   "start": 1507.497,
+   "end": 1511.065,
+   "speaker": "Nick",
+   "text": "And then it's just like like a simple click, and then it just registers."
+  },
+  {
+   "start": 1511.065,
+   "end": 1514.219,
+   "speaker": "Nick",
+   "text": "And then, like, on the MCP server helps handle the auth as well."
+  },
+  {
+   "start": 1514.219,
+   "end": 1528.953,
+   "speaker": "Nick",
+   "text": "Because some of them are like, well, it's my if I'm using the GitHub MCP server, I wanna pass my end user credentials all the way through to that MCP server because I don't want, you know, I don't want it just to be like, well, here's our general generic service account for the entire organization,"
+  },
+  {
+   "start": 1528.953,
+   "end": 1543.392,
+   "speaker": "Nick",
+   "text": "and every GitHub action is is gonna be, you know, seen by that one account. And you have to you have to have the individual identity pass through. So you have, like, the concept of, like, SSO and sign in as well for an identity for agents or humans running their agents on their their desktop."
+  },
+  {
+   "start": 1543.392,
+   "end": 1545.215,
+   "speaker": "Nick",
+   "text": "So that's kind of a quick level view."
+  },
+  {
+   "start": 1545.215,
+   "end": 1556.845,
+   "speaker": "Nick",
+   "text": "And then a great way about that too is because it's all flowing through that gateway, we get metrics out of it. So we can see all the tool calls and all the all the events happening coming from the agents to the MCP servers and back and forth."
+  },
+  {
+   "start": 1556.845,
+   "end": 1567.805,
+   "speaker": "Nick",
+   "text": "So you kinda kinda see what's happening, especially if maybe if there's something unexpected. Like, well, this one agent, you know, made 200,000 tool calls to, you know, delete repo. Like, oh, like, maybe we should alert on that."
+  },
+  {
+   "start": 1567.805,
+   "end": 1581.18,
+   "speaker": "Nick",
+   "text": "Like, that's probably not good. Yeah. So, you know, another visibility or metric to what agents are doing and what tool calls are doing as well. So I guess, hopefully, that made sense because that was that's kinda how I understand it. Right?"
+  },
+  {
+   "start": 1581.5,
+   "end": 1595.295,
+   "speaker": "Daniel",
+   "text": "That yeah. That was great. And and there were a couple things that you mentioned in there I think are additionally worth digging into. And you you kind of have this, if I'm understanding right, in part of the the build pack that you're working on. Mhmm."
+  },
+  {
+   "start": 1595.295,
+   "end": 1608.539,
+   "speaker": "Daniel",
+   "text": "Part of that centers around kind of pushing an agents dot m d file. You mentioned, like, people have these m d files hanging around. You mentioned memory. You mentioned identity."
+  },
+  {
+   "start": 1608.539,
+   "end": 1630.563,
+   "speaker": "Daniel",
+   "text": "I'm wondering if you could kind of help us understand, like, if I have if I if I'm working on my laptop, right, and I'm using a certain agent harness, I may have an MD file that is kind of generic, and then I have files that are created by the agent that it uses that are only corresponding to my"
+  },
+  {
+   "start": 1630.563,
+   "end": 1631.53,
+   "speaker": "Daniel",
+   "text": "single agent."
+  },
+  {
+   "start": 1631.61,
+   "end": 1646.264,
+   "speaker": "Daniel",
+   "text": "Mhmm. Then I have, you know, memory and then, you know, calls into other things. As you're pushing this, like, off the laptop now, and I imagine taking that off, like, what belongs in, like, an agent's dot m d file?"
+  },
+  {
+   "start": 1646.264,
+   "end": 1657.715,
+   "speaker": "Daniel",
+   "text": "And what is, like, as you're giving that example, right, you may have one agent in the platform that is a security reviewer for, that that does security reviews. Right?"
+  },
+  {
+   "start": 1657.99,
+   "end": 1676.282,
+   "speaker": "Daniel",
+   "text": "Mhmm. When you spin that agent up, does each instance of that, each session have a unique identity? What is the what's unique about that session and the data that that is generated by that session versus maybe the things that are always static? Like, I I'm not sure if the Agents."
+  },
+  {
+   "start": 1676.282,
+   "end": 1677.785,
+   "speaker": "Daniel",
+   "text": "Md is is always static."
+  },
+  {
+   "start": 1677.785,
+   "end": 1689.0,
+   "speaker": "Daniel",
+   "text": "So could you help us understand, like, which are the static elements? What's developing over time? How is that, like, state of the agent spread across Right. You know, the implementation, I guess?"
+  },
+  {
+   "start": 1689.0,
+   "end": 1703.844,
+   "speaker": "Nick",
+   "text": "Sure. Yeah. So if you think about it, like, in, I guess, in in in this specific implementation, the the agent's build pack is basically like the the boiler plate code of what you want the agent or app to do. So, like, I'll do demos, and I'll have it be like, you're a pirate."
+  },
+  {
+   "start": 1703.844,
+   "end": 1707.785,
+   "speaker": "Nick",
+   "text": "Like like like, one of my demos is like, you're a you're a you're a Jira."
+  },
+  {
+   "start": 1707.785,
+   "end": 1722.786,
+   "speaker": "Nick",
+   "text": "Like, you're a senior software engineer. Know, you're gonna watch this Jira page, or I forgot the terminology here. But basically, watch this Jira queue and look for any inbound tickets. As inbound tickets come in, review them, and make sure that they're of good quality."
+  },
+  {
+   "start": 1722.786,
+   "end": 1727.325,
+   "speaker": "Nick",
+   "text": "And here's all these different things that you wanna do, and don't do any of this."
+  },
+  {
+   "start": 1727.325,
+   "end": 1742.105,
+   "speaker": "Nick",
+   "text": "So it's more of a very simple AgentsMD where it's just telling this agent what it should do how it should act. And then you you can call that and have, like, alright. Well, like, you know, ticket 500 came in. It was poorly documented and, like, update that Jira ticket and, you know, whatever."
+  },
+  {
+   "start": 1742.105,
+   "end": 1744.93,
+   "speaker": "Nick",
+   "text": "And then you can add fun things like talk like a pirate."
+  },
+  {
+   "start": 1744.93,
+   "end": 1752.985,
+   "speaker": "Nick",
+   "text": "So it's like, alright, matey. Your, you know, ticket 500 is is terrible. Right? Like, go back and, you know, update it, that type of thing. So that's kinda where the the static part of it is."
+  },
+  {
+   "start": 1753.065,
+   "end": 1765.429,
+   "speaker": "Nick",
+   "text": "And then, like, the memory service we have, where you can attach it. You can have, you know you know, potentially memory of a certain project. So, you know, we kind of envision, like, each set of teams to have their own multiple set of agents. Right?"
+  },
+  {
+   "start": 1765.429,
+   "end": 1769.83,
+   "speaker": "Nick",
+   "text": "And it could be like, well, you know, team A's agents have the access to team A's memory."
+  },
+  {
+   "start": 1769.83,
+   "end": 1785.753,
+   "speaker": "Nick",
+   "text": "So as they come up, they know, like, all of this historical data of, like, what like, the architecture of the application, the what's been done before, the roadmap, that type of thing. So as it spins up and does a security review, it can make proper decisions and proper guidance."
+  },
+  {
+   "start": 1785.753,
+   "end": 1800.88,
+   "speaker": "Nick",
+   "text": "So that as you kind of build your local agents and kind of give them memory and they become smarter, that that memory service as you have agents spin up and down, they just immediately they immediately know what what's happened before, know how to how to proceed. As"
+  },
+  {
+   "start": 1802.88,
+   "end": 1816.597,
+   "speaker": "Sponsor",
+   "text": "you heard at the beginning of this episode, some amazing people like Nick, who's the guest on this episode, are joining us at the Midwest AI Summit, October 15 in Indianapolis, Indiana."
+  },
+  {
+   "start": 1816.597,
+   "end": 1838.248,
+   "speaker": "Sponsor",
+   "text": "Nick is gonna come talk about what it looks like to deploy AI agents in real world environments, and we've got a bunch of other amazing speakers talking about how AI enabled teams work, how to make decisions about what to say yes to and what to say no to in relation to AI and much more super"
+  },
+  {
+   "start": 1838.248,
+   "end": 1859.75,
+   "speaker": "Sponsor",
+   "text": "practical and amazing talks. Plus, there's gonna be an AI engineering lounge where you can actually sit down with folks like myself. I'll be there. Get get review on your AI architecture, your stack, your road map, etcetera, towards the rollout of things like Agents or other AI technology."
+  },
+  {
+   "start": 1859.91,
+   "end": 1882.337,
+   "speaker": "Sponsor",
+   "text": "This is a practical, event that you don't wanna miss. There'll be great food, great people, great networking, and practical value. Do not miss this. It's October 15 in Indianapolis, Indiana, and you can use the code Practical AI 20 to get 20% off registration."
+  },
+  {
+   "start": 1882.337,
+   "end": 1890.1,
+   "speaker": "Sponsor",
+   "text": "So go to midwestaisummit.com and use the code Practical AI 20 to get 20% off registration."
+  },
+  {
+   "start": 1892.275,
+   "end": 1901.075,
+   "speaker": "Chris",
+   "text": "Nick, before we were going into break, I think I may have cut you off when you were just starting to say something. You wanna dive back into that real quick?"
+  },
+  {
+   "start": 1901.075,
+   "end": 1908.01,
+   "speaker": "Nick",
+   "text": "No, I think I covered Hopefully I answered the question again, but That's no problem. Okay."
+  },
+  {
+   "start": 1908.25,
+   "end": 1929.74,
+   "speaker": "Chris",
+   "text": "So I really appreciate This has been really good for helping me trying to conceptualize how all this fits together. I think I had some understanding, you've gotten a level of detail. I want to ask you, we are looking forward, I have several questions that are really kind of driving my thinking."
+  },
+  {
+   "start": 1929.74,
+   "end": 1937.17,
+   "speaker": "Chris",
+   "text": "You've got me thinking creatively based on what you've said. So as you look at We've talked about MCP."
+  },
+  {
+   "start": 1938.21,
+   "end": 1957.898,
+   "speaker": "Chris",
+   "text": "There are new things coming out, things like there's the A2A, which is the agent to agent protocol, and organizations are starting to look at that, and they already have their MCP servers maybe, but they're trying to get the structure and kind of bring the sanity around it that you've been talking"
+  },
+  {
+   "start": 1957.898,
+   "end": 1963.646,
+   "speaker": "Chris",
+   "text": "about. Then they kind of go, Oh, okay, it's not so different from what we already know."
+  },
+  {
+   "start": 1963.646,
+   "end": 1979.965,
+   "speaker": "Chris",
+   "text": "But as this is evolving very fast and you have things like these new protocols, do you have any guidance on how to start integrating this constant flow of change in, terms of First on the technology, and I'll hit the other half of that afterwards."
+  },
+  {
+   "start": 1979.965,
+   "end": 1987.365,
+   "speaker": "Chris",
+   "text": "As you're trying to bring things in and make it work, have you guys kind of thought about how to structure that?"
+  },
+  {
+   "start": 1987.365,
+   "end": 2004.693,
+   "speaker": "Nick",
+   "text": "I guess we'll just say take baby steps from everything, right? Especially when we talk about the Enterprise scope, they can be a lot slower to adopt some of these newer technologies. So you kinda layer that on. And you don't have to necessarily adopt all of these things at once."
+  },
+  {
+   "start": 2004.693,
+   "end": 2007.55,
+   "speaker": "Nick",
+   "text": "You can maybe just get a simple agent running."
+  },
+  {
+   "start": 2008.215,
+   "end": 2022.94,
+   "speaker": "Nick",
+   "text": "And, you know, for most most places, you know, just getting access to an LLM is still the biggest hurdle. Right? A secured, you know, approved. So and then potentially, you know, going through the going through the AI AI council, right, their committee. Right?"
+  },
+  {
+   "start": 2022.94,
+   "end": 2030.94,
+   "speaker": "Nick",
+   "text": "Like, everything must run through the AI council and be approved. If, you know, like, most you know, if you're not if you've never worked in an enterprise, most large enterprises have a council"
+  },
+  {
+   "start": 2030.94,
+   "end": 2031.9,
+   "speaker": "Chris",
+   "text": "or committee So I know"
+  },
+  {
+   "start": 2032.06,
+   "end": 2033.42,
+   "speaker": "Daniel",
+   "text": "for everything. Right? Yes."
+  },
+  {
+   "start": 2033.66,
+   "end": 2047.73,
+   "speaker": "Nick",
+   "text": "So it's like, we shall go to the committee and we shall present our idea. We will wait six months and see what has the result been. Right? So you just kinda have to work through the councils and the committees and and all that fun. But once you finally get something approved, just just just iterate."
+  },
+  {
+   "start": 2047.73,
+   "end": 2061.807,
+   "speaker": "Nick",
+   "text": "And you're like, don't don't try to boil the ocean, make baby steps, you know, to and and get progress. And then as you'll like, and you'll learn the technologies, and then the next step will just kinda be obvious. Like, well, I I can make the agent better if I get some MCP servers, get them tools."
+  },
+  {
+   "start": 2061.807,
+   "end": 2065.385,
+   "speaker": "Nick",
+   "text": "Alright. And then we gotta get these tools approved and then add on to that."
+  },
+  {
+   "start": 2065.465,
+   "end": 2081.627,
+   "speaker": "Nick",
+   "text": "And then, you know, you know, and some of these guardrails help inner you know, of Tainzee platform help enterprises bring these tools to to to light, because it's not just, you know, all this random stuff downloaded from the Internet. Right? Which that can be its own danger nowadays."
+  },
+  {
+   "start": 2081.627,
+   "end": 2095.805,
+   "speaker": "Nick",
+   "text": "So having the you know, having some some guardrails in place is is a good thing. If you've had you know, if you have experience with some of these platforms or apps running before, take that experience and that knowledge and kind of bring it forward."
+  },
+  {
+   "start": 2095.805,
+   "end": 2105.02,
+   "speaker": "Nick",
+   "text": "And utilize your existing people and skills, I think, too. I think a lot of times too, I see in organizations, like a new technology will come up, and a new team will be built, and that new team will decree."
+  },
+  {
+   "start": 2105.02,
+   "end": 2115.303,
+   "speaker": "Nick",
+   "text": "But there's so much other, like, really skilled people that could help, and it's always kind of a a friction too. So how try to try to get the teams to work together too, and not not just have the new team doing all the new things."
+  },
+  {
+   "start": 2115.303,
+   "end": 2118.775,
+   "speaker": "Nick",
+   "text": "And then the the teams the teams that have been there all the while have that."
+  },
+  {
+   "start": 2118.775,
+   "end": 2127.015,
+   "speaker": "Nick",
+   "text": "Like, that's always another constant flow. So try to break those silos down as well to help get people up to speed and get through that process."
+  },
+  {
+   "start": 2127.015,
+   "end": 2148.733,
+   "speaker": "Chris",
+   "text": "Having worked in multiple enterprises myself, I think, that last point, I think I've seen that multiple times across different organizations. How do you bridge that? I think part of it, kind of have Every organization has its internal politics. They all have the different structures."
+  },
+  {
+   "start": 2148.733,
+   "end": 2155.615,
+   "speaker": "Chris",
+   "text": "It's really common to say new tech, new team there, but then I think people recognize why."
+  },
+  {
+   "start": 2156.575,
+   "end": 2179.452,
+   "speaker": "Chris",
+   "text": "You'll see that, and sometimes you'll see a reconciliation, but it always seems like a little bit of a struggle when that happens to try to Do you have any thoughts around, as you're trying to do that, you may have A lot of big organizations have They're very one business unit, maybe almost like in"
+  },
+  {
+   "start": 2179.452,
+   "end": 2202.1,
+   "speaker": "Chris",
+   "text": "a different universe from another business unit And so how do you get that kind of cross adoption where you're taking advantage of maybe both the new teams that may be there, but also some of the old structured teams, and you're trying to spread the capability across the larger organization in a"
+  },
+  {
+   "start": 2202.1,
+   "end": 2216.025,
+   "speaker": "Chris",
+   "text": "useful way? Guidance? Do you have I imagine it can't be that different from the more traditional app dev side, but I think this is a struggle that a lot of orgs are facing right now."
+  },
+  {
+   "start": 2216.025,
+   "end": 2230.481,
+   "speaker": "Nick",
+   "text": "Yeah, well, think, yeah, so I mean, it goes, I think, a lot both ways. So if you have the new team, right, the new team can like, the responsibility of the new team is, like, engage every other team because they have a lot of people that can help you out and achieve your goal. Right?"
+  },
+  {
+   "start": 2230.481,
+   "end": 2238.575,
+   "speaker": "Nick",
+   "text": "Because the new team probably most likely has a very stressful and, like like, you know, like, adopt AI everywhere. Or before it was like, go cloud everywhere."
+  },
+  {
+   "start": 2238.575,
+   "end": 2243.267,
+   "speaker": "Nick",
+   "text": "Right? Like, those those goals are, like, not quite easy to to get going in enterprise."
+  },
+  {
+   "start": 2243.267,
+   "end": 2257.719,
+   "speaker": "Nick",
+   "text": "The the new team needs to, like, you know, potentially run, you know, office hours, weekly office hours, reach out to their other teams, you know, maybe before, you know, like a lunch and learn if you're in the office and have people in the office, that type of thing."
+  },
+  {
+   "start": 2257.719,
+   "end": 2271.2,
+   "speaker": "Nick",
+   "text": "And just have, like, a forum for people to come in and learn and get started and, like, ask questions and not, you know, like, hey, like, I I saw this, you know, this post about, you know, this new platform or this new AI thing. How do I get started?"
+  },
+  {
+   "start": 2271.2,
+   "end": 2279.183,
+   "speaker": "Nick",
+   "text": "Is there any documentation, or what can I do to get started? And just kinda have an open and very welcoming place to get started to bring in the folks."
+  },
+  {
+   "start": 2279.183,
+   "end": 2292.875,
+   "speaker": "Nick",
+   "text": "And then if you're on some of the, let's say, not new teams or teams that have been there for a while, be engaging and and and reach out to those teams. Because a lot of the the new people are gonna need help. Like, they, you know, they're maybe under stress."
+  },
+  {
+   "start": 2292.875,
+   "end": 2307.54,
+   "speaker": "Nick",
+   "text": "So it's it's just breaking that down. And then I think with this iteration, right, it's gonna happen a lot faster. And I think people just naturally wanna work together. Because I I think I I was at VMware Explorer, I I did a few talks. And I started every talk with like, alright."
+  },
+  {
+   "start": 2307.54,
+   "end": 2318.195,
+   "speaker": "Nick",
+   "text": "Let's let's get a a show of hands in the room. Who has used one of these tools like in at work? Like cursor, Claude code, whatever. And pretty much the entire room and all of them went up. And I was like, well, that's a lot more than I expected."
+  },
+  {
+   "start": 2318.195,
+   "end": 2334.718,
+   "speaker": "Nick",
+   "text": "So like, the adoption rate even at, you know, the traditional, like, you know, platform or developer engineer, and, you know, or just infrastructure admin at some of these, personas is is well into that that scope. So the entire enterprise, I think, is picking up on this really fast."
+  },
+  {
+   "start": 2334.718,
+   "end": 2347.575,
+   "speaker": "Nick",
+   "text": "And the, you know, the more collaboration, I think it just will help out. So, you know, just office hours, you know, reach out, be proactive. And I guess if you're on if don't be be pro be be mindful or be open to change."
+  },
+  {
+   "start": 2347.575,
+   "end": 2357.825,
+   "speaker": "Nick",
+   "text": "I just this is just in general. If what I've seen before and and if you're if you're resistant and resist the change, and, you know, that's that's gonna kinda get you labeled and kinda put off the side."
+  },
+  {
+   "start": 2357.825,
+   "end": 2372.795,
+   "speaker": "Nick",
+   "text": "But if you're you may be at a you may have your own opinions, but if you present them in a way that kinda is, let's say, maybe open minded per se, you have a better chance at some of those key learnings that you've dealt with throughout your career to actually be applied in the new way as well."
+  },
+  {
+   "start": 2372.875,
+   "end": 2373.835,
+   "speaker": "Daniel",
+   "text": "That makes sense."
+  },
+  {
+   "start": 2373.915,
+   "end": 2392.13,
+   "speaker": "Chris",
+   "text": "Yeah. I'm curious. I wanna circle back for a moment on something you said. As we're talking about kinda spreading across, my mind goes to security, because I know in my industry security is pretty big deal. We do have air gap things and stuff like that."
+  },
+  {
+   "start": 2392.13,
+   "end": 2411.664,
+   "speaker": "Chris",
+   "text": "That's what we do in defense. But as you're thinking about that, one of the topics that is a really common topic now is kind of going back a few weeks. We covered it in-depth on a previous episode. The whole OpenAI, the swarms got out, hugging face, that whole thing."
+  },
+  {
+   "start": 2411.664,
+   "end": 2420.59,
+   "speaker": "Chris",
+   "text": "I'll refer people back if they're not familiar with it to our episode recently that covered that, but that is top of mind."
+  },
+  {
+   "start": 2421.165,
+   "end": 2435.267,
+   "speaker": "Chris",
+   "text": "It's not only top of mind for security, but it's top of mind for legal. It's top of mind for comms as they're thinking about what do we do if something like this were to happen in our org, whatever that org is."
+  },
+  {
+   "start": 2435.267,
+   "end": 2453.13,
+   "speaker": "Chris",
+   "text": "And can you talk a little bit about, as you've kind of brought the enterprise structure up to date to deal with agents, and we're beyond just the traditional software and app world, and we're taking some of the same lessons and reapplying them in a new context here."
+  },
+  {
+   "start": 2453.13,
+   "end": 2464.345,
+   "speaker": "Chris",
+   "text": "Can you talk a little bit about how that helps on the security side? For the folks out there that are really That's their job is to keep things from really going awry."
+  },
+  {
+   "start": 2464.44,
+   "end": 2468.2,
+   "speaker": "Chris",
+   "text": "Can you talk for a moment about keeping things in the box, if you will?"
+  },
+  {
+   "start": 2468.2,
+   "end": 2483.125,
+   "speaker": "Nick",
+   "text": "Yes, sure. And then I guess I'll put a disclaimer. These are all could be suggestions to help out with. If you really dig into some of the hugging face stuff, it's a little scary. So I'm not to say that we're, like, better than all of the AI labs or anything like that."
+  },
+  {
+   "start": 2483.125,
+   "end": 2495.098,
+   "speaker": "Nick",
+   "text": "So but if you if you look at some of the the things where how that kinda got started is where they, you know, they started getting out of the sandbox. Right? And then they they found things that were, like, they could get access to."
+  },
+  {
+   "start": 2495.098,
+   "end": 2503.51,
+   "speaker": "Nick",
+   "text": "Or, you know, having monitoring control around what those apps or agents can do is is, you know, something that's been been in mind for all enterprise apps. Right?"
+  },
+  {
+   "start": 2503.51,
+   "end": 2513.445,
+   "speaker": "Nick",
+   "text": "So, like, having, you know, kinda guardrails, even, like, network zones. Hey. This is a highly regulated zone. It's it's super locked down. Like, even just like traditional firewall would have potentially blocked a lot of this stuff."
+  },
+  {
+   "start": 2513.445,
+   "end": 2524.751,
+   "speaker": "Nick",
+   "text": "Right? So it it it's kinda key. Like, you know, a lot of the core enterprise learnings that kind of maybe take that for, like, you know, the the old team versus the new team. It's like, well, guys, you could've just, you know, I don't know, had some basic controls."
+  },
+  {
+   "start": 2524.751,
+   "end": 2529.87,
+   "speaker": "Nick",
+   "text": "And, like, I think they even talked about, like, their monitoring wasn't working, and they weren't really monitoring it."
+  },
+  {
+   "start": 2529.87,
+   "end": 2543.901,
+   "speaker": "Nick",
+   "text": "And, like, you had all these agent swarms. And then, of course, then then they got to the Artifactory, which then they found the weak link, and the Artifactory had the Internet access, and somehow they magically, you know, zeroed the Artifactory instance multiple times."
+  },
+  {
+   "start": 2543.901,
+   "end": 2557.464,
+   "speaker": "Nick",
+   "text": "So not to say that we could prevent everything, but it's just you take those, at least, core enterprise technologies that maybe would've helped out a little bit of just agent control, like hardened sandbox type con constructs, very locked down network controls."
+  },
+  {
+   "start": 2557.464,
+   "end": 2568.325,
+   "speaker": "Nick",
+   "text": "That would help a little bit potentially. You know, just, you know, monitoring what's in the in the agent, Make sure that the agents aren't, you know, somehow injecting tools that they're not supposed to have."
+  },
+  {
+   "start": 2568.325,
+   "end": 2574.988,
+   "speaker": "Nick",
+   "text": "I don't I'm not sure if that was an issue or not. But, you know, when you talk about an application, the whole dependency stack is always up to up to grabs."
+  },
+  {
+   "start": 2574.988,
+   "end": 2581.822,
+   "speaker": "Nick",
+   "text": "You wanna make sure that the dependency stack, the container, everything is and the whole OS and the whole platform is trying to patch and reliable as possible."
+  },
+  {
+   "start": 2581.822,
+   "end": 2590.577,
+   "speaker": "Nick",
+   "text": "So it's a I I think the the key thing is obviously, you know, we had the whole mind bending effect of that they somehow made this messaging board on Artifactory, and then it got deleted, they recreated it."
+  },
+  {
+   "start": 2590.577,
+   "end": 2597.155,
+   "speaker": "Nick",
+   "text": "So there there's that factor, which I think everybody's a little like and it goes into the whole AI is gonna kill us thing that happened over the weekend."
+  },
+  {
+   "start": 2597.155,
+   "end": 2602.515,
+   "speaker": "Nick",
+   "text": "Right? Versus just do some basic security, basic stuff. Right?"
+  },
+  {
+   "start": 2602.515,
+   "end": 2607.69,
+   "speaker": "Chris",
+   "text": "That that was a a social media post. Less people misinterpret That"
+  },
+  {
+   "start": 2608.81,
+   "end": 2610.298,
+   "speaker": "Nick",
+   "text": "that's that's a quite yeah."
+  },
+  {
+   "start": 2610.298,
+   "end": 2625.949,
+   "speaker": "Nick",
+   "text": "If you're not on AI Twitter or AIX, there's a lot of posts around, you know, somebody left Anthropic, and a bunch of Anthropic people started posting around that they're afraid that there's like greater than 10% chance that AI is gonna take out humanity over the weekend slash Friday."
+  },
+  {
+   "start": 2625.949,
+   "end": 2631.735,
+   "speaker": "Nick",
+   "text": "And then that stirred up a lot of conversation, let's just say. So that's what I was referring to. A bit."
+  },
+  {
+   "start": 2631.975,
+   "end": 2633.64,
+   "speaker": "Nick",
+   "text": "Yeah. Yeah."
+  },
+  {
+   "start": 2633.64,
+   "end": 2647.015,
+   "speaker": "Chris",
+   "text": "Okay. I guess that's useful. I appreciate that. We like to finish off by kind of giving you kind of a free form question, and that is kinda toward the future."
+  },
+  {
+   "start": 2647.015,
+   "end": 2668.77,
+   "speaker": "Chris",
+   "text": "As you are doing your job and running your podcast and talking to people and kind of building up your perspective on where things are going with this, We like to ask guests to go ahead and get crazy and prognosticate just a bit, and we don't hold you to it."
+  },
+  {
+   "start": 2670.45,
+   "end": 2688.157,
+   "speaker": "Chris",
+   "text": "Really the way we do this is when you're kind of just letting your mind wander and you're thinking about these things in the back of your mind, going to bed at night, having a glass of wine, whatever it is you do to chill out, where do you think things are going?"
+  },
+  {
+   "start": 2688.157,
+   "end": 2702.835,
+   "speaker": "Chris",
+   "text": "And you can choose the timeframe that you like, but I really like to think, what do you think is coming? What's next? What should orgs be having a thought toward for the future, even if we're not there yet today? Mhmm."
+  },
+  {
+   "start": 2703.075,
+   "end": 2707.155,
+   "speaker": "Chris",
+   "text": "Any any thoughts on on what that future looks like as we close out?"
+  },
+  {
+   "start": 2707.235,
+   "end": 2720.61,
+   "speaker": "Nick",
+   "text": "Oh oh, boy. It could be it could be many things. But I I think from a a enterprise perspective, I I think we'll see a lot of, like, team change and role change. Not even just an enterprise. Like, the whole, like, from the business side, things are gonna change a lot."
+  },
+  {
+   "start": 2720.61,
+   "end": 2731.119,
+   "speaker": "Nick",
+   "text": "Right? Because you're starting to see and I I was going through old episodes of my podcast this year and just some of the old just the start of this year, and there's just now. Was like, wow, a lot has changed."
+  },
+  {
+   "start": 2731.119,
+   "end": 2738.025,
+   "speaker": "Nick",
+   "text": "And I like, can't imagine, like, can you, like, you know, imagine a couple years from now how much change the rate of changes now if the L"
+  },
+  {
+   "start": 2738.105,
+   "end": 2738.585,
+   "speaker": "Chris",
+   "text": "It's accelerating."
+  },
+  {
+   "start": 2738.825,
+   "end": 2752.734,
+   "speaker": "Nick",
+   "text": "Perceived, So it's it's hard to imagine that, but I I definitely think from a business perspective, we're gonna see, like, a radical change in, like, how how, you know, development and, you know, product management and everything changes or everything kind of, you know there's gonna be, new roles"
+  },
+  {
+   "start": 2752.734,
+   "end": 2763.974,
+   "speaker": "Nick",
+   "text": "get created. You know, orgs are gonna change, I think. And I think I think for the good too, because I think, like, there there's always a fear of job loss, but I I find that I've and I've heard this echoed across many personal experiences."
+  },
+  {
+   "start": 2763.974,
+   "end": 2774.98,
+   "speaker": "Nick",
+   "text": "I am, like, working harder than I ever have because I have all these agents, and they, like, they need stuff from me. And I'm constantly, like and I'm doing building things that I always wanted to build, but just never had the time to."
+  },
+  {
+   "start": 2774.98,
+   "end": 2786.011,
+   "speaker": "Nick",
+   "text": "So I feel like we're all gonna be busy, and it maybe maybe we need to, you know, not not get too crazy with the agents. But it's it's hard for me because I it's just it's it's fascinating. It's just it's really enjoyable."
+  },
+  {
+   "start": 2786.011,
+   "end": 2795.146,
+   "speaker": "Nick",
+   "text": "So doing a lot of things with automation, I can only imagine what these agents are gonna be like in the, you know, the next six months in terms of, you know, what they can do for you."
+  },
+  {
+   "start": 2795.146,
+   "end": 2801.285,
+   "speaker": "Nick",
+   "text": "I think we'll see a lot with voice come come into play and maybe even a new style of interaction with the computer as well."
+  },
+  {
+   "start": 2801.285,
+   "end": 2810.22,
+   "speaker": "Nick",
+   "text": "So that will be interesting as well. And then I I obviously, I think, you know did you see the the post, like, Hugging Face had little robot things on sale?"
+  },
+  {
+   "start": 2810.3,
+   "end": 2811.1,
+   "speaker": "Chris",
+   "text": "Yes. Yeah."
+  },
+  {
+   "start": 2811.1,
+   "end": 2813.9,
+   "speaker": "Nick",
+   "text": "Yeah. So like the little little micro duct things or whatever."
+  },
+  {
+   "start": 2813.9,
+   "end": 2819.445,
+   "speaker": "Chris",
+   "text": "I did. I was like I was like to my wife, was like, maybe we should get one. And she's like she's like, you have enough toys. You just stop."
+  },
+  {
+   "start": 2819.445,
+   "end": 2834.385,
+   "speaker": "Nick",
+   "text": "Well, I I may have ordered a few for the family, and I'm like, those things be awesome. So, like like, robotics and things, like, you know, I I think the LLM is is great and wonderful, but there's so many more possibilities where we could go that I guess, like, for humanity. Right?"
+  },
+  {
+   "start": 2834.385,
+   "end": 2838.2,
+   "speaker": "Nick",
+   "text": "As long as you don't we prevent the Terminator scenario. It'll be great."
+  },
+  {
+   "start": 2838.2,
+   "end": 2840.68,
+   "speaker": "Nick",
+   "text": "Right? So Totally. Absolutely."
+  },
+  {
+   "start": 2841.24,
+   "end": 2848.365,
+   "speaker": "Chris",
+   "text": "Great. I appreciate you painting that. That that helps a lot. Yeah. The rate of change is just insane now, I agree with you."
+  },
+  {
+   "start": 2848.365,
+   "end": 2865.1,
+   "speaker": "Chris",
+   "text": "I think it's going to get faster and faster, but great way to end the show. A lot of fun. I always love to hear what people say we're asking about kind of where they think things are going. Thank you for coming on the show today. It was a great I learned so much."
+  },
+  {
+   "start": 2866.38,
+   "end": 2881.242,
+   "speaker": "Chris",
+   "text": "Really appreciate that. And I hope people tune in to Cloud Foundry weekly hear you talking more about these topics. And they should definitely go to the Midwest Summit and hear your talk. I was there last year, did a talk."
+  },
+  {
+   "start": 2881.242,
+   "end": 2887.87,
+   "speaker": "Chris",
+   "text": "I won't be there this year, so I'll have to see if I can get ahold of the video of it or something."
+  },
+  {
+   "start": 2887.87,
+   "end": 2890.19,
+   "speaker": "Chris",
+   "text": "But anyway, thanks for coming on Practical AI today."
+  },
+  {
+   "start": 2890.19,
+   "end": 2891.55,
+   "speaker": "Nick",
+   "text": "Thanks for having me."
+  },
+  {
+   "start": 2895.95,
+   "end": 2911.738,
+   "speaker": "Narrator",
+   "text": "Alright. That's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2911.738,
+   "end": 2916.63,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner, Prediction Guard, for providing operational support for the show."
+  },
+  {
+   "start": 2916.87,
+   "end": 2926.191,
+   "speaker": "Narrator",
+   "text": "Check them out at predictionguard.com. Also, thanks to Break Master Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

@@ -1,0 +1,1338 @@
+{
+ "filename": "0c1cafd466605c95",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Technical advances in document understanding"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Chris and Daniel unpack how AI-driven document processing has rapidly evolved well beyond traditional OCR with many technical advances that fly under the radar. They explore the progression from document structure models to language-vision models, all the way to the"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "newest innovations like Deepseek-OCR. The discussion highlights the pros and cons of these various approaches focusing on practical implementation and usage. Featuring: Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Daniel Whitenack – Website, GitHub, X Sponsors: Shopify – The commerce"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "platform trusted by millions. From idea to checkout, Shopify gives you everything you need to launch and scale your business—no matter your level of experience. Build beautiful storefronts, market with built-in AI tools, and tap into the platform powering 10% of all U.S. eCommerce. Start your one-"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "dollar trial at shopify.com/practicalai Fabi.ai - The all-in-one data analysis platform for modern teams. From ad hoc queries to advanced analytics, Fabi lets you explore data wherever it lives—spreadsheets, Postgres, Snowflake, Airtable and more. Built-in Python and AI assistance help you move"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "fast, then publish interactive dashboards or automate insights delivered straight to Slack, email, spreadsheets or wherever you need to share it. Learn more and get started for free at fabi.ai Framer – Design and publish without limits with Framer, the free all-in-one design platform. Unlimited"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "projects, no tool switching, and professional sites—no Figma imports or HTML hassles required. Start creating for free at framer.com/design with code `PRACTICALAI` for a free month of Framer Pro. Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 4.0,
+   "end": 19.001,
+   "speaker": "Jerod",
+   "text": "Welcome to the Practical AI podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 19.001,
+   "end": 36.22,
+   "speaker": "Jerod",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 36.3,
+   "end": 37.5,
+   "speaker": "Jerod",
+   "text": "Now onto the show."
+  },
+  {
+   "start": 39.805,
+   "end": 54.351,
+   "speaker": "Sponsor",
+   "text": "Well, friends, when you're building and shipping AI products at scale, there's one constant, complexity. Yes. You're wrangling models, data pipelines, deployment infrastructure, and then someone says, let's turn this into a business. Cue the chaos."
+  },
+  {
+   "start": 54.351,
+   "end": 62.68,
+   "speaker": "Sponsor",
+   "text": "That's where Shopify steps in whether you're spinning up a storefront for your AI powered app or launching a brand around the tools you built."
+  },
+  {
+   "start": 62.855,
+   "end": 72.327,
+   "speaker": "Sponsor",
+   "text": "Shopify is the commerce platform trusted by millions of businesses and 10% of all US ecommerce from names like Mattel, Gymshark to founders just like you."
+  },
+  {
+   "start": 72.327,
+   "end": 89.058,
+   "speaker": "Sponsor",
+   "text": "With literally hundreds of ready to use templates, powerful built in marketing tools, and AI that writes product descriptions for you, headlines, even polishes your product photography. Shopify doesn't just get you selling, it makes you look good doing it. And we love it."
+  },
+  {
+   "start": 89.058,
+   "end": 90.78,
+   "speaker": "Sponsor",
+   "text": "We use it here at Changelog."
+  },
+  {
+   "start": 90.975,
+   "end": 109.9,
+   "speaker": "Sponsor",
+   "text": "Check us out merch.changelog.com. That's our storefront and it handles the heavy lifting too. Payments, inventory, returns, shipping, even global logistics. It's like having an ops team built into your stack to help you sell. So if you're ready to sell, you are ready for Shopify."
+  },
+  {
+   "start": 110.06,
+   "end": 122.555,
+   "speaker": "Sponsor",
+   "text": "Sign up now for your $1 per month trial and start selling today at shopify.com/practicalai. Again, that is shopify.com/practicalai."
+  },
+  {
+   "start": 137.0,
+   "end": 151.92,
+   "speaker": "Daniel",
+   "text": "Welcome to another fully connected episode of the Practical AI Podcast. This is Daniel Wightnack. I am CEO at PredictionGuard, and I'm joined by Chris Benson, my cohost, who is a principal AI research engineer at Lockheed Martin."
+  },
+  {
+   "start": 151.92,
+   "end": 167.23,
+   "speaker": "Daniel",
+   "text": "And in these fully connected episodes where it's just Chris and I, we try to dig into a few topics or deep dive into some learning resources that will help you level up your AI machine learning game. Looking forward to this one, Chris."
+  },
+  {
+   "start": 167.39,
+   "end": 182.628,
+   "speaker": "Daniel",
+   "text": "I think in reflecting before the episode, both of us going into American Thanksgiving, which is tomorrow, as we're recording this, but going in with a lot of a lot of gratitude for the year."
+  },
+  {
+   "start": 182.628,
+   "end": 201.395,
+   "speaker": "Daniel",
+   "text": "Just a lot a lot happens in in life, and, it's a nice time to kinda reflect and see see the blessings that we have, at Thanksgiving. And, yeah, what a blessing to just keep doing this keep doing this show for going on eight years now."
+  },
+  {
+   "start": 201.475,
+   "end": 202.675,
+   "speaker": "Chris",
+   "text": "It's been a moment."
+  },
+  {
+   "start": 204.995,
+   "end": 221.339,
+   "speaker": "Daniel",
+   "text": "Having a lot of fun, making a few stepping on a few minds along the way, but having having fun generally. And I think, yeah, thankful to our listeners as well, just to take a moment to say thank you for sticking with us all all these years."
+  },
+  {
+   "start": 221.339,
+   "end": 235.435,
+   "speaker": "Daniel",
+   "text": "Chris and I have have a lot of cool plans for the coming year and there's energy behind the show, lots of ideas going on that we'll talk about soon. But yeah, thank you to our listeners for sticking with us."
+  },
+  {
+   "start": 235.69,
+   "end": 243.695,
+   "speaker": "Chris",
+   "text": "Couldn't say it better. Thank you to the listeners for sticking with us. And and I gotta say, these fully connected shows in a lot of ways are are so much fun."
+  },
+  {
+   "start": 243.695,
+   "end": 256.735,
+   "speaker": "Chris",
+   "text": "They're they're among my very favorites because like we get to talk to these most amazing guests in a typical episode, know, where you're like talking to some of the smartest people in the world, and being able to kind of understand how they see it and learn."
+  },
+  {
+   "start": 256.735,
+   "end": 259.705,
+   "speaker": "Chris",
+   "text": "And and I know our listeners go along for the ride on that."
+  },
+  {
+   "start": 259.705,
+   "end": 272.014,
+   "speaker": "Chris",
+   "text": "But I also love when we just, know, it's the Wednesday afternoon before Thanksgiving for you and me as we're recording this. I know people will be listening to it just after Thanksgiving. But it's a lot of fun just to jump into the conversation."
+  },
+  {
+   "start": 272.014,
+   "end": 277.29,
+   "speaker": "Chris",
+   "text": "And I know I know we have some fun things to hit today. So I'm relaxed and looking forward to it, Daniel."
+  },
+  {
+   "start": 277.875,
+   "end": 297.606,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah, for sure. And I don't know a more exciting topic for the Thanksgiving dinner table than document processing, which what I kind of brought forward today. Guess what I was realizing, Chris, is we talk a lot about large language models."
+  },
+  {
+   "start": 297.606,
+   "end": 309.122,
+   "speaker": "Daniel",
+   "text": "We've talked a lot about We have talked a lot about computer vision type of things on the show, maybe not as much recently, but over the years."
+  },
+  {
+   "start": 309.122,
+   "end": 322.41,
+   "speaker": "Daniel",
+   "text": "We've talked, about all the kind of chatbot stuff and all of that, but I think kind of lurking below the surface of a lot of work in industry is document processing."
+  },
+  {
+   "start": 322.65,
+   "end": 340.915,
+   "speaker": "Daniel",
+   "text": "As the years have gone along and we've kind of entered into the generative AI kind of revolution, there has been also this kind of stream of innovations in relation to processing documents in an automated way with models."
+  },
+  {
+   "start": 340.915,
+   "end": 362.154,
+   "speaker": "Daniel",
+   "text": "And of course that reaches very practical places in terms of everyday business work, right? I think often the most valuable workflows that people have day to day or maybe the most annoying ones is, you know, this person sends me an email with this document."
+  },
+  {
+   "start": 362.154,
+   "end": 379.51,
+   "speaker": "Daniel",
+   "text": "I've gotta extract this or do this or, create a summary of that. Or, I have new documents that are, you know, regulations related to compliance and I need to process them and get them, you know, into somewhere."
+  },
+  {
+   "start": 379.51,
+   "end": 399.165,
+   "speaker": "Daniel",
+   "text": "And that's really kind of at the center of a lot of what happens in businesses day to day. So I, yeah, I thought it would, you know, as we hopefully aren't yet in a coma after eating too much turkey, we could use this time when we're alert to talk about some of that."
+  },
+  {
+   "start": 399.245,
+   "end": 414.88,
+   "speaker": "Chris",
+   "text": "Great point there. And before, like, I kind of hate the name, like document processing. I think, like before everyone out there goes to sleep, turns us all goes, Oh my God, they're talking about document processing and goes to sleep. This is pretty cool stuff. And it's"
+  },
+  {
+   "start": 414.88,
+   "end": 417.2,
+   "speaker": "Daniel",
+   "text": "important Modeling because it's wise."
+  },
+  {
+   "start": 417.28,
+   "end": 426.622,
+   "speaker": "Chris",
+   "text": "Yeah, absolutely. And it is productive and we pride ourselves you know, on on bringing that that, you know, practical, productive and accessible approach to it."
+  },
+  {
+   "start": 426.622,
+   "end": 439.175,
+   "speaker": "Chris",
+   "text": "And, and I think that's really important is like, I think one of the differences in the conversations we have on the show versus some other shows is the other ones tend to chase the headlines and the glam and stuff."
+  },
+  {
+   "start": 439.175,
+   "end": 452.02,
+   "speaker": "Chris",
+   "text": "And we're really focused on like getting people into this technology so that they can use it day to day in a fun way. And yeah, and so, before you turn off and go up, I'm gonna turn off for Turkey on document processing."
+  },
+  {
+   "start": 452.595,
+   "end": 465.875,
+   "speaker": "Chris",
+   "text": "This is pretty cool stuff. As Daniel said, this has been going on, which just doesn't get the headlines anymore like it used to. And so it's really worth diving into and saying, hey, look at what's possible now versus the last time we talked about it."
+  },
+  {
+   "start": 465.875,
+   "end": 466.224,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 466.224,
+   "end": 487.068,
+   "speaker": "Daniel",
+   "text": "And probably what initially prompted this is, of course, I mean, we've been working with some of these models internally, but also DeepSeek did release a DeepSeek OCR model, which people have been talking a lot about, which represents at least part of this stream of work that's been going on around"
+  },
+  {
+   "start": 487.068,
+   "end": 488.951,
+   "speaker": "Daniel",
+   "text": "document processing models."
+  },
+  {
+   "start": 488.951,
+   "end": 508.541,
+   "speaker": "Daniel",
+   "text": "Now, just so people kind of have, I guess, a little bit of background or jargon kind of where we're headed, my thought is we really need to kind of pick apart some of these different kinds of modeling, how they fit in and where they're practical, maybe where they're not practical."
+  },
+  {
+   "start": 508.541,
+   "end": 522.135,
+   "speaker": "Daniel",
+   "text": "And in particular, there is OCR, which has been around for the longest, I guess, in terms of the things that we'll talk about, which is optical character recognition. That's what that stands for."
+  },
+  {
+   "start": 522.295,
+   "end": 537.041,
+   "speaker": "Daniel",
+   "text": "Then there are language vision models, which is something that has happened, or LVMs. Then there are, I guess, document structure type of models, kind of like a Dockling, people might've heard of Dockling."
+  },
+  {
+   "start": 537.041,
+   "end": 553.73,
+   "speaker": "Daniel",
+   "text": "And then finally, there's kind of this latest model, DeepSeek OCR, which is different from kind of like what people might think of in terms of OCR. And so there's these different kind of categories or families of methodologies here."
+  },
+  {
+   "start": 553.73,
+   "end": 569.555,
+   "speaker": "Daniel",
+   "text": "And there's really, like you say, Chris, lot happening in these different areas, but that's kind of where we're headed in the conversation, I guess, for those listening as there's kind of pick apart some of these things."
+  },
+  {
+   "start": 569.555,
+   "end": 588.172,
+   "speaker": "Daniel",
+   "text": "I don't know, Chris, how long I mean, I kind of remember OCR happening for a very long time. I mean, neither one of us, I think, grew up with computers, at least that had OCR on them, or computers in general."
+  },
+  {
+   "start": 588.172,
+   "end": 603.835,
+   "speaker": "Daniel",
+   "text": "I do remember in grad school, you know, processing some papers or other things and applying some type of OCR maybe in some tools on these. But yeah, what's your history there?"
+  },
+  {
+   "start": 603.835,
+   "end": 620.313,
+   "speaker": "Chris",
+   "text": "Yeah, well, I mean, early OCR was really not very good, and this was you know, certainly before kind of the current generation of AI. And I'm using generation very broadly here, like the the last fifteen years. And it's come a long way with these new technologies and stuff."
+  },
+  {
+   "start": 620.313,
+   "end": 636.31,
+   "speaker": "Chris",
+   "text": "I know when I was younger, some of the kind of pre AI OCR technologies just were like, I remember trying them when I was younger and kind of going really not working for like it's almost costing me more effort than it's worth it. So things have changed dramatically."
+  },
+  {
+   "start": 636.31,
+   "end": 640.87,
+   "speaker": "Chris",
+   "text": "I mean, it's so good now and there's so many approaches to it as we're gonna dive into."
+  },
+  {
+   "start": 641.27,
+   "end": 642.064,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 642.064,
+   "end": 663.577,
+   "speaker": "Daniel",
+   "text": "And I think that maybe a good starting point for that, if we just start with OCR, is really thinking about the processing pipeline and the different components that are involved in it, because that really drives what compute is needed, how fast it is, how performant it is, you know, and it kind of"
+  },
+  {
+   "start": 663.577,
+   "end": 669.858,
+   "speaker": "Daniel",
+   "text": "distinguishes it as a category. So if we just start with OCR, I think we could do that."
+  },
+  {
+   "start": 669.858,
+   "end": 687.04,
+   "speaker": "Daniel",
+   "text": "Now, just by way of reference in terms of how things are processed through a kind of quote classical OCR model or a typical OCR model, these would be things like Tesseract or Paddle OCR, these sorts of technologies that we're thinking of."
+  },
+  {
+   "start": 687.04,
+   "end": 693.465,
+   "speaker": "Daniel",
+   "text": "What happens is an image is input and then ideally kind of text or characters are output."
+  },
+  {
+   "start": 693.86,
+   "end": 713.979,
+   "speaker": "Daniel",
+   "text": "If we just contrast that, because everyone's talking about LLMs now, typical processing pipeline with LLMs is, you know, not images come in, but text comes in, that text is split apart into tokens. Those tokens are assigned indices, like within a vocabulary."
+  },
+  {
+   "start": 713.979,
+   "end": 737.374,
+   "speaker": "Daniel",
+   "text": "That kind of array of indices is embedded into a dense representation by a transformer based model often. And then what is predicted on the output side is an array of probabilities corresponding to different tokens, such that you can know what is the most probable next token coming out of the model."
+  },
+  {
+   "start": 737.374,
+   "end": 748.525,
+   "speaker": "Daniel",
+   "text": "So you kind of have text come in, that text is split apart into tokens, that's embedded, and then output are these probabilities of next token."
+  },
+  {
+   "start": 748.525,
+   "end": 767.61,
+   "speaker": "Daniel",
+   "text": "So if we just contrast that with the OCR model, first of all, we have a different type of input, right? We have an image and that image is made of pixels. And often, so we have this image, it's made of pixels and the output actually not dissimilar to the LLM."
+  },
+  {
+   "start": 767.61,
+   "end": 775.495,
+   "speaker": "Daniel",
+   "text": "There is an output of probabilities at the end. It's just an output of kind of probabilities of characters."
+  },
+  {
+   "start": 775.975,
+   "end": 790.299,
+   "speaker": "Daniel",
+   "text": "So what happens is if you look at a big image, it might have regions of characters in it or words. And what happens in the OCR model is you take that big image with a lot of characters."
+  },
+  {
+   "start": 790.299,
+   "end": 806.172,
+   "speaker": "Daniel",
+   "text": "There might be some pre processing on the image, like a resizing or something, But then there is one kind of model that detects the area or regions where there are kind of characters or text, text regions."
+  },
+  {
+   "start": 806.172,
+   "end": 826.535,
+   "speaker": "Daniel",
+   "text": "And then you take each of these text regions and you put it through like a convolutional neural network or an LSTM. And then that outputs through a sequence model, a probability of characters or the probability of what character corresponds to that region, right?"
+  },
+  {
+   "start": 826.535,
+   "end": 843.294,
+   "speaker": "Daniel",
+   "text": "So essentially that OCR model, it's really just looking at that big image, determining where there are characters or text regions. And then for each of those, predicting what that character or text region is, right?"
+  },
+  {
+   "start": 843.294,
+   "end": 856.155,
+   "speaker": "Daniel",
+   "text": "So that's how the processing goes, which in some ways is kind of seems kind of almost brute force, right? You're splitting it apart into all of these regions, right?"
+  },
+  {
+   "start": 856.555,
+   "end": 865.8,
+   "speaker": "Chris",
+   "text": "As you were talking though, I was also thinking back over the history of the show and we're talking like, this is the first time I think you've said LSTM you know, in"
+  },
+  {
+   "start": 865.8,
+   "end": 866.52,
+   "speaker": "Daniel",
+   "text": "a while"
+  },
+  {
+   "start": 866.52,
+   "end": 882.905,
+   "speaker": "Chris",
+   "text": "in a bit. Yeah. How many years has it been since we talked about that and, and recurrent neural networks, you know, which were also involved in, and then kind of transformers also starting to bridge the gap there. Wow. Taking us back a little ways there."
+  },
+  {
+   "start": 883.465,
+   "end": 899.98,
+   "speaker": "Daniel",
+   "text": "We're good. Taking us back. Yeah. So if you This is really kind of in a lot of ways, a brute force type thing. You're really splitting apart that image into these different regions, and then for each kind of trying to detect which character."
+  },
+  {
+   "start": 900.3,
+   "end": 920.907,
+   "speaker": "Daniel",
+   "text": "Now, similar to what you were saying, we're talking about maybe convolutional models or architectures, maybe LSTMs, which is a long short term memory recursive type of network. These kind of traditionally in these tools like the OCR tools are rather small models by today's standards."
+  },
+  {
+   "start": 920.907,
+   "end": 935.855,
+   "speaker": "Daniel",
+   "text": "And as such, even though it's kind of you're brute forcing all of these characters, they are fairly efficient in terms of where you can run them. So I can run one easily on my laptop. I can run it on a CPU."
+  },
+  {
+   "start": 935.855,
+   "end": 938.335,
+   "speaker": "Daniel",
+   "text": "I don't have to have a large GPU."
+  },
+  {
+   "start": 938.335,
+   "end": 948.536,
+   "speaker": "Chris",
+   "text": "True. It's, you know, it's interesting is that evolution and the different kind of branches of possibility in terms of how you might approach the problem have developed."
+  },
+  {
+   "start": 948.536,
+   "end": 959.22,
+   "speaker": "Chris",
+   "text": "Any thoughts do you have any any kind of thoughts around kinda like as we as we went from LSTMs and got to convolutionals and then transformers started making an impact on that."
+  },
+  {
+   "start": 959.22,
+   "end": 970.145,
+   "speaker": "Chris",
+   "text": "You know, maybe after we come out of the break, we can talk a little bit about kind of how those how those evolved and why the different selections became kind of primary over time."
+  },
+  {
+   "start": 975.01,
+   "end": 990.702,
+   "speaker": "Sponsor",
+   "text": "Well, friends, it is time to let go of the old way of exploring your data. It's holding you back. But what exactly is the old way? Well, I'm here with Mark DePuy, co founder and CEO of Fabi, a collaborative analytics platform designed to help big explorers like yourself."
+  },
+  {
+   "start": 990.702,
+   "end": 992.845,
+   "speaker": "Sponsor",
+   "text": "So, Mark, tell me about this old way."
+  },
+  {
+   "start": 993.005,
+   "end": 1008.871,
+   "speaker": "Sponsor",
+   "text": "So the old way, Adam, if you're a a product manager or a founder and you're trying to get insights from your data, you're you're wrestling with your Postgres instance or Snowflake or your spreadsheets, or if you are you don't maybe even have the support of a data analyst or data scientist to help"
+  },
+  {
+   "start": 1008.871,
+   "end": 1024.256,
+   "speaker": "Sponsor",
+   "text": "you with that work. Or if you are, for example, a data scientist or engineer or analyst, you're wrestling with a bunch of different tools, local Jupyter Notebooks, Google Colab, or even your legacy BI to try to build these dashboards that, you know, someone may or may not go and look at."
+  },
+  {
+   "start": 1024.256,
+   "end": 1039.213,
+   "speaker": "Sponsor",
+   "text": "And in this new way that we're building at ABBYY, we are creating this all in one environment where product managers and founders can very quickly go and explore your data regardless of where it is. It can be in a spreadsheet, it can be in Airtable, can be in Postgres, Snowflake."
+  },
+  {
+   "start": 1039.213,
+   "end": 1045.57,
+   "speaker": "Sponsor",
+   "text": "Really easy to do everything from an ad hoc analysis to much more advanced analysis if, again, you're more experienced."
+  },
+  {
+   "start": 1045.57,
+   "end": 1051.334,
+   "speaker": "Sponsor",
+   "text": "With Python built in right there, NRAI Assistant, you can move very quickly through advanced analysis."
+  },
+  {
+   "start": 1051.334,
+   "end": 1067.268,
+   "speaker": "Sponsor",
+   "text": "And the really cool part is that you can go from ad hoc analysis and data science to publishing these as interactive data apps and dashboards, or better yet, delivering insights as automated workflows to meet your stakeholders where they are in, say, Slack or email or spreadsheets."
+  },
+  {
+   "start": 1067.268,
+   "end": 1084.05,
+   "speaker": "Sponsor",
+   "text": "If this is something that you're experiencing, if you're a founder or product manager trying to get more from your data or for your data team today and you're just underwater and feel like you're wrestling with your legacy, you know, BI tools and and notebooks, come check out the new way and come"
+  },
+  {
+   "start": 1084.05,
+   "end": 1084.785,
+   "speaker": "Sponsor",
+   "text": "try out Fabi."
+  },
+  {
+   "start": 1084.785,
+   "end": 1098.58,
+   "speaker": "Sponsor",
+   "text": "There you go. Well, friends, if you're trying to get more insights from your data, stop resting with it. Start exploring it the new way with Fabi. Learn more and get started for free at fabi.ai. That's fabi.ai."
+  },
+  {
+   "start": 1098.58,
+   "end": 1100.9,
+   "speaker": "Sponsor",
+   "text": "Again, fabi.ai."
+  },
+  {
+   "start": 1105.745,
+   "end": 1128.57,
+   "speaker": "Daniel",
+   "text": "Yeah, Chris. So you were just kind of getting into, I guess maybe why, assuming we have OCR, right? That does work in the sense that you can predict characters, you can pick out these text regions. So OCR models have obviously got better over the years. So why is there a need for something else?"
+  },
+  {
+   "start": 1128.57,
+   "end": 1134.338,
+   "speaker": "Daniel",
+   "text": "Why is there a transition to maybe other architectures or other things?"
+  },
+  {
+   "start": 1134.338,
+   "end": 1158.628,
+   "speaker": "Daniel",
+   "text": "So what I would say is there's kind of, if you think about that process of the image coming in and you splitting apart those text regions, you kind of end up with all of this kind of plain text output and any sort of logic around the reconstruction of that document, especially related to the layout"
+  },
+  {
+   "start": 1158.628,
+   "end": 1170.407,
+   "speaker": "Daniel",
+   "text": "of the document is problematic, I would say. And I would say these are often highly dependent on the actual quality of the pixels that are input."
+  },
+  {
+   "start": 1170.407,
+   "end": 1183.243,
+   "speaker": "Daniel",
+   "text": "Remember the pixels are input here and often the images are kind of resized on the inputs to these models, or they need to be just in terms of the input size."
+  },
+  {
+   "start": 1183.243,
+   "end": 1201.765,
+   "speaker": "Daniel",
+   "text": "So you've got kind of this combination of problems of not having an understanding of the layout, but also requiring kind of clean scans of the documents, if you will, which is definitely a drawback of this approach, I would say."
+  },
+  {
+   "start": 1201.765,
+   "end": 1218.096,
+   "speaker": "Chris",
+   "text": "Yeah, I mean, I can remember back in the day with the traditional OCR, I mean, that was not just a problem, but it was constant. Would use OCR on a document and you had to pretty meticulously go through the document afterwards to correct a lot of the error on that."
+  },
+  {
+   "start": 1218.096,
+   "end": 1226.785,
+   "speaker": "Chris",
+   "text": "That didn't change really until we got past the traditional into more of the vision based models. So definitely seeing the progression there."
+  },
+  {
+   "start": 1226.945,
+   "end": 1244.671,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah. And I mean, that kind of naturally transitions us into one of the things that is now a part of our world and helps with that, at least a part of that problem, the structure and layout problem, which are what are called document structure models."
+  },
+  {
+   "start": 1244.671,
+   "end": 1258.535,
+   "speaker": "Daniel",
+   "text": "Or one of the most popular of these is called Dockling. And there's different families of these. Dockling, it might be confusing because there's some models that are kind of labeled as Dockling models."
+  },
+  {
+   "start": 1258.535,
+   "end": 1273.236,
+   "speaker": "Daniel",
+   "text": "There's also a toolkit called Dockling that IBM released, which isn't actually just one model. It's a whole series of pipelines and options around document processing."
+  },
+  {
+   "start": 1273.236,
+   "end": 1298.94,
+   "speaker": "Daniel",
+   "text": "But one of the core concepts here, whether it's in use in that library or in reference to a model, is that a document structure model in terms of what it does or the differences, it actually doesn't do any OCR. It doesn't detect text. It doesn't convert images to text and this sort of thing."
+  },
+  {
+   "start": 1298.94,
+   "end": 1322.385,
+   "speaker": "Daniel",
+   "text": "What it does is it tries to predict the structure of the document or a structured representation of the document. Because remember with OCR, we don't really have that, right? We just have the prediction of these characters in these different, you know, croppings of the image."
+  },
+  {
+   "start": 1322.385,
+   "end": 1346.425,
+   "speaker": "Daniel",
+   "text": "And so with Dockling or a similar document structure model, what happens is you have that document that's input, a document or an image, And then what happens is that a kind of parser extracts layout primitives. So that might be like rectangles or certain shapes or vectors or fonts."
+  },
+  {
+   "start": 1346.79,
+   "end": 1365.105,
+   "speaker": "Daniel",
+   "text": "And then a layout model, again, kind of part of this document structure model. Layout model then makes predictions for what those regions should be classified as. So things like titles or paragraphs or headings or tables, etcetera."
+  },
+  {
+   "start": 1365.105,
+   "end": 1376.363,
+   "speaker": "Daniel",
+   "text": "And then output of the model rather than predicting characters again, so I'm not getting text out of this, I'm not getting characters or text."
+  },
+  {
+   "start": 1376.363,
+   "end": 1393.885,
+   "speaker": "Daniel",
+   "text": "What I'm getting is a structured output representation of the document, usually in kind of JSON, markdown, HTML format, which basically tells me, okay, you put in this document, over here is a table, over here is a title."
+  },
+  {
+   "start": 1394.205,
+   "end": 1413.558,
+   "speaker": "Daniel",
+   "text": "This region corresponds to a heading. There's a paragraph over here. And that way, when you have these more complex documents, maybe two column papers or white papers with a bunch of tables or data sheets or that sort of thing, you kind of have this structure laid out."
+  },
+  {
+   "start": 1413.558,
+   "end": 1425.645,
+   "speaker": "Daniel",
+   "text": "You have the classification of that structure. And so actually a Dockling model or this type of document structure model is often used in combination with an OCR model."
+  },
+  {
+   "start": 1425.645,
+   "end": 1445.265,
+   "speaker": "Daniel",
+   "text": "And it would kind of go like document comes in, you detect all the structure of the document, right? Over here's a table, here's a paragraph, here's a title. Okay, well now let me send that title bit into an OCR model and then actually get the text associated with the title, right?"
+  },
+  {
+   "start": 1445.265,
+   "end": 1460.015,
+   "speaker": "Daniel",
+   "text": "And so now you've overcome a little bit of that limitation of the raw OCR by applying this structure on top and you can reconstruct the document as a markdown document with all the tables and titles and that sort"
+  },
+  {
+   "start": 1460.015,
+   "end": 1460.561,
+   "speaker": "Chris",
+   "text": "of thing."
+  },
+  {
+   "start": 1460.561,
+   "end": 1478.579,
+   "speaker": "Chris",
+   "text": "It's funny as you kind of describe your going through the process there as a very loose analogy, it reminds me somewhat of For those of us in the audience who are programmers like you and I, it reminds me a little bit of the way programming languages are compiled into this tree structured format."
+  },
+  {
+   "start": 1478.579,
+   "end": 1495.384,
+   "speaker": "Chris",
+   "text": "It's called an abstract syntax tree and asked, you know, where it kinda captures what regardless of what the originating language is, it kinda captures the the essence of what the program is before it's, you know, compiled into machine code or whatever whatever your target is."
+  },
+  {
+   "start": 1495.384,
+   "end": 1506.365,
+   "speaker": "Chris",
+   "text": "But it kinda feels like Dockling is doing a somewhat at a higher level, obviously, but doing a little bit of a similar thing in terms of capturing all that structure out of the doc."
+  },
+  {
+   "start": 1506.605,
+   "end": 1517.89,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. It would be like the OCR model has an output of character probabilities. Right? The LLM has an output of token probabilities."
+  },
+  {
+   "start": 1517.89,
+   "end": 1535.899,
+   "speaker": "Daniel",
+   "text": "The document structure model actually has an output of this tree structure or the tree representation of the structure of the document. So it's that kind of processing pipeline where you pick apart these layout primitives and then you classify each one."
+  },
+  {
+   "start": 1535.899,
+   "end": 1555.046,
+   "speaker": "Daniel",
+   "text": "So really it's kind of main piece of this is the classification piece of each of these elements and then assembling that into this tree structure, which yeah, is certainly very useful. I think it's worth noting that this does help you handle more complicated documents."
+  },
+  {
+   "start": 1555.046,
+   "end": 1559.175,
+   "speaker": "Daniel",
+   "text": "Again, though, it doesn't solve the text extraction piece."
+  },
+  {
+   "start": 1559.175,
+   "end": 1577.896,
+   "speaker": "Daniel",
+   "text": "So you still kind of need to add that piece in. And often this is more computationally heavy than just raw OCR, which can run on CPUs often. I think I've run Dockling models also on CPU or on constrained environments."
+  },
+  {
+   "start": 1577.896,
+   "end": 1592.735,
+   "speaker": "Daniel",
+   "text": "I think Hugging Face released a small Dockling model, which is also geared towards that side of things. Obviously, you have the same trade offs with any kind of model size."
+  },
+  {
+   "start": 1592.975,
+   "end": 1604.15,
+   "speaker": "Daniel",
+   "text": "The smaller ones maybe don't have the same level of performance, but will run on more constrained environments. The larger ones maybe have higher performance, but they might need a GPU to run."
+  },
+  {
+   "start": 1604.23,
+   "end": 1620.007,
+   "speaker": "Chris",
+   "text": "As we talk about this, are you would you say that Dockling is is like still a very modern and current way of doing things, given the fact that Hugging Face is releasing models? And are there use cases where you would not necessarily wanna go to this in your view?"
+  },
+  {
+   "start": 1620.007,
+   "end": 1627.265,
+   "speaker": "Chris",
+   "text": "Like where might you say, I don't like, I get the benefits that we've talked about. Where might we say not the right fit?"
+  },
+  {
+   "start": 1627.265,
+   "end": 1650.847,
+   "speaker": "Daniel",
+   "text": "Yeah. I I would say that you really kind of want to use this when you need to preserve the structure of the documents that are input and you maybe have complex structures, again, like the data sheets or multi column or mix of columns and, other things, this is really useful at that point."
+  },
+  {
+   "start": 1650.847,
+   "end": 1668.636,
+   "speaker": "Daniel",
+   "text": "But if you just have like a raw scan that's relatively clean and all of it's just text and you need to detect all of that text, then maybe an OCR model is totally Sufficient. And the structure model is overkill, right?"
+  },
+  {
+   "start": 1668.636,
+   "end": 1675.735,
+   "speaker": "Daniel",
+   "text": "But yeah, I would say this is still very much in widespread use now and quite powerful."
+  },
+  {
+   "start": 1676.135,
+   "end": 1681.197,
+   "speaker": "Daniel",
+   "text": "We've used it on a few different projects as well with good success."
+  },
+  {
+   "start": 1681.197,
+   "end": 1703.53,
+   "speaker": "Daniel",
+   "text": "It is still a model that I would say, even though it's a little bit more computationally expensive than OCR, we'll talk about language vision models and deep seek OCR here in a second, it is not at the level of computation of those types of models, which means you could still embed it kind of within"
+  },
+  {
+   "start": 1703.53,
+   "end": 1713.58,
+   "speaker": "Daniel",
+   "text": "your application or something, maybe run it on a commodity GPU, that sort of thing. So it is still really useful in those ways as well."
+  },
+  {
+   "start": 1713.58,
+   "end": 1730.39,
+   "speaker": "Chris",
+   "text": "Thinking a little bit about different use cases, we still today, like if you go and use different types of Office tools, and I don't necessarily mean Microsoft Office, but that genre of productivity tools, and you're doing file format changes and stuff across."
+  },
+  {
+   "start": 1730.39,
+   "end": 1742.415,
+   "speaker": "Chris",
+   "text": "I know I know recently, I think, about a week ago, I was trying to move a a keynote, just into a PowerPoint context. And you would think in 2025 we would have gotten past that. I didn't."
+  },
+  {
+   "start": 1742.415,
+   "end": 1758.255,
+   "speaker": "Chris",
+   "text": "Do you think this is something that is either used at some level or could be used at levels in terms of trying to to capture that kind of complex structure and get it into a different format without losing the gist of what the communication was."
+  },
+  {
+   "start": 1758.335,
+   "end": 1760.095,
+   "speaker": "Chris",
+   "text": "Is that is am I on target there?"
+  },
+  {
+   "start": 1760.095,
+   "end": 1774.24,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. I think the limitation, I guess, is in how rich that description is. Right? Like you might get these heading or you might get these labels like heading, title, paragraph, etcetera, table."
+  },
+  {
+   "start": 1775.12,
+   "end": 1793.986,
+   "speaker": "Daniel",
+   "text": "But ultimately, if you were to need to reconstruct that, you have to decide how you are going to render a table, how you are going to render a title, which may be very different than the original keynote, let's say the keynote presentation, and you're going and putting it in Google Slides or"
+  },
+  {
+   "start": 1793.986,
+   "end": 1809.233,
+   "speaker": "Daniel",
+   "text": "something like that. So actually that, I think that rendering piece is still a quite challenging one. What I would say, maybe this is a generalization because we've actually used Dockling models in other ways than what I'm about to say."
+  },
+  {
+   "start": 1809.233,
+   "end": 1821.315,
+   "speaker": "Daniel",
+   "text": "But one of the very frequent uses of these models is for the processing of documents that are feeding into, let's say, a Rag, a retrieval augmented generation pipeline. Why would that be?"
+  },
+  {
+   "start": 1821.315,
+   "end": 1834.259,
+   "speaker": "Daniel",
+   "text": "It's sort of because the cleaner and more context relevant you can make those chunks of text into your Rag system, the better results you're gonna get in the responses from the Rag system."
+  },
+  {
+   "start": 1834.259,
+   "end": 1848.236,
+   "speaker": "Daniel",
+   "text": "And so if you're just processing your documents that have some complex structure using OCR, all the text might get jumbled up and thus the knowledge and the context in the document is kind of jumbled up."
+  },
+  {
+   "start": 1848.236,
+   "end": 1864.21,
+   "speaker": "Daniel",
+   "text": "Even though all the pieces are there, they might be out of order or they might be something like that. In the case of Rag, you actually don't need to render anything. You just need to parse it well and preserve the structure, right?"
+  },
+  {
+   "start": 1864.21,
+   "end": 1886.081,
+   "speaker": "Daniel",
+   "text": "So actually, think Dockling or these document structure models are a really good way to do that document processing for input to Rag pipelines, because there you probably just need things to be represented well in markdown or some similar text format, not in a cool PDF that you recreate or something"
+  },
+  {
+   "start": 1886.081,
+   "end": 1886.81,
+   "speaker": "Daniel",
+   "text": "like that."
+  },
+  {
+   "start": 1886.81,
+   "end": 1901.485,
+   "speaker": "Chris",
+   "text": "Yeah. I'm just thinking of like, wasn't too far back, a year, a year and a half and Rag was all new at the time and now it is so embedded into our workflows. It it lots and lots of organizations out there."
+  },
+  {
+   "start": 1901.485,
+   "end": 1901.965,
+   "speaker": "Daniel",
+   "text": "Yes."
+  },
+  {
+   "start": 1901.965,
+   "end": 1919.576,
+   "speaker": "Chris",
+   "text": "And and I'm thinking about the fact that I wonder how many people out there are using Dockling in that capacity, you know, as that input to that workflow. And it would probably, you know, having the contextual aspect of of the information saved structurally in that way would probably yeah."
+  },
+  {
+   "start": 1919.576,
+   "end": 1933.725,
+   "speaker": "Chris",
+   "text": "I agree with you. I mean, that that makes perfect sense intuitively that you would definitely have a rag system able to give you better answers on that. Have you seen that in that use case much out there or is that very much one off?"
+  },
+  {
+   "start": 1933.725,
+   "end": 1935.245,
+   "speaker": "Chris",
+   "text": "What's your gut feeling about that?"
+  },
+  {
+   "start": 1935.245,
+   "end": 1952.187,
+   "speaker": "Daniel",
+   "text": "Yeah, definitely. I would say in particular toolkits like Dockling, the toolkit, and there's other ones like MarketDown, which I think is a toolkit from Microsoft. We've used those over and over in Rag Systems and I know other people do as well."
+  },
+  {
+   "start": 1952.187,
+   "end": 1962.905,
+   "speaker": "Daniel",
+   "text": "Certainly people also use vision models, which we'll talk about here in a second. But I would say, again, in the Rag system, wanna preserve that structure."
+  },
+  {
+   "start": 1962.985,
+   "end": 1975.77,
+   "speaker": "Daniel",
+   "text": "You don't want things out of order, but you really don't care how they're rendered necessarily. You just need to preserve the structure and ordering. And so that works out really good for RAG systems."
+  },
+  {
+   "start": 1991.755,
+   "end": 2009.32,
+   "speaker": "Sponsor",
+   "text": "So most design tools lock you behind a paywall before you do anything real. And Framer, our sponsor, flips that script. With Design Pages, you get a full featured professional design experience from vector workflows, three d transforms, image exporting, and it's all completely free."
+  },
+  {
+   "start": 2009.32,
+   "end": 2027.01,
+   "speaker": "Sponsor",
+   "text": "And for the uninitiated, Framer has already built the fastest way to publish beautiful production ready websites, and now it is redefining how we design for the web. With their recent launch of Design Pages, which is a free Canvas based design tool, Framer is more than a site builder."
+  },
+  {
+   "start": 2027.01,
+   "end": 2039.941,
+   "speaker": "Sponsor",
+   "text": "It is a true all in one design platform from social media assets to campaign visuals to vectors to icons, all the way down to a live site. Framer is where ideas go live start to finish."
+  },
+  {
+   "start": 2039.941,
+   "end": 2054.34,
+   "speaker": "Sponsor",
+   "text": "So if you're ready to design, iterate, and publish all in one tool, start creating for free today at framer.com/design and use our code practical AI for a free month of Framer Pro. Again, framer.com/design."
+  },
+  {
+   "start": 2058.58,
+   "end": 2078.41,
+   "speaker": "Daniel",
+   "text": "All right, Chris. Well, there's a couple of, I guess, variations on next, types of models. Maybe it would be helpful to talk about language vision models or vision language models first and then talk about kind of deep seek OCR, which is kind of a different kind of animal."
+  },
+  {
+   "start": 2078.41,
+   "end": 2085.31,
+   "speaker": "Daniel",
+   "text": "It's not OCR like we talked about before. It's not vision model like we're about to talk about."
+  },
+  {
+   "start": 2085.71,
+   "end": 2108.307,
+   "speaker": "Daniel",
+   "text": "But the vision model is actually kind of diff Or it's more similar to the LLM than the OCR model, I think. So a language vision model, what that means is that the input to the model can actually be an image and a text prompt. And so this is often how it works."
+  },
+  {
+   "start": 2108.307,
+   "end": 2120.04,
+   "speaker": "Daniel",
+   "text": "Like if you go into a multimodal kind of chat thing and you upload an image and say, Hey, what's going on in here? Who is this in this?"
+  },
+  {
+   "start": 2120.655,
+   "end": 2137.668,
+   "speaker": "Daniel",
+   "text": "Or what product is this in this photo? Or all of those sorts of things. You want to ask about the image or you want to ask about, give it as extra context to the language model. So the language vision model actually takes an image and or text."
+  },
+  {
+   "start": 2137.668,
+   "end": 2147.33,
+   "speaker": "Daniel",
+   "text": "And then the output is similar though to the large language model in the sense that it's just going to output a stream of probable tokens."
+  },
+  {
+   "start": 2148.005,
+   "end": 2169.154,
+   "speaker": "Daniel",
+   "text": "So this isn't actually, in one sense, this is not document processing, but it could be used for that. But it doesn't have to be used for it. So it could be used just to enhance the chat experience or to have a multimodal experience or to reason over images, right? Or to even classify images."
+  },
+  {
+   "start": 2169.154,
+   "end": 2172.92,
+   "speaker": "Daniel",
+   "text": "It's kind of a general purpose reasoner over images."
+  },
+  {
+   "start": 2173.615,
+   "end": 2194.025,
+   "speaker": "Daniel",
+   "text": "And what happens is you kind of take a large language model and you add kind of a vision transformer into the mix. And the vision transformer takes the image and converts it into an embedding. The transformer piece of the LLM takes your text and converts it into an embedding."
+  },
+  {
+   "start": 2194.025,
+   "end": 2206.375,
+   "speaker": "Daniel",
+   "text": "And then you smash both of those embeddings together into a vision plus text embedding. And that's what's used to generate the probability of the tokens on the output."
+  },
+  {
+   "start": 2206.535,
+   "end": 2227.423,
+   "speaker": "Daniel",
+   "text": "So again, image or text coming in, text going out the other end. And where this plugs into document processing is I could upload an image of a document, right? And just as my prompt, Hey, reconstruct this table in this image, right? And maybe that works."
+  },
+  {
+   "start": 2227.423,
+   "end": 2237.045,
+   "speaker": "Daniel",
+   "text": "And it actually works quite well depending on, of course, the model and what image you put in and that sort of thing."
+  },
+  {
+   "start": 2237.125,
+   "end": 2251.079,
+   "speaker": "Chris",
+   "text": "I'm kind of curious as you're kind of going through that fusion process between the text and the image thing. Do the do you have any insight on whether those operate kind of in parallel and come together at some point?"
+  },
+  {
+   "start": 2251.079,
+   "end": 2260.105,
+   "speaker": "Chris",
+   "text": "Or like how how that fusion how that fusion is able to generate the better outcome? Is it one of those things we just know it does? Or do you"
+  },
+  {
+   "start": 2260.105,
+   "end": 2260.505,
+   "speaker": "Daniel",
+   "text": "Yeah,"
+  },
+  {
+   "start": 2260.345,
+   "end": 2279.849,
+   "speaker": "Daniel",
+   "text": "have any I think the key thing here is that at least in my understanding and our listeners can correct me if I'm spewing nonsense here. But in my understanding, part of it is that, yes, there are these two pieces. And so the input, the image input goes through the vision transformer."
+  },
+  {
+   "start": 2279.849,
+   "end": 2293.515,
+   "speaker": "Daniel",
+   "text": "The text goes through different layers of a transformer network. Those embeddings are generated, they're smashed together, but that whole system is jointly trained together towards the output, right?"
+  },
+  {
+   "start": 2293.515,
+   "end": 2295.515,
+   "speaker": "Daniel",
+   "text": "So it's not like you train the one-"
+  },
+  {
+   "start": 2296.07,
+   "end": 2296.55,
+   "speaker": "Chris",
+   "text": "That makes sense."
+  },
+  {
+   "start": 2296.55,
+   "end": 2296.95,
+   "speaker": "Daniel",
+   "text": "And then"
+  },
+  {
+   "start": 2296.95,
+   "end": 2313.421,
+   "speaker": "Daniel",
+   "text": "you train the other one and then you hope they work well together. It's kind of like you join them together at hip to start with. You train the whole system on, many, many, many of these kinds of inputs and outputs."
+  },
+  {
+   "start": 2313.421,
+   "end": 2325.679,
+   "speaker": "Daniel",
+   "text": "And that's what, obviously it's not interpretable in the sense of knowing how or why it outputs certain things, but it is able to recreate that probable output."
+  },
+  {
+   "start": 2325.679,
+   "end": 2342.15,
+   "speaker": "Daniel",
+   "text": "And that would be, I would say it would be a major contrast with something like using Docling plus OCR, because then actually you do get a human observable structure of a document out and text corresponding to that."
+  },
+  {
+   "start": 2342.695,
+   "end": 2362.616,
+   "speaker": "Daniel",
+   "text": "With the language vision model, you toss an image and text in and text comes out. And there's no real interpretable connection between the structure or content of that text on the output and any region in the images or specific characters in the images."
+  },
+  {
+   "start": 2362.616,
+   "end": 2371.435,
+   "speaker": "Daniel",
+   "text": "It's all just us related via the semantics of those embeddings, not any sort of structure or anything like that."
+  },
+  {
+   "start": 2371.675,
+   "end": 2391.11,
+   "speaker": "Chris",
+   "text": "It's fascinating. It sounds like when you I'm just kind of once again thinking back over the whole conversation and the maturity that's evolving in this capability. And so I guess as we've kind of hit that point, like what's the next step in it? Where do you see things going?"
+  },
+  {
+   "start": 2391.19,
+   "end": 2409.782,
+   "speaker": "Daniel",
+   "text": "Well, I think the, or at least a next step, it might not be where everything is going, but I think a next step is kind of represented by what DeepSeek has done with DeepSeek OCR. So there are many language vision models or vision language models. I've heard it both ways."
+  },
+  {
+   "start": 2409.782,
+   "end": 2417.74,
+   "speaker": "Daniel",
+   "text": "There's the one we use kind of Quinn 2.5 vision language model. We've used that one quite a bit, really great model."
+  },
+  {
+   "start": 2417.74,
+   "end": 2429.18,
+   "speaker": "Daniel",
+   "text": "I mean, reality is the best of these are all coming out of China, least at the moment of this recording in terms of the vision language model side of things."
+  },
+  {
+   "start": 2429.18,
+   "end": 2447.687,
+   "speaker": "Daniel",
+   "text": "So there have been these models over time, but they have limitations in the sense that most of these vision language models still assume a fixed resolution of the input of that image. And they still require huge training data sets and that sort of thing."
+  },
+  {
+   "start": 2447.687,
+   "end": 2464.665,
+   "speaker": "Daniel",
+   "text": "But I think one of the main limitations is this fixed resolution size, right? So no matter the size of your document, how it's structured, all of that, you're gonna get this fixed resolution, which often does kind of create problems."
+  },
+  {
+   "start": 2464.665,
+   "end": 2493.029,
+   "speaker": "Daniel",
+   "text": "And so what DeepSeek OCR has kind of done is that they actually have kind of a different processing pipeline that doesn't take So it doesn't take the whole image as a whole image, but actually what happens is it takes the input image and then it splits it apart into these kind of image tokens, if"
+  },
+  {
+   "start": 2493.029,
+   "end": 2518.815,
+   "speaker": "Daniel",
+   "text": "you will. So small vision tokens that then are kept at their higher resolution and they're combined with the kind of big, the whole image, right? So you take the whole image, you combine it with these vision tokens or a global full resolution view, I think they call it."
+  },
+  {
+   "start": 2518.815,
+   "end": 2532.09,
+   "speaker": "Daniel",
+   "text": "So you get this global page plus these tiles. And each of these tiles are kind of vision tokens, are smashed together with the global page."
+  },
+  {
+   "start": 2532.09,
+   "end": 2548.776,
+   "speaker": "Daniel",
+   "text": "And the idea is that you actually don't lose It's a way of kind of representing this image or this document in a kind of compact token sequence where you are not limited by the resolution of your document."
+  },
+  {
+   "start": 2548.776,
+   "end": 2568.149,
+   "speaker": "Daniel",
+   "text": "And so what that means is that DeepSeek OCR, at least in terms of how it seems right now, is that it does a good job at preserving certain shapes of characters, line breaks, alignments, very tiny mathematical equations or notation, right?"
+  },
+  {
+   "start": 2568.149,
+   "end": 2573.602,
+   "speaker": "Daniel",
+   "text": "You get sort of little dots or a caret above mathematical notation."
+  },
+  {
+   "start": 2573.602,
+   "end": 2593.3,
+   "speaker": "Daniel",
+   "text": "And so really what DeepSeek OCR is kind of taking some of these ideas to the next level and preserving a lot of that information from the larger document into these kind of full resolution tiles, which can then be processed through the model."
+  },
+  {
+   "start": 2593.3,
+   "end": 2608.725,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit about, like, when we're talking about resolution, like what you could kind of level set, what does resolution mean in this context? As we're talking about specific resolutions and then a multi resolution thing, can you kind of clarify what that is?"
+  },
+  {
+   "start": 2608.725,
+   "end": 2631.139,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah. So if I have just kind of reducing it to thinking about a single page, right? If I have a single page I represent that of a document, I represent that as an image, it might be however many pixels by however many pixels, right? Let's say 1,000 pixels by 1,500 pixels, right?"
+  },
+  {
+   "start": 2631.139,
+   "end": 2642.7,
+   "speaker": "Daniel",
+   "text": "But in a vision language model, typically, regardless of what image you input, it's going to resize it to whatever, two fifty six by two fifty six."
+  },
+  {
+   "start": 2642.7,
+   "end": 2660.895,
+   "speaker": "Daniel",
+   "text": "And if you imagine taking that larger page, smashing it down into two fifty six by two fifty six, you're gonna lose little handwriting or diagrams or code or equations or little tiny fonts or footnotes, etcetera, all of that stuff."
+  },
+  {
+   "start": 2660.895,
+   "end": 2682.082,
+   "speaker": "Daniel",
+   "text": "And so what DeepSeek is saying, well, let's not lose all of that context, but let's also not have to, keep everything in the same resolution. Let's take the tile, let's tile this image. And now we have the original resolution of the document, but the tile is not there."
+  },
+  {
+   "start": 2682.082,
+   "end": 2691.455,
+   "speaker": "Daniel",
+   "text": "But we also don't lose the ordering or the context of where that tile fits because we have the global view of the page."
+  },
+  {
+   "start": 2691.535,
+   "end": 2703.609,
+   "speaker": "Daniel",
+   "text": "And so it's kind of like when we put text into a transformer, we actually don't lose the ordering often either, right? We understand where text is related to other text."
+  },
+  {
+   "start": 2703.609,
+   "end": 2716.255,
+   "speaker": "Daniel",
+   "text": "And this is kind of a similar concept where we're not losing any of the resolution, but we're also not losing the structure of where these kind of tiles are placed, if you will."
+  },
+  {
+   "start": 2716.255,
+   "end": 2720.239,
+   "speaker": "Chris",
+   "text": "That makes perfect sense. And so it's kind of the natural progression."
+  },
+  {
+   "start": 2720.239,
+   "end": 2736.574,
+   "speaker": "Chris",
+   "text": "If we're going back a few years and talking about the way convolutional neural networks are working and the fact that you were constantly having to go to, you know, reduce the size down, but that created problems in terms of you were doing analysis of what was in the pictures, you know,"
+  },
+  {
+   "start": 2736.574,
+   "end": 2745.225,
+   "speaker": "Chris",
+   "text": "identification of of whatever, and and the lack of resolution could sometimes make that a challenge. Yes. And this this solves that in a particular way."
+  },
+  {
+   "start": 2745.225,
+   "end": 2768.086,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. Which the kind of last, or I don't know, current or last, I don't know what generation we're in, bulk of vision language models at the moment do not solve that because they still force this kind of fixed resolution. Now, at the same time, DeepSeek OCR, it is also a larger model."
+  },
+  {
+   "start": 2768.086,
+   "end": 2774.685,
+   "speaker": "Daniel",
+   "text": "It does require GPUs to run, but this is only the kind of first generation of these."
+  },
+  {
+   "start": 2774.685,
+   "end": 2792.124,
+   "speaker": "Daniel",
+   "text": "Similar to vision language models, large language models, I'm sure there will be a gradual shrinking of these models at higher performances as more and more people train them. And who knows if this is the right approach, kind of quote right approach to go down. But it is interesting."
+  },
+  {
+   "start": 2792.124,
+   "end": 2806.37,
+   "speaker": "Daniel",
+   "text": "One of the things I find interesting here, Chris, is we talk a lot about large language models and for the most part, they all operate the exact same way. And we've been talking about them operating the exact same way for some time."
+  },
+  {
+   "start": 2806.37,
+   "end": 2817.752,
+   "speaker": "Daniel",
+   "text": "But if you look at the progression of these models, these multimodal models, as we've gone through this conversation, they all do operate in quite different ways."
+  },
+  {
+   "start": 2817.752,
+   "end": 2838.83,
+   "speaker": "Daniel",
+   "text": "And so there's a lot of, to your point at the beginning, from my perspective, maybe from a nerdy perspective, document processing is very much not boring because there's actually such a diversity and such innovation going on here with much more diversity on the model side and the technical side than"
+  },
+  {
+   "start": 2838.83,
+   "end": 2841.5,
+   "speaker": "Daniel",
+   "text": "what you see in large language models."
+  },
+  {
+   "start": 2841.875,
+   "end": 2850.75,
+   "speaker": "Chris",
+   "text": "And not only that, but our listeners have come through this with us. This is probably not something most of them have been hitting on lately."
+  },
+  {
+   "start": 2850.75,
+   "end": 2869.317,
+   "speaker": "Chris",
+   "text": "And so not only have they earned their if they're in The US, at least their Thanksgiving meal for tomorrow By the time they've done this, but maybe coming out of the holidays, they can go back into the office and and kind of give an upgrade to the rag system and and be wizards be wizards at how"
+  },
+  {
+   "start": 2869.317,
+   "end": 2879.325,
+   "speaker": "Chris",
+   "text": "effective rag is being for their organization. Because I definitely learned a bit along the way here about that. I have a whole bunch of use cases in mind now."
+  },
+  {
+   "start": 2879.325,
+   "end": 2891.94,
+   "speaker": "Chris",
+   "text": "I'm thinking, oh gosh, we can go back and do this and that and the other. So fantastic explanation of of these different different approaches and kind of the timeline about how they develop. So thanks for doing that."
+  },
+  {
+   "start": 2891.94,
+   "end": 2900.595,
+   "speaker": "Daniel",
+   "text": "Yeah, of course. And happy Thanksgiving again, Chris. Happy Thanksgiving to all our listeners. Hope you enjoy your Tofurky."
+  },
+  {
+   "start": 2900.595,
+   "end": 2913.795,
+   "speaker": "Chris",
+   "text": "There you go. And even if you're outside The US, we are thankful for you listening in and looking forward. Hope that you have whatever holidays you celebrate. We hope they're very good going over the next few months here."
+  },
+  {
+   "start": 2921.18,
+   "end": 2936.307,
+   "speaker": "Jerod",
+   "text": "Alright, that's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2936.307,
+   "end": 2942.965,
+   "speaker": "Jerod",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show. Check them out at predictionguard.com."
+  },
+  {
+   "start": 2943.42,
+   "end": 2950.3,
+   "speaker": "Jerod",
+   "text": "Also, thanks to Breakmaster Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

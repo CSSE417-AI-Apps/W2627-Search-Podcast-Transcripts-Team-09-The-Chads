@@ -1,0 +1,1458 @@
+{
+ "filename": "315c5133a1503f3a",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Building Durable AI Agents"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: What does it take to move AI agents from demos to reliable production systems? In this episode, Hamza Tahir explores how MLOps principles are shaping the future of generative AI, covering workflows, agent harnesses, fleets, and the infrastructure needed to build durable,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "scalable systems. The conversation dives into open source tools, production challenges, and how ZenML's new project, Kitaru, helps developers build resilient, replayable, and observable agent systems. Featuring: Hamza Tahir – LinkedIn Daniel Whitenack – Website, GitHub, X Links: ZenML Kitaru Machine"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Learning Tools Landscape v2 (+84 new tools) Sponsors: Framer: The enterprise-grade website builder that lets your team ship faster. Get 30% off at framer.com/practicalai Upcoming Events: Register for upcoming webinars here! Midwest AI Summit 2026"
+  },
+  {
+   "start": 1.76,
+   "end": 17.594,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI Podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 17.594,
+   "end": 35.77,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 35.85,
+   "end": 37.45,
+   "speaker": "Narrator",
+   "text": "Now onto the show."
+  },
+  {
+   "start": 41.29,
+   "end": 62.353,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI Podcast. This is Daniel Whitenack. I am CEO at Prediction Guard and really excited for today's episode because it fits right in the theme of our show, which is practical AI focusing on some things that are actually useful and practical."
+  },
+  {
+   "start": 62.353,
+   "end": 78.355,
+   "speaker": "Daniel",
+   "text": "Have with us today Hamza Tahir, who is cofounder at Zen ZenML. And they they have a new, product, a new project, out, Keturu, who, which is focused on agents and making agents durable, which is is super interesting."
+  },
+  {
+   "start": 78.355,
+   "end": 84.915,
+   "speaker": "Daniel",
+   "text": "And Hamza is joining us, today. I I think you are out at the AI Engineers World's Fair. Right?"
+  },
+  {
+   "start": 84.915,
+   "end": 96.27,
+   "speaker": "Hamza",
+   "text": "Yeah. I am. It's, 7,000 people, all of our crowd gathered in one small like, big hallway, so it's it's just fantastic to be in San Francisco when the energy is so high."
+  },
+  {
+   "start": 96.27,
+   "end": 109.982,
+   "speaker": "Daniel",
+   "text": "Yeah. That's that's awesome. Always always inspiring and and really cool to see also growth in that from Swix and and others who who've really built up an amazing community over time. Friends of the friends of the show."
+  },
+  {
+   "start": 109.982,
+   "end": 115.68,
+   "speaker": "Daniel",
+   "text": "So if you haven't checked it out, go ahead and and check out what they're doing over there."
+  },
+  {
+   "start": 115.68,
+   "end": 136.038,
+   "speaker": "Daniel",
+   "text": "But, yeah, excited to dig in today, Hamza. May maybe just, to to set the stage, I know, you're a cofounder of ZenML. There's kind of some background with that project and product around ML Ops. Now you're getting into agent agentic things."
+  },
+  {
+   "start": 136.038,
+   "end": 146.77,
+   "speaker": "Daniel",
+   "text": "I I'd love your perspective on maybe first off kind of the the world that you have been inhabiting around ML and ML pipelines."
+  },
+  {
+   "start": 146.85,
+   "end": 167.419,
+   "speaker": "Daniel",
+   "text": "As now we're all thinking about agents and generative AI and all of these things, like what from your perspective, before we get into agents specifically, like what role does the more traditional ML, models, training pipelines, etcetera, play in in our world moving moving forward from your"
+  },
+  {
+   "start": 167.419,
+   "end": 168.27,
+   "speaker": "Daniel",
+   "text": "perspective?"
+  },
+  {
+   "start": 168.27,
+   "end": 175.63,
+   "speaker": "Hamza",
+   "text": "Awesome. That's, I think, a great one to start with. And thank you for for, like, inviting me on the show. Yeah. Appreciate the opportunity."
+  },
+  {
+   "start": 175.63,
+   "end": 191.841,
+   "speaker": "Hamza",
+   "text": "I so I cofounded ZenML about five years ago, so this was really almost at a point where MLOps was really reaching fever pitch on, you know, there was all sorts of chatter about how to productionalize AI and machine learning workloads."
+  },
+  {
+   "start": 191.841,
+   "end": 207.36,
+   "speaker": "Hamza",
+   "text": "And I had done four or five years of that in my previous job where I was cofounding another company trying to deploy ML models in disparate, you know, compute back ends and all over especially out of Germany where I'm based."
+  },
+  {
+   "start": 207.36,
+   "end": 223.64,
+   "speaker": "Hamza",
+   "text": "So the like, that led me to, you know, like, having a framework internally that we used that you could write workflows into X, and you could deploy them on these different back ends. And that turned out to be ZenML. We open sourced it."
+  },
+  {
+   "start": 223.64,
+   "end": 231.218,
+   "speaker": "Hamza",
+   "text": "We got a bit of traction at the beginning and a few projects and and revenue, and we raised and and that's been the story so far."
+  },
+  {
+   "start": 231.218,
+   "end": 247.021,
+   "speaker": "Hamza",
+   "text": "And and smack dab in the middle of this from from then from then to today, we have we had the agent renaissance, and it felt like it felt a bit bit funny because in MLOps, it was like DevOps reinventing itself. Yeah. And with agents, it's like MLOps reinventing itself."
+  },
+  {
+   "start": 247.021,
+   "end": 258.77,
+   "speaker": "Hamza",
+   "text": "And at the end of the day, it comes down to these very basic principles of how to write good software engineering code that runs nondeterministic code, in a way that's safe and reliable and retryable."
+  },
+  {
+   "start": 258.77,
+   "end": 274.314,
+   "speaker": "Hamza",
+   "text": "So I think if anything, even if you throw away every other tool that we ever used in MLOps, the principles and the learnings that we took from productionalizing these applications at scale still translate and are being rediscovered. Even at the AI eWorldsFair, I sometimes hear talks."
+  },
+  {
+   "start": 274.314,
+   "end": 283.29,
+   "speaker": "Hamza",
+   "text": "I'm like, I I seem to remember I've heard this talk before in the MLOps conferences. So, yeah, I happy to chat deeper if you're if you're interested in a particular"
+  },
+  {
+   "start": 283.45,
+   "end": 294.034,
+   "speaker": "Daniel",
+   "text": "It's interesting. Like, you're talking about the workflows, DAG DAG pipelines. There was very much this phase, at least this is how how it occurred to me."
+  },
+  {
+   "start": 294.034,
+   "end": 312.04,
+   "speaker": "Daniel",
+   "text": "I don't know if everyone had this perspective, but there was this phase with, generative AI around like workflow automation, and there was this very much workflow focus for some time with things like N8N or or whatever. And those tools still very useful, course."
+  },
+  {
+   "start": 312.04,
+   "end": 331.47,
+   "speaker": "Daniel",
+   "text": "But there is like this this DAG focus, and now it seems like people have thought, well and I remember, having Jeffrey from News Research on this show, and he's like, well, with, like, their Hermes agent or or whatever, it's like, well, I I don't want to impose my workflow into this, there's still a"
+  },
+  {
+   "start": 331.47,
+   "end": 349.86,
+   "speaker": "Daniel",
+   "text": "there's still a workflow under the hood. Like, there's decisions made. There's a workflow executed. It's just like you're not not defining it. And so from the human perspective, you actually don't see that that workflow in like a visualized DAG, but it it sort of exists under there."
+  },
+  {
+   "start": 349.86,
+   "end": 361.565,
+   "speaker": "Daniel",
+   "text": "Is that partially why you think, like, some of these principles carry carry over or reinvented in a new way? Because, like, at the end of the day, there is some flow of things being executed. Right?"
+  },
+  {
+   "start": 361.565,
+   "end": 373.22,
+   "speaker": "Hamza",
+   "text": "Yeah. Mean, a graph, like, all software is essentially a graph. Right? When you write code, you have if this, else that, execute this, execute that. That's like a sequence of steps you're doing in a graph."
+  },
+  {
+   "start": 373.22,
+   "end": 388.054,
+   "speaker": "Hamza",
+   "text": "I think the way we thought about workflows before were more deterministic, obviously. For example, I come from the world of machine learning pipelines, it's like, load your data, preprocess your data, train your model, evaluate your model."
+  },
+  {
+   "start": 388.054,
+   "end": 400.22,
+   "speaker": "Hamza",
+   "text": "So, you know, we we sorta knew the steps ahead of time, and that lended itself to a graph structure. And, you know, graphs introduced order to the chaos of just willy nilly scripting things. Mhmm."
+  },
+  {
+   "start": 400.94,
+   "end": 416.475,
+   "speaker": "Hamza",
+   "text": "And then, obviously, DAGs are directed acyclic graphs, but they are graphs, so they're directed in one direction. They're acyclic. They don't have cycles. They don't loop back. So, in the world of agents, the acyclic part gets very tricky because it cycles all the way down."
+  },
+  {
+   "start": 416.475,
+   "end": 433.008,
+   "speaker": "Hamza",
+   "text": "Right? It's loops. So it's so it's it's it's it's where we had to reinvent ourselves as well. So back in, like, 02/1934, users started hack hacking our pipeline engine to run agents like dynamic steps, conditional branching, state through artifact store workarounds."
+  },
+  {
+   "start": 433.008,
+   "end": 438.105,
+   "speaker": "Hamza",
+   "text": "And then, you know, we were like, okay, they're starting to fight our abstraction."
+  },
+  {
+   "start": 440.345,
+   "end": 457.143,
+   "speaker": "Hamza",
+   "text": "So we introduced a new dynamic mode, I think the main, the key difference here is really, as you said, everything is a workflow. Everything is a an agent, in in my opinion, is just an unrolled graph. So it's like LLM call, tool call, LLM call, tool call. Sometimes you do the two calls together."
+  },
+  {
+   "start": 457.143,
+   "end": 459.535,
+   "speaker": "Hamza",
+   "text": "So you're just it's like a tree structure."
+  },
+  {
+   "start": 459.535,
+   "end": 476.47,
+   "speaker": "Hamza",
+   "text": "So the trace, I guess, is a graph. Mhmm. And we just needed to make our system more capable of having graphs that are defined in real time versus statically compiled at the beginning. Yeah. And and we did that quite early."
+  },
+  {
+   "start": 476.47,
+   "end": 491.036,
+   "speaker": "Hamza",
+   "text": "And and since then, the same abstractions have worked except yeah. And we can get into this. There's this whole new workload that we need to think about different things about, like durability, estate management, retries, how how those things work and replays."
+  },
+  {
+   "start": 491.036,
+   "end": 494.845,
+   "speaker": "Hamza",
+   "text": "And those are the things I've been working on in the last two years."
+  },
+  {
+   "start": 494.845,
+   "end": 495.206,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 495.206,
+   "end": 516.555,
+   "speaker": "Daniel",
+   "text": "I I would be curious to know maybe as we get into to those things, maybe just some of the, I guess some of the stories or types of failures that you, that you see there's like one, one piece, which is like how, how we handle those, how we instrument things, how we, to your point, make our agents"
+  },
+  {
+   "start": 516.555,
+   "end": 526.725,
+   "speaker": "Daniel",
+   "text": "more durable, but that's assuming like they need to be made more durable. They are currently not not durable. They're they're fragile. Right?"
+  },
+  {
+   "start": 526.725,
+   "end": 540.04,
+   "speaker": "Daniel",
+   "text": "So so what are the I I guess, help the audience understand some of those main categories of why agents in in our world today are are not durable or reliable or or however you define that."
+  },
+  {
+   "start": 540.04,
+   "end": 546.964,
+   "speaker": "Hamza",
+   "text": "Yeah. So I think in order to in order to to follow that thread, we need to see where the world is going. Right?"
+  },
+  {
+   "start": 546.964,
+   "end": 564.93,
+   "speaker": "Hamza",
+   "text": "So if if you look at how agents most people, when they think of agents, honestly still, outside of our little bubble of these 7,000 people in the Moscone Center, they they think that agents are these local cloud code instances or Mhmm. You know, the you know, or like Hermes or something."
+  },
+  {
+   "start": 565.25,
+   "end": 565.57,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 565.57,
+   "end": 583.054,
+   "speaker": "Hamza",
+   "text": "And I think that because we come from this revolution of local local processes that run on your computer and your token maxing your, you know, at in your local machine, I think that it's very hard to then understand durability because that durability, I guess, and recovering from failure in your"
+  },
+  {
+   "start": 583.054,
+   "end": 595.931,
+   "speaker": "Hamza",
+   "text": "local machine is is turns out it's a simpler problem than when these things migrate out of your little machine and go into a sandbox or or somewhere in your computer, in computers running in the cloud, defined by Yeah."
+  },
+  {
+   "start": 595.931,
+   "end": 604.85,
+   "speaker": "Hamza",
+   "text": "Controlled by your company that are executing arbitrary code and doing all sorts of things, like MCP calls and and and, you know, like, loading skills."
+  },
+  {
+   "start": 605.515,
+   "end": 618.146,
+   "speaker": "Daniel",
+   "text": "And would this be like, to to kind of go off of your point, this would be certainly people are running Cloud Code or whatever on their local machine, like like you're talking about."
+  },
+  {
+   "start": 618.146,
+   "end": 628.056,
+   "speaker": "Daniel",
+   "text": "But ultimately, at at least the way I've heard companies express this is to really lean into this element of how the future is gonna play out."
+  },
+  {
+   "start": 628.056,
+   "end": 643.897,
+   "speaker": "Daniel",
+   "text": "There there will be this, digital workforce, however you wanna think about it, agents that are operating and actually taking taking action within your enterprise infrastructure, right, that aren't tied to someone's laptop. Yep."
+  },
+  {
+   "start": 643.897,
+   "end": 659.18,
+   "speaker": "Daniel",
+   "text": "And they maybe then eventually are not just acting, you know, in in a single agent type of way, but eventually there is there are many of these agents that are operating, which I'm sure adds another level of complexity."
+  },
+  {
+   "start": 659.26,
+   "end": 666.026,
+   "speaker": "Hamza",
+   "text": "Yeah. These fleets or swarms or, you know, the multi agent architectures that that that keep coming up. I I think they're getting very real now."
+  },
+  {
+   "start": 666.026,
+   "end": 675.235,
+   "speaker": "Hamza",
+   "text": "I I mean, the companies certainly that we work with are deploying these things, and what ends up happening once you do that is there is no limit to the scale that you can reach technically. Right?"
+  },
+  {
+   "start": 676.355,
+   "end": 693.295,
+   "speaker": "Hamza",
+   "text": "Disregarding token spend. And you you I mean, why would you not arbitrarily scale that to a 100,000 agent executions per, I don't know, hour if you could afford it? Once that you loosen the yoke of the laptop. Right? Mhmm."
+  },
+  {
+   "start": 693.375,
+   "end": 709.599,
+   "speaker": "Hamza",
+   "text": "So I I have the I have the feeling that, you know, as things as infrastructure gets more and more mature and architectural practices get more mature, we we I we can't really predict how much volume of agents would be running once they're not running locally."
+  },
+  {
+   "start": 709.599,
+   "end": 722.364,
+   "speaker": "Hamza",
+   "text": "And that migration is is well and truly underway right this year. And people who get there tend to just it's like this sort of slow adoption, and then suddenly, boom, there's like a Mhmm. Crazy increase."
+  },
+  {
+   "start": 722.364,
+   "end": 732.425,
+   "speaker": "Hamza",
+   "text": "And then at that scale, of course, you have different sorts of problems with agents, like, and I guess that's what we we can spend a bit of time, talking about."
+  },
+  {
+   "start": 732.82,
+   "end": 750.641,
+   "speaker": "Daniel",
+   "text": "And and these agents that would run-in your in your cloud environment, you know, disconnected from your local environment, you know, people might have some ideas of some of the local ones, like a Cloud Code or Open Code or Open Claw or what whatever we're talking about."
+  },
+  {
+   "start": 750.641,
+   "end": 770.31,
+   "speaker": "Daniel",
+   "text": "What could you give us some examples of kind of the the the other type types of type of agent? Like, what what are they built on top of? Like, what what, are are these do you envision these as mostly kind of software vendors that are building vertical focused agents and they're deploying, you know"
+  },
+  {
+   "start": 770.47,
+   "end": 770.95,
+   "speaker": "Hamza",
+   "text": "Yeah."
+  },
+  {
+   "start": 770.95,
+   "end": 780.395,
+   "speaker": "Daniel",
+   "text": "Into companies or companies building them themselves? I I'm just trying to get, like, a a bit of a vid a vision for people of like what these things might be."
+  },
+  {
+   "start": 780.395,
+   "end": 796.14,
+   "speaker": "Hamza",
+   "text": "So I think this is a big battle in the industry right now who who owns that part of the stack. So, know, you you let's start with the most easiest part of the stack. It's the the harness. Right? So the the harness and the model providers have been, for the last year, tightly coupled."
+  },
+  {
+   "start": 796.78,
+   "end": 802.3,
+   "speaker": "Hamza",
+   "text": "And I like, maybe we should spend a little bit of time talking about what the harness is."
+  },
+  {
+   "start": 802.3,
+   "end": 803.18,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. Go ahead,"
+  },
+  {
+   "start": 803.18,
+   "end": 803.82,
+   "speaker": "Hamza",
+   "text": "please. If if"
+  },
+  {
+   "start": 803.82,
+   "end": 815.255,
+   "speaker": "Daniel",
+   "text": "if that's just a on the show, but I think always it's like, this is Yeah. One of those concepts that it has popped up, and it is often very subtle for people, like what we're Yeah. What we're talking about. Right?"
+  },
+  {
+   "start": 815.255,
+   "end": 834.075,
+   "speaker": "Hamza",
+   "text": "It's very ephemeral anyway, because what used to be an agent is now a harness. Yeah. So, the definition I cling onto in, July 2026 is is basically, you know, we we we had this notion of an LLM model. Right? The LLM model is simply a token generator."
+  },
+  {
+   "start": 834.075,
+   "end": 847.534,
+   "speaker": "Hamza",
+   "text": "So in itself, it doesn't do anything. It doesn't do action. So the way we did action was we started three years ago with structured outputs and tool calling. And suddenly, what is structured outputs and tool calling?"
+  },
+  {
+   "start": 847.534,
+   "end": 856.88,
+   "speaker": "Hamza",
+   "text": "That's simply imposing policies on what type of tokens can the model generate to predict the next action inside the environment in which it's playing."
+  },
+  {
+   "start": 856.88,
+   "end": 873.455,
+   "speaker": "Hamza",
+   "text": "So it you can ahead of time, you give it like five tools and you say, hey. You have GetWeather or you have, like, Ping Hamza or, like, Ping Dan, and, like, you have all these bunch of tools to send emails or do different things. Here's the definition of the parameters of these tools."
+  },
+  {
+   "start": 873.455,
+   "end": 887.52,
+   "speaker": "Hamza",
+   "text": "And then whenever you want you think that you need more information, given that description, you can return me a bunch of tokens, which I can parse and actually map that to my code and execute it. And that while loop, like, that's the agent."
+  },
+  {
+   "start": 887.52,
+   "end": 903.938,
+   "speaker": "Hamza",
+   "text": "Right? And suddenly we started having a program that runs on your machine at the beginning, which mapped those tokens back to the tool calls. And turns out that's harder than it looks. So it's I mean, I I still remember when I did it the first time, like, three years ago, it was like Mhmm."
+  },
+  {
+   "start": 903.938,
+   "end": 920.753,
+   "speaker": "Hamza",
+   "text": "You literally have the literally do a exec, like an eval in Python, which converts the string into code and and runs I guess that's still what's happening under the hood, but basically, three years of software development later, we had things like Cloud Code, which started doing more things while"
+  },
+  {
+   "start": 920.753,
+   "end": 922.055,
+   "speaker": "Hamza",
+   "text": "having that while loop."
+  },
+  {
+   "start": 922.055,
+   "end": 933.495,
+   "speaker": "Hamza",
+   "text": "So, you know, things like compaction when the context window gets too big, or things like ensuring that the tool goals have the right parameters."
+  },
+  {
+   "start": 934.135,
+   "end": 935.175,
+   "speaker": "Daniel",
+   "text": "Indexing memory."
+  },
+  {
+   "start": 935.78,
+   "end": 945.406,
+   "speaker": "Hamza",
+   "text": "Yeah. Indexing and memory. So that software program is called the harness. So it's basically the thing that gives your brain a hands, like a body."
+  },
+  {
+   "start": 945.406,
+   "end": 957.075,
+   "speaker": "Hamza",
+   "text": "So your brain is just spewing out tokens and you're converting those tokens into actions, and the the outcome that comes out of combining the harness and the model is the agent."
+  },
+  {
+   "start": 957.075,
+   "end": 964.36,
+   "speaker": "Hamza",
+   "text": "Right? So so that's how I think about it. I will obviously be very embarrassed in a year when I'm listening back to this and the definitions."
+  },
+  {
+   "start": 964.36,
+   "end": 977.195,
+   "speaker": "Daniel",
+   "text": "For what it's worth, I I mentioned Jeffrey and and Nuss. Like, he gave the same us a very similar metaphor of, like, brain and body. At least we're in yeah. We're we're in safe safe territory."
+  },
+  {
+   "start": 977.275,
+   "end": 993.418,
+   "speaker": "Hamza",
+   "text": "Safe territory for now, I mean, until the industry decides to flip this. Yeah. So so so, obviously, the most famous harnesses being like, some some interesting phenomena started to happen because what we ended up figuring out is that the model started to asymptote in performance."
+  },
+  {
+   "start": 993.418,
+   "end": 1009.965,
+   "speaker": "Hamza",
+   "text": "And what the model providers quickly found out, given their evaluations, is that if you just make this program better and you manage context better and you manage memory and all those things, general purpose tasks get easier to solve. And therefore, you could just make a better program."
+  },
+  {
+   "start": 1009.965,
+   "end": 1027.04,
+   "speaker": "Hamza",
+   "text": "Right? The better program will win given given the model stays static. And and then they're they started a weird RL loop. So what they what they did was they, like, ClotCode, for instance, has a very you know, ClotCode is the harness, and underlying it is OPUS 4.8. Mhmm."
+  },
+  {
+   "start": 1027.28,
+   "end": 1044.617,
+   "speaker": "Hamza",
+   "text": "And OPUS 4.8 by now, unlike OPUS 3.5, understands what ClotCode itself is. So it's self aware in the way it's that it's running inside ClotCode. So when it calls a tool like edit file, it actually uses certain parameters and the tool calling is very accurate."
+  },
+  {
+   "start": 1044.617,
+   "end": 1053.52,
+   "speaker": "Hamza",
+   "text": "If you if you drop GPT 5.5 into Claude, a code, the harness, that would not be as accurate. It wouldn't perform as good because Yeah."
+  },
+  {
+   "start": 1053.52,
+   "end": 1070.645,
+   "speaker": "Hamza",
+   "text": "Yeah. Simply the two things have have coupled together. So the harness with with the reinforcement learning loop that has gone on for the last year and a half has coupled deeply with the with the models. Now on the same time, there has been this re re re renaissance of open harnesses. Right?"
+  },
+  {
+   "start": 1070.645,
+   "end": 1081.996,
+   "speaker": "Hamza",
+   "text": "So we had PIE. We have frameworks like Lingraph or PyDantic AI. And those harnesses are of the opposite opinion that we should have an open standard, but that shouldn't be tied to the model because we don't wanna be tied to the model."
+  },
+  {
+   "start": 1081.996,
+   "end": 1087.38,
+   "speaker": "Hamza",
+   "text": "I mean, if the US government decides to ban and unban models Mhmm. That shouldn't affect our business outcomes."
+  },
+  {
+   "start": 1089.445,
+   "end": 1102.016,
+   "speaker": "Hamza",
+   "text": "And that has been an underlying tension in the industry for the last year and hasn't resolved yet. So we I don't I wouldn't know whether my intuition says that an open harness will win, which standardizes those things."
+  },
+  {
+   "start": 1102.016,
+   "end": 1109.8,
+   "speaker": "Hamza",
+   "text": "But on the other side, I mean, you know better than most people that, I mean, clot code works. Right? So why would I use anything else?"
+  },
+  {
+   "start": 1109.8,
+   "end": 1111.48,
+   "speaker": "Hamza",
+   "text": "So that's another thing."
+  },
+  {
+   "start": 1112.12,
+   "end": 1129.641,
+   "speaker": "Daniel",
+   "text": "Yeah. I I I would guess that there's there's gonna be a mix for for some time. You see this also with the, you know, existing software vendors who are trying to figure out how they show up within within agents like a NetSuite or a Salesforce or whatever."
+  },
+  {
+   "start": 1129.641,
+   "end": 1150.266,
+   "speaker": "Daniel",
+   "text": "You see on on the one side them officially supporting MCP interaction with their platform because they they see maybe, well, the value of our platform is how we manage this data, how we create functions on top of it, the ability to do actions within this environment, and the interface through which"
+  },
+  {
+   "start": 1150.266,
+   "end": 1162.683,
+   "speaker": "Daniel",
+   "text": "people do that like an agent really, like, we're or or the value is in the the platform and that data, not so much the web interface through which people interact with the product."
+  },
+  {
+   "start": 1162.683,
+   "end": 1183.032,
+   "speaker": "Daniel",
+   "text": "But then on the other side, you see the same individuals, you you know, the same companies creating proprietary agentic things in their web, you know, web app, which you you can't swap out, to your point, you can't swap out the, know, in many cases, you can't swap out the underlying endpoint to"
+  },
+  {
+   "start": 1183.032,
+   "end": 1185.86,
+   "speaker": "Daniel",
+   "text": "change out the brain to to to your point."
+  },
+  {
+   "start": 1185.86,
+   "end": 1195.14,
+   "speaker": "Hamza",
+   "text": "Yeah. Yeah. Because the brain ultimately is commoditized. It's like electricity. So what what else are you gonna make the next whatever, like trillion dollars on?"
+  },
+  {
+   "start": 1195.715,
+   "end": 1203.955,
+   "speaker": "Hamza",
+   "text": "And and that's the whole stack. Right? And we we haven't even gotten to the point where so this is all local. Right? This this revolution is happening December 2025."
+  },
+  {
+   "start": 1203.955,
+   "end": 1210.49,
+   "speaker": "Hamza",
+   "text": "We we come into this era of suddenly this works. Right? Excuse me for the language. Mhmm. And then it's like, okay."
+  },
+  {
+   "start": 1210.49,
+   "end": 1222.97,
+   "speaker": "Hamza",
+   "text": "So what what has started working? So we have PIE and we have OpenClaw, and the innovation is that it's running all the time. And it has a heartbeat and it's like, it's managing memory somehow better. And, okay, what what did we actually change? Or we changed the RNS."
+  },
+  {
+   "start": 1222.97,
+   "end": 1233.524,
+   "speaker": "Hamza",
+   "text": "We so the the somehow, like, Peter Steinberger and, Mario and Armin, like, guys, they had better ideas how to manage that program, which just caught fire. And, yeah."
+  },
+  {
+   "start": 1233.524,
+   "end": 1242.67,
+   "speaker": "Hamza",
+   "text": "And, you know, we haven't even gotten to the point where let's get these things out of the computer and into a Kubernetes cluster or something."
+  },
+  {
+   "start": 1242.67,
+   "end": 1245.31,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. Super, super interesting."
+  },
+  {
+   "start": 1246.11,
+   "end": 1258.265,
+   "speaker": "Sponsor",
+   "text": "Sometimes the gap between AI generated ideas and production ready work can be really frustrating. Agents can produce things that aren't editable and don't live in your core workflows."
+  },
+  {
+   "start": 1258.425,
+   "end": 1274.524,
+   "speaker": "Sponsor",
+   "text": "That's why I really love what our partner Framer is doing with the way they're integrating agents into their website platform. Agents work in the same place where the real site is designed, managed, reviewed, and published."
+  },
+  {
+   "start": 1274.524,
+   "end": 1289.395,
+   "speaker": "Sponsor",
+   "text": "It lands on a canvas, stays editable, and can be published when the team is ready. Framer is a complete website platform, not just a builder, so teams can launch and keep improving their sites in one place."
+  },
+  {
+   "start": 1289.395,
+   "end": 1309.175,
+   "speaker": "Sponsor",
+   "text": "Learn how you can get more out of your website from a Framer specialist or get started building for free today at framer.com/practicalai for 30% off a Framer Pro annual plan. That's framer.com/practicalaifor 30% off. Framer.com/practicalai. Rules and restrictions may apply."
+  },
+  {
+   "start": 1309.895,
+   "end": 1320.148,
+   "speaker": "Daniel",
+   "text": "Well, Hamza, it was really good intro to, I I guess, just how to think about or categorize some of these things and the shifts that we're seeing in our mind."
+  },
+  {
+   "start": 1320.148,
+   "end": 1339.414,
+   "speaker": "Daniel",
+   "text": "Let's go under the assumption that maybe there's even people listening to this podcast that have envisioned products that have agents in them, they're they're maybe building agents that they intend to sell into, sell into the enterprise or maybe it's part of, people in a larger company that are"
+  },
+  {
+   "start": 1339.414,
+   "end": 1352.28,
+   "speaker": "Daniel",
+   "text": "building their own agents for operational efficiencies or internal tools and they are picturing that that future that you described which is, hey, I actually want these things to run off my laptop."
+  },
+  {
+   "start": 1352.28,
+   "end": 1360.5,
+   "speaker": "Daniel",
+   "text": "I wanna be able to take my laptop, go into a meeting and not, you know, have to Yeah. Keep it up all the time for for my agent."
+  },
+  {
+   "start": 1360.5,
+   "end": 1379.722,
+   "speaker": "Daniel",
+   "text": "So in that sense then, assume we have some of those agents running in in that type of environment, what are some of these, I guess, fragilities or or points about agents in in terms of how people are architecting them now, how they're building the agent harness piece that make them that make them"
+  },
+  {
+   "start": 1379.722,
+   "end": 1381.34,
+   "speaker": "Daniel",
+   "text": "fragile, not not durable."
+  },
+  {
+   "start": 1381.34,
+   "end": 1389.42,
+   "speaker": "Hamza",
+   "text": "Yep. So so I think, first, we have to understand the different types of, like, agent workloads that can run-in the background."
+  },
+  {
+   "start": 1389.42,
+   "end": 1403.785,
+   "speaker": "Hamza",
+   "text": "So if you're talking about a chatbot interface, which is or a voice agent, that's largely different from a personal assistant that's running and or or a deep research or an auto research that's just doing a single loop Mhmm."
+  },
+  {
+   "start": 1403.785,
+   "end": 1418.085,
+   "speaker": "Hamza",
+   "text": "And and, you know, always on and and, you know, achieving achieving some outcome. So I think that for all of those different types of use cases, there's different infrastructural pieces and different ways to think about it."
+  },
+  {
+   "start": 1418.085,
+   "end": 1433.399,
+   "speaker": "Hamza",
+   "text": "So I would say that if it's a simple agent that's running, you know, online somewhere, I I think that I would personally default to something which is, very easy, whether that's using the model providers like Anthropic has Anthropic managed agents."
+  },
+  {
+   "start": 1433.399,
+   "end": 1443.835,
+   "speaker": "Hamza",
+   "text": "They have inbuilt like routines and all those things inside the harness now so that you can that you can deploy and they take care of all of that infrastructure for you."
+  },
+  {
+   "start": 1443.835,
+   "end": 1462.236,
+   "speaker": "Hamza",
+   "text": "Now when it starts getting more complex, where your workflows start looking a little bit more business process y, meaning you have a workflow, which is doing things like, okay, fetch an order here and, do some processing, with an LLM, which is an agentic loop here, and then do some post processing"
+  },
+  {
+   "start": 1462.236,
+   "end": 1470.325,
+   "speaker": "Hamza",
+   "text": "there. So then it starts looking a bit more complicated. And if you do that at scale, then you might wanna own that infrastructure."
+  },
+  {
+   "start": 1470.325,
+   "end": 1480.727,
+   "speaker": "Hamza",
+   "text": "So the first thing you do is sort of have an agent platform internally as an enterprise. And this, I highly encourage people who are scaling beyond single teams, to really invest in."
+  },
+  {
+   "start": 1480.727,
+   "end": 1487.585,
+   "speaker": "Hamza",
+   "text": "Like, similar to MLOps where the people who build the best MLOps platforms like Uber, they won them their their markets."
+  },
+  {
+   "start": 1487.585,
+   "end": 1500.673,
+   "speaker": "Hamza",
+   "text": "I'm not saying the manual platform was the reason Uber won the taxi game, but it was a big reason that they made, you know, things like search pricing and and, know, they were the best product out there in the market for a while."
+  },
+  {
+   "start": 1500.673,
+   "end": 1515.59,
+   "speaker": "Hamza",
+   "text": "And I think the best companies will be the ones that invest internally to build platforms that can run these things at scale because simply the act of doing that informs you so much internally of what works and doesn't work for your particular business context."
+  },
+  {
+   "start": 1515.59,
+   "end": 1534.5,
+   "speaker": "Daniel",
+   "text": "Yeah. And in that, I I guess the the set of things that you need to have in place to support that's let's say, I did wanna go down that path, I wanna own it. Yep. Like, what are some of the main sets of things that, like, need I I need to be thinking about, I guess?"
+  },
+  {
+   "start": 1534.5,
+   "end": 1551.145,
+   "speaker": "Hamza",
+   "text": "Yeah. Yeah. So so the first thing is you need to pick your harness or you need to give your teams the ability to create, you know, using an agentic framework, whatever. Let's say you're using Lang Graph or Pedantic AI or something like that. Then you need to deploy it onto some compute target."
+  },
+  {
+   "start": 1551.865,
+   "end": 1565.187,
+   "speaker": "Hamza",
+   "text": "Let's say you picked something, probably you have other applications running, so probably you use the same thing, whether that's ECS on AWS or whether that's a Kubernetes cluster running somewhere. And now you have an API, so you have a REST API."
+  },
+  {
+   "start": 1565.187,
+   "end": 1568.49,
+   "speaker": "Hamza",
+   "text": "I'm more of a Python guy, so I'm gonna give Python analogies."
+  },
+  {
+   "start": 1568.49,
+   "end": 1583.22,
+   "speaker": "Hamza",
+   "text": "So let's say you have a fast API application, you have a post REST call that kicks off an agent, and obviously, first failure mode that will happen is that, you know, you can these these things are not quick requests, restful, that just, you know, execute in milliseconds."
+  },
+  {
+   "start": 1583.22,
+   "end": 1586.415,
+   "speaker": "Hamza",
+   "text": "These are very stateful processes that run for a long time."
+  },
+  {
+   "start": 1586.415,
+   "end": 1601.729,
+   "speaker": "Hamza",
+   "text": "So they can't run-in process. Right? This is this is where you start to farm farm out things architecturally to things like workers and task queues. And when you when you start thinking infrastructurally like that, then you need to think about, okay, what is a task queue?"
+  },
+  {
+   "start": 1601.729,
+   "end": 1603.7,
+   "speaker": "Hamza",
+   "text": "How do I is it a pull based system?"
+  },
+  {
+   "start": 1603.7,
+   "end": 1614.97,
+   "speaker": "Hamza",
+   "text": "Is it a push based system? So this is just we're in the realm of how do we how do we actually execute this so that at a certain scale, it keeps working. Mhmm."
+  },
+  {
+   "start": 1614.97,
+   "end": 1628.95,
+   "speaker": "Hamza",
+   "text": "Then, obviously, you have this, you know, a very simple task queue would be so so imagine you have you have an API, and you just, directly from the API, you spin up a worker. Like a salary worker."
+  },
+  {
+   "start": 1629.67,
+   "end": 1644.865,
+   "speaker": "Hamza",
+   "text": "Well, you don't wanna be doing that because what if the worker goes down? Because at scale, the workers can go down for a number of reasons, like network failures, or maybe the pod didn't exist at that point because somebody was using your underlying compute for something else."
+  },
+  {
+   "start": 1644.865,
+   "end": 1658.476,
+   "speaker": "Hamza",
+   "text": "So a very normal one on one architecture is just putting a message queue, a message broker in the middle of that. So you have a bus and the fast API server, which is the entry point, puts events on a bus, and then these events are durably persisted."
+  },
+  {
+   "start": 1658.476,
+   "end": 1661.81,
+   "speaker": "Hamza",
+   "text": "And then you have you have workers that can spin up and down."
+  },
+  {
+   "start": 1663.495,
+   "end": 1681.009,
+   "speaker": "Hamza",
+   "text": "And you know, you can do an intensive task like an agentic loop inside that worker. From there, you have this problem that, oh, this system is very hard to update. It's, it's, you know, you have to ensure things like idempotency and, you know, you you may need to make that system more observable."
+  },
+  {
+   "start": 1681.009,
+   "end": 1696.165,
+   "speaker": "Hamza",
+   "text": "So for for example, if you're processing a file upload and suddenly you have a multi workflow system, like your task consists of two steps rather than just one thing. Like maybe you're calling something at the beginning and then you're doing something else."
+  },
+  {
+   "start": 1696.165,
+   "end": 1710.284,
+   "speaker": "Hamza",
+   "text": "So suddenly you have dependencies between the workers. So suddenly this complexity starts to explode from a very simple, oh, I just need to slap a queue in front of my fast API to, okay, I need a DAG, like a workflow execution thing. Right?"
+  },
+  {
+   "start": 1710.284,
+   "end": 1720.815,
+   "speaker": "Hamza",
+   "text": "And then and then you're like looking at it like, okay, how do I make this DAG orchestration thing work with my harness? And how do I, how do I make things like in flight updates?"
+  },
+  {
+   "start": 1720.815,
+   "end": 1731.776,
+   "speaker": "Hamza",
+   "text": "Like what if I, my agent up, like, what if there's a long running task for thirty days, right? And you know, that's running for thirty days. I mean, most tasks are not running for thirty days, but they can very soon, right?"
+  },
+  {
+   "start": 1731.776,
+   "end": 1739.69,
+   "speaker": "Hamza",
+   "text": "And what if then the the next person kicks off another thirty day task, but that's a different you've updated the code. So what happened in the thirty first day?"
+  },
+  {
+   "start": 1739.69,
+   "end": 1752.869,
+   "speaker": "Hamza",
+   "text": "Should I use the latest code or should I use the old code that's version to that agent system? And, you know, what happens is within the thirty days, the LLM model gets banned by the US government. I'm gonna keep saying that because I'm with The US now, so it's Yeah."
+  },
+  {
+   "start": 1752.869,
+   "end": 1766.64,
+   "speaker": "Hamza",
+   "text": "So, yeah, I mean, there's a whole plethora of problems that start happening from the infrastructure perspective to make things really reliable, and that you don't just write defensive code all the time. Like, you don't you don't want your developers to be writing defensive code."
+  },
+  {
+   "start": 1766.64,
+   "end": 1768.88,
+   "speaker": "Hamza",
+   "text": "You want them on the offense, writing use cases."
+  },
+  {
+   "start": 1768.88,
+   "end": 1787.532,
+   "speaker": "Daniel",
+   "text": "Yeah. And what about, I guess, the and I really liked how you framed this when I was looking through the Kitteroo pages and and docs, is like, there there's a lot of questions that you could could be asking, like what if the tool calls time out? What if I don't use a a re ranker?"
+  },
+  {
+   "start": 1787.532,
+   "end": 1794.593,
+   "speaker": "Daniel",
+   "text": "Can I use a cheaper model for there there's a lot of, I guess, developer side questions that that come up?"
+  },
+  {
+   "start": 1794.593,
+   "end": 1808.515,
+   "speaker": "Daniel",
+   "text": "Certainly related to some of those things like the supply chain thing you mentioned about, you know, a model being all of a sudden identified as a supply chain risk, which I think is a very is a very real one."
+  },
+  {
+   "start": 1808.515,
+   "end": 1816.043,
+   "speaker": "Daniel",
+   "text": "But there's all these other things. There's so many possibilities of how you could update your agent harness."
+  },
+  {
+   "start": 1816.043,
+   "end": 1831.167,
+   "speaker": "Daniel",
+   "text": "It's very much, I I mean, I remember just when I would teach workshops and just talking about ML models or single LLM calls, I would get pushed back saying like, well, how do we test these things like rigorously, right?"
+  },
+  {
+   "start": 1831.167,
+   "end": 1848.57,
+   "speaker": "Daniel",
+   "text": "They're nondeterministic and they like, I they could return anything and you know, I having a background in physics, I I was like, it it's hey. We wouldn't know a lot about the universe if we weren't able to test things that were were nondeterministic."
+  },
+  {
+   "start": 1848.57,
+   "end": 1849.05,
+   "speaker": "Daniel",
+   "text": "Right?"
+  },
+  {
+   "start": 1849.21,
+   "end": 1863.485,
+   "speaker": "Hamza",
+   "text": "So I look look. This is I mean, you're so right because I was lingering too much on the infrastructure side probably. Like, the developer side, the things that you're talking about, is post factum that once those things are running Yeah. So you have some notion of stage Yeah. Then you have"
+  },
+  {
+   "start": 1863.485,
+   "end": 1871.33,
+   "speaker": "Daniel",
+   "text": "some a multi layered problem. Yeah. Yeah. There there is the infrastructure, and there is, like, both interact in interesting ways. Yeah."
+  },
+  {
+   "start": 1871.33,
+   "end": 1883.25,
+   "speaker": "Daniel",
+   "text": "Like in in the way how long something takes or how it times out or whatever certainly related to network and infrastructure, but then there's all of these choices that you can make within the agent, right?"
+  },
+  {
+   "start": 1883.525,
+   "end": 1888.725,
+   "speaker": "Hamza",
+   "text": "Yeah. Yeah. I'll give you a good example. I mean, imagine you have a coding factory. Like, this is the buzzword for AIE right now, right?"
+  },
+  {
+   "start": 1888.725,
+   "end": 1898.94,
+   "speaker": "Hamza",
+   "text": "Coding factories. So we're gonna automate software engineering, and imagine that an agent is running in such a system that I described in Workers, and suddenly it obviously has to execute code. Right?"
+  },
+  {
+   "start": 1898.94,
+   "end": 1911.25,
+   "speaker": "Hamza",
+   "text": "So it needs a sandbox, and this is why the sandbox providers like E2B, Daytona, Model are so popular nowadays because you need a sandbox to execute arbitrary codes. So that's another problem suddenly that appeared on the infrastructure side."
+  },
+  {
+   "start": 1911.495,
+   "end": 1925.621,
+   "speaker": "Hamza",
+   "text": "And now what, what if the file system that you're editing the code, you fail before you can commit the code? Like, how do you, how do you get back to that state? When, you know, 20,000 tool calls in, cloud code is almost about to finish the feature and it just suddenly fails."
+  },
+  {
+   "start": 1925.621,
+   "end": 1930.33,
+   "speaker": "Hamza",
+   "text": "And are you mounting the file system into the pod? Because this is not your machine anymore."
+  },
+  {
+   "start": 1930.33,
+   "end": 1930.57,
+   "speaker": "Hamza",
+   "text": "Right?"
+  },
+  {
+   "start": 1930.57,
+   "end": 1931.05,
+   "speaker": "Daniel",
+   "text": "This Yeah."
+  },
+  {
+   "start": 1931.05,
+   "end": 1943.278,
+   "speaker": "Hamza",
+   "text": "Yeah. Yeah. Typically, pods die and and then how do I like, even if you get to the end and it finishes, like, what if somebody looks at that and says, this is a feature. Like, this is not what I wanted."
+  },
+  {
+   "start": 1943.278,
+   "end": 1958.11,
+   "speaker": "Hamza",
+   "text": "So how can I go back and evaluate, to your point, like, how can I go back and evaluate, hey, could I have done this faster, cheaper, better if I had done an experiment of using GLM maybe instead of GPD, or maybe I I wanted a different tool call?"
+  },
+  {
+   "start": 1958.11,
+   "end": 1964.11,
+   "speaker": "Hamza",
+   "text": "Maybe I should've given it so many tool calls, it got confused. Maybe just let's give it two calls and start again. So Yeah."
+  },
+  {
+   "start": 1964.19,
+   "end": 1981.686,
+   "speaker": "Daniel",
+   "text": "Yeah. It's, and I think that would be especially true if you are moving from this, like, this is my personal agent, which I can look at the output and then maybe provide, you know, I I can actually commit to memory or skills or that sort of thing. Like, this is how I want it to go."
+  },
+  {
+   "start": 1981.686,
+   "end": 1984.54,
+   "speaker": "Daniel",
+   "text": "This is how you should do things. This is Yep."
+  },
+  {
+   "start": 1984.54,
+   "end": 2002.177,
+   "speaker": "Daniel",
+   "text": "But it's another thing if these are more autonomous, they're operating in the enterprise environment or like I'm a software vendor and I'm creating my own, you know, my own agent, which is my product, my IP, and this shouldn't just be like a general purpose agent. Right?"
+  },
+  {
+   "start": 2002.177,
+   "end": 2012.915,
+   "speaker": "Daniel",
+   "text": "Like, there should be an opinionated take on on how to these these things in this vertical that operate better because I'm infusing actual opinions into the harness."
+  },
+  {
+   "start": 2013.53,
+   "end": 2029.795,
+   "speaker": "Hamza",
+   "text": "Yeah. Actually, is the biggest unsolved problem, right, Dan? Like, I I mean, you've probably been building agents for years now, so I still am terrified updating my agent in production. I'm terrified because I have no idea. Have literally no idea given the entropy in that system"
+  },
+  {
+   "start": 2029.955,
+   "end": 2030.275,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 2030.515,
+   "end": 2043.042,
+   "speaker": "Hamza",
+   "text": "How I can even adding a word to the system prompt what would happen. And that terrifies me in a world where you have hundreds and hundreds of millions of these things running in enterprise in flight. Right?"
+  },
+  {
+   "start": 2043.042,
+   "end": 2051.19,
+   "speaker": "Hamza",
+   "text": "And suddenly, have to you have to task the poor agent developer to grok all of these context states. It's a very stateful application."
+  },
+  {
+   "start": 2051.19,
+   "end": 2067.786,
+   "speaker": "Hamza",
+   "text": "And try to make an educated guess as to how to update the system in a way that wouldn't break for all your customers. It's almost impossible, right, without given the right observability, given the right ability to go back in time and introspect and, you know, try to run some of these experiments."
+  },
+  {
+   "start": 2067.786,
+   "end": 2074.97,
+   "speaker": "Hamza",
+   "text": "I it's like you you need to have some sort of a simulated, I keep saying the physics words, entropy is just simulations. So yeah."
+  },
+  {
+   "start": 2074.97,
+   "end": 2090.516,
+   "speaker": "Daniel",
+   "text": "And and and that's some of what you're doing with the KITTEROO, right, which is this could you explain kind of maybe just introduce a little bit of the the idea behind that? And I I know there's some really interesting things around replay for for example. Yeah."
+  },
+  {
+   "start": 2090.516,
+   "end": 2093.245,
+   "speaker": "Daniel",
+   "text": "But, yeah, would love to hear more about that."
+  },
+  {
+   "start": 2093.245,
+   "end": 2108.047,
+   "speaker": "Hamza",
+   "text": "So, yeah, Kidaru comes from this concept of, you know, so it still uses XenML. So XenML is our open source product that's been running in production for enterprises for five years now. So we've really, we sort of know how to do workflow orchestration now."
+  },
+  {
+   "start": 2108.047,
+   "end": 2122.965,
+   "speaker": "Hamza",
+   "text": "So we, our task this year was how do we convert that into using that engine in a way that's ergonomic to agent builders and sort of try to answer or try to take opinions on some of the things that we just spoke about. So Kiteru is, is built on top of ZenML."
+  },
+  {
+   "start": 2122.965,
+   "end": 2133.698,
+   "speaker": "Hamza",
+   "text": "It's a new SDK and a new, UI that works almost from the harness backwards. Because I think very important is the harness layer because that's what most people are, is the entry point to agent building."
+  },
+  {
+   "start": 2133.698,
+   "end": 2141.869,
+   "speaker": "Hamza",
+   "text": "And a lot of the opinions taken in that harness layer, actually, as we just talked about in this episode, it do matter a lot at the infrastructure layer."
+  },
+  {
+   "start": 2141.869,
+   "end": 2153.67,
+   "speaker": "Hamza",
+   "text": "So our goal is to build an open runtime that allows you to take any harness, any and deploy it in a way that you don't have to think about some of these problems. And then on top, it gives you all these goodies of replay."
+  },
+  {
+   "start": 2153.67,
+   "end": 2172.845,
+   "speaker": "Hamza",
+   "text": "And how we end up doing that is turns out if you hook into the harnesses, there's certain checkpoints in state that you can snapshot and store while you're running it on, let's say, a Kubernetes cluster that will make life a lot easier once those inevitable failure modes do kick in."
+  },
+  {
+   "start": 2172.845,
+   "end": 2190.665,
+   "speaker": "Hamza",
+   "text": "So the first first order of business was how do we get the best world class adapters for all the popular harnesses, like Anthropic Agents SDK, OpenAI Agents SDK, that you can just drop Kitaru as a runtime in, and it gets it from your laptop out to the production."
+  },
+  {
+   "start": 2190.665,
+   "end": 2202.996,
+   "speaker": "Hamza",
+   "text": "And then when it's once it's running, it makes it resilient to tool calls failing in the middle of an agentic loop by storing that state in an external database or or a blob storage."
+  },
+  {
+   "start": 2202.996,
+   "end": 2221.29,
+   "speaker": "Hamza",
+   "text": "And once we have that state, then we have all sorts of interesting questions like, you know, like like we already talked about. What if you wanna mock a tool call or if you wanna change the replay, like replay a different model and drop that in the middle of your trace?"
+  },
+  {
+   "start": 2221.29,
+   "end": 2237.994,
+   "speaker": "Hamza",
+   "text": "And this is a very interesting problem anyway, like from a scientific perspective, because if you change the model midway in a multi turn conversation or a multi turn situation, then what ends up happening is that you never really know that the model that the agent would have ever gotten to that"
+  },
+  {
+   "start": 2237.994,
+   "end": 2243.242,
+   "speaker": "Hamza",
+   "text": "point if you had started with a different model anyway. It's it's anyway a broken experiment."
+  },
+  {
+   "start": 2243.242,
+   "end": 2255.769,
+   "speaker": "Hamza",
+   "text": "And also the problem is that when you replay from the middle, you have certain like, if you swap out GLM with cloud code, like, the the harness differences also make it just hard to just start again from that point anyway."
+  },
+  {
+   "start": 2255.769,
+   "end": 2267.225,
+   "speaker": "Hamza",
+   "text": "So so there's a lot of code that we have to write in order to make that experiment somewhat, you know, feasible. And again, it's not perfect and we're still working with our customers to to make it good."
+  },
+  {
+   "start": 2267.225,
+   "end": 2283.925,
+   "speaker": "Hamza",
+   "text": "But given that you're grounded in your production traces, production executions, and you have a big enough sample size, you could then, like, have seen early signs of where you could just say, oh, I should have just used an open source model or a smaller model, or I should have just swapped out some"
+  },
+  {
+   "start": 2283.925,
+   "end": 2290.215,
+   "speaker": "Hamza",
+   "text": "of the tool calls and made it a bit easier. And I would have gotten a better and cheaper result in place of that."
+  },
+  {
+   "start": 2290.215,
+   "end": 2308.962,
+   "speaker": "Daniel",
+   "text": "Yeah. Do you view this as, what's the way to put this? So, like, I think of, you know, taking it out of the AI agent world into, like, manufacturing, you have like a pipeline, in your manufacturing or a line in your manufacturing plant, there's always gonna be a bottleneck in there, right?"
+  },
+  {
+   "start": 2308.962,
+   "end": 2323.055,
+   "speaker": "Daniel",
+   "text": "And so often what people recommend, right, is you find the bottleneck, you ignore the other things, you address that bottleneck, and then you have a new bottleneck, right? So one way to approach this would be that way."
+  },
+  {
+   "start": 2323.215,
+   "end": 2340.342,
+   "speaker": "Daniel",
+   "text": "You could also approach this and look at, well, there's all these things happening, right? And it's really, yeah, there's of course all sorts of optimization theory on like how to optimize things, but like there's all sorts of things that are actually coupled together, right?"
+  },
+  {
+   "start": 2340.342,
+   "end": 2346.424,
+   "speaker": "Daniel",
+   "text": "If I optimize this, then that gets faster, but creates a different, you know, a different problem."
+  },
+  {
+   "start": 2346.424,
+   "end": 2360.449,
+   "speaker": "Daniel",
+   "text": "So, like, what have you noticed after actually having, which I think a big piece of this to your point is like actually getting visibility into into what's happening, but then comes the next question of, well, now what, right?"
+  },
+  {
+   "start": 2360.449,
+   "end": 2368.64,
+   "speaker": "Daniel",
+   "text": "What are the best, and maybe it's a part of, like, we don't know the best practices around addressing some of these things yet, but."
+  },
+  {
+   "start": 2368.64,
+   "end": 2383.255,
+   "speaker": "Hamza",
+   "text": "Yeah, yeah, I mean, exactly, like, exactly how I imagine it as well. It's like playing a game of whack a mole and trying to sort things out. So when when you fix one thing, another thing breaks. I I think the first order of business, as I said, checkpoint everything. So that's the durability aspect."
+  },
+  {
+   "start": 2383.255,
+   "end": 2395.07,
+   "speaker": "Hamza",
+   "text": "Right? So, I mean, obviously there are latency concerns. You need to be efficient about it, but checkpoint everything so you can look back. And then I think it's almost humanly impossible to do all the experiments. So you've got to get agents doing that."
+  },
+  {
+   "start": 2395.07,
+   "end": 2409.424,
+   "speaker": "Hamza",
+   "text": "Right? So I think our goal really in the future is how can we close the loop from like once, because you sort of know the outcome, right? You want a cheaper, better, faster model agent at the end of the day. So we have the production executions, the traces."
+  },
+  {
+   "start": 2409.424,
+   "end": 2414.73,
+   "speaker": "Hamza",
+   "text": "And the first thing I ask people to do when they're using Gitaroo, I'm like, run it for a week."
+  },
+  {
+   "start": 2414.73,
+   "end": 2431.326,
+   "speaker": "Hamza",
+   "text": "And then after a week, just filter for the most expensive traces, which were successful, voted by your customers. Go through the checkpoints and see the bottlenecks, just like you said. And figure out the common failure modes and then, you know, go from there."
+  },
+  {
+   "start": 2431.326,
+   "end": 2445.88,
+   "speaker": "Hamza",
+   "text": "But obviously, my goal is not that humans do this. Our, you know, we we shipped an MCP CLI day one of Kiteru because we know that eventually that problem needs to be solved by other agents that sort of are embedded in that loop."
+  },
+  {
+   "start": 2445.88,
+   "end": 2454.965,
+   "speaker": "Hamza",
+   "text": "So my ultimate goal is you have every time you launch an agent, you have a companion, like a a companion, a nurse agent."
+  },
+  {
+   "start": 2454.965,
+   "end": 2458.325,
+   "speaker": "Daniel",
+   "text": "Trainer. Yeah, it's a loaded term, but."
+  },
+  {
+   "start": 2458.565,
+   "end": 2469.472,
+   "speaker": "Hamza",
+   "text": "Yeah, exactly. I mean, something like a trainer that's constantly looking at, okay, what is this guy doing wrong? And then running experiments in the back, replaying things, and constantly editing that thing."
+  },
+  {
+   "start": 2469.472,
+   "end": 2480.012,
+   "speaker": "Hamza",
+   "text": "I mean, we're very far I mean, to be clear, this is a this is a this is a dream because then, you know, your agent builders can start from a really state and get to a very efficient state very quickly."
+  },
+  {
+   "start": 2480.012,
+   "end": 2485.885,
+   "speaker": "Hamza",
+   "text": "But I think we need more tooling and infrastructure to make that possible because that is eventually the future."
+  },
+  {
+   "start": 2485.885,
+   "end": 2486.175,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 2486.175,
+   "end": 2503.357,
+   "speaker": "Daniel",
+   "text": "And and I guess that does get to, you know, a really good place for us to kind of start wrapping up the conversation, which is as you see the current state and you look to the future, maybe on both sides of this, like what's one area where you're really encouraged and you know, it excites you of"
+  },
+  {
+   "start": 2503.357,
+   "end": 2520.655,
+   "speaker": "Daniel",
+   "text": "like, hey, things are going in this direction and I'm really happy about that, and this is maybe what we could expect. And then maybe something, like you said, oh, if if we could solve this, if we could move this big rock, like, that would open up a lot of a lot of opportunities. Any any thoughts?"
+  },
+  {
+   "start": 2520.655,
+   "end": 2536.435,
+   "speaker": "Hamza",
+   "text": "So I'll I'll start with the the thing I'm, less optimistic about for now as an industry because and, you know, I'm you catch me at a very opportune time right after this. I'm gonna go to the AI e conference. Right? So I'm gonna be at the world's fair and walking around the expo."
+  },
+  {
+   "start": 2536.435,
+   "end": 2541.695,
+   "speaker": "Hamza",
+   "text": "It strikes me how many people have different takes on solving the same four or five problems."
+  },
+  {
+   "start": 2541.695,
+   "end": 2550.335,
+   "speaker": "Hamza",
+   "text": "So I think we're at this fever pitch of like we have, we're in MLOps in 2021 when Chip Huynh, like maybe we can drop that article in the, in the show notes."
+  },
+  {
+   "start": 2550.335,
+   "end": 2550.575,
+   "speaker": "Daniel",
+   "text": "It's a"
+  },
+  {
+   "start": 2550.575,
+   "end": 2566.012,
+   "speaker": "Hamza",
+   "text": "very good, it's, it's, it's a very good, yeah. Yeah. Like when we had an explosion of tools, when we had these MLOps problems and investor money came in and then, you know, it was just extremely confusing to figure out the modern MLOps stack or on top of the modern data stack."
+  },
+  {
+   "start": 2566.012,
+   "end": 2581.115,
+   "speaker": "Hamza",
+   "text": "And I think that this is why, I mean, we're sort of contributing to that noise, right, by being by taking opinions. But I feel like we are very early in deciding the canonical ways of separating things like the harness and the infrastructure and the deployment paradigms."
+  },
+  {
+   "start": 2581.26,
+   "end": 2593.704,
+   "speaker": "Hamza",
+   "text": "And I'm less encouraged by that, by the model providers taking such aggressive stances on how to deploy things how aggressively they make things hard for other vendors to be interoperable."
+  },
+  {
+   "start": 2593.704,
+   "end": 2611.31,
+   "speaker": "Hamza",
+   "text": "Although there are some good signs sometimes, but you know, it's just they're pushed into the harness, and when you're pushed into the harness, you want everything running on your infra, and I I think that this is this is this is a slight negative economical impact."
+  },
+  {
+   "start": 2611.31,
+   "end": 2620.577,
+   "speaker": "Hamza",
+   "text": "But on the other side, okay, here here are things where I'm where I'm very optimistic. We have amazing open efforts with open source models."
+  },
+  {
+   "start": 2620.577,
+   "end": 2640.433,
+   "speaker": "Hamza",
+   "text": "Take min like, mini max or or, like, take the Kini models or or or or or take something like GLM coming out of, like, China right now, but hopefully also The US and and Europe with Mistral that that have made it very economically viable to start, like, start ex like, the the enterprises have started"
+  },
+  {
+   "start": 2640.433,
+   "end": 2646.92,
+   "speaker": "Hamza",
+   "text": "to really take it seriously to replace that the the bigger model providers with their own systems."
+  },
+  {
+   "start": 2646.92,
+   "end": 2660.422,
+   "speaker": "Hamza",
+   "text": "And I think that's going to be eventually where when they start thinking, okay. We need to have system engineers that think of that problem and and start playing around with and fiddling with the other pieces like the harness and the durable runtime."
+  },
+  {
+   "start": 2660.422,
+   "end": 2670.63,
+   "speaker": "Hamza",
+   "text": "And I'm very encouraged by by the fact that we have now performing models that are just this is like two weeks old. Right? The GLM is as basically 95% of OPUS 4.8, which is just phenomenal."
+  },
+  {
+   "start": 2670.63,
+   "end": 2684.718,
+   "speaker": "Hamza",
+   "text": "Like, we we are we were at a trajectory that that was very far away. But in a world where you can have sort of the same performance with open models, then I think you see more investment in creating internal platforms that can deploy those agents."
+  },
+  {
+   "start": 2684.718,
+   "end": 2697.608,
+   "speaker": "Hamza",
+   "text": "Then open harnesses will be a huge thing in my opinion, because a thing like PIE or a thing like, OpenCode or something like that, or even specific harnesses for law or for science or something will probably explode in growth."
+  },
+  {
+   "start": 2697.608,
+   "end": 2714.719,
+   "speaker": "Hamza",
+   "text": "And suddenly you have this thing where people will start realizing that actually investing in internal infrastructure at the enterprise level is probably going to be the competitive differentiator in a world where the tokens regress down to the cost of electricity and the models become commoditized."
+  },
+  {
+   "start": 2714.719,
+   "end": 2720.195,
+   "speaker": "Hamza",
+   "text": "And and and this is I'm extremely, extremely encouraged by by the recent progresses around that."
+  },
+  {
+   "start": 2720.195,
+   "end": 2737.506,
+   "speaker": "Daniel",
+   "text": "Yeah. That's that's, I think, a great perspective, and I think it encourages people also that are listening to the show. Please check out these these open, projects around, open harnesses. A lot of them are even linked in, the ZenML website and and integrations that they have."
+  },
+  {
+   "start": 2737.506,
+   "end": 2744.005,
+   "speaker": "Daniel",
+   "text": "I encourage you to check out the ZenML website, site, you know, try some things in your own environment."
+  },
+  {
+   "start": 2744.005,
+   "end": 2756.75,
+   "speaker": "Daniel",
+   "text": "It's never been easier to spin up some of your own tools and infrastructure and try things, and would encourage that. You'll find some links in the show notes. Thank you so much for joining us, Hamza. It's been great."
+  },
+  {
+   "start": 2756.75,
+   "end": 2758.51,
+   "speaker": "Hamza",
+   "text": "Thank you for having me."
+  },
+  {
+   "start": 2763.23,
+   "end": 2778.538,
+   "speaker": "Narrator",
+   "text": "Alright. That's our show for this week. If you haven't checked out our website, head to practicalai.fm, and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2778.538,
+   "end": 2783.265,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner, Prediction Guard, for providing operational support for the show."
+  },
+  {
+   "start": 2783.8,
+   "end": 2793.16,
+   "speaker": "Narrator",
+   "text": "Check them out at predictionguard.com. Also, to Breakmaster Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

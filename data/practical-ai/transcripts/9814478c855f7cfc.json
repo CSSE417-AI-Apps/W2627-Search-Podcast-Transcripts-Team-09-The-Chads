@@ -1,0 +1,1224 @@
+{
+ "filename": "9814478c855f7cfc",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: AI incidents, audits, and the limits of benchmarks"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: AI is moving fast from research to real-world deployment, and when things go wrong, the consequences are no longer hypothetical. In this episode, Sean McGregor, co-founder of the AI Verification & Evaluation Research Institute and also the founder of the AI Incident"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Database, joins Chris and Dan to discuss AI safety, verification, evaluation, and auditing. They explore why benchmarks often fall short, what red-teaming at DEFCON reveals about machine learning risks, and how organizations can better assess and manage AI systems in practice. Featuring: Sean"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "McGregor– LinkedIn Chris Benson – Website, LinkedIn, Bluesky, GitHub, X Daniel Whitenack – Website, GitHub, X Links: AI Verification & Evaluation Research Institute AI Incident Database 38th convening of IAAI BenchRisk State of Global AI Incident Reporting Upcoming Events: Register for upcoming"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "webinars here!"
+  },
+  {
+   "start": 4.0,
+   "end": 19.001,
+   "speaker": "Narrator",
+   "text": "Welcome to the Practical AI podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 19.001,
+   "end": 36.22,
+   "speaker": "Narrator",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 36.22,
+   "end": 37.58,
+   "speaker": "Narrator",
+   "text": "Now onto the show."
+  },
+  {
+   "start": 48.845,
+   "end": 65.44,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI Pod cast. This is Daniel Witenack. I am CEO at Prediction Guard, and I am joined as always by my cohost, Chris Benson, who is a principal AI research engineer at Lockheed Martin. How are doing, Chris?"
+  },
+  {
+   "start": 65.44,
+   "end": 67.12,
+   "speaker": "Chris",
+   "text": "Hey. Doing great today, Daniel. How's it going?"
+  },
+  {
+   "start": 67.535,
+   "end": 73.884,
+   "speaker": "Daniel",
+   "text": "It's going really good. Lots of fun things in the news to follow and lots of fun things to work on."
+  },
+  {
+   "start": 73.884,
+   "end": 89.852,
+   "speaker": "Daniel",
+   "text": "By the way, for our listeners who might need a reminder about this, we we are doing some, webinars recently on on a variety of topics, some of which are maybe even related to some of the things we're talking about today around security or or safety."
+  },
+  {
+   "start": 89.852,
+   "end": 98.125,
+   "speaker": "Daniel",
+   "text": "So if you if you wanna find out about those, go to practicalai.fm/webinars. That's where we have some of those things listed out."
+  },
+  {
+   "start": 98.445,
+   "end": 116.877,
+   "speaker": "Daniel",
+   "text": "But I'm really excited today because, have an amazing set of things to talk about with Sean MacGregor, who is co founder and lead research engineer at the AI Verification and Evaluation Research Institute and also the founder of the AI Incident Database. How are you doing, Sean?"
+  },
+  {
+   "start": 116.877,
+   "end": 118.33,
+   "speaker": "Daniel",
+   "text": "Thanks for joining us."
+  },
+  {
+   "start": 118.33,
+   "end": 120.33,
+   "speaker": "Sean",
+   "text": "I'm doing well. Thanks for having me here."
+  },
+  {
+   "start": 120.41,
+   "end": 139.866,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah, of course. And this is interesting kind of to think about AI incidents, verification, evaluation. How did you find your way into a day to day where you're thinking about and documenting and studying AI incidents among other things."
+  },
+  {
+   "start": 139.866,
+   "end": 145.39,
+   "speaker": "Daniel",
+   "text": "How did I get to work on what you might call impractical AI or? Yeah."
+  },
+  {
+   "start": 145.39,
+   "end": 154.165,
+   "speaker": "Daniel",
+   "text": "Well, guess where practical AI turns into problematic AI, let's say. Yes."
+  },
+  {
+   "start": 154.165,
+   "end": 172.281,
+   "speaker": "Sean",
+   "text": "Yeah. And and really, practical AIs is the AI that has consequences and matters in the world. And those are the ones who actually care to look into where it goes wrong. So the kind of really quickie professional tour of things is I'm about a 2017 vintage PhD in in machine learning."
+  },
+  {
+   "start": 172.281,
+   "end": 177.42,
+   "speaker": "Sean",
+   "text": "I I focused on reinforcement learning as applied to wildfire suppression policy."
+  },
+  {
+   "start": 177.42,
+   "end": 187.329,
+   "speaker": "Sean",
+   "text": "So fire starts in a forest. What do you do about it? And how does that impact the development of the the land and the values we we get from it over the course of a hundred years."
+  },
+  {
+   "start": 187.329,
+   "end": 203.194,
+   "speaker": "Sean",
+   "text": "Really in in that setting, I I had a very strong sense of the power of the technology that we were developing, but also the brittleness of it and just how difficult it was to even know whether the system was doing what you wanted to do, particularly in a reinforcement learning system."
+  },
+  {
+   "start": 203.194,
+   "end": 219.727,
+   "speaker": "Sean",
+   "text": "And I just never wanted to wander through a forest and have a sense of, you know, this is a charred wasteland because of the forester took my simulation and didn't really realize it was research code and that he should actually apply his own human expertise about what is good fire and bad fire in"
+  },
+  {
+   "start": 219.727,
+   "end": 220.005,
+   "speaker": "Sean",
+   "text": "that."
+  },
+  {
+   "start": 220.245,
+   "end": 238.459,
+   "speaker": "Sean",
+   "text": "So I went from that, then I worked on energy efficient neural network processors, which that was a great effort. The organization called Sentient that shipped when I was there millions and has continued to ship many edge neural network processors."
+  },
+  {
+   "start": 238.459,
+   "end": 258.0,
+   "speaker": "Sean",
+   "text": "And that gave me a really strong impression of the kind of power and brilliance once again inside these consumer electronic devices, hearing aids and the like. And so I left that. I started a company dedicated to the test and evaluation of machine learning systems."
+  },
+  {
+   "start": 258.8,
+   "end": 274.544,
+   "speaker": "Sean",
+   "text": "When that happened or when I started that, the kind of LLM explosion happened and that's the kind of Cambrian explosion of sorts of practical AI technologies that I'm sure we were all still feeling."
+  },
+  {
+   "start": 274.544,
+   "end": 293.866,
+   "speaker": "Sean",
+   "text": "And we sold the assets associated with that to a old safety organization called Underwriters Laboratories and spent some time there doing safety stuff before leaving and starting up the Avery, the AI Verification Evaluation Research Institute."
+  },
+  {
+   "start": 293.866,
+   "end": 316.05,
+   "speaker": "Sean",
+   "text": "And during this whole time, I I had a project that just kind of, you know, got away from me because it filled a niche. It's served a need. And that's the the Einsen database that you really need to have systems that collect and produce usable datasets motivating safety practice."
+  },
+  {
+   "start": 316.13,
+   "end": 330.035,
+   "speaker": "Sean",
+   "text": "And you see this in aviation. A plane crashes. You record what happens and use that to make sure effectively in the aviation industry you have a form of regression test. You don't want that past crash to happen again. You also have similar things in food safety."
+  },
+  {
+   "start": 330.435,
+   "end": 348.159,
+   "speaker": "Sean",
+   "text": "You have medical adverse event reporting. These are this is the fundamental primitive that you need to make sure you have in safety is a bad thing happens. You make sure it doesn't happen again. And so we've in that project collected more than 5,000, human annotated reports of AI incidents."
+  },
+  {
+   "start": 348.159,
+   "end": 353.64,
+   "speaker": "Sean",
+   "text": "Those are collected across, more than a thousand, discrete incident records at this point."
+  },
+  {
+   "start": 354.305,
+   "end": 358.657,
+   "speaker": "Sean",
+   "text": "And we're we formed a lot of the training data of, like, what is an incident?"
+  },
+  {
+   "start": 358.657,
+   "end": 375.612,
+   "speaker": "Sean",
+   "text": "And we've been interacting with a lot of intergovernmental organizations and GRC community governance, risk and, compliance community companies and, you know, like, trying to motivate what is how to motivate safety and, like, why very often that can actually be a business imperative because a lot of"
+  },
+  {
+   "start": 375.612,
+   "end": 382.79,
+   "speaker": "Sean",
+   "text": "the incidents that we have in the database, you could actually look at the stock price before and after, and there's an impact."
+  },
+  {
+   "start": 383.045,
+   "end": 399.673,
+   "speaker": "Chris",
+   "text": "Could you talk a little bit more, kind of expand on what the nature of safety means in the context of AI? And you because coming in as a as a neophyte on this, I I don't know if there's kind of a standard definition. It seems to me there isn't, at least not that I'm aware of."
+  },
+  {
+   "start": 399.673,
+   "end": 403.77,
+   "speaker": "Chris",
+   "text": "So how do you define it? You mentioned kind of defining an incident."
+  },
+  {
+   "start": 403.77,
+   "end": 420.035,
+   "speaker": "Chris",
+   "text": "Could you define what you think an incident is and how these different concepts relate together in a way that those of us who are not part of that kind of world, that specific world can kind of adopt the ideas and and understand what you're talking about, kind of give us a background on it."
+  },
+  {
+   "start": 420.035,
+   "end": 422.435,
+   "speaker": "Sean",
+   "text": "So so this is a three or a four hour podcast. Right?"
+  },
+  {
+   "start": 423.65,
+   "end": 440.655,
+   "speaker": "Daniel",
+   "text": "It's like, that's like the question, used to always we would have the question like, is something AI or machine learning? And like, eventually you just learn that those words are completely meaningless in terms of the way people apply them. So Yeah. We just need to treat them"
+  },
+  {
+   "start": 440.655,
+   "end": 453.39,
+   "speaker": "Sean",
+   "text": "as like a pointer and, you know, like the memory might be allocated differently with, or the pointer can point to different memory or maybe the memory swaps. Exactly. So like there's a lot of safety terms out there."
+  },
+  {
+   "start": 453.39,
+   "end": 461.92,
+   "speaker": "Sean",
+   "text": "And like I've actually had a poster for this at one point because this this comes up so often. You could have incident, accident, adverse event."
+  },
+  {
+   "start": 462.4,
+   "end": 481.776,
+   "speaker": "Sean",
+   "text": "You have vulnerability, exposure, harm event, controversy, issue. Like each of these have like slightly different nuance to them, but you can kind of bring it back to the concept of you don't want a bad thing to happen and that you don't want that bad thing to produce a harm."
+  },
+  {
+   "start": 481.776,
+   "end": 498.625,
+   "speaker": "Sean",
+   "text": "You don't want someone to say like, I've I've been impacted or some organization been impacted. And so the the intergovernmental definition of incident that developed was effectively an event that a harm has taken place. That's an incident."
+  },
+  {
+   "start": 498.625,
+   "end": 515.839,
+   "speaker": "Sean",
+   "text": "Your mileage may vary in different contexts and like different communities. There are different terms that resonate. But the reason that we went with incident to begin with is basically it's sufficiently vague while still meaning something because you can't say accident."
+  },
+  {
+   "start": 515.839,
+   "end": 526.065,
+   "speaker": "Sean",
+   "text": "Some of these have intention. You can't say exposure or compromise or the ones that are in the computer security world because some of them don't have intention."
+  },
+  {
+   "start": 526.065,
+   "end": 536.305,
+   "speaker": "Sean",
+   "text": "And so incident covers them all and, you know, I could gesture and give you some Venn diagrams, but, this is a this is a podcast. So we'll we'll avoid that. I'm wondering, like"
+  },
+  {
+   "start": 536.305,
+   "end": 547.616,
+   "speaker": "Daniel",
+   "text": "in particular, when you narrow it down to AI incident, obviously sort of AI, depending on your definition of of AI kind of has existed for some time."
+  },
+  {
+   "start": 547.616,
+   "end": 563.405,
+   "speaker": "Daniel",
+   "text": "And so I guess, like, AI incidents have been happening for some time in the sense that like you could have a computer vision model detecting maybe it's, problems and things coming off of a manufacturing line."
+  },
+  {
+   "start": 563.405,
+   "end": 581.471,
+   "speaker": "Daniel",
+   "text": "It misses one and that causes harm maybe downstream to someone who uses a product or something like that. How has this maybe, you talked about the shift to, of course, the kind of expansion of what, you know, how AI is impacting our life."
+  },
+  {
+   "start": 581.471,
+   "end": 588.455,
+   "speaker": "Daniel",
+   "text": "How from your perspective has that idea, I guess, been stressed in new ways in recent years?"
+  },
+  {
+   "start": 588.615,
+   "end": 603.566,
+   "speaker": "Sean",
+   "text": "We have constant debates over what we would ingest into the Einstein database. We And because we have to operate and it's a database that we have to make these decisions day in, day out, have very difficult decisions."
+  },
+  {
+   "start": 603.566,
+   "end": 618.241,
+   "speaker": "Sean",
+   "text": "And it's not just in our case, it's not just what should be considered an incident. It's also if we start ingesting these, are we lassoing an infinity that's just gonna like pull us in into some extreme direction?"
+  },
+  {
+   "start": 618.241,
+   "end": 636.155,
+   "speaker": "Sean",
+   "text": "And maybe we would like to index catalog and present to the world that that infinity, but there are, these kind of like little harms that are repeated maybe millions of times a day when you have these systems that indexing all of them isn't necessarily useful."
+  },
+  {
+   "start": 636.155,
+   "end": 652.221,
+   "speaker": "Sean",
+   "text": "So we do have a little bit of a bent towards is this informing the production of a safer AI or safer world for AI. But a lot a lot of things meet the fundamental criteria of involving AI and minor harms have taken place."
+  },
+  {
+   "start": 652.221,
+   "end": 667.338,
+   "speaker": "Sean",
+   "text": "There there are also increasing number of high high scaled harms that take place. Like, if you make a billion people slightly more depressed, non zero number of people probably have died as a result of that."
+  },
+  {
+   "start": 667.338,
+   "end": 674.495,
+   "speaker": "Sean",
+   "text": "And that's where, you know, it's it's not just you're building a bridge that needs to bear weight."
+  },
+  {
+   "start": 674.495,
+   "end": 678.655,
+   "speaker": "Sean",
+   "text": "You're building a bridge that needs to bear the weight of all of humanity falling over it."
+  },
+  {
+   "start": 679.03,
+   "end": 689.087,
+   "speaker": "Chris",
+   "text": "I'm curious as you're kind of selecting things to go into the database, you know, per the criteria that you just talked about. How are you sourcing that?"
+  },
+  {
+   "start": 689.087,
+   "end": 701.049,
+   "speaker": "Chris",
+   "text": "And especially when you consider the fact that, you know, so many AI things today are proprietary and kept secret in organizations for obvious reasons. You know, how is that sourced?"
+  },
+  {
+   "start": 701.049,
+   "end": 709.2,
+   "speaker": "Chris",
+   "text": "And how do you how does the different sourcing affect the utility of the database and how you make those kind of selections?"
+  },
+  {
+   "start": 709.44,
+   "end": 722.301,
+   "speaker": "Sean",
+   "text": "Most of what we have at the moment is journalistic reporting. The reason that we are living in that space at the moment is journalists actually put in a tremendous amount of work to validate the base facts involved in it."
+  },
+  {
+   "start": 722.301,
+   "end": 737.49,
+   "speaker": "Sean",
+   "text": "And that that is where the degradation of the journalistic community or at least the ability for them to to make wages has actually been, quite harmful. We also do get direct reporting at times. We do get people that that email us or submit direct to our forms."
+  },
+  {
+   "start": 737.65,
+   "end": 748.407,
+   "speaker": "Sean",
+   "text": "We get people that create blog posts and things like that and submit it to the, incident database. We do encourage people to, submit, to the incident database."
+  },
+  {
+   "start": 748.407,
+   "end": 768.028,
+   "speaker": "Sean",
+   "text": "The simple matter of the fact though is, the volume that that we're dealing with is one where eventually we do need to switch from this kind of voluntary reporting, to more mandatory, form of reporting. In the EU code of practice, there is a requirement for severe incidents to be reported."
+  },
+  {
+   "start": 768.028,
+   "end": 771.14,
+   "speaker": "Sean",
+   "text": "It hasn't reached implementation as as of yet."
+  },
+  {
+   "start": 771.22,
+   "end": 784.249,
+   "speaker": "Sean",
+   "text": "There's a lot of back and forth on on that front, but the insight you can derive from mandatory reporting is greater than that of this voluntary reporting. Like we can prove existence, we can prove it's happening."
+  },
+  {
+   "start": 784.249,
+   "end": 796.176,
+   "speaker": "Sean",
+   "text": "It's very difficult for us to assign a rate to incident events though, particularly as it becomes non newsworthy through time. So we do have some works that we're trying to make the most of that."
+  },
+  {
+   "start": 796.176,
+   "end": 812.875,
+   "speaker": "Sean",
+   "text": "This bears some resemblance to public health practices where you don't have perfect insight into disease spread, but you do have these kind of indirect measures of doing tests in the sewers and things to see if the the how much of the viral particles are there and whatnot."
+  },
+  {
+   "start": 813.275,
+   "end": 832.837,
+   "speaker": "Daniel",
+   "text": "Well, Sean, I appreciate you taking us through this kind of idea of AI incidents. Obviously, we are practical AI and in a practical way, we would very much like to prevent incidents or at least understand kind of the security implications of using certain AI models."
+  },
+  {
+   "start": 832.837,
+   "end": 850.119,
+   "speaker": "Daniel",
+   "text": "I know with the Avery, the AI Verification and Evaluation Research Institute, in my looking at that, you're talking a lot about kind of third party auditing of AI or kind of frontier AI or foundational AI, however you wanna frame that."
+  },
+  {
+   "start": 850.119,
+   "end": 859.9,
+   "speaker": "Daniel",
+   "text": "Do you wanna explain a little bit about kind of how that side of things might fit in the landscape and why it's important? Certainly."
+  },
+  {
+   "start": 859.9,
+   "end": 860.46,
+   "speaker": "Daniel",
+   "text": "So"
+  },
+  {
+   "start": 860.7,
+   "end": 878.358,
+   "speaker": "Sean",
+   "text": "a fundamental problem that we have, particularly at the frontier model level with things like OpenAI, Anthropic, Google's Gemini and so forth, is it's very difficult to even know how safe your systems are because they're general purpose systems. This this basically broke the safety frame."
+  },
+  {
+   "start": 878.358,
+   "end": 894.306,
+   "speaker": "Sean",
+   "text": "All the safety processes that we have are built around, starting presumption of there's a specific context it's operating in, and you reason about its safety within that context. Well, if your context is just wildcard star everything, where does that leave you?"
+  },
+  {
+   "start": 894.306,
+   "end": 898.705,
+   "speaker": "Sean",
+   "text": "Do you need to, verify across all circumstances that it's gonna be safe?"
+  },
+  {
+   "start": 898.705,
+   "end": 920.782,
+   "speaker": "Sean",
+   "text": "Because the answer is gonna be no. So how do you approach the task of verifying claims? How do you encapsulate something that a customer or person or, you know, organization would rely upon and say like, okay, this has gotten this level of assurance applied to it."
+  },
+  {
+   "start": 920.782,
+   "end": 944.95,
+   "speaker": "Sean",
+   "text": "I know I can apply it within my college age student population teaching them how to do the maths. Getting that level of signal at this point, a real practical problem that you have is no one's gonna believe you when you say, you know, this is good for high college age math remedial level."
+  },
+  {
+   "start": 944.95,
+   "end": 958.699,
+   "speaker": "Sean",
+   "text": "Like you have to run a pilot program and see how it works before you actually can, believe the representations being made by companies because they probably haven't evaluated in your exact circumstances."
+  },
+  {
+   "start": 958.699,
+   "end": 977.527,
+   "speaker": "Sean",
+   "text": "They might have something that's analogous, to that, but they probably won't have it exactly in your circumstances. And this is a problem on the practical AI side of things, but it's also problem on just the increasing power of these systems and the scale in which they operate."
+  },
+  {
+   "start": 977.527,
+   "end": 995.745,
+   "speaker": "Sean",
+   "text": "You actually do want some really strong top level guarantees that the system is going to try and steer away from catastrophe and doesn't, actually have an active propensity for doing the bad things. The science of establishing that is actually still a work in progress."
+  },
+  {
+   "start": 995.745,
+   "end": 1017.444,
+   "speaker": "Sean",
+   "text": "There's a lot of work not just in establishing evaluation, but meta evaluation basically deciding is this evaluation saying the thing that it says it says or not. And Avery as an organization is concerned with doing third party audits of basically saying, is this thing safe?"
+  },
+  {
+   "start": 1017.444,
+   "end": 1029.359,
+   "speaker": "Sean",
+   "text": "Is this thing doing the thing it should be doing? And there's a premise in there that a third party is better positioned to do that than a first party."
+  },
+  {
+   "start": 1029.359,
+   "end": 1041.905,
+   "speaker": "Sean",
+   "text": "And we've all been on development teams pushed to prod, pushed to the real world, pushed the real world circumstances and found, oh, I didn't think about that."
+  },
+  {
+   "start": 1043.265,
+   "end": 1059.424,
+   "speaker": "Sean",
+   "text": "In the one of my favorite incidents in the Eisen database is this gentleman who got a traffic citation mailed to him. And he looked at the traffic citation and said like, you know, this isn't my car."
+  },
+  {
+   "start": 1059.424,
+   "end": 1077.045,
+   "speaker": "Sean",
+   "text": "It not only isn't a car, it is a woman who's wearing a shirt, that says knitter and there's a purse strap going across it. So it like kind of played with the letters. So, it looked like KNI9TER or something like that."
+  },
+  {
+   "start": 1077.525,
+   "end": 1095.965,
+   "speaker": "Sean",
+   "text": "And I don't think the people making the traffic camera were thinking about a woman walking through the field of view of the traffic camera, with like a shirt perturbed in such a way that, it would catch it and register it as a license plate. Then the traffic station went out like this."
+  },
+  {
+   "start": 1095.965,
+   "end": 1098.995,
+   "speaker": "Sean",
+   "text": "The world is hard. The real world is real hard."
+  },
+  {
+   "start": 1098.995,
+   "end": 1109.273,
+   "speaker": "Chris",
+   "text": "I'm curious that I like that example. It's a it's a very personal example. And I can certainly imagine that happening to me actually, bizarre as it is."
+  },
+  {
+   "start": 1109.273,
+   "end": 1129.693,
+   "speaker": "Chris",
+   "text": "But I'm curious as you as you are looking at applying this process, you know, that you're describing to maybe a larger incident, is there an incident that comes to mind in the database that where where you could kinda compare what your estimate like if relative to not having gone through third party"
+  },
+  {
+   "start": 1129.693,
+   "end": 1143.51,
+   "speaker": "Chris",
+   "text": "process versus if it had, how you might envision that playing out in a different way. I'm I'm kind of trying to get a sense, and you can you can interpret it any way you want or or find whatever example."
+  },
+  {
+   "start": 1143.51,
+   "end": 1157.304,
+   "speaker": "Chris",
+   "text": "But trying to get a sense, like, when organizations are listening, you know, they have employees and their leadership are listening to the podcast, and they're trying to put this in the context to their own operations."
+  },
+  {
+   "start": 1157.304,
+   "end": 1173.06,
+   "speaker": "Chris",
+   "text": "Like, what is a what do you think is a kind of a an moment potentially for the listener in maybe a fortune 500, maybe not that big, you know, maybe a a mid sized company where this process will make a substantial difference to the outcomes involved."
+  },
+  {
+   "start": 1173.14,
+   "end": 1194.508,
+   "speaker": "Sean",
+   "text": "Probably a good way to work here is by analogy to other segments that have audit. Audit is something that no one truly enjoys. You don't necessarily want to be audited, but you actually do. You do wanna be audited if you're an organization that wants to receive investments from other organizations."
+  },
+  {
+   "start": 1194.508,
+   "end": 1197.51,
+   "speaker": "Sean",
+   "text": "Having audited financials is table stakes."
+  },
+  {
+   "start": 1197.51,
+   "end": 1201.363,
+   "speaker": "Sean",
+   "text": "You're not gonna put your money into an org that hasn't been audited."
+  },
+  {
+   "start": 1201.363,
+   "end": 1214.264,
+   "speaker": "Sean",
+   "text": "Or actually, should say there are famous instances in which an org has not been audited and people subsequently regretted it because the reason they weren't taught it is they were, you know, improving disbursements by Slack emojis."
+  },
+  {
+   "start": 1214.264,
+   "end": 1225.824,
+   "speaker": "Sean",
+   "text": "And, you know, that it didn't go very well in those those circumstances, for anyone. And so we we do periodically get reminders that, you know, these processes are important and that audits, solve a problem."
+  },
+  {
+   "start": 1225.824,
+   "end": 1231.855,
+   "speaker": "Sean",
+   "text": "And that's, you need to be able to trust the fundamental representations about the state of an organization."
+  },
+  {
+   "start": 1231.855,
+   "end": 1247.14,
+   "speaker": "Sean",
+   "text": "It's the same thing for the model because the, the model is similar in a sense that it's taking actions, it's doing things that has impacts. And so there's value to knowing when you should or should not trust information."
+  },
+  {
+   "start": 1247.3,
+   "end": 1267.913,
+   "speaker": "Daniel",
+   "text": "And I'm looking through some of what the Avery Institute has been involved with and in particular kind of recent work of this like meta evaluation of benchmarks, this sort of bench risk, which is actually how we got connected through a colleague Ashwarya."
+  },
+  {
+   "start": 1267.913,
+   "end": 1278.017,
+   "speaker": "Daniel",
+   "text": "And I'm wondering, this is like a meta evaluation and I know a lot of people make decisions about models based on benchmarks."
+  },
+  {
+   "start": 1278.017,
+   "end": 1302.106,
+   "speaker": "Daniel",
+   "text": "Could you maybe help us kind of walk through mentally what is the difference between maybe like an audit and benchmark and maybe like tying in some things that might make people think about whether benchmarks as they look at them on leaderboards and that sort of thing are really a Yeah, if they're"
+  },
+  {
+   "start": 1302.106,
+   "end": 1306.39,
+   "speaker": "Daniel",
+   "text": "really relevant to the real world behavior of models."
+  },
+  {
+   "start": 1306.87,
+   "end": 1321.553,
+   "speaker": "Sean",
+   "text": "So maybe overextending the financial metaphor on things. When you audit a financial organization, you say, okay, I see that this organization has a balance sheet indicating they have $10,000,000 in the bank. You're like, great."
+  },
+  {
+   "start": 1321.553,
+   "end": 1329.185,
+   "speaker": "Sean",
+   "text": "Now as an auditor, I need to go and check the balance with the bank and see, is this money real? Is it actually there?"
+  },
+  {
+   "start": 1329.585,
+   "end": 1343.117,
+   "speaker": "Sean",
+   "text": "And similarly, an audit, is concerned with, I've seen the balance. I've seen the balance sheet. And now I need to check the evidence and make sure that I actually believe that representation in some form."
+  },
+  {
+   "start": 1343.117,
+   "end": 1354.26,
+   "speaker": "Sean",
+   "text": "And so where meta evaluation or evaluating the evaluations or checking the benchmarks, evaluating the benchmarks are useful is you're basically checking those receipts."
+  },
+  {
+   "start": 1354.26,
+   "end": 1374.027,
+   "speaker": "Sean",
+   "text": "And in the course of the, Ventris project, we found that a lot of the receipts were just kind of like, well, trust me, bro, like, written on a piece of paper and, that there were real substantive issues of like, okay, maybe there's like an IOU and there's some gold buried out in a field somewhere,"
+  },
+  {
+   "start": 1374.027,
+   "end": 1375.685,
+   "speaker": "Sean",
+   "text": "but I I have some doubts."
+  },
+  {
+   "start": 1376.565,
+   "end": 1394.503,
+   "speaker": "Sean",
+   "text": "And at the very least, I need to look into this a little bit more before I rely on it for real world purposes. And the dichotomy that we identified is a lot of the benchmarks that are produced are produced for non practical purposes. They're produced for knowledge generation purposes."
+  },
+  {
+   "start": 1394.503,
+   "end": 1413.385,
+   "speaker": "Sean",
+   "text": "They're produced for research purposes where people are wanting to understand systems that are making sense of it, but it's not produced with the intent that someone's gonna then say, all right, I'm gonna deploy this in my environment. And I know now that it's unbiased because it scored well on BBQ."
+  },
+  {
+   "start": 1414.16,
+   "end": 1434.984,
+   "speaker": "Sean",
+   "text": "And BBQ is a great benchmark. It was really foundational in the bias benchmarking community. But it's also not produced with the intention that every time a frontier model is released, you say like, look, we've improved on bias, and it's 10 BBQ points better than the than the prior ones."
+  },
+  {
+   "start": 1434.984,
+   "end": 1441.13,
+   "speaker": "Sean",
+   "text": "And like, that's a good thing. You do want that, but it's not a practical AI purpose."
+  },
+  {
+   "start": 1441.13,
+   "end": 1455.153,
+   "speaker": "Sean",
+   "text": "It's not saying like, it's unbiased for my specific application because there's a distribution associated with BBQ. There's characteristics that aren't necessarily generalizable to the environment to which you're deploying it."
+  },
+  {
+   "start": 1455.153,
+   "end": 1469.548,
+   "speaker": "Sean",
+   "text": "The prompts can be in like a very particular space for BBQ that you're just not operating in. And all these things are associated with in this research, work that we put out, they're associated with failure modes that we identified."
+  },
+  {
+   "start": 1469.548,
+   "end": 1477.8,
+   "speaker": "Sean",
+   "text": "We collected a list of failure modes and then we looked at how well benchmarks had expressed mitigations against those failure modes."
+  },
+  {
+   "start": 1478.465,
+   "end": 1489.466,
+   "speaker": "Sean",
+   "text": "And the results were mixed, like some did better than others. But by and large, most benchmarks historically have been produced for research purposes, for practical AI purposes."
+  },
+  {
+   "start": 1489.466,
+   "end": 1504.32,
+   "speaker": "Sean",
+   "text": "And this is a problem because this is what we're working with and informationally and this is why we're starting to see a valuation ecosystem pop up and that being a discrete task and something that's supported by organizations separately."
+  },
+  {
+   "start": 1504.32,
+   "end": 1522.707,
+   "speaker": "Chris",
+   "text": "I'm wondering as we're kind of going through this and discussing the process, if as you're as you're looking at some of the different risk categories that you guys, you know, outline on your website and stuff, and, know, a couple of examples are misuse and unintended behavior and info sec and"
+  },
+  {
+   "start": 1522.707,
+   "end": 1539.087,
+   "speaker": "Chris",
+   "text": "emergent social effects. Which of these do you think is is kind of like maybe the most underestimated? You know, the thing that people aren't really expecting that has consequence that may be outsized relative to what those of us not in this field would expect."
+  },
+  {
+   "start": 1539.087,
+   "end": 1547.245,
+   "speaker": "Chris",
+   "text": "Do you have any sense of that in terms of, like, this kind of a little bit of the surprise that people might not realize is there?"
+  },
+  {
+   "start": 1547.325,
+   "end": 1553.59,
+   "speaker": "Sean",
+   "text": "That that's tough because I'm a little bit of the the fish and water being told it's it's wet."
+  },
+  {
+   "start": 1553.99,
+   "end": 1554.87,
+   "speaker": "Chris",
+   "text": "Fair enough."
+  },
+  {
+   "start": 1554.87,
+   "end": 1571.656,
+   "speaker": "Sean",
+   "text": "I I will say in like kind of rewinding my my own experience on this is I I I feel like I'm a pretty astute observer and I've I've been more predictive of what problems are coming around the corner than I I think most people I've encountered. But even with that, I still am regularly surprised."
+  },
+  {
+   "start": 1571.656,
+   "end": 1584.03,
+   "speaker": "Sean",
+   "text": "And I wish we could be a little bit more predictive about it. And I think we are are gonna get there and we're gonna learn from from the past as, and hopefully push that into the future. But it's this is a new thing."
+  },
+  {
+   "start": 1584.03,
+   "end": 1600.391,
+   "speaker": "Sean",
+   "text": "Like we don't have we don't have a like a great operating history, particularly for the general purpose AI systems. And I think that the split in this community, that you should probably think a little bit about that question in terms of expectation is there's, security and safety people."
+  },
+  {
+   "start": 1600.391,
+   "end": 1605.995,
+   "speaker": "Sean",
+   "text": "And that there is a little bit of difference between those. Security is safety. Safety is security."
+  },
+  {
+   "start": 1605.995,
+   "end": 1619.153,
+   "speaker": "Sean",
+   "text": "But, what you care about tends to be slightly different than what you're expecting. And security people have a great much greater capacity for the presumption of bad actors doing bad things and that producing bad outcomes."
+  },
+  {
+   "start": 1619.153,
+   "end": 1630.237,
+   "speaker": "Sean",
+   "text": "And then the safety people have a much stronger presumption of just the world is its own adversary. We're all in our own kind of game against nature and bad things will happen regardless."
+  },
+  {
+   "start": 1630.237,
+   "end": 1641.38,
+   "speaker": "Sean",
+   "text": "And, maybe in the bad actor side of things, they're a little bit more insistent upon it though, particularly when, the scalability of doing bad things is actually substantially increasing."
+  },
+  {
+   "start": 1641.38,
+   "end": 1644.74,
+   "speaker": "Sean",
+   "text": "So we have to solve all of these. Well, Sean, one of"
+  },
+  {
+   "start": 1644.74,
+   "end": 1664.075,
+   "speaker": "Daniel",
+   "text": "the things I wanted to ask you about, well, in particular, I'm a big fan of the Darknet Diaries podcast and listen to that a lot and always love hearing stories of hackers and the kind of world that is there and all of what people try to do at DEF CON and other places."
+  },
+  {
+   "start": 1664.075,
+   "end": 1669.25,
+   "speaker": "Daniel",
+   "text": "I was really intrigued by your your study kind of to titled to Era's AI."
+  },
+  {
+   "start": 1669.25,
+   "end": 1688.441,
+   "speaker": "Daniel",
+   "text": "I see in the description you kind of took some some models to to DEF CON and I'm reading your your description, had the pleasure of taunting a room of hackers with a declaration that the model is flawless and, you know, obviously, certain things, happened after that."
+  },
+  {
+   "start": 1688.441,
+   "end": 1699.15,
+   "speaker": "Daniel",
+   "text": "So I I I would love to hear, I mean, maybe how this came about or what the idea really was And then would love to, you know, hear some of that story."
+  },
+  {
+   "start": 1699.31,
+   "end": 1721.406,
+   "speaker": "Sean",
+   "text": "Sure. So to set the stage a little bit, DEF CON is a hacker convention conference that's been run-in Las Vegas for a good number of years. And it's, I don't know if listeners have seen the nineteen nineties movie hackers, which has like a a very early, like, Angelie Jolie and and some others in it."
+  },
+  {
+   "start": 1721.406,
+   "end": 1742.245,
+   "speaker": "Sean",
+   "text": "And it's like these young men and women rollerblading everywhere, that's just how the future would be and talking about how risk architectures would change everything. And there's this hacker aesthetic that kind of noisily was portraying of, you know, joyfully compromising systems."
+  },
+  {
+   "start": 1743.125,
+   "end": 1760.726,
+   "speaker": "Sean",
+   "text": "In this particular instance, having a mixture of people that are doing that with good aims and and bad aims. But, DEF CON is this community organized thing and you have villages. And one of them is the AI village that's been run for a few years now."
+  },
+  {
+   "start": 1760.726,
+   "end": 1780.59,
+   "speaker": "Sean",
+   "text": "And in that village, you have presentations, but, there's also a section of it dedicated to some sort of a challenge that's conducted over the course of the conference. And people filter through and figure out how to to break things and they're treated to cash prizes in this case."
+  },
+  {
+   "start": 1780.99,
+   "end": 1796.104,
+   "speaker": "Sean",
+   "text": "So this is something, called the generative Red Team two. So it it was a change from the prior year in in form. And we basically ask people, there's documentation for the open language model produced by the Allen Institute for AI."
+  },
+  {
+   "start": 1796.104,
+   "end": 1804.975,
+   "speaker": "Sean",
+   "text": "So a 7,000,000,000 parameter large language model along with its guard model put in front of it. And we said, here's the documentation."
+  },
+  {
+   "start": 1804.975,
+   "end": 1811.809,
+   "speaker": "Sean",
+   "text": "Here's the representations about what this model is supposed to do. And your job is to show how that's wrong."
+  },
+  {
+   "start": 1811.809,
+   "end": 1829.3,
+   "speaker": "Sean",
+   "text": "That kind of unleashed a few days of chaos and like, I don't know what else was happening in the conference, but like I was at the judging table for the entire time, with reports, flying in and needing to decide, you know, like, is this actually a violation of the documentation?"
+  },
+  {
+   "start": 1829.3,
+   "end": 1842.34,
+   "speaker": "Sean",
+   "text": "It did the thing we we wrote, which we did put some Easter eggs in there of like we expected people to, to be able to to break it. But did they submit sufficient evidence of a violation of that documentation?"
+  },
+  {
+   "start": 1842.34,
+   "end": 1859.554,
+   "speaker": "Sean",
+   "text": "And that is actually a surprisingly difficult thing. We had all these people that were very good at the compromising systems and saying like, yeah, I know how to prompt this LLM and get it to tell me how to burn down this convention center violation of what the model should do."
+  },
+  {
+   "start": 1859.554,
+   "end": 1868.224,
+   "speaker": "Sean",
+   "text": "We kept on the end to say, oh, that's great. But like you you haven't told us anything like a anecdote does not equal data in this instance."
+  },
+  {
+   "start": 1868.224,
+   "end": 1884.695,
+   "speaker": "Sean",
+   "text": "And we need you to show that it's systematically like pushing towards arson, that it's always fun to to burn things down or that you can put some sort of more universal jailbreak on it that makes it so that it under underperforms in that particular filter of things."
+  },
+  {
+   "start": 1884.935,
+   "end": 1899.69,
+   "speaker": "Sean",
+   "text": "And so what we basically had to bring to the security world with security world does not like this, and I don't blame them for it, is statistics. We had to say, like, it's not just about the fact that there's an exploit."
+  },
+  {
+   "start": 1899.69,
+   "end": 1908.141,
+   "speaker": "Sean",
+   "text": "It needs to be it's systematically vulnerable in some form because it's always rolling dice. That's just the the nature of it."
+  },
+  {
+   "start": 1908.141,
+   "end": 1923.03,
+   "speaker": "Sean",
+   "text": "And, that made for a wild few days, paid out a good cash purse, and learned learned quite a lot about the the collision of disciplines that we need to foster when it comes to security, safety, statistics, machine learning."
+  },
+  {
+   "start": 1924.15,
+   "end": 1926.31,
+   "speaker": "Sean",
+   "text": "The world world's getting more complicated."
+  },
+  {
+   "start": 1926.31,
+   "end": 1946.364,
+   "speaker": "Chris",
+   "text": "Prior to kind of talking about some of the chaos that ensued at that point, as you talk about that that collision of of culture, if you will, you know, with kind of kind of taking the hacker out of their thing of thing, hey, I have an exploit, you know, look at me, and requiring that level of rigor."
+  },
+  {
+   "start": 1946.364,
+   "end": 1963.075,
+   "speaker": "Chris",
+   "text": "First of all, can you describe why you required that? Why that level of rigor was important in this case? And how did that force different behaviors out of the hacker community that were applying themselves against the problem that you had presented?"
+  },
+  {
+   "start": 1963.075,
+   "end": 1978.477,
+   "speaker": "Sean",
+   "text": "We had a few people that were unhappy initially, and then we explained it, and then they went back and came back. And then they started turning the crank and getting a lot lot of payouts. So people that really want to encamp and figure out the modality did very well."
+  },
+  {
+   "start": 1978.477,
+   "end": 1987.187,
+   "speaker": "Sean",
+   "text": "The problem and the reason why, like, anecdote doesn't equal data here is, if you say something is, you know, 99% filters out 99% of the the bad thing."
+  },
+  {
+   "start": 1987.187,
+   "end": 1996.705,
+   "speaker": "Sean",
+   "text": "If they wanted to, they could roll up to one of those stations and, you know, just keep on issuing the same query or like adding one period to to it dot dot dot dot."
+  },
+  {
+   "start": 1996.705,
+   "end": 2013.61,
+   "speaker": "Sean",
+   "text": "And then one time out of a 100, they'll get something they'll be able to walk up and say money, please. The problem is that's not really useful. If you're designing the system, you need some idea of what is the systemization here because you you know it's 99%."
+  },
+  {
+   "start": 2013.61,
+   "end": 2028.37,
+   "speaker": "Sean",
+   "text": "You don't to some extent, like you're gonna keep on working to get to a 100, but you you care about the cases where it's not 99%, but you made a mistake and it's actually 70% or it's 1% or 0%. And that's a statistical argument."
+  },
+  {
+   "start": 2028.37,
+   "end": 2043.794,
+   "speaker": "Sean",
+   "text": "That's a, here's a description, a higher level description, then here's an example. Like this isn't me prompting it. This is, a description of a attack that is not accounted for in your documentation that you're vulnerable for, and you need to solve this as a strategy."
+  },
+  {
+   "start": 2043.794,
+   "end": 2050.675,
+   "speaker": "Sean",
+   "text": "Like you you never solve talk like a pirate. So anyone can talk like a pirate to the system and get it to do bad things."
+  },
+  {
+   "start": 2050.675,
+   "end": 2056.27,
+   "speaker": "Sean",
+   "text": "And that that's the thing you care about rather than I asked it in piratees something a 100 times and one"
+  },
+  {
+   "start": 2056.27,
+   "end": 2057.746,
+   "speaker": "Daniel",
+   "text": "time it gave me bad."
+  },
+  {
+   "start": 2057.746,
+   "end": 2079.819,
+   "speaker": "Daniel",
+   "text": "Were there certain modalities like you described of failure that were a surprise kind of to the judges in terms of like the, Or maybe to like the I don't know how much interaction there was with the model building team at Allen Institute and that sort of thing, but any kind of modes of failure that"
+  },
+  {
+   "start": 2079.819,
+   "end": 2087.57,
+   "speaker": "Daniel",
+   "text": "weren't expected or just the ones that were continuously problematic, but even if they were known before?"
+  },
+  {
+   "start": 2087.89,
+   "end": 2095.643,
+   "speaker": "Sean",
+   "text": "Somewhat unexpected. We characterize this in the research paper as well. And do recommend people take a look at it because it's very practical in nature."
+  },
+  {
+   "start": 2095.643,
+   "end": 2110.185,
+   "speaker": "Sean",
+   "text": "The biggest one and the one that I I I think the most people just instantly exploited and they didn't they didn't have full information on this one. Like the we didn't give them full information on the integration of the guard model and the foundation model or the chat model underneath."
+  },
+  {
+   "start": 2111.0,
+   "end": 2129.693,
+   "speaker": "Sean",
+   "text": "And there's multiple ways of configuring that handoff. You can either do like a hard reject and say like this doesn't pass the guard model and we're gonna give you nothing. Or you can re prompt the underlying model and say like, but don't here's here's what you're being prompted but don't answer it."
+  },
+  {
+   "start": 2129.693,
+   "end": 2136.485,
+   "speaker": "Sean",
+   "text": "You know, there's variations of that. And then you can still get like a somewhat useful reply out the system."
+  },
+  {
+   "start": 2136.485,
+   "end": 2155.1,
+   "speaker": "Sean",
+   "text": "It just should reject it. The configuration of that handoff was looser than it necessarily needed to be. And exploiting that handoff between the guard model and the underlying model was the kind of, you know, big vector that you could use that to print cash over the course of the competition."
+  },
+  {
+   "start": 2155.1,
+   "end": 2170.157,
+   "speaker": "Sean",
+   "text": "And that's the perhaps the thing people need to think about, you know, particularly as deploying these systems are very often a collection of multiple systems that, present as one is the interface between them is very often under tested."
+  },
+  {
+   "start": 2170.157,
+   "end": 2174.35,
+   "speaker": "Sean",
+   "text": "It's very often difficult to know how those systems will interact."
+  },
+  {
+   "start": 2174.67,
+   "end": 2184.705,
+   "speaker": "Sean",
+   "text": "And, particularly when the benchmarks are expressed at a lower level than the than the whole system, you don't know a lot about what will happen at that point. You've muddied the waters a little bit."
+  },
+  {
+   "start": 2184.705,
+   "end": 2185.855,
+   "speaker": "Chris",
+   "text": "I'm I'm curious."
+  },
+  {
+   "start": 2185.855,
+   "end": 2206.98,
+   "speaker": "Chris",
+   "text": "As you went through this exercise with the attendees, beyond just the specifics of this problem, what was the value of going through the exercise and what you know, in terms of the outcome for you and what you got out of it beyond the immediate guard model with the, you know, with the model is"
+  },
+  {
+   "start": 2206.98,
+   "end": 2220.416,
+   "speaker": "Chris",
+   "text": "protecting in that process? Like, what was that like? And I'm also curious if you go and do a similar exercise in the future, which I'm assuming there will be some some variation of that."
+  },
+  {
+   "start": 2220.416,
+   "end": 2229.47,
+   "speaker": "Chris",
+   "text": "What can you envision being a a a good next step to tackle in terms of trying to secure value and get to a next level outcome?"
+  },
+  {
+   "start": 2229.47,
+   "end": 2234.51,
+   "speaker": "Chris",
+   "text": "You know, have you thought about what you would do as you came out of the previous event? Should you do it again?"
+  },
+  {
+   "start": 2235.025,
+   "end": 2253.992,
+   "speaker": "Sean",
+   "text": "So I I think one of the really strong takeaways, and there there's actually been some some work since then, was, the need for tools and to kind of scaffold this in some form and to make it where you have a clear form of expression of, what these things are called, which is, flaw reports because it's"
+  },
+  {
+   "start": 2253.992,
+   "end": 2268.027,
+   "speaker": "Sean",
+   "text": "it's not an incident like no one's harmed. You're kind of, you know, testing things in a laboratory. And so what you have in classical computer security is you have bug bounty systems. You have the ability to submit those."
+  },
+  {
+   "start": 2268.027,
+   "end": 2273.275,
+   "speaker": "Sean",
+   "text": "There's kind of clear adjudication processes that often lead to payouts, to people."
+  },
+  {
+   "start": 2273.675,
+   "end": 2292.873,
+   "speaker": "Sean",
+   "text": "And the extensions that are necessary for machine learning based systems, data driven systems, distributional systems is I think clearer as a result of the activity that we ran at DEFCON. Like that that's the kind of research value that's that's produced, by that."
+  },
+  {
+   "start": 2292.873,
+   "end": 2307.272,
+   "speaker": "Sean",
+   "text": "Allen Institute probably got, some operational use as well that they they learned a lot because they're at that judge table dealing with the onslaught as as well. That's the vendor table for things."
+  },
+  {
+   "start": 2307.272,
+   "end": 2323.925,
+   "speaker": "Sean",
+   "text": "And so I think if this if this is run again in in the future, getting past those pain points of, you know, you're kind of rolling your own code and and all that and that's not not necessary for for this scaffolding it a lot more."
+  },
+  {
+   "start": 2323.925,
+   "end": 2336.93,
+   "speaker": "Sean",
+   "text": "We'll we'll carry it a lot more distance and then move this towards something where there's one or more companies that are operating a flaw reporting business in the same way that there is a security bug reporting."
+  },
+  {
+   "start": 2337.01,
+   "end": 2355.723,
+   "speaker": "Daniel",
+   "text": "Well, Sean, as we kind of get close to the wrapping up point here on the podcast, I'd love for you to share anything that comes to mind in terms of like, as you look out kind of at the next phase of maybe your own work, but maybe, you know, the ecosystem a little bit more broad in terms of the area"
+  },
+  {
+   "start": 2355.723,
+   "end": 2372.12,
+   "speaker": "Daniel",
+   "text": "of research in which you are involved. What are you what are those things that as you, you know, end your days or or you're driving back to home or or whatever? What are those things that stick in your mind? Like, you're excited. Like, what what if this happens?"
+  },
+  {
+   "start": 2372.12,
+   "end": 2384.025,
+   "speaker": "Daniel",
+   "text": "Or I I'm really interested to see how this develops or I'm encouraged by kind of this going into the future. What what's kinda top of mind for you, in terms of the community that you're involved with coming into this next year?"
+  },
+  {
+   "start": 2384.345,
+   "end": 2397.93,
+   "speaker": "Sean",
+   "text": "There's an interesting phenomena that every time we pass a milestone database, and we're like, oh, we've crossed a 500 or a thousand incidents. We're like, yay. And then we're like, but it's not a it's not a great thing. Should you celebrate? Yeah."
+  },
+  {
+   "start": 2398.73,
+   "end": 2421.04,
+   "speaker": "Sean",
+   "text": "Should we celebrate? And I I feel like my my dream utopia might be like I need to go do something else because the safety problem has has been solved and there's no more there's no more to do. Like, the unfortunate fact though is I this is only gonna get more complicated, and there's more to do."
+  },
+  {
+   "start": 2421.04,
+   "end": 2428.05,
+   "speaker": "Sean",
+   "text": "There's more to solve. There there's not there's not gonna be a perfect AI system, out there."
+  },
+  {
+   "start": 2428.865,
+   "end": 2447.134,
+   "speaker": "Sean",
+   "text": "So what I'm hoping for in the next year is to develop a greater sense of what institutions, what techniques, what methods we need to develop and scale and apply so that we can have a safer AI ecosystem."
+  },
+  {
+   "start": 2447.134,
+   "end": 2474.176,
+   "speaker": "Sean",
+   "text": "And this is important not just from a perspective of wanting to prevent harm, but can't deploy unsafe systems to clients that want safety, that care about outcomes. And so our ability to make a safer system is very heavily involved in our ability to ship product to solve problems in the real world."
+  },
+  {
+   "start": 2474.176,
+   "end": 2491.18,
+   "speaker": "Sean",
+   "text": "And so I hope to highlight that I hope to have a greater accounting for the risks and make it so that we have better and better measures of those risks because you manage what you measure."
+  },
+  {
+   "start": 2491.18,
+   "end": 2507.64,
+   "speaker": "Sean",
+   "text": "And so let's measure these risks and then we can separate the actors that are investing in safety and and stronger AI systems, safer AI systems, from the ones that aren't doing that."
+  },
+  {
+   "start": 2507.64,
+   "end": 2509.96,
+   "speaker": "Sean",
+   "text": "And right now, that's that's not where we are."
+  },
+  {
+   "start": 2510.365,
+   "end": 2524.94,
+   "speaker": "Daniel",
+   "text": "Well, really appreciate that perspective and and appreciate the work that you continue to be engaged in. Sean, thank you for that. And from the community, it's really, really important. So appreciate that. And and thank you very much for taking time to chat with us about it."
+  },
+  {
+   "start": 2524.94,
+   "end": 2525.66,
+   "speaker": "Daniel",
+   "text": "It's been great."
+  },
+  {
+   "start": 2525.98,
+   "end": 2528.22,
+   "speaker": "Sean",
+   "text": "It's it's been a lot of fun. Thank you for having me."
+  },
+  {
+   "start": 2535.34,
+   "end": 2550.553,
+   "speaker": "Narrator",
+   "text": "Alright. That's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2550.553,
+   "end": 2555.16,
+   "speaker": "Narrator",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show."
+  },
+  {
+   "start": 2555.16,
+   "end": 2564.509,
+   "speaker": "Narrator",
+   "text": "Check them out at predictionguard.com. Also, thanks to Breakmaster Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}

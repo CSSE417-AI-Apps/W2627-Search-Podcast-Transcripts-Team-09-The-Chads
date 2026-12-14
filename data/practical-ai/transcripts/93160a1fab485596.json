@@ -1,0 +1,1158 @@
+{
+ "filename": "93160a1fab485596",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Orchestrating agents, APIs, and MCP servers"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: In this episode, Daniel sits down with Pavel Veller, EPAM’s Chief Technologist, to explore the practical challenges of orchestrating many AI agents and managing connections to disparate systems/tools. Pavel shares insights from his hands-on work with agentic"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "architectures and internal tools like \"DIAL\". Pavel also helps us understand things like MCP servers and why connecting assistants via APIs is easy—but making them useful is hard. Featuring: Pavel Veller – LinkedIn, X Daniel Whitenack – Website, GitHub, X Links: EPAM DIAL SWE-bench results"
+  },
+  {
+   "start": 4.0,
+   "end": 22.364,
+   "speaker": "Jerod",
+   "text": "Welcome to Practical AI, the podcast that makes artificial intelligence practical, productive, and accessible to all. If you like this show, you will love the changelog. It's news on Mondays, deep technical interviews on Wednesdays, and on Fridays, an awesome talk show for your weekend enjoyment."
+  },
+  {
+   "start": 22.364,
+   "end": 28.795,
+   "speaker": "Jerod",
+   "text": "Find us by searching for the changelog wherever you get your podcasts. Thanks to our partners at fly.io."
+  },
+  {
+   "start": 28.795,
+   "end": 33.43,
+   "speaker": "Jerod",
+   "text": "Launch your AI apps in five minutes or less. Learn how fly.io."
+  },
+  {
+   "start": 44.605,
+   "end": 50.7,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI Podcast. This is Daniel Witenack."
+  },
+  {
+   "start": 50.7,
+   "end": 70.89,
+   "speaker": "Daniel",
+   "text": "I'm CEO of PredictionGuard, and I'm really excited today to dig a little bit more into GenAI orchestration agents, coding assistants, all of those things with my guest, Pavel Veller, who is Chief Technologist at EPAM Systems. Welcome, Pavel. Great to have you here."
+  },
+  {
+   "start": 70.89,
+   "end": 71.77,
+   "speaker": "Pavel",
+   "text": "Thank you. Hello. Hello."
+  },
+  {
+   "start": 72.295,
+   "end": 88.837,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah. Well, I mean, there's a lot of topics even before we kicked off the show. We were chatting in the background about some really interesting things. I'm wondering if you could just kind of level set us of people may or may not have heard of EPAM."
+  },
+  {
+   "start": 88.837,
+   "end": 95.88,
+   "speaker": "Daniel",
+   "text": "I think one of the things that I saw that you all were working on was this GenAI orchestration platform dial."
+  },
+  {
+   "start": 96.04,
+   "end": 105.22,
+   "speaker": "Daniel",
+   "text": "Maybe before we get into some of the specifics about that and other things that you're interested in, maybe just give us a background of what EPAM is."
+  },
+  {
+   "start": 105.22,
+   "end": 121.01,
+   "speaker": "Daniel",
+   "text": "I know you mentioned even in our discussions that some of what you're doing right now maybe wouldn't have even been possible a couple of years ago, and so things are developing rapidly. Just level set the kind of background of this area where you're working."
+  },
+  {
+   "start": 121.01,
+   "end": 128.13,
+   "speaker": "Pavel",
+   "text": "Sure. Yeah, yeah. EPAM is a professional services organization. We're global. We're in 50 something countries."
+  },
+  {
+   "start": 128.975,
+   "end": 148.71,
+   "speaker": "Pavel",
+   "text": "50,000 people globally work with clients. We have been for, I think, thirty two years to date. We do a lot of different things, as you can imagine. What I was mentioning about doing things that would not be possible is doing things with GenAI today. We do a lot of work for our own clients."
+  },
+  {
+   "start": 149.19,
+   "end": 159.443,
+   "speaker": "Pavel",
+   "text": "We also do work for ourselves, applying the same technology, because EPAM historically as a company has been running on software that we ourselves built."
+  },
+  {
+   "start": 159.443,
+   "end": 169.496,
+   "speaker": "Pavel",
+   "text": "The philosophy has always been that things that do not differentiate you, like an accounting software or like CRM, you would go and buy off the shelf."
+  },
+  {
+   "start": 169.496,
+   "end": 188.461,
+   "speaker": "Pavel",
+   "text": "Things that differentiate you, how we actually work, how we operate, how we execute projects, how we hire people, how we create teams, how we deploy teams. All of that software has always been our own since as early as late '90s, and we keep iterating on that software for ourselves."
+  },
+  {
+   "start": 188.461,
+   "end": 197.575,
+   "speaker": "Pavel",
+   "text": "That software today is very much AI first, and a lot of things we do, we do with AI and really do because AI in its current form exists."
+  },
+  {
+   "start": 197.815,
+   "end": 209.251,
+   "speaker": "Daniel",
+   "text": "Interesting. Yeah. And how, I guess, does I think when we initially kind of were prompted to reach out to you, part of it was around this orchestration platform."
+  },
+  {
+   "start": 209.251,
+   "end": 224.665,
+   "speaker": "Daniel",
+   "text": "So talk a little bit maybe generally, not necessarily about the platform per se, although we'll get into that, but just Gen AI orchestration generally. You talked about some of these things that are becoming possible."
+  },
+  {
+   "start": 225.305,
+   "end": 229.145,
+   "speaker": "Daniel",
+   "text": "Where does orchestration fit in that, and what do you mean by orchestration?"
+  },
+  {
+   "start": 229.73,
+   "end": 248.665,
+   "speaker": "Pavel",
+   "text": "You probably think of Dial. You can Google it. We do a lot of applied innovation in general as a company, and this is one of the good examples of applied innovation to AI. The best way to think of Dial would be you guys all know ChatGPT. Right?"
+  },
+  {
+   "start": 248.665,
+   "end": 264.725,
+   "speaker": "Pavel",
+   "text": "ChatGPT isn't an LLM. It's an application that connects to an LLM and gives you certain functionalities. It can be as simple as just chatting and asking questions. It can be a little more complex, uploading documents and speaking to them, like Talk to my documents."
+  },
+  {
+   "start": 264.725,
+   "end": 269.27,
+   "speaker": "Pavel",
+   "text": "It can be even more complex when you start connecting your own tools to it."
+  },
+  {
+   "start": 269.27,
+   "end": 288.561,
+   "speaker": "Pavel",
+   "text": "We see our clients not only do this, but also want something like this for their own business processes. This orchestration engine becomes, How do I make it so that I don't have 20 different teams doing the same similar things over and over again in their own silos?"
+  },
+  {
+   "start": 288.561,
+   "end": 309.375,
+   "speaker": "Pavel",
+   "text": "How do I connect my teams and their AIs and their thoughts and results into a consolidated ecosystem? It's likely because of GenAI and because of what we can do with conversation and text becomes sort of conversation first. You can think of conversation first application mashups almost."
+  },
+  {
+   "start": 309.375,
+   "end": 325.442,
+   "speaker": "Pavel",
+   "text": "Right? Like you talk, express a problem, and what comes back is not just the answer. Maybe what comes back is UI elements, buttons you can click, forms you can fill out, things you can do, as well as things that are done for you by agents automatically."
+  },
+  {
+   "start": 325.442,
+   "end": 332.745,
+   "speaker": "Pavel",
+   "text": "Dial, in that sense, is Well, by the way, it is open source. You guys can also go look, download, and play with it."
+  },
+  {
+   "start": 332.745,
+   "end": 356.605,
+   "speaker": "Pavel",
+   "text": "But it is a ChatGPT like conversational application that has many capabilities that go beyond. We have dial apps. They predate MCP, but the idea is that you so dial itself has a contract, an API that you implement. You basically come back with a streaming, API that can receive a user prompt."
+  },
+  {
+   "start": 356.605,
+   "end": 362.325,
+   "speaker": "Pavel",
+   "text": "Whatever you do, you do, and you come back to Dial with not just text."
+  },
+  {
+   "start": 362.325,
+   "end": 381.452,
+   "speaker": "Pavel",
+   "text": "It's a much more powerful payload with UI elements, interactive elements, and things that Dial will display for me, the user, to continue my interaction. And Dial becomes this sort of center mass of how your company can build, implement, integrate AI into this single point of entry."
+  },
+  {
+   "start": 381.452,
+   "end": 395.915,
+   "speaker": "Pavel",
+   "text": "And then Dial goes Well, from day one, Dial was a load balancing model agnostic proxy. Right? So every model, every deployment has limits, you know, tokens per minute, tokens per day, whatever, requests per minute."
+  },
+  {
+   "start": 396.075,
+   "end": 413.864,
+   "speaker": "Pavel",
+   "text": "You'll likely if you're a large organization with large different workflows, your AI appetite will go well beyond a single model deployment. You'd like to load balance across multiple, and then you'd like to try different models, ideally with the same API for you, the consumer."
+  },
+  {
+   "start": 413.864,
+   "end": 424.295,
+   "speaker": "Pavel",
+   "text": "So Dial started like that. It started like load balancing, model agnostic proxy, single point of entry. We can log everything that is prompted in the organization."
+  },
+  {
+   "start": 424.295,
+   "end": 436.352,
+   "speaker": "Pavel",
+   "text": "We can do analysis on that separately because that's very helpful to know what kind of problems your teams are trying to solve. Then it evolved into this application hosting ecosystem."
+  },
+  {
+   "start": 436.352,
+   "end": 447.885,
+   "speaker": "Pavel",
+   "text": "Now it's evolving clearly towards what MCP can bring in because now you can connect a lot more things to it through MCP. So I think it's running at 20 something clients by now."
+  },
+  {
+   "start": 447.965,
+   "end": 464.97,
+   "speaker": "Daniel",
+   "text": "So just a couple of follow-up questions. It's been in the news a lot, but just so people understand if maybe they haven't seen it, what are you referring to with MCP and how that relates to some of this API interface that you're enabling?"
+  },
+  {
+   "start": 464.97,
+   "end": 475.215,
+   "speaker": "Pavel",
+   "text": "Well, the easiest is to Google it. You can Google it, you're going to find it, it's on Claude. Let me tell you how I think about this because not what it actually That's helpful. Yeah. Yeah."
+  },
+  {
+   "start": 475.215,
+   "end": 494.65,
+   "speaker": "Pavel",
+   "text": "I think about it in a very simple term. So MCP allows to connect the existing software world to LLMs. In a way, think like I don't want to hype it too much because it's not yet the global standard or anything. It's very early, early, early days. It's been months, right?"
+  },
+  {
+   "start": 495.21,
+   "end": 506.315,
+   "speaker": "Pavel",
+   "text": "But let's say HTML and browsers and HTTP, they're enabled to connect us. People are too soft for all over the world. MCP does that but for LLMs."
+  },
+  {
+   "start": 506.315,
+   "end": 529.065,
+   "speaker": "Pavel",
+   "text": "Today, if I today want to be able to prompt my application that is in front of an LLM to do things with additional tools Let's say I wanted to be able to search file system based on what I prompted and find a file and something in that file, right? So my application needs to be able to do that."
+  },
+  {
+   "start": 529.705,
+   "end": 538.745,
+   "speaker": "Pavel",
+   "text": "My option is what? I can write that function. I can then tell my LLM, Hey, here's this function you can call if you want to. Call it. I'm going to call it for you."
+  },
+  {
+   "start": 538.825,
+   "end": 553.36,
+   "speaker": "Pavel",
+   "text": "Great, that's one function. What if I need to do something else? I want to go talk to my CRM system and get something out of there. I'm going to write that function. If I'm going to write all the functions I can think of, it's going to take me years, probably hundreds of years."
+  },
+  {
+   "start": 553.76,
+   "end": 571.557,
+   "speaker": "Pavel",
+   "text": "Instead, what I can do today, can say, Hey, my LLM application, can you talk a protocol? Because there's a protocol called MCP. I'm going to bring you MCP servers that other people have built. For my CRM system, for my file system, for my CLI, there are MCP servers for everything."
+  },
+  {
+   "start": 571.557,
+   "end": 575.99,
+   "speaker": "Pavel",
+   "text": "IntelliJ exposes itself as an MCP server to do things that IDE can do."
+  },
+  {
+   "start": 575.99,
+   "end": 586.384,
+   "speaker": "Pavel",
+   "text": "Now you can orchestrate those things through LLM. So you connect all those MCP servers through an MCP client, this application in front of LLM, to LLM, expose the tools to LLM."
+  },
+  {
+   "start": 586.384,
+   "end": 601.857,
+   "speaker": "Pavel",
+   "text": "LLM can now ask the client to call a tool, and through this MCP protocol, the client calls the server, the server does the function that has been written in that server, and boom, LLM gets results. It's this connective tissue that did not exist three months ago."
+  },
+  {
+   "start": 601.857,
+   "end": 604.81,
+   "speaker": "Pavel",
+   "text": "Three months ago, everybody was writing their own."
+  },
+  {
+   "start": 604.81,
+   "end": 612.65,
+   "speaker": "Pavel",
+   "text": "And right now, everybody, as far as I can tell, writing MCP servers, and those who talk to LLMs, they consume MCP servers."
+  },
+  {
+   "start": 613.245,
+   "end": 632.538,
+   "speaker": "Daniel",
+   "text": "Yeah. And maybe just give so I like the example that you gave of searching file systems. Just to kind of expand people's understanding of some of possibilities, what are some of the things that you've seen maybe implemented in Dial as things that are being orchestrated?"
+  },
+  {
+   "start": 632.538,
+   "end": 636.54,
+   "speaker": "Daniel",
+   "text": "In general terms, what are kind of some of these things?"
+  },
+  {
+   "start": 636.54,
+   "end": 659.27,
+   "speaker": "Pavel",
+   "text": "Let me give you a higher level and much more sort of fruitful example, okay? Yeah. We have our own agentic developer. It's called AIRun Codeme, because AIRun has multiple different agentic systems. Codeme is specifically coding oriented."
+  },
+  {
+   "start": 659.43,
+   "end": 679.572,
+   "speaker": "Pavel",
+   "text": "We have others oriented at other parts of SDLC workflow. By the way, you guys can go to SWE bench look at verified list. I believe Codeme as of now takes fifth, it's number five on the list of all the agents who compete for solving open source defects and stuff."
+  },
+  {
+   "start": 679.572,
+   "end": 693.64,
+   "speaker": "Pavel",
+   "text": "Codeme as an agentic system has many different assistants in it. Dial as a generic front door, as a ChatGPT, would like to be able to run those assistants for you as you talk to Dial."
+  },
+  {
+   "start": 695.16,
+   "end": 712.06,
+   "speaker": "Pavel",
+   "text": "Until MCP, it really couldn't other than, Hey, Codeme. Implement an API for all of your assistants. Let me learn to call all of your APIs. Now the story is, Hey, Codeme. Give me an MCP server for you, which is what they have done."
+  },
+  {
+   "start": 712.46,
+   "end": 736.017,
+   "speaker": "Pavel",
+   "text": "Dial as an MCP client can now connect to all Codeme features, all the assistants, expose them as tools to an LLM, and orchestrate them for me. So I come into the chat, I ask for something, that something includes reading a code base and making architecture sketches or proposals or evaluation, right?"
+  },
+  {
+   "start": 736.017,
+   "end": 754.705,
+   "speaker": "Pavel",
+   "text": "LLM will ask Codeme assistance to go and read that code base because there is a feature in Codeme that does it, and Dial needs to only orchestrate but doesn't need to rebuild or built from scratch. That's the idea, so this is the example."
+  },
+  {
+   "start": 754.705,
+   "end": 765.53,
+   "speaker": "Daniel",
+   "text": "Yeah. Could you talk a little bit I'm asking selfish questions because sometimes I get these asked of me and I'm always curious how people answer this."
+  },
+  {
+   "start": 765.53,
+   "end": 784.885,
+   "speaker": "Daniel",
+   "text": "One of the questions that I get asked a lot in respect to this topic is, okay, I have tool or function or assistant one, and then I have assistant two, and then I kind of have a few. Right? And it's fairly easy to route between them because they're very distinct, right?"
+  },
+  {
+   "start": 784.885,
+   "end": 805.7,
+   "speaker": "Daniel",
+   "text": "But now if you imagine, okay, well now I could call one of a thousand assistants or functions or something, or later on 10,000, right? How does the sort of scaling and routing kind of actually how has that affected as you kind of expand the space of things that you can do?"
+  },
+  {
+   "start": 805.7,
+   "end": 826.528,
+   "speaker": "Pavel",
+   "text": "So that I think and again, I can't know, and I don't know, but I think that is still the secret sauce. In a way, that is still why there is all of all of these coding agents in SWE bench. All of them work with, let's say, Cloud Sonnet 3.5 or Cloud Sonnet 3.7 or GPT four point zero."
+  },
+  {
+   "start": 826.528,
+   "end": 833.84,
+   "speaker": "Pavel",
+   "text": "LLM is the same, and yet results are clearly different. Some score 10 points higher than the other."
+  },
+  {
+   "start": 834.465,
+   "end": 844.127,
+   "speaker": "Pavel",
+   "text": "You go to cursor, IDE cursor, you ask it something, it does something. You switch the mode to max. They've introduced very recently."
+  },
+  {
+   "start": 844.127,
+   "end": 866.013,
+   "speaker": "Pavel",
+   "text": "Cursor on Sonnet 3.7 and now on Gemini two point zero, I think, they have a max mode, which is pay per use versus their normal monthly plans, because max will do more iterations, will spend more tokens, will be more expensive, will likely run through more complex orchestrations of prompts and tools"
+  },
+  {
+   "start": 866.013,
+   "end": 878.09,
+   "speaker": "Pavel",
+   "text": "and whatnot to give you better results. How you build the pyramid of choices for your LLM, how you Yeah, you will not ask LLM, you will not give it a thousand tools."
+  },
+  {
+   "start": 878.57,
+   "end": 896.195,
+   "speaker": "Pavel",
+   "text": "If you as a human look a thousand options and you lose yourself, a hundred options in it, again, I don't know. I expect LLM to have the same sort of oops, overwhelmed effect. You don't want to give it a thousand tools. Want to give it groups. You want to say, Hey, pick a group."
+  },
+  {
+   "start": 896.275,
+   "end": 906.325,
+   "speaker": "Pavel",
+   "text": "So you want to do this basically like a pyramid, like a tree. But how you build it and how you prompt it and how you do this, now that's still on you."
+  },
+  {
+   "start": 906.325,
+   "end": 924.885,
+   "speaker": "Pavel",
+   "text": "This is the application that connects the MCPs, the tools that it itself has, the prompt that the user has given, the system instructions, and building some of the chain of thought LLM can build. And this is going to be a very interesting balance. What do you ask LLM to build?"
+  },
+  {
+   "start": 925.285,
+   "end": 943.703,
+   "speaker": "Pavel",
+   "text": "How much of this sequencing of steps will be on you in your hands versus how much you're going to delegate to LLM and ask LLM to come up with a sequence of steps. And from what I've seen over the last year, you're better off delegating more to LLMs because they get better at it."
+  },
+  {
+   "start": 943.703,
+   "end": 962.32,
+   "speaker": "Pavel",
+   "text": "So the more you control the sequence yourself, the more sort of inflexible it becomes. You're better off delegating to a LM, but you don't expect it to just figure out from one prompt. Daniel, I can give you that example that I gave in the beginning, if you want, about the failure."
+  },
+  {
+   "start": 962.72,
+   "end": 976.205,
+   "speaker": "Pavel",
+   "text": "Yeah, go for it. I use AI. I built with AI, but I also use AI as a developer. I'm on cursor as my primary ID these days. I use the AIRunCodemey that I mentioned."
+  },
+  {
+   "start": 976.205,
+   "end": 983.037,
+   "speaker": "Pavel",
+   "text": "I play around with other things as they come up, like Cloud Code and things, but I also record what I do."
+  },
+  {
+   "start": 983.037,
+   "end": 999.563,
+   "speaker": "Pavel",
+   "text": "Little snippets, five, ten minutes videos for my engineering audience at EPAM for the guys to just look what it is that I'm doing, learn from how I do it, try to think the same way, try to replicate, get on board with using AI. So I set out to do a task."
+  },
+  {
+   "start": 999.563,
+   "end": 1016.805,
+   "speaker": "Pavel",
+   "text": "I wanted to, on record, get a productivity increase with a timer. My plan was I'm going to estimate how long it's going take me, announce, let's say two hours, do it with an agent, and I always pause my video when the agent is thinking because that's a boring step."
+  },
+  {
+   "start": 1017.18,
+   "end": 1034.792,
+   "speaker": "Pavel",
+   "text": "But the timer's going to get ticking. And at the end, I'm going to arrive at, let's say, an hour, maybe forty minutes out of two, boom, that's the productivity gains. And thirty minutes in, I completely failed. I had to scrap everything that LLM and agents wrote for me and start from scratch."
+  },
+  {
+   "start": 1034.792,
+   "end": 1036.595,
+   "speaker": "Pavel",
+   "text": "My problem was I overprompted."
+  },
+  {
+   "start": 1036.755,
+   "end": 1052.43,
+   "speaker": "Pavel",
+   "text": "I thought I knew what I wanted an agent to do. There were three steps: copy this, write this, refactor this, and you're done. It did it. It iterated for ten minutes. It was the Codeme agentic developer that we have."
+  },
+  {
+   "start": 1052.99,
+   "end": 1071.798,
+   "speaker": "Pavel",
+   "text": "When I scrapped it and started doing it myself, I did half of it, stopped, and realized that the other half was not needed. It was stupid of me to ask. The correct approach would have been to iterate, do the first half, stop, rethink, and then decide what to do next."
+  },
+  {
+   "start": 1071.798,
+   "end": 1081.73,
+   "speaker": "Pavel",
+   "text": "But the agent was given the instruction to go all the way, so it went all the way. This is the other thing with thousand instructions, right?"
+  },
+  {
+   "start": 1081.73,
+   "end": 1092.155,
+   "speaker": "Pavel",
+   "text": "You don't want an agent to be asked to do something that you think you know but you only really will know as you iterate through."
+  },
+  {
+   "start": 1092.395,
+   "end": 1105.071,
+   "speaker": "Daniel",
+   "text": "In these cases as well, so like I find your experience with the balancing how you prompt it, how far the agent goes. All of this is intuition that you're kind of learning."
+  },
+  {
+   "start": 1105.071,
+   "end": 1121.75,
+   "speaker": "Daniel",
+   "text": "One of the things that was interesting, we just had Kyle, the CEO of GitHub on, and we were talking about agents and coding assistants. One of his thoughts was also around the orchestration after you have generated some code."
+  },
+  {
+   "start": 1121.75,
+   "end": 1130.275,
+   "speaker": "Daniel",
+   "text": "It's one thing to create a project, create something new, but most of software development happens past that point."
+  },
+  {
+   "start": 1131.11,
+   "end": 1144.966,
+   "speaker": "Daniel",
+   "text": "And I'm curious as someone who is really trialing these tools day in and day out as your daily driver and utilizing these things, I think that's on people's mind is, Oh, cool."
+  },
+  {
+   "start": 1144.966,
+   "end": 1168.56,
+   "speaker": "Daniel",
+   "text": "I can go into this tool, generate a new project that maybe whatever it is, you always see the demo of creating a new video game or whatever the thing is. But ultimately, I have a code base that is very massive, right? I'm maintaining it over time. Most of the work is more on that operational side."
+  },
+  {
+   "start": 1168.96,
+   "end": 1187.27,
+   "speaker": "Daniel",
+   "text": "So in your experience with this set of tooling, what has been your learning? Any insights there? Any thoughts on kind of where that side of things is heading? Especially for you're dealing with, I'm sure, real world use cases with your customers who have large code bases, right?"
+  },
+  {
+   "start": 1187.59,
+   "end": 1203.937,
+   "speaker": "Pavel",
+   "text": "Well, that's great. I'm so glad that you asked because what I do is actually that latter aspect. I have a mono repo of 20 different things in it that could have been separate repos of their own. I have a large code base that I work with."
+  },
+  {
+   "start": 1203.937,
+   "end": 1217.87,
+   "speaker": "Pavel",
+   "text": "And I actually saw our own developer agent occasionally choke because it attempts to read too much, and it just chokes on tokens and limits and things that it can do per minute or per hour or something."
+  },
+  {
+   "start": 1218.03,
+   "end": 1228.485,
+   "speaker": "Pavel",
+   "text": "So that's one thing. But what I find myself doing with Cursor, for example, I actually pinpoint it very actively, very often, cause I wanted to work with these files when it's something specific."
+  },
+  {
+   "start": 1228.485,
+   "end": 1241.031,
+   "speaker": "Pavel",
+   "text": "I'll just point the files at it, and I'm gonna ask I'm gonna prompt it in context of these three or four files, and that limits how much it's gonna go out. But really, back to your question, to me, it's not about code bases that much."
+  },
+  {
+   "start": 1241.031,
+   "end": 1249.61,
+   "speaker": "Pavel",
+   "text": "I don't think it's going to be well, maybe if I do something greenfield and funny, I'm going to write it, I'm going to run it, and if it works, it's all I need."
+  },
+  {
+   "start": 1249.61,
+   "end": 1267.972,
+   "speaker": "Pavel",
+   "text": "It's correct, it works, great. Today, and it's still a mental shift, it's still early, I'm still looking and thinking of the code base that I write with my agents as code base that will be supported by other people, likely with agents, but people still. So correct by itself is not good enough."
+  },
+  {
+   "start": 1267.972,
+   "end": 1283.96,
+   "speaker": "Pavel",
+   "text": "I want it to be aesthetically the same, I want it to follow the same patterns, I want it to make sense for my other developers who will come in after me. I want it to be as if it's the code that I have written, or at least more or less that I have written."
+  },
+  {
+   "start": 1284.865,
+   "end": 1306.4,
+   "speaker": "Pavel",
+   "text": "That slows me down a little bit, clearly, I'm sure. But the other thing is I am the bottleneck. An agent will take minutes, small digit, like single digit minutes, if not less, to spit out whatever it spits out. Oftentimes in code bases, it's not a single file. It's edits in multiple places."
+  },
+  {
+   "start": 1306.88,
+   "end": 1324.445,
+   "speaker": "Pavel",
+   "text": "Then I have to come in and read it. Here's the difference. When I write myself, my brain has a timeline. I was thinking as I was typing, as I was thinking, I was I know how I arrived at what I have arrived at. I may decide that it's bull, you know, scrap, let's start over."
+  },
+  {
+   "start": 1324.445,
+   "end": 1339.62,
+   "speaker": "Pavel",
+   "text": "That happens, we're all developers. But I know how I arrived at where I am. When I look at what Agent produced for me, I have no idea how it arrived at where I am. I need to reverse engineer why, what did it do? It takes time."
+  },
+  {
+   "start": 1339.62,
+   "end": 1359.27,
+   "speaker": "Pavel",
+   "text": "I tried recording it and I can't because I can't speak as I think at the same time. This is the bottleneck, literally. Is the bottleneck. The other thing is, when I was doing that video with a timer, I expected certain outcomes, but I also knew that if it works, I'm going to say this at the end."
+  },
+  {
+   "start": 1359.27,
+   "end": 1366.97,
+   "speaker": "Pavel",
+   "text": "I'm going to say, Guys, look, it took me twenty minutes, let's say thirty minutes out of an hour, so it's 2x, right?"
+  },
+  {
+   "start": 1366.97,
+   "end": 1378.832,
+   "speaker": "Pavel",
+   "text": "Literally 2x productivity improvement. Amazing, isn't it? But here's the thing. Within the thirty minutes that I've spent, the percentage of time I spent critically thinking was much higher than normal."
+  },
+  {
+   "start": 1378.832,
+   "end": 1390.87,
+   "speaker": "Pavel",
+   "text": "The percentage of time I spent doing boilerplate is much lower because the agents did I really critically thought about what to ask, how to prompt, and then analyzing what it did, thinking what to do next."
+  },
+  {
+   "start": 1390.87,
+   "end": 1410.34,
+   "speaker": "Pavel",
+   "text": "Do I edit? Do I reprompt? Can I sustain the same higher percentage of critical thinking for the full day to get to X in a day? Probably I can't. So what's probably going to happen, I'm going to get to X, but I'm going to use the time in between as agent work to do something else."
+  },
+  {
+   "start": 1410.9,
+   "end": 1425.115,
+   "speaker": "Pavel",
+   "text": "My day will likely get broken down into more smaller sections. My overall daily productivity is likely to increase. I'm likely to do more things in parallel. Maybe I'll do some research. Maybe I'll answer more emails, right?"
+  },
+  {
+   "start": 1425.355,
+   "end": 1440.977,
+   "speaker": "Pavel",
+   "text": "But it's going to be more chaotic, also likely more taxing. I don't think we've learned don't think we've had enough experience yet. I don't think many people talk about this yet. People talk about this, Oh my god, look what I've built with agents."
+  },
+  {
+   "start": 1440.977,
+   "end": 1454.205,
+   "speaker": "Pavel",
+   "text": "I wonder how they're going to talk about how they've worked for six months with agents and how six months that they've done with agents is better than six months without and how they feel at the end of the day."
+  },
+  {
+   "start": 1455.005,
+   "end": 1473.705,
+   "speaker": "Pavel",
+   "text": "And think about in the zone. Will, I hope, as engineers, like to be like, you know, disconnect all emails, whatever, get the music on, IDE in front of you, you're in it for, like, two hours. With agents, you just can't. You prompt an agent, it goes off doing something. What do you do?"
+  },
+  {
+   "start": 1474.345,
+   "end": 1487.28,
+   "speaker": "Pavel",
+   "text": "Do you pull up your phone and then your productivity increases one way, your screen time increases the other way? It's not a good idea. What can you do? What do you do in this minute and a half or three? And you don't know how long."
+  },
+  {
+   "start": 1487.44,
+   "end": 1500.761,
+   "speaker": "Pavel",
+   "text": "Well, you can see the outcomes coming up, but the agents are still spinning, it's still spinning. I'm sorry, it's a long answer to your question, but that's what I'm thinking about constantly, and that's what I don't yet have answers for."
+  },
+  {
+   "start": 1500.761,
+   "end": 1510.555,
+   "speaker": "Pavel",
+   "text": "But I really hope to eventually, through experiments and recording and thinking, arrive at least what it means for me, because I cannot even tell you what it means for me yet."
+  },
+  {
+   "start": 1510.555,
+   "end": 1522.576,
+   "speaker": "Daniel",
+   "text": "Yeah. I mean, I experienced this yesterday too because I'm preparing various things for investors, updating some competitive analysis and that sort of thing."
+  },
+  {
+   "start": 1522.576,
+   "end": 1538.426,
+   "speaker": "Daniel",
+   "text": "And I just when you have whatever it is, I think it was 116 companies and I'm like, oh, I'm going to update all of these things for all of these companies. Obviously, I'm going to use an AI agent to do this."
+  },
+  {
+   "start": 1538.426,
+   "end": 1545.7,
+   "speaker": "Daniel",
+   "text": "This is not something I want to do manually, is put in all of these things and search websites."
+  },
+  {
+   "start": 1546.02,
+   "end": 1562.585,
+   "speaker": "Daniel",
+   "text": "I did that, but to your point, I could figure out how to do a piece of that and get it running. And then I see it running and I realize that this will take however long it is, right? Ten minutes or whatever the timeframe is."
+  },
+  {
+   "start": 1562.585,
+   "end": 1572.79,
+   "speaker": "Daniel",
+   "text": "And then you context switch out of that to something else, which for me I think was email or whatever. I'm like, Oh, this is going to run."
+  },
+  {
+   "start": 1572.79,
+   "end": 1587.935,
+   "speaker": "Daniel",
+   "text": "I'm going to go answer some emails or something like that, which in one way was productive, but then I had to context switch back. They're like, Oh, why did I output all these things? Or it happened to be that I wasn't watching the output."
+  },
+  {
+   "start": 1587.935,
+   "end": 1601.94,
+   "speaker": "Daniel",
+   "text": "In one case when I ran it, I was like, Oh, well, I really should have had it output this column or this field, but I didn't think of that before. And I wasn't looking because I turned away from the agent back to my email."
+  },
+  {
+   "start": 1602.5,
+   "end": 1612.425,
+   "speaker": "Daniel",
+   "text": "Yeah, I think this is a really interesting set of problems that is more of like a new yeah. It's a new way of working that hasn't been parsed out yet. Right?"
+  },
+  {
+   "start": 1612.425,
+   "end": 1620.745,
+   "speaker": "Pavel",
+   "text": "And I tried not to do it. Like, tried, but then you sit idle. Like, you'll literally sit idle. It's like and it it it doesn't feel good. It feels it feels like, oh my god."
+  },
+  {
+   "start": 1620.745,
+   "end": 1622.105,
+   "speaker": "Pavel",
+   "text": "Why am I not doing anything?"
+  },
+  {
+   "start": 1622.105,
+   "end": 1634.425,
+   "speaker": "Daniel",
+   "text": "Yeah. It's it's an interesting dynamic. That's for sure. And I've definitely seen people that show having multiple agents working on different projects at the same time."
+  },
+  {
+   "start": 1634.425,
+   "end": 1645.505,
+   "speaker": "Daniel",
+   "text": "That, when I see someone with two screens and things popping up all the place, there's no way I could, in my brain, monitor all of that that's going on."
+  },
+  {
+   "start": 1645.505,
+   "end": 1662.743,
+   "speaker": "Pavel",
+   "text": "It must be very taxing first, and second, half of those merge requests, pull requests from the agents will be, let's say, subpar. Frustration, and you will rise to it. You will think, Man, I would have done it already myself much better. What is this?"
+  },
+  {
+   "start": 1662.743,
+   "end": 1667.07,
+   "speaker": "Pavel",
+   "text": "Emotionally, it is a very different way of working emotionally."
+  },
+  {
+   "start": 1667.785,
+   "end": 1668.905,
+   "speaker": "Daniel",
+   "text": "Yes. I"
+  },
+  {
+   "start": 1672.345,
+   "end": 1689.53,
+   "speaker": "Pavel",
+   "text": "keep thinking. I can forget. I advise people also to think, not just think about productivity gains. Not just think about delegating to agents and enjoying the results. Think about how it changes the dynamic of your day and how you think about it afterwards, right?"
+  },
+  {
+   "start": 1689.69,
+   "end": 1702.005,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. That's interesting. So I know we're circling kind of way back. Was an interesting discussion, but I do wanna make sure people can kind of find some of what you're doing with Dial."
+  },
+  {
+   "start": 1702.005,
+   "end": 1711.076,
+   "speaker": "Daniel",
+   "text": "You mentioned kind of the open source piece of this. What sort of needed from the user perspective to kind of spin this up and start testing it?"
+  },
+  {
+   "start": 1711.076,
+   "end": 1725.565,
+   "speaker": "Daniel",
+   "text": "And any for those that are out there that are interested in trying some things with the project, what would you kind of tell them as starting point and like, what the process is like to kinda get a system like this up and running?"
+  },
+  {
+   "start": 1725.645,
+   "end": 1736.891,
+   "speaker": "Pavel",
+   "text": "I actually, I'm not sure I can tell, for dial specific. Have nobody is running local dials. It's not something you run locally. Gotcha."
+  },
+  {
+   "start": 1736.891,
+   "end": 1755.135,
+   "speaker": "Pavel",
+   "text": "It's something that you run sort of centrally in an organization of size can be different, you expose it to your people through like a URL that they all can go to and use, use AI through dial and do things through dial."
+  },
+  {
+   "start": 1755.135,
+   "end": 1755.855,
+   "speaker": "Daniel",
+   "text": "Interesting."
+  },
+  {
+   "start": 1755.855,
+   "end": 1770.56,
+   "speaker": "Pavel",
+   "text": "One of the apps we built, as an example, earlier, it was last year, Talk to Your Data. If you look at analytics like Snowflakes over the world, they all have something like this today, like semantic layer, which you work on."
+  },
+  {
+   "start": 1770.56,
+   "end": 1787.365,
+   "speaker": "Pavel",
+   "text": "Then through semantic layer, through prompting and through some query conversions and connectors to data warehouses and data lakes, you get yourself a chat with your data, like analytical reports, graphs, tables. So we built that. That was built into Dial."
+  },
+  {
+   "start": 1787.365,
+   "end": 1800.068,
+   "speaker": "Pavel",
+   "text": "So you go to Dial, and then again, imagine Imagine ChatGPT that allows you to choose what model you talk to, right? Not just OpenAI models, but all of the other models that exist, as well as applications."
+  },
+  {
+   "start": 1800.068,
+   "end": 1809.532,
+   "speaker": "Pavel",
+   "text": "So go to this ChargeDepT, which is in our case, Dial, you select this data heart AI, we call it, which is our Talk To Data, and you start talking to it."
+  },
+  {
+   "start": 1809.532,
+   "end": 1828.213,
+   "speaker": "Pavel",
+   "text": "This is still your Dial experience, but you're really talking to an app that then talks to semantic layer, then builds queries based on your questions, runs them, gets data back, visualizes it in because Dial has all these visualizations, capabilities that explain how it's not just text coming back,"
+  },
+  {
+   "start": 1828.213,
+   "end": 1833.63,
+   "speaker": "Pavel",
+   "text": "builds your charts and you can interact with it. But again, you don't run Dial locally."
+  },
+  {
+   "start": 1833.87,
+   "end": 1841.925,
+   "speaker": "Pavel",
+   "text": "If you want to explore what it is, I hope, I expect that if you go to, I think it's railepam.com."
+  },
+  {
+   "start": 1842.725,
+   "end": 1844.245,
+   "speaker": "Daniel",
+   "text": "EPM rail. Yeah."
+  },
+  {
+   "start": 1844.245,
+   "end": 1864.995,
+   "speaker": "Pavel",
+   "text": "Oh, EPMrail.com. Thank you. And you're going to read about what it is and you're going to find all the links to hopefully documentation, how to But also, most companies who we work with, they want more than just, Hey, how do we install it? And now we want to build with it."
+  },
+  {
+   "start": 1864.995,
+   "end": 1869.175,
+   "speaker": "Pavel",
+   "text": "And that's where we come in with professional services."
+  },
+  {
+   "start": 1869.255,
+   "end": 1885.23,
+   "speaker": "Pavel",
+   "text": "We can build them things for their dial so that they can do the AI that matters to them in their context, with their data, with their workflows, with their restrictions on things they can and cannot do and yada yada yada."
+  },
+  {
+   "start": 1885.39,
+   "end": 1885.771,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 1885.771,
+   "end": 1908.311,
+   "speaker": "Daniel",
+   "text": "And I'm wondering for this kind of if you think about this zoo of underlying applications or assistance, I'm wondering, because you've obviously been working in this area for some time, do you have any insights or learning around easy wins for underlying functions or agents that can be tied into"
+  },
+  {
+   "start": 1908.311,
+   "end": 1930.851,
+   "speaker": "Daniel",
+   "text": "this orchestration layer, or maybe more challenging ones, things that you've learned over time developing and working with these things in terms of things that you could highlight as easy types of wins and things that I mean, you mentioned the workflow stuff around some of what isn't yet kind of"
+  },
+  {
+   "start": 1930.851,
+   "end": 1946.69,
+   "speaker": "Daniel",
+   "text": "figured out, but more on the orchestration layer and the function calling. What are some areas of challenge or things that might not be figured out yet that you think are interesting to explore in the future?"
+  },
+  {
+   "start": 1947.17,
+   "end": 1959.925,
+   "speaker": "Pavel",
+   "text": "Let me think. My first thought was to So you're asking about connecting tools and functions to an LLM and which of the functions or what type of connectivity is easier?"
+  },
+  {
+   "start": 1960.085,
+   "end": 1971.979,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah. Is there anything that's out of scope or more of a challenge currently, or is it fair game for kind of I guess it's whatever you can build in that function in the assistant."
+  },
+  {
+   "start": 1971.979,
+   "end": 1979.63,
+   "speaker": "Daniel",
+   "text": "What limitations are there or challenges in that mode of development of developing these underlying functions or tools?"
+  },
+  {
+   "start": 1979.63,
+   "end": 2000.0,
+   "speaker": "Pavel",
+   "text": "I see. It's kind of a twofold answer. If you take the technicality aspect, like how do I build a tool that does x, the complexity is really in x. If you want to go and query a database, how hard is that? Well, not hard."
+  },
+  {
+   "start": 2000.0,
+   "end": 2018.851,
+   "speaker": "Pavel",
+   "text": "Right? I mean, connectivity to the database, if you have a query, you run it, you get results back. So it's not hard to do the technicality of querying a database. Making it useful and making the result useful in context of users' prompt and conversation is a lot more challenging."
+  },
+  {
+   "start": 2018.851,
+   "end": 2021.065,
+   "speaker": "Pavel",
+   "text": "I had this I'm running a service."
+  },
+  {
+   "start": 2021.69,
+   "end": 2038.686,
+   "speaker": "Pavel",
+   "text": "It actually has a public webpage called api.epim.com. It's our own You will not really go past the front page, but you'll understand what it is. It's a collection of APIs that we built, my team has built, that exposes a lot of data. Remember I said EPM runs on internal software?"
+  },
+  {
+   "start": 2038.686,
+   "end": 2044.595,
+   "speaker": "Pavel",
+   "text": "So all of those applications, they stream their data and their events out into a global data hub."
+  },
+  {
+   "start": 2044.595,
+   "end": 2063.856,
+   "speaker": "Pavel",
+   "text": "Think big, big, big Kafka cluster. But that's Kafka, so you can read data out of it as a Kafka consumer, but if you want to have more modern API search, lookup, this, that, so we have an API service, all of the data. Somebody came to me today and said, Hey, have you heard of MCP?"
+  },
+  {
+   "start": 2063.856,
+   "end": 2069.015,
+   "speaker": "Pavel",
+   "text": "I'm like, Yes, of course I have. Why don't you guys build MCP for api..com?"
+  },
+  {
+   "start": 2069.495,
+   "end": 2088.44,
+   "speaker": "Pavel",
+   "text": "My answer is it is easy to build. Api. Epim Com speaks RSQL. I can build a server that will take your query, create RSQL, LLM will be able to do that easily, run it, give back the data. But I said it's not going to be useful because this is single dataset APIs."
+  },
+  {
+   "start": 2088.995,
+   "end": 2109.972,
+   "speaker": "Pavel",
+   "text": "Your questions are likely analytical. You likely want to ask something that expects me to do summary by month, this, this, this, give you a Which, that's a very different question. You ask me about MCP to an API, easy to do. Make it useful for your actual use case, much harder to do."
+  },
+  {
+   "start": 2109.972,
+   "end": 2115.29,
+   "speaker": "Pavel",
+   "text": "I likely need to do a lot more than just connectivity of tool to an LLM."
+  },
+  {
+   "start": 2115.69,
+   "end": 2129.646,
+   "speaker": "Pavel",
+   "text": "I need to understand what you're asking, figure out the orchestration that is required, maybe custom apps, maybe something else. Then you start hitting authentication, legacy apps, all the other roadblocks."
+  },
+  {
+   "start": 2129.646,
+   "end": 2149.089,
+   "speaker": "Pavel",
+   "text": "And in a way, the Talk to Your Data is an amazing prototype that we built, and I have a video about this. But we sort of stopped because we clearly sensed how steep the curve is to get it to actual Because what we wanted to do, what we envisioned we could do, was analytics democratized."
+  },
+  {
+   "start": 2149.089,
+   "end": 2157.625,
+   "speaker": "Pavel",
+   "text": "So you don't have to go to an analytical team, ask them to build you a new Power BI report, and them spending a week doing so."
+  },
+  {
+   "start": 2157.625,
+   "end": 2171.91,
+   "speaker": "Pavel",
+   "text": "You can just come into Dial and say, Hey, show me this, this, this, and this. And yes, we technically can do it. But to be able to do this for all kinds of questions you can ask about our data, that's a much harder thing to do."
+  },
+  {
+   "start": 2172.725,
+   "end": 2178.419,
+   "speaker": "Daniel",
+   "text": "Yeah. To your point, underlying systems might have limitations."
+  },
+  {
+   "start": 2178.419,
+   "end": 2205.352,
+   "speaker": "Daniel",
+   "text": "Think in analytics related use cases that we've encountered with our customers, Often I'll just ask the question around, Hey, if you gave this database schema or whatever it is to a reasonably educated college intern or whatever that is, and you ask what columns would be relevant to query based on"
+  },
+  {
+   "start": 2205.352,
+   "end": 2232.285,
+   "speaker": "Daniel",
+   "text": "this natural language query, you can pretty easily tease out, Well, I look at all these columns, I have field 157 and customnewfield. There's no way for just someone off yet to know anything about that. So it's not really a limitation of what's possible in terms of the technicality, like you said."
+  },
+  {
+   "start": 2232.525,
+   "end": 2239.085,
+   "speaker": "Daniel",
+   "text": "It's more of you're not always set up for success in terms of utility, like you mentioned."
+  },
+  {
+   "start": 2239.165,
+   "end": 2249.843,
+   "speaker": "Pavel",
+   "text": "And for data, that's where semantic layer comes in. So if you have descriptions of your columns, of your tables with business meaning Mhmm."
+  },
+  {
+   "start": 2249.843,
+   "end": 2272.504,
+   "speaker": "Pavel",
+   "text": "Then connecting that semantic layer with some data samples to LLM will allow it to write the query that you thought was impossible to write because it is impossible without the semantic layer sort of can explain the data that you have in business terms in the language that the questions will be"
+  },
+  {
+   "start": 2272.504,
+   "end": 2278.88,
+   "speaker": "Pavel",
+   "text": "asked of your assistant. That's what allows us to do this talk to a data analytics."
+  },
+  {
+   "start": 2279.12,
+   "end": 2293.178,
+   "speaker": "Daniel",
+   "text": "Yeah. Well, I know that we've talked about a lot of things. I think you are probably seeing a good number of use cases across your clients at EPAM and also your own experiments with Dial and other things."
+  },
+  {
+   "start": 2293.178,
+   "end": 2305.307,
+   "speaker": "Daniel",
+   "text": "I'm wondering as you kind of lay lay in bed at night or whenever you're thinking about the future of of AI or or maybe it's all the time or maybe it's maybe it's not, at night."
+  },
+  {
+   "start": 2305.307,
+   "end": 2320.605,
+   "speaker": "Daniel",
+   "text": "But, yeah, as as you kind of see what is to your point, just bringing it all the way back to the beginning, you see what is possible to do now, which even six months, a year ago, whatever it was, you know, it not possible."
+  },
+  {
+   "start": 2321.19,
+   "end": 2339.487,
+   "speaker": "Daniel",
+   "text": "What kind of is most exciting for you or most interesting for you to see how it plays out in the next six to twelve months? What is constantly on your mind of where things are going? Sounds like you know, how we work with these tools is one of those things."
+  },
+  {
+   "start": 2339.487,
+   "end": 2349.455,
+   "speaker": "Daniel",
+   "text": "We already talked about that a little bit, but what else is exciting for you or encouraging in terms of how you see these things developing?"
+  },
+  {
+   "start": 2349.455,
+   "end": 2365.489,
+   "speaker": "Pavel",
+   "text": "My answer may surprise you. When I think about it, don't, you know, think or anticipate any new greatness to come. I actually mostly worry. And I worry because I know that my thinking is linear."
+  },
+  {
+   "start": 2365.489,
+   "end": 2380.78,
+   "speaker": "Pavel",
+   "text": "Like most of us, even though looking back, we know that technology has been evolving rather exponentially, our ability to project into the future and think what's coming next is linear."
+  },
+  {
+   "start": 2381.26,
+   "end": 2401.9,
+   "speaker": "Pavel",
+   "text": "So I am unlikely to properly anticipate and get ready for and then expect, right, and wait for what's to come. I am sure to be surprised, and I guess as everybody else, I'll be doing my best to hold on, to not fall off. So I worry seeing how the entry barriers rise."
+  },
+  {
+   "start": 2401.9,
+   "end": 2418.04,
+   "speaker": "Pavel",
+   "text": "It's harder for more junior people to get in today. When I'm asked about skills I recommend that people focus on as far as trying to be better prepared for the future, I always answer it with the same things."
+  },
+  {
+   "start": 2418.04,
+   "end": 2432.837,
+   "speaker": "Pavel",
+   "text": "I always say fundamentals and then critical system thinking. And fundamentals, you can read about a lot, but you really master them when you work with them yourself, not when someone else works with them for you."
+  },
+  {
+   "start": 2432.837,
+   "end": 2451.053,
+   "speaker": "Pavel",
+   "text": "And not having them is likely gonna constrain you from being able to properly curate and orchestrate all these powerful AI agents. And when they get so powerful that they don't need you to curate and orchestrate them, then what does it do to you as an engineer?"
+  },
+  {
+   "start": 2451.053,
+   "end": 2460.685,
+   "speaker": "Pavel",
+   "text": "And maybe that's not the right thinking, but this is what I think about at night, like you asked, when I think about AI and what's coming."
+  },
+  {
+   "start": 2460.925,
+   "end": 2472.6,
+   "speaker": "Pavel",
+   "text": "I am excited as an engineer. I like using all of this. I just don't know how it's gonna reshape the industry and how it's gonna change my work, you know, in years to come."
+  },
+  {
+   "start": 2473.16,
+   "end": 2489.764,
+   "speaker": "Daniel",
+   "text": "Yeah. Well, I I think it's something, even in talking through with you kind of some of the work that you and I have been doing with agents and how that really has triggered a lot of questions in our own mind of what is the proper way of of working around this."
+  },
+  {
+   "start": 2489.764,
+   "end": 2499.981,
+   "speaker": "Daniel",
+   "text": "And I think there is going to be a you know, that is a widespread, issue that people are gonna have to navigate. So, yeah, I think it's I think it's very valid."
+  },
+  {
+   "start": 2499.981,
+   "end": 2512.945,
+   "speaker": "Daniel",
+   "text": "And we'll we will be interested to see how it develops, we'd love to have you back on the show to to have your learnings again in, in six or twelve months of of how it's shaking out, shaking out for you."
+  },
+  {
+   "start": 2513.265,
+   "end": 2516.065,
+   "speaker": "Daniel",
+   "text": "Really appreciate you joining. It's been a great conversation."
+  },
+  {
+   "start": 2516.065,
+   "end": 2517.585,
+   "speaker": "Pavel",
+   "text": "Thank you very much. It's been a pleasure."
+  },
+  {
+   "start": 2524.92,
+   "end": 2537.185,
+   "speaker": "Jerod",
+   "text": "Alright. That is our show for this week. If you haven't checked out our Changelog newsletter, head to changelog.com/news. There you'll find 29 reasons. Yes."
+  },
+  {
+   "start": 2537.345,
+   "end": 2545.265,
+   "speaker": "Jerod",
+   "text": "29 reasons why you should subscribe. I'll tell you reason number 17. You might actually start looking forward to Mondays."
+  },
+  {
+   "start": 2545.265,
+   "end": 2547.905,
+   "speaker": "Pavel",
+   "text": "Sounds like somebody's got a case of the Mondays."
+  },
+  {
+   "start": 2548.46,
+   "end": 2561.9,
+   "speaker": "Jerod",
+   "text": "28 more reasons are waiting for you at changelog.com/news. Thanks again to our partners at fly.io, to Brakemaster Cylinder for the Beats, and to you for listening. That is all for now, but we'll talk to you again next time."
+  }
+ ]
+}

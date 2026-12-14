@@ -1,0 +1,1248 @@
+{
+ "filename": "a1d3e8b7ca8144ff",
+ "source": "feed_vtt",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: We've all done RAG, now what?"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Longtime friend of the show Rajiv Shah returns to unpack lessons from a year of building retrieval-augmented generation (RAG) pipelines and reasoning models integrations. We dive into why so many AI pilots stumble, why evaluation and error analysis remain essential data"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "science skills, and why not every enterprise challenge calls for a large language model. Featuring: Rajiv Shah – LinkedIn Daniel Whitenack – Website, GitHub, X Upcoming Events: Join us at the Midwest AI Summit on November 13 in Indianapolis to hear world-class speakers share how they’ve scaled AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "solutions. Don’t miss the AI Engineering Lounge, where you can sit down with experts for hands-on guidance. Reserve your spot today! Register for upcoming webinars here!"
+  },
+  {
+   "start": 4.0,
+   "end": 19.001,
+   "speaker": "Jerod",
+   "text": "Welcome to the Practical AI podcast, where we break down the real world applications of artificial intelligence and how it's shaping the way we live, work, and create. Our goal is to help make AI technology practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 19.001,
+   "end": 36.22,
+   "speaker": "Jerod",
+   "text": "Whether you're a developer, business leader, or just curious about the tech behind the buzz, you're in the right place. Be sure to connect with us on LinkedIn, X, or Blue Sky to stay up to date with episode drops, behind the scenes content, and AI insights. You can learn more at practicalai.fm."
+  },
+  {
+   "start": 36.3,
+   "end": 37.58,
+   "speaker": "Jerod",
+   "text": "Now, onto the show."
+  },
+  {
+   "start": 49.035,
+   "end": 55.07,
+   "speaker": "Daniel",
+   "text": "Welcome to another episode of the Practical AI Podcast. I'm Daniel Wightnack."
+  },
+  {
+   "start": 55.07,
+   "end": 78.346,
+   "speaker": "Daniel",
+   "text": "I am CEO at Prediction Guard and not joined by Chris today, but very happy to be joined by a longtime friend of of the podcast and and friend of all things AI and data science online, Rajeev Shah from contextual AI, where he's the chief evangelist, and also, of course, TikToker extraordinaire all"
+  },
+  {
+   "start": 78.346,
+   "end": 83.675,
+   "speaker": "Daniel",
+   "text": "things. So welcome back to the show, Rajeev. It's great to have you."
+  },
+  {
+   "start": 83.675,
+   "end": 85.84,
+   "speaker": "Rajiv",
+   "text": "It's great to be back. Excited to talk."
+  },
+  {
+   "start": 85.84,
+   "end": 103.789,
+   "speaker": "Daniel",
+   "text": "Yeah. And we're we're close neighbors around the the Midwest as well. I'm looking forward to seeing you at the the Midwest AI Summit, which if if listeners don't know, both Chris and I will be at, the Midwest AI Summit, which is happening November 13 in Indianapolis."
+  },
+  {
+   "start": 103.789,
+   "end": 112.057,
+   "speaker": "Daniel",
+   "text": "So I think as you put it on LinkedIn, Rajeev, if you live anywhere near Corn and you like AI, then this is the place to be."
+  },
+  {
+   "start": 112.057,
+   "end": 125.3,
+   "speaker": "Daniel",
+   "text": "And actually Rajeev will be there giving a great talk about kind of this idea of, I think you're going to be talking about this stat, the ninety five percent of pilots that fail, why that might be."
+  },
+  {
+   "start": 125.38,
+   "end": 132.975,
+   "speaker": "Daniel",
+   "text": "Yeah, so great to have a fellow Midwest AI Silicon Prairie friend on the show as well."
+  },
+  {
+   "start": 132.975,
+   "end": 141.375,
+   "speaker": "Rajiv",
+   "text": "No, it's great to have these in person events here in the Midwest. Usually you have to kind of fly out to some large city to get that. It's nice to be able to kind of get that right in Indy."
+  },
+  {
+   "start": 141.47,
+   "end": 159.875,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah. So if you're interested in that, go to midwestaisummit.com and make sure and register for that. Hopefully we'll see you there in person. It's going to be a fun time. But it has been a while since we've had you on the show, Rajeev, and I'm sure there's a lot to catch up on."
+  },
+  {
+   "start": 159.955,
+   "end": 183.699,
+   "speaker": "Daniel",
+   "text": "It almost seems like last time we talked, there was kind of we were all getting into Rag and thinking about agents and reasoning models. We're trying things. People were gradually developing maybe what they thought would be a direction for best practices or ways to approach problems."
+  },
+  {
+   "start": 183.699,
+   "end": 198.33,
+   "speaker": "Daniel",
+   "text": "It would be interesting to hear from then to now how you've seen that world advance in these archetypal use cases that people are addressing with retrieval related frameworks?"
+  },
+  {
+   "start": 198.33,
+   "end": 207.327,
+   "speaker": "Rajiv",
+   "text": "Yeah, no, it's been amazing. About two and a half years ago, we were really giddy about the possibility of AI, but there was a lot of different things that we can do."
+  },
+  {
+   "start": 207.327,
+   "end": 220.932,
+   "speaker": "Rajiv",
+   "text": "And kind of since then, we've seen AI develop in certain ways where, for example, in code completion, code development tools, it's accelerated dramatically, even over the last year like that. And we're all kind of using those tools on a regular basis."
+  },
+  {
+   "start": 220.932,
+   "end": 230.58,
+   "speaker": "Rajiv",
+   "text": "And then in other areas, right, like chatbots, for example, we've seen some progress, but we've also seen that there's some things that are difficult to do with chatbots as well."
+  },
+  {
+   "start": 230.66,
+   "end": 247.465,
+   "speaker": "Rajiv",
+   "text": "But I think, you know, it's been incredible to see just the continued development of AI in terms of the capabilities, the smartness, the ability to kind of use tools to find search information that there's still so much for all of us to do in our lives, kind of for those of us that work with AI."
+  },
+  {
+   "start": 247.8,
+   "end": 248.669,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 248.669,
+   "end": 272.357,
+   "speaker": "Daniel",
+   "text": "And I guess, certainly there's a lot of people still I guess when I interact with customers or hear from other people in the industry, still a lot of people are wanting, as their first things, to kind of whatever is build a rag chatbot, which maybe for those listeners out there that are maybe not as"
+  },
+  {
+   "start": 272.357,
+   "end": 286.57,
+   "speaker": "Daniel",
+   "text": "familiar with this, they've maybe heard rag this and raggedy rag that and all of that. Maybe just remind listeners what rag is and how retrieval may fit into some of this AI stuff."
+  },
+  {
+   "start": 286.57,
+   "end": 300.853,
+   "speaker": "Rajiv",
+   "text": "Yeah. And I'll start simply. Even a couple of years ago, I was kind of working with the earliest large language models and people would be like, I like ChatGPT, but it doesn't know anything about me or my company. Like, how can I train it to know all that knowledge?"
+  },
+  {
+   "start": 300.853,
+   "end": 305.9,
+   "speaker": "Rajiv",
+   "text": "And what we figured out is that it's not about really training that model about the knowledge."
+  },
+  {
+   "start": 305.98,
+   "end": 322.455,
+   "speaker": "Rajiv",
+   "text": "It's instead finding that knowledge, searching that knowledge, passing that on to the model, and then be able to use that. And that's where kind of this idea of retrieval, finding stuff, and then augmenting the generation, augmenting the written response for that came about."
+  },
+  {
+   "start": 322.455,
+   "end": 329.285,
+   "speaker": "Rajiv",
+   "text": "And I think RAG today is kind of one of the most important or it's one of the most widely used use cases, I'd say,"
+  },
+  {
+   "start": 329.285,
+   "end": 331.33,
+   "speaker": "Daniel",
+   "text": "the general AI space. Yeah."
+  },
+  {
+   "start": 331.33,
+   "end": 349.825,
+   "speaker": "Rajiv",
+   "text": "Every company is probably running some type of rag at this point for searching its internal knowledge, helping folks figure out through HR documentation, using it for customer support. There's a lot of use cases where we have huge amounts of information. We want to be able to find things from that."
+  },
+  {
+   "start": 349.825,
+   "end": 356.135,
+   "speaker": "Rajiv",
+   "text": "But we also want to use the smarts of AI for that. We don't want a Google search results of 20 things."
+  },
+  {
+   "start": 356.375,
+   "end": 370.99,
+   "speaker": "Rajiv",
+   "text": "We want a nice AI summary of it or we want to extract out all the information. I just want the names and dates out of all this. I don't need to read every one. And so that's where the AI really comes into it and why Rag is so powerful and we see it so widely used."
+  },
+  {
+   "start": 371.325,
+   "end": 385.738,
+   "speaker": "Daniel",
+   "text": "Yeah, and I love what you were saying, just sort of contrasting this with training or even fine tuning. I find this, of course, to be a very widespread misconception about how these tools work."
+  },
+  {
+   "start": 385.738,
+   "end": 401.422,
+   "speaker": "Daniel",
+   "text": "Even ChatGPT, the application, it does seem like it kind of quote trains on your information that you put in, your previous chat history, etcetera. And then it's almost like you have a model of your own, right?"
+  },
+  {
+   "start": 401.422,
+   "end": 412.325,
+   "speaker": "Daniel",
+   "text": "It almost seems like OpenAI has a separate model for every person on the planet, which is not feasible from the data science training perspective."
+  },
+  {
+   "start": 412.325,
+   "end": 428.285,
+   "speaker": "Daniel",
+   "text": "So could you highlight some of those things and highlight, I know you educate a lot as well, so I'm sure you've seen this as well. There's kind of this jargon of training thrown around a lot, which is confusing maybe in how it's used. Yeah."
+  },
+  {
+   "start": 428.285,
+   "end": 442.348,
+   "speaker": "Rajiv",
+   "text": "Yeah. And I think partly is a lot of these companies want to make you think that they have one thing that does everything in the world. But if you actually take a look at something like ChatGPT, it's a system. It actually composes of multiple parts."
+  },
+  {
+   "start": 442.348,
+   "end": 448.73,
+   "speaker": "Rajiv",
+   "text": "So if you were trying to build your own ChatGPT, these are some of the things that you would have to think about."
+  },
+  {
+   "start": 448.89,
+   "end": 464.385,
+   "speaker": "Rajiv",
+   "text": "So one is I need to be able to retrieve from lots of different sources. I have all my knowledge inside my companies, inside of Confluence. I need to be able to access and retrieve that. That could be one thing. So one thing is using Rag, being able to access tools."
+  },
+  {
+   "start": 465.185,
+   "end": 479.984,
+   "speaker": "Rajiv",
+   "text": "Another thing is memory. Like I wanted to remember that last conversation I had, whether it was two things I said ago or like one of the nice things about ChatGPT is you can come back a conversation or a day later and it remembers a lot about you."
+  },
+  {
+   "start": 479.984,
+   "end": 486.455,
+   "speaker": "Rajiv",
+   "text": "It could maybe a little bit scary sometimes how much it remembers about you and how well it can profile you."
+  },
+  {
+   "start": 486.455,
+   "end": 504.25,
+   "speaker": "Rajiv",
+   "text": "And so this is kind of what we see inside of AI engineering as context engineering, where there's a number of different parts of managing interactions with these models, whether it's rag, whether it's remembering the memory, when it's knowing how to summarize conversations to do things like multi"
+  },
+  {
+   "start": 504.25,
+   "end": 511.38,
+   "speaker": "Rajiv",
+   "text": "turn so we can have those repeated conversations, but keep track of what was said earlier in our conversations as well."
+  },
+  {
+   "start": 511.655,
+   "end": 536.39,
+   "speaker": "Daniel",
+   "text": "Yeah, so I love that idea of context engineering. How is that idea of context engineering kind of different from what we would maybe from the traditional data science side consider model training, I guess? So there's almost like a pipelining mindset versus an actual GPU model training piece."
+  },
+  {
+   "start": 536.47,
+   "end": 553.284,
+   "speaker": "Rajiv",
+   "text": "Yeah. I think what's remarkable nowadays is the amount of information that's stored inside of these large language models. I do a thing when I kind of talk about large language models where imagine if you were sitting outside and kind of reading a book and you could read all day, all night."
+  },
+  {
+   "start": 553.284,
+   "end": 563.28,
+   "speaker": "Rajiv",
+   "text": "If you read for ten years, I think that's on the order of something like about a billion tokens. And these models are trained on the order of like 15,000,000,000,000 tokens."
+  },
+  {
+   "start": 563.52,
+   "end": 568.639,
+   "speaker": "Rajiv",
+   "text": "So it's just an inconceivable amount of information that these models hold inside there."
+  },
+  {
+   "start": 568.639,
+   "end": 584.169,
+   "speaker": "Rajiv",
+   "text": "And I think one of the biggest improvements we've seen in these models is not only kind of stuffing all that information in there, it's effectively using all of that information in there, that these models really today are untapped in terms of everything they can do."
+  },
+  {
+   "start": 584.169,
+   "end": 599.815,
+   "speaker": "Rajiv",
+   "text": "And it's one of these things on the technical side is why you see that the capabilities of the models have continued to grow without them necessarily having to grow immensely in size simply because we're better tapping into all the abilities that they have inside them."
+  },
+  {
+   "start": 599.815,
+   "end": 618.262,
+   "speaker": "Daniel",
+   "text": "Yeah. And I know you're up for this because we know each other, but I'll present a scenario to you that sometimes comes up for us, whether I'm teaching a workshop or something, and you can help us understand how this retrieval type of thing fits in."
+  },
+  {
+   "start": 618.262,
+   "end": 640.19,
+   "speaker": "Daniel",
+   "text": "So I often Maybe I'm talking to folks in healthcare, and what's interesting is there's all of this huge amount of data that these models have been trained on. And there is good, let's say, medical information in that data, right? Or there's care guidelines for nurses or medics or whatever it is."
+  },
+  {
+   "start": 640.19,
+   "end": 658.805,
+   "speaker": "Daniel",
+   "text": "Let's take that as an example. The interesting thing is there's even if you think about factuality in a situation, it is kind of relative in the sense that if I'm a medic that works for this provider, let's say their care guidelines are different from another provider."
+  },
+  {
+   "start": 658.805,
+   "end": 676.59,
+   "speaker": "Daniel",
+   "text": "Or if I'm treating maybe children, those guidelines are probably different than if I'm treating or senior adults or something like that. So there can be these facts out there that actually conflict with one another. It's really You talked about the context."
+  },
+  {
+   "start": 676.59,
+   "end": 681.532,
+   "speaker": "Daniel",
+   "text": "It's really about the context that you're working in, what it should pull."
+  },
+  {
+   "start": 681.532,
+   "end": 701.299,
+   "speaker": "Daniel",
+   "text": "So these models, assuming that all that information is public, right, like you said, and it's been scraped off the internet, all of that's kind of You could imagine that maybe somehow that is embedded somewhere in the model, the base model, so whether we're talking about LAMA or GPT or whatever."
+  },
+  {
+   "start": 701.299,
+   "end": 716.725,
+   "speaker": "Daniel",
+   "text": "Let's say I'm a healthcare company, but I'm interested context. Now, how do I make that connection? Still use maybe, I'm not going to retrain that model, but how do I use the model then in this context of kind of conflicting facts?"
+  },
+  {
+   "start": 716.965,
+   "end": 730.58,
+   "speaker": "Rajiv",
+   "text": "Yeah, absolutely. As much as the models know and been trained so widely, they don't know everything. And so sometimes that's you have your own information. You want to pass that into the model. And so that's where that retrieval augmented generation comes in."
+  },
+  {
+   "start": 730.58,
+   "end": 735.084,
+   "speaker": "Rajiv",
+   "text": "We want to grab that information and and then we want to pass it into the model."
+  },
+  {
+   "start": 735.084,
+   "end": 751.243,
+   "speaker": "Rajiv",
+   "text": "And this is where for folks who are in the space for a while prompt engineering comes into play, where we think about the inputs that go into the model, where we take the facts that we know about our own given situation, along with maybe some instructions for what we want along with it."
+  },
+  {
+   "start": 751.243,
+   "end": 766.445,
+   "speaker": "Rajiv",
+   "text": "And that all of that is manipulating the context, right? The larger world that this model is sitting within there. And by manipulating and giving it information, instructions and other facts, we can get outputs that better match kind of what we're looking for like that."
+  },
+  {
+   "start": 766.445,
+   "end": 774.092,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah, that's great. And I guess there's another term that's been thrown around the last couple of years."
+  },
+  {
+   "start": 774.092,
+   "end": 792.932,
+   "speaker": "Daniel",
+   "text": "One would be this kind of retrieval piece, which you've talked about, and this idea that in the context of a certain question or something, I'm able to connect to one of my internal data sources, get that right There's this other thing that would be related to reasoning."
+  },
+  {
+   "start": 792.932,
+   "end": 806.14,
+   "speaker": "Daniel",
+   "text": "Now, some people might just consider that all generative AI models reason in one way or another, but it is now almost like a term of art. It means a certain thing talking about these models."
+  },
+  {
+   "start": 806.14,
+   "end": 812.46,
+   "speaker": "Daniel",
+   "text": "Could you help highlight that also to put that in context? And then maybe we'll circle around and combine some of these things."
+  },
+  {
+   "start": 812.54,
+   "end": 824.459,
+   "speaker": "Rajiv",
+   "text": "Yeah. A lot of times when we talk about models, we want to make it convenient to help people explain things until we kind of anthropomorphize them, right? We give them human like qualities when they're not actually human like qualities."
+  },
+  {
+   "start": 824.459,
+   "end": 831.125,
+   "speaker": "Rajiv",
+   "text": "And so, for example, reasoning is something we say for these models. Now they're not reasoning like a human would through a problem."
+  },
+  {
+   "start": 831.7,
+   "end": 842.194,
+   "speaker": "Rajiv",
+   "text": "But what we typically mean kind of when we think about reasoning with these models is they're doing lots of extra steps and they're doing these steps in a logical way to better solve a problem."
+  },
+  {
+   "start": 842.194,
+   "end": 857.962,
+   "speaker": "Rajiv",
+   "text": "So if you take kind of a math word problem, a great way to see this is if you take a word problem like the train is moving east, you know, at 50 miles an hour and another train is moving west another 40 miles an hour and you have to figure out like what point they're going to cross, right?"
+  },
+  {
+   "start": 857.962,
+   "end": 874.11,
+   "speaker": "Rajiv",
+   "text": "There's no kind of quick answer to that. You need to kind of calculate the first train, calculate the second train, and then you can figure out the solution. And what we've done, and that's what these reasoning models have done, is we've trained them that don't come up with the answer right away."
+  },
+  {
+   "start": 874.615,
+   "end": 885.015,
+   "speaker": "Rajiv",
+   "text": "Think through it. Think about the first thing. Think about the second thing. Connect all the dots and then put an answer in. And the way we've done this is we've literally given the model."
+  },
+  {
+   "start": 885.095,
+   "end": 897.091,
+   "speaker": "Rajiv",
+   "text": "Well, we've trained it in multiple ways, but in some ways we've literally give the model an example of, hey, this is how I solve this word problem. I did this all these steps here. I want you to learn how to go through these problems step by step."
+  },
+  {
+   "start": 897.091,
+   "end": 909.865,
+   "speaker": "Rajiv",
+   "text": "And this is where we differ from two and a half years ago when the first models didn't know how to do that. Those first models, all we had trained it up was like, hey, tell me if a movie is a good movie or a bad movie or tell me if this sentiment is happy or sad."
+  },
+  {
+   "start": 910.105,
+   "end": 921.61,
+   "speaker": "Rajiv",
+   "text": "But since then, we've had time to develop more training data. We've given them more complex training. And the cool thing is the models have picked up. They've been able to learn this capability for doing this."
+  },
+  {
+   "start": 921.61,
+   "end": 928.27,
+   "speaker": "Rajiv",
+   "text": "And so now we're able to do this much more complex kind of I'm doing the air quotes of reasoning to solve these problems."
+  },
+  {
+   "start": 928.35,
+   "end": 940.984,
+   "speaker": "Daniel",
+   "text": "Yeah, I guess one thing that people, and this is part of why I really enjoy watching your videos online, is you often break down a lot of this jargon and kind of help."
+  },
+  {
+   "start": 940.984,
+   "end": 959.066,
+   "speaker": "Daniel",
+   "text": "It's almost like people feel the shock of all of this terminology and a new model coming out every 30 minutes or whatever it is, and just not really knowing how to deal with that. And there's kind of all of these things that have happened."
+  },
+  {
+   "start": 959.066,
+   "end": 970.111,
+   "speaker": "Daniel",
+   "text": "So there's reasoning models, there's small language models, there's tool calling, there's retrieval, there's all of these different mix of things."
+  },
+  {
+   "start": 970.111,
+   "end": 992.732,
+   "speaker": "Daniel",
+   "text": "Based on your experience, both what you've implemented personally, also what you've seen and interacted with folks on, if people could bring in some focus and maybe imagine a company's getting into AI, however they view AI transformation within their organization, and they're thinking about some of"
+  },
+  {
+   "start": 992.732,
+   "end": 1003.475,
+   "speaker": "Daniel",
+   "text": "the use cases that are the initial ones on their roadmap at the time being, what would you encourage them to pick the signal out of the noise?"
+  },
+  {
+   "start": 1003.475,
+   "end": 1009.523,
+   "speaker": "Daniel",
+   "text": "So what would you encourage them to maybe focus on to see some of that time to value upfront?"
+  },
+  {
+   "start": 1009.523,
+   "end": 1025.649,
+   "speaker": "Daniel",
+   "text": "Not that they don't want to explore some of the other topics that are happening or read about them or whatever that is, but how would you at least recommend to get that best time to value, or maybe just the things that are producing the most value?"
+  },
+  {
+   "start": 1025.649,
+   "end": 1038.59,
+   "speaker": "Daniel",
+   "text": "And you could maybe flip that as well and say, what are some of those things that are cool things, but maybe let's wait and see what happens and maybe just sort of don't get distracted at the moment."
+  },
+  {
+   "start": 1038.99,
+   "end": 1047.671,
+   "speaker": "Rajiv",
+   "text": "Yeah. Mean, you're taking me away from all the fun, cool technologies that are the latest, like automation, things that I can kind of fire up like that."
+  },
+  {
+   "start": 1047.671,
+   "end": 1062.348,
+   "speaker": "Rajiv",
+   "text": "I think when you're thinking about this from the perspective of kind of a company, if you're kind of a manager in these situations, you have to figure out what use cases you want to put on a very different hat than just thinking about the technology itself."
+  },
+  {
+   "start": 1062.348,
+   "end": 1071.2,
+   "speaker": "Rajiv",
+   "text": "And I can tell you this, like I was burned from personal experience when I was just starting out in data science. I was entranced by the latest technology."
+  },
+  {
+   "start": 1071.2,
+   "end": 1085.867,
+   "speaker": "Rajiv",
+   "text": "So I remember, right, we were talking about code development. Like ten years ago, I was working at State Farm and I think Andrij Karpathy has written his paper about the unreasonable effectiveness of LSTMs. It was something like that."
+  },
+  {
+   "start": 1085.867,
+   "end": 1095.52,
+   "speaker": "Rajiv",
+   "text": "But part of that paper had the idea of you could translate code, you could complete code from one language to another. And I was like, hey, come on, guys."
+  },
+  {
+   "start": 1095.52,
+   "end": 1102.0,
+   "speaker": "Rajiv",
+   "text": "Like, we've got a lot of this cobalt code sitting around. Like, give me some give me a few GPUs and some data and I can"
+  },
+  {
+   "start": 1102.0,
+   "end": 1102.32,
+   "speaker": "Daniel",
+   "text": "do it."
+  },
+  {
+   "start": 1102.365,
+   "end": 1119.731,
+   "speaker": "Rajiv",
+   "text": "I'll solve this. Naive. They didn't fund that project or anything, but I think, yes, it can be very easy to be kind of seduced by the technologies, kind of what a shiny demo is versus when you're in an organization, you really have to think about kind of the problems that you have."
+  },
+  {
+   "start": 1119.731,
+   "end": 1129.645,
+   "speaker": "Rajiv",
+   "text": "Part of it will be, you know, how complicated this is from a technical point of view to get it up and running. That's one factor, But that's not the only factor."
+  },
+  {
+   "start": 1129.645,
+   "end": 1133.277,
+   "speaker": "Rajiv",
+   "text": "We also need to consider what's the value to this organization."
+  },
+  {
+   "start": 1133.277,
+   "end": 1149.018,
+   "speaker": "Rajiv",
+   "text": "I talk to lots of enterprises on a regular basis and I see often what I call science experiments where teams like the latest technology, they go out and kind of run this stuff, but there's no way for them to actually get that implemented inside the company in a useful way."
+  },
+  {
+   "start": 1149.018,
+   "end": 1154.38,
+   "speaker": "Rajiv",
+   "text": "And they're literally just kind of interesting experiments that people are running like that."
+  },
+  {
+   "start": 1154.785,
+   "end": 1163.665,
+   "speaker": "Daniel",
+   "text": "Does that get partially to like the ninety five percent of AI pilot failing type of report from MIT?"
+  },
+  {
+   "start": 1163.745,
+   "end": 1181.255,
+   "speaker": "Rajiv",
+   "text": "Absolutely. Now, the 95%, of course, is like a little bit of a hype number that they like to put out in this. And for those of us who've been in the space for a while, we remember the fact of 80% of data science projects fail, I think was something that we had. And to some extent, that's okay."
+  },
+  {
+   "start": 1181.255,
+   "end": 1186.615,
+   "speaker": "Rajiv",
+   "text": "You can't expect every initiative, every experiment, everything that you start to succeed."
+  },
+  {
+   "start": 1187.015,
+   "end": 1199.324,
+   "speaker": "Rajiv",
+   "text": "You want things to fail because partly is if something works, that means you have to maintain it. You have to monitor it. You have to put up a lot of guards around it. There's a cost for something that actually succeeds."
+  },
+  {
+   "start": 1199.324,
+   "end": 1205.31,
+   "speaker": "Rajiv",
+   "text": "But when we talk about AI, it's very easy to build a cool demo, but it's not only the value to the company."
+  },
+  {
+   "start": 1205.31,
+   "end": 1214.741,
+   "speaker": "Rajiv",
+   "text": "You have to figure out how to integrate this into people's everyday work life. And so you can build a very shiny widget that sits and can do something awesome."
+  },
+  {
+   "start": 1214.741,
+   "end": 1232.178,
+   "speaker": "Rajiv",
+   "text": "But if that's not inside somebody's regular workflow of how they work, the tools that they work in, if they're not properly trained on how to use it, if their leadership isn't supporting you to use it, there's lots of factors like that that go into why people might not actually adopt and use a"
+  },
+  {
+   "start": 1232.178,
+   "end": 1239.77,
+   "speaker": "Rajiv",
+   "text": "technology. And it's really nothing about AI. It's really about organizational change and introducing technology into companies."
+  },
+  {
+   "start": 1240.015,
+   "end": 1256.19,
+   "speaker": "Daniel",
+   "text": "Yeah, I know from just a founder perspective, can be, know, just from a different side of this, it can be frustrating when you see like, Oh, there's this company over here that the technology side is fairly simple."
+  },
+  {
+   "start": 1256.19,
+   "end": 1273.725,
+   "speaker": "Daniel",
+   "text": "Like, oh, it's just a simple model that does a simple thing, or a browser extension that does this. And you're like, wow, I could have vibe coded that in a weekend. How are they scaling to the moon? We have all this cool technology."
+  },
+  {
+   "start": 1274.445,
+   "end": 1295.671,
+   "speaker": "Daniel",
+   "text": "And I think part of it is that side of it that you talked about, part of the hard problem is cracking what actually does provide value to your organization, what can be adopted, how you communicate that, how you tell that story, and how you deliver on your promises, how you provide customer support."
+  },
+  {
+   "start": 1295.671,
+   "end": 1314.562,
+   "speaker": "Daniel",
+   "text": "A lot of that is not really related to the technology and that component. So maybe, I don't know if this would be accurate to say, but maybe the first step people could take is just getting something off the ground that's fairly simple and interacts with an AI model."
+  },
+  {
+   "start": 1314.562,
+   "end": 1324.821,
+   "speaker": "Daniel",
+   "text": "Maybe it's just to do a very simple task, but really pushing that through, like you say, to be embedded in a product or be embedded in a process."
+  },
+  {
+   "start": 1324.821,
+   "end": 1339.325,
+   "speaker": "Daniel",
+   "text": "That may be the best way for people to kind of start that journey is to really start from that simple side and deal with some of, in all honesty, the harder problems around the periphery of the technology."
+  },
+  {
+   "start": 1339.91,
+   "end": 1357.252,
+   "speaker": "Rajiv",
+   "text": "And I think a big part of that, like what you're saying, is just to get closer to those end users, the stakeholders, because I think once you often cut through that, sometimes you figure out that really they don't necessarily need a fancy kind of GPT-five model to solve their problems."
+  },
+  {
+   "start": 1357.252,
+   "end": 1370.956,
+   "speaker": "Rajiv",
+   "text": "Maybe you can solve it with almost a simple if then rule that you can just implement in And some so this is where kind of looking at the data, spending time talking to those end users that often gives you a much better result."
+  },
+  {
+   "start": 1370.956,
+   "end": 1377.02,
+   "speaker": "Rajiv",
+   "text": "It's going to give you the biggest bang for your buck than going out and reading some archive paper."
+  },
+  {
+   "start": 1377.02,
+   "end": 1388.035,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah, that's true. And I guess now you should just have the AI model read the paper for you and give you some summary points. A big fan"
+  },
+  {
+   "start": 1388.035,
+   "end": 1394.995,
+   "speaker": "Rajiv",
+   "text": "of that. On my walks, often just sit and I'll talk to Chad GPT and we'll talk through papers and what are the main technical points and stuff."
+  },
+  {
+   "start": 1394.995,
+   "end": 1411.386,
+   "speaker": "Daniel",
+   "text": "Yeah, I'm glad I'm not the only one. Thanks for validating that. I guess getting back more into the development, retrieval kind of reasoning stuff, what are some of the Now that we've been working with this technology for a while, we've got more cycles."
+  },
+  {
+   "start": 1411.386,
+   "end": 1425.315,
+   "speaker": "Daniel",
+   "text": "Someone can spin up a rag pipeline in whatever, ten minutes I can spin it up and I have something going. But it's another thing to kind of, of course, scale that, maintain it over time, deal with some of the issues."
+  },
+  {
+   "start": 1426.435,
+   "end": 1439.283,
+   "speaker": "Daniel",
+   "text": "I guess my question is what pitfalls are people falling into that maybe we didn't know about whatever it was a year ago when we were kind of just getting into these initial kind of naive rag sorts of things?"
+  },
+  {
+   "start": 1439.283,
+   "end": 1445.055,
+   "speaker": "Daniel",
+   "text": "What challenges or consistent challenges and pitfalls do you see people kind of falling into?"
+  },
+  {
+   "start": 1445.295,
+   "end": 1463.378,
+   "speaker": "Rajiv",
+   "text": "Yeah, think the consistent thing I see with something like RAG is it's fairly easy to build a quick demo. You can grab an off the shelf embedding model to do that. You can combine that with a generation model like an OpenAI model and you can build yourself a quick kind of proof of concepts."
+  },
+  {
+   "start": 1463.378,
+   "end": 1473.755,
+   "speaker": "Rajiv",
+   "text": "I think the trouble that people get into with it is scaling it up. It's great on 100 documents, but now all of a sudden I have to go to 100,000 or 1,000,000 documents."
+  },
+  {
+   "start": 1473.755,
+   "end": 1490.609,
+   "speaker": "Rajiv",
+   "text": "How am I going to do that? Or when I first did my demo, I did a couple of very simple queries, text extraction queries. But now when I put it out in front of my users, I find out all of a sudden they're not giving nice one sentence queries."
+  },
+  {
+   "start": 1490.609,
+   "end": 1501.775,
+   "speaker": "Rajiv",
+   "text": "They're just asking two words and then I need to add a query reformulation step or something to do that. Or the accuracy is not kind of what I was looking for."
+  },
+  {
+   "start": 1502.015,
+   "end": 1511.935,
+   "speaker": "Rajiv",
+   "text": "And so I've added a bunch of pieces in there. I've added a re ranker. I've added other steps. But now my latency is suffering, right? There's all these kind of trade offs as you kind of get to production."
+  },
+  {
+   "start": 1511.935,
+   "end": 1527.509,
+   "speaker": "Rajiv",
+   "text": "And then you're like, oh, you know, do I go back and you go and you look online and you see that, oh, wait a minute, there's like 15 I think there's like 25, 30 flavors of rag. You're like, oh, did I set up my infrastructure wrong? Oh, do I go back and I change my chunking strategies?"
+  },
+  {
+   "start": 1527.509,
+   "end": 1540.515,
+   "speaker": "Rajiv",
+   "text": "I can see there's 10 different chunking strategies people are doing that. And so I think this is the cycle of where it's very easy to get started, but getting to that final kind of production quality rag can kind of be a little worrisome."
+  },
+  {
+   "start": 1540.67,
+   "end": 1557.433,
+   "speaker": "Daniel",
+   "text": "Yeah. And do you think that that's where the real human engineering piece of this development still will be with us for some time? Because to some degree, you can describe let's say describe that sort of problem to my AI coding assistant."
+  },
+  {
+   "start": 1557.433,
+   "end": 1573.14,
+   "speaker": "Daniel",
+   "text": "Is it reasonable for me to think that that kind of debugging and process could help me, or that kind of assistant type of thing could help me get to the bottom of this or update my retrieval pipeline and that sort of thing?"
+  },
+  {
+   "start": 1573.3,
+   "end": 1587.5,
+   "speaker": "Rajiv",
+   "text": "So I'm kind of optimistic that the reasoning models that we have now are going to get us much farther towards helping you solve that problem. Now, of course, that reasoning model's got to understand how you're thinking about how to solve that problem."
+  },
+  {
+   "start": 1587.5,
+   "end": 1602.606,
+   "speaker": "Rajiv",
+   "text": "But already today, if you take the traditional Rag approach, for example, but you pair it with one of the reasoning models that can make tool calls, can kind of look at the results that come back, think about it, decide, hey, I want to re query it in a different way."
+  },
+  {
+   "start": 1602.606,
+   "end": 1617.315,
+   "speaker": "Rajiv",
+   "text": "You can improve the quality of your results in that way by using that reasoning to do that. So I'm pretty optimistic that we're going to keep finding new ways as long as there are workflows that we can train these models on that are fairly, let's say, logical."
+  },
+  {
+   "start": 1617.315,
+   "end": 1620.115,
+   "speaker": "Daniel",
+   "text": "Or typo. Yeah, exactly. Gotcha."
+  },
+  {
+   "start": 1620.115,
+   "end": 1634.49,
+   "speaker": "Rajiv",
+   "text": "A way we can connect the dots and teach the models to do that, that I think a lot of these things that if we give it the budget for spending time thinking, doing those tokens there, it's going to cost us more latency, but we're going to see better results."
+  },
+  {
+   "start": 1634.49,
+   "end": 1644.99,
+   "speaker": "Rajiv",
+   "text": "And I think some of us, we already see that in using some of these tools like deep research, where we can see that by spending more time on the task, it's able to give us a better result."
+  },
+  {
+   "start": 1645.285,
+   "end": 1666.599,
+   "speaker": "Daniel",
+   "text": "Yeah. Yeah. And one area that we haven't talked about yet is this sort of world of agents, which I know is loaded term, it's probably related to what you were just talking about in terms of time of compute and steps in the process and the reasoning models and all of those sorts of things."
+  },
+  {
+   "start": 1666.599,
+   "end": 1670.434,
+   "speaker": "Daniel",
+   "text": "Could you help us parse apart from your perspective?"
+  },
+  {
+   "start": 1670.434,
+   "end": 1691.6,
+   "speaker": "Daniel",
+   "text": "It almost seems to me like it's one of those sure you remember when it seemed like every conversation I got on, the first part of the presentation was, what is the difference between data science and AI and machine learning, or the difference between machine learning and AI or whatever."
+  },
+  {
+   "start": 1691.6,
+   "end": 1705.818,
+   "speaker": "Daniel",
+   "text": "And at a certain point, I was like, well, these terms all mean nothing essentially because people use them so interchangeably. I feel like that's sort of where we're getting with agents and assistants and all of these sorts of terms."
+  },
+  {
+   "start": 1705.818,
+   "end": 1713.445,
+   "speaker": "Daniel",
+   "text": "But from your perspective, I guess if that word agent has a meaningful difference to you, what stands out in your mind there?"
+  },
+  {
+   "start": 1713.71,
+   "end": 1728.394,
+   "speaker": "Rajiv",
+   "text": "Yeah, and I think we all like the idea of this agent, right? Like something I can give a problem to and it solves the problem. And now I think where the definitions break down to is how much autonomy is this agent, how structured is what we do like that."
+  },
+  {
+   "start": 1728.394,
+   "end": 1741.055,
+   "speaker": "Rajiv",
+   "text": "But if we just think back about the bigger picture of like, I have a problem, it's not a straightforward problem that I want to give to an agent. Now, there's at least two different ways that we can kind of tackle this."
+  },
+  {
+   "start": 1741.055,
+   "end": 1752.639,
+   "speaker": "Rajiv",
+   "text": "One is I can give them a step by step list of instructions. And this is what we call a workflow often, do this, do this, do this. And then I can check their work at every step and make sure that they're on the track to solve it."
+  },
+  {
+   "start": 1752.639,
+   "end": 1765.595,
+   "speaker": "Rajiv",
+   "text": "Or I can just be like, this is the difference maybe between my kind of five year old and a 13 year old, my 13 year old, like I'll give them the list and I'll cross my fingers and hope that they'll finish it. And, you know, usually they do, but not always."
+  },
+  {
+   "start": 1766.475,
+   "end": 1783.684,
+   "speaker": "Rajiv",
+   "text": "But I'm not involved in every step of the way. And I think one of the things is we're watching the agents evolve and this is one of the big trade offs that developers have today is how much structure, how much babysitting am I doing for this agent? How do I do versus kind of the hands off?"
+  },
+  {
+   "start": 1783.684,
+   "end": 1801.25,
+   "speaker": "Rajiv",
+   "text": "Now, I think the trend is we're going to be able to do much more hands off. Just like we've seen these models be able to gain the reasoning ability over the last two years or so, I have no doubt that we're going to be able to train them to do more complex tasks, to be able to follow those steps."
+  },
+  {
+   "start": 1801.25,
+   "end": 1816.735,
+   "speaker": "Rajiv",
+   "text": "It's just a matter of kind of giving them the training data, having the experience to do that. So my bet is in the long term for many of these tasks, we'll be able to be much more hands off and the models themselves will strive to be able to solve them themselves."
+  },
+  {
+   "start": 1817.375,
+   "end": 1824.68,
+   "speaker": "Daniel",
+   "text": "I just thought it would be good to get your input on a theory I've been having, which is maybe related."
+  },
+  {
+   "start": 1824.68,
+   "end": 1842.057,
+   "speaker": "Daniel",
+   "text": "I mean, maybe it's an offshoot from what we're talking about, which is really maybe the ability to use these Vibe coding tools or others to or assistance or agents to update retrieval processes or kind of architect our AI pipelines, if you will."
+  },
+  {
+   "start": 1842.057,
+   "end": 1862.696,
+   "speaker": "Daniel",
+   "text": "I've had this sort of thought, and I'm curious about your opinion because you also have a background kind of pre generative AI in the data science world that previously I had in my mind this mental model of, on the one side, you have traditional software engineering, DevOps, infrastructure."
+  },
+  {
+   "start": 1862.696,
+   "end": 1881.065,
+   "speaker": "Daniel",
+   "text": "On the other side, you have business and the product and marketing, all those things. And in the middle is data scientists because you translate the business problems and understand how to connect it to the data and the tech and produce your predictive model."
+  },
+  {
+   "start": 1881.225,
+   "end": 1884.062,
+   "speaker": "Daniel",
+   "text": "You're living between those two worlds."
+  },
+  {
+   "start": 1884.062,
+   "end": 1905.45,
+   "speaker": "Daniel",
+   "text": "It's almost like I see that middle zone shrinking and shrinking and shrinking because those domain experts on the business side are actually able to use very sophisticated tools now to kind of self serve themselves a lot of the kind of maybe stuff that would normally fit on the plate of a data"
+  },
+  {
+   "start": 1905.45,
+   "end": 1927.275,
+   "speaker": "Daniel",
+   "text": "scientist. So part of me is wondering, me personally, like Daniel Witenack as a data scientist, what is the future of that data science world when this middle is shrinking? I'm curious if you also see it that way or see it slightly differently, and what your thoughts are in terms of that view. Yeah."
+  },
+  {
+   "start": 1927.595,
+   "end": 1938.111,
+   "speaker": "Rajiv",
+   "text": "So I don't think the data science world is changing at all. First of all, I'm excited that the bar is kind of dropping in terms of people being able to use code to build solutions."
+  },
+  {
+   "start": 1938.111,
+   "end": 1952.016,
+   "speaker": "Rajiv",
+   "text": "Like my nine year old can literally like vibe code of a game that he can play as well as my 23 year old who has a who has a degree in computer science. And you couldn't tell the difference between like the games that they built like that."
+  },
+  {
+   "start": 1952.016,
+   "end": 1960.955,
+   "speaker": "Rajiv",
+   "text": "So there's a great ability in just allowing everybody to be able to kind of more participate and work kind of with code that we're being able to see now."
+  },
+  {
+   "start": 1960.955,
+   "end": 1975.12,
+   "speaker": "Rajiv",
+   "text": "Now, how does that change something like data science? Like data science, the original triangle was, part of it was coding. I think data scientists were never thought of as really great coders, which is why were 80 trying to put in"
+  },
+  {
+   "start": 1976.16,
+   "end": 1979.095,
+   "speaker": "Daniel",
+   "text": "percent of those projects didn't make it past pilot too."
+  },
+  {
+   "start": 1979.095,
+   "end": 1994.31,
+   "speaker": "Rajiv",
+   "text": "Exactly. Right. Like they would not write production code and right. There was MLE engineers kind of became the offshoot to kind of do the production piece like that. Now, for me, it's a similar thing to like if you think of like journalists in media, right?"
+  },
+  {
+   "start": 1994.31,
+   "end": 2007.637,
+   "speaker": "Rajiv",
+   "text": "Everybody says, oh, right, everything's going online. We're not going to have any journalists. Well, if you think at the end of the day, a journalist is a storyteller telling you about kind of the facts of what's going on."
+  },
+  {
+   "start": 2007.637,
+   "end": 2022.045,
+   "speaker": "Rajiv",
+   "text": "For me, the data science is a similar piece where it's still kind of a mission, a work that we're doing in terms of we're helping a business solve problems by looking at their data. The tools have changed, but the same problem still exists."
+  },
+  {
+   "start": 2022.44,
+   "end": 2041.041,
+   "speaker": "Rajiv",
+   "text": "And I think this is the most important thing is you still need a flexible mind as a data scientist to be able to look at data, to be able to talk to a stakeholder, to be able to go out and figure out what is the coding, what is the math, the algorithms to bring to solve that problem where you need a"
+  },
+  {
+   "start": 2041.041,
+   "end": 2056.852,
+   "speaker": "Rajiv",
+   "text": "lot of this kind of left brain, right brain stuff. And so it's still a fairly unique role. And you can see this where you start talking to like AI engineers, where you have developers that are trying to kind of bridge this and solve the business problems."
+  },
+  {
+   "start": 2056.852,
+   "end": 2065.905,
+   "speaker": "Rajiv",
+   "text": "And we see one of the biggest problems they have is with evaluations. And for data scientists, they're trained on how to do evaluations coming up."
+  },
+  {
+   "start": 2065.905,
+   "end": 2081.025,
+   "speaker": "Rajiv",
+   "text": "Like you look at the data, you talk to people like error analysis, something that's built into kind of data scientists. But I always look over and see like how we have to kind of teach software developers that skill if they really want to be able to kind of do the same kind of work like that."
+  },
+  {
+   "start": 2081.24,
+   "end": 2093.632,
+   "speaker": "Daniel",
+   "text": "Yeah, that's super interesting. I kind of posed the question in maybe a little bit of a controversial way. I think I echo what you're saying."
+  },
+  {
+   "start": 2093.632,
+   "end": 2115.077,
+   "speaker": "Daniel",
+   "text": "I mean, there's elements of this in certain cases, in certain industries where, hey, if you're using computer vision to analyze parts coming off of medicine coming off of a pharma manufacturing line and needing to do that 10,000 times a minute."
+  },
+  {
+   "start": 2115.077,
+   "end": 2120.35,
+   "speaker": "Daniel",
+   "text": "This is not a problem that is like, hey, just prompt an LLM."
+  },
+  {
+   "start": 2121.71,
+   "end": 2136.626,
+   "speaker": "Daniel",
+   "text": "On one side, there's very hard modeling problems that need to be solved there. I think on the other side, to what you're saying, I also see this gap around AI engineering where it's, Okay, we can architect the pipeline."
+  },
+  {
+   "start": 2136.626,
+   "end": 2152.7,
+   "speaker": "Daniel",
+   "text": "And where I see a lot of people spinning their wheels is saying, Well, it seems like this is working. That's kind of where they end. And like, Well, we could also measure if it's working and construct a test set and maybe automate that."
+  },
+  {
+   "start": 2152.7,
+   "end": 2174.49,
+   "speaker": "Daniel",
+   "text": "And as we update our pipeline, we could test the retrieval and those sorts of things. Love that perspective around the evaluation especially. I guess you see that side being stressed more and more as maybe software engineers see that the future is AI related and really want to push into that?"
+  },
+  {
+   "start": 2174.49,
+   "end": 2181.861,
+   "speaker": "Rajiv",
+   "text": "So I see that there is kind of a growing emphasis for developers and engineers to understand evaluations and do that."
+  },
+  {
+   "start": 2181.861,
+   "end": 2200.762,
+   "speaker": "Rajiv",
+   "text": "My thing is that it's always going to be a little bit of attention for those folks because often the folks that are really good at software development have a very black and white way of looking at the world, that they focus on optimization, that there is a best solution, which necessarily isn't the"
+  },
+  {
+   "start": 2200.762,
+   "end": 2215.945,
+   "speaker": "Rajiv",
+   "text": "same type of mindset that you need. And of course, this is a graduated spectrum. Everybody's a little different. So this is where I think there's always going to be that gap between just having kind of software developers fully step into it."
+  },
+  {
+   "start": 2216.105,
+   "end": 2232.974,
+   "speaker": "Rajiv",
+   "text": "But I want to take up one other thing that you say is a lot of times, like the hype we see around generative AI and NVIDIA and stuff kind of draws out and makes kind of the problems that we can solve with generative AI kind of much bigger than I think the actual usefulness of them."
+  },
+  {
+   "start": 2232.974,
+   "end": 2245.955,
+   "speaker": "Rajiv",
+   "text": "And what I mean is that there's a lot of problems inside an enterprise that can be solved without large language models. And my worry is the folks inside them that have been doing data science for ten years know that."
+  },
+  {
+   "start": 2245.955,
+   "end": 2253.193,
+   "speaker": "Rajiv",
+   "text": "They know that I could use operations or optimization to solve this problem, or this is a time series problem to do that."
+  },
+  {
+   "start": 2253.193,
+   "end": 2267.61,
+   "speaker": "Rajiv",
+   "text": "My biggest fear is the people coming into kind of AI and data science nowadays aren't seeing those types of problems and understanding that there's a whole set of tools to be able to solve those problems where often kind of everything comes."
+  },
+  {
+   "start": 2267.885,
+   "end": 2272.205,
+   "speaker": "Rajiv",
+   "text": "We're using generative AI as the hammer for solving every type of problem like that."
+  },
+  {
+   "start": 2272.285,
+   "end": 2281.366,
+   "speaker": "Daniel",
+   "text": "Yeah, maybe this exists out there. And so I'm already building something, so someone can totally steal my idea if they want."
+  },
+  {
+   "start": 2281.366,
+   "end": 2296.891,
+   "speaker": "Daniel",
+   "text": "But I wonder if there exists out there this kind of idea of some sort of assistant that would live at the orchestration level above these kind of traditional data science tools and help you towards that analysis."
+  },
+  {
+   "start": 2296.891,
+   "end": 2312.71,
+   "speaker": "Daniel",
+   "text": "So just by way of example, I'm assuming you could put Facebook's profit for time series forecasting behind an MCP server and be able to have that discovered by this orchestration level and maybe guide people to that."
+  },
+  {
+   "start": 2312.71,
+   "end": 2334.313,
+   "speaker": "Daniel",
+   "text": "Now, that might not be the interface that you want to have for your time series modeling in production, but it could potentially guide folks to some of traditional data science tools and kind of help teach them maybe what they need to put in place that's not on the large language model side and"
+  },
+  {
+   "start": 2334.313,
+   "end": 2343.98,
+   "speaker": "Daniel",
+   "text": "actually have the large language model tell you that, Hey, I'm not the best for this and you should use Facebook profit or whatever."
+  },
+  {
+   "start": 2344.14,
+   "end": 2353.756,
+   "speaker": "Rajiv",
+   "text": "Yeah, I'm hoping that we'll be able to get to that. I think there's some element of These models are great for brainstorming, thinking through things, solutions through, too."
+  },
+  {
+   "start": 2353.756,
+   "end": 2370.17,
+   "speaker": "Rajiv",
+   "text": "But if the space is too large of possibilities of different ways to slice the problem, different ways to think about how you could set the predictions or what data to use, then even in LM, you're not going to be able to feed it all the relevant information to be able to actually kind of make that"
+  },
+  {
+   "start": 2370.17,
+   "end": 2382.77,
+   "speaker": "Rajiv",
+   "text": "decision. This is where as humans, we have to kind of often be the piece that takes in a lot of that disparate information and figure out like, okay, this is what the business really focuses on. Let's zoom it down to this piece."
+  },
+  {
+   "start": 2382.855,
+   "end": 2395.175,
+   "speaker": "Rajiv",
+   "text": "And now I'm going use my LM to help me think about, hey, there's three different tools here and strategies, like tell me the trade offs, let's figure out which I was doing this earlier today, like which package should I spend my time learning how to use to solve this problem."
+  },
+  {
+   "start": 2395.175,
+   "end": 2408.003,
+   "speaker": "Daniel",
+   "text": "Yeah, yeah, that makes sense. Well, Rajeev, I'm sure we'll have many other great conversations at the Midwest AI Summit and at upcoming or future podcast episodes."
+  },
+  {
+   "start": 2408.003,
+   "end": 2421.225,
+   "speaker": "Daniel",
+   "text": "But as we kind of get closer to the end here and you look out towards the future, what is it that kind of excites you about the next steps of our journey in this space?"
+  },
+  {
+   "start": 2421.545,
+   "end": 2437.594,
+   "speaker": "Rajiv",
+   "text": "Yeah, no, I mean, it's just been a great time of innovation inside of data science, which is why I love it. I mean, everything from kind of going from XGBoost to CNNs to kind of where we are now. And so I'm looking forward to more innovation, especially in kind of the area of large language models."
+  },
+  {
+   "start": 2437.594,
+   "end": 2451.925,
+   "speaker": "Rajiv",
+   "text": "But I also want to remind people, like we were talking about, there's a great wake of tools that are out there that I still like to point people to that might not get the most attention, but there's a lot of times a more efficient way of solving your problem as well."
+  },
+  {
+   "start": 2452.42,
+   "end": 2452.784,
+   "speaker": "Daniel",
+   "text": "Yeah."
+  },
+  {
+   "start": 2452.784,
+   "end": 2474.233,
+   "speaker": "Daniel",
+   "text": "And where would you Obviously, you produce a lot of content and that sort of thing, but as just a person that's more intimately familiar with that kind of ecosystem, if folks are like, Hey, you know, I heard, for example, I'm at a Rally Innovation Conference here in Indianapolis today, off in a"
+  },
+  {
+   "start": 2474.233,
+   "end": 2495.536,
+   "speaker": "Daniel",
+   "text": "corner, and I heard Kevin O'Leary from Shark Tank this morning, he was saying, Every day you should spend 30% of your mental capacity trying something new, like keep those juices flowing. So maybe it's our listeners today, they're taking away, hey, I should try one of these non Gen AI things."
+  },
+  {
+   "start": 2495.536,
+   "end": 2500.335,
+   "speaker": "Daniel",
+   "text": "Like, where would I even go to to start that? Any any suggestions?"
+  },
+  {
+   "start": 2500.335,
+   "end": 2508.326,
+   "speaker": "Rajiv",
+   "text": "Yeah, no, I love that idea of like spending a thirty minutes or an hour a day, like continual learning is the is the future like that."
+  },
+  {
+   "start": 2508.326,
+   "end": 2522.758,
+   "speaker": "Rajiv",
+   "text": "So I have my own content that I put out at logistics that tries to kind of inspire you to push you in different ways that kind of AI is doing, give people simple kind of nuggets like that. So I would of course kind of point to myself as well."
+  },
+  {
+   "start": 2522.758,
+   "end": 2538.92,
+   "speaker": "Rajiv",
+   "text": "I think the other area that I really like are newsletters. I think newsletters are a nice way to be able to take in all the information that's coming in, but in a little bit of a slower kind of meditative way rather than just kind of reacting to the latest trending post."
+  },
+  {
+   "start": 2538.92,
+   "end": 2558.045,
+   "speaker": "Daniel",
+   "text": "Yeah, that's awesome. And I'm sure we'll include a few links in our show notes to things that will be useful for people. But really appreciate you joining us again, Rajeev. Looking forward to seeing you in person. Yeah, keep up the great work."
+  },
+  {
+   "start": 2558.925,
+   "end": 2563.485,
+   "speaker": "Daniel",
+   "text": "It's always good to hear your perspective and looking forward to having you on the show again."
+  },
+  {
+   "start": 2563.485,
+   "end": 2569.43,
+   "speaker": "Rajiv",
+   "text": "Thanks so much. I think this is one of the longest running data science podcasts out there, so it's been great to be part of it. Thanks so"
+  },
+  {
+   "start": 2569.43,
+   "end": 2570.47,
+   "speaker": "Daniel",
+   "text": "much. Thanks."
+  },
+  {
+   "start": 2577.59,
+   "end": 2577.83,
+   "speaker": "Rajiv",
+   "text": "All"
+  },
+  {
+   "start": 2577.83,
+   "end": 2592.779,
+   "speaker": "Jerod",
+   "text": "right, that's our show for this week. If you haven't checked out our website, head to practicalai.fm and be sure to connect with us on LinkedIn, X, or Blue Sky. You'll see us posting insights related to the latest AI developments, and we would love for you to join the conversation."
+  },
+  {
+   "start": 2592.779,
+   "end": 2599.405,
+   "speaker": "Jerod",
+   "text": "Thanks to our partner Prediction Guard for providing operational support for the show. Check them out at predictionguard.com."
+  },
+  {
+   "start": 2599.86,
+   "end": 2606.74,
+   "speaker": "Jerod",
+   "text": "Also, thanks to Breakmaster Cylinder for the beats and to you for listening. That's all for now, but you'll hear from us again next week."
+  }
+ ]
+}
