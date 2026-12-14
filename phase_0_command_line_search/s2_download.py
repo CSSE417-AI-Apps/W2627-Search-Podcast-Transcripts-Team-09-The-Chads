@@ -5,7 +5,9 @@ For every episode in data/{folder_name}/episodes.json:
   - if it has a vtt_url, save the VTT as raw_transcripts/{filename}.vtt
   - otherwise save the audio as audio/{filename}.mp3 (or .m4a), for Whisper
 A podcast marked "transcripts": "vtt_only" in data/podcasts.json never
-downloads audio: its episodes without a VTT are skipped.
+downloads audio: its episodes without a VTT are skipped. A podcast with
+"audio_since": "YYYY-MM-DD" only downloads audio for episodes on or after
+that date (episodes with a VTT are unaffected).
 
 Files that are already downloaded are skipped, so rerunning after a crash
 or Ctrl-C picks up where it left off. Both output folders are gitignored.
@@ -65,15 +67,17 @@ def download_podcast(podcast, args):
         episodes = json.load(f)
 
     vtt_only = podcast.get("transcripts") == "vtt_only"
+    audio_since = podcast.get("audio_since")  # "YYYY-MM-DD" or None
     counts = {"downloaded": 0, "already had": 0, "skipped": 0, "failed": 0}
     print(f"{podcast['title']}: {len(episodes)} episodes"
-          + (" (VTT only, no audio)" if vtt_only else ""))
+          + (" (VTT only, no audio)" if vtt_only else "")
+          + (f" (audio only since {audio_since})" if audio_since else ""))
 
     for episode in episodes:
         if args.limit is not None and counts["downloaded"] >= args.limit:
             break
 
-        url, path = choose_download(folder, episode, vtt_only, args)
+        url, path = choose_download(folder, episode, vtt_only, audio_since, args)
         if url is None:
             counts["skipped"] += 1
             continue
@@ -93,12 +97,13 @@ def download_podcast(podcast, args):
     return counts
 
 
-def choose_download(folder, episode, vtt_only, args):
+def choose_download(folder, episode, vtt_only, audio_since, args):
     """Return (url, path) to download for this episode, or (None, None) to skip it.
 
     The rules: done if stage 3 already made the transcript; otherwise the
     VTT if there is one; otherwise the audio (unless the podcast is
-    vtt_only, or a flag says to skip that kind of file).
+    vtt_only, the episode is older than audio_since, or a flag says to
+    skip that kind of file).
     """
     filename = episode["filename"]
     transcript = os.path.join(folder, "transcripts", filename + ".json")
@@ -111,6 +116,9 @@ def choose_download(folder, episode, vtt_only, args):
         return episode["vtt_url"], os.path.join(folder, "raw_transcripts", filename + ".vtt")
 
     if vtt_only or args.transcripts_only:
+        return None, None
+    # ISO dates compare correctly as strings: "2022-12-13" < "2023-01-01".
+    if audio_since and episode["date"][:10] < audio_since:
         return None, None
     if not episode["audio_url"]:
         print(f"  WARNING: no audio_url, skipping '{episode['title']}'")
