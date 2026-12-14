@@ -1,0 +1,2832 @@
+{
+ "filename": "b33e2065df2344d5",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: AI search at You.com"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Neural search and chat-based search are all the rage right now. However, You.com has been innovating in these topics long before ChatGPT. In this episode, Bryan McCann from You.com shares insights related to our mental model of Large Language Model (LLM) interactions and"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "practical tips related to integrating LLMs into production systems. Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Featuring: Bryan McCann – GitHub,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: You.com Open Platform for developers Join the You.com Discord server Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.65,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.73,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.19,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 36.05,
+   "end": 50.0,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I'm a data scientist with"
+  },
+  {
+   "start": 50.0,
+   "end": 56.24,
+   "speaker": null,
+   "text": "SIL International and I'm joined as always by my co-host Chris Benson who is a tech strategist"
+  },
+  {
+   "start": 56.24,
+   "end": 61.46,
+   "speaker": null,
+   "text": "at Lockheed Martin. How are you doing Chris? Doing well Daniel. What are we in search of"
+  },
+  {
+   "start": 61.46,
+   "end": 67.8,
+   "speaker": null,
+   "text": "today? What's the topic coming up? That's a good one. Well I mean we've been talking about"
+  },
+  {
+   "start": 67.8,
+   "end": 75.28,
+   "speaker": null,
+   "text": "chat GPT and people using it for search and other things. But we've got the real powerhouse"
+  },
+  {
+   "start": 75.28,
+   "end": 83.16,
+   "speaker": null,
+   "text": "with us today, Brian McCann, who's co-founder and CTO at u.com, which is an AI search engine."
+  },
+  {
+   "start": 83.32,
+   "end": 84.08,
+   "speaker": null,
+   "text": "How are you doing, Brian?"
+  },
+  {
+   "start": 84.64,
+   "end": 87.18,
+   "speaker": null,
+   "text": "I'm fantastic. I'm so excited to be here."
+  },
+  {
+   "start": 87.4,
+   "end": 87.74,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 87.96,
+   "end": 91.74,
+   "speaker": null,
+   "text": "Just got finished watching an old episode last night with Demetrius and"
+  },
+  {
+   "start": 91.74,
+   "end": 96.58,
+   "speaker": null,
+   "text": "laughed about all the ML stuff I've learned myself at u.com over the last couple of years."
+  },
+  {
+   "start": 96.58,
+   "end": 105.02,
+   "speaker": null,
+   "text": "yeah there's no shortage of um cringe moments in the ml ops journey but um yeah that was that was"
+  },
+  {
+   "start": 105.02,
+   "end": 114.02,
+   "speaker": null,
+   "text": "a good one uh for sure maybe just taking uh like an initial um step back at like ai u.com ai search"
+  },
+  {
+   "start": 114.02,
+   "end": 122.66,
+   "speaker": null,
+   "text": "engine how did you come upon like this uh idea that like there needed to be a new type of search"
+  },
+  {
+   "start": 122.66,
+   "end": 128.88,
+   "speaker": null,
+   "text": "engine and in particular like one that involves some type of ai within it how did this idea come"
+  },
+  {
+   "start": 128.88,
+   "end": 134.44,
+   "speaker": null,
+   "text": "to shape and like what is you.com maybe we can start there great yeah i can tell you all about"
+  },
+  {
+   "start": 134.44,
+   "end": 140.18,
+   "speaker": null,
+   "text": "it as in how far back you really want to go but you know i'll start back when my co-founder and i"
+  },
+  {
+   "start": 140.18,
+   "end": 146.04,
+   "speaker": null,
+   "text": "were at salesforce doing research in natural language processing my co-founder and our ceo"
+  },
+  {
+   "start": 146.04,
+   "end": 153.54,
+   "speaker": null,
+   "text": "Richard Socher was the chief scientist there. And we worked for quite a few years on exactly the"
+  },
+  {
+   "start": 153.54,
+   "end": 159.64,
+   "speaker": null,
+   "text": "kind of technologies that are getting kind of more math adoption today, like these large language"
+  },
+  {
+   "start": 159.64,
+   "end": 167.48,
+   "speaker": null,
+   "text": "models. When I started out, it was a challenge to get them to do anything. And oftentimes people"
+  },
+  {
+   "start": 167.48,
+   "end": 172.48,
+   "speaker": null,
+   "text": "would question why anybody worked on language models. It was starting to almost become hard"
+  },
+  {
+   "start": 172.48,
+   "end": 177.28,
+   "speaker": null,
+   "text": "to get any publications about them because they were supposed to be just a theoretical exercise"
+  },
+  {
+   "start": 177.28,
+   "end": 183.68,
+   "speaker": null,
+   "text": "of some kind. But then over the course of several years in our research and first transfer learning"
+  },
+  {
+   "start": 183.68,
+   "end": 190.2,
+   "speaker": null,
+   "text": "and contextualized word vectors, and then pushing multitask learning and unified approaches to"
+  },
+  {
+   "start": 190.2,
+   "end": 195.98,
+   "speaker": null,
+   "text": "natural language processing, we saw what was happening. And eventually we ran some pretty"
+  },
+  {
+   "start": 195.98,
+   "end": 203.84,
+   "speaker": null,
+   "text": "fun experiments even with authors and writers around collaborations with generative AI like"
+  },
+  {
+   "start": 203.84,
+   "end": 210.32,
+   "speaker": null,
+   "text": "GPT tools today. And the first moment was that it was just kind of fun and inspiring. You know,"
+  },
+  {
+   "start": 210.32,
+   "end": 216.54,
+   "speaker": null,
+   "text": "it was starting to work. And seeing that, I think both of us started thinking about what was really"
+  },
+  {
+   "start": 216.54,
+   "end": 222.92,
+   "speaker": null,
+   "text": "going to happen in the next few years. And there's two ways you go. All this NLP stuff becomes as"
+  },
+  {
+   "start": 222.92,
+   "end": 229.84,
+   "speaker": null,
+   "text": "good as it is today and it just goes into making facebook ads better or something like that or"
+  },
+  {
+   "start": 229.84,
+   "end": 236.38,
+   "speaker": null,
+   "text": "instagram ads and all that understanding that we work on doesn't really go into something that i"
+  },
+  {
+   "start": 236.38,
+   "end": 241.42,
+   "speaker": null,
+   "text": "was super stoked about at the time you know i came from a philosophy background got into all the"
+  },
+  {
+   "start": 241.42,
+   "end": 246.7,
+   "speaker": null,
+   "text": "natural language stuff because i was interested in meaning and understanding what meaning was which"
+  },
+  {
+   "start": 246.7,
+   "end": 252.26,
+   "speaker": null,
+   "text": "took me into the analytic philosophy direction and focusing on language so for all of that to"
+  },
+  {
+   "start": 252.26,
+   "end": 258.12,
+   "speaker": null,
+   "text": "then just channeling to like selling my little sisters something better on instagram was not"
+  },
+  {
+   "start": 258.12,
+   "end": 262.7,
+   "speaker": null,
+   "text": "really what i was hoping for and that was the first thing there and then the second was i think"
+  },
+  {
+   "start": 262.7,
+   "end": 269.18,
+   "speaker": null,
+   "text": "after we had both seen uh much of the research community adopt this direction which was really"
+  },
+  {
+   "start": 269.18,
+   "end": 274.66,
+   "speaker": null,
+   "text": "not popular when i was just starting out you know this was controversial it was even against"
+  },
+  {
+   "start": 274.66,
+   "end": 280.44,
+   "speaker": null,
+   "text": "software engineering principles um engineers at various research groups and companies would"
+  },
+  {
+   "start": 280.44,
+   "end": 286.16,
+   "speaker": null,
+   "text": "would actually decry some of what we were advocating for because well how can you disentangle"
+  },
+  {
+   "start": 286.16,
+   "end": 290.28,
+   "speaker": null,
+   "text": "and understand where problems are in the model if you're training on all this data"
+  },
+  {
+   "start": 290.28,
+   "end": 297.16,
+   "speaker": null,
+   "text": "it was not exactly neat and tidy from a software engineering principle perspective but after four"
+  },
+  {
+   "start": 297.16,
+   "end": 304.22,
+   "speaker": null,
+   "text": "or five years everybody was doing it and so we felt like it was time to start looking at an area"
+  },
+  {
+   "start": 304.22,
+   "end": 311.16,
+   "speaker": null,
+   "text": "where maybe people felt similarly about the likelihood of it changing much."
+  },
+  {
+   "start": 311.86,
+   "end": 316.92,
+   "speaker": null,
+   "text": "And search was one of those areas where it was very much like the original time in NLP"
+  },
+  {
+   "start": 316.92,
+   "end": 319.34,
+   "speaker": null,
+   "text": "where we were like, oh, we should do it this way."
+  },
+  {
+   "start": 319.82,
+   "end": 322.7,
+   "speaker": null,
+   "text": "And there was a lot of people saying, no, that sounds like a bad idea."
+  },
+  {
+   "start": 323.5,
+   "end": 325.34,
+   "speaker": null,
+   "text": "And they come around to it eventually."
+  },
+  {
+   "start": 325.9,
+   "end": 328.34,
+   "speaker": null,
+   "text": "Now with search, I can tell you over the last couple of years,"
+  },
+  {
+   "start": 328.44,
+   "end": 331.38,
+   "speaker": null,
+   "text": "yeah, lots of people asked me, why the heck wouldn't you start a search engine?"
+  },
+  {
+   "start": 331.82,
+   "end": 334.2,
+   "speaker": null,
+   "text": "But we saw a lot of these technological advances coming."
+  },
+  {
+   "start": 334.22,
+   "end": 339.36,
+   "speaker": null,
+   "text": "you know and we saw that there was this inflection point coming we wanted to be on the other side"
+  },
+  {
+   "start": 339.36,
+   "end": 345.86,
+   "speaker": null,
+   "text": "of research and kind of directing and channeling that into a better way to do it and search was"
+  },
+  {
+   "start": 345.86,
+   "end": 352.06,
+   "speaker": null,
+   "text": "really the gateway of the internet for that it's for so many people the place they go that they"
+  },
+  {
+   "start": 352.06,
+   "end": 358.0,
+   "speaker": null,
+   "text": "then find the rest of the internet they find information and it becomes like a key point for"
+  },
+  {
+   "start": 358.0,
+   "end": 363.72,
+   "speaker": null,
+   "text": "people where this technology and understanding them can then help them in different ways so"
+  },
+  {
+   "start": 363.72,
+   "end": 369.7,
+   "speaker": null,
+   "text": "we wanted to really found the company on three values of like trust, facts and kindness and"
+  },
+  {
+   "start": 369.7,
+   "end": 375.7,
+   "speaker": null,
+   "text": "leverage this technology to make search more about serving you and using understanding rather"
+  },
+  {
+   "start": 375.7,
+   "end": 384.14,
+   "speaker": null,
+   "text": "than, you know, just monetizing your attention. And from your perspective, I mean, people probably"
+  },
+  {
+   "start": 384.14,
+   "end": 391.74,
+   "speaker": null,
+   "text": "think that at least algorithms like have played a role, like, maybe generally people think like,"
+  },
+  {
+   "start": 391.74,
+   "end": 397.6,
+   "speaker": null,
+   "text": "oh, there's sophisticated algorithms behind search. Now people are talking about like AI"
+  },
+  {
+   "start": 397.6,
+   "end": 404.2,
+   "speaker": null,
+   "text": "driven search, neural search, semantic search. Could you help us kind of like parse out like"
+  },
+  {
+   "start": 404.2,
+   "end": 409.62,
+   "speaker": null,
+   "text": "what's fundamentally different about like the things people are talking about now when they're"
+  },
+  {
+   "start": 409.62,
+   "end": 415.5,
+   "speaker": null,
+   "text": "referring to that sort of like AI and neural search, as opposed to like what might have been"
+  },
+  {
+   "start": 415.5,
+   "end": 423.04,
+   "speaker": null,
+   "text": "going on like all along with what isn't like dumb algorithms but like they're not in the same sort of"
+  },
+  {
+   "start": 423.04,
+   "end": 429.6,
+   "speaker": null,
+   "text": "class as uh this other type yeah for sure i mean i think uh you know five years ago before generative"
+  },
+  {
+   "start": 429.6,
+   "end": 435.32,
+   "speaker": null,
+   "text": "ai was really on the radar and now we still thought there's ai involved in search it just"
+  },
+  {
+   "start": 435.32,
+   "end": 441.24,
+   "speaker": null,
+   "text": "wasn't the kind that we're seeing today so ai has been trying to understand this for a long time"
+  },
+  {
+   "start": 441.24,
+   "end": 453.04,
+   "speaker": null,
+   "text": "And what's happening now is the algorithms or the kind of AI we're using, the neural networks we're using, are much better at understanding the context of what we're trying to say."
+  },
+  {
+   "start": 453.7,
+   "end": 458.42,
+   "speaker": null,
+   "text": "I think this is one of the key underlying features of what we're seeing."
+  },
+  {
+   "start": 458.42,
+   "end": 464.82,
+   "speaker": null,
+   "text": "So when you type to it or you're talking to it, one of the dot threads has been understanding context."
+  },
+  {
+   "start": 464.98,
+   "end": 468.24,
+   "speaker": null,
+   "text": "We started out with training word vectors in NLP."
+  },
+  {
+   "start": 468.86,
+   "end": 470.52,
+   "speaker": null,
+   "text": "So if people are familiar with word vectors,"
+  },
+  {
+   "start": 471.16,
+   "end": 475.24,
+   "speaker": null,
+   "text": "every single word or token has a vector that's associated with it."
+  },
+  {
+   "start": 475.84,
+   "end": 477.84,
+   "speaker": null,
+   "text": "And that was pretty much all the context we had."
+  },
+  {
+   "start": 478.5,
+   "end": 480.92,
+   "speaker": null,
+   "text": "And we started looking at sentences as a whole"
+  },
+  {
+   "start": 480.92,
+   "end": 483.22,
+   "speaker": null,
+   "text": "to take into consideration context."
+  },
+  {
+   "start": 483.88,
+   "end": 485.38,
+   "speaker": null,
+   "text": "And now these things are reading, you know,"
+  },
+  {
+   "start": 485.92,
+   "end": 488.2,
+   "speaker": null,
+   "text": "as much of the internet as they can get their hands on."
+  },
+  {
+   "start": 488.46,
+   "end": 491.62,
+   "speaker": null,
+   "text": "Custom data sets, supervised training data"
+  },
+  {
+   "start": 491.62,
+   "end": 493.56,
+   "speaker": null,
+   "text": "on top of all the unsupervised training data."
+  },
+  {
+   "start": 494.52,
+   "end": 497.82,
+   "speaker": null,
+   "text": "And with that comes this more nuanced understanding."
+  },
+  {
+   "start": 497.82,
+   "end": 504.52,
+   "speaker": null,
+   "text": "Every parameter that we're adding in these models are getting bigger, they're recording some subtlety of how we use language, right?"
+  },
+  {
+   "start": 504.68,
+   "end": 508.76,
+   "speaker": null,
+   "text": "Just mimicking our behavior and picking up on those patterns."
+  },
+  {
+   "start": 509.04,
+   "end": 513.7,
+   "speaker": null,
+   "text": "So the first is understanding context, and then the second is the generative aspect of it."
+  },
+  {
+   "start": 514.26,
+   "end": 520.6,
+   "speaker": null,
+   "text": "So there's taking in a piece of text from you and understanding what that means, but then producing text."
+  },
+  {
+   "start": 520.68,
+   "end": 524.32,
+   "speaker": null,
+   "text": "And I think that's been the part that's really, really exciting for people."
+  },
+  {
+   "start": 524.32,
+   "end": 528.78,
+   "speaker": null,
+   "text": "Both have been really important for us at u.com and building a search engine differently."
+  },
+  {
+   "start": 529.66,
+   "end": 544.18,
+   "speaker": null,
+   "text": "But now with uChat, for example, these generated responses are really opening up a different way of serving users that's totally in line with what we were planning for u.com as well."
+  },
+  {
+   "start": 544.18,
+   "end": 549.26,
+   "speaker": null,
+   "text": "because we really wanted to move search from being just about finding blue links"
+  },
+  {
+   "start": 549.26,
+   "end": 554.08,
+   "speaker": null,
+   "text": "to ideally replacing every blue link in as many cases as possible"
+  },
+  {
+   "start": 554.08,
+   "end": 558.4,
+   "speaker": null,
+   "text": "with the thing you'd actually want to do or the information you'd actually need."
+  },
+  {
+   "start": 558.9,
+   "end": 561.64,
+   "speaker": null,
+   "text": "And these generator models have essentially memorized a lot of the information"
+  },
+  {
+   "start": 561.64,
+   "end": 563.28,
+   "speaker": null,
+   "text": "on the other side of those links."
+  },
+  {
+   "start": 563.4,
+   "end": 567.56,
+   "speaker": null,
+   "text": "So it makes it a lot easier for you to access and they can spit it back out at you."
+  },
+  {
+   "start": 568.16,
+   "end": 570.28,
+   "speaker": null,
+   "text": "No, I was just going to say as kind of a follow-up to that,"
+  },
+  {
+   "start": 570.36,
+   "end": 573.46,
+   "speaker": null,
+   "text": "I'm kind of talking about the world before and the world after."
+  },
+  {
+   "start": 573.46,
+   "end": 578.48,
+   "speaker": null,
+   "text": "I mean, obviously kind of the big news thing that's changed the public's perception lately"
+  },
+  {
+   "start": 578.48,
+   "end": 581.6,
+   "speaker": null,
+   "text": "was chat GPT and the public kind of becoming aware of that."
+  },
+  {
+   "start": 581.66,
+   "end": 587.24,
+   "speaker": null,
+   "text": "And you guys have been out there leading the way all along, you know, for years at this"
+  },
+  {
+   "start": 587.24,
+   "end": 587.58,
+   "speaker": null,
+   "text": "point."
+  },
+  {
+   "start": 587.98,
+   "end": 590.82,
+   "speaker": null,
+   "text": "How does that public perception change?"
+  },
+  {
+   "start": 590.9,
+   "end": 597.9,
+   "speaker": null,
+   "text": "How has that changed you.com and you chat and things like what, aside from the just"
+  },
+  {
+   "start": 597.9,
+   "end": 603.88,
+   "speaker": null,
+   "text": "the technology considerations, how has that changed the way you guys are approaching your"
+  },
+  {
+   "start": 603.88,
+   "end": 609.38,
+   "speaker": null,
+   "text": "business in the marketplace with that public perception change at large? It's a different"
+  },
+  {
+   "start": 609.38,
+   "end": 615.08,
+   "speaker": null,
+   "text": "world from six months ago. Oh, it's fantastic. It is. It absolutely is. I think so many of the"
+  },
+  {
+   "start": 615.08,
+   "end": 621.72,
+   "speaker": null,
+   "text": "things that we had started to build into u.com, we had some generator writing tools, we had image"
+  },
+  {
+   "start": 621.72,
+   "end": 626.88,
+   "speaker": null,
+   "text": "generation tools. We call them apps inside u.com because we have a platform for developers to build"
+  },
+  {
+   "start": 626.88,
+   "end": 634.4,
+   "speaker": null,
+   "text": "these apps into it and what we saw happen was the door kind of opened to do some of these newer"
+  },
+  {
+   "start": 634.4,
+   "end": 643.02,
+   "speaker": null,
+   "text": "things with more acceptance from a much wider portion of the population i think like a lot of"
+  },
+  {
+   "start": 643.02,
+   "end": 649.04,
+   "speaker": null,
+   "text": "people had expectations about what search was and what search should do for them and even though"
+  },
+  {
+   "start": 649.04,
+   "end": 655.76,
+   "speaker": null,
+   "text": "we were at the forefront of that releasing these things that kind of moment last fall really when"
+  },
+  {
+   "start": 655.76,
+   "end": 659.46,
+   "speaker": null,
+   "text": "of started going viral, is when everybody kind of dropped those expectations and said,"
+  },
+  {
+   "start": 659.54,
+   "end": 665.06,
+   "speaker": null,
+   "text": "hey, what is this new technology that could be dooming something like search for us in"
+  },
+  {
+   "start": 665.06,
+   "end": 665.96,
+   "speaker": null,
+   "text": "a very different way?"
+  },
+  {
+   "start": 666.06,
+   "end": 672.58,
+   "speaker": null,
+   "text": "And so with that, you know, uChat has been super popular and it's becoming more and more"
+  },
+  {
+   "start": 672.58,
+   "end": 674.54,
+   "speaker": null,
+   "text": "popular as part of u.com."
+  },
+  {
+   "start": 674.54,
+   "end": 679.06,
+   "speaker": null,
+   "text": "Right now we have more default, normal search experience, but then you can also use the"
+  },
+  {
+   "start": 679.06,
+   "end": 680.06,
+   "speaker": null,
+   "text": "conversational approach."
+  },
+  {
+   "start": 680.76,
+   "end": 682.74,
+   "speaker": null,
+   "text": "And that's really picking up a ton of traction."
+  },
+  {
+   "start": 682.74,
+   "end": 685.2,
+   "speaker": null,
+   "text": "and it's clear there's a lot of use cases"
+  },
+  {
+   "start": 685.2,
+   "end": 687.28,
+   "speaker": null,
+   "text": "that it just serves users better for."
+  },
+  {
+   "start": 687.7,
+   "end": 690.24,
+   "speaker": null,
+   "text": "So while you all were talking,"
+  },
+  {
+   "start": 690.24,
+   "end": 692.42,
+   "speaker": null,
+   "text": "I was asking you, chat,"
+  },
+  {
+   "start": 692.58,
+   "end": 694.84,
+   "speaker": null,
+   "text": "how can AI be integrated into search?"
+  },
+  {
+   "start": 695.22,
+   "end": 697.86,
+   "speaker": null,
+   "text": "And at least you're consistent with you, chat."
+  },
+  {
+   "start": 698.1,
+   "end": 700.72,
+   "speaker": null,
+   "text": "The answer is AI can be integrated"
+  },
+  {
+   "start": 700.72,
+   "end": 702.04,
+   "speaker": null,
+   "text": "into search in a variety of ways."
+  },
+  {
+   "start": 702.14,
+   "end": 703.36,
+   "speaker": null,
+   "text": "For example, AI can be used"
+  },
+  {
+   "start": 703.36,
+   "end": 705.3,
+   "speaker": null,
+   "text": "to provide more accurate search results"
+  },
+  {
+   "start": 705.3,
+   "end": 707.42,
+   "speaker": null,
+   "text": "by understanding user intent"
+  },
+  {
+   "start": 707.42,
+   "end": 709.56,
+   "speaker": null,
+   "text": "and the context of their search query."
+  },
+  {
+   "start": 710.18,
+   "end": 711.04,
+   "speaker": null,
+   "text": "So there you go."
+  },
+  {
+   "start": 711.66,
+   "end": 712.08,
+   "speaker": null,
+   "text": "There you go."
+  },
+  {
+   "start": 712.08,
+   "end": 717.22,
+   "speaker": null,
+   "text": "But I mean, I just mentioned I have, you know, I have you chat on my phone."
+  },
+  {
+   "start": 717.34,
+   "end": 721.76,
+   "speaker": null,
+   "text": "I've been playing with it and really I don't even know if I would consider playing it, but using it."
+  },
+  {
+   "start": 721.76,
+   "end": 734.28,
+   "speaker": null,
+   "text": "And I think one of the things like people are realizing, yeah, it's fun to like generate like a new like Eminem rap song about like AI or something in chat GPT."
+  },
+  {
+   "start": 734.28,
+   "end": 741.62,
+   "speaker": null,
+   "text": "but people are starting to think about these like interfaces as like tools that can like you said"
+  },
+  {
+   "start": 741.62,
+   "end": 746.72,
+   "speaker": null,
+   "text": "give them the content that they're really after without them having to follow a bunch of links"
+  },
+  {
+   "start": 746.72,
+   "end": 754.28,
+   "speaker": null,
+   "text": "now like the search industry in general i think has been like there's money to be made by pointing"
+  },
+  {
+   "start": 754.28,
+   "end": 762.24,
+   "speaker": null,
+   "text": "people to links right and ads like promoting links from your perspective like how does this"
+  },
+  {
+   "start": 762.24,
+   "end": 767.92,
+   "speaker": null,
+   "text": "shift in people thinking now about like a chat interface which isn't driven by these links"
+  },
+  {
+   "start": 767.92,
+   "end": 774.32,
+   "speaker": null,
+   "text": "influence maybe like the industry at large and maybe some responses that we'll see across the"
+  },
+  {
+   "start": 774.32,
+   "end": 779.86,
+   "speaker": null,
+   "text": "industry because like that's kind of the bread and butter of how everything works in search right"
+  },
+  {
+   "start": 779.86,
+   "end": 786.04,
+   "speaker": null,
+   "text": "absolutely yeah it's a big question right now and i think it's one that's exciting to see"
+  },
+  {
+   "start": 786.04,
+   "end": 792.86,
+   "speaker": null,
+   "text": "evolve over the next however long but from our perspective what we've been trying to set up"
+  },
+  {
+   "start": 792.86,
+   "end": 799.66,
+   "speaker": null,
+   "text": "with u.com from pretty much the start uh though we released it publicly last fall as well"
+  },
+  {
+   "start": 799.66,
+   "end": 807.68,
+   "speaker": null,
+   "text": "is this more open platform approach to search where partners content creators developers"
+  },
+  {
+   "start": 807.68,
+   "end": 816.52,
+   "speaker": null,
+   "text": "developers whoever it is that owns what's on the other side of the link has an active role and a"
+  },
+  {
+   "start": 816.52,
+   "end": 823.42,
+   "speaker": null,
+   "text": "clear way to monetize and benefit from anything that these languages are generating so for example"
+  },
+  {
+   "start": 823.42,
+   "end": 830.36,
+   "speaker": null,
+   "text": "you know a partner can come into you.com and create an app in a couple hours if they've got"
+  },
+  {
+   "start": 830.36,
+   "end": 834.72,
+   "speaker": null,
+   "text": "an api or they can just give us the data and we'll create a search api for them support the"
+  },
+  {
+   "start": 834.72,
+   "end": 840.76,
+   "speaker": null,
+   "text": "infrastructure and then we'll show an app that either allows people to interact with their"
+  },
+  {
+   "start": 840.76,
+   "end": 846.74,
+   "speaker": null,
+   "text": "product kind of like a try before you buy way or the information from their site but they own that"
+  },
+  {
+   "start": 846.74,
+   "end": 853.56,
+   "speaker": null,
+   "text": "space so it's not like uh more traditional search engines where you know any monetization"
+  },
+  {
+   "start": 853.56,
+   "end": 858.6,
+   "speaker": null,
+   "text": "that happens on their website is their monetization and traffic has to get to that"
+  },
+  {
+   "start": 858.6,
+   "end": 865.04,
+   "speaker": null,
+   "text": "other place for those of people to monetize at u.com the app itself is considered theirs"
+  },
+  {
+   "start": 865.04,
+   "end": 870.44,
+   "speaker": null,
+   "text": "and any monetization that happens is theirs at that point so it's kind of flipping the script"
+  },
+  {
+   "start": 870.44,
+   "end": 877.56,
+   "speaker": null,
+   "text": "in a way like you said that's the biggest shift that we can see happen and we can also see a lot"
+  },
+  {
+   "start": 877.56,
+   "end": 883.7,
+   "speaker": null,
+   "text": "more people moving towards paying for some of these tools as productivity tools and kind of"
+  },
+  {
+   "start": 883.7,
+   "end": 888.12,
+   "speaker": null,
+   "text": "tools that empower them more rather than just a tool that connects them to different things which"
+  },
+  {
+   "start": 888.12,
+   "end": 893.94,
+   "speaker": null,
+   "text": "they're very used to having free. I imagine what's going to come out of it will be some combination"
+  },
+  {
+   "start": 893.94,
+   "end": 901.5,
+   "speaker": null,
+   "text": "of the two, but there will be more and more of a shift towards providers being closely linked to"
+  },
+  {
+   "start": 901.5,
+   "end": 908.68,
+   "speaker": null,
+   "text": "that content, even if the content is less clearly attributable through a language model. But it's"
+  },
+  {
+   "start": 908.68,
+   "end": 913.34,
+   "speaker": null,
+   "text": "something that's, it's going to be interesting to see how all the different industries adapt"
+  },
+  {
+   "start": 913.34,
+   "end": 918.22,
+   "speaker": null,
+   "text": "or try not to adapt and, you know, try to keep things the way they are."
+  },
+  {
+   "start": 919.14,
+   "end": 925.12,
+   "speaker": null,
+   "text": "So you were talking a little bit about the idea of using it for tooling and some of the things"
+  },
+  {
+   "start": 925.12,
+   "end": 930.08,
+   "speaker": null,
+   "text": "and that got me, as you were kind of describing that before the break, it got me wondering,"
+  },
+  {
+   "start": 930.36,
+   "end": 935.84,
+   "speaker": null,
+   "text": "can you talk about some examples of how you chat and the technologies underlying that"
+  },
+  {
+   "start": 935.84,
+   "end": 938.56,
+   "speaker": null,
+   "text": "and the algorithms might be used to enhance tooling?"
+  },
+  {
+   "start": 938.7,
+   "end": 942.38,
+   "speaker": null,
+   "text": "What are some of the things that you're thinking about, you know, when you're laying awake at"
+  },
+  {
+   "start": 942.38,
+   "end": 947.68,
+   "speaker": null,
+   "text": "night thinking about what's next? Where do I want to go with this? Yeah, great, great question."
+  },
+  {
+   "start": 948.32,
+   "end": 954.54,
+   "speaker": null,
+   "text": "Back in the summer before that, we'd been working mostly on what we called uCode. And we were"
+  },
+  {
+   "start": 954.54,
+   "end": 960.74,
+   "speaker": null,
+   "text": "starting to bring in a lot more developer resources and generative AI specifically for generating"
+  },
+  {
+   "start": 960.74,
+   "end": 967.38,
+   "speaker": null,
+   "text": "code on behalf of developers. And now with these more conversational interfaces as well, you see"
+  },
+  {
+   "start": 967.38,
+   "end": 974.34,
+   "speaker": null,
+   "text": "people going to them a lot for writing code even debugging code debugging code that the ai asks"
+  },
+  {
+   "start": 974.34,
+   "end": 980.42,
+   "speaker": null,
+   "text": "or that the ai generates for them already i see a lot of people going and you know just saying"
+  },
+  {
+   "start": 980.42,
+   "end": 985.48,
+   "speaker": null,
+   "text": "this is what i have in my fridge like what can i make with this and and much broader sets of"
+  },
+  {
+   "start": 985.48,
+   "end": 992.94,
+   "speaker": null,
+   "text": "questions but then the conversational interface allows you to gather some context on over the"
+  },
+  {
+   "start": 992.94,
+   "end": 998.42,
+   "speaker": null,
+   "text": "course the conversation in a much more seamless way until you can get a satisfying answer or"
+  },
+  {
+   "start": 998.42,
+   "end": 1004.34,
+   "speaker": null,
+   "text": "response but yeah lots of marketing lots of students as well we had an application called"
+  },
+  {
+   "start": 1004.34,
+   "end": 1010.46,
+   "speaker": null,
+   "text": "you write that's still inside you.com and that's been really popular with students for example"
+  },
+  {
+   "start": 1010.46,
+   "end": 1017.9,
+   "speaker": null,
+   "text": "because it can come up in the chat sometimes like you can ask it to do some things but getting the"
+  },
+  {
+   "start": 1017.9,
+   "end": 1022.4,
+   "speaker": null,
+   "text": "language model nudging in the right direction is still something that's challenging for people"
+  },
+  {
+   "start": 1022.4,
+   "end": 1027.66,
+   "speaker": null,
+   "text": "don't quite understand how to do it and so these productivity tools usually involve a little bit"
+  },
+  {
+   "start": 1027.66,
+   "end": 1035.98,
+   "speaker": null,
+   "text": "more of a touch from our side to make it like really useful for a particular niche i i just"
+  },
+  {
+   "start": 1035.98,
+   "end": 1039.82,
+   "speaker": null,
+   "text": "want to note that going to the refrigerator and saying this is what i have it's going to be really"
+  },
+  {
+   "start": 1039.82,
+   "end": 1047.7,
+   "speaker": null,
+   "text": "really useful for me yeah for me it's like nothing in there what do you do yeah i was gonna say it"
+  },
+  {
+   "start": 1047.7,
+   "end": 1052.16,
+   "speaker": null,
+   "text": "like it's pretty sparse in my fridge right now so i don't know that there's a good answer to that"
+  },
+  {
+   "start": 1052.16,
+   "end": 1057.44,
+   "speaker": null,
+   "text": "regardless like go to the grocery store my wife makes fun of me she's like put something together"
+  },
+  {
+   "start": 1057.44,
+   "end": 1062.38,
+   "speaker": null,
+   "text": "and i'm like what so this is gonna be that's a good use case actually yeah so you're talking"
+  },
+  {
+   "start": 1062.38,
+   "end": 1068.54,
+   "speaker": null,
+   "text": "about like this kind of like idea of like a thread of conversation which people like learn"
+  },
+  {
+   "start": 1068.54,
+   "end": 1075.98,
+   "speaker": null,
+   "text": "about some topic or like the the thread provides context for a response or answer but i'm also"
+  },
+  {
+   "start": 1075.98,
+   "end": 1082.38,
+   "speaker": null,
+   "text": "intrigued like some of the unique things about you chat in particular and you.com like sort of"
+  },
+  {
+   "start": 1082.38,
+   "end": 1089.52,
+   "speaker": null,
+   "text": "more generally is like a little bit more holistic view of like multiple modes or multimodal like"
+  },
+  {
+   "start": 1089.52,
+   "end": 1096.64,
+   "speaker": null,
+   "text": "approaches to where um hey like I'm not always just getting a text blob right sometimes I want"
+  },
+  {
+   "start": 1096.64,
+   "end": 1103.04,
+   "speaker": null,
+   "text": "a text blob and sometimes like I actually don't like if I'm asking about the weather maybe I want"
+  },
+  {
+   "start": 1103.04,
+   "end": 1108.2,
+   "speaker": null,
+   "text": "like a little graph of like, you know, a little card telling me about the weather. So could you"
+  },
+  {
+   "start": 1108.2,
+   "end": 1114.78,
+   "speaker": null,
+   "text": "explain a little bit maybe how you all are thinking about multimodality in terms of like"
+  },
+  {
+   "start": 1114.78,
+   "end": 1120.96,
+   "speaker": null,
+   "text": "these sorts of natural language interfaces, maybe both in terms of like the outputs, but"
+  },
+  {
+   "start": 1120.96,
+   "end": 1127.94,
+   "speaker": null,
+   "text": "potentially also in terms of the inputs and like how you're thinking about merging those"
+  },
+  {
+   "start": 1127.94,
+   "end": 1134.98,
+   "speaker": null,
+   "text": "technologies and those inputs together yeah great question it is the future you know it's so much"
+  },
+  {
+   "start": 1134.98,
+   "end": 1139.68,
+   "speaker": null,
+   "text": "i think of what we're learning from language some of it's starting to make its way into image"
+  },
+  {
+   "start": 1139.68,
+   "end": 1143.84,
+   "speaker": null,
+   "text": "generation right with many tools that have come out but all these other modalities as well in"
+  },
+  {
+   "start": 1143.84,
+   "end": 1151.68,
+   "speaker": null,
+   "text": "u.com in particular uchat has access to the kind of more traditional search engine underneath it"
+  },
+  {
+   "start": 1151.68,
+   "end": 1157.62,
+   "speaker": null,
+   "text": "so it actually uses that more or less a little metaphorical but it knows how to understand your"
+  },
+  {
+   "start": 1157.62,
+   "end": 1161.86,
+   "speaker": null,
+   "text": "tent and it can go out and ask what kind of information it needs from different sources"
+  },
+  {
+   "start": 1161.86,
+   "end": 1166.58,
+   "speaker": null,
+   "text": "and it can also interact with all of these apps that we've created in the open platform so"
+  },
+  {
+   "start": 1166.58,
+   "end": 1172.4,
+   "speaker": null,
+   "text": "if you are looking for weather it can go and say oh give me the chart for the weather and over time"
+  },
+  {
+   "start": 1172.4,
+   "end": 1176.82,
+   "speaker": null,
+   "text": "it's a little bit of a contrived example but i would want it to look at that data and be able"
+  },
+  {
+   "start": 1176.82,
+   "end": 1182.42,
+   "speaker": null,
+   "text": "to answer any question you want about that data you know maybe run its own python code you know"
+  },
+  {
+   "start": 1182.42,
+   "end": 1186.72,
+   "speaker": null,
+   "text": "doing statistics over that data if you really wanted that you know it should be able to do"
+  },
+  {
+   "start": 1186.72,
+   "end": 1192.12,
+   "speaker": null,
+   "text": "all of these things uh same goes for finance you know if you ask about a particular stock"
+  },
+  {
+   "start": 1192.12,
+   "end": 1197.6,
+   "speaker": null,
+   "text": "uchat's not gonna necessarily tell you in text about all the things that you would want to know"
+  },
+  {
+   "start": 1197.6,
+   "end": 1202.42,
+   "speaker": null,
+   "text": "you know the the volume and high and all those things it's gonna show you a nice"
+  },
+  {
+   "start": 1202.42,
+   "end": 1208.96,
+   "speaker": null,
+   "text": "nice application there and then over time we're enabling uchat to use that data more and more"
+  },
+  {
+   "start": 1208.96,
+   "end": 1215.2,
+   "speaker": null,
+   "text": "ground its responses in that data in the same way that it's currently grounding inciting"
+  },
+  {
+   "start": 1215.2,
+   "end": 1221.3,
+   "speaker": null,
+   "text": "search results right now to try to lessen the effect of hallucination which has been like a"
+  },
+  {
+   "start": 1221.3,
+   "end": 1225.88,
+   "speaker": null,
+   "text": "really kind of widely known problem with some of these generative models especially in the research"
+  },
+  {
+   "start": 1225.88,
+   "end": 1230.48,
+   "speaker": null,
+   "text": "days that was one of the most frustrating aspects of these models you know and they're getting"
+  },
+  {
+   "start": 1230.48,
+   "end": 1236.22,
+   "speaker": null,
+   "text": "better um and they're especially better when you ground them in other kinds of data like our open"
+  },
+  {
+   "start": 1236.22,
+   "end": 1241.1,
+   "speaker": null,
+   "text": "platform apps or the search engine results themselves so we're going to use that to make"
+  },
+  {
+   "start": 1241.1,
+   "end": 1247.18,
+   "speaker": null,
+   "text": "it better and better and i mentioned you know writing python code for itself you know we wanted"
+  },
+  {
+   "start": 1247.18,
+   "end": 1253.06,
+   "speaker": null,
+   "text": "to be able to pretty much do anything that you'd want to do on the internet like that's where this"
+  },
+  {
+   "start": 1253.06,
+   "end": 1259.9,
+   "speaker": null,
+   "text": "kind of technology can go realizing the promise of some of those early kind of persistent like"
+  },
+  {
+   "start": 1259.9,
+   "end": 1265.22,
+   "speaker": null,
+   "text": "things right like siri and cortana you you don't want to just say oh tell me about this thing you"
+  },
+  {
+   "start": 1265.22,
+   "end": 1270.4,
+   "speaker": null,
+   "text": "want to be able to have to do things for you and we want to keep moving more and more towards that"
+  },
+  {
+   "start": 1270.4,
+   "end": 1275.92,
+   "speaker": null,
+   "text": "vision of kind of what we call like a do engine instead of just a search engine very inspiring"
+  },
+  {
+   "start": 1275.92,
+   "end": 1280.76,
+   "speaker": null,
+   "text": "what you're saying as you're looking at the world going forward and you're trying to think about"
+  },
+  {
+   "start": 1280.76,
+   "end": 1287.5,
+   "speaker": null,
+   "text": "like getting those capabilities out into all the places um and as you're looking at you know whether"
+  },
+  {
+   "start": 1287.5,
+   "end": 1291.9,
+   "speaker": null,
+   "text": "it be something as mundane as you're in the kitchen as we talked about jokingly or whether"
+  },
+  {
+   "start": 1291.9,
+   "end": 1297.64,
+   "speaker": null,
+   "text": "you're getting out uh into vehicles uh that are either cloud connected or on the edge or anything"
+  },
+  {
+   "start": 1297.64,
+   "end": 1303.02,
+   "speaker": null,
+   "text": "or maybe even something you know another popular topic out there to throw buzzwords out is things"
+  },
+  {
+   "start": 1303.02,
+   "end": 1309.84,
+   "speaker": null,
+   "text": "like metaverse and stuff how do you get this capability out into all those use cases uh in a"
+  },
+  {
+   "start": 1309.84,
+   "end": 1315.44,
+   "speaker": null,
+   "text": "in a very practical and functional way for people to start taking advantage of it because you have"
+  },
+  {
+   "start": 1315.44,
+   "end": 1321.24,
+   "speaker": null,
+   "text": "almost unlimited potential in terms of of this generative capability that we're that we're on the"
+  },
+  {
+   "start": 1321.24,
+   "end": 1326.74,
+   "speaker": null,
+   "text": "the forefront of um and so like i have a 10 year old daughter i'm imagining but you know another"
+  },
+  {
+   "start": 1326.74,
+   "end": 1332.48,
+   "speaker": null,
+   "text": "10 years out, she's going to really have a tremendous college experience, very different"
+  },
+  {
+   "start": 1332.48,
+   "end": 1337.86,
+   "speaker": null,
+   "text": "from us because she's going to have all these new tools. How are you looking at trying to get"
+  },
+  {
+   "start": 1337.86,
+   "end": 1342.92,
+   "speaker": null,
+   "text": "this technology into all the places that really affect people's lives going forward?"
+  },
+  {
+   "start": 1343.4,
+   "end": 1347.84,
+   "speaker": null,
+   "text": "It's very likely that 10 years from now, you know, the way that people interact with"
+  },
+  {
+   "start": 1347.84,
+   "end": 1352.94,
+   "speaker": null,
+   "text": "the internet and the information that is out there, they're going to find it hard to imagine"
+  },
+  {
+   "start": 1352.94,
+   "end": 1357.78,
+   "speaker": null,
+   "text": "how we did it, you know, without such strong language understanding we have at that point."
+  },
+  {
+   "start": 1358.06,
+   "end": 1362.1,
+   "speaker": null,
+   "text": "Because language is this like really natural interface for us, right? Like you can talk"
+  },
+  {
+   "start": 1362.1,
+   "end": 1367.46,
+   "speaker": null,
+   "text": "about doing pretty much anything. So if something could be on the other side and be that other you"
+  },
+  {
+   "start": 1367.46,
+   "end": 1372.06,
+   "speaker": null,
+   "text": "out there, right, kind of doing those things a little bit for you on your behalf, just the way"
+  },
+  {
+   "start": 1372.06,
+   "end": 1376.86,
+   "speaker": null,
+   "text": "you would, it's probably something we can't really conceive of yet. We can't really wrap our minds"
+  },
+  {
+   "start": 1376.86,
+   "end": 1382.06,
+   "speaker": null,
+   "text": "around it. But getting there, you know, there's traditional ways to do it. Like we have mobile"
+  },
+  {
+   "start": 1382.06,
+   "end": 1388.5,
+   "speaker": null,
+   "text": "browser apps and i think people understand how those work um like chrome or safari we have like"
+  },
+  {
+   "start": 1388.5,
+   "end": 1395.18,
+   "speaker": null,
+   "text": "a u browser on ios and on android i think desktop browsers are another natural one but pretty much"
+  },
+  {
+   "start": 1395.18,
+   "end": 1401.78,
+   "speaker": null,
+   "text": "anywhere you might type in text could eventually become an interface for you to interact with these"
+  },
+  {
+   "start": 1401.78,
+   "end": 1408.22,
+   "speaker": null,
+   "text": "things and if you can type text into it you can also speak to it and have speech to text take care"
+  },
+  {
+   "start": 1408.22,
+   "end": 1413.54,
+   "speaker": null,
+   "text": "of that for you if you want to do that any interface where you're using language or could"
+  },
+  {
+   "start": 1413.54,
+   "end": 1419.56,
+   "speaker": null,
+   "text": "use language to communicate with something is an opportunity i think for the next generation of"
+  },
+  {
+   "start": 1419.56,
+   "end": 1428.02,
+   "speaker": null,
+   "text": "search and chat and do engines like e.com that's the forefront i you know i have some sci-fi thoughts"
+  },
+  {
+   "start": 1428.02,
+   "end": 1433.94,
+   "speaker": null,
+   "text": "you know like paths we could go down i don't know about you guys but i have like an inner voice like"
+  },
+  {
+   "start": 1433.94,
+   "end": 1439.86,
+   "speaker": null,
+   "text": "i can hear what i'm thinking as text more or less you should definitely go there because we"
+  },
+  {
+   "start": 1439.86,
+   "end": 1445.94,
+   "speaker": null,
+   "text": "this is what these conversations are all about yeah yeah yeah it's so you know not everybody has"
+  },
+  {
+   "start": 1445.94,
+   "end": 1450.98,
+   "speaker": null,
+   "text": "this some people are surprised to learn that as well but like some people can't see images in"
+  },
+  {
+   "start": 1450.98,
+   "end": 1456.08,
+   "speaker": null,
+   "text": "their head for example um some people don't have an inner monologue i've for many years now since"
+  },
+  {
+   "start": 1456.08,
+   "end": 1459.64,
+   "speaker": null,
+   "text": "i've been working on these things refer to my inner monologue as my like own inner language"
+  },
+  {
+   "start": 1459.64,
+   "end": 1465.76,
+   "speaker": null,
+   "text": "model right it kind of even predicts a little bit what you're going to say next um that's how you"
+  },
+  {
+   "start": 1465.76,
+   "end": 1472.66,
+   "speaker": null,
+   "text": "complete people's sentences and anticipate things you know so i don't i don't have any aspirations"
+  },
+  {
+   "start": 1472.66,
+   "end": 1477.08,
+   "speaker": null,
+   "text": "to work on this uh i think there are a lot of things to think about but in the long run like"
+  },
+  {
+   "start": 1477.08,
+   "end": 1482.96,
+   "speaker": null,
+   "text": "that's kind of a language interface too like what if these things were hooked up to that you know if"
+  },
+  {
+   "start": 1482.96,
+   "end": 1487.88,
+   "speaker": null,
+   "text": "you're into the neural interface stuff that's maybe a realm we're very far from it but you know what"
+  },
+  {
+   "start": 1487.88,
+   "end": 1492.6,
+   "speaker": null,
+   "text": "your inner monologue could also be supplemented by these things and your own thoughts, thought"
+  },
+  {
+   "start": 1492.6,
+   "end": 1499.86,
+   "speaker": null,
+   "text": "processes. Yeah, not on our roadmap. I get that. I like that thought though, because we've come to"
+  },
+  {
+   "start": 1499.86,
+   "end": 1505.34,
+   "speaker": null,
+   "text": "a point and I think everyone is coming to this point where things that would have been like,"
+  },
+  {
+   "start": 1505.44,
+   "end": 1510.28,
+   "speaker": null,
+   "text": "well, you know, that's way out there. People are starting to kind of go, that's an interesting"
+  },
+  {
+   "start": 1510.28,
+   "end": 1516.16,
+   "speaker": null,
+   "text": "idea. You know, kind of seeing how fast things have ramped up in recent times. And I think it's"
+  },
+  {
+   "start": 1516.16,
+   "end": 1522.12,
+   "speaker": null,
+   "text": "pushing imagination out there at large uh in terms of what might be coming yeah it's really"
+  },
+  {
+   "start": 1522.12,
+   "end": 1527.14,
+   "speaker": null,
+   "text": "inspiring you know at some point when we were making some of these early language models we"
+  },
+  {
+   "start": 1527.14,
+   "end": 1533.9,
+   "speaker": null,
+   "text": "were working on our version of like a gpt2 size model we called it control and someone i was"
+  },
+  {
+   "start": 1533.9,
+   "end": 1540.06,
+   "speaker": null,
+   "text": "working with read at some point a poem that this model had generated and was legitimately touched"
+  },
+  {
+   "start": 1540.06,
+   "end": 1545.3,
+   "speaker": null,
+   "text": "you know they're like whoa i i actually really like that poem they didn't like poems before"
+  },
+  {
+   "start": 1545.3,
+   "end": 1550.58,
+   "speaker": null,
+   "text": "and then we spent you know weeks you know in our off time like talking about poetry and trying to"
+  },
+  {
+   "start": 1550.58,
+   "end": 1558.82,
+   "speaker": null,
+   "text": "find poets they liked and things like that so even in the kind of simple moments this opening i think"
+  },
+  {
+   "start": 1558.82,
+   "end": 1563.02,
+   "speaker": null,
+   "text": "that you're talking about right this kind of dropping of expectations about search or what"
+  },
+  {
+   "start": 1563.02,
+   "end": 1567.48,
+   "speaker": null,
+   "text": "technology can really do for us it's changing the way people think about it it's changing people's"
+  },
+  {
+   "start": 1567.48,
+   "end": 1573.06,
+   "speaker": null,
+   "text": "lives in some ways it's like inspiring them getting to be more creative and going back to"
+  },
+  {
+   "start": 1573.06,
+   "end": 1577.92,
+   "speaker": null,
+   "text": "Daniel's really question when you like combine different modalities of images and vision and"
+  },
+  {
+   "start": 1577.92,
+   "end": 1582.84,
+   "speaker": null,
+   "text": "text and just thinking about what you could do with your own thoughts if you could actualize them"
+  },
+  {
+   "start": 1582.84,
+   "end": 1590.96,
+   "speaker": null,
+   "text": "and realize them more easily yeah that's a cool journey to be on so Brian um uh super interesting"
+  },
+  {
+   "start": 1590.96,
+   "end": 1596.66,
+   "speaker": null,
+   "text": "to think about like where where this could be headed and I've had similar experiences to what"
+  },
+  {
+   "start": 1596.66,
+   "end": 1603.3,
+   "speaker": null,
+   "text": "you talked about a second ago where it's like i'm kind of have like mental block in this scenario"
+  },
+  {
+   "start": 1603.3,
+   "end": 1609.76,
+   "speaker": null,
+   "text": "and like i go to one of these chat interfaces and even if it's just to like unblock myself like i"
+  },
+  {
+   "start": 1609.76,
+   "end": 1615.36,
+   "speaker": null,
+   "text": "i start chatting and like then it gets it sort of jump starts my mind in a new direction or"
+  },
+  {
+   "start": 1615.36,
+   "end": 1622.14,
+   "speaker": null,
+   "text": "something that's that's very yeah very intriguing to me um now you've been you've been interacting"
+  },
+  {
+   "start": 1622.14,
+   "end": 1628.38,
+   "speaker": null,
+   "text": "with these models quite a bit over time and have probably dealt with like you've already"
+  },
+  {
+   "start": 1628.38,
+   "end": 1635.12,
+   "speaker": null,
+   "text": "talked about things like grounding and hallucination and like the sort of power of the knowledge"
+  },
+  {
+   "start": 1635.12,
+   "end": 1639.06,
+   "speaker": null,
+   "text": "embedded in these models that they've memorized and things that people have like talked about"
+  },
+  {
+   "start": 1639.06,
+   "end": 1644.6,
+   "speaker": null,
+   "text": "more recently you've been kind of at the forefront of thinking about these things so"
+  },
+  {
+   "start": 1644.6,
+   "end": 1649.7,
+   "speaker": null,
+   "text": "I'm wondering like now that like the whole world is talking about all of these things"
+  },
+  {
+   "start": 1649.7,
+   "end": 1677.62,
+   "speaker": null,
+   "text": "If you have any sort of like wisdom, you would like to impart in terms of like, either like these topics that people are concerned about in terms of like, grounding and hallucination, or like harmful outputs, or on the other side, like the ways that this is like, like, I think people were concerned that this is like an automation of our life, but really, like people are getting such a benefit from it as like an assistive technology."
+  },
+  {
+   "start": 1677.62,
+   "end": 1683.54,
+   "speaker": null,
+   "text": "so like the fact that you've spent a longer time thinking about these things that many of us have"
+  },
+  {
+   "start": 1683.54,
+   "end": 1689.4,
+   "speaker": null,
+   "text": "just been like hit in the face with any wisdom or thoughts on that like that you've kind of started"
+  },
+  {
+   "start": 1689.4,
+   "end": 1695.92,
+   "speaker": null,
+   "text": "to develop as your own kind of like mental model of these things oh yeah yeah for sure just remember"
+  },
+  {
+   "start": 1695.92,
+   "end": 1701.34,
+   "speaker": null,
+   "text": "that it wasn't very long ago that they would just repeat themselves over and over again and they did"
+  },
+  {
+   "start": 1701.34,
+   "end": 1706.04,
+   "speaker": null,
+   "text": "nothing useful right and there's two ways to remember that one they're probably need a lot"
+  },
+  {
+   "start": 1706.04,
+   "end": 1711.7,
+   "speaker": null,
+   "text": "better as long as we keep going the way we've gone they're gonna get a lot better and two"
+  },
+  {
+   "start": 1711.7,
+   "end": 1716.5,
+   "speaker": null,
+   "text": "they're just tools they're still just tools and there's a lot of things we don't understand about"
+  },
+  {
+   "start": 1716.5,
+   "end": 1724.4,
+   "speaker": null,
+   "text": "them but i think i would suggest trying our best as a community not to anthropomorphize them too"
+  },
+  {
+   "start": 1724.4,
+   "end": 1731.12,
+   "speaker": null,
+   "text": "much you know and think of them as like these other people i think i think the chat interface"
+  },
+  {
+   "start": 1731.12,
+   "end": 1738.14,
+   "speaker": null,
+   "text": "in particular gets our mind ready to be talking to a person even just the ui and the layout of it"
+  },
+  {
+   "start": 1738.14,
+   "end": 1742.78,
+   "speaker": null,
+   "text": "and things like that right it looks like we're talking to a person more rather than a box where"
+  },
+  {
+   "start": 1742.78,
+   "end": 1747.04,
+   "speaker": null,
+   "text": "you type in keywords and we've all been trained to do that for 20 years or something like that"
+  },
+  {
+   "start": 1747.04,
+   "end": 1752.54,
+   "speaker": null,
+   "text": "and when we're texting with people it's this way and that's people people ai people ai now it's"
+  },
+  {
+   "start": 1752.54,
+   "end": 1758.14,
+   "speaker": null,
+   "text": "like oh what is this thing and try to just keep at the forefront of your mind it is a tool"
+  },
+  {
+   "start": 1758.14,
+   "end": 1762.68,
+   "speaker": null,
+   "text": "it's an algorithm there's like a computer out there behind the scenes somewhere doing this stuff"
+  },
+  {
+   "start": 1762.68,
+   "end": 1768.92,
+   "speaker": null,
+   "text": "and keep the awareness that sometimes it might be helpful for you to let yourself slip into"
+  },
+  {
+   "start": 1768.92,
+   "end": 1774.56,
+   "speaker": null,
+   "text": "conversational flow with it as if it's a person and if that's helpful that opens up you know"
+  },
+  {
+   "start": 1774.56,
+   "end": 1778.5,
+   "speaker": null,
+   "text": "inspiration and things like that but then don't get too caught up in it you know remember that"
+  },
+  {
+   "start": 1778.5,
+   "end": 1783.52,
+   "speaker": null,
+   "text": "it's there for you i got a question there that you're you're making me think of as you say that"
+  },
+  {
+   "start": 1783.52,
+   "end": 1787.7,
+   "speaker": null,
+   "text": "because what you just said really applies to my personal experience."
+  },
+  {
+   "start": 1788.02,
+   "end": 1792.54,
+   "speaker": null,
+   "text": "And so having grown up with computers, I'm in my early 50s,"
+  },
+  {
+   "start": 1792.64,
+   "end": 1794.28,
+   "speaker": null,
+   "text": "so decades of computers."
+  },
+  {
+   "start": 1794.6,
+   "end": 1799.06,
+   "speaker": null,
+   "text": "In the past year, my relationship with technology has changed."
+  },
+  {
+   "start": 1799.26,
+   "end": 1803.02,
+   "speaker": null,
+   "text": "I have always used it for automation and kind of productivity,"
+  },
+  {
+   "start": 1803.44,
+   "end": 1806.26,
+   "speaker": null,
+   "text": "whether it be code or whether it be other tools that are out there."
+  },
+  {
+   "start": 1806.6,
+   "end": 1808.52,
+   "speaker": null,
+   "text": "The thing that's changed dramatically"
+  },
+  {
+   "start": 1808.52,
+   "end": 1811.64,
+   "speaker": null,
+   "text": "is that I place a very high premium on creativity."
+  },
+  {
+   "start": 1811.64,
+   "end": 1818.44,
+   "speaker": null,
+   "text": "and creativity is something that has historically prior to the last few years been the domain of"
+  },
+  {
+   "start": 1818.44,
+   "end": 1823.46,
+   "speaker": null,
+   "text": "humans and we always expected creativity to continue to kind of be the more human thing"
+  },
+  {
+   "start": 1823.46,
+   "end": 1830.38,
+   "speaker": null,
+   "text": "and computers but that's kind of been flipped around and so we're seeing tremendous capability"
+  },
+  {
+   "start": 1830.38,
+   "end": 1835.28,
+   "speaker": null,
+   "text": "assistive you know techniques to use the word assistive that Daniel did a moment ago"
+  },
+  {
+   "start": 1835.28,
+   "end": 1841.5,
+   "speaker": null,
+   "text": "in other non-ai parts of my life I'm using these ai tools for creative purposes and so"
+  },
+  {
+   "start": 1841.5,
+   "end": 1849.02,
+   "speaker": null,
+   "text": "where do you see that going? Because that surprised me to be able to go to chat and get inspiration"
+  },
+  {
+   "start": 1849.02,
+   "end": 1855.84,
+   "speaker": null,
+   "text": "and bring my own creativity to it and then have it in turn, extra creativity that is algorithmic"
+  },
+  {
+   "start": 1855.84,
+   "end": 1861.54,
+   "speaker": null,
+   "text": "based, enhancing that. So we end up with a product that is creativity that is both human"
+  },
+  {
+   "start": 1861.54,
+   "end": 1867.42,
+   "speaker": null,
+   "text": "and automation together that are generating this thing, which is really cool. And I'm using it"
+  },
+  {
+   "start": 1867.42,
+   "end": 1873.24,
+   "speaker": null,
+   "text": "like to teach children and stuff like that in other parts of my life. And so how do you see"
+  },
+  {
+   "start": 1873.24,
+   "end": 1877.74,
+   "speaker": null,
+   "text": "that kind of relationship going forward? You know, when you were kind of talking a little bit about,"
+  },
+  {
+   "start": 1877.84,
+   "end": 1883.38,
+   "speaker": null,
+   "text": "you know, the sci-fi influences and stuff like that. And as we're looking at these models,"
+  },
+  {
+   "start": 1883.38,
+   "end": 1887.94,
+   "speaker": null,
+   "text": "which are most definitely, as you said, not entities of themselves, you know, not people,"
+  },
+  {
+   "start": 1888.48,
+   "end": 1893.36,
+   "speaker": null,
+   "text": "but they're going to get much more powerful in the fairly near future. Where does that go? What does"
+  },
+  {
+   "start": 1893.36,
+   "end": 1898.18,
+   "speaker": null,
+   "text": "that mean how does the relationship look going forward between us and those and those systems"
+  },
+  {
+   "start": 1898.18,
+   "end": 1906.46,
+   "speaker": null,
+   "text": "yeah i mean i fully intend to uh just get more creative myself you know um i think i've i've not"
+  },
+  {
+   "start": 1906.46,
+   "end": 1911.22,
+   "speaker": null,
+   "text": "over the years of playing with it and i think it might help to have been playing with it for so"
+  },
+  {
+   "start": 1911.22,
+   "end": 1916.52,
+   "speaker": null,
+   "text": "long and seeing them get better and better and still see all the places that they still fail me"
+  },
+  {
+   "start": 1916.52,
+   "end": 1923.16,
+   "speaker": null,
+   "text": "i suppose but for me it's fully incorporated as just like you think of it as this different"
+  },
+  {
+   "start": 1923.16,
+   "end": 1929.86,
+   "speaker": null,
+   "text": "thing right that's like almost competitive with you on your creativity but going 10 years in the"
+  },
+  {
+   "start": 1929.86,
+   "end": 1934.64,
+   "speaker": null,
+   "text": "future like the next generation like we were talking about before i doubt they're going to"
+  },
+  {
+   "start": 1934.64,
+   "end": 1939.12,
+   "speaker": null,
+   "text": "think about it that they're going to think about it like you think about a normal search engine"
+  },
+  {
+   "start": 1939.12,
+   "end": 1944.18,
+   "speaker": null,
+   "text": "i know there are studies right on people who think they know things but really they just know"
+  },
+  {
+   "start": 1944.18,
+   "end": 1949.0,
+   "speaker": null,
+   "text": "how to search for it and then they then they feel like they knew the thing yeah there's like this"
+  },
+  {
+   "start": 1949.0,
+   "end": 1954.9,
+   "speaker": null,
+   "text": "appendage experience that we like merge with it somehow subconsciously something like that will"
+  },
+  {
+   "start": 1954.9,
+   "end": 1960.88,
+   "speaker": null,
+   "text": "probably happen where this will just feel like part of your creativity and i would encourage us"
+  },
+  {
+   "start": 1960.88,
+   "end": 1966.04,
+   "speaker": null,
+   "text": "to also develop the technology that way too so that it continues the narrative is such that"
+  },
+  {
+   "start": 1966.04,
+   "end": 1972.8,
+   "speaker": null,
+   "text": "it's built for us to enhance us so that we're more creative i feel more creative using it i don't feel"
+  },
+  {
+   "start": 1972.8,
+   "end": 1980.06,
+   "speaker": null,
+   "text": "like it's creative and i'm not me too i feel like it's giving me access to data and a data distribution"
+  },
+  {
+   "start": 1980.06,
+   "end": 1986.74,
+   "speaker": null,
+   "text": "in like a really night condensed way more or less and i can kind of test the waters right i see what"
+  },
+  {
+   "start": 1986.74,
+   "end": 1991.52,
+   "speaker": null,
+   "text": "all the other people are doing in some way some portion of the population whatever the data"
+  },
+  {
+   "start": 1991.52,
+   "end": 1999.24,
+   "speaker": null,
+   "text": "representing and then i can choose to either do that or do something else and change it and that's"
+  },
+  {
+   "start": 1999.24,
+   "end": 2004.08,
+   "speaker": null,
+   "text": "actually really cool from a creative perspective because sometimes you might be in your own little"
+  },
+  {
+   "start": 2004.08,
+   "end": 2009.28,
+   "speaker": null,
+   "text": "vacuum or echo chamber or whatever it is you think you're doing something really novel and cool"
+  },
+  {
+   "start": 2009.28,
+   "end": 2014.98,
+   "speaker": null,
+   "text": "it turns out a million other people have done that kind of thing now you see it doesn't look"
+  },
+  {
+   "start": 2014.98,
+   "end": 2019.58,
+   "speaker": null,
+   "text": "like it but what you're seeing with the language model is what everybody else said not everybody"
+  },
+  {
+   "start": 2019.58,
+   "end": 2024.08,
+   "speaker": null,
+   "text": "a lot of people enough people for the language model say that so you're getting a little bit"
+  },
+  {
+   "start": 2024.08,
+   "end": 2030.1,
+   "speaker": null,
+   "text": "of a measurement of what's going on out there that you couldn't get before and uh if you use"
+  },
+  {
+   "start": 2030.1,
+   "end": 2037.26,
+   "speaker": null,
+   "text": "that as another input for yourself i think the way that you know humans and chess algorithms are"
+  },
+  {
+   "start": 2037.26,
+   "end": 2042.3,
+   "speaker": null,
+   "text": "better together we'll continue being better together with these creativity tools these"
+  },
+  {
+   "start": 2042.3,
+   "end": 2048.16,
+   "speaker": null,
+   "text": "productivity tools um and we'll just learn to be better at whatever we want to do hopefully it'll"
+  },
+  {
+   "start": 2048.16,
+   "end": 2053.88,
+   "speaker": null,
+   "text": "just free us up to think about the things that we want to think about yeah and um i'm also kind"
+  },
+  {
+   "start": 2053.88,
+   "end": 2060.52,
+   "speaker": null,
+   "text": "of wondering selfishly um so we've been talking about kind of like you've had the benefit of like"
+  },
+  {
+   "start": 2060.52,
+   "end": 2065.72,
+   "speaker": null,
+   "text": "working with these models for a very long time and kind of getting an intuition of some of these"
+  },
+  {
+   "start": 2065.72,
+   "end": 2071.06,
+   "speaker": null,
+   "text": "things and how to think about them in the capacity that they play how to think about like the uis"
+  },
+  {
+   "start": 2071.06,
+   "end": 2078.0,
+   "speaker": null,
+   "text": "around them but also you've been on the technology side and kind of like at the forefront of"
+  },
+  {
+   "start": 2078.0,
+   "end": 2085.34,
+   "speaker": null,
+   "text": "integrating these things into your systems and also like hey there's output from this model do"
+  },
+  {
+   "start": 2085.34,
+   "end": 2090.12,
+   "speaker": null,
+   "text": "you know should we show this to a user hey there's output from this model like or there's"
+  },
+  {
+   "start": 2090.12,
+   "end": 2094.82,
+   "speaker": null,
+   "text": "like these references that we could inject as context in this model like do we do that"
+  },
+  {
+   "start": 2094.82,
+   "end": 2101.2,
+   "speaker": null,
+   "text": "a lot of people as practitioners are wrestling with those things too now that like oh i can go"
+  },
+  {
+   "start": 2101.2,
+   "end": 2105.9,
+   "speaker": null,
+   "text": "get lang chain and like pull it down and like integrate a bunch of things together and create"
+  },
+  {
+   "start": 2105.9,
+   "end": 2112.84,
+   "speaker": null,
+   "text": "this this workflow I can go like so on the practitioner level I guess more so than like"
+  },
+  {
+   "start": 2112.84,
+   "end": 2118.04,
+   "speaker": null,
+   "text": "the perception level on the practitioner level for all of those listeners out there that are like"
+  },
+  {
+   "start": 2118.04,
+   "end": 2123.3,
+   "speaker": null,
+   "text": "jumping into this and starting to deal with some of these issues around integrating language"
+  },
+  {
+   "start": 2123.3,
+   "end": 2129.16,
+   "speaker": null,
+   "text": "models into their own applications you have any any wisdom that you'd like to impart in terms of"
+  },
+  {
+   "start": 2129.16,
+   "end": 2137.76,
+   "speaker": null,
+   "text": "like that practical side of things and like how to go from this concept of integrating generative AI"
+  },
+  {
+   "start": 2137.76,
+   "end": 2144.42,
+   "speaker": null,
+   "text": "for this particular domain and this particular problem to actually realizing that in an application"
+  },
+  {
+   "start": 2144.42,
+   "end": 2149.32,
+   "speaker": null,
+   "text": "that's useful for people. Yeah. And this goes back to some of the other tips I'd provide for people"
+  },
+  {
+   "start": 2149.32,
+   "end": 2154.92,
+   "speaker": null,
+   "text": "interacting with them too. I think for developers of these things and practitioners do try to ground"
+  },
+  {
+   "start": 2154.92,
+   "end": 2160.82,
+   "speaker": null,
+   "text": "the responses as much as you can unless your product that you're giving people is specifically"
+  },
+  {
+   "start": 2160.82,
+   "end": 2166.4,
+   "speaker": null,
+   "text": "you know say whatever you want language model and do whatever if people are actually looking"
+  },
+  {
+   "start": 2166.4,
+   "end": 2172.64,
+   "speaker": null,
+   "text": "for real information from you um just know that your users there's your users are also seeing"
+  },
+  {
+   "start": 2172.64,
+   "end": 2176.64,
+   "speaker": null,
+   "text": "that conversation interface everything i just described that is making them feel a little bit"
+  },
+  {
+   "start": 2176.64,
+   "end": 2182.88,
+   "speaker": null,
+   "text": "like it's more human than it is and it might even be their first time seeing one of these things"
+  },
+  {
+   "start": 2182.88,
+   "end": 2189.38,
+   "speaker": null,
+   "text": "of how well it works so keep that stuff in mind and try to anticipate the hallucinations try to"
+  },
+  {
+   "start": 2189.38,
+   "end": 2196.7,
+   "speaker": null,
+   "text": "ground things try to provide clear attribution as much as possible and then I would say switch back"
+  },
+  {
+   "start": 2196.7,
+   "end": 2203.04,
+   "speaker": null,
+   "text": "and forth as much as you can between those moments of surprise and wonder in yourself and"
+  },
+  {
+   "start": 2203.04,
+   "end": 2207.86,
+   "speaker": null,
+   "text": "let your expectations drop a little bit so you can think about what you can do with these things"
+  },
+  {
+   "start": 2207.86,
+   "end": 2213.36,
+   "speaker": null,
+   "text": "but then once you implement something be very skeptical and critical of it you know as much"
+  },
+  {
+   "start": 2213.36,
+   "end": 2218.5,
+   "speaker": null,
+   "text": "as you possibly can like you would any other engineering system any other like research"
+  },
+  {
+   "start": 2218.5,
+   "end": 2223.42,
+   "speaker": null,
+   "text": "project or experiment you're running like go get some numbers like get close to the data"
+  },
+  {
+   "start": 2223.42,
+   "end": 2230.14,
+   "speaker": null,
+   "text": "um because it's very foreign to a lot of people right now and the only way to do that is to go"
+  },
+  {
+   "start": 2230.14,
+   "end": 2236.4,
+   "speaker": null,
+   "text": "use it a lot not as just a user but as a practitioner so you're gonna see that prompts"
+  },
+  {
+   "start": 2236.4,
+   "end": 2243.16,
+   "speaker": null,
+   "text": "matter a lot and in ways that you probably won't anticipate sometimes and you will anticipate"
+  },
+  {
+   "start": 2243.16,
+   "end": 2249.6,
+   "speaker": null,
+   "text": "sometimes so just like start getting your hands dirty embrace that whole process it's quite fun"
+  },
+  {
+   "start": 2249.6,
+   "end": 2256.0,
+   "speaker": null,
+   "text": "because it feels like you get a lot farther a lot more quickly than you're used to you know you can"
+  },
+  {
+   "start": 2256.0,
+   "end": 2262.12,
+   "speaker": null,
+   "text": "kind of dream up a use case and it just kind of works and so celebrate that right like like i love"
+  },
+  {
+   "start": 2262.12,
+   "end": 2266.86,
+   "speaker": null,
+   "text": "in that moment oh my gosh this kind of works but then they immediately go back like okay wait a"
+  },
+  {
+   "start": 2266.86,
+   "end": 2271.72,
+   "speaker": null,
+   "text": "second like what if we evaluated this properly what if we put all these conditions around it like"
+  },
+  {
+   "start": 2271.72,
+   "end": 2274.96,
+   "speaker": null,
+   "text": "let's find all the places where it doesn't work where it's going to let people down"
+  },
+  {
+   "start": 2274.96,
+   "end": 2279.34,
+   "speaker": null,
+   "text": "and you know with you.com as a search engine turning to do engine like the goal is to make"
+  },
+  {
+   "start": 2279.34,
+   "end": 2285.16,
+   "speaker": null,
+   "text": "it impossible for you to fail in what you're trying to do more or less so you know try to"
+  },
+  {
+   "start": 2285.16,
+   "end": 2290.92,
+   "speaker": null,
+   "text": "embrace that mindset here too it's a new tool you have to use it like i don't know if you've been a"
+  },
+  {
+   "start": 2290.92,
+   "end": 2294.24,
+   "speaker": null,
+   "text": "kubernetes person or home chart person like you're not going to just know all the things"
+  },
+  {
+   "start": 2294.24,
+   "end": 2300.7,
+   "speaker": null,
+   "text": "this is familiar looking because it's your language but treat it almost as if it's foreign"
+  },
+  {
+   "start": 2300.7,
+   "end": 2305.96,
+   "speaker": null,
+   "text": "language you know and take a little bit of that perspective yeah i love that that's a really good"
+  },
+  {
+   "start": 2305.96,
+   "end": 2311.78,
+   "speaker": null,
+   "text": "perspective to bring into this um as we wrap up and get to the end here i'm wondering like we've"
+  },
+  {
+   "start": 2311.78,
+   "end": 2317.68,
+   "speaker": null,
+   "text": "talked a lot about you.com we've talked a lot about you chat if you were to encourage listeners like"
+  },
+  {
+   "start": 2317.68,
+   "end": 2323.36,
+   "speaker": null,
+   "text": "maybe they haven't interacted with you.com yet or you chat like what are like a few things that"
+  },
+  {
+   "start": 2323.36,
+   "end": 2330.32,
+   "speaker": null,
+   "text": "they can do a few places that they can visit to like get and kind of understand the you.com"
+  },
+  {
+   "start": 2330.32,
+   "end": 2336.52,
+   "speaker": null,
+   "text": "experience and like maybe a few things to try um that would kind of highlight some of the things"
+  },
+  {
+   "start": 2336.52,
+   "end": 2343.82,
+   "speaker": null,
+   "text": "that we've talked about yeah so there's you.com it's you.com you can go there if you're on mobile"
+  },
+  {
+   "start": 2343.82,
+   "end": 2349.66,
+   "speaker": null,
+   "text": "we do have our app and i do recommend that because they provide a better experience on mobile"
+  },
+  {
+   "start": 2349.66,
+   "end": 2355.44,
+   "speaker": null,
+   "text": "especially for the chat um now if you go to u.com i'd also encourage you to look for the chat tab"
+  },
+  {
+   "start": 2355.44,
+   "end": 2361.32,
+   "speaker": null,
+   "text": "or go to u.com slash chat because that's where a lot of this new exciting stuff is showing up"
+  },
+  {
+   "start": 2361.32,
+   "end": 2368.12,
+   "speaker": null,
+   "text": "i'd also love to just chat with people directly and we have a discord and so if you go to u.com"
+  },
+  {
+   "start": 2368.12,
+   "end": 2373.26,
+   "speaker": null,
+   "text": "it should be pretty easy to find you can join the community there's a link to it and yeah come talk"
+  },
+  {
+   "start": 2373.26,
+   "end": 2380.2,
+   "speaker": null,
+   "text": "to us about your use cases uh so far people love it for writing essays and emails to professors"
+  },
+  {
+   "start": 2380.2,
+   "end": 2387.76,
+   "speaker": null,
+   "text": "and code and recipes lots of people just like asking it about themselves um even though the"
+  },
+  {
+   "start": 2387.76,
+   "end": 2392.8,
+   "speaker": null,
+   "text": "model doesn't always know you know exactly that's like a fun use case that blends hallucination with"
+  },
+  {
+   "start": 2392.8,
+   "end": 2397.98,
+   "speaker": null,
+   "text": "truth but uh look for those citations you know like i said treat it like any other thing look for the"
+  },
+  {
+   "start": 2397.98,
+   "end": 2403.4,
+   "speaker": null,
+   "text": "citations of her grounding and follow up with us on our Discord. We're pretty much there all the"
+  },
+  {
+   "start": 2403.4,
+   "end": 2409.62,
+   "speaker": null,
+   "text": "time that you can talk to us directly about it. Yeah, that's awesome. Well, I have been enjoying"
+  },
+  {
+   "start": 2409.62,
+   "end": 2415.34,
+   "speaker": null,
+   "text": "interacting with you, Chad, and other things. And I'm just really happy that we had the chance to"
+  },
+  {
+   "start": 2415.34,
+   "end": 2418.9,
+   "speaker": null,
+   "text": "have you on the show, Brian, and learn a little bit more about what you're doing. And also,"
+  },
+  {
+   "start": 2419.3,
+   "end": 2424.4,
+   "speaker": null,
+   "text": "your really insightful perspective from working with these large language models for so long."
+  },
+  {
+   "start": 2424.4,
+   "end": 2444.2,
+   "speaker": null,
+   "text": "So thank you for taking time and joining us and would love to have you back on the show in a year to think about like, I'm sure next year, AI search is going to look way different than we expect. Because, you know, six months down the road, it always looks different. But yeah, thank you for your innovation and your insights."
+  },
+  {
+   "start": 2444.74,
+   "end": 2446.2,
+   "speaker": null,
+   "text": "Thank you so much for having me."
+  },
+  {
+   "start": 2446.28,
+   "end": 2447.76,
+   "speaker": null,
+   "text": "It was a real pleasure to meet you."
+  },
+  {
+   "start": 2447.9,
+   "end": 2450.6,
+   "speaker": null,
+   "text": "And yes, I intend to make it very different in a year."
+  },
+  {
+   "start": 2450.84,
+   "end": 2452.44,
+   "speaker": null,
+   "text": "So I'll be stoked to come back"
+  },
+  {
+   "start": 2452.44,
+   "end": 2455.28,
+   "speaker": null,
+   "text": "and see how much of what we said holds true."
+  },
+  {
+   "start": 2455.52,
+   "end": 2460.0,
+   "speaker": null,
+   "text": "And whether we all think of these things as ourselves at that point,"
+  },
+  {
+   "start": 2460.1,
+   "end": 2460.48,
+   "speaker": null,
+   "text": "I don't know."
+  },
+  {
+   "start": 2460.58,
+   "end": 2461.42,
+   "speaker": null,
+   "text": "We'll see what happens."
+  },
+  {
+   "start": 2462.26,
+   "end": 2463.02,
+   "speaker": null,
+   "text": "Sounds good."
+  },
+  {
+   "start": 2463.2,
+   "end": 2463.7,
+   "speaker": null,
+   "text": "Yeah, thank you."
+  },
+  {
+   "start": 2464.06,
+   "end": 2465.06,
+   "speaker": null,
+   "text": "Yeah, thanks, Brian."
+  },
+  {
+   "start": 2465.16,
+   "end": 2465.34,
+   "speaker": null,
+   "text": "Bye."
+  },
+  {
+   "start": 2474.67,
+   "end": 2477.01,
+   "speaker": null,
+   "text": "Thank you for listening to Practical AI."
+  },
+  {
+   "start": 2477.71,
+   "end": 2481.35,
+   "speaker": null,
+   "text": "Your next step is to subscribe now, if you haven't already."
+  },
+  {
+   "start": 2481.35,
+   "end": 2483.57,
+   "speaker": null,
+   "text": "and if you're a long time listener of the show"
+  },
+  {
+   "start": 2483.57,
+   "end": 2485.25,
+   "speaker": null,
+   "text": "help us reach more people"
+  },
+  {
+   "start": 2485.25,
+   "end": 2487.81,
+   "speaker": null,
+   "text": "by sharing Practical AI with your friends and colleagues"
+  },
+  {
+   "start": 2487.81,
+   "end": 2490.29,
+   "speaker": null,
+   "text": "thanks once again to Fastly and Fly"
+  },
+  {
+   "start": 2490.29,
+   "end": 2491.55,
+   "speaker": null,
+   "text": "for partnering with us"
+  },
+  {
+   "start": 2491.55,
+   "end": 2493.21,
+   "speaker": null,
+   "text": "to bring you all Change Talk podcasts"
+  },
+  {
+   "start": 2493.21,
+   "end": 2494.69,
+   "speaker": null,
+   "text": "check out what they're up to"
+  },
+  {
+   "start": 2494.69,
+   "end": 2497.57,
+   "speaker": null,
+   "text": "at fastly.com and fly.io"
+  },
+  {
+   "start": 2497.57,
+   "end": 2499.39,
+   "speaker": null,
+   "text": "and to our Beat Freaking residents"
+  },
+  {
+   "start": 2499.39,
+   "end": 2500.37,
+   "speaker": null,
+   "text": "Breakmaster Cylinder"
+  },
+  {
+   "start": 2500.37,
+   "end": 2501.99,
+   "speaker": null,
+   "text": "for continuously cranking out"
+  },
+  {
+   "start": 2501.99,
+   "end": 2503.29,
+   "speaker": null,
+   "text": "the best beats in the biz"
+  },
+  {
+   "start": 2503.29,
+   "end": 2504.49,
+   "speaker": null,
+   "text": "that's all for now"
+  },
+  {
+   "start": 2504.49,
+   "end": 2505.93,
+   "speaker": null,
+   "text": "we'll talk to you again next time"
+  }
+ ]
+}

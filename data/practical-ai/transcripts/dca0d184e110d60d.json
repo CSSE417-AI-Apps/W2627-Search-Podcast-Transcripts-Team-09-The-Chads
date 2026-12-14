@@ -1,0 +1,3564 @@
+{
+ "filename": "dca0d184e110d60d",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Big data is dead, analytics is alive"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: We are on the other side of “big data” hype, but what is the future of analytics and how does AI fit in? Till and Adithya from MotherDuck join us to discuss why DuckDB is taking the analytics and AI world by storm. We dive into what makes DuckDB, a free, in-process SQL"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "OLAP database management system, unique including its ability to execute lighting fast analytics queries against a variety of data sources, even on your laptop! Along the way we dig into the intersections with AI, such as text-to-sql, vector search, and AI-driven SQL query correction. Sponsors:"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Fly.io – The home of Changelog.com — Deploy your apps close to your users — global Anycast load-balancing, zero-configuration private networking, hardware isolation, and instant WireGuard VPN connections. Push-button deployments that scale to thousands of instances. Check out the speedrun to get"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "started in minutes. Timescale – Real-time analytics on Postgres, seriously fast. Over 3 million Timescale databases power loT, sensors, Al, dev tools, crypto, and finance apps — all on Postgres. Postgres, for everything. Notion – Notion is a place where any team can write, plan, organize, and"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "rediscover the joy of play. It’s a workspace designed not just for making progress, but getting inspired. Notion is for everyone — whether you’re a Fortune 500 company or freelance designer, starting a new startup or a student juggling classes and clubs. Featuring: Till Döhmen – Website, GitHub,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "LinkedIn, X Adithya Krishnan – Website, GitHub, LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: DuckDB MotherDuck Introducing FixIt: an unreasonably effective AI error fixer for SQL Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 4.98,
+   "end": 7.28,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 7.8,
+   "end": 17.72,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 18.08,
+   "end": 20.66,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io."
+  },
+  {
+   "start": 21.16,
+   "end": 27.92,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30 plus regions on six continents."
+  },
+  {
+   "start": 28.34,
+   "end": 30.72,
+   "speaker": null,
+   "text": "So you can launch your app near your users."
+  },
+  {
+   "start": 31.26,
+   "end": 33.2,
+   "speaker": null,
+   "text": "Learn more at Fly.io."
+  },
+  {
+   "start": 33.2,
+   "end": 42.52,
+   "speaker": null,
+   "text": "hey friends you know we're big fans of fly.io and i'm here with kurt mackie co-founder and ceo"
+  },
+  {
+   "start": 42.52,
+   "end": 48.6,
+   "speaker": null,
+   "text": "of fly kurt we've had some conversations and i've heard you say that public clouds suck what is your"
+  },
+  {
+   "start": 48.6,
+   "end": 55.92,
+   "speaker": null,
+   "text": "personal lens into public clouds sucking and how does fly not suck all right so public clouds suck"
+  },
+  {
+   "start": 55.92,
+   "end": 61.08,
+   "speaker": null,
+   "text": "i actually think most ways of hosting stuff on the internet sucks and i have a lot of theories about"
+  },
+  {
+   "start": 61.08,
+   "end": 66.24,
+   "speaker": null,
+   "text": "why this is but it almost doesn't matter. The reality is if like I've built a new app for like"
+  },
+  {
+   "start": 66.24,
+   "end": 70.66,
+   "speaker": null,
+   "text": "generating sandwich recipes because my family's just into specific types of sandwiches that use"
+  },
+  {
+   "start": 70.66,
+   "end": 76.22,
+   "speaker": null,
+   "text": "Braunschweiger as a component for example and then I want to like put that somewhere. You go to AWS"
+  },
+  {
+   "start": 76.22,
+   "end": 81.32,
+   "speaker": null,
+   "text": "and it's harder than just going getting like a dedicated server from Hetzner. It's like it's"
+  },
+  {
+   "start": 81.32,
+   "end": 85.84,
+   "speaker": null,
+   "text": "actually like more complicated to figure out how to deploy my dumb sandwich app on top of AWS"
+  },
+  {
+   "start": 85.84,
+   "end": 90.86,
+   "speaker": null,
+   "text": "because it's not built for me as a developer to be productive with. It's built for other people."
+  },
+  {
+   "start": 90.86,
+   "end": 97.92,
+   "speaker": null,
+   "text": "It's built for platform teams to kind of build the infrastructure of their dreams and hopefully create a new UX that's useful for the developers that they work with."
+  },
+  {
+   "start": 98.06,
+   "end": 101.24,
+   "speaker": null,
+   "text": "And again, I like I feel like every time I talk about this, it's like I'm just too impatient."
+  },
+  {
+   "start": 101.5,
+   "end": 107.28,
+   "speaker": null,
+   "text": "I don't particularly want to go figure so many things out purely to put my sandwich app in front of people."
+  },
+  {
+   "start": 107.42,
+   "end": 114.42,
+   "speaker": null,
+   "text": "And I don't particularly want to have to go talk to a platform team once my sandwich app becomes a huge startup and IPOs and I have to like do a deploy."
+  },
+  {
+   "start": 114.9,
+   "end": 117.86,
+   "speaker": null,
+   "text": "I kind of feel like all that stuff should just work for me"
+  },
+  {
+   "start": 117.86,
+   "end": 121.14,
+   "speaker": null,
+   "text": "without me having to go ask permission or talk to anyone else."
+  },
+  {
+   "start": 121.48,
+   "end": 124.36,
+   "speaker": null,
+   "text": "And so this is a lot of, it's informed a lot of how we've built Fly."
+  },
+  {
+   "start": 124.48,
+   "end": 125.7,
+   "speaker": null,
+   "text": "Like we're still a public cloud."
+  },
+  {
+   "start": 125.78,
+   "end": 130.08,
+   "speaker": null,
+   "text": "We still have a lot of very similar low-level primitives as the bigger guys."
+  },
+  {
+   "start": 130.6,
+   "end": 134.28,
+   "speaker": null,
+   "text": "But in general, they're designed to be used directly by developers."
+  },
+  {
+   "start": 134.28,
+   "end": 137.48,
+   "speaker": null,
+   "text": "They're not built for a platform team to kind of cobble together."
+  },
+  {
+   "start": 137.48,
+   "end": 141.3,
+   "speaker": null,
+   "text": "They're designed to be useful quickly for developers."
+  },
+  {
+   "start": 141.3,
+   "end": 148.5,
+   "speaker": null,
+   "text": "One of the ways we've thought about this is if you can turn a very difficult problem into a two-hour problem, people will build much more interesting types of apps."
+  },
+  {
+   "start": 148.64,
+   "end": 152.4,
+   "speaker": null,
+   "text": "And so this is why we've done things like made it easy to run an app multi-region."
+  },
+  {
+   "start": 152.56,
+   "end": 160.7,
+   "speaker": null,
+   "text": "Most companies don't run multi-region apps on public clouds because it's functionally impossible to do without a huge amount of upfront effort."
+  },
+  {
+   "start": 161.08,
+   "end": 165.64,
+   "speaker": null,
+   "text": "It's why we've made things like the virtual machine primitives behind just a simple API."
+  },
+  {
+   "start": 165.64,
+   "end": 169.86,
+   "speaker": null,
+   "text": "most people don't do like code sandboxing or their own virtualization because it's just"
+  },
+  {
+   "start": 169.86,
+   "end": 176.06,
+   "speaker": null,
+   "text": "not really easy it's not there's just no path to that on top of the clouds so in general like i feel"
+  },
+  {
+   "start": 176.06,
+   "end": 180.22,
+   "speaker": null,
+   "text": "like and it's not really fair of me to say public clouds suck because they were built for a different"
+  },
+  {
+   "start": 180.22,
+   "end": 185.3,
+   "speaker": null,
+   "text": "time if you build one of these things starting in 2007 the world's very different than it is right"
+  },
+  {
+   "start": 185.3,
+   "end": 190.44,
+   "speaker": null,
+   "text": "now and so a lot of what i'm saying i think is that public clouds are kind of old and there's a"
+  },
+  {
+   "start": 190.44,
+   "end": 194.08,
+   "speaker": null,
+   "text": "new version of public clouds that we should all be building on top of that are definitely gonna make"
+  },
+  {
+   "start": 194.08,
+   "end": 199.18,
+   "speaker": null,
+   "text": "me as a developer much happier than I was like five or six years ago when I was kind of stuck in"
+  },
+  {
+   "start": 199.18,
+   "end": 205.56,
+   "speaker": null,
+   "text": "this quagmire. So AWS was built for a different era, a different cloud era, and Fly, a public"
+  },
+  {
+   "start": 205.56,
+   "end": 211.7,
+   "speaker": null,
+   "text": "cloud, yes, but a public cloud built for developers who ship. That's the difference. And we here at"
+  },
+  {
+   "start": 211.7,
+   "end": 218.72,
+   "speaker": null,
+   "text": "Change, all our developers who ship. So you should trust us. Try out Fly, Fly.io. Over 3 million apps,"
+  },
+  {
+   "start": 218.72,
+   "end": 221.04,
+   "speaker": null,
+   "text": "that includes us, have launched on Fly."
+  },
+  {
+   "start": 221.38,
+   "end": 223.66,
+   "speaker": null,
+   "text": "They leverage the global anycast load balancing,"
+  },
+  {
+   "start": 224.24,
+   "end": 227.62,
+   "speaker": null,
+   "text": "the zero config private networking, hardware isolation,"
+  },
+  {
+   "start": 228.24,
+   "end": 231.54,
+   "speaker": null,
+   "text": "instant WireGuard VPN connections with push-button deployments"
+  },
+  {
+   "start": 231.54,
+   "end": 234.0,
+   "speaker": null,
+   "text": "scaling to thousands of instances."
+  },
+  {
+   "start": 234.7,
+   "end": 236.58,
+   "speaker": null,
+   "text": "This is the cloud you want."
+  },
+  {
+   "start": 236.98,
+   "end": 239.02,
+   "speaker": null,
+   "text": "Check it out, fly.io."
+  },
+  {
+   "start": 239.2,
+   "end": 241.4,
+   "speaker": null,
+   "text": "Again, fly.io."
+  },
+  {
+   "start": 241.94,
+   "end": 262.09,
+   "speaker": null,
+   "text": "Welcome to another episode of the Practical AI Podcast."
+  },
+  {
+   "start": 262.49,
+   "end": 264.17,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 264.17,
+   "end": 270.23,
+   "speaker": null,
+   "text": "I am CEO at Prediction Guard, where we're building a private Securigen AI platform."
+  },
+  {
+   "start": 270.67,
+   "end": 277.43,
+   "speaker": null,
+   "text": "And I'm joined, as always, by my co-host, Chris Benson, who is a principal AI research engineer"
+  },
+  {
+   "start": 277.43,
+   "end": 278.33,
+   "speaker": null,
+   "text": "at Lockheed Martin."
+  },
+  {
+   "start": 278.59,
+   "end": 279.27,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 279.55,
+   "end": 280.91,
+   "speaker": null,
+   "text": "Hey, doing very well today, Daniel."
+  },
+  {
+   "start": 280.95,
+   "end": 281.35,
+   "speaker": null,
+   "text": "How's it going?"
+  },
+  {
+   "start": 281.73,
+   "end": 282.83,
+   "speaker": null,
+   "text": "It is going great."
+  },
+  {
+   "start": 282.93,
+   "end": 288.51,
+   "speaker": null,
+   "text": "I'm super excited about this one because it's a very, you know, we schedule a lot of"
+  },
+  {
+   "start": 288.51,
+   "end": 291.07,
+   "speaker": null,
+   "text": "shows and they're all interesting, of course."
+  },
+  {
+   "start": 291.07,
+   "end": 297.19,
+   "speaker": null,
+   "text": "but occasionally there's like a show on a topic that intersects with something that I'm working"
+  },
+  {
+   "start": 297.19,
+   "end": 302.21,
+   "speaker": null,
+   "text": "on at the moment or something that I found that it's really exciting and you know found to be"
+  },
+  {
+   "start": 302.21,
+   "end": 309.37,
+   "speaker": null,
+   "text": "really useful and so selfishly I'm really extra excited about this this episode this week with"
+  },
+  {
+   "start": 309.37,
+   "end": 316.41,
+   "speaker": null,
+   "text": "which is with Till and Aditya from Mother Duck. How you doing? Doing good excited to be here. Yes"
+  },
+  {
+   "start": 316.41,
+   "end": 318.97,
+   "speaker": null,
+   "text": "And note, Duck as in the bird."
+  },
+  {
+   "start": 319.35,
+   "end": 321.93,
+   "speaker": null,
+   "text": "So editors, you don't have to bleep us out."
+  },
+  {
+   "start": 322.35,
+   "end": 326.25,
+   "speaker": null,
+   "text": "Sure, that's something that is an old joke for you all."
+  },
+  {
+   "start": 326.79,
+   "end": 333.31,
+   "speaker": null,
+   "text": "I can pinpoint very easily how I ran across DuckDB and Mother Duck is there was a blog"
+  },
+  {
+   "start": 333.31,
+   "end": 333.79,
+   "speaker": null,
+   "text": "post."
+  },
+  {
+   "start": 334.53,
+   "end": 335.65,
+   "speaker": null,
+   "text": "The title was very simple."
+  },
+  {
+   "start": 335.79,
+   "end": 337.25,
+   "speaker": null,
+   "text": "It said, Big Data is Dead."
+  },
+  {
+   "start": 337.79,
+   "end": 341.79,
+   "speaker": null,
+   "text": "And immediately when I saw the title, I was like, thank goodness, finally."
+  },
+  {
+   "start": 341.79,
+   "end": 368.27,
+   "speaker": null,
+   "text": "But I'm wondering, like, if you can maybe just kind of step back, it doesn't necessarily have to be the points in that blog post, but how you see the kind of data analytics, big data, AI intersections as of now, and what are the sort of concerns and issues that people are thinking about that is driving them to DuckDB?"
+  },
+  {
+   "start": 368.27,
+   "end": 372.85,
+   "speaker": null,
+   "text": "And then, of course, we'll obviously get into DuckDB and MotherDuck and all that you're doing."
+  },
+  {
+   "start": 372.99,
+   "end": 376.19,
+   "speaker": null,
+   "text": "But setting that stage of, you know, what are people struggling with?"
+  },
+  {
+   "start": 376.29,
+   "end": 382.91,
+   "speaker": null,
+   "text": "What have they realized in the past about this sort of big data hype in one way or the other, positive or negative?"
+  },
+  {
+   "start": 383.15,
+   "end": 389.25,
+   "speaker": null,
+   "text": "And how has that kind of changed the way that people are thinking about analytics and databases?"
+  },
+  {
+   "start": 389.81,
+   "end": 393.37,
+   "speaker": null,
+   "text": "I can tell a story about how I got in touch with DuckDB."
+  },
+  {
+   "start": 393.97,
+   "end": 397.55,
+   "speaker": null,
+   "text": "It started at the very beginning of the DuckDB project."
+  },
+  {
+   "start": 397.55,
+   "end": 405.31,
+   "speaker": null,
+   "text": "I was actually doing my master's thesis back then at the CWI, where DuckDB originated from."
+  },
+  {
+   "start": 406.35,
+   "end": 415.47,
+   "speaker": null,
+   "text": "And after I graduated, Hannes, who is the developer or the founder of DuckDB Labs, reached out and we were talking."
+  },
+  {
+   "start": 415.75,
+   "end": 418.29,
+   "speaker": null,
+   "text": "And he was saying, hey, we're working on this new project."
+  },
+  {
+   "start": 418.29,
+   "end": 421.39,
+   "speaker": null,
+   "text": "We're working on this database system."
+  },
+  {
+   "start": 421.69,
+   "end": 425.39,
+   "speaker": null,
+   "text": "Are you interested in maybe joining, maybe working on it?"
+  },
+  {
+   "start": 425.39,
+   "end": 429.45,
+   "speaker": null,
+   "text": "But I was very focused on machine learning and stuff like this."
+  },
+  {
+   "start": 429.59,
+   "end": 434.25,
+   "speaker": null,
+   "text": "So I wanted to go into data analytics, data science, these kind of things."
+  },
+  {
+   "start": 435.31,
+   "end": 443.73,
+   "speaker": null,
+   "text": "So a year later or so, I was working at a telco company and we were analyzing customer data with Spark and so on."
+  },
+  {
+   "start": 444.43,
+   "end": 449.05,
+   "speaker": null,
+   "text": "And one day there was like one of the first versions of DuckDB was released."
+  },
+  {
+   "start": 449.05,
+   "end": 457.19,
+   "speaker": null,
+   "text": "So I pip install it and I run the first simple aggregation query on maybe 100 megabyte data set or something like this."
+  },
+  {
+   "start": 457.37,
+   "end": 460.57,
+   "speaker": null,
+   "text": "And I was surprised because I thought something was going wrong."
+  },
+  {
+   "start": 460.97,
+   "end": 464.89,
+   "speaker": null,
+   "text": "I thought it's impossible that it just did the aggregation, right?"
+  },
+  {
+   "start": 464.91,
+   "end": 472.35,
+   "speaker": null,
+   "text": "Because from working with Spark, I was so used to, okay, now Spinner is turning for 10 seconds at least, right?"
+  },
+  {
+   "start": 472.45,
+   "end": 474.15,
+   "speaker": null,
+   "text": "And then that was really eye-opening."
+  },
+  {
+   "start": 474.15,
+   "end": 478.07,
+   "speaker": null,
+   "text": "And I've heard similar experience from a lot of people."
+  },
+  {
+   "start": 478.49,
+   "end": 483.05,
+   "speaker": null,
+   "text": "Even until today, I hear very similar stories and experiences."
+  },
+  {
+   "start": 484.31,
+   "end": 487.63,
+   "speaker": null,
+   "text": "Yeah, for me, it started in a different way."
+  },
+  {
+   "start": 488.17,
+   "end": 494.55,
+   "speaker": null,
+   "text": "I first figured out DuckDB Wasom existed, that you could run an analytical engine in the browser."
+  },
+  {
+   "start": 495.65,
+   "end": 498.95,
+   "speaker": null,
+   "text": "And to think about something like that was super crazy."
+  },
+  {
+   "start": 499.49,
+   "end": 503.91,
+   "speaker": null,
+   "text": "And the kind of stuff that you could do on top of it started to look super crazy."
+  },
+  {
+   "start": 503.91,
+   "end": 511.19,
+   "speaker": null,
+   "text": "And one of the things that I was super excited about when DuckDB Wasm released was the possibility to do geospatial analytics."
+  },
+  {
+   "start": 511.43,
+   "end": 518.15,
+   "speaker": null,
+   "text": "So back then, when I started, my first encounter with DuckDB was doing geospatial analytics."
+  },
+  {
+   "start": 518.87,
+   "end": 524.01,
+   "speaker": null,
+   "text": "And then to think about that could actually be done in the browser was mind-blowing."
+  },
+  {
+   "start": 524.43,
+   "end": 526.53,
+   "speaker": null,
+   "text": "And that's when my journey into DuckDB started."
+  },
+  {
+   "start": 527.13,
+   "end": 531.05,
+   "speaker": null,
+   "text": "So let me ask you all a follow-up question as you're diving into your passion."
+  },
+  {
+   "start": 531.05,
+   "end": 554.21,
+   "speaker": null,
+   "text": "For those out there who may be listening who are not already familiar with it and they're hearing database, they're hearing big data is dead, they're hearing doing this in the browser, give me a little bit of background on kind of the ecosystem that you were coming from a bit and also what this idea was so that people can kind of follow you into that."
+  },
+  {
+   "start": 554.21,
+   "end": 561.09,
+   "speaker": null,
+   "text": "what is it that caught your passion and attention and made you say ah this is the way and assume"
+  },
+  {
+   "start": 561.09,
+   "end": 568.05,
+   "speaker": null,
+   "text": "somebody doesn't already have a familiarity with it so i guess the i was going into this"
+  },
+  {
+   "start": 568.05,
+   "end": 573.41,
+   "speaker": null,
+   "text": "coming from the machine learning side of things so i was used to working with"
+  },
+  {
+   "start": 573.41,
+   "end": 581.13,
+   "speaker": null,
+   "text": "scikit-learn pandas or the spark equivalents to the to that like spark ml building data prep"
+  },
+  {
+   "start": 581.13,
+   "end": 587.91,
+   "speaker": null,
+   "text": "pipelines in there and so on and so forth so and then like encountering this duckdb thing"
+  },
+  {
+   "start": 587.91,
+   "end": 594.23,
+   "speaker": null,
+   "text": "suddenly that apparently is doing aggregations of you know the sizes of data i was working with much"
+  },
+  {
+   "start": 594.23,
+   "end": 601.19,
+   "speaker": null,
+   "text": "much much faster yeah sparked some fantasies around hey how much of the data preparation"
+  },
+  {
+   "start": 601.19,
+   "end": 607.81,
+   "speaker": null,
+   "text": "pipeline can we push into duckdb actually and this idea or this fantasy has been following me"
+  },
+  {
+   "start": 607.81,
+   "end": 609.35,
+   "speaker": null,
+   "text": "you know, for the past years."
+  },
+  {
+   "start": 609.81,
+   "end": 611.93,
+   "speaker": null,
+   "text": "And I think it's still an exciting topic."
+  },
+  {
+   "start": 612.67,
+   "end": 613.87,
+   "speaker": null,
+   "text": "To follow up a little bit on that,"
+  },
+  {
+   "start": 614.33,
+   "end": 616.73,
+   "speaker": null,
+   "text": "the way that large data or big data"
+  },
+  {
+   "start": 616.73,
+   "end": 619.53,
+   "speaker": null,
+   "text": "has been analyzed in the last years,"
+  },
+  {
+   "start": 619.91,
+   "end": 621.93,
+   "speaker": null,
+   "text": "I mean, predominantly that you required"
+  },
+  {
+   "start": 621.93,
+   "end": 623.07,
+   "speaker": null,
+   "text": "some server in the cloud,"
+  },
+  {
+   "start": 623.27,
+   "end": 625.75,
+   "speaker": null,
+   "text": "you required resources that were not local"
+  },
+  {
+   "start": 625.75,
+   "end": 628.15,
+   "speaker": null,
+   "text": "to be able to perform like large analysis."
+  },
+  {
+   "start": 628.51,
+   "end": 630.37,
+   "speaker": null,
+   "text": "But something that DuckDB opened up"
+  },
+  {
+   "start": 630.37,
+   "end": 633.45,
+   "speaker": null,
+   "text": "that made possible was to use local compute"
+  },
+  {
+   "start": 633.45,
+   "end": 636.53,
+   "speaker": null,
+   "text": "in your local Mac book, for example,"
+  },
+  {
+   "start": 636.53,
+   "end": 643.79,
+   "speaker": null,
+   "text": "was to utilize that compute at the most to perform this kind of huge analysis."
+  },
+  {
+   "start": 644.89,
+   "end": 650.97,
+   "speaker": null,
+   "text": "And that, I guess, sets Spark to a change in the ecosystem, I would say."
+  },
+  {
+   "start": 651.51,
+   "end": 653.15,
+   "speaker": null,
+   "text": "And I guess that's where we're at."
+  },
+  {
+   "start": 653.15,
+   "end": 655.57,
+   "speaker": null,
+   "text": "I resonate so much with this."
+  },
+  {
+   "start": 655.97,
+   "end": 658.91,
+   "speaker": null,
+   "text": "So coming from a background also as a data scientist,"
+  },
+  {
+   "start": 659.55,
+   "end": 664.95,
+   "speaker": null,
+   "text": "living through the years of being told, hey, use Spark for this."
+  },
+  {
+   "start": 664.95,
+   "end": 671.01,
+   "speaker": null,
+   "text": "like basically my experience in this sort of ecosystem was like i would try to write a query"
+  },
+  {
+   "start": 671.01,
+   "end": 677.13,
+   "speaker": null,
+   "text": "and it would get the right result but to your point till it like i would just be waiting forever"
+  },
+  {
+   "start": 677.13,
+   "end": 682.63,
+   "speaker": null,
+   "text": "to to get a result and so i'd have to send it to some like other guy whose name was eugene"
+  },
+  {
+   "start": 682.63,
+   "end": 687.07,
+   "speaker": null,
+   "text": "eugene was really smart and he could figure out a way to like make it go fast and i never"
+  },
+  {
+   "start": 687.07,
+   "end": 694.39,
+   "speaker": null,
+   "text": "became eugene so like i resonated with this very much and the fact that this concept of hey there's"
+  },
+  {
+   "start": 694.39,
+   "end": 703.67,
+   "speaker": null,
+   "text": "these seemingly big data sets out there and i want to do maybe even complicated analytics types"
+  },
+  {
+   "start": 703.67,
+   "end": 710.69,
+   "speaker": null,
+   "text": "of queries over these or even you know execute workflows of as you mentioned till aggregation"
+  },
+  {
+   "start": 710.69,
+   "end": 718.13,
+   "speaker": null,
+   "text": "or or other processes um at query time i could do that with a system that i could just run on my"
+  },
+  {
+   "start": 718.13,
+   "end": 725.25,
+   "speaker": null,
+   "text": "laptop or I could run in process is really intriguing so maybe now is a good time then to"
+  },
+  {
+   "start": 725.25,
+   "end": 732.23,
+   "speaker": null,
+   "text": "like introduce DuckDB formally so like I'm on the DuckDB side it says DuckDB is a fast in process"
+  },
+  {
+   "start": 732.23,
+   "end": 738.87,
+   "speaker": null,
+   "text": "analytical database so maybe one of you could like take a stab at you know thinking about those"
+  },
+  {
+   "start": 738.87,
+   "end": 744.53,
+   "speaker": null,
+   "text": "data scientists out there who are maybe at the point of not also not believing that what we just"
+  },
+  {
+   "start": 744.53,
+   "end": 749.21,
+   "speaker": null,
+   "text": "described is maybe possible, or they're living in a world where that's not possible."
+  },
+  {
+   "start": 749.71,
+   "end": 756.49,
+   "speaker": null,
+   "text": "Describe what DuckDB is and maybe why that becomes possible as a function of what it is."
+  },
+  {
+   "start": 757.07,
+   "end": 762.65,
+   "speaker": null,
+   "text": "I think I can talk a little bit about the motivation behind DuckDB, or at least the way"
+  },
+  {
+   "start": 762.65,
+   "end": 764.31,
+   "speaker": null,
+   "text": "I perceived it at the time."
+  },
+  {
+   "start": 764.31,
+   "end": 769.65,
+   "speaker": null,
+   "text": "And that was actually originated from the R ecosystem."
+  },
+  {
+   "start": 769.65,
+   "end": 785.65,
+   "speaker": null,
+   "text": "So Hannes was very involved in that ecosystem and people were using R to essentially crunch relatively large data with relatively primitive methods."
+  },
+  {
+   "start": 785.65,
+   "end": 802.91,
+   "speaker": null,
+   "text": "And so at the time, CWI had a database system and an analytical database system called MonetDB that has incorporated the idea of vectorized columnar query execution."
+  },
+  {
+   "start": 803.83,
+   "end": 812.15,
+   "speaker": null,
+   "text": "And it was a large system that was not really easy for the typical R users to adopt."
+  },
+  {
+   "start": 812.85,
+   "end": 818.85,
+   "speaker": null,
+   "text": "So the first idea was to say, hey, let's maybe build a light version of MunirDB"
+  },
+  {
+   "start": 818.85,
+   "end": 824.79,
+   "speaker": null,
+   "text": "and integrate it with, I think it was Dplyr or something like this,"
+  },
+  {
+   "start": 824.87,
+   "end": 827.17,
+   "speaker": null,
+   "text": "and we just let it run on the client."
+  },
+  {
+   "start": 827.81,
+   "end": 832.17,
+   "speaker": null,
+   "text": "But eventually it turned out to be easier maybe to just rebuild"
+  },
+  {
+   "start": 832.17,
+   "end": 838.85,
+   "speaker": null,
+   "text": "the database system from scratch that was actually designed to run in process"
+  },
+  {
+   "start": 838.85,
+   "end": 842.45,
+   "speaker": null,
+   "text": "to be super lightweight, super easy to install,"
+  },
+  {
+   "start": 842.45,
+   "end": 849.07,
+   "speaker": null,
+   "text": "and everything essentially to give the power of this vectorized query execution"
+  },
+  {
+   "start": 849.07,
+   "end": 851.09,
+   "speaker": null,
+   "text": "into the hands of data analysts."
+  },
+  {
+   "start": 851.77,
+   "end": 856.61,
+   "speaker": null,
+   "text": "I'm wondering if you could, when you talk about that being in process and lightweight,"
+  },
+  {
+   "start": 856.95,
+   "end": 862.53,
+   "speaker": null,
+   "text": "could you describe what that means for someone that may not be familiar with the term in process?"
+  },
+  {
+   "start": 863.19,
+   "end": 867.43,
+   "speaker": null,
+   "text": "And how is that different from other databases that are not in process,"
+  },
+  {
+   "start": 867.43,
+   "end": 868.95,
+   "speaker": null,
+   "text": "that have their own processes."
+  },
+  {
+   "start": 869.61,
+   "end": 872.15,
+   "speaker": null,
+   "text": "Can you describe a little bit of what that means?"
+  },
+  {
+   "start": 872.67,
+   "end": 878.75,
+   "speaker": null,
+   "text": "So classical database systems operate in the client server architecture."
+  },
+  {
+   "start": 879.13,
+   "end": 881.97,
+   "speaker": null,
+   "text": "Usually you have a database server running somewhere"
+  },
+  {
+   "start": 881.97,
+   "end": 885.69,
+   "speaker": null,
+   "text": "and you have a client that sends SQL queries"
+  },
+  {
+   "start": 885.69,
+   "end": 888.15,
+   "speaker": null,
+   "text": "essentially to the database server"
+  },
+  {
+   "start": 888.15,
+   "end": 890.93,
+   "speaker": null,
+   "text": "and then the result is transferred back to the client"
+  },
+  {
+   "start": 890.93,
+   "end": 893.65,
+   "speaker": null,
+   "text": "through some kind of transfer protocol."
+  },
+  {
+   "start": 894.59,
+   "end": 902.33,
+   "speaker": null,
+   "text": "And one paper that Tannis and Mark, who is Mark Brassfeld, who is also co-founder of Dactylapses,"
+  },
+  {
+   "start": 903.19,
+   "end": 907.05,
+   "speaker": null,
+   "text": "they were working on a paper that basically benchmarked these client protocols."
+  },
+  {
+   "start": 907.29,
+   "end": 910.11,
+   "speaker": null,
+   "text": "And it turned out that that was actually a huge bottleneck."
+  },
+  {
+   "start": 910.29,
+   "end": 918.39,
+   "speaker": null,
+   "text": "So even when you're running Postgres on your local machine, you still have this client-server protocol bottleneck."
+  },
+  {
+   "start": 918.39,
+   "end": 939.97,
+   "speaker": null,
+   "text": "So, and the way to get around this is to have the database actually running within your process that is, you know, in that case, maybe R or Python and has access to the result set just in memory and no transfers to happen."
+  },
+  {
+   "start": 939.97,
+   "end": 959.05,
+   "speaker": null,
+   "text": "And maybe I'd like to just add in that for those who maybe haven't done programming and stuff in our audience, that when it's expensive to go between processes and so that database server in a different process, it takes a lot of resource to go from the process you're in off to that and back."
+  },
+  {
+   "start": 959.15,
+   "end": 965.27,
+   "speaker": null,
+   "text": "And so this puts it all into one, you might say, one little sandbox where you're able to maximize that."
+  },
+  {
+   "start": 965.33,
+   "end": 966.63,
+   "speaker": null,
+   "text": "Would that be a fair assessment?"
+  },
+  {
+   "start": 966.63,
+   "end": 972.15,
+   "speaker": null,
+   "text": "yeah yeah so i think one of the other advantages of having this type of a model is that you can"
+  },
+  {
+   "start": 972.15,
+   "end": 977.35,
+   "speaker": null,
+   "text": "share memory between the processes so just to go a little bit inside the technical aspects of this"
+  },
+  {
+   "start": 977.91,
+   "end": 982.95,
+   "speaker": null,
+   "text": "is that the bottleneck that til was explaining was more like the data transfer bottleneck but"
+  },
+  {
+   "start": 982.95,
+   "end": 987.59,
+   "speaker": null,
+   "text": "in this case when it's running within the process you can you can share the same memory you can share"
+  },
+  {
+   "start": 987.59,
+   "end": 992.47,
+   "speaker": null,
+   "text": "the variables that are uh that you're crunching inside let's say a python script that you're"
+  },
+  {
+   "start": 992.47,
+   "end": 996.49,
+   "speaker": null,
+   "text": "you're crunching a variable and then you have access to the variable inside your database as"
+  },
+  {
+   "start": 996.49,
+   "end": 1001.57,
+   "speaker": null,
+   "text": "well for an example and this makes it super powerful for the developer for the developer"
+  },
+  {
+   "start": 1001.57,
+   "end": 1007.57,
+   "speaker": null,
+   "text": "experience as well and i guess one of the things that apart from the database itself being super"
+  },
+  {
+   "start": 1007.57,
+   "end": 1014.77,
+   "speaker": null,
+   "text": "fast the developer experience of using that tv is so awesome in that sense that i guess that has"
+  },
+  {
+   "start": 1014.77,
+   "end": 1027.68,
+   "speaker": null,
+   "text": "also led to the success of it okay friends i'm here with a new friend of ours over at timescale"
+  },
+  {
+   "start": 1027.68,
+   "end": 1029.16,
+   "speaker": null,
+   "text": "So Avthar, Suithan."
+  },
+  {
+   "start": 1029.52,
+   "end": 1032.86,
+   "speaker": null,
+   "text": "So Avthar, help me understand what exactly is Timescale?"
+  },
+  {
+   "start": 1033.1,
+   "end": 1034.64,
+   "speaker": null,
+   "text": "So Timescale is a Postgres company."
+  },
+  {
+   "start": 1034.64,
+   "end": 1038.96,
+   "speaker": null,
+   "text": "We build tools in the cloud and in the open source ecosystem"
+  },
+  {
+   "start": 1038.96,
+   "end": 1041.22,
+   "speaker": null,
+   "text": "that allow developers to do more with Postgres."
+  },
+  {
+   "start": 1041.5,
+   "end": 1043.62,
+   "speaker": null,
+   "text": "So using it for things like time series analytics"
+  },
+  {
+   "start": 1043.62,
+   "end": 1047.44,
+   "speaker": null,
+   "text": "and more recently, AI applications like RAG and Search and Agents."
+  },
+  {
+   "start": 1047.72,
+   "end": 1050.94,
+   "speaker": null,
+   "text": "Okay, if our listeners were trying to get started with Postgres,"
+  },
+  {
+   "start": 1051.26,
+   "end": 1054.88,
+   "speaker": null,
+   "text": "Timescale, AI application development, what would you tell them?"
+  },
+  {
+   "start": 1055.18,
+   "end": 1055.84,
+   "speaker": null,
+   "text": "What's a good roadmap?"
+  },
+  {
+   "start": 1055.84,
+   "end": 1065.86,
+   "speaker": null,
+   "text": "If you're a developer out there, you're either getting tasked with building an AI application or you're interested and you're seeing all the innovation going on in the space and want to get involved yourself."
+  },
+  {
+   "start": 1066.24,
+   "end": 1073.44,
+   "speaker": null,
+   "text": "And the good news is that any developer today can become an AI engineer using tools that they already know and love."
+  },
+  {
+   "start": 1073.68,
+   "end": 1084.42,
+   "speaker": null,
+   "text": "And so the work that we've been doing at Timescale with the PGAI project is allowing developers to build AI applications with the tools and with the database that they already know and that being Postgres."
+  },
+  {
+   "start": 1084.42,
+   "end": 1088.88,
+   "speaker": null,
+   "text": "what this means is that you can actually level up your career you can build new interesting"
+  },
+  {
+   "start": 1088.88,
+   "end": 1094.88,
+   "speaker": null,
+   "text": "projects you can add more skills without learning a whole new set of technologies and the best part"
+  },
+  {
+   "start": 1094.88,
+   "end": 1100.82,
+   "speaker": null,
+   "text": "is it's all open source both pgai and pg vector scale are open source you can go and spin it up"
+  },
+  {
+   "start": 1100.82,
+   "end": 1105.78,
+   "speaker": null,
+   "text": "on your local machine via docker follow one of the tutorials on the timescale blog build these"
+  },
+  {
+   "start": 1105.78,
+   "end": 1110.48,
+   "speaker": null,
+   "text": "cutting-edge applications like rag and search without having to learn 10 different new"
+  },
+  {
+   "start": 1110.48,
+   "end": 1115.22,
+   "speaker": null,
+   "text": "technologies and just using Postgres and the SQL query language that you will probably already know"
+  },
+  {
+   "start": 1115.22,
+   "end": 1121.0,
+   "speaker": null,
+   "text": "and are familiar with. So yeah, that's it. Get started today. It's a PGAI project and just go to"
+  },
+  {
+   "start": 1121.0,
+   "end": 1126.76,
+   "speaker": null,
+   "text": "any of the timescale GitHub repos, either the PGAI one or the PG vector scale one and follow one of"
+  },
+  {
+   "start": 1126.76,
+   "end": 1132.78,
+   "speaker": null,
+   "text": "the tutorials to get started with becoming an AI engineer just using Postgres. Okay, just use"
+  },
+  {
+   "start": 1132.78,
+   "end": 1140.28,
+   "speaker": null,
+   "text": "Postgres and just use Postgres to get started with AI development, build RAG, search, AI agents,"
+  },
+  {
+   "start": 1140.48,
+   "end": 1141.64,
+   "speaker": null,
+   "text": "And it's all open source."
+  },
+  {
+   "start": 1142.0,
+   "end": 1144.98,
+   "speaker": null,
+   "text": "Go to timescale.com slash AI."
+  },
+  {
+   "start": 1145.58,
+   "end": 1147.14,
+   "speaker": null,
+   "text": "Play with PGAI."
+  },
+  {
+   "start": 1147.28,
+   "end": 1148.9,
+   "speaker": null,
+   "text": "Play with PG Vector Scale."
+  },
+  {
+   "start": 1149.16,
+   "end": 1151.1,
+   "speaker": null,
+   "text": "All locally on your desktop."
+  },
+  {
+   "start": 1151.26,
+   "end": 1152.14,
+   "speaker": null,
+   "text": "It's open source."
+  },
+  {
+   "start": 1152.64,
+   "end": 1155.96,
+   "speaker": null,
+   "text": "Once again, timescale.com slash AI."
+  },
+  {
+   "start": 1156.44,
+   "end": 1178.63,
+   "speaker": null,
+   "text": "So Aditya, you were just describing the developer experience,"
+  },
+  {
+   "start": 1178.63,
+   "end": 1183.77,
+   "speaker": null,
+   "text": "which I would definitely say is kind of fitting that magical experience"
+  },
+  {
+   "start": 1183.77,
+   "end": 1187.23,
+   "speaker": null,
+   "text": "that you alluded to with DuckDB."
+  },
+  {
+   "start": 1187.23,
+   "end": 1208.41,
+   "speaker": null,
+   "text": "And maybe just to give a sense of people, when I was initially exploring this, similar to some of the experiences that you all talked about, I would encourage our listeners to go out and install DuckDB locally and try something because it is a really interesting experience, especially for those that have worked with traditional database systems in the past."
+  },
+  {
+   "start": 1208.41,
+   "end": 1225.79,
+   "speaker": null,
+   "text": "And all of a sudden, so you kind of install DuckDB locally, import it as a library, then you can query, you know, point to CSV files or JSON files or Parquet files or even a database like a Postgres database or data stored in an S3 bucket."
+  },
+  {
+   "start": 1225.79,
+   "end": 1234.95,
+   "speaker": null,
+   "text": "And you have this consistent then SQL interface that's familiar that you can do queries over that data."
+  },
+  {
+   "start": 1234.95,
+   "end": 1258.75,
+   "speaker": null,
+   "text": "So I don't know, maybe one of you could describe some of the, you know, just to give people a sense of the use cases for DuckDB, maybe on one side where it's like the primary or the key or the most often occurring use cases that you see people grabbing DuckDB and using it for."
+  },
+  {
+   "start": 1258.75,
+   "end": 1265.07,
+   "speaker": null,
+   "text": "And then maybe on the other side, just to kind of help people understand where it fits,"
+  },
+  {
+   "start": 1265.19,
+   "end": 1270.75,
+   "speaker": null,
+   "text": "maybe where it wouldn't be as relevant, if you have any of those thoughts."
+  },
+  {
+   "start": 1271.39,
+   "end": 1273.31,
+   "speaker": null,
+   "text": "I can give like a brief overview of this."
+  },
+  {
+   "start": 1273.71,
+   "end": 1280.17,
+   "speaker": null,
+   "text": "Some of the biggest users of DuckDB come from the Python ecosystem, which means that"
+  },
+  {
+   "start": 1280.17,
+   "end": 1285.01,
+   "speaker": null,
+   "text": "it's being a stand-in for a data frame, for example."
+  },
+  {
+   "start": 1285.73,
+   "end": 1290.87,
+   "speaker": null,
+   "text": "And one of the advantages of using .db is that it's really fast on aggregates."
+  },
+  {
+   "start": 1291.49,
+   "end": 1300.07,
+   "speaker": null,
+   "text": "And for the Python ecosystem, it helps with standing in for a data frame to be used with other ML libraries, for example."
+  },
+  {
+   "start": 1300.91,
+   "end": 1303.31,
+   "speaker": null,
+   "text": "So that's like one part of the ecosystem."
+  },
+  {
+   "start": 1303.31,
+   "end": 1311.39,
+   "speaker": null,
+   "text": "And the other part of the ecosystem is for a data engineer to be able to pull in data from different sources, like you said, you know, Postgres, from CSV,"
+  },
+  {
+   "start": 1311.39,
+   "end": 1317.99,
+   "speaker": null,
+   "text": "And to be able to join those different data sets, joins are really good with DuckDB as well."
+  },
+  {
+   "start": 1318.47,
+   "end": 1323.09,
+   "speaker": null,
+   "text": "And to create transformed data sets is also pretty useful."
+  },
+  {
+   "start": 1323.55,
+   "end": 1328.35,
+   "speaker": null,
+   "text": "And on the third ecosystem for a data analyst who is writing SQL."
+  },
+  {
+   "start": 1328.71,
+   "end": 1333.63,
+   "speaker": null,
+   "text": "And one of the really nice aspects of DuckDB is the SQL dialect itself."
+  },
+  {
+   "start": 1333.99,
+   "end": 1341.13,
+   "speaker": null,
+   "text": "It's pretty flavored that you have a lot of DuckDB functions that makes data cleaning easy, data transformation easy."
+  },
+  {
+   "start": 1341.39,
+   "end": 1347.89,
+   "speaker": null,
+   "text": "For example, we also have a dialect that says from table, and that's just going to show you the table."
+  },
+  {
+   "start": 1348.17,
+   "end": 1355.21,
+   "speaker": null,
+   "text": "Instead of going select start from table, you can go from table and that will just fetch data from that table."
+  },
+  {
+   "start": 1355.41,
+   "end": 1359.97,
+   "speaker": null,
+   "text": "So there are these flavors of dialect for DuckDB that makes it nice."
+  },
+  {
+   "start": 1360.79,
+   "end": 1368.29,
+   "speaker": null,
+   "text": "You know, I was also looking through the DuckDB website and stuff, and I know it runs on kind of all the major platforms and architectures."
+  },
+  {
+   "start": 1368.29,
+   "end": 1371.87,
+   "speaker": null,
+   "text": "and you support a variety of languages on it."
+  },
+  {
+   "start": 1372.31,
+   "end": 1375.49,
+   "speaker": null,
+   "text": "I'm curious, because I'm asking a question"
+  },
+  {
+   "start": 1375.49,
+   "end": 1378.63,
+   "speaker": null,
+   "text": "to my own interest selfishly, as Dan would say."
+  },
+  {
+   "start": 1379.03,
+   "end": 1382.13,
+   "speaker": null,
+   "text": "Do you support kind of embedded environments"
+  },
+  {
+   "start": 1382.13,
+   "end": 1385.15,
+   "speaker": null,
+   "text": "and kind of on the edge, that kind of stuff,"
+  },
+  {
+   "start": 1385.57,
+   "end": 1387.95,
+   "speaker": null,
+   "text": "where you find it embedded and operating,"
+  },
+  {
+   "start": 1388.45,
+   "end": 1390.95,
+   "speaker": null,
+   "text": "where it's not necessarily on a cloud server"
+  },
+  {
+   "start": 1390.95,
+   "end": 1392.07,
+   "speaker": null,
+   "text": "on one of the major platforms?"
+  },
+  {
+   "start": 1392.27,
+   "end": 1393.85,
+   "speaker": null,
+   "text": "Is that a typical use case?"
+  },
+  {
+   "start": 1393.85,
+   "end": 1397.59,
+   "speaker": null,
+   "text": "That is one of good use cases for DuckDB."
+  },
+  {
+   "start": 1397.59,
+   "end": 1405.41,
+   "speaker": null,
+   "text": "Since it's the in-process protocol that it has for running DuckDB, it can run wherever you run"
+  },
+  {
+   "start": 1405.41,
+   "end": 1412.55,
+   "speaker": null,
+   "text": "Python or R or anywhere. And they've also optimized it to run in different architectures as well."
+  },
+  {
+   "start": 1413.09,
+   "end": 1419.37,
+   "speaker": null,
+   "text": "So this makes it possible. And to kind of go beyond that, you can also run it in the browser."
+  },
+  {
+   "start": 1419.61,
+   "end": 1424.15,
+   "speaker": null,
+   "text": "So any edge environment, you can run it. Of course, there's a lot of optimization for,"
+  },
+  {
+   "start": 1424.15,
+   "end": 1426.91,
+   "speaker": null,
+   "text": "There are a lot of edge environments at the moment."
+  },
+  {
+   "start": 1427.31,
+   "end": 1432.47,
+   "speaker": null,
+   "text": "Not everything is optimized to run DuckDB, but I guess it's also moving towards being"
+  },
+  {
+   "start": 1432.47,
+   "end": 1434.69,
+   "speaker": null,
+   "text": "run in every edge environment as well."
+  },
+  {
+   "start": 1435.41,
+   "end": 1441.99,
+   "speaker": null,
+   "text": "Some of our listeners might be curious why a person like me is sort of living day-to-day"
+  },
+  {
+   "start": 1441.99,
+   "end": 1447.53,
+   "speaker": null,
+   "text": "in the AI world, is super excited to talk about DuckDB."
+  },
+  {
+   "start": 1447.75,
+   "end": 1452.31,
+   "speaker": null,
+   "text": "I mean, certainly I have a past in more broadly data science, and this is pain I've felt"
+  },
+  {
+   "start": 1452.31,
+   "end": 1452.87,
+   "speaker": null,
+   "text": "over time."
+  },
+  {
+   "start": 1452.87,
+   "end": 1464.87,
+   "speaker": null,
+   "text": "But also, there's a very relevant piece of this that intersects with the needs of the AI community more broadly and the workflows that they're executing."
+  },
+  {
+   "start": 1464.87,
+   "end": 1487.79,
+   "speaker": null,
+   "text": "And one of those, you know, is where I kind of started getting into this is in these sort of dashboard killing AI apps that people are trying to build in the sense that like, hey, another pain of mine as a data scientist in my life is building dashboards because you always build them and, you know, they never answer the questions that people actually have."
+  },
+  {
+   "start": 1487.79,
+   "end": 1504.27,
+   "speaker": null,
+   "text": "And so there's this real desire to have like a natural language question input, and then you can then compute very quickly the answer to that natural language question by using the LLM to generate a SQL query to a number of data sources."
+  },
+  {
+   "start": 1504.27,
+   "end": 1520.61,
+   "speaker": null,
+   "text": "But then when you start thinking about, oh, well, now I have these CSV files that people have uploaded into a chat interface, or I have these types of databases that I need to connect to, or I have this data in S3 buckets, and my answer could come from these different places."
+  },
+  {
+   "start": 1520.61,
+   "end": 1527.07,
+   "speaker": null,
+   "text": "all of a sudden this kind of rich SQL dialect that you talked about that's very quick and can"
+  },
+  {
+   "start": 1527.07,
+   "end": 1535.77,
+   "speaker": null,
+   "text": "run with a standardized API across those sources becomes incredibly intriguing for me."
+  },
+  {
+   "start": 1536.67,
+   "end": 1542.31,
+   "speaker": null,
+   "text": "Transparently, that's how I sort of like got into this is I'm like thinking of all of these"
+  },
+  {
+   "start": 1542.31,
+   "end": 1548.33,
+   "speaker": null,
+   "text": "sources of data that I could answer questions out of using an LLM. But how do I standardize"
+  },
+  {
+   "start": 1548.33,
+   "end": 1557.09,
+   "speaker": null,
+   "text": "a fast interface to all of these diverse sets of data and also do it in a way that is easy to use"
+  },
+  {
+   "start": 1557.09,
+   "end": 1564.03,
+   "speaker": null,
+   "text": "from a developer's perspective. But I also know that you all see much more than I do. And maybe"
+  },
+  {
+   "start": 1564.03,
+   "end": 1568.99,
+   "speaker": null,
+   "text": "that is an entry point that you're seeing. I'm wondering if one of you could talk a little bit"
+  },
+  {
+   "start": 1568.99,
+   "end": 1574.63,
+   "speaker": null,
+   "text": "more broadly of how the problems that DuckDB is solving and the problems that your customers are"
+  },
+  {
+   "start": 1574.63,
+   "end": 1582.37,
+   "speaker": null,
+   "text": "are looking at are intersecting with this rapidly developing world of of ai workflows i mean one way"
+  },
+  {
+   "start": 1582.37,
+   "end": 1593.13,
+   "speaker": null,
+   "text": "to describe duckdb is uh it's the sequel light for analytics so um it is basically a very easy way"
+  },
+  {
+   "start": 1593.13,
+   "end": 1598.53,
+   "speaker": null,
+   "text": "a very developer friendly way to achieve what you just described if i want to create a demo"
+  },
+  {
+   "start": 1598.53,
+   "end": 1601.79,
+   "speaker": null,
+   "text": "for my new text-to-SQL model."
+  },
+  {
+   "start": 1602.39,
+   "end": 1603.93,
+   "speaker": null,
+   "text": "If I use DuckDB for it,"
+  },
+  {
+   "start": 1604.13,
+   "end": 1607.21,
+   "speaker": null,
+   "text": "I can even make a completely"
+  },
+  {
+   "start": 1607.21,
+   "end": 1610.59,
+   "speaker": null,
+   "text": "WASN-based demo out of it, for example."
+  },
+  {
+   "start": 1611.25,
+   "end": 1615.15,
+   "speaker": null,
+   "text": "I don't have any issues with CSV upload."
+  },
+  {
+   "start": 1615.71,
+   "end": 1618.49,
+   "speaker": null,
+   "text": "There might be databases where I have to specify"
+  },
+  {
+   "start": 1618.49,
+   "end": 1621.51,
+   "speaker": null,
+   "text": "the limiter of the file that the user uploads."
+  },
+  {
+   "start": 1621.51,
+   "end": 1623.91,
+   "speaker": null,
+   "text": "So I would have to show a dialog to my user"
+  },
+  {
+   "start": 1623.91,
+   "end": 1625.77,
+   "speaker": null,
+   "text": "where it says, oh, that's comma-separated"
+  },
+  {
+   "start": 1625.77,
+   "end": 1626.83,
+   "speaker": null,
+   "text": "and it has a header row."
+  },
+  {
+   "start": 1626.83,
+   "end": 1628.95,
+   "speaker": null,
+   "text": "and so on."
+  },
+  {
+   "start": 1629.49,
+   "end": 1631.11,
+   "speaker": null,
+   "text": "With DuckDB, it just works."
+  },
+  {
+   "start": 1631.89,
+   "end": 1634.59,
+   "speaker": null,
+   "text": "So it takes away some of the edges"
+  },
+  {
+   "start": 1634.59,
+   "end": 1636.69,
+   "speaker": null,
+   "text": "you might have with other databases."
+  },
+  {
+   "start": 1637.53,
+   "end": 1639.69,
+   "speaker": null,
+   "text": "And on top of that, as you said,"
+  },
+  {
+   "start": 1639.75,
+   "end": 1643.11,
+   "speaker": null,
+   "text": "it integrates with different storage backends"
+  },
+  {
+   "start": 1643.11,
+   "end": 1644.79,
+   "speaker": null,
+   "text": "like it can read from S3,"
+  },
+  {
+   "start": 1644.79,
+   "end": 1647.11,
+   "speaker": null,
+   "text": "it can read from HTTP."
+  },
+  {
+   "start": 1648.13,
+   "end": 1650.09,
+   "speaker": null,
+   "text": "When I see an interesting file on,"
+  },
+  {
+   "start": 1650.17,
+   "end": 1652.31,
+   "speaker": null,
+   "text": "let's say, Hugging Face or GitHub,"
+  },
+  {
+   "start": 1653.11,
+   "end": 1656.51,
+   "speaker": null,
+   "text": "I just run read CSV from this URL"
+  },
+  {
+   "start": 1656.51,
+   "end": 1660.47,
+   "speaker": null,
+   "text": "and I have the data set locally in my CLI or in my Python."
+  },
+  {
+   "start": 1661.05,
+   "end": 1665.11,
+   "speaker": null,
+   "text": "Furthermore, when I have, say, a Python environment,"
+  },
+  {
+   "start": 1665.47,
+   "end": 1668.39,
+   "speaker": null,
+   "text": "I start a colab notebook, right?"
+  },
+  {
+   "start": 1668.45,
+   "end": 1670.07,
+   "speaker": null,
+   "text": "And I create some data frames."
+  },
+  {
+   "start": 1670.29,
+   "end": 1673.81,
+   "speaker": null,
+   "text": "Then with DuckDB, I can just read those data frames."
+  },
+  {
+   "start": 1673.95,
+   "end": 1678.13,
+   "speaker": null,
+   "text": "I've seen very cool demos of people basically using text-to-SQL"
+  },
+  {
+   "start": 1678.13,
+   "end": 1682.21,
+   "speaker": null,
+   "text": "for analytics on Pandas data frames."
+  },
+  {
+   "start": 1682.21,
+   "end": 1696.23,
+   "speaker": null,
+   "text": "And under the hood, it's just DuckDB sitting there and basically reading straight from those Pandas dataframes, which, by the way, is one of the other benefits of shared memory of in-process."
+  },
+  {
+   "start": 1696.65,
+   "end": 1702.85,
+   "speaker": null,
+   "text": "It's not only for fetching results, it's also for reading data straight from the process."
+  },
+  {
+   "start": 1702.95,
+   "end": 1704.27,
+   "speaker": null,
+   "text": "So in that case, from Pandas."
+  },
+  {
+   "start": 1705.01,
+   "end": 1706.27,
+   "speaker": null,
+   "text": "That's very exciting."
+  },
+  {
+   "start": 1706.39,
+   "end": 1709.13,
+   "speaker": null,
+   "text": "I'm happy to talk more about text-to-SQL."
+  },
+  {
+   "start": 1709.13,
+   "end": 1711.75,
+   "speaker": null,
+   "text": "We have had a project about that."
+  },
+  {
+   "start": 1712.21,
+   "end": 1720.69,
+   "speaker": null,
+   "text": "at mother duck but um yeah yeah and maybe also um before we get into maybe some of those stories"
+  },
+  {
+   "start": 1720.69,
+   "end": 1727.57,
+   "speaker": null,
+   "text": "i think that that's one side of it is like the integration of this analytics piece into ai"
+  },
+  {
+   "start": 1727.57,
+   "end": 1734.53,
+   "speaker": null,
+   "text": "workflows but then also if i'm not mistaken there is sort of vector search capabilities within duck"
+  },
+  {
+   "start": 1734.53,
+   "end": 1739.09,
+   "speaker": null,
+   "text": "db as well i don't know if one of you could speak to that yeah that's one of the exciting"
+  },
+  {
+   "start": 1739.09,
+   "end": 1745.59,
+   "speaker": null,
+   "text": "aspects of DuckDB as well. So if I could take a step back and think about other ecosystems where"
+  },
+  {
+   "start": 1745.59,
+   "end": 1751.41,
+   "speaker": null,
+   "text": "let's say Postgres has been shining a lot. Postgres has exploded into the kind of possibilities that"
+  },
+  {
+   "start": 1751.41,
+   "end": 1757.01,
+   "speaker": null,
+   "text": "you can do because it has kind of like an amazing extension mechanism where you could add extensions"
+  },
+  {
+   "start": 1757.01,
+   "end": 1764.23,
+   "speaker": null,
+   "text": "and capabilities of Postgres. And in a similar way, DuckDB has an extension mechanism that you"
+  },
+  {
+   "start": 1764.23,
+   "end": 1770.93,
+   "speaker": null,
+   "text": "have access to the internal workings of DuckDB and you could add more workflows on top of what"
+  },
+  {
+   "start": 1770.93,
+   "end": 1778.23,
+   "speaker": null,
+   "text": "DuckDB can do. DuckDB has these capabilities of doing vector search, for example, and it also has"
+  },
+  {
+   "start": 1778.23,
+   "end": 1784.83,
+   "speaker": null,
+   "text": "hybrid search where you also have full text search and vector search that you could put together to"
+  },
+  {
+   "start": 1784.83,
+   "end": 1790.91,
+   "speaker": null,
+   "text": "create hybrid search. One of the ways it does is that it has a really nice data type. I can go"
+  },
+  {
+   "start": 1790.91,
+   "end": 1796.03,
+   "speaker": null,
+   "text": "the rabbit hole of the inner workings of how how they make this happen which is also pretty exciting"
+  },
+  {
+   "start": 1796.03,
+   "end": 1801.71,
+   "speaker": null,
+   "text": "but one of the things that they make this possible is to provide like an array data type where you can"
+  },
+  {
+   "start": 1801.71,
+   "end": 1808.03,
+   "speaker": null,
+   "text": "have an array of uh you know floating points and then you can store this as a data type and then"
+  },
+  {
+   "start": 1808.03,
+   "end": 1814.51,
+   "speaker": null,
+   "text": "that eventually becomes an embedding vector that you can do cosine similarity against so that is"
+  },
+  {
+   "start": 1814.51,
+   "end": 1819.79,
+   "speaker": null,
+   "text": "to do like an embedding based search then you can also have full text search where you can create"
+  },
+  {
+   "start": 1819.79,
+   "end": 1828.65,
+   "speaker": null,
+   "text": "a inverted index of keywords to your documents and you can search across your keywords to find"
+  },
+  {
+   "start": 1828.65,
+   "end": 1833.89,
+   "speaker": null,
+   "text": "your ideal documents and rank them according to the score and then you could fuse both of"
+  },
+  {
+   "start": 1833.89,
+   "end": 1840.35,
+   "speaker": null,
+   "text": "these scores from embedding search and from full text search to have like a hybrid search so yeah"
+  },
+  {
+   "start": 1840.35,
+   "end": 1843.09,
+   "speaker": null,
+   "text": "so all of these are possible and they're very accessible"
+  },
+  {
+   "start": 1843.09,
+   "end": 1862.03,
+   "speaker": null,
+   "text": "well there's no shortage of helpful ai tools out there but using these ai tools means you got to"
+  },
+  {
+   "start": 1862.03,
+   "end": 1868.07,
+   "speaker": null,
+   "text": "switch back and forth back and forth between yet one more tool so instead of simplifying your"
+  },
+  {
+   "start": 1868.07,
+   "end": 1874.27,
+   "speaker": null,
+   "text": "workflow it just gets more complicated but that's not how it works when you're using notion notion is"
+  },
+  {
+   "start": 1874.27,
+   "end": 1880.17,
+   "speaker": null,
+   "text": "the perfect place to organize lots of stuff tasks tracking your habits writing beautiful docs"
+  },
+  {
+   "start": 1880.17,
+   "end": 1886.65,
+   "speaker": null,
+   "text": "collaborating with your team knowledge bases and the more content you add to notion the more this"
+  },
+  {
+   "start": 1886.65,
+   "end": 1892.89,
+   "speaker": null,
+   "text": "cool thing called notion ai can personalize all of the responses for you unlike generic chat bots"
+  },
+  {
+   "start": 1892.89,
+   "end": 1900.09,
+   "speaker": null,
+   "text": "notion ai already has the context of your work plus it has multiple knowledge sources it uses"
+  },
+  {
+   "start": 1900.09,
+   "end": 1906.13,
+   "speaker": null,
+   "text": "ai knowledge from gpt4 and clod and that helps you chat about any topic and here's the kicker"
+  },
+  {
+   "start": 1906.13,
+   "end": 1914.95,
+   "speaker": null,
+   "text": "Now in beta, Notion AI can search across Slack discussions, Google Docs, Sheets, Slides, and even more tools like GitHub and Jira."
+  },
+  {
+   "start": 1915.33,
+   "end": 1916.17,
+   "speaker": null,
+   "text": "Those are coming soon."
+  },
+  {
+   "start": 1916.17,
+   "end": 1928.11,
+   "speaker": null,
+   "text": "And unlike specialized tools or legacy suites that have you bouncing between different applications, Notion is seamlessly integrated, infinitely flexible, and beautifully easy to use."
+  },
+  {
+   "start": 1928.19,
+   "end": 1932.09,
+   "speaker": null,
+   "text": "So you are empowered to do your most meaningful work inside Notion."
+  },
+  {
+   "start": 1932.09,
+   "end": 1950.77,
+   "speaker": null,
+   "text": "From small teams to massive Fortune 500 companies, these teams, both small and large, use Notion to send less email, cancel more meetings, save time searching for their work, and they reduce spending on tools, which helps everyone stay on the same page."
+  },
+  {
+   "start": 1950.77,
+   "end": 1956.49,
+   "speaker": null,
+   "text": "You can try Notion for free today by going to Notion.com slash practical AI."
+  },
+  {
+   "start": 1956.97,
+   "end": 1965.83,
+   "speaker": null,
+   "text": "That's all over case, Notion.com slash practical AI to try the powerful, easy to use Notion AI today."
+  },
+  {
+   "start": 1966.27,
+   "end": 1969.29,
+   "speaker": null,
+   "text": "And of course, when you use our link, you're supporting our show."
+  },
+  {
+   "start": 1969.51,
+   "end": 1970.37,
+   "speaker": null,
+   "text": "And I know you love that."
+  },
+  {
+   "start": 1970.63,
+   "end": 1973.89,
+   "speaker": null,
+   "text": "Again, Notion.com slash practical AI."
+  },
+  {
+   "start": 1973.89,
+   "end": 1990.91,
+   "speaker": null,
+   "text": "so uh till you you were starting to get into even some of the things now that you're doing at"
+  },
+  {
+   "start": 1990.91,
+   "end": 1996.87,
+   "speaker": null,
+   "text": "mother duck on top of duck db um i'm wondering you know uh hopefully we can get to some of those"
+  },
+  {
+   "start": 1996.87,
+   "end": 2002.83,
+   "speaker": null,
+   "text": "those use cases or the things that you've been doing with with customers or or internally but"
+  },
+  {
+   "start": 2002.83,
+   "end": 2010.55,
+   "speaker": null,
+   "text": "i'm wondering before we do that um you know i i see also this sort of story about um duck db's"
+  },
+  {
+   "start": 2010.55,
+   "end": 2017.03,
+   "speaker": null,
+   "text": "efficiency, but with this kind of multiplayer aspect as part of what you're doing at DuckDB."
+  },
+  {
+   "start": 2017.35,
+   "end": 2022.13,
+   "speaker": null,
+   "text": "So maybe one of you could describe kind of, now I think we have a sense of what DuckDB"
+  },
+  {
+   "start": 2022.13,
+   "end": 2029.43,
+   "speaker": null,
+   "text": "is and it's this free thing that is open and I can pull down, I can install, I can run"
+  },
+  {
+   "start": 2029.43,
+   "end": 2033.69,
+   "speaker": null,
+   "text": "it very quickly, run it on my laptop, run it in my browser, do these analytics queries."
+  },
+  {
+   "start": 2034.33,
+   "end": 2039.99,
+   "speaker": null,
+   "text": "So now kind of describe maybe a little bit of how you're taking that further with MotherDuck"
+  },
+  {
+   "start": 2039.99,
+   "end": 2043.21,
+   "speaker": null,
+   "text": "and how you're thinking about some of the enterprise use cases?"
+  },
+  {
+   "start": 2043.21,
+   "end": 2051.31,
+   "speaker": null,
+   "text": "I like to describe MotherDuck as giving your DuckDB a cloud companion."
+  },
+  {
+   "start": 2052.07,
+   "end": 2057.13,
+   "speaker": null,
+   "text": "So it's easy to think or to associate,"
+  },
+  {
+   "start": 2057.55,
+   "end": 2061.11,
+   "speaker": null,
+   "text": "okay, we bring MotherDuck to the cloud,"
+  },
+  {
+   "start": 2061.37,
+   "end": 2064.31,
+   "speaker": null,
+   "text": "which is one way how we describe ourselves as well,"
+  },
+  {
+   "start": 2064.57,
+   "end": 2068.71,
+   "speaker": null,
+   "text": "to associate that with we provide infinite scale up in the cloud."
+  },
+  {
+   "start": 2068.71,
+   "end": 2075.27,
+   "speaker": null,
+   "text": "You give us a workload and we start how many hundred DuckDBs in the background"
+  },
+  {
+   "start": 2075.27,
+   "end": 2081.21,
+   "speaker": null,
+   "text": "that in a task-like fashion, let's say, process your data concurrently."
+  },
+  {
+   "start": 2081.89,
+   "end": 2089.87,
+   "speaker": null,
+   "text": "But actually, one of the hypotheses that Mother Duck is based on"
+  },
+  {
+   "start": 2089.87,
+   "end": 2094.75,
+   "speaker": null,
+   "text": "or that the company was founded on is that actually single-node compute,"
+  },
+  {
+   "start": 2094.75,
+   "end": 2098.07,
+   "speaker": null,
+   "text": "which means one dark DB database"
+  },
+  {
+   "start": 2098.07,
+   "end": 2101.65,
+   "speaker": null,
+   "text": "with nowadays cloud hardware"
+  },
+  {
+   "start": 2101.65,
+   "end": 2104.47,
+   "speaker": null,
+   "text": "actually gets you very, very, very far."
+  },
+  {
+   "start": 2105.21,
+   "end": 2111.69,
+   "speaker": null,
+   "text": "So when your local compute resources reach a limit,"
+  },
+  {
+   "start": 2112.37,
+   "end": 2115.73,
+   "speaker": null,
+   "text": "you have single cloud instances"
+  },
+  {
+   "start": 2115.73,
+   "end": 2120.17,
+   "speaker": null,
+   "text": "with up to 24 terabyte of memory."
+  },
+  {
+   "start": 2120.63,
+   "end": 2122.85,
+   "speaker": null,
+   "text": "That's relatively big data."
+  },
+  {
+   "start": 2123.83,
+   "end": 2126.11,
+   "speaker": null,
+   "text": "So that's one aspect, right?"
+  },
+  {
+   "start": 2126.17,
+   "end": 2129.27,
+   "speaker": null,
+   "text": "So scaling up with one cloud company in DuckDB."
+  },
+  {
+   "start": 2130.09,
+   "end": 2133.31,
+   "speaker": null,
+   "text": "Another aspect is collaboration."
+  },
+  {
+   "start": 2134.13,
+   "end": 2137.03,
+   "speaker": null,
+   "text": "So once you are connected to a cloud instance,"
+  },
+  {
+   "start": 2137.65,
+   "end": 2142.27,
+   "speaker": null,
+   "text": "you can have shared context with other users in your organization."
+  },
+  {
+   "start": 2142.27,
+   "end": 2144.93,
+   "speaker": null,
+   "text": "You can create shared data sets."
+  },
+  {
+   "start": 2145.67,
+   "end": 2149.63,
+   "speaker": null,
+   "text": "You can have shared notebooks and so on and so forth."
+  },
+  {
+   "start": 2149.63,
+   "end": 2160.69,
+   "speaker": null,
+   "text": "And with that, of course, comes all the enterprise SOC 2 kind of things that some of the enterprise customers require to adopt tools like DuckDB."
+  },
+  {
+   "start": 2161.29,
+   "end": 2167.93,
+   "speaker": null,
+   "text": "I'm curious if you could, that you really captured my imagination with that description."
+  },
+  {
+   "start": 2168.25,
+   "end": 2175.57,
+   "speaker": null,
+   "text": "And so like, because, you know, by drawing, for instance, with kind of, you know, the old school Postgres things that people would do with that."
+  },
+  {
+   "start": 2175.57,
+   "end": 2201.53,
+   "speaker": null,
+   "text": "And you just talked about having many DuckDB instances operating concurrently, you know, what kinds of problems and kind of, you know, grounding it in a practical way from a user's perspective, what kind of problems do you see people solving with that kind of architecture and that new capability that they may not have historically had over the years with previous database capabilities on other platforms?"
+  },
+  {
+   "start": 2201.53,
+   "end": 2205.57,
+   "speaker": null,
+   "text": "What new sets of concerns can they address now with those?"
+  },
+  {
+   "start": 2206.15,
+   "end": 2218.61,
+   "speaker": null,
+   "text": "I would come from the perspective on this that there are a lot of companies out there that when they want to go to the cloud with their analytics workload, they have relatively limited choices."
+  },
+  {
+   "start": 2219.27,
+   "end": 2222.89,
+   "speaker": null,
+   "text": "One of those choices is Snowflake or Databricks."
+  },
+  {
+   "start": 2223.59,
+   "end": 2228.27,
+   "speaker": null,
+   "text": "And they, of course, those systems are optimized for a big data scale."
+  },
+  {
+   "start": 2229.27,
+   "end": 2234.39,
+   "speaker": null,
+   "text": "But then one of our observations is that a lot of companies"
+  },
+  {
+   "start": 2234.39,
+   "end": 2237.19,
+   "speaker": null,
+   "text": "actually don't have that amount of data."
+  },
+  {
+   "start": 2237.51,
+   "end": 2241.07,
+   "speaker": null,
+   "text": "When they run queries or they might have big data,"
+  },
+  {
+   "start": 2241.07,
+   "end": 2245.57,
+   "speaker": null,
+   "text": "but the queries they are running only access a very small subset"
+  },
+  {
+   "start": 2245.57,
+   "end": 2246.79,
+   "speaker": null,
+   "text": "of the data, for example."
+  },
+  {
+   "start": 2247.49,
+   "end": 2250.07,
+   "speaker": null,
+   "text": "You run monthly reports."
+  },
+  {
+   "start": 2250.63,
+   "end": 2253.51,
+   "speaker": null,
+   "text": "They don't touch your entire historic data set."
+  },
+  {
+   "start": 2253.51,
+   "end": 2266.09,
+   "speaker": null,
+   "text": "So those companies might want to have something that is, first, easier to use, easier to set up, and that's also more cost-efficient than other existing solutions."
+  },
+  {
+   "start": 2266.09,
+   "end": 2274.27,
+   "speaker": null,
+   "text": "One of the things that we haven't touched upon in this yet is kind of how MotherDuck and DuckDB"
+  },
+  {
+   "start": 2274.27,
+   "end": 2281.21,
+   "speaker": null,
+   "text": "go hand in hand with like the remote and the local aspect where you have on your local and"
+  },
+  {
+   "start": 2281.21,
+   "end": 2286.11,
+   "speaker": null,
+   "text": "your remote the same client so that you could actually, you're running the same thing. So it's"
+  },
+  {
+   "start": 2286.11,
+   "end": 2290.95,
+   "speaker": null,
+   "text": "easy to go from one place to the other doing the same thing. And what MotherDuck also provides"
+  },
+  {
+   "start": 2290.95,
+   "end": 2294.59,
+   "speaker": null,
+   "text": "is a dual execution where your local DuckDB,"
+  },
+  {
+   "start": 2294.77,
+   "end": 2295.79,
+   "speaker": null,
+   "text": "if you're running it locally,"
+  },
+  {
+   "start": 2296.29,
+   "end": 2299.79,
+   "speaker": null,
+   "text": "can communicate with your remote mother Duck"
+  },
+  {
+   "start": 2299.79,
+   "end": 2303.15,
+   "speaker": null,
+   "text": "and execute seamlessly between both."
+  },
+  {
+   "start": 2303.63,
+   "end": 2306.65,
+   "speaker": null,
+   "text": "And for example, a query where you have a table"
+  },
+  {
+   "start": 2306.65,
+   "end": 2308.17,
+   "speaker": null,
+   "text": "in your local DuckDB"
+  },
+  {
+   "start": 2308.17,
+   "end": 2311.09,
+   "speaker": null,
+   "text": "and you want to join it with a remote DuckDB,"
+  },
+  {
+   "start": 2311.09,
+   "end": 2314.61,
+   "speaker": null,
+   "text": "you can join both of these tables together"
+  },
+  {
+   "start": 2314.61,
+   "end": 2315.73,
+   "speaker": null,
+   "text": "to run an aggregate."
+  },
+  {
+   "start": 2316.11,
+   "end": 2318.97,
+   "speaker": null,
+   "text": "And then there's like a query optimization that we run"
+  },
+  {
+   "start": 2318.97,
+   "end": 2322.59,
+   "speaker": null,
+   "text": "where we transfer the data which was required"
+  },
+  {
+   "start": 2322.59,
+   "end": 2323.85,
+   "speaker": null,
+   "text": "from the remote to your local"
+  },
+  {
+   "start": 2323.85,
+   "end": 2325.39,
+   "speaker": null,
+   "text": "or from your local to remote"
+  },
+  {
+   "start": 2325.39,
+   "end": 2328.07,
+   "speaker": null,
+   "text": "and execute it intelligently in a way,"
+  },
+  {
+   "start": 2328.15,
+   "end": 2329.39,
+   "speaker": null,
+   "text": "if I could say that."
+  },
+  {
+   "start": 2330.01,
+   "end": 2332.81,
+   "speaker": null,
+   "text": "And this kind of opens up new opportunities"
+  },
+  {
+   "start": 2332.81,
+   "end": 2335.29,
+   "speaker": null,
+   "text": "in like the dual execution aspect"
+  },
+  {
+   "start": 2335.29,
+   "end": 2337.63,
+   "speaker": null,
+   "text": "of running your local and the remote"
+  },
+  {
+   "start": 2337.63,
+   "end": 2338.63,
+   "speaker": null,
+   "text": "with the same client."
+  },
+  {
+   "start": 2339.09,
+   "end": 2341.29,
+   "speaker": null,
+   "text": "I'm curious, again, selfish question,"
+  },
+  {
+   "start": 2341.43,
+   "end": 2342.49,
+   "speaker": null,
+   "text": "as you're doing that"
+  },
+  {
+   "start": 2342.49,
+   "end": 2343.77,
+   "speaker": null,
+   "text": "and you have the local version"
+  },
+  {
+   "start": 2343.77,
+   "end": 2344.69,
+   "speaker": null,
+   "text": "and the remote version,"
+  },
+  {
+   "start": 2345.13,
+   "end": 2347.85,
+   "speaker": null,
+   "text": "the connection between the two there,"
+  },
+  {
+   "start": 2347.85,
+   "end": 2358.77,
+   "speaker": null,
+   "text": "What does that look like? Is it something that if they're widely separated, if mother duck's in the cloud and I'm out on a device that's not cloud-based, is that efficient communication?"
+  },
+  {
+   "start": 2359.05,
+   "end": 2361.27,
+   "speaker": null,
+   "text": "How do you all handle those different types of use cases?"
+  },
+  {
+   "start": 2362.29,
+   "end": 2371.73,
+   "speaker": null,
+   "text": "Yeah, so one of the principles of this dual execution is to reduce the amount of data that has to be transferred as much as possible."
+  },
+  {
+   "start": 2371.73,
+   "end": 2381.89,
+   "speaker": null,
+   "text": "One of the use cases, for example, is I have a really large data set on S3, and I want to join it with a small table that I have on my notebook."
+  },
+  {
+   "start": 2381.89,
+   "end": 2403.11,
+   "speaker": null,
+   "text": "So, in that case, an optimizer, query optimizer, will make the decision to, instead of downloading the one terabyte data set to your local device and doing the join there, to instead upload your small local file to the cloud worker and do the processing there."
+  },
+  {
+   "start": 2403.41,
+   "end": 2406.61,
+   "speaker": null,
+   "text": "So, that saves, in that case, a lot of bandwidth."
+  },
+  {
+   "start": 2406.91,
+   "end": 2409.93,
+   "speaker": null,
+   "text": "The same with, you know, filter pushdown."
+  },
+  {
+   "start": 2409.93,
+   "end": 2413.01,
+   "speaker": null,
+   "text": "I query a large data set on S3 again,"
+  },
+  {
+   "start": 2413.33,
+   "end": 2416.85,
+   "speaker": null,
+   "text": "and the transfer only has to happen for the filter."
+  },
+  {
+   "start": 2417.09,
+   "end": 2420.47,
+   "speaker": null,
+   "text": "And you can get something similar with DuckDB as well"
+  },
+  {
+   "start": 2420.47,
+   "end": 2422.03,
+   "speaker": null,
+   "text": "if the data is partitioned."
+  },
+  {
+   "start": 2422.19,
+   "end": 2426.71,
+   "speaker": null,
+   "text": "So DuckDB has clever ways to optimize remote file access as well"
+  },
+  {
+   "start": 2426.71,
+   "end": 2428.33,
+   "speaker": null,
+   "text": "without MotherDuck."
+  },
+  {
+   "start": 2428.43,
+   "end": 2431.61,
+   "speaker": null,
+   "text": "But the thing you get with MotherDuck is it even filters the data"
+  },
+  {
+   "start": 2431.61,
+   "end": 2433.05,
+   "speaker": null,
+   "text": "if your data is not partitioned"
+  },
+  {
+   "start": 2433.05,
+   "end": 2437.45,
+   "speaker": null,
+   "text": "because the cloud worker still takes care of doing the bulk of the work"
+  },
+  {
+   "start": 2437.45,
+   "end": 2440.95,
+   "speaker": null,
+   "text": "and only gives you the results you actually want and need."
+  },
+  {
+   "start": 2441.45,
+   "end": 2444.81,
+   "speaker": null,
+   "text": "A lot of what we've talked about are the features of DuckDB"
+  },
+  {
+   "start": 2444.81,
+   "end": 2447.25,
+   "speaker": null,
+   "text": "and then what MotherDuck is adding on that"
+  },
+  {
+   "start": 2447.25,
+   "end": 2450.55,
+   "speaker": null,
+   "text": "and also how that intersects with AI workflows"
+  },
+  {
+   "start": 2450.55,
+   "end": 2454.61,
+   "speaker": null,
+   "text": "like the text-to-SQL case or the RAG case"
+  },
+  {
+   "start": 2454.61,
+   "end": 2457.49,
+   "speaker": null,
+   "text": "where we're doing vector or semantic search"
+  },
+  {
+   "start": 2457.49,
+   "end": 2458.63,
+   "speaker": null,
+   "text": "or we're doing hybrid search."
+  },
+  {
+   "start": 2458.73,
+   "end": 2460.29,
+   "speaker": null,
+   "text": "All of those things are super relevant"
+  },
+  {
+   "start": 2460.29,
+   "end": 2463.41,
+   "speaker": null,
+   "text": "to people building their AI workflows."
+  },
+  {
+   "start": 2463.41,
+   "end": 2466.67,
+   "speaker": null,
+   "text": "But I also find it interesting that I see"
+  },
+  {
+   "start": 2466.67,
+   "end": 2470.17,
+   "speaker": null,
+   "text": "until you wrote one of the blog posts"
+  },
+  {
+   "start": 2470.17,
+   "end": 2471.17,
+   "speaker": null,
+   "text": "that I'm looking at now,"
+  },
+  {
+   "start": 2471.21,
+   "end": 2473.81,
+   "speaker": null,
+   "text": "which is like you're also thinking as a company"
+  },
+  {
+   "start": 2473.81,
+   "end": 2476.93,
+   "speaker": null,
+   "text": "about how to use AI intelligently"
+  },
+  {
+   "start": 2476.93,
+   "end": 2479.03,
+   "speaker": null,
+   "text": "in your own product as well"
+  },
+  {
+   "start": 2479.03,
+   "end": 2482.63,
+   "speaker": null,
+   "text": "for the users of your product"
+  },
+  {
+   "start": 2482.63,
+   "end": 2485.39,
+   "speaker": null,
+   "text": "who are maybe technical users."
+  },
+  {
+   "start": 2485.39,
+   "end": 2487.01,
+   "speaker": null,
+   "text": "They're building their own workflows,"
+  },
+  {
+   "start": 2487.01,
+   "end": 2489.99,
+   "speaker": null,
+   "text": "but also you have sort of AI integrated"
+  },
+  {
+   "start": 2489.99,
+   "end": 2491.81,
+   "speaker": null,
+   "text": "into some of the features of that."
+  },
+  {
+   "start": 2491.89,
+   "end": 2493.91,
+   "speaker": null,
+   "text": "I'm looking at this fix it feature."
+  },
+  {
+   "start": 2494.05,
+   "end": 2496.03,
+   "speaker": null,
+   "text": "So I'm wondering if you could talk a little bit about that,"
+  },
+  {
+   "start": 2496.03,
+   "end": 2499.51,
+   "speaker": null,
+   "text": "how this is both you're enabling AI developers,"
+  },
+  {
+   "start": 2499.51,
+   "end": 2502.87,
+   "speaker": null,
+   "text": "but also you are definitely integrating"
+  },
+  {
+   "start": 2502.87,
+   "end": 2504.25,
+   "speaker": null,
+   "text": "this technology as well."
+  },
+  {
+   "start": 2504.33,
+   "end": 2505.33,
+   "speaker": null,
+   "text": "At least that's how it seems."
+  },
+  {
+   "start": 2505.65,
+   "end": 2507.07,
+   "speaker": null,
+   "text": "Yeah, as Aditya mentioned,"
+  },
+  {
+   "start": 2507.21,
+   "end": 2510.53,
+   "speaker": null,
+   "text": "one of the big appeals of DuckDB is the simplicity."
+  },
+  {
+   "start": 2511.27,
+   "end": 2514.11,
+   "speaker": null,
+   "text": "That's what brings a lot of users to DuckDB."
+  },
+  {
+   "start": 2514.71,
+   "end": 2517.67,
+   "speaker": null,
+   "text": "I think that simplicity can be extended"
+  },
+  {
+   "start": 2517.67,
+   "end": 2522.01,
+   "speaker": null,
+   "text": "towards usage of AI to a certain extent,"
+  },
+  {
+   "start": 2522.17,
+   "end": 2525.11,
+   "speaker": null,
+   "text": "like usage of AI in the context of data analytics,"
+  },
+  {
+   "start": 2525.11,
+   "end": 2531.63,
+   "speaker": null,
+   "text": "data management. And there are multiple aspects to that. On one end, there's user experience side"
+  },
+  {
+   "start": 2531.63,
+   "end": 2539.83,
+   "speaker": null,
+   "text": "of things. So how can we make it easier for people to write SQL? And I think the answer to that is"
+  },
+  {
+   "start": 2539.83,
+   "end": 2547.83,
+   "speaker": null,
+   "text": "not our only text to SQL. And part of that story is fix it. So one of our main aims with fix it"
+  },
+  {
+   "start": 2547.83,
+   "end": 2552.27,
+   "speaker": null,
+   "text": "was to keep it, basically make it non-intrusive"
+  },
+  {
+   "start": 2552.27,
+   "end": 2556.09,
+   "speaker": null,
+   "text": "and not interrupting your flow of writing SQL"
+  },
+  {
+   "start": 2556.09,
+   "end": 2559.97,
+   "speaker": null,
+   "text": "while still being helpful when it triggers."
+  },
+  {
+   "start": 2559.97,
+   "end": 2563.19,
+   "speaker": null,
+   "text": "And I think Cursor, for example,"
+  },
+  {
+   "start": 2563.69,
+   "end": 2569.97,
+   "speaker": null,
+   "text": "is an excellent example of integrating AI into IDEs"
+  },
+  {
+   "start": 2570.55,
+   "end": 2573.07,
+   "speaker": null,
+   "text": "or into the workflow of software developers."
+  },
+  {
+   "start": 2574.07,
+   "end": 2576.97,
+   "speaker": null,
+   "text": "And in our case, we have to think more"
+  },
+  {
+   "start": 2576.97,
+   "end": 2578.81,
+   "speaker": null,
+   "text": "about data engineers and data analysts."
+  },
+  {
+   "start": 2579.61,
+   "end": 2581.75,
+   "speaker": null,
+   "text": "And I think it's a super exciting time"
+  },
+  {
+   "start": 2581.75,
+   "end": 2582.93,
+   "speaker": null,
+   "text": "for those kind of things."
+  },
+  {
+   "start": 2583.63,
+   "end": 2587.09,
+   "speaker": null,
+   "text": "I think Mother Duck is a particularly interesting place"
+  },
+  {
+   "start": 2587.09,
+   "end": 2588.55,
+   "speaker": null,
+   "text": "to work on those kind of things"
+  },
+  {
+   "start": 2588.55,
+   "end": 2593.43,
+   "speaker": null,
+   "text": "because one of the unique advantages that we have"
+  },
+  {
+   "start": 2593.43,
+   "end": 2595.53,
+   "speaker": null,
+   "text": "is we have an actual database running"
+  },
+  {
+   "start": 2595.53,
+   "end": 2599.33,
+   "speaker": null,
+   "text": "on the client side in the browser of the user."
+  },
+  {
+   "start": 2599.51,
+   "end": 2601.09,
+   "speaker": null,
+   "text": "If someone is using our web UI,"
+  },
+  {
+   "start": 2601.81,
+   "end": 2605.41,
+   "speaker": null,
+   "text": "that user is actually DuckDB running in their browser"
+  },
+  {
+   "start": 2605.41,
+   "end": 2607.19,
+   "speaker": null,
+   "text": "that can do parsing, binding,"
+  },
+  {
+   "start": 2607.83,
+   "end": 2609.69,
+   "speaker": null,
+   "text": "and that gives us so much information"
+  },
+  {
+   "start": 2609.69,
+   "end": 2611.55,
+   "speaker": null,
+   "text": "about the current state of the query"
+  },
+  {
+   "start": 2611.55,
+   "end": 2612.63,
+   "speaker": null,
+   "text": "that the user is writing"
+  },
+  {
+   "start": 2612.63,
+   "end": 2616.37,
+   "speaker": null,
+   "text": "and fix it only like scratches the surface"
+  },
+  {
+   "start": 2616.37,
+   "end": 2617.43,
+   "speaker": null,
+   "text": "of what is possible"
+  },
+  {
+   "start": 2617.43,
+   "end": 2621.99,
+   "speaker": null,
+   "text": "in terms of SQL writing assistant in that sense."
+  },
+  {
+   "start": 2622.83,
+   "end": 2625.77,
+   "speaker": null,
+   "text": "So I'm curious, as we start winding up,"
+  },
+  {
+   "start": 2625.77,
+   "end": 2628.61,
+   "speaker": null,
+   "text": "you really got me thinking about use cases"
+  },
+  {
+   "start": 2628.61,
+   "end": 2630.77,
+   "speaker": null,
+   "text": "that I had not thought about before"
+  },
+  {
+   "start": 2630.77,
+   "end": 2633.79,
+   "speaker": null,
+   "text": "and all the things I might be able to do here."
+  },
+  {
+   "start": 2633.79,
+   "end": 2639.09,
+   "speaker": null,
+   "text": "Uh, so I'm a little bit like a kid in a candy store. I got to ask you, uh, and I'd like each"
+  },
+  {
+   "start": 2639.09,
+   "end": 2644.75,
+   "speaker": null,
+   "text": "of you to take a swing at it. Um, it's pretty cool what you've talked about today in terms of what"
+  },
+  {
+   "start": 2644.75,
+   "end": 2650.59,
+   "speaker": null,
+   "text": "is possible for us. How are you thinking about the future? Like what are the new cool things that you"
+  },
+  {
+   "start": 2650.59,
+   "end": 2655.55,
+   "speaker": null,
+   "text": "have in mind? You know, I often say like when you're, when you're kind of not necessarily"
+  },
+  {
+   "start": 2655.55,
+   "end": 2659.43,
+   "speaker": null,
+   "text": "working hard on a problem, but you're kind of chilling out at the end of the day and your"
+  },
+  {
+   "start": 2659.43,
+   "end": 2664.55,
+   "speaker": null,
+   "text": "minds just wandering in free form. And you're thinking, boy, what if we could do this? I could"
+  },
+  {
+   "start": 2664.55,
+   "end": 2669.11,
+   "speaker": null,
+   "text": "imagine that, you know, and I can kind of see a path forward to get there. How are each of you"
+  },
+  {
+   "start": 2669.11,
+   "end": 2676.13,
+   "speaker": null,
+   "text": "thinking about MotherDuck and DuckDB in terms of what the future might offer? If you want to kind"
+  },
+  {
+   "start": 2676.13,
+   "end": 2681.59,
+   "speaker": null,
+   "text": "of, you know, get out there and wax poetic a little bit, and it doesn't have to be grounded"
+  },
+  {
+   "start": 2681.59,
+   "end": 2685.95,
+   "speaker": null,
+   "text": "in current work, but more in imagination and aspiration. One of the things that I really"
+  },
+  {
+   "start": 2685.95,
+   "end": 2691.79,
+   "speaker": null,
+   "text": "like about the current state of AI is how good the local models are, the small models that you"
+  },
+  {
+   "start": 2691.79,
+   "end": 2697.47,
+   "speaker": null,
+   "text": "can run locally. And there's a great ecosystem out there building on top of that. One of the things"
+  },
+  {
+   "start": 2697.47,
+   "end": 2703.93,
+   "speaker": null,
+   "text": "that I see with the local models, of course, they hallucinate. But to prevent hallucination, you can"
+  },
+  {
+   "start": 2703.93,
+   "end": 2710.19,
+   "speaker": null,
+   "text": "use a really nice rag mechanism to put context into those local models. And these local models"
+  },
+  {
+   "start": 2710.19,
+   "end": 2714.57,
+   "speaker": null,
+   "text": "could be on the edge as well. It could be on your local laptop, it could be on the edge."
+  },
+  {
+   "start": 2715.31,
+   "end": 2720.37,
+   "speaker": null,
+   "text": "And knowledge bases are essentially created to kind of prevent these kind of hallucinations."
+  },
+  {
+   "start": 2720.93,
+   "end": 2725.93,
+   "speaker": null,
+   "text": "And one wasteful aspect of creating knowledge bases is that everybody's creating very similar"
+  },
+  {
+   "start": 2725.93,
+   "end": 2727.49,
+   "speaker": null,
+   "text": "knowledge bases, right?"
+  },
+  {
+   "start": 2727.97,
+   "end": 2733.53,
+   "speaker": null,
+   "text": "And what if there could be a mechanism where we could share these knowledge bases?"
+  },
+  {
+   "start": 2734.07,
+   "end": 2736.81,
+   "speaker": null,
+   "text": "A user could create a knowledge base and they could share a knowledge base."
+  },
+  {
+   "start": 2737.23,
+   "end": 2743.77,
+   "speaker": null,
+   "text": "And one of the imaginative worlds that I've driven is how Matadak could be there to do"
+  },
+  {
+   "start": 2743.77,
+   "end": 2749.99,
+   "speaker": null,
+   "text": "these kind of shareable knowledge bases where you essentially have a world of remote knowledge"
+  },
+  {
+   "start": 2749.99,
+   "end": 2755.81,
+   "speaker": null,
+   "text": "bases out there in your remote tables. And then you have a local DuckDB client there that helps"
+  },
+  {
+   "start": 2755.81,
+   "end": 2761.69,
+   "speaker": null,
+   "text": "you pull a knowledge base that you want, use the local knowledge base, argument your local model"
+  },
+  {
+   "start": 2761.69,
+   "end": 2767.71,
+   "speaker": null,
+   "text": "with the relevant context for your current question. And then whenever you don't want the"
+  },
+  {
+   "start": 2767.71,
+   "end": 2771.95,
+   "speaker": null,
+   "text": "knowledge base, you could also drop the knowledge base. And that's like having a remote knowledge"
+  },
+  {
+   "start": 2771.95,
+   "end": 2778.65,
+   "speaker": null,
+   "text": "base repository and pull whatever you want. This is like one of the dreams that I think about"
+  },
+  {
+   "start": 2778.65,
+   "end": 2787.51,
+   "speaker": null,
+   "text": "how MotherDuck and DuckDB could be useful for this. And another aspect of talking about"
+  },
+  {
+   "start": 2787.51,
+   "end": 2794.99,
+   "speaker": null,
+   "text": "knowledge bases and RAG applications is that not all applications and workflows require a real-time"
+  },
+  {
+   "start": 2794.99,
+   "end": 2800.73,
+   "speaker": null,
+   "text": "database to build agents on top of them. And some of these agents could be running as background"
+  },
+  {
+   "start": 2800.73,
+   "end": 2807.05,
+   "speaker": null,
+   "text": "agents that do some workflow once every day and instead of having a real-time database for that"
+  },
+  {
+   "start": 2807.05,
+   "end": 2811.61,
+   "speaker": null,
+   "text": "what if you could provide a very lightweight analytical engine that's quite cheap to run"
+  },
+  {
+   "start": 2811.61,
+   "end": 2817.69,
+   "speaker": null,
+   "text": "locally as well and that could also you know you could offload some work to the remote cloud so"
+  },
+  {
+   "start": 2817.69,
+   "end": 2822.65,
+   "speaker": null,
+   "text": "this is another thing that keeps me excited at night to to think about what could be these kind"
+  },
+  {
+   "start": 2822.65,
+   "end": 2829.21,
+   "speaker": null,
+   "text": "of use cases which yeah these are the two use cases that i am quite excited about yeah i mean maybe"
+  },
+  {
+   "start": 2829.21,
+   "end": 2840.33,
+   "speaker": null,
+   "text": "I can add two things. One thing that actually connects to that and that is bringing AI and"
+  },
+  {
+   "start": 2840.33,
+   "end": 2846.57,
+   "speaker": null,
+   "text": "machine learning capabilities more into the database. So one of the things we've seen in"
+  },
+  {
+   "start": 2846.57,
+   "end": 2853.81,
+   "speaker": null,
+   "text": "the past is that the inference costs of language models have dropped quite significantly compared"
+  },
+  {
+   "start": 2853.81,
+   "end": 2863.41,
+   "speaker": null,
+   "text": "two years ago, it's now, I think, only it's 2% of the price for inference with GPT-4 mini"
+  },
+  {
+   "start": 2863.41,
+   "end": 2865.13,
+   "speaker": null,
+   "text": "compared to GPT-3."
+  },
+  {
+   "start": 2866.01,
+   "end": 2874.57,
+   "speaker": null,
+   "text": "And that actually makes it possible to run language model inference on your tables and"
+  },
+  {
+   "start": 2874.57,
+   "end": 2879.41,
+   "speaker": null,
+   "text": "also to do things like embedding compute on your tables."
+  },
+  {
+   "start": 2879.41,
+   "end": 2883.59,
+   "speaker": null,
+   "text": "And SQL is just a really, really convenient user interface for that."
+  },
+  {
+   "start": 2883.59,
+   "end": 2886.13,
+   "speaker": null,
+   "text": "So we added this embedding function some time ago"
+  },
+  {
+   "start": 2886.13,
+   "end": 2888.47,
+   "speaker": null,
+   "text": "that works really well together with a vector search."
+  },
+  {
+   "start": 2888.77,
+   "end": 2893.05,
+   "speaker": null,
+   "text": "So you can basically do embedding-based search only in SQL."
+  },
+  {
+   "start": 2893.57,
+   "end": 2896.03,
+   "speaker": null,
+   "text": "Now we're adding the prompting capabilities"
+  },
+  {
+   "start": 2896.03,
+   "end": 2899.09,
+   "speaker": null,
+   "text": "so you can do language model-based data wrangling"
+  },
+  {
+   "start": 2899.09,
+   "end": 2903.17,
+   "speaker": null,
+   "text": "in your database and that together with local models."
+  },
+  {
+   "start": 2903.79,
+   "end": 2905.55,
+   "speaker": null,
+   "text": "And this hybrid execution model,"
+  },
+  {
+   "start": 2905.95,
+   "end": 2907.93,
+   "speaker": null,
+   "text": "we say, okay, we do part of the work locally."
+  },
+  {
+   "start": 2908.41,
+   "end": 2909.55,
+   "speaker": null,
+   "text": "Maybe if you have a GPU,"
+  },
+  {
+   "start": 2910.13,
+   "end": 2911.99,
+   "speaker": null,
+   "text": "do part of the embedding inference locally."
+  },
+  {
+   "start": 2911.99,
+   "end": 2919.07,
+   "speaker": null,
+   "text": "if you want to do it faster do it in the cloud we uh you know with with a few a100 and again"
+  },
+  {
+   "start": 2919.07,
+   "end": 2926.05,
+   "speaker": null,
+   "text": "everything is uh it's in sql that's awesome yeah well thank you both for taking time out of your"
+  },
+  {
+   "start": 2926.05,
+   "end": 2933.57,
+   "speaker": null,
+   "text": "analytics ai database work to come talk to us this has been been super amazing um and i would"
+  },
+  {
+   "start": 2933.57,
+   "end": 2938.83,
+   "speaker": null,
+   "text": "definitely encourage people out there please please please go try out some things um try out"
+  },
+  {
+   "start": 2938.83,
+   "end": 2940.81,
+   "speaker": null,
+   "text": "some examples with DuckDB, check out"
+  },
+  {
+   "start": 2940.81,
+   "end": 2942.57,
+   "speaker": null,
+   "text": "the Mother Duck website and"
+  },
+  {
+   "start": 2942.57,
+   "end": 2944.65,
+   "speaker": null,
+   "text": "some of the great blog posts, content"
+  },
+  {
+   "start": 2944.65,
+   "end": 2946.21,
+   "speaker": null,
+   "text": "that they have there, examples"
+  },
+  {
+   "start": 2946.21,
+   "end": 2948.77,
+   "speaker": null,
+   "text": "or things that they're doing. Check it out"
+  },
+  {
+   "start": 2948.77,
+   "end": 2950.13,
+   "speaker": null,
+   "text": "because it's definitely"
+  },
+  {
+   "start": 2950.13,
+   "end": 2952.79,
+   "speaker": null,
+   "text": "a really wonderful thing that"
+  },
+  {
+   "start": 2952.79,
+   "end": 2954.87,
+   "speaker": null,
+   "text": "you can add into your AI stack"
+  },
+  {
+   "start": 2954.87,
+   "end": 2956.67,
+   "speaker": null,
+   "text": "and think about and experiment with."
+  },
+  {
+   "start": 2956.83,
+   "end": 2958.67,
+   "speaker": null,
+   "text": "So thank you so much, Till and Aditya"
+  },
+  {
+   "start": 2958.67,
+   "end": 2960.17,
+   "speaker": null,
+   "text": "for joining. It's been a pleasure."
+  },
+  {
+   "start": 2960.65,
+   "end": 2962.47,
+   "speaker": null,
+   "text": "Thank you guys for having us. Thank you guys."
+  },
+  {
+   "start": 2962.71,
+   "end": 2964.31,
+   "speaker": null,
+   "text": "It was pretty awesome to be here."
+  },
+  {
+   "start": 2964.69,
+   "end": 2973.92,
+   "speaker": null,
+   "text": "Alright, that is"
+  },
+  {
+   "start": 2973.92,
+   "end": 2975.36,
+   "speaker": null,
+   "text": "Practical AI for this week."
+  },
+  {
+   "start": 2975.36,
+   "end": 2983.44,
+   "speaker": null,
+   "text": "subscribe now if you haven't already head to practicalai.fm for all the ways and join our"
+  },
+  {
+   "start": 2983.44,
+   "end": 2989.9,
+   "speaker": null,
+   "text": "free slack team where you can hang out with daniel chris and the entire changelog community sign up"
+  },
+  {
+   "start": 2989.9,
+   "end": 2998.28,
+   "speaker": null,
+   "text": "today at practicalai.fm slash community thanks again to our partners at fly.io to our beat"
+  },
+  {
+   "start": 2998.28,
+   "end": 3003.24,
+   "speaker": null,
+   "text": "freaking residents breakmaster cylinder and to you for listening we appreciate you spending time"
+  },
+  {
+   "start": 3003.24,
+   "end": 3007.1,
+   "speaker": null,
+   "text": "with us. That's all for now. We'll talk to you again next time."
+  }
+ ]
+}

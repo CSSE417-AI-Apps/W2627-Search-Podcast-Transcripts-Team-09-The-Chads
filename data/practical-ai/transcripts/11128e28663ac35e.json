@@ -1,0 +1,2568 @@
+{
+ "filename": "11128e28663ac35e",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Serverless GPUs"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: We’ve been hearing about “serverless” CPUs for some time, but it’s taken a while to get to serverless GPUs. In this episode, Erik from Banana explains why its taken so long, and he helps us understand how these new workflows are unlocking state-of-the-art AI for"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "application developers. Forget about servers, but don’t forget to listen to this one! Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Changelog++"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "– You love our content and you want to take it to the next level by showing your support. We’ll take you closer to the metal with extended episodes, make the ads disappear, and increment your audio quality with higher bitrate mp3s. Let’s do this! Featuring: Erik Dunteman – Website, GitHub, LinkedIn,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Banana - Scale your machine learning inference and training on serverless GPUs. Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.67,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.75,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.21,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 43.04,
+   "end": 45.72,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI."
+  },
+  {
+   "start": 46.06,
+   "end": 47.42,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 47.54,
+   "end": 50.52,
+   "speaker": null,
+   "text": "I'm a data scientist with SIL International,"
+  },
+  {
+   "start": 50.84,
+   "end": 53.54,
+   "speaker": null,
+   "text": "and I'm joined as always by my co-host, Chris Benson,"
+  },
+  {
+   "start": 53.84,
+   "end": 56.18,
+   "speaker": null,
+   "text": "who is a tech strategist at Lockheed Martin."
+  },
+  {
+   "start": 56.4,
+   "end": 57.12,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 57.52,
+   "end": 58.62,
+   "speaker": null,
+   "text": "I'm doing fine."
+  },
+  {
+   "start": 58.7,
+   "end": 60.36,
+   "speaker": null,
+   "text": "It's been interesting times,"
+  },
+  {
+   "start": 60.5,
+   "end": 63.24,
+   "speaker": null,
+   "text": "though it's not what we're gonna be talking about today."
+  },
+  {
+   "start": 63.72,
+   "end": 67.18,
+   "speaker": null,
+   "text": "Been watching the showdown between, you know,"
+  },
+  {
+   "start": 67.18,
+   "end": 71.46,
+   "speaker": null,
+   "text": "Google and Microsoft over ChatGBT and BARD,"
+  },
+  {
+   "start": 71.46,
+   "end": 74.86,
+   "speaker": null,
+   "text": "And, you know, things are happening as we're recording this."
+  },
+  {
+   "start": 75.28,
+   "end": 79.2,
+   "speaker": null,
+   "text": "I thought maybe you would have been too distracted with the new Harry Potter game."
+  },
+  {
+   "start": 79.56,
+   "end": 80.9,
+   "speaker": null,
+   "text": "Well, there is that."
+  },
+  {
+   "start": 81.4,
+   "end": 87.02,
+   "speaker": null,
+   "text": "But yes, we all have our secret little things that we do to keep entertained."
+  },
+  {
+   "start": 87.54,
+   "end": 88.32,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 88.46,
+   "end": 94.88,
+   "speaker": null,
+   "text": "Well, I forget one of our recent guests brought up that quote of like, you don't need to"
+  },
+  {
+   "start": 94.88,
+   "end": 96.42,
+   "speaker": null,
+   "text": "do machine learning like Google."
+  },
+  {
+   "start": 96.56,
+   "end": 99.92,
+   "speaker": null,
+   "text": "And you're talking about like Google and BARD and all of these things."
+  },
+  {
+   "start": 99.92,
+   "end": 116.34,
+   "speaker": null,
+   "text": "And when you think about those things, you think about like, oh, these like data centers full of GPUs and these huge supercomputers that they've got at their disposal to do things, which isn't the type of GPU infrastructure that most practitioners have access to."
+  },
+  {
+   "start": 117.0,
+   "end": 122.96,
+   "speaker": null,
+   "text": "And that happens to be maybe the topic of what we'll get into today a little bit."
+  },
+  {
+   "start": 123.12,
+   "end": 123.72,
+   "speaker": null,
+   "text": "Excellent."
+  },
+  {
+   "start": 124.2,
+   "end": 128.26,
+   "speaker": null,
+   "text": "With Eric Dunderman, founder of Banana Serverless GPUs."
+  },
+  {
+   "start": 128.3,
+   "end": 128.82,
+   "speaker": null,
+   "text": "Welcome, Eric."
+  },
+  {
+   "start": 129.0,
+   "end": 129.68,
+   "speaker": null,
+   "text": "Thank you."
+  },
+  {
+   "start": 129.68,
+   "end": 131.0,
+   "speaker": null,
+   "text": "That was a beautiful lead-in."
+  },
+  {
+   "start": 131.6,
+   "end": 136.44,
+   "speaker": null,
+   "text": "Definitely want to help people get that Google-level infrastructure without that level of effort."
+  },
+  {
+   "start": 136.78,
+   "end": 137.66,
+   "speaker": null,
+   "text": "So glad to be here."
+  },
+  {
+   "start": 138.02,
+   "end": 138.3,
+   "speaker": null,
+   "text": "Awesome."
+  },
+  {
+   "start": 138.8,
+   "end": 141.14,
+   "speaker": null,
+   "text": "Yeah, well, we're really excited to have you."
+  },
+  {
+   "start": 141.2,
+   "end": 147.34,
+   "speaker": null,
+   "text": "I have to say I did spin up a model in Banana leading up to this conversation, so I'm pretty"
+  },
+  {
+   "start": 147.34,
+   "end": 149.16,
+   "speaker": null,
+   "text": "excited to talk about it."
+  },
+  {
+   "start": 149.24,
+   "end": 154.58,
+   "speaker": null,
+   "text": "But before we get into the specifics of all the cool things that you're doing, I know"
+  },
+  {
+   "start": 154.58,
+   "end": 159.72,
+   "speaker": null,
+   "text": "that our listeners like i say they're probably very familiar with gpus and like why they're"
+  },
+  {
+   "start": 159.72,
+   "end": 167.4,
+   "speaker": null,
+   "text": "important to ai machine learning modeling but maybe they've just heard of serverless as like"
+  },
+  {
+   "start": 167.4,
+   "end": 173.88,
+   "speaker": null,
+   "text": "this cloud thing that is like a thing that people do in the cloud they do serverless things and"
+  },
+  {
+   "start": 173.88,
+   "end": 178.76,
+   "speaker": null,
+   "text": "they've never thought about like serverless gpus could you just like step back for a second and"
+  },
+  {
+   "start": 178.76,
+   "end": 186.0,
+   "speaker": null,
+   "text": "describe like first off like for people that might need it just a very brief intro what do you mean"
+  },
+  {
+   "start": 186.0,
+   "end": 192.06,
+   "speaker": null,
+   "text": "when you say serverless and then kind of take us into like serverless gpus is that a new thing has"
+  },
+  {
+   "start": 192.06,
+   "end": 199.2,
+   "speaker": null,
+   "text": "that existed before i'm curious to hear your uh perspective so i love your specific phrasing what"
+  },
+  {
+   "start": 199.2,
+   "end": 204.12,
+   "speaker": null,
+   "text": "do you mean when you say serverless because serverless is one of those terms that nobody"
+  },
+  {
+   "start": 204.12,
+   "end": 213.24,
+   "speaker": null,
+   "text": "is really pinned down exactly what it defines. Our working definition is this idea that when"
+  },
+  {
+   "start": 213.24,
+   "end": 219.18,
+   "speaker": null,
+   "text": "you need capacity, when you need servers to handle your requests, when you're in periods of spikes,"
+  },
+  {
+   "start": 219.18,
+   "end": 224.96,
+   "speaker": null,
+   "text": "in surges of use, you have more servers. When you have less use, you have fewer servers. And when you"
+  },
+  {
+   "start": 224.96,
+   "end": 230.8,
+   "speaker": null,
+   "text": "have no use, you have zero servers. And the idea of this is to make it so that you as an engineering"
+  },
+  {
+   "start": 230.8,
+   "end": 235.78,
+   "speaker": null,
+   "text": "team and as a product don't need to think about your compute as a fixed cost it allows you to"
+  },
+  {
+   "start": 235.78,
+   "end": 241.06,
+   "speaker": null,
+   "text": "essentially view it as pretty much per request pay as you go funny enough serverless really does"
+  },
+  {
+   "start": 241.06,
+   "end": 246.26,
+   "speaker": null,
+   "text": "mean servers running under the hood but the less is that you just don't need to think about it you"
+  },
+  {
+   "start": 246.26,
+   "end": 252.24,
+   "speaker": null,
+   "text": "think about it less i'm happy to dive into what the details of that mean in regards to gpus but"
+  },
+  {
+   "start": 252.24,
+   "end": 259.8,
+   "speaker": null,
+   "text": "serverless has been around for about 10-15 years i don't know my exact timelines but it's been"
+  },
+  {
+   "start": 259.8,
+   "end": 266.92,
+   "speaker": null,
+   "text": "a concept within CPU-based compute, serving things like websites, backends. And people have"
+  },
+  {
+   "start": 266.92,
+   "end": 272.8,
+   "speaker": null,
+   "text": "been wanting this to exist for GPUs for a long time, and nobody's really cracked it. And that's"
+  },
+  {
+   "start": 272.8,
+   "end": 279.48,
+   "speaker": null,
+   "text": "the challenge we've been working on. I know that you talked about websites, about backends,"
+  },
+  {
+   "start": 279.66,
+   "end": 285.88,
+   "speaker": null,
+   "text": "that sort of thing. Just in general, when we're talking about serverless GPUs, in your mind,"
+  },
+  {
+   "start": 285.88,
+   "end": 292.46,
+   "speaker": null,
+   "text": "And is the use case that you have mostly on like the inference side or on the like training"
+  },
+  {
+   "start": 292.46,
+   "end": 295.64,
+   "speaker": null,
+   "text": "side of what practitioners are doing?"
+  },
+  {
+   "start": 295.64,
+   "end": 297.14,
+   "speaker": null,
+   "text": "Or is there a little bit of both?"
+  },
+  {
+   "start": 297.68,
+   "end": 300.78,
+   "speaker": null,
+   "text": "The vast majority, at least from what we've seen, is on inference."
+  },
+  {
+   "start": 301.24,
+   "end": 304.28,
+   "speaker": null,
+   "text": "And I think inference is where the value of serverless comes in the most."
+  },
+  {
+   "start": 304.8,
+   "end": 309.2,
+   "speaker": null,
+   "text": "There's other tools for training where it's not as latency constraint, where you could"
+  },
+  {
+   "start": 309.2,
+   "end": 311.78,
+   "speaker": null,
+   "text": "use other infrastructure orchestration tools."
+  },
+  {
+   "start": 311.78,
+   "end": 319.04,
+   "speaker": null,
+   "text": "but for specifically inference serverless is one of the the keys to the kingdom if you could really"
+  },
+  {
+   "start": 319.04,
+   "end": 324.4,
+   "speaker": null,
+   "text": "do serverless well so we just as a team have chosen to focus mainly on inference real-time"
+  },
+  {
+   "start": 324.4,
+   "end": 330.74,
+   "speaker": null,
+   "text": "inference so if there's a user on at the other end waiting for a response we're the ones responsible"
+  },
+  {
+   "start": 330.74,
+   "end": 336.52,
+   "speaker": null,
+   "text": "for making that response happen quickly. Gotcha and why has it taken so long to get to serverless"
+  },
+  {
+   "start": 336.52,
+   "end": 344.46,
+   "speaker": null,
+   "text": "gpus versus serverless cpus one of the biggest problems in serverless is what's called the cold"
+  },
+  {
+   "start": 344.46,
+   "end": 351.2,
+   "speaker": null,
+   "text": "boot time cold boot as in you don't have servers running a request comes in that request coming in"
+  },
+  {
+   "start": 351.2,
+   "end": 358.16,
+   "speaker": null,
+   "text": "triggers a server scale up going from zero to one and then one to many and the time it takes in"
+  },
+  {
+   "start": 358.16,
+   "end": 365.4,
+   "speaker": null,
+   "text": "order to get resources provisioned and ready to handle requests in cpus can take you know a"
+  },
+  {
+   "start": 365.4,
+   "end": 370.74,
+   "speaker": null,
+   "text": "couple seconds on a platform like AWS Lambda. It could take multiple seconds, maybe 10 seconds for"
+  },
+  {
+   "start": 370.74,
+   "end": 376.92,
+   "speaker": null,
+   "text": "Coldboot. And that's just simply spinning up the environment, spinning up a container or a micro"
+  },
+  {
+   "start": 376.92,
+   "end": 383.54,
+   "speaker": null,
+   "text": "VM, whatever they're running, and getting an HTTP server ready to handle that particular call or set"
+  },
+  {
+   "start": 383.54,
+   "end": 389.54,
+   "speaker": null,
+   "text": "of calls for the user before then shutting down. So Coldboot has been a big blocker and it's"
+  },
+  {
+   "start": 389.54,
+   "end": 397.42,
+   "speaker": null,
+   "text": "primarily the initialization time of the application before handling jobs on GPUs and machine learning"
+  },
+  {
+   "start": 397.42,
+   "end": 403.4,
+   "speaker": null,
+   "text": "exponentially harder. Reason being we're running 20 gigabyte models. Those models can't be taking"
+  },
+  {
+   "start": 403.4,
+   "end": 409.76,
+   "speaker": null,
+   "text": "up RAM before a call comes in because that is not serverless. Then you're just running and always"
+  },
+  {
+   "start": 409.76,
+   "end": 416.18,
+   "speaker": null,
+   "text": "on replica. So the cold boot problem is deeply exaggerated when you get to GPUs because not"
+  },
+  {
+   "start": 416.18,
+   "end": 421.66,
+   "speaker": null,
+   "text": "only do you need to provision the GPUs and the environment or the container, you need to load"
+  },
+  {
+   "start": 421.66,
+   "end": 427.9,
+   "speaker": null,
+   "text": "that model from disk onto CPU, onto GPU. That process could take 10 minutes for some models."
+  },
+  {
+   "start": 428.62,
+   "end": 435.18,
+   "speaker": null,
+   "text": "And it's just been pretty huge blocker for most GPU use cases. So for that reason, this product"
+  },
+  {
+   "start": 435.18,
+   "end": 440.28,
+   "speaker": null,
+   "text": "hasn't existed before. Definitely not trying to delve into the secret sauce, if you will."
+  },
+  {
+   "start": 440.28,
+   "end": 445.38,
+   "speaker": null,
+   "text": "But can you kind of lay the landscape of how you even start to think about that problem?"
+  },
+  {
+   "start": 445.38,
+   "end": 451.9,
+   "speaker": null,
+   "text": "like what are the some of the different ways that you might address um and maybe different orgs you"
+  },
+  {
+   "start": 451.9,
+   "end": 455.84,
+   "speaker": null,
+   "text": "know as you develop competition over time probably different people will take different approaches"
+  },
+  {
+   "start": 455.84,
+   "end": 460.88,
+   "speaker": null,
+   "text": "like how do you even think about that landscape because that seems like a daunting task you know"
+  },
+  {
+   "start": 460.88,
+   "end": 466.52,
+   "speaker": null,
+   "text": "when you talk about 10 minutes to get it moved over and stuff that's huge like how do you even"
+  },
+  {
+   "start": 466.52,
+   "end": 473.36,
+   "speaker": null,
+   "text": "start to approach the problem so this is definitely one of our most prized pieces of ip our cold boot"
+  },
+  {
+   "start": 473.36,
+   "end": 478.72,
+   "speaker": null,
+   "text": "text so can't dive too deep into the details no worries whatever works what is publicly known"
+  },
+  {
+   "start": 478.72,
+   "end": 485.22,
+   "speaker": null,
+   "text": "you got to think about getting well firstly constraint constraint you cannot take up gpu"
+  },
+  {
+   "start": 485.22,
+   "end": 492.32,
+   "speaker": null,
+   "text": "ram if you have a 40 gigabyte a100 machine if you put a model into that ram that portion of the ram"
+  },
+  {
+   "start": 492.32,
+   "end": 498.54,
+   "speaker": null,
+   "text": "or like that machine entirely if you're not virtualizing it it's just like it's taken"
+  },
+  {
+   "start": 498.54,
+   "end": 505.18,
+   "speaker": null,
+   "text": "you are paying for it it is dead space if you're not using it um that's massive gpu burn without"
+  },
+  {
+   "start": 505.18,
+   "end": 514.16,
+   "speaker": null,
+   "text": "any utilization um so constraint model can't sit in ram okay at least gpu ram um so when we go about"
+  },
+  {
+   "start": 514.16,
+   "end": 518.22,
+   "speaker": null,
+   "text": "the cold blue problem what we're really thinking about is how do we get the model specifically the"
+  },
+  {
+   "start": 518.22,
+   "end": 524.82,
+   "speaker": null,
+   "text": "weights as close to ram as possible without actually occupying resources or you know more"
+  },
+  {
+   "start": 524.82,
+   "end": 531.86,
+   "speaker": null,
+   "text": "precious compute resources like 40 gigs of limited ram that's hard but if you have a terabyte of"
+  },
+  {
+   "start": 531.86,
+   "end": 537.04,
+   "speaker": null,
+   "text": "storage on the machine uh you could at least have local caching the model so like you could take"
+  },
+  {
+   "start": 537.04,
+   "end": 542.94,
+   "speaker": null,
+   "text": "that up passively between calls without incurring you know sacrificing that piece of hardware"
+  },
+  {
+   "start": 542.94,
+   "end": 546.98,
+   "speaker": null,
+   "text": "because you could fit so many more models onto the disk gotcha and then you can start thinking"
+  },
+  {
+   "start": 546.98,
+   "end": 551.62,
+   "speaker": null,
+   "text": "about like you know how do you start pre-caching this on the cpu if the cpu has enough ram i'm not"
+  },
+  {
+   "start": 551.62,
+   "end": 555.9,
+   "speaker": null,
+   "text": "saying that's something we do but these are like the framework in which you would start thinking"
+  },
+  {
+   "start": 555.9,
+   "end": 561.02,
+   "speaker": null,
+   "text": "about it is how do we get that ram is or that model is close to gpu ram without actually taking"
+  },
+  {
+   "start": 561.02,
+   "end": 567.34,
+   "speaker": null,
+   "text": "up gpu ram because in the end gpu ram is that's where the cost goes because once you use that"
+  },
+  {
+   "start": 567.34,
+   "end": 571.92,
+   "speaker": null,
+   "text": "that machine is tied up it's not usable for anything else in your experience i mean i know"
+  },
+  {
+   "start": 571.92,
+   "end": 578.12,
+   "speaker": null,
+   "text": "you've been likely talking to tons of different clients different use cases like that are really"
+  },
+  {
+   "start": 578.12,
+   "end": 583.98,
+   "speaker": null,
+   "text": "kind of thinking about how their workflows could adapt to the serverless workflow. I'm just thinking"
+  },
+  {
+   "start": 583.98,
+   "end": 589.82,
+   "speaker": null,
+   "text": "about my own workflows. We're running a lot of models, but none of our models on my team"
+  },
+  {
+   "start": 589.82,
+   "end": 598.28,
+   "speaker": null,
+   "text": "are receiving thousands of inferences per second or something like that. It is very much in this"
+  },
+  {
+   "start": 598.28,
+   "end": 606.06,
+   "speaker": null,
+   "text": "zone where we kind of get a burst of activity and then we're kind of down for a bit, not getting"
+  },
+  {
+   "start": 606.06,
+   "end": 613.1,
+   "speaker": null,
+   "text": "that much and then maybe another burst uh that we need to process um so in that case like i would"
+  },
+  {
+   "start": 613.1,
+   "end": 621.38,
+   "speaker": null,
+   "text": "probably be willing in my own use cases to put up with somewhat like longer of a cold start like"
+  },
+  {
+   "start": 621.38,
+   "end": 627.14,
+   "speaker": null,
+   "text": "response for the model when it comes up and then subsequent ones during that burst being much"
+  },
+  {
+   "start": 627.14,
+   "end": 632.5,
+   "speaker": null,
+   "text": "faster what have you noticed with clients like what is the tolerance there like where are you"
+  },
+  {
+   "start": 632.5,
+   "end": 639.64,
+   "speaker": null,
+   "text": "trying to get and where do you think is like reasonable for most workflows i guess i don't"
+  },
+  {
+   "start": 639.64,
+   "end": 646.64,
+   "speaker": null,
+   "text": "have a perfect answer for you on this in that ideally cold boots are zero yes that that's true"
+  },
+  {
+   "start": 646.64,
+   "end": 653.26,
+   "speaker": null,
+   "text": "i guess i'm banana on a serverless platform in general unfortunately you do have to start"
+  },
+  {
+   "start": 653.26,
+   "end": 659.18,
+   "speaker": null,
+   "text": "thinking about the servers because you want to avoid cold boots when avoidable in the case of"
+  },
+  {
+   "start": 659.18,
+   "end": 665.3,
+   "speaker": null,
+   "text": "So NANA, if you have a model, it's undergone a call boot, it's handled the first call, it's ready to go."
+  },
+  {
+   "start": 665.72,
+   "end": 670.6,
+   "speaker": null,
+   "text": "We have it configured to hang around for 10 seconds, just in case more calls come in."
+  },
+  {
+   "start": 671.14,
+   "end": 674.38,
+   "speaker": null,
+   "text": "And that 10 seconds is completely configurable by the user."
+  },
+  {
+   "start": 674.98,
+   "end": 679.62,
+   "speaker": null,
+   "text": "So if no calls come in, we consider it, okay, we've gone through the surge, we could scale down."
+  },
+  {
+   "start": 680.06,
+   "end": 682.16,
+   "speaker": null,
+   "text": "That particular replica scales itself down."
+  },
+  {
+   "start": 682.62,
+   "end": 685.72,
+   "speaker": null,
+   "text": "If calls start coming in again, call boots are incurred again."
+  },
+  {
+   "start": 685.72,
+   "end": 691.82,
+   "speaker": null,
+   "text": "only if the existing replication you have can't handle that throughput and start scaling up more"
+  },
+  {
+   "start": 691.82,
+   "end": 699.6,
+   "speaker": null,
+   "text": "so because we give users the ability to like fine-tune their autoscaler in a sense or fine-tune"
+  },
+  {
+   "start": 699.6,
+   "end": 706.92,
+   "speaker": null,
+   "text": "maybe configure yeah configure you can configure the autoscaler so we have some users who choose"
+  },
+  {
+   "start": 706.92,
+   "end": 712.1,
+   "speaker": null,
+   "text": "to run always on replicas with a minimum replica count so at any given time maybe you have a"
+  },
+  {
+   "start": 712.1,
+   "end": 718.7,
+   "speaker": null,
+   "text": "baseline of two gpus running but you can surge to 20 if you need um so we have some users doing"
+  },
+  {
+   "start": 718.7,
+   "end": 724.08,
+   "speaker": null,
+   "text": "that we have some users who have gone away from the default 10 seconds idle time to go longer"
+  },
+  {
+   "start": 724.08,
+   "end": 730.0,
+   "speaker": null,
+   "text": "because they know like they would rather pay for those gpus to be up and handle any traffic that"
+  },
+  {
+   "start": 730.0,
+   "end": 737.4,
+   "speaker": null,
+   "text": "may come in than have more frequent cold boots reason i give that context about banana is i've"
+  },
+  {
+   "start": 737.4,
+   "end": 744.86,
+   "speaker": null,
+   "text": "been really surprised by how few users increase their idle time right now or at least the majority"
+  },
+  {
+   "start": 744.86,
+   "end": 750.16,
+   "speaker": null,
+   "text": "of the customers we're serving are more price sensitive than latency sensitive at least given"
+  },
+  {
+   "start": 750.16,
+   "end": 754.8,
+   "speaker": null,
+   "text": "the general trade-off we give them in that they could configure the idle timeout and through that"
+  },
+  {
+   "start": 754.8,
+   "end": 761.02,
+   "speaker": null,
+   "text": "tune how much they pay versus how much they wait but most users would rather have machines shut"
+  },
+  {
+   "start": 761.02,
+   "end": 766.2,
+   "speaker": null,
+   "text": "down and then incur that cold start time and that's a great thing for us because that allows"
+  },
+  {
+   "start": 766.2,
+   "end": 771.58,
+   "speaker": null,
+   "text": "us to chip away at this cold start problem and give users an exclusively better experience of"
+  },
+  {
+   "start": 771.58,
+   "end": 776.72,
+   "speaker": null,
+   "text": "the faster your cold starts are the more willing users are to take those cold starts because it's"
+  },
+  {
+   "start": 776.72,
+   "end": 783.68,
+   "speaker": null,
+   "text": "less impactful on their inferences um and the less idle time you could run on your gpus following"
+  },
+  {
+   "start": 783.68,
+   "end": 807.06,
+   "speaker": null,
+   "text": "calls before they start shutting down because it's not as risky you know hello friends this is jared"
+  },
+  {
+   "start": 807.06,
+   "end": 813.7,
+   "speaker": null,
+   "text": "here to tell you about changelog plus plus over the years many of our most diehard listeners have"
+  },
+  {
+   "start": 813.7,
+   "end": 819.58,
+   "speaker": null,
+   "text": "asked us for ways they can support our work here at Changelog. We didn't have an answer for them for"
+  },
+  {
+   "start": 819.58,
+   "end": 827.02,
+   "speaker": null,
+   "text": "a long time, but finally we created Changelog++, a membership you can join to directly support our"
+  },
+  {
+   "start": 827.02,
+   "end": 834.36,
+   "speaker": null,
+   "text": "work. As a thank you, we save you some time with an ad-free feed, sprinkle in bonuses like extended"
+  },
+  {
+   "start": 834.36,
+   "end": 840.22,
+   "speaker": null,
+   "text": "episodes, and give you first access to the new stuff we dream of. Learn all about it at"
+  },
+  {
+   "start": 840.22,
+   "end": 846.88,
+   "speaker": null,
+   "text": "changelog.com slash plus plus you'll also find the link in your chapter data and show notes once"
+  },
+  {
+   "start": 846.88,
+   "end": 862.34,
+   "speaker": null,
+   "text": "again that's changelog.com slash plus plus check it out we'd love to have you with us so as you were"
+  },
+  {
+   "start": 862.34,
+   "end": 867.8,
+   "speaker": null,
+   "text": "kind of describing that that was really it's a very interesting mesh of skills it seems to do"
+  },
+  {
+   "start": 867.8,
+   "end": 873.16,
+   "speaker": null,
+   "text": "what you're doing there because you obviously have to have a pretty good understanding of deep"
+  },
+  {
+   "start": 873.16,
+   "end": 878.32,
+   "speaker": null,
+   "text": "learning in general and kind of the ai space and the performance characteristics around that"
+  },
+  {
+   "start": 878.32,
+   "end": 888.34,
+   "speaker": null,
+   "text": "But you also have to go very, very deep in terms of network engineering and architectural considerations and such like that."
+  },
+  {
+   "start": 888.34,
+   "end": 909.04,
+   "speaker": null,
+   "text": "It also kind of brings different cultures together. For instance, in terms of like the choices of languages and stuff distinctly, like, do you tend to go with one language for everything for simplicity sake? Or do you tend to go with different languages that are catered towards specific use cases?"
+  },
+  {
+   "start": 909.04,
+   "end": 918.9,
+   "speaker": null,
+   "text": "By way of example, like Python for deep learning specific things and like Rust, you know, or something C++ for infrastructure thing."
+  },
+  {
+   "start": 919.08,
+   "end": 924.24,
+   "speaker": null,
+   "text": "How do you or do you stick with one like Python for everything because that way you have a simpler setup to govern?"
+  },
+  {
+   "start": 924.4,
+   "end": 925.98,
+   "speaker": null,
+   "text": "How do you take that strategy wise?"
+  },
+  {
+   "start": 926.4,
+   "end": 931.06,
+   "speaker": null,
+   "text": "So the obvious language for hosting ML model inference is Python."
+  },
+  {
+   "start": 931.24,
+   "end": 934.64,
+   "speaker": null,
+   "text": "It's almost a requisite as in all of our users are running in it."
+  },
+  {
+   "start": 934.64,
+   "end": 940.62,
+   "speaker": null,
+   "text": "so therefore the framework that we give users to build off of which is essentially boilerplate for"
+  },
+  {
+   "start": 940.62,
+   "end": 946.84,
+   "speaker": null,
+   "text": "a server that's written in python we don't need to maintain that too much it's an extremely simple"
+  },
+  {
+   "start": 946.84,
+   "end": 952.72,
+   "speaker": null,
+   "text": "http wrapper and the vast majority of our work on the pipeline the infrastructure side is all done"
+  },
+  {
+   "start": 952.72,
+   "end": 960.62,
+   "speaker": null,
+   "text": "in go so we're probably 95 go we have some typescript for our web app some next js that"
+  },
+  {
+   "start": 960.62,
+   "end": 968.9,
+   "speaker": null,
+   "text": "we're running and then when you get deep into like the runtime we work on c++ and cuda as well"
+  },
+  {
+   "start": 968.9,
+   "end": 974.28,
+   "speaker": null,
+   "text": "but that's a small subset of our engineering team works at that level the majority of us write"
+  },
+  {
+   "start": 974.28,
+   "end": 979.36,
+   "speaker": null,
+   "text": "pipelines and networks within go i gotta say it's kind of funny that you bring that up daniel and"
+  },
+  {
+   "start": 979.36,
+   "end": 984.92,
+   "speaker": null,
+   "text": "i love go uh we actually met in the go community because we're both go we were like uh at the time"
+  },
+  {
+   "start": 984.92,
+   "end": 989.66,
+   "speaker": null,
+   "text": "kind of the two ai oriented people in the go community so uh it's just a little bit ironic"
+  },
+  {
+   "start": 989.66,
+   "end": 996.76,
+   "speaker": null,
+   "text": "to hear that that's awesome um i've been so disappointed in python i mean python's amazing"
+  },
+  {
+   "start": 996.76,
+   "end": 1001.58,
+   "speaker": null,
+   "text": "language it's where i learned my first bit of serious general purpose programming was python"
+  },
+  {
+   "start": 1001.58,
+   "end": 1010.58,
+   "speaker": null,
+   "text": "uh but i'm saddened to know that the language you chose for gpu programming basically um is a"
+  },
+  {
+   "start": 1010.58,
+   "end": 1016.0,
+   "speaker": null,
+   "text": "language that like has a global interpreter lock like you can uh it does not have great"
+  },
+  {
+   "start": 1016.0,
+   "end": 1020.86,
+   "speaker": null,
+   "text": "multi-processing built in i wish go were the choice there uh it doesn't seem like it's going"
+  },
+  {
+   "start": 1020.86,
+   "end": 1026.08,
+   "speaker": null,
+   "text": "to happen but i'm huge trying to go i think it's a great language to write in and i could go on for"
+  },
+  {
+   "start": 1026.08,
+   "end": 1031.16,
+   "speaker": null,
+   "text": "a long time about this in fact one of the reasons i learned about the changelog network was listening"
+  },
+  {
+   "start": 1031.16,
+   "end": 1038.54,
+   "speaker": null,
+   "text": "to the go time podcast so yeah for sure shout out shout out to that other podcast yeah definitely"
+  },
+  {
+   "start": 1038.54,
+   "end": 1065.74,
+   "speaker": null,
+   "text": "Definitely. It's cool to hear about, I guess, the setup of how you thought about this problem and how you've even structured the team and that sort of thing. I'm wondering at this point if you could kind of just give us a sense for if I'm a data scientist or even just a software engineer trying to integrate a model into my stack, what does the workflow as of now look like for me with Banana?"
+  },
+  {
+   "start": 1065.74,
+   "end": 1072.22,
+   "speaker": null,
+   "text": "of like, what do I do to get a model up and going? And maybe just a couple examples of that to give"
+  },
+  {
+   "start": 1072.22,
+   "end": 1076.98,
+   "speaker": null,
+   "text": "people a sense. It's a bit hard on an audio podcast, but I'm sure you've done similar things in the"
+  },
+  {
+   "start": 1076.98,
+   "end": 1082.66,
+   "speaker": null,
+   "text": "past. So yeah, well, I'd love to give a visual demo, but going through audio wise, generally the"
+  },
+  {
+   "start": 1082.66,
+   "end": 1089.46,
+   "speaker": null,
+   "text": "process looks like this. A lot of people are building off of standard models. So say a stable"
+  },
+  {
+   "start": 1089.46,
+   "end": 1094.88,
+   "speaker": null,
+   "text": "diffusion or a whisper, at least for like this current, this hype wave of all these new, exciting"
+  },
+  {
+   "start": 1094.88,
+   "end": 1099.36,
+   "speaker": null,
+   "text": "open source models coming out. Until next week. Yeah, until next week. And then the next one comes"
+  },
+  {
+   "start": 1099.36,
+   "end": 1105.4,
+   "speaker": null,
+   "text": "out. Thankfully, we have these one-click templates that you could use on Banana. So in a single click,"
+  },
+  {
+   "start": 1105.46,
+   "end": 1110.88,
+   "speaker": null,
+   "text": "you could go from an open source model that somebody has published on Banana and bring that"
+  },
+  {
+   "start": 1110.88,
+   "end": 1115.56,
+   "speaker": null,
+   "text": "into your own account and start using it yourself. So within a few seconds, you could have a"
+  },
+  {
+   "start": 1115.56,
+   "end": 1120.92,
+   "speaker": null,
+   "text": "functioning endpoint for popular models that have been put up by the community. And then we see"
+  },
+  {
+   "start": 1120.92,
+   "end": 1126.2,
+   "speaker": null,
+   "text": "naturally the step beyond that moving from you effectively have an api you don't really know"
+  },
+  {
+   "start": 1126.2,
+   "end": 1131.32,
+   "speaker": null,
+   "text": "what's running behind the scenes you could fork that code you start working on it yourself"
+  },
+  {
+   "start": 1131.32,
+   "end": 1137.84,
+   "speaker": null,
+   "text": "and customizing it for your own use case so if you're doing some fine tuning if quite honestly"
+  },
+  {
+   "start": 1137.84,
+   "end": 1144.36,
+   "speaker": null,
+   "text": "you want to go away from the standard or like the big model templates and roll it yourself just have"
+  },
+  {
+   "start": 1144.36,
+   "end": 1150.26,
+   "speaker": null,
+   "text": "whatever deep net that you've built that's where you start getting into sort of the local dev"
+  },
+  {
+   "start": 1150.26,
+   "end": 1155.86,
+   "speaker": null,
+   "text": "iteration cycle and this is where i shout out a previous guest brev natter over there at brev"
+  },
+  {
+   "start": 1155.86,
+   "end": 1164.56,
+   "speaker": null,
+   "text": "we recommend users go and have an interactive gpu environment so that you could load your model"
+  },
+  {
+   "start": 1164.56,
+   "end": 1170.28,
+   "speaker": null,
+   "text": "test it against some inference payload shut it down iterate if you're doing something like a"
+  },
+  {
+   "start": 1170.28,
+   "end": 1174.7,
+   "speaker": null,
+   "text": "stable diffusion you want to make sure that the image transformations server side are happening"
+  },
+  {
+   "start": 1174.7,
+   "end": 1180.52,
+   "speaker": null,
+   "text": "correctly that's where you iterate you're doing all of this within the banana framework we have"
+  },
+  {
+   "start": 1180.52,
+   "end": 1185.86,
+   "speaker": null,
+   "text": "an http framework you could find open source online that's generally the building point for"
+  },
+  {
+   "start": 1185.86,
+   "end": 1190.5,
+   "speaker": null,
+   "text": "most users so you're modifying a function within that that is the inference function"
+  },
+  {
+   "start": 1190.5,
+   "end": 1196.56,
+   "speaker": null,
+   "text": "takes in some json runs the model returns some json do that iteratively until you have"
+  },
+  {
+   "start": 1196.56,
+   "end": 1203.64,
+   "speaker": null,
+   "text": "your customized model that works to the api you're hoping for and then you push that to github"
+  },
+  {
+   "start": 1203.64,
+   "end": 1232.4,
+   "speaker": null,
+   "text": "And then from there, you could go into banana, you could select that repo and we have a CI pipeline built in. So when you select that repo, we build the model, we deploy it. Every time you push to main, we rebuild and redeploy. So we generally recommend users to, if they're shipping new fine-tuned versions, it's usually them updating, say, a link to an S3. Then in the build pipeline, we bundle that model into the container itself and get that deployed to the GPUs."
+  },
+  {
+   "start": 1232.4,
+   "end": 1252.46,
+   "speaker": null,
+   "text": "So, kind of curious, and this is sort of a follow-up, largely because of the medium we're in. Since we're audio only and we don't have the ability to show the process that you're describing, just for clarity, like your typical customer slash user, what skills would they typically have to productively use Banana?"
+  },
+  {
+   "start": 1253.32,
+   "end": 1259.96,
+   "speaker": null,
+   "text": "What are those necessary minimum skills for them to be able to really engage productively and move through things?"
+  },
+  {
+   "start": 1259.96,
+   "end": 1279.86,
+   "speaker": null,
+   "text": "A lot of our users are quite surprisingly full stack engineers and not deep experience data people and ML people. So as long as you can wrap your head around using frameworks or abstractions like hugging face, for example, if you could use a pipeline like that, pull it locally, that's something you could deploy into banana."
+  },
+  {
+   "start": 1279.86,
+   "end": 1284.7,
+   "speaker": null,
+   "text": "So some Python expertise in order to write the code in the first place."
+  },
+  {
+   "start": 1284.82,
+   "end": 1285.84,
+   "speaker": null,
+   "text": "It's an HTTP server."
+  },
+  {
+   "start": 1286.0,
+   "end": 1289.34,
+   "speaker": null,
+   "text": "So you write that, you wrap it around, say, a hugging face model."
+  },
+  {
+   "start": 1289.6,
+   "end": 1290.64,
+   "speaker": null,
+   "text": "You don't need to fine tune it."
+  },
+  {
+   "start": 1290.7,
+   "end": 1293.32,
+   "speaker": null,
+   "text": "You could use the standard models and then learn fine tuning later."
+  },
+  {
+   "start": 1294.3,
+   "end": 1297.02,
+   "speaker": null,
+   "text": "And ideally, you do have some knowledge of Docker."
+  },
+  {
+   "start": 1297.54,
+   "end": 1300.18,
+   "speaker": null,
+   "text": "Ultimately, what is deployed to Banana is a Docker file."
+  },
+  {
+   "start": 1300.72,
+   "end": 1304.2,
+   "speaker": null,
+   "text": "If you build within our template, generally, you don't need to do things that are too"
+  },
+  {
+   "start": 1304.2,
+   "end": 1305.42,
+   "speaker": null,
+   "text": "custom unless you choose to."
+  },
+  {
+   "start": 1305.82,
+   "end": 1307.84,
+   "speaker": null,
+   "text": "But a little bit of knowledge of Docker helps."
+  },
+  {
+   "start": 1307.84,
+   "end": 1313.08,
+   "speaker": null,
+   "text": "so python hugging face docker that's effectively all you need in order to get something deployed"
+  },
+  {
+   "start": 1313.08,
+   "end": 1318.98,
+   "speaker": null,
+   "text": "onto the net i'm just on the site now and kind of looking through some of your community templates"
+  },
+  {
+   "start": 1318.98,
+   "end": 1327.36,
+   "speaker": null,
+   "text": "which are pretty cool i mean you have all sorts of things um cogen t5 santa coder all sorts of"
+  },
+  {
+   "start": 1327.36,
+   "end": 1333.8,
+   "speaker": null,
+   "text": "things with a sort of one click deploy button to get them up and going one question i had um just"
+  },
+  {
+   "start": 1333.8,
+   "end": 1343.22,
+   "speaker": null,
+   "text": "Like when I deploy, because it looks like based on your docs, I can call it with like the model ID from Python, for example."
+  },
+  {
+   "start": 1343.22,
+   "end": 1346.0,
+   "speaker": null,
+   "text": "So I could like integrate this directly in a Python app."
+  },
+  {
+   "start": 1346.16,
+   "end": 1350.9,
+   "speaker": null,
+   "text": "Can I also call it sort of like as a REST endpoint or something like that?"
+  },
+  {
+   "start": 1350.9,
+   "end": 1353.46,
+   "speaker": null,
+   "text": "Or is the primary use case a client integration?"
+  },
+  {
+   "start": 1353.9,
+   "end": 1357.64,
+   "speaker": null,
+   "text": "We do have public documentation for the REST endpoint."
+  },
+  {
+   "start": 1358.08,
+   "end": 1360.84,
+   "speaker": null,
+   "text": "So it's not officially supported."
+  },
+  {
+   "start": 1360.84,
+   "end": 1368.14,
+   "speaker": null,
+   "text": "We try to encourage people to go through our official SDKs, which at this point are Python TypeScript Go and Rust."
+  },
+  {
+   "start": 1369.06,
+   "end": 1373.86,
+   "speaker": null,
+   "text": "That said, anyone who wants to go directly into the REST endpoint, there's documentation to do so."
+  },
+  {
+   "start": 1374.46,
+   "end": 1379.9,
+   "speaker": null,
+   "text": "We like being able to boil it down to a simple banana.run function where you just give a model key."
+  },
+  {
+   "start": 1380.1,
+   "end": 1385.5,
+   "speaker": null,
+   "text": "You give whatever JSON in you want your server to process, and then you receive the JSON out from that."
+  },
+  {
+   "start": 1385.5,
+   "end": 1391.04,
+   "speaker": null,
+   "text": "but our goal is to be able to give people access to the levels of extraction that they choose to"
+  },
+  {
+   "start": 1391.04,
+   "end": 1397.04,
+   "speaker": null,
+   "text": "run in for example because we have a public rest endpoint people have integrated banana into their"
+  },
+  {
+   "start": 1397.04,
+   "end": 1403.64,
+   "speaker": null,
+   "text": "swift applications or into their ruby applications so it's an http call in the end people could"
+  },
+  {
+   "start": 1403.64,
+   "end": 1409.26,
+   "speaker": null,
+   "text": "unwrap our apis and go at it directly feel free yeah i guess that leads right into my next question"
+  },
+  {
+   "start": 1409.26,
+   "end": 1416.8,
+   "speaker": null,
+   "text": "which is does anything stand out in terms of like how people are using this serverless workflow that"
+  },
+  {
+   "start": 1416.8,
+   "end": 1422.28,
+   "speaker": null,
+   "text": "maybe surprised you based on what you're seeing? I've been amazed at the quantity of fine tunes"
+  },
+  {
+   "start": 1422.28,
+   "end": 1427.78,
+   "speaker": null,
+   "text": "that are deployed through Banana. If you look at the analytics of people deploying from our one"
+  },
+  {
+   "start": 1427.78,
+   "end": 1434.48,
+   "speaker": null,
+   "text": "click templates versus people deploying from custom repos, 80% are custom repos. And that"
+  },
+  {
+   "start": 1434.48,
+   "end": 1440.0,
+   "speaker": null,
+   "text": "means that people are coming to serverless because they have a unique api that they need to run"
+  },
+  {
+   "start": 1440.0,
+   "end": 1445.5,
+   "speaker": null,
+   "text": "somewhere and that they can't simply run with a standard api provider or even an api provider"
+  },
+  {
+   "start": 1445.5,
+   "end": 1450.84,
+   "speaker": null,
+   "text": "with fine-tuning features like they want to go to own the api themselves own the application"
+  },
+  {
+   "start": 1450.84,
+   "end": 1456.52,
+   "speaker": null,
+   "text": "logic themselves to fine-tune themselves and just dockerize that up and send it on to banana so"
+  },
+  {
+   "start": 1456.52,
+   "end": 1461.96,
+   "speaker": null,
+   "text": "vast majority of our users are doing custom workloads which to me was surprising we little"
+  },
+  {
+   "start": 1461.96,
+   "end": 1467.54,
+   "speaker": null,
+   "text": "So banana lore, we previously started as an ML as an API company, the idea of showing up,"
+  },
+  {
+   "start": 1468.02,
+   "end": 1473.18,
+   "speaker": null,
+   "text": "click the model you want, and you get an API for that. And there's a lot of pull there,"
+  },
+  {
+   "start": 1473.28,
+   "end": 1478.62,
+   "speaker": null,
+   "text": "especially right now with the hype. There's so many people who want to integrate AI into their"
+  },
+  {
+   "start": 1478.62,
+   "end": 1483.42,
+   "speaker": null,
+   "text": "applications without touching the AI at all. So it has been surprising for us seeing how many people"
+  },
+  {
+   "start": 1483.42,
+   "end": 1488.42,
+   "speaker": null,
+   "text": "are running custom code on us. It's been validating of the idea that the platform approach versus the"
+  },
+  {
+   "start": 1488.42,
+   "end": 1494.22,
+   "speaker": null,
+   "text": "API approach has been the way to go. Could you kind of walk us through what a typical one might"
+  },
+  {
+   "start": 1494.22,
+   "end": 1498.42,
+   "speaker": null,
+   "text": "look like, you know, where someone's doing that kind of custom thing, just to give us a sense of"
+  },
+  {
+   "start": 1498.42,
+   "end": 1503.4,
+   "speaker": null,
+   "text": "what it is that you're saying, whether it's, you know, fictional, but realistic or a real case"
+  },
+  {
+   "start": 1503.4,
+   "end": 1508.96,
+   "speaker": null,
+   "text": "example, whatever works for you. So one thing users are doing just as a very basic example of"
+  },
+  {
+   "start": 1508.96,
+   "end": 1515.28,
+   "speaker": null,
+   "text": "if latency is an extremely sensitive thing for them and cold boots are particularly painful,"
+  },
+  {
+   "start": 1515.28,
+   "end": 1521.02,
+   "speaker": null,
+   "text": "what they'll do is they'll engineer a conditional like a boolean in the json that they send in"
+  },
+  {
+   "start": 1521.02,
+   "end": 1525.54,
+   "speaker": null,
+   "text": "that's called the warm-up so they'll do like warm-up equals true and make it so that server"
+  },
+  {
+   "start": 1525.54,
+   "end": 1529.98,
+   "speaker": null,
+   "text": "side they actually don't perform any heavy computation it's just intended as a warm-up call"
+  },
+  {
+   "start": 1529.98,
+   "end": 1536.52,
+   "speaker": null,
+   "text": "so if architecturally they need servers running like fully warmed up by the time the actual"
+  },
+  {
+   "start": 1536.52,
+   "end": 1543.18,
+   "speaker": null,
+   "text": "inference starts running they engineer this into their endpoint another thing as well if people"
+  },
+  {
+   "start": 1543.18,
+   "end": 1548.82,
+   "speaker": null,
+   "text": "want to run fine tunes or run multiple models side by side and start doing some model changing"
+  },
+  {
+   "start": 1548.82,
+   "end": 1557.5,
+   "speaker": null,
+   "text": "we see people building that into banana as well and then lastly are just basically state-of-the-art"
+  },
+  {
+   "start": 1557.5,
+   "end": 1563.64,
+   "speaker": null,
+   "text": "moves so fast right now that the second stable diffusion launched for example suddenly there's"
+  },
+  {
+   "start": 1563.64,
+   "end": 1567.92,
+   "speaker": null,
+   "text": "inpainting and inpainting is the next thing that came out a week later and that's some random code"
+  },
+  {
+   "start": 1567.92,
+   "end": 1574.38,
+   "speaker": null,
+   "text": "people found in a GitHub and they integrated themselves. So customization on that sense"
+  },
+  {
+   "start": 1574.38,
+   "end": 1579.84,
+   "speaker": null,
+   "text": "allows users to stay as far ahead as they possibly can if it's necessary for their use case."
+  },
+  {
+   "start": 1580.54,
+   "end": 1586.84,
+   "speaker": null,
+   "text": "Could you highlight something you have in your mind as maybe like a workflow that would not"
+  },
+  {
+   "start": 1586.84,
+   "end": 1594.14,
+   "speaker": null,
+   "text": "be appropriate for the sort of serverless GPU infrastructure? So I think this like,"
+  },
+  {
+   "start": 1594.14,
+   "end": 1599.54,
+   "speaker": null,
+   "text": "like you say fine-tuned models inferencing like you know using these state-of-the-art templates"
+  },
+  {
+   "start": 1599.54,
+   "end": 1605.56,
+   "speaker": null,
+   "text": "is there something where you would say hey like maybe that's not fitting for the serverless"
+  },
+  {
+   "start": 1605.56,
+   "end": 1613.16,
+   "speaker": null,
+   "text": "use case yeah so in inference land if you have completely steady traffic all the time don't use"
+  },
+  {
+   "start": 1613.16,
+   "end": 1619.46,
+   "speaker": null,
+   "text": "serverless you'll get unnecessary cold boots and it just slows down your inference and you're"
+  },
+  {
+   "start": 1619.46,
+   "end": 1626.48,
+   "speaker": null,
+   "text": "paying effectively the same um so that's the inference side training side we'd like to think"
+  },
+  {
+   "start": 1626.48,
+   "end": 1631.18,
+   "speaker": null,
+   "text": "that you could currently train on banana though i often find that training is a more interactive"
+  },
+  {
+   "start": 1631.18,
+   "end": 1637.18,
+   "speaker": null,
+   "text": "experience or at least in like the initial prototyping phase once you have pipelines built"
+  },
+  {
+   "start": 1637.18,
+   "end": 1642.4,
+   "speaker": null,
+   "text": "in to say automatically collect data and batch train that actually does work on banana because"
+  },
+  {
+   "start": 1642.4,
+   "end": 1647.86,
+   "speaker": null,
+   "text": "you could just fire that data as the payload train the model server side upload it to s3 return the"
+  },
+  {
+   "start": 1647.86,
+   "end": 1654.8,
+   "speaker": null,
+   "text": "call and then the replica shuts down but most training jobs or most like exploratory training"
+  },
+  {
+   "start": 1654.8,
+   "end": 1660.36,
+   "speaker": null,
+   "text": "jobs i would not recommend doing on serverless in part just due to the like the observability"
+  },
+  {
+   "start": 1660.36,
+   "end": 1665.08,
+   "speaker": null,
+   "text": "that you need to see uh the tracing setting up things like you know this is outdated tech but"
+  },
+  {
+   "start": 1665.08,
+   "end": 1671.22,
+   "speaker": null,
+   "text": "tensor board um those more visualization tools also keep in mind i'm not a training expert so"
+  },
+  {
+   "start": 1671.22,
+   "end": 1676.9,
+   "speaker": null,
+   "text": "perhaps there's there's space in the training that um people would see value in serverless but"
+  },
+  {
+   "start": 1676.9,
+   "end": 1683.88,
+   "speaker": null,
+   "text": "generally, I'd recommend avoiding serverless. And then lastly, if you have any jobs that are"
+  },
+  {
+   "start": 1683.88,
+   "end": 1690.3,
+   "speaker": null,
+   "text": "batched, as in you know exactly when they're going to happen, it's a bit easier to automate"
+  },
+  {
+   "start": 1690.3,
+   "end": 1694.88,
+   "speaker": null,
+   "text": "your own infrastructure and build it yourself to do that. Ideally, we make serverless so good that"
+  },
+  {
+   "start": 1694.88,
+   "end": 1698.9,
+   "speaker": null,
+   "text": "you don't need to think about that. But I think in the current state of serverless, a lot of batch"
+  },
+  {
+   "start": 1698.9,
+   "end": 1705.8,
+   "speaker": null,
+   "text": "processing jobs, if you're say running an indexer across an internal database, and you don't need to"
+  },
+  {
+   "start": 1705.8,
+   "end": 1711.76,
+   "speaker": null,
+   "text": "have it running all the time that's where running on serverless may be a bit too much lift in order"
+  },
+  {
+   "start": 1711.76,
+   "end": 1716.38,
+   "speaker": null,
+   "text": "to port it into serverless versus just doing it yourself i was looking i'm also looking through"
+  },
+  {
+   "start": 1716.38,
+   "end": 1721.92,
+   "speaker": null,
+   "text": "your website while we're talking uh and i'm in the docs and uh i kind of hit the sdk area which"
+  },
+  {
+   "start": 1721.92,
+   "end": 1727.98,
+   "speaker": null,
+   "text": "you kind of talked about a little bit ago uh with the different sdks and python note go rest um"
+  },
+  {
+   "start": 1727.98,
+   "end": 1734.06,
+   "speaker": null,
+   "text": "did you mention rust earlier or did i mishear that as rest i may have misheard something i did"
+  },
+  {
+   "start": 1734.06,
+   "end": 1738.52,
+   "speaker": null,
+   "text": "mention rust i actually don't know if we have it documented we launched it two days ago if i recall"
+  },
+  {
+   "start": 1738.52,
+   "end": 1745.24,
+   "speaker": null,
+   "text": "gotcha well so the thing that got me thinking here that's very leading edge it's very like"
+  },
+  {
+   "start": 1745.24,
+   "end": 1752.06,
+   "speaker": null,
+   "text": "out there i'm kind of getting the sense that your your customers are adopting more you know forward"
+  },
+  {
+   "start": 1752.06,
+   "end": 1757.5,
+   "speaker": null,
+   "text": "leaning languages in general for what they're doing um and that's why they're you know they're"
+  },
+  {
+   "start": 1757.5,
+   "end": 1763.9,
+   "speaker": null,
+   "text": "leaning forward into this new concept of serverless gpus is that is that consistent with what"
+  },
+  {
+   "start": 1763.9,
+   "end": 1770.3,
+   "speaker": null,
+   "text": "you're seeing are you really kind of targeting the types of software developers that are kind"
+  },
+  {
+   "start": 1770.3,
+   "end": 1777.72,
+   "speaker": null,
+   "text": "of early adopters paving the way versus somebody that's maybe in some of the older more enterprisey"
+  },
+  {
+   "start": 1777.72,
+   "end": 1783.92,
+   "speaker": null,
+   "text": "languages maybe not quite as you know risk-taking and such that's very much in line of what we've"
+  },
+  {
+   "start": 1783.92,
+   "end": 1790.42,
+   "speaker": null,
+   "text": "been seeing we find that a lot of our users are adamant for cell users as an example so they're"
+  },
+  {
+   "start": 1790.42,
+   "end": 1795.16,
+   "speaker": null,
+   "text": "in Next.js. They've chosen a relatively modern framework to build their front-end apps in,"
+  },
+  {
+   "start": 1795.72,
+   "end": 1799.54,
+   "speaker": null,
+   "text": "and they make the same decisions for their back-end. They're often TypeScript forward."
+  },
+  {
+   "start": 1800.12,
+   "end": 1805.18,
+   "speaker": null,
+   "text": "If they want to do systems level, they'll do Rust or Go. For these reasons, we've chosen to offer"
+  },
+  {
+   "start": 1805.18,
+   "end": 1812.06,
+   "speaker": null,
+   "text": "these official SDKs. Yeah, that's really interesting. One of my questions in kind of"
+  },
+  {
+   "start": 1812.06,
+   "end": 1815.98,
+   "speaker": null,
+   "text": "thinking about this is like the different use cases that you could have, the different industries"
+  },
+  {
+   "start": 1815.98,
+   "end": 1821.36,
+   "speaker": null,
+   "text": "that are rapidly adopting AI, integrating it in their in their software stacks, like everybody's"
+  },
+  {
+   "start": 1821.36,
+   "end": 1827.1,
+   "speaker": null,
+   "text": "adopting AI, right? But like, it's certainly making a lot of strides in certain areas and"
+  },
+  {
+   "start": 1827.1,
+   "end": 1832.8,
+   "speaker": null,
+   "text": "certain industries like, you know, let's say healthcare or something like that have very"
+  },
+  {
+   "start": 1832.8,
+   "end": 1840.48,
+   "speaker": null,
+   "text": "unique constraints around even like their own inference data leaving to go like to some hosted"
+  },
+  {
+   "start": 1840.48,
+   "end": 1847.52,
+   "speaker": null,
+   "text": "model somewhere that's not in their own infrastructure. But in other words, when I go"
+  },
+  {
+   "start": 1847.52,
+   "end": 1853.8,
+   "speaker": null,
+   "text": "to banana, I see like, all I have to care about is like deploying a model. There's my model ID,"
+  },
+  {
+   "start": 1854.06,
+   "end": 1858.8,
+   "speaker": null,
+   "text": "right? I can think about like the timeout and all of that. It's all very functional, right? And I"
+  },
+  {
+   "start": 1858.8,
+   "end": 1863.76,
+   "speaker": null,
+   "text": "don't even have to like give a thought for where that's running. I could see like the opposite"
+  },
+  {
+   "start": 1863.76,
+   "end": 1867.78,
+   "speaker": null,
+   "text": "end of that is like certain industries would probably be a little bit uncomfortable with"
+  },
+  {
+   "start": 1867.78,
+   "end": 1874.82,
+   "speaker": null,
+   "text": "that. But there's a whole lot of developers that are just wanting to like, you know, bootstrap"
+  },
+  {
+   "start": 1874.82,
+   "end": 1880.88,
+   "speaker": null,
+   "text": "these like amazing AI powered things like very rapidly. There's so many things coming to market"
+  },
+  {
+   "start": 1880.88,
+   "end": 1887.26,
+   "speaker": null,
+   "text": "like that. So I guess that would be fitting in that way. Do you have any plans in the future for like"
+  },
+  {
+   "start": 1887.26,
+   "end": 1893.82,
+   "speaker": null,
+   "text": "banana serverless, but like connect my AWS infrastructure or something like that to run"
+  },
+  {
+   "start": 1893.82,
+   "end": 1896.82,
+   "speaker": null,
+   "text": "in the banana way or something like that?"
+  },
+  {
+   "start": 1897.52,
+   "end": 1898.7,
+   "speaker": null,
+   "text": "Short answer, yes."
+  },
+  {
+   "start": 1899.42,
+   "end": 1900.1,
+   "speaker": null,
+   "text": "Long answer."
+  },
+  {
+   "start": 1900.36,
+   "end": 1901.08,
+   "speaker": null,
+   "text": "It's complicated."
+  },
+  {
+   "start": 1901.2,
+   "end": 1902.2,
+   "speaker": null,
+   "text": "It's going to be a long time."
+  },
+  {
+   "start": 1902.4,
+   "end": 1903.8,
+   "speaker": null,
+   "text": "Yeah, it's very complicated."
+  },
+  {
+   "start": 1903.8,
+   "end": 1906.04,
+   "speaker": null,
+   "text": "And one of the things that we see with serverless"
+  },
+  {
+   "start": 1906.04,
+   "end": 1908.24,
+   "speaker": null,
+   "text": "is the fact that we have economies of scale"
+  },
+  {
+   "start": 1908.24,
+   "end": 1910.78,
+   "speaker": null,
+   "text": "sharing everyone as tenants within our cloud"
+  },
+  {
+   "start": 1910.78,
+   "end": 1913.5,
+   "speaker": null,
+   "text": "because that allows us to do more efficient bin packing"
+  },
+  {
+   "start": 1913.5,
+   "end": 1916.46,
+   "speaker": null,
+   "text": "and make it so that when you're not using a server,"
+  },
+  {
+   "start": 1916.62,
+   "end": 1918.6,
+   "speaker": null,
+   "text": "like when the server container is shut down,"
+  },
+  {
+   "start": 1919.1,
+   "end": 1919.88,
+   "speaker": null,
+   "text": "you're not charged."
+  },
+  {
+   "start": 1920.22,
+   "end": 1921.18,
+   "speaker": null,
+   "text": "If you're running on your own cloud,"
+  },
+  {
+   "start": 1921.26,
+   "end": 1923.26,
+   "speaker": null,
+   "text": "you still need to have the underlying resources running."
+  },
+  {
+   "start": 1923.82,
+   "end": 1925.42,
+   "speaker": null,
+   "text": "we're a venture-skilled business."
+  },
+  {
+   "start": 1926.08,
+   "end": 1929.24,
+   "speaker": null,
+   "text": "We want to hit that million-dollar annual revenue, ideally,"
+  },
+  {
+   "start": 1929.9,
+   "end": 1930.78,
+   "speaker": null,
+   "text": "or sorry, not million-dollar,"
+  },
+  {
+   "start": 1930.9,
+   "end": 1933.0,
+   "speaker": null,
+   "text": "$100 million annual revenue, ideally more."
+  },
+  {
+   "start": 1933.76,
+   "end": 1935.26,
+   "speaker": null,
+   "text": "And I think getting into that,"
+  },
+  {
+   "start": 1935.36,
+   "end": 1936.92,
+   "speaker": null,
+   "text": "we're eventually going to have to start thinking about"
+  },
+  {
+   "start": 1936.92,
+   "end": 1939.68,
+   "speaker": null,
+   "text": "how do more traditional enterprises integrate this."
+  },
+  {
+   "start": 1940.18,
+   "end": 1941.62,
+   "speaker": null,
+   "text": "Though choosing our niche right now,"
+  },
+  {
+   "start": 1941.62,
+   "end": 1946.14,
+   "speaker": null,
+   "text": "we see significant pull that could get us to one $10 million annual"
+  },
+  {
+   "start": 1946.14,
+   "end": 1950.52,
+   "speaker": null,
+   "text": "just from these new teams who aren't bound by such constraints"
+  },
+  {
+   "start": 1950.52,
+   "end": 1952.02,
+   "speaker": null,
+   "text": "of needing to run in their own cloud."
+  },
+  {
+   "start": 1952.02,
+   "end": 1958.78,
+   "speaker": null,
+   "text": "so long answer restated we'll get to it eventually and i'm sure it's like it will be a necessary part"
+  },
+  {
+   "start": 1958.78,
+   "end": 1962.56,
+   "speaker": null,
+   "text": "of the product but it loses out on a lot of the magic that we're currently providing so we'd"
+  },
+  {
+   "start": 1962.56,
+   "end": 1968.38,
+   "speaker": null,
+   "text": "rather just focus on these new and upcoming startups that are running on us yeah that makes"
+  },
+  {
+   "start": 1968.38,
+   "end": 1976.34,
+   "speaker": null,
+   "text": "a lot of sense i think um it does make me wonder like because you are creating so much magic for"
+  },
+  {
+   "start": 1976.34,
+   "end": 1982.8,
+   "speaker": null,
+   "text": "the users and a lot of that like you're saying like thinking about like what gpus are you spinning"
+  },
+  {
+   "start": 1982.8,
+   "end": 1988.7,
+   "speaker": null,
+   "text": "up like how are you bidding on these like where are you like how are you allocating them have you"
+  },
+  {
+   "start": 1988.7,
+   "end": 1995.48,
+   "speaker": null,
+   "text": "learned any sort of like general like you can get gpus from a lot of places there's a lot of"
+  },
+  {
+   "start": 1995.48,
+   "end": 2002.02,
+   "speaker": null,
+   "text": "different kind of scales of pricing um there's a lot of different ways to run gpus in the cloud"
+  },
+  {
+   "start": 2002.02,
+   "end": 2009.1,
+   "speaker": null,
+   "text": "have you found any just sort of like good practices or things that you found to be useful"
+  },
+  {
+   "start": 2009.1,
+   "end": 2015.82,
+   "speaker": null,
+   "text": "just generally in terms of thinking about like using gpus in the cloud yeah that you would love"
+  },
+  {
+   "start": 2015.82,
+   "end": 2022.56,
+   "speaker": null,
+   "text": "to pass on to listeners so we use this phrase called skate ahead at the puck it's a phrase"
+  },
+  {
+   "start": 2022.56,
+   "end": 2028.3,
+   "speaker": null,
+   "text": "from hockey where don't go to where the puck is go to where it's going so applying that to"
+  },
+  {
+   "start": 2028.3,
+   "end": 2034.36,
+   "speaker": null,
+   "text": "autoscaling. Autoscaling really has two components. You're autoscaling the underlying"
+  },
+  {
+   "start": 2034.36,
+   "end": 2040.36,
+   "speaker": null,
+   "text": "nodes, the hardware that's running the GPUs, like that's running the Kubernetes cluster,"
+  },
+  {
+   "start": 2040.64,
+   "end": 2045.7,
+   "speaker": null,
+   "text": "whatever your deployment target is. And then secondly, you're autoscaling the deployments"
+  },
+  {
+   "start": 2045.7,
+   "end": 2051.36,
+   "speaker": null,
+   "text": "themselves, going from replication of zero to one to many within the confines of whatever"
+  },
+  {
+   "start": 2051.36,
+   "end": 2057.02,
+   "speaker": null,
+   "text": "nodes you have set up. So you're effectively autoscaling two things, Kubernetes pods and"
+  },
+  {
+   "start": 2057.02,
+   "end": 2062.46,
+   "speaker": null,
+   "text": "the nodes themselves. So my recommendation are if people are building things like this in-house,"
+  },
+  {
+   "start": 2062.82,
+   "end": 2066.38,
+   "speaker": null,
+   "text": "what they should absolutely do is use a platform that has an automation API"
+  },
+  {
+   "start": 2066.38,
+   "end": 2073.38,
+   "speaker": null,
+   "text": "for the underlying VMs. Right now, GPU cloud is sort of the wild west. There's a lot of new"
+  },
+  {
+   "start": 2073.38,
+   "end": 2081.12,
+   "speaker": null,
+   "text": "players, traditional hyperscaler clouds like Google Cloud, AWS, Azure. They have the automation,"
+  },
+  {
+   "start": 2081.12,
+   "end": 2086.3,
+   "speaker": null,
+   "text": "but the GPU prices are not as competitive as you could get on some of these newer clouds. So"
+  },
+  {
+   "start": 2086.3,
+   "end": 2094.08,
+   "speaker": null,
+   "text": "my biggest recommendation for people building mature systems would be to like choose a provider"
+  },
+  {
+   "start": 2094.08,
+   "end": 2100.64,
+   "speaker": null,
+   "text": "that you get ideally guaranteed access to gpus which allows you to scale your gpus up ahead of"
+  },
+  {
+   "start": 2100.64,
+   "end": 2104.96,
+   "speaker": null,
+   "text": "the demand of whatever workloads you're running within your cluster and then it doesn't have to"
+  },
+  {
+   "start": 2104.96,
+   "end": 2111.72,
+   "speaker": null,
+   "text": "be homogenous the workloads deployed just as long as you maintain gpu capacity to handle those"
+  },
+  {
+   "start": 2111.72,
+   "end": 2117.72,
+   "speaker": null,
+   "text": "you should be good but because you're auto scaling like the applications within kubernetes"
+  },
+  {
+   "start": 2117.72,
+   "end": 2123.22,
+   "speaker": null,
+   "text": "allows you to have a little more lead time for like super slow scale ups on the gpus this has"
+  },
+  {
+   "start": 2123.22,
+   "end": 2130.82,
+   "speaker": null,
+   "text": "been a super instructive conversation i'm learning a lot i want to extend your analogy one question"
+  },
+  {
+   "start": 2130.82,
+   "end": 2134.8,
+   "speaker": null,
+   "text": "further because you're talking about skating ahead of the puck not skating to the puck but"
+  },
+  {
+   "start": 2134.8,
+   "end": 2140.74,
+   "speaker": null,
+   "text": "where it's going to go you are pioneering this field you are out there on the front you are"
+  },
+  {
+   "start": 2140.74,
+   "end": 2145.62,
+   "speaker": null,
+   "text": "leaning forward and you were supporting other people in other organizations that are trying"
+  },
+  {
+   "start": 2145.62,
+   "end": 2151.38,
+   "speaker": null,
+   "text": "to lean forward as well. So I'm going to ask you, where is the puck going? You know, short-term,"
+  },
+  {
+   "start": 2151.52,
+   "end": 2157.4,
+   "speaker": null,
+   "text": "middle, long-term, how do you see the future? For those who are not in your industry but are"
+  },
+  {
+   "start": 2157.4,
+   "end": 2161.52,
+   "speaker": null,
+   "text": "going to be supported by you, tell us the vision. What's it going to?"
+  },
+  {
+   "start": 2162.2,
+   "end": 2167.14,
+   "speaker": null,
+   "text": "Fine-tunes are going to be huge. I think there's two camps for where AI is going to be going."
+  },
+  {
+   "start": 2167.14,
+   "end": 2172.28,
+   "speaker": null,
+   "text": "There's the one model for rule them all camp, which is there's going to be some mega model"
+  },
+  {
+   "start": 2172.28,
+   "end": 2173.18,
+   "speaker": null,
+   "text": "that does everything."
+  },
+  {
+   "start": 2173.7,
+   "end": 2178.4,
+   "speaker": null,
+   "text": "And then there's the other camp, which is what we're leaning into, which is the best"
+  },
+  {
+   "start": 2178.4,
+   "end": 2183.22,
+   "speaker": null,
+   "text": "model for you as a user is a model that's trained on data from you, specifically you."
+  },
+  {
+   "start": 2183.74,
+   "end": 2188.64,
+   "speaker": null,
+   "text": "And we see customers deploying fine tunes on us, not just for their use case, but for"
+  },
+  {
+   "start": 2188.64,
+   "end": 2189.42,
+   "speaker": null,
+   "text": "their end user."
+  },
+  {
+   "start": 2190.12,
+   "end": 2193.52,
+   "speaker": null,
+   "text": "Imagine you are building a writing assistant app."
+  },
+  {
+   "start": 2193.52,
+   "end": 2199.52,
+   "speaker": null,
+   "text": "how do you fine tune for every single one of your end users and deploy that and make it so that that"
+  },
+  {
+   "start": 2199.52,
+   "end": 2206.56,
+   "speaker": null,
+   "text": "user has a unique model it's essentially a companion almost a clone of them and where the"
+  },
+  {
+   "start": 2206.56,
+   "end": 2210.78,
+   "speaker": null,
+   "text": "puck is going is where we every human on earth just like they have a phone in their pocket they're"
+  },
+  {
+   "start": 2210.78,
+   "end": 2215.58,
+   "speaker": null,
+   "text": "going to have a fleet of models fine-tuned just on them and that's one thing we're excited about"
+  },
+  {
+   "start": 2215.58,
+   "end": 2220.24,
+   "speaker": null,
+   "text": "with serverless is in order to do that viably you got to have serverless can't have it running all"
+  },
+  {
+   "start": 2220.24,
+   "end": 2225.5,
+   "speaker": null,
+   "text": "the time so very excited in this sense if you're not looking into user level fine tunes I think"
+  },
+  {
+   "start": 2225.5,
+   "end": 2230.72,
+   "speaker": null,
+   "text": "it's a very interesting space to be in because it gets you so much further than any application"
+  },
+  {
+   "start": 2230.72,
+   "end": 2235.18,
+   "speaker": null,
+   "text": "level stuff you could do to make the experience better that's awesome yeah I think that's a"
+  },
+  {
+   "start": 2235.18,
+   "end": 2241.68,
+   "speaker": null,
+   "text": "super exciting way to close out the conversation this is a really exciting time to be in this"
+  },
+  {
+   "start": 2241.68,
+   "end": 2247.02,
+   "speaker": null,
+   "text": "space both in terms of what's possible with fine tuning and those sorts of technologies but also"
+  },
+  {
+   "start": 2247.02,
+   "end": 2248.52,
+   "speaker": null,
+   "text": "like new infrastructure coming up,"
+  },
+  {
+   "start": 2248.58,
+   "end": 2250.0,
+   "speaker": null,
+   "text": "like what you're building."
+  },
+  {
+   "start": 2250.32,
+   "end": 2253.28,
+   "speaker": null,
+   "text": "So thanks so much for taking time to chat with us, Eric."
+  },
+  {
+   "start": 2253.34,
+   "end": 2254.22,
+   "speaker": null,
+   "text": "It's been a real pleasure."
+  },
+  {
+   "start": 2255.08,
+   "end": 2255.64,
+   "speaker": null,
+   "text": "This is awesome."
+  },
+  {
+   "start": 2256.0,
+   "end": 2256.64,
+   "speaker": null,
+   "text": "Appreciate it, guys."
+  },
+  {
+   "start": 2265.7,
+   "end": 2268.14,
+   "speaker": null,
+   "text": "Thank you for listening to Practical AI."
+  },
+  {
+   "start": 2268.66,
+   "end": 2271.24,
+   "speaker": null,
+   "text": "Your next step is to subscribe now,"
+  },
+  {
+   "start": 2271.44,
+   "end": 2272.46,
+   "speaker": null,
+   "text": "if you haven't already."
+  },
+  {
+   "start": 2272.92,
+   "end": 2274.7,
+   "speaker": null,
+   "text": "And if you're a longtime listener of the show,"
+  },
+  {
+   "start": 2275.06,
+   "end": 2276.38,
+   "speaker": null,
+   "text": "help us reach more people"
+  },
+  {
+   "start": 2276.38,
+   "end": 2278.94,
+   "speaker": null,
+   "text": "by sharing Practical AI with your friends and colleagues."
+  },
+  {
+   "start": 2279.58,
+   "end": 2281.54,
+   "speaker": null,
+   "text": "Thanks once again to Fastly and Fly"
+  },
+  {
+   "start": 2281.54,
+   "end": 2282.68,
+   "speaker": null,
+   "text": "for partnering with us"
+  },
+  {
+   "start": 2282.68,
+   "end": 2284.32,
+   "speaker": null,
+   "text": "to bring you all Changedog podcasts."
+  },
+  {
+   "start": 2284.92,
+   "end": 2288.7,
+   "speaker": null,
+   "text": "Check out what they're up to at fastly.com and fly.io."
+  },
+  {
+   "start": 2289.1,
+   "end": 2291.5,
+   "speaker": null,
+   "text": "And to our Beat Freakin' Residence Breakmaster Cylinder"
+  },
+  {
+   "start": 2291.5,
+   "end": 2294.42,
+   "speaker": null,
+   "text": "for continuously cranking out the best beats in the biz."
+  },
+  {
+   "start": 2294.7,
+   "end": 2295.62,
+   "speaker": null,
+   "text": "That's all for now."
+  },
+  {
+   "start": 2295.88,
+   "end": 2297.02,
+   "speaker": null,
+   "text": "We'll talk to you again next time."
+  }
+ ]
+}

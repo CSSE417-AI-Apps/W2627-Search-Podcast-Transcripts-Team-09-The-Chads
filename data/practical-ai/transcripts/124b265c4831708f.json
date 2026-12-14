@@ -1,0 +1,2616 @@
+{
+ "filename": "124b265c4831708f",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Large models on CPUs"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Model sizes are crazy these days with billions and billions of parameters. As Mark Kurtz explains in this episode, this makes inference slow and expensive despite the fact that up to 90%+ of the parameters don’t influence the outputs at all. Mark helps us understand all"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "of the practicalities and progress that is being made in model optimization and CPU inference, including the increasing opportunities to run LLMs and other Generative AI models on commodity hardware. Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Featuring: Mark Kurtz – LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Neural Magic SparseML SparseZoo Neural Magic Scales up MLPerf™ Inference v3.0 Performance With Demonstrated"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Power Efficiency; No GPUs Needed Deploy Optimized Hugging Face Models With DeepSparse and SparseZoo SparseGPT: Remove 100 Billion Parameters for Free Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.8,
+   "end": 8.64,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.52,
+   "end": 18.78,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.28,
+   "end": 24.68,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.96,
+   "end": 26.78,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.2,
+   "end": 28.5,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.82,
+   "end": 32.02,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.44,
+   "end": 33.64,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.64,
+   "end": 36.06,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 43.65,
+   "end": 49.73,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I'm a data scientist"
+  },
+  {
+   "start": 49.73,
+   "end": 56.55,
+   "speaker": null,
+   "text": "building a tool called PredictionGuard. And I am not joined today by my co-host Chris,"
+  },
+  {
+   "start": 56.71,
+   "end": 63.71,
+   "speaker": null,
+   "text": "but I am joined by an amazing guest who is an expert in all things model optimization"
+  },
+  {
+   "start": 63.71,
+   "end": 70.01,
+   "speaker": null,
+   "text": "and efficiency and running on CPUs, which is super exciting. I've got Mark Kurtz,"
+  },
+  {
+   "start": 70.01,
+   "end": 72.89,
+   "speaker": null,
+   "text": "who's director of machine learning at NeuralMagic."
+  },
+  {
+   "start": 72.89,
+   "end": 74.41,
+   "speaker": null,
+   "text": "Welcome, Mark."
+  },
+  {
+   "start": 74.41,
+   "end": 76.61,
+   "speaker": null,
+   "text": "Thank you, Daniel. Thanks for having me on."
+  },
+  {
+   "start": 76.61,
+   "end": 77.81,
+   "speaker": null,
+   "text": "Yeah, yeah, of course."
+  },
+  {
+   "start": 77.81,
+   "end": 87.25,
+   "speaker": null,
+   "text": "So let's maybe just start out with a kind of like state of model optimization right now."
+  },
+  {
+   "start": 87.25,
+   "end": 93.21,
+   "speaker": null,
+   "text": "So first off, could you kind of describe like when you're talking about model optimization"
+  },
+  {
+   "start": 93.21,
+   "end": 97.69,
+   "speaker": null,
+   "text": "or that set of tooling, what do you mean by that?"
+  },
+  {
+   "start": 97.69,
+   "end": 103.95,
+   "speaker": null,
+   "text": "And like, how does that fit within maybe the things that a data scientist or an AI person"
+  },
+  {
+   "start": 103.95,
+   "end": 104.81,
+   "speaker": null,
+   "text": "would want to do?"
+  },
+  {
+   "start": 105.53,
+   "end": 110.51,
+   "speaker": null,
+   "text": "So whenever we're looking at model optimization, we usually focus on a few different techniques,"
+  },
+  {
+   "start": 110.51,
+   "end": 115.67,
+   "speaker": null,
+   "text": "but the ultimate goal is to make the overall model smaller and faster, right?"
+  },
+  {
+   "start": 115.71,
+   "end": 120.69,
+   "speaker": null,
+   "text": "Neural networks known to be very large models, especially compared to more traditional machine"
+  },
+  {
+   "start": 120.69,
+   "end": 120.99,
+   "speaker": null,
+   "text": "learning."
+  },
+  {
+   "start": 121.13,
+   "end": 127.43,
+   "speaker": null,
+   "text": "And it turns out the size of those models is the important part in terms of exploring"
+  },
+  {
+   "start": 127.43,
+   "end": 132.79,
+   "speaker": null,
+   "text": "a large dimensionality of a space but actually doesn't use all those pathways at inference time"
+  },
+  {
+   "start": 132.79,
+   "end": 138.47,
+   "speaker": null,
+   "text": "so what we specialize in is specifically pruning where we're going to remove connections within"
+  },
+  {
+   "start": 138.47,
+   "end": 143.75,
+   "speaker": null,
+   "text": "that network quantization where we're going to reduce the precision of those connections"
+  },
+  {
+   "start": 143.75,
+   "end": 149.59,
+   "speaker": null,
+   "text": "in the network so going from you know the typical fp32 down to nt8 and then additionally distillation"
+  },
+  {
+   "start": 149.59,
+   "end": 156.71,
+   "speaker": null,
+   "text": "where we're taking larger models and trying to teach a smaller model to mimic the capability"
+  },
+  {
+   "start": 156.71,
+   "end": 161.83,
+   "speaker": null,
+   "text": "and the functionality of that larger model so it's kind of you know overall a high level and"
+  },
+  {
+   "start": 161.83,
+   "end": 166.31,
+   "speaker": null,
+   "text": "yeah it's uh it's a very exciting space right now it's kind of exponential in terms of the number"
+  },
+  {
+   "start": 166.31,
+   "end": 171.35,
+   "speaker": null,
+   "text": "of research papers that are constantly coming out on a topic everybody's very excited about"
+  },
+  {
+   "start": 171.35,
+   "end": 178.63,
+   "speaker": null,
+   "text": "sparsity specifically mainly because you can turn these large models and get rid of up to 95 even"
+  },
+  {
+   "start": 178.63,
+   "end": 185.27,
+   "speaker": null,
+   "text": "97 of the weights are actually useless in these obviously you can use that for a lot of efficiencies"
+  },
+  {
+   "start": 185.27,
+   "end": 189.83,
+   "speaker": null,
+   "text": "around performance and energy and that's specifically where we've been focusing in"
+  },
+  {
+   "start": 189.83,
+   "end": 195.83,
+   "speaker": null,
+   "text": "at neural magic and what i've been focusing in on my work awesome yeah that's uh i definitely have"
+  },
+  {
+   "start": 195.83,
+   "end": 201.61,
+   "speaker": null,
+   "text": "felt this problem so i'm sort of asking this question maybe for others out there that that"
+  },
+  {
+   "start": 201.61,
+   "end": 208.75,
+   "speaker": null,
+   "text": "maybe haven't felt this problem as much why is it important to like make models smaller or make"
+  },
+  {
+   "start": 208.75,
+   "end": 216.57,
+   "speaker": null,
+   "text": "them more efficient? How does that fit within what enterprises or even users running smaller"
+  },
+  {
+   "start": 216.57,
+   "end": 221.91,
+   "speaker": null,
+   "text": "applications? Why is that important for people, I guess is the question. Generally, there's going"
+  },
+  {
+   "start": 221.91,
+   "end": 227.79,
+   "speaker": null,
+   "text": "to be two cases that we're looking at in terms of deployment. One would be an embedded space"
+  },
+  {
+   "start": 227.79,
+   "end": 232.59,
+   "speaker": null,
+   "text": "where we're running on the edge and trying to work there. So generally, you want real-time latency"
+  },
+  {
+   "start": 232.59,
+   "end": 237.71,
+   "speaker": null,
+   "text": "and optimizing the accuracy as best as possible. So if you're using an object detection model,"
+  },
+  {
+   "start": 237.71,
+   "end": 241.93,
+   "speaker": null,
+   "text": "you want to make sure that you know for example you're on a security camera trying to draw object"
+  },
+  {
+   "start": 241.93,
+   "end": 246.77,
+   "speaker": null,
+   "text": "detection and make sure that you know when a person walks in a frame and whether or not that's"
+  },
+  {
+   "start": 246.77,
+   "end": 252.55,
+   "speaker": null,
+   "text": "alarming or not versus a dog or something like that so in general on that edge application what"
+  },
+  {
+   "start": 252.55,
+   "end": 259.43,
+   "speaker": null,
+   "text": "you can do is use a larger model remove a lot of the pieces from that larger model so you can keep"
+  },
+  {
+   "start": 259.43,
+   "end": 264.39,
+   "speaker": null,
+   "text": "the accuracy of the larger model but take up the space of the smaller model so significant improvement"
+  },
+  {
+   "start": 264.39,
+   "end": 271.75,
+   "speaker": null,
+   "text": "in terms of accuracy on that edge device while still maintaining the constraints that were set"
+  },
+  {
+   "start": 271.75,
+   "end": 277.15,
+   "speaker": null,
+   "text": "for you in terms of memory and latency that you need to request back with. And then the second"
+  },
+  {
+   "start": 277.15,
+   "end": 283.83,
+   "speaker": null,
+   "text": "one would be on the server side. And that's generally where we're looking at more throughput-based"
+  },
+  {
+   "start": 283.83,
+   "end": 289.91,
+   "speaker": null,
+   "text": "applications and potentially also latency if they're shipping the data up to some server to"
+  },
+  {
+   "start": 289.91,
+   "end": 297.15,
+   "speaker": null,
+   "text": "be processed either on nlp or computer vision but overall there what we're looking at is"
+  },
+  {
+   "start": 297.15,
+   "end": 303.77,
+   "speaker": null,
+   "text": "especially whenever people get into larger deployments on ml and neural networks the"
+  },
+  {
+   "start": 303.77,
+   "end": 310.91,
+   "speaker": null,
+   "text": "cost significantly shifts not from training but to deployment you're for a lot of larger enterprises"
+  },
+  {
+   "start": 310.91,
+   "end": 318.35,
+   "speaker": null,
+   "text": "that are actively deploying 80 90 of their costs is purely in deployment on these machines so what"
+  },
+  {
+   "start": 318.35,
+   "end": 324.75,
+   "speaker": null,
+   "text": "you can do is take the exact same model that you have reduce again the amount of a compute that"
+  },
+  {
+   "start": 324.75,
+   "end": 329.33,
+   "speaker": null,
+   "text": "you need to run it so that one it'll run faster but two ultimately what that means is that it's"
+  },
+  {
+   "start": 329.33,
+   "end": 334.81,
+   "speaker": null,
+   "text": "going to run significantly cheaper right and we have cost savings on the order of you know 10x"
+  },
+  {
+   "start": 334.81,
+   "end": 340.01,
+   "speaker": null,
+   "text": "20x even larger if you're really trying to specialize and optimize there can be a significant"
+  },
+  {
+   "start": 340.01,
+   "end": 345.13,
+   "speaker": null,
+   "text": "reduction once you're at that scale i would say definitely if you know you don't have anything"
+  },
+  {
+   "start": 345.13,
+   "end": 349.95,
+   "speaker": null,
+   "text": "deployed yet don't worry about optimizing the model worry about getting a use case that works"
+  },
+  {
+   "start": 349.95,
+   "end": 354.95,
+   "speaker": null,
+   "text": "and something that you can prove out as soon as you go into deployment model optimization is a"
+  },
+  {
+   "start": 354.95,
+   "end": 359.67,
+   "speaker": null,
+   "text": "great thing to start because it's essentially just free performance that's left on the table"
+  },
+  {
+   "start": 359.67,
+   "end": 366.09,
+   "speaker": null,
+   "text": "that can significantly affect your bottom line we've mostly been talking about kind of like"
+  },
+  {
+   "start": 366.09,
+   "end": 372.37,
+   "speaker": null,
+   "text": "model size and optimizations and i do want to get sort of down and get into the nerdy stuff around"
+  },
+  {
+   "start": 372.37,
+   "end": 378.93,
+   "speaker": null,
+   "text": "how some of this works. But before we do that, I'm also curious about this element of deployment"
+  },
+  {
+   "start": 378.93,
+   "end": 387.91,
+   "speaker": null,
+   "text": "on GPUs versus CPUs. It seems like some of what's indicated, at least in the tooling that you're"
+  },
+  {
+   "start": 387.91,
+   "end": 395.79,
+   "speaker": null,
+   "text": "building, is the potential to take a large model, which might require a GPU at inference time,"
+  },
+  {
+   "start": 395.79,
+   "end": 402.55,
+   "speaker": null,
+   "text": "and potentially run that on cheaper commodity hardware that only has a CPU, maybe doesn't have"
+  },
+  {
+   "start": 402.55,
+   "end": 411.39,
+   "speaker": null,
+   "text": "a GPU. What is the state of that now? And how far can you push that? Or maybe also how could"
+  },
+  {
+   "start": 411.39,
+   "end": 417.37,
+   "speaker": null,
+   "text": "people best think about that in terms of when and when that might not be possible, I guess?"
+  },
+  {
+   "start": 417.55,
+   "end": 425.31,
+   "speaker": null,
+   "text": "As you said, we specialize almost entirely on CPU performance. And in that, actually our latest"
+  },
+  {
+   "start": 425.31,
+   "end": 433.89,
+   "speaker": null,
+   "text": "uh ml inference results on mlperf has uh have come out so in that we show that we're running faster"
+  },
+  {
+   "start": 433.89,
+   "end": 440.89,
+   "speaker": null,
+   "text": "than t4s and a40s and things like that on this commodity cpus so server-based cpus stuff that"
+  },
+  {
+   "start": 440.89,
+   "end": 446.61,
+   "speaker": null,
+   "text": "you have in your laptop desktop things like that and it's very surprising that you know these what's"
+  },
+  {
+   "start": 446.61,
+   "end": 453.79,
+   "speaker": null,
+   "text": "thought of as these little cpus can outperform the gpu and we see this generally across every"
+  },
+  {
+   "start": 453.79,
+   "end": 458.93,
+   "speaker": null,
+   "text": "domain that we've tackled and that's been across image classification object detection excuse me"
+  },
+  {
+   "start": 458.93,
+   "end": 465.39,
+   "speaker": null,
+   "text": "segmentation and now we're working in the nlp and nlg space and actively coming out with that but"
+  },
+  {
+   "start": 465.39,
+   "end": 471.53,
+   "speaker": null,
+   "text": "overall we're seeing the same use case where these models are over parameterized we can take"
+  },
+  {
+   "start": 471.53,
+   "end": 475.87,
+   "speaker": null,
+   "text": "away a lot of that compute and what that means is that you can actually get the cpu and the gpu"
+  },
+  {
+   "start": 475.87,
+   "end": 481.75,
+   "speaker": null,
+   "text": "about equivalent in terms of compute throughput because with the sparsity and the dynamic setup"
+  },
+  {
+   "start": 481.75,
+   "end": 488.21,
+   "speaker": null,
+   "text": "of cpus we can run and skip all those zero multiplications right so significant reduction"
+  },
+  {
+   "start": 488.21,
+   "end": 493.45,
+   "speaker": null,
+   "text": "compute they're about even but then the cpu has a unique cache hierarchy which means that we can"
+  },
+  {
+   "start": 493.45,
+   "end": 499.81,
+   "speaker": null,
+   "text": "reuse that cache more often than what you can get on a gpu l1 and l2 being extremely quick faster"
+  },
+  {
+   "start": 499.81,
+   "end": 505.41,
+   "speaker": null,
+   "text": "than gpu's main memory and l3 being about equivalent so overall what we do on our performance"
+  },
+  {
+   "start": 505.41,
+   "end": 511.15,
+   "speaker": null,
+   "text": "optimization is skip all the compute to get even and then use that cache hierarchy as efficiently"
+  },
+  {
+   "start": 511.15,
+   "end": 516.15,
+   "speaker": null,
+   "text": "as possible on the CPUs so we can get faster memory access than even you can get on a GPU."
+  },
+  {
+   "start": 516.69,
+   "end": 519.83,
+   "speaker": null,
+   "text": "And we pay a little bit more by doing a little bit more compute by doing that."
+  },
+  {
+   "start": 519.83,
+   "end": 524.03,
+   "speaker": null,
+   "text": "But overall, it works out that you can actually beat the GPUs and that setup with just pure"
+  },
+  {
+   "start": 524.03,
+   "end": 524.47,
+   "speaker": null,
+   "text": "software."
+  },
+  {
+   "start": 525.33,
+   "end": 530.73,
+   "speaker": null,
+   "text": "I anticipate this is maybe a question that you get sometimes, but it's like you hear so"
+  },
+  {
+   "start": 530.73,
+   "end": 536.47,
+   "speaker": null,
+   "text": "much about the necessity of GPUs for running these large models."
+  },
+  {
+   "start": 536.47,
+   "end": 544.65,
+   "speaker": null,
+   "text": "do you find generally practitioners are just unaware of this like possibility of running"
+  },
+  {
+   "start": 544.65,
+   "end": 551.39,
+   "speaker": null,
+   "text": "these large models on on cpus and like how has that been for you and those that you work with"
+  },
+  {
+   "start": 551.39,
+   "end": 556.13,
+   "speaker": null,
+   "text": "that are actually doing this amazing work and have these awesome tools like how has that been"
+  },
+  {
+   "start": 556.13,
+   "end": 563.03,
+   "speaker": null,
+   "text": "in terms of overcoming that barrier of perception that people have it was a barrier that we had"
+  },
+  {
+   "start": 563.03,
+   "end": 569.25,
+   "speaker": null,
+   "text": "especially early on a couple years back where it took a lot of convincing to even get in the door"
+  },
+  {
+   "start": 569.25,
+   "end": 574.25,
+   "speaker": null,
+   "text": "to talk to anyone because they just didn't believe what we were saying now it's gotten to be quite a"
+  },
+  {
+   "start": 574.25,
+   "end": 579.29,
+   "speaker": null,
+   "text": "bit better especially with the newer software that's been pushed out of the newer chipsets on"
+  },
+  {
+   "start": 579.29,
+   "end": 585.01,
+   "speaker": null,
+   "text": "cpus they're getting a little bit more even in terms of gpus so it's you know within a stone's"
+  },
+  {
+   "start": 585.01,
+   "end": 592.25,
+   "speaker": null,
+   "text": "throw to try and match gpus so people are a little bit more accepting of it but yeah whenever we show"
+  },
+  {
+   "start": 592.25,
+   "end": 598.61,
+   "speaker": null,
+   "text": "them the numbers that generally the first reaction is well let me try that on my hardware because"
+  },
+  {
+   "start": 598.61,
+   "end": 602.53,
+   "speaker": null,
+   "text": "you guys got to be doing something weird let me let me try to do that let me replicate that"
+  },
+  {
+   "start": 602.53,
+   "end": 607.91,
+   "speaker": null,
+   "text": "and as soon as I do then the next question is okay well how do I do this to my model and that's"
+  },
+  {
+   "start": 607.91,
+   "end": 614.07,
+   "speaker": null,
+   "text": "usually where the tricky part comes in is model optimization hasn't always been the easiest thing"
+  },
+  {
+   "start": 614.07,
+   "end": 619.01,
+   "speaker": null,
+   "text": "to do I can take a lot of research to enable new architectures and things like that but that's"
+  },
+  {
+   "start": 619.01,
+   "end": 621.29,
+   "speaker": null,
+   "text": "what we've been also specializing on at Neural Magic"
+  },
+  {
+   "start": 621.29,
+   "end": 623.35,
+   "speaker": null,
+   "text": "is making all the research that we're doing,"
+  },
+  {
+   "start": 623.73,
+   "end": 625.81,
+   "speaker": null,
+   "text": "being able to put that into open source"
+  },
+  {
+   "start": 625.81,
+   "end": 628.71,
+   "speaker": null,
+   "text": "and also building out a SaaS platform on top of it"
+  },
+  {
+   "start": 628.71,
+   "end": 631.63,
+   "speaker": null,
+   "text": "so everyone can easily play with hyperparameters"
+  },
+  {
+   "start": 631.63,
+   "end": 634.07,
+   "speaker": null,
+   "text": "and get something that is consumable."
+  },
+  {
+   "start": 634.47,
+   "end": 636.65,
+   "speaker": null,
+   "text": "But I would say that's probably been the biggest gap"
+  },
+  {
+   "start": 636.65,
+   "end": 640.09,
+   "speaker": null,
+   "text": "in terms of trying to get people off of GPUs on the CPUs"
+  },
+  {
+   "start": 640.09,
+   "end": 643.45,
+   "speaker": null,
+   "text": "is the model optimization that needs to take place first"
+  },
+  {
+   "start": 643.45,
+   "end": 645.91,
+   "speaker": null,
+   "text": "to be able to run faster than the GPUs."
+  },
+  {
+   "start": 646.45,
+   "end": 647.93,
+   "speaker": null,
+   "text": "You talked a little bit about sparsity,"
+  },
+  {
+   "start": 647.93,
+   "end": 650.87,
+   "speaker": null,
+   "text": "which I want to dive into over time."
+  },
+  {
+   "start": 650.97,
+   "end": 653.27,
+   "speaker": null,
+   "text": "And I want to get to those tools and open source stuff."
+  },
+  {
+   "start": 653.39,
+   "end": 656.07,
+   "speaker": null,
+   "text": "You mentioned like these large models"
+  },
+  {
+   "start": 656.07,
+   "end": 658.87,
+   "speaker": null,
+   "text": "and people are probably used to hearing these numbers,"
+  },
+  {
+   "start": 659.39,
+   "end": 662.93,
+   "speaker": null,
+   "text": "you know, 3 billion, 7 billion, 13 billion,"
+  },
+  {
+   "start": 663.09,
+   "end": 664.67,
+   "speaker": null,
+   "text": "like however, and up from there,"
+  },
+  {
+   "start": 664.69,
+   "end": 667.65,
+   "speaker": null,
+   "text": "like these models have in terms of numbers of parameters."
+  },
+  {
+   "start": 667.81,
+   "end": 669.63,
+   "speaker": null,
+   "text": "Could you describe a little bit what you mean"
+  },
+  {
+   "start": 669.63,
+   "end": 673.53,
+   "speaker": null,
+   "text": "when you say 90 to 95% of these connections"
+  },
+  {
+   "start": 673.53,
+   "end": 675.85,
+   "speaker": null,
+   "text": "or, you know, maybe less than that,"
+  },
+  {
+   "start": 675.85,
+   "end": 684.03,
+   "speaker": null,
+   "text": "but a high percentage in some models have no impact on the actual forward pass or inference"
+  },
+  {
+   "start": 684.03,
+   "end": 688.17,
+   "speaker": null,
+   "text": "in the model. Could you describe a little bit more by what you mean by that? Yeah, definitely."
+  },
+  {
+   "start": 688.35,
+   "end": 693.63,
+   "speaker": null,
+   "text": "And I'll take two steps to doing that. One is just covering kind of the 90-95% class, at least"
+  },
+  {
+   "start": 693.63,
+   "end": 698.89,
+   "speaker": null,
+   "text": "where we've been able to get to on those. And the second is looking specifically at large language"
+  },
+  {
+   "start": 698.89,
+   "end": 703.19,
+   "speaker": null,
+   "text": "models. So for the first one, whenever we're looking at getting rid of 95% of the weights,"
+  },
+  {
+   "start": 703.19,
+   "end": 705.05,
+   "speaker": null,
+   "text": "Let's take ResNet50 as an example."
+  },
+  {
+   "start": 705.51,
+   "end": 706.97,
+   "speaker": null,
+   "text": "This is our toy benchmark model."
+  },
+  {
+   "start": 707.09,
+   "end": 710.49,
+   "speaker": null,
+   "text": "This is essentially what we prove out all of our technology on"
+  },
+  {
+   "start": 710.49,
+   "end": 714.27,
+   "speaker": null,
+   "text": "because it's a common feature in MLPerf and for most performance tests."
+  },
+  {
+   "start": 714.81,
+   "end": 718.81,
+   "speaker": null,
+   "text": "So what we can do coming in is looking at those convolutional layers."
+  },
+  {
+   "start": 719.25,
+   "end": 723.11,
+   "speaker": null,
+   "text": "It has, I forget how many million parameters within it,"
+  },
+  {
+   "start": 723.13,
+   "end": 726.95,
+   "speaker": null,
+   "text": "but it's definitely not the 3 billion, 7 billion or up on top of that."
+  },
+  {
+   "start": 726.95,
+   "end": 729.49,
+   "speaker": null,
+   "text": "But within that, we can actually zero out."
+  },
+  {
+   "start": 729.61,
+   "end": 732.07,
+   "speaker": null,
+   "text": "So what we're doing is imagine taking all those parameters,"
+  },
+  {
+   "start": 732.07,
+   "end": 737.91,
+   "speaker": null,
+   "text": "dumping them into a giant array and we're just going to zero out the ones that are not"
+  },
+  {
+   "start": 737.91,
+   "end": 743.45,
+   "speaker": null,
+   "text": "important and figuring out the ones that are not important as part of the research the easiest"
+  },
+  {
+   "start": 743.45,
+   "end": 748.87,
+   "speaker": null,
+   "text": "assumption is just saying that the weights that are the largest are the ones that you want to keep"
+  },
+  {
+   "start": 748.87,
+   "end": 752.81,
+   "speaker": null,
+   "text": "so the ones that are furthest from zero the ones that you want to keep generally you can think of"
+  },
+  {
+   "start": 752.81,
+   "end": 757.65,
+   "speaker": null,
+   "text": "this in two ways one is that as the model is training and being regularized the weights that"
+  },
+  {
+   "start": 757.65,
+   "end": 762.23,
+   "speaker": null,
+   "text": "don't matter are going to move towards zero and then the other thing is during that forwards pass"
+  },
+  {
+   "start": 762.23,
+   "end": 767.81,
+   "speaker": null,
+   "text": "the weights that are higher magnitude have more an effect on the output right and everything else is"
+  },
+  {
+   "start": 767.81,
+   "end": 773.05,
+   "speaker": null,
+   "text": "going to be noise in between so we're able to essentially get rid of just our what whenever"
+  },
+  {
+   "start": 773.05,
+   "end": 778.17,
+   "speaker": null,
+   "text": "i say get rid of i mean setting those parameters to zero within 95 percent of them so you're left"
+  },
+  {
+   "start": 778.17,
+   "end": 782.45,
+   "speaker": null,
+   "text": "with five percent of your weights that are non-zero that's actually all that you need to"
+  },
+  {
+   "start": 782.45,
+   "end": 790.33,
+   "speaker": null,
+   "text": "preserve the accuracy on ImageNet for ResNet 50, for example. And some quick kind of intuition in"
+  },
+  {
+   "start": 790.33,
+   "end": 794.75,
+   "speaker": null,
+   "text": "terms of how I've been able to think about this and why it works and things like that. You can see"
+  },
+  {
+   "start": 794.75,
+   "end": 801.93,
+   "speaker": null,
+   "text": "as we increase the size of our dimensionality in our optimization space, what we're doing is,"
+  },
+  {
+   "start": 801.99,
+   "end": 806.39,
+   "speaker": null,
+   "text": "and there's a few research papers out on it, that we're able to connect more of the local mens,"
+  },
+  {
+   "start": 806.79,
+   "end": 812.19,
+   "speaker": null,
+   "text": "right? So the optimization process will slowly converge further and further down because more"
+  },
+  {
+   "start": 812.19,
+   "end": 816.91,
+   "speaker": null,
+   "text": "the local MENs are connected. Generally though, there's only a few of those pathways that you"
+  },
+  {
+   "start": 816.91,
+   "end": 821.27,
+   "speaker": null,
+   "text": "actually need to connect those local MENs. So all that we're doing is we're following down that most"
+  },
+  {
+   "start": 821.27,
+   "end": 826.19,
+   "speaker": null,
+   "text": "optimized pathway and removing everything else around us in terms of that dimensionality. So"
+  },
+  {
+   "start": 826.19,
+   "end": 830.51,
+   "speaker": null,
+   "text": "it's kind of one of those things that as you're training, it's slowly selecting the weights that"
+  },
+  {
+   "start": 830.51,
+   "end": 835.29,
+   "speaker": null,
+   "text": "matter that gets you down to that local MEN. And there's very few. So the important part was that"
+  },
+  {
+   "start": 835.29,
+   "end": 839.73,
+   "speaker": null,
+   "text": "large dimensionality of the optimization space, but not every direction mattered, right? So then"
+  },
+  {
+   "start": 839.73,
+   "end": 846.11,
+   "speaker": null,
+   "text": "we can get rid of it. And then diving in on the LLM side and large language models, we actually"
+  },
+  {
+   "start": 846.11,
+   "end": 852.91,
+   "speaker": null,
+   "text": "have a recent paper that came out from one of our principal research scientists, Dan Alistar,"
+  },
+  {
+   "start": 853.41,
+   "end": 859.85,
+   "speaker": null,
+   "text": "called Sparse GPT. And that's where we're looking at taking OPT and Bloom models all the way up to"
+  },
+  {
+   "start": 859.85,
+   "end": 866.31,
+   "speaker": null,
+   "text": "175 billion parameters and be able to optimize those and remove as many weights as possible,"
+  },
+  {
+   "start": 866.31,
+   "end": 871.67,
+   "speaker": null,
+   "text": "all in this case in one shot so just using the model without any retraining we're able to get"
+  },
+  {
+   "start": 871.67,
+   "end": 877.89,
+   "speaker": null,
+   "text": "rid of around 60 of the weights without doing anything and there's a new paper out of cerebris"
+  },
+  {
+   "start": 877.89,
+   "end": 884.37,
+   "speaker": null,
+   "text": "actually that was looking at the llm story and they're able now to get to 80 sparsity on these"
+  },
+  {
+   "start": 884.37,
+   "end": 889.11,
+   "speaker": null,
+   "text": "llms with retraining so that's kind of the research direction that we're headed down now"
+  },
+  {
+   "start": 889.11,
+   "end": 894.73,
+   "speaker": null,
+   "text": "is proving out how optimized we can make these models because there's also a lot of interesting"
+  },
+  {
+   "start": 894.73,
+   "end": 900.01,
+   "speaker": null,
+   "text": "stuff that happens with the large language models specifically because it's generating one token at"
+  },
+  {
+   "start": 900.01,
+   "end": 905.77,
+   "speaker": null,
+   "text": "a time very latency bound and that means that it's a lot of memory access to load those weights"
+  },
+  {
+   "start": 905.77,
+   "end": 911.29,
+   "speaker": null,
+   "text": "so if you can quantize those and then get rid of half of them you're already at you know anywhere"
+  },
+  {
+   "start": 911.29,
+   "end": 916.89,
+   "speaker": null,
+   "text": "from a 4 to 6x speed up just on your inference times and that's generally where we're uh where"
+  },
+  {
+   "start": 916.89,
+   "end": 921.59,
+   "speaker": null,
+   "text": "we're focused and looking at currently to try and get those lms to run faster the other thing to call"
+  },
+  {
+   "start": 921.59,
+   "end": 927.79,
+   "speaker": null,
+   "text": "out for those two is you know 7 billion parameters and 175 billion parameters those don't fit in a"
+  },
+  {
+   "start": 927.79,
+   "end": 934.77,
+   "speaker": null,
+   "text": "single gpu so now you have you know clusters of gpus to serve one model and a lot of that compute"
+  },
+  {
+   "start": 934.77,
+   "end": 940.49,
+   "speaker": null,
+   "text": "is just completely wasted because all that it's going to is trying to maximize the memory on the"
+  },
+  {
+   "start": 940.49,
+   "end": 946.47,
+   "speaker": null,
+   "text": "gpus for cpus you can throw a few terabytes on there and it works out fine so that's the other"
+  },
+  {
+   "start": 946.47,
+   "end": 963.18,
+   "speaker": null,
+   "text": "thing to call out with the LLMs in terms of GPU versus CPU. This is really interesting, Mark. I"
+  },
+  {
+   "start": 963.18,
+   "end": 967.94,
+   "speaker": null,
+   "text": "want to follow up on what you were just talking about, which I think is a really, it's sort of"
+  },
+  {
+   "start": 967.94,
+   "end": 973.44,
+   "speaker": null,
+   "text": "a subtle point, but it's really interesting in that I think if I understood you right in what"
+  },
+  {
+   "start": 973.44,
+   "end": 979.22,
+   "speaker": null,
+   "text": "you're saying, like, let's say that I have one of these large models, 175 billion parameters or"
+  },
+  {
+   "start": 979.22,
+   "end": 984.94,
+   "speaker": null,
+   "text": "whatever, and even for inference, I have the necessity to have multiple GPUs just to load that"
+  },
+  {
+   "start": 984.94,
+   "end": 995.02,
+   "speaker": null,
+   "text": "model into the memory of the of the cards whereas on a cpu you can have terabytes of memory what"
+  },
+  {
+   "start": 995.02,
+   "end": 1000.3,
+   "speaker": null,
+   "text": "i'm assuming is like you could load that in as long as you're able to execute it quickly which"
+  },
+  {
+   "start": 1000.3,
+   "end": 1006.6,
+   "speaker": null,
+   "text": "i guess is the other piece so am i right you sort of have to have both like the ability to load it"
+  },
+  {
+   "start": 1006.6,
+   "end": 1013.78,
+   "speaker": null,
+   "text": "into memory and you have a bit more space in that on the cpu side but then you also have to be able"
+  },
+  {
+   "start": 1013.78,
+   "end": 1021.38,
+   "speaker": null,
+   "text": "to execute it very quickly which I guess is like why you would think about both space and sparsity"
+  },
+  {
+   "start": 1021.38,
+   "end": 1027.08,
+   "speaker": null,
+   "text": "is that an accurate way to put it as you said you know you have a total spacing you take up and then"
+  },
+  {
+   "start": 1027.08,
+   "end": 1031.08,
+   "speaker": null,
+   "text": "a minimum latency that you want to respond to the user out right and that's going to set the"
+  },
+  {
+   "start": 1031.08,
+   "end": 1037.44,
+   "speaker": null,
+   "text": "constraints for your hardware and for cpus currently at least for the smaller models you can get to a"
+  },
+  {
+   "start": 1037.44,
+   "end": 1043.44,
+   "speaker": null,
+   "text": "usable speed on those if you've seen like llama.cpp they're doing n4 and things like that on smaller"
+  },
+  {
+   "start": 1043.44,
+   "end": 1047.64,
+   "speaker": null,
+   "text": "models and they're usable, but they're less accurate. So we're trying to do and what we're"
+  },
+  {
+   "start": 1047.64,
+   "end": 1053.16,
+   "speaker": null,
+   "text": "actually working on right now is making sure we can get that GPU class speed while maintaining the"
+  },
+  {
+   "start": 1053.16,
+   "end": 1059.54,
+   "speaker": null,
+   "text": "large memory advantage of CPUs. So you can deploy this 175 billion parameter model on something"
+  },
+  {
+   "start": 1059.54,
+   "end": 1063.74,
+   "speaker": null,
+   "text": "local and you don't have to worry about data privacy, anything like that. It's just there"
+  },
+  {
+   "start": 1063.74,
+   "end": 1069.62,
+   "speaker": null,
+   "text": "working and available and highly accurate for you. I definitely heard people that I've talked to"
+  },
+  {
+   "start": 1069.62,
+   "end": 1075.92,
+   "speaker": null,
+   "text": "who have like tried various optimization techniques and have maybe been dissatisfied"
+  },
+  {
+   "start": 1075.92,
+   "end": 1081.4,
+   "speaker": null,
+   "text": "with the performance hit that they're getting, not in terms of compute, but in terms of like"
+  },
+  {
+   "start": 1081.4,
+   "end": 1088.82,
+   "speaker": null,
+   "text": "actual model performance or accuracy or whatever. Does that performance hit often come about because"
+  },
+  {
+   "start": 1088.82,
+   "end": 1096.0,
+   "speaker": null,
+   "text": "of the quantization that's maybe part of the optimization techniques or are there multiple"
+  },
+  {
+   "start": 1096.0,
+   "end": 1102.1,
+   "speaker": null,
+   "text": "sources of that like performance hit how should people think about that i think the biggest thing"
+  },
+  {
+   "start": 1102.1,
+   "end": 1109.52,
+   "speaker": null,
+   "text": "there is honestly just the amount of choices that people have to apply and not knowing when to apply"
+  },
+  {
+   "start": 1109.52,
+   "end": 1115.48,
+   "speaker": null,
+   "text": "them because generally for quantization for example you can apply quantization to pretty"
+  },
+  {
+   "start": 1115.48,
+   "end": 1121.84,
+   "speaker": null,
+   "text": "much anything at end to eight for both activations and weights and have it recover but there are"
+  },
+  {
+   "start": 1121.84,
+   "end": 1126.74,
+   "speaker": null,
+   "text": "definitely cases where for example we've been quantizing efficient that's quite a bit on our"
+  },
+  {
+   "start": 1126.74,
+   "end": 1132.44,
+   "speaker": null,
+   "text": "image classification side there's one or two layers in some of these that are extremely sensitive for"
+  },
+  {
+   "start": 1132.44,
+   "end": 1137.3,
+   "speaker": null,
+   "text": "whatever reason to quantization that you can't quantize those so removing those then you get 100"
+  },
+  {
+   "start": 1137.3,
+   "end": 1142.94,
+   "speaker": null,
+   "text": "recovery right so it's a lot of these kind of little things that researchers know intuitively"
+  },
+  {
+   "start": 1142.94,
+   "end": 1148.58,
+   "speaker": null,
+   "text": "in terms of having used this constantly what will work what won't but that's not really coded into"
+  },
+  {
+   "start": 1148.58,
+   "end": 1152.98,
+   "speaker": null,
+   "text": "software anywhere right to make it easy for people to use so generally they'll go through"
+  },
+  {
+   "start": 1152.98,
+   "end": 1158.72,
+   "speaker": null,
+   "text": "try and quantize and there's no feedback loop there's no methodology it's just hey i was able"
+  },
+  {
+   "start": 1158.72,
+   "end": 1165.22,
+   "speaker": null,
+   "text": "to apply it in one shot but it lost five percent accuracy talking on quantization but if you do"
+  },
+  {
+   "start": 1165.22,
+   "end": 1169.66,
+   "speaker": null,
+   "text": "you know a quantization or a training scheme generally you'll recover all of that back and"
+  },
+  {
+   "start": 1169.66,
+   "end": 1174.42,
+   "speaker": null,
+   "text": "it generally works completely for that same thing on pruning pruning you'll definitely see more of a"
+  },
+  {
+   "start": 1174.42,
+   "end": 1180.48,
+   "speaker": null,
+   "text": "drop and it's much more of a requirement to do training aware on the pruning side at least to get"
+  },
+  {
+   "start": 1180.48,
+   "end": 1185.94,
+   "speaker": null,
+   "text": "to really high sparsities but you definitely will see this kind of the choices that are made in the"
+  },
+  {
+   "start": 1185.94,
+   "end": 1190.36,
+   "speaker": null,
+   "text": "hyper parameters that are chosen those can significantly affect the recovery and the"
+  },
+  {
+   "start": 1190.36,
+   "end": 1195.32,
+   "speaker": null,
+   "text": "quality so generally i'd say you know if they were seeing drops in performance it's primarily"
+  },
+  {
+   "start": 1195.32,
+   "end": 1200.78,
+   "speaker": null,
+   "text": "because of those choices and those issues and just the wide breadth that's available right now and"
+  },
+  {
+   "start": 1200.78,
+   "end": 1205.18,
+   "speaker": null,
+   "text": "not knowing how to narrow it down and that's you know what we're actually working on that makes us"
+  },
+  {
+   "start": 1205.18,
+   "end": 1211.98,
+   "speaker": null,
+   "text": "yeah yeah that that's good for people to myself i want to develop a little bit more intuition"
+  },
+  {
+   "start": 1211.98,
+   "end": 1217.44,
+   "speaker": null,
+   "text": "around these things because like you say sometimes you're just like oh here's the command that i run"
+  },
+  {
+   "start": 1217.44,
+   "end": 1224.48,
+   "speaker": null,
+   "text": "on the command line and like i get this file out that is smaller right but i don't have a great"
+  },
+  {
+   "start": 1224.48,
+   "end": 1229.32,
+   "speaker": null,
+   "text": "intuition about like it's similar to hyper parameter tuning right like that takes time"
+  },
+  {
+   "start": 1229.32,
+   "end": 1235.26,
+   "speaker": null,
+   "text": "to figure out like, okay, how should I think about changing my learning rate if this happens"
+  },
+  {
+   "start": 1235.26,
+   "end": 1239.64,
+   "speaker": null,
+   "text": "or if that happens, that sort of thing. You mentioned one thing, which I think would also"
+  },
+  {
+   "start": 1239.64,
+   "end": 1245.56,
+   "speaker": null,
+   "text": "be good to kind of clarify and help people understand is like training aware optimization"
+  },
+  {
+   "start": 1245.56,
+   "end": 1252.92,
+   "speaker": null,
+   "text": "versus just non-training, I guess, optimization, or I don't know what the counter to that is."
+  },
+  {
+   "start": 1253.2,
+   "end": 1257.38,
+   "speaker": null,
+   "text": "Could you talk about those, like how they're differentiated? Some people might guess what"
+  },
+  {
+   "start": 1257.38,
+   "end": 1262.3,
+   "speaker": null,
+   "text": "that means but like how are they differentiated and how does that work out in practice in terms"
+  },
+  {
+   "start": 1262.3,
+   "end": 1268.5,
+   "speaker": null,
+   "text": "of how you would optimize a model technically we have three categories generally available one and"
+  },
+  {
+   "start": 1268.5,
+   "end": 1273.4,
+   "speaker": null,
+   "text": "the two you're going through is one training aware and then we have post training or one shot which"
+  },
+  {
+   "start": 1273.4,
+   "end": 1278.42,
+   "speaker": null,
+   "text": "are kind of interchangeable and then we additionally have on sparse transfer which is something that"
+  },
+  {
+   "start": 1278.42,
+   "end": 1282.54,
+   "speaker": null,
+   "text": "we've been pushing a lot because the research has worked out quite a bit for it so i'll cover all"
+  },
+  {
+   "start": 1282.54,
+   "end": 1288.56,
+   "speaker": null,
+   "text": "three of those in a little bit more depth so for training aware what we're doing is taking the exact"
+  },
+  {
+   "start": 1288.56,
+   "end": 1293.48,
+   "speaker": null,
+   "text": "same model that you're wanting to deploy in the exact same data set it was trained on and continuing"
+  },
+  {
+   "start": 1293.48,
+   "end": 1298.18,
+   "speaker": null,
+   "text": "the training process further so while we're continuing that training process we could be"
+  },
+  {
+   "start": 1298.18,
+   "end": 1303.88,
+   "speaker": null,
+   "text": "continuing it this is where the hyper parameters come in but generally it'll be about half the time"
+  },
+  {
+   "start": 1303.88,
+   "end": 1308.6,
+   "speaker": null,
+   "text": "that originally took to train it we'll train it for that much longer and as we're doing that"
+  },
+  {
+   "start": 1308.6,
+   "end": 1314.74,
+   "speaker": null,
+   "text": "training we're iteratively pruning away or we're applying quantization or both and the reason we're"
+  },
+  {
+   "start": 1314.74,
+   "end": 1319.02,
+   "speaker": null,
+   "text": "continuing that training is because as we're iteratively applying these optimizations we're"
+  },
+  {
+   "start": 1319.02,
+   "end": 1325.22,
+   "speaker": null,
+   "text": "slowly moving the model away from its local men right and it has to adapt and adjust back so by"
+  },
+  {
+   "start": 1325.22,
+   "end": 1331.54,
+   "speaker": null,
+   "text": "slowly doing that and training over some time we allow small jumps that the optimizer can recover"
+  },
+  {
+   "start": 1331.54,
+   "end": 1336.8,
+   "speaker": null,
+   "text": "from and adjust the remaining weights for rather than doing it all at once and the all at once"
+  },
+  {
+   "start": 1336.8,
+   "end": 1341.22,
+   "speaker": null,
+   "text": "piece is where we get into post-training in one shot where we're not going to try and retrain"
+  },
+  {
+   "start": 1341.22,
+   "end": 1346.5,
+   "speaker": null,
+   "text": "the model at all we're going to take a small calibration data set and then we're going to use"
+  },
+  {
+   "start": 1346.5,
+   "end": 1352.88,
+   "speaker": null,
+   "text": "some heuristics or some heuristics or algorithms to figure out using that calibration data set"
+  },
+  {
+   "start": 1352.88,
+   "end": 1360.38,
+   "speaker": null,
+   "text": "how to optimize that model and remove weights or quantize so the most common case would be"
+  },
+  {
+   "start": 1360.38,
+   "end": 1366.62,
+   "speaker": null,
+   "text": "static quantization we're using a calibration data set to figure out the activation ranges for"
+  },
+  {
+   "start": 1366.62,
+   "end": 1372.18,
+   "speaker": null,
+   "text": "each layer right and once you have the activation ranges for each layer you can set up a simple"
+  },
+  {
+   "start": 1372.18,
+   "end": 1377.12,
+   "speaker": null,
+   "text": "quantization scheme to say given that it's going from this layer is going from negative six to six"
+  },
+  {
+   "start": 1377.12,
+   "end": 1384.3,
+   "speaker": null,
+   "text": "now i need to fit that range into an intake scale of zero to 255 right and be able to map that in"
+  },
+  {
+   "start": 1384.3,
+   "end": 1390.58,
+   "speaker": null,
+   "text": "so that would be a simple post-training or one-shot application and then the final one"
+  },
+  {
+   "start": 1390.58,
+   "end": 1396.82,
+   "speaker": null,
+   "text": "is sparse transfer which works exactly the same as um transfer learning or fine tuning it's just"
+  },
+  {
+   "start": 1396.82,
+   "end": 1401.86,
+   "speaker": null,
+   "text": "we're starting with a sparse model to run through and that's a lot of what we've pushed up in neural"
+  },
+  {
+   "start": 1401.86,
+   "end": 1408.1,
+   "speaker": null,
+   "text": "magic into our sparse zoo are these open source sparse models that we have you know sparse birds"
+  },
+  {
+   "start": 1408.1,
+   "end": 1415.14,
+   "speaker": null,
+   "text": "and res f50s and yolo v5s things like that and you can just take those plug in your data set"
+  },
+  {
+   "start": 1415.14,
+   "end": 1420.26,
+   "speaker": null,
+   "text": "and transfer over to it so the sparsity mass stays in place and it just adjusts the remaining"
+  },
+  {
+   "start": 1420.26,
+   "end": 1426.34,
+   "speaker": null,
+   "text": "weights to fit your data set we have a few papers out on that as well that shows that sparse transfer"
+  },
+  {
+   "start": 1426.34,
+   "end": 1433.22,
+   "speaker": null,
+   "text": "works just as well as regular transfer yeah that's really interesting um i guess this would"
+  },
+  {
+   "start": 1433.22,
+   "end": 1439.4,
+   "speaker": null,
+   "text": "somewhat depend to like if i'm just thinking of like the average practitioner out there right"
+  },
+  {
+   "start": 1439.4,
+   "end": 1448.76,
+   "speaker": null,
+   "text": "probably in a lot of the space that i work in in like the larger language model area then like i'm"
+  },
+  {
+   "start": 1448.76,
+   "end": 1455.0,
+   "speaker": null,
+   "text": "not going to be able to retrain one of these large models on the original data set right or"
+  },
+  {
+   "start": 1455.0,
+   "end": 1460.78,
+   "speaker": null,
+   "text": "even half of that or for half of the epochs or whatever but these other things are certainly"
+  },
+  {
+   "start": 1460.78,
+   "end": 1466.06,
+   "speaker": null,
+   "text": "things that I do all the time right like fine-tuning transfer learning so it's cool to"
+  },
+  {
+   "start": 1466.06,
+   "end": 1473.18,
+   "speaker": null,
+   "text": "understand that there's options out there am I correct in assuming that like you mentioned the"
+  },
+  {
+   "start": 1473.18,
+   "end": 1478.92,
+   "speaker": null,
+   "text": "zoo, the sparse zoo that people can find on your website, and we'll link in here too,"
+  },
+  {
+   "start": 1479.38,
+   "end": 1486.38,
+   "speaker": null,
+   "text": "that like researchers, your team, practitioners, whoever are the people out there are also"
+  },
+  {
+   "start": 1486.38,
+   "end": 1493.1,
+   "speaker": null,
+   "text": "putting in work to actually release some of these sparse models publicly to the community so that"
+  },
+  {
+   "start": 1493.1,
+   "end": 1497.58,
+   "speaker": null,
+   "text": "I can take those and then maybe do fine tuning on that. Or maybe it's just good enough from"
+  },
+  {
+   "start": 1497.58,
+   "end": 1503.84,
+   "speaker": null,
+   "text": "the what's released in the community. Could you tell us a little bit about that community and like"
+  },
+  {
+   "start": 1503.84,
+   "end": 1508.44,
+   "speaker": null,
+   "text": "what's being released? So on the open source side, pretty much everything that we have on the"
+  },
+  {
+   "start": 1508.44,
+   "end": 1514.52,
+   "speaker": null,
+   "text": "sparse suit currently has either been from our lab, we have a few that are from Intel's lab"
+  },
+  {
+   "start": 1514.52,
+   "end": 1521.02,
+   "speaker": null,
+   "text": "up as well, and some hugging face examples and things like that, primarily because a lot of the"
+  },
+  {
+   "start": 1521.02,
+   "end": 1526.98,
+   "speaker": null,
+   "text": "sparsification research is all built around a few models like ResNet 50, BERT, and things like"
+  },
+  {
+   "start": 1526.98,
+   "end": 1531.1,
+   "speaker": null,
+   "text": "that and they don't expand it out past those models to prove out their algorithms so we have"
+  },
+  {
+   "start": 1531.1,
+   "end": 1536.28,
+   "speaker": null,
+   "text": "the best of those and then yeah that's exactly what our team is working on and well we get some"
+  },
+  {
+   "start": 1536.28,
+   "end": 1540.66,
+   "speaker": null,
+   "text": "community contributions in every once in a while for sparse models that people have generated or"
+  },
+  {
+   "start": 1540.66,
+   "end": 1545.9,
+   "speaker": null,
+   "text": "transferred right so our goal is to be able to push these up so that as you said anyone can come in"
+  },
+  {
+   "start": 1545.9,
+   "end": 1551.26,
+   "speaker": null,
+   "text": "from the community and be able to pull those down and get value out of those models so you can think"
+  },
+  {
+   "start": 1551.26,
+   "end": 1555.4,
+   "speaker": null,
+   "text": "of them as sparse foundational models rather than the dense foundational models"
+  },
+  {
+   "start": 1555.4,
+   "end": 1578.03,
+   "speaker": null,
+   "text": "mark in addition to the sparse zoo which is really cool i know that neural magic is producing some"
+  },
+  {
+   "start": 1578.03,
+   "end": 1584.43,
+   "speaker": null,
+   "text": "pretty uh interesting and useful tooling otherwise as well in terms of actually doing some of this"
+  },
+  {
+   "start": 1584.43,
+   "end": 1590.27,
+   "speaker": null,
+   "text": "optimization themselves and i see uh certain things deep sparse sparse ml could you describe"
+  },
+  {
+   "start": 1590.27,
+   "end": 1598.99,
+   "speaker": null,
+   "text": "a little bit about if i'm a practitioner i have a model and i want to do optimization what does"
+  },
+  {
+   "start": 1598.99,
+   "end": 1604.71,
+   "speaker": null,
+   "text": "that look like for me right now with the tooling that's available so we have sparse amount which"
+  },
+  {
+   "start": 1604.71,
+   "end": 1611.53,
+   "speaker": null,
+   "text": "is our open source model optimization framework it's built primarily on top of pytorch and then"
+  },
+  {
+   "start": 1611.53,
+   "end": 1617.77,
+   "speaker": null,
+   "text": "we have integrations with torch vision hugging phase yolo ultralytics yolo v5 pretty much all"
+  },
+  {
+   "start": 1617.77,
+   "end": 1621.95,
+   "speaker": null,
+   "text": "the common repos that most people are using we've already integrated with so you can use our"
+  },
+  {
+   "start": 1621.95,
+   "end": 1627.29,
+   "speaker": null,
+   "text": "integrations and just plug in your model and go along with that and then the other part is that"
+  },
+  {
+   "start": 1627.29,
+   "end": 1631.21,
+   "speaker": null,
+   "text": "have recipes and i'll go through recipes in a second but we have those kind of pre-coded"
+  },
+  {
+   "start": 1631.21,
+   "end": 1635.61,
+   "speaker": null,
+   "text": "integrations or you can create your own integration usually it only takes a few lines of code we've"
+  },
+  {
+   "start": 1635.61,
+   "end": 1640.73,
+   "speaker": null,
+   "text": "done all the hard work in terms of making sure that whenever we want to optimize a model that"
+  },
+  {
+   "start": 1640.73,
+   "end": 1645.85,
+   "speaker": null,
+   "text": "you just have to wrap the optimizer in pytorch essentially wrap the model and the optimizer"
+  },
+  {
+   "start": 1645.85,
+   "end": 1649.05,
+   "speaker": null,
+   "text": "which is what our code handles and then it's going to go through and handle the optimization"
+  },
+  {
+   "start": 1649.05,
+   "end": 1655.77,
+   "speaker": null,
+   "text": "past that so there's no coding uh really from your side or from the practitioner side on implementation"
+  },
+  {
+   "start": 1655.77,
+   "end": 1661.53,
+   "speaker": null,
+   "text": "and then the other part is then coming up with an optimization recipe that people want to use and"
+  },
+  {
+   "start": 1661.53,
+   "end": 1665.77,
+   "speaker": null,
+   "text": "what that's going to lay out is saying that i want to prune from this epoch to this epoch for"
+  },
+  {
+   "start": 1665.77,
+   "end": 1671.05,
+   "speaker": null,
+   "text": "example and then apply quantization and target these layers and at this sparsity level things"
+  },
+  {
+   "start": 1671.05,
+   "end": 1676.01,
+   "speaker": null,
+   "text": "like that we have automated ways to generate those as well as examples on the sparsu"
+  },
+  {
+   "start": 1676.01,
+   "end": 1680.81,
+   "speaker": null,
+   "text": "and um in other places that's generally what it would look like is um you get up and running we"
+  },
+  {
+   "start": 1680.81,
+   "end": 1684.65,
+   "speaker": null,
+   "text": "definitely recommend checking out the sparsu first seeing if there's anything that you can do"
+  },
+  {
+   "start": 1684.65,
+   "end": 1687.07,
+   "speaker": null,
+   "text": "to just transfer the model onto your data set"
+  },
+  {
+   "start": 1687.07,
+   "end": 1689.31,
+   "speaker": null,
+   "text": "because those are the quickest and fastest ways."
+  },
+  {
+   "start": 1689.81,
+   "end": 1690.53,
+   "speaker": null,
+   "text": "And then otherwise,"
+  },
+  {
+   "start": 1690.53,
+   "end": 1692.47,
+   "speaker": null,
+   "text": "if you do have a specific model architecture"
+  },
+  {
+   "start": 1692.47,
+   "end": 1693.25,
+   "speaker": null,
+   "text": "that you're looking at,"
+  },
+  {
+   "start": 1693.49,
+   "end": 1696.15,
+   "speaker": null,
+   "text": "then you can start going down this integration pathway"
+  },
+  {
+   "start": 1696.15,
+   "end": 1697.77,
+   "speaker": null,
+   "text": "and generating your own recipes."
+  },
+  {
+   "start": 1698.07,
+   "end": 1699.75,
+   "speaker": null,
+   "text": "And that's the current state that we're at."
+  },
+  {
+   "start": 1699.93,
+   "end": 1702.01,
+   "speaker": null,
+   "text": "The other thing that I wanted to call out"
+  },
+  {
+   "start": 1702.01,
+   "end": 1704.41,
+   "speaker": null,
+   "text": "is that we're working on a SaaS platform right now"
+  },
+  {
+   "start": 1704.41,
+   "end": 1706.07,
+   "speaker": null,
+   "text": "to make all of this more intuitive."
+  },
+  {
+   "start": 1706.07,
+   "end": 1708.43,
+   "speaker": null,
+   "text": "So you have a UI to be able to predict"
+  },
+  {
+   "start": 1708.43,
+   "end": 1709.95,
+   "speaker": null,
+   "text": "where that model is going to end up"
+  },
+  {
+   "start": 1709.95,
+   "end": 1711.65,
+   "speaker": null,
+   "text": "before you start optimizing it."
+  },
+  {
+   "start": 1711.93,
+   "end": 1713.41,
+   "speaker": null,
+   "text": "And then additionally,"
+  },
+  {
+   "start": 1713.41,
+   "end": 1717.61,
+   "speaker": null,
+   "text": "actively benchmark it across your different deployment scenarios so this is called sparsify"
+  },
+  {
+   "start": 1717.61,
+   "end": 1723.49,
+   "speaker": null,
+   "text": "we've had an old kind of alpha state for a while that was uh downloadable and uh we're actually"
+  },
+  {
+   "start": 1723.49,
+   "end": 1728.45,
+   "speaker": null,
+   "text": "going through alpha testing right now so anyone that is interested in trying that out definitely"
+  },
+  {
+   "start": 1728.45,
+   "end": 1732.87,
+   "speaker": null,
+   "text": "reach out we're going through alpha currently looking to go to beta in uh probably the next"
+  },
+  {
+   "start": 1732.87,
+   "end": 1737.91,
+   "speaker": null,
+   "text": "month two months and then uh ga following up after that so definitely check that out as well"
+  },
+  {
+   "start": 1737.91,
+   "end": 1744.51,
+   "speaker": null,
+   "text": "Yeah, that's great. Yeah, I love how you're thinking towards usability as well around"
+  },
+  {
+   "start": 1744.51,
+   "end": 1751.59,
+   "speaker": null,
+   "text": "these things, because I do see this as something that kind of blocks people on optimization a lot"
+  },
+  {
+   "start": 1751.59,
+   "end": 1757.27,
+   "speaker": null,
+   "text": "because they get stuck. Like you say, it's like, well, what recipe do I use here? It seems like"
+  },
+  {
+   "start": 1757.27,
+   "end": 1763.53,
+   "speaker": null,
+   "text": "there's a million options. Like, where do I start? So that's really awesome to hear. Just so people"
+  },
+  {
+   "start": 1763.53,
+   "end": 1769.11,
+   "speaker": null,
+   "text": "can understand like there's options available in the sparse zoo i'm kind of scrolling through there"
+  },
+  {
+   "start": 1769.11,
+   "end": 1776.19,
+   "speaker": null,
+   "text": "now there's a lot even ones that i know that i use like distillbert which is fine-tuned on squad"
+  },
+  {
+   "start": 1776.19,
+   "end": 1782.25,
+   "speaker": null,
+   "text": "like i use that all the time for question answer and apparently i should use the sparse one because"
+  },
+  {
+   "start": 1782.25,
+   "end": 1788.29,
+   "speaker": null,
+   "text": "uh yeah that would help out a lot both in terms of of compute and speed let's say that a model is"
+  },
+  {
+   "start": 1788.29,
+   "end": 1794.07,
+   "speaker": null,
+   "text": "not there. And in particular, people, of course, are interested in all of these things being"
+  },
+  {
+   "start": 1794.07,
+   "end": 1799.79,
+   "speaker": null,
+   "text": "rapidly released all the time. So one of the things I know that I've seen in optimization"
+  },
+  {
+   "start": 1799.79,
+   "end": 1808.53,
+   "speaker": null,
+   "text": "platforms over time is it's hard to maybe support new architectures as they come out. So how are you"
+  },
+  {
+   "start": 1808.53,
+   "end": 1816.27,
+   "speaker": null,
+   "text": "all approaching that? And what is the state of being able to be flexible with these optimization"
+  },
+  {
+   "start": 1816.27,
+   "end": 1822.51,
+   "speaker": null,
+   "text": "schemes for a variety of architectures? Looking at the base framework that we have pushed out"
+  },
+  {
+   "start": 1822.51,
+   "end": 1828.11,
+   "speaker": null,
+   "text": "in Smart Smell, for example, everything's implemented such that it's supposed to be"
+  },
+  {
+   "start": 1828.11,
+   "end": 1833.63,
+   "speaker": null,
+   "text": "able to run with any model architecture. So there's no real big assumptions on there other"
+  },
+  {
+   "start": 1833.63,
+   "end": 1838.21,
+   "speaker": null,
+   "text": "than you have convolutions and you have linear layers inside of your model somewhere that we"
+  },
+  {
+   "start": 1838.21,
+   "end": 1843.53,
+   "speaker": null,
+   "text": "can target for optimizations. So everything's set up very generically, which means that whenever"
+  },
+  {
+   "start": 1843.53,
+   "end": 1848.07,
+   "speaker": null,
+   "text": "there is a new architecture that comes out or new weights things like that it's going to take some"
+  },
+  {
+   "start": 1848.07,
+   "end": 1853.93,
+   "speaker": null,
+   "text": "time for you know us to tackle that and that's if it gets onto the list of you know top used models"
+  },
+  {
+   "start": 1853.93,
+   "end": 1859.95,
+   "speaker": null,
+   "text": "things like that but that is the nice thing about having an open source community is that people are"
+  },
+  {
+   "start": 1859.95,
+   "end": 1864.53,
+   "speaker": null,
+   "text": "welcome to come in the tooling and the framework there should work out of the box with everything"
+  },
+  {
+   "start": 1864.53,
+   "end": 1869.97,
+   "speaker": null,
+   "text": "and they're more than welcome to be able to commit or push up you know whatever they're working"
+  },
+  {
+   "start": 1869.97,
+   "end": 1876.05,
+   "speaker": null,
+   "text": "on. And we have an active Slack community and GitHub community for people to come in. Our"
+  },
+  {
+   "start": 1876.05,
+   "end": 1881.41,
+   "speaker": null,
+   "text": "engineers are actively on that. They can come in, look at it and easily get support on any issues"
+  },
+  {
+   "start": 1881.41,
+   "end": 1886.85,
+   "speaker": null,
+   "text": "they're running into. Awesome. Yeah. And we'll make sure for the listeners who are wanting to"
+  },
+  {
+   "start": 1886.85,
+   "end": 1891.93,
+   "speaker": null,
+   "text": "get plugged into this, we'll make sure and include the links to the Slack group and the GitHub"
+  },
+  {
+   "start": 1891.93,
+   "end": 1899.37,
+   "speaker": null,
+   "text": "in our show notes. So make sure you visit there and get plugged in and start optimizing your models."
+  },
+  {
+   "start": 1899.97,
+   "end": 1905.91,
+   "speaker": null,
+   "text": "As we kind of get a little bit closer to the end here, I'm wondering about a couple of things."
+  },
+  {
+   "start": 1905.91,
+   "end": 1911.51,
+   "speaker": null,
+   "text": "One is I know that, like you're saying, you're actively involved in research in this space."
+  },
+  {
+   "start": 1912.11,
+   "end": 1915.65,
+   "speaker": null,
+   "text": "What trends are you seeing in research around optimization?"
+  },
+  {
+   "start": 1915.65,
+   "end": 1925.35,
+   "speaker": null,
+   "text": "And in particular, like what are the directions that your team is sort of excited to go into in the near future in terms of the research side of this?"
+  },
+  {
+   "start": 1925.91,
+   "end": 1929.23,
+   "speaker": null,
+   "text": "So I would say there's two big trends right now."
+  },
+  {
+   "start": 1929.23,
+   "end": 1935.83,
+   "speaker": null,
+   "text": "one is around the focus on post-training our principal research scientist dan alstart he"
+  },
+  {
+   "start": 1935.83,
+   "end": 1941.47,
+   "speaker": null,
+   "text": "came uh him along with his lab came up with this algorithm called obc obq which actually have a"
+  },
+  {
+   "start": 1941.47,
+   "end": 1947.41,
+   "speaker": null,
+   "text": "webinar which will have already aired by the time that this comes out uh it's airing tomorrow but"
+  },
+  {
+   "start": 1947.41,
+   "end": 1953.03,
+   "speaker": null,
+   "text": "that algorithm specifically is where a lot of efforts going around which is requiring as little"
+  },
+  {
+   "start": 1953.03,
+   "end": 1958.75,
+   "speaker": null,
+   "text": "data as possible and no retraining and trying to increase sparsity as much as possible"
+  },
+  {
+   "start": 1958.75,
+   "end": 1963.85,
+   "speaker": null,
+   "text": "So that's one of the key things that people are trending down, is trying to do that."
+  },
+  {
+   "start": 1964.23,
+   "end": 1971.03,
+   "speaker": null,
+   "text": "The second one, I would say, is a large push around quantization in terms of getting to lower bits."
+  },
+  {
+   "start": 1971.29,
+   "end": 1977.63,
+   "speaker": null,
+   "text": "And that's something that's been around for a while, but it's something that's becoming more and more prevalent as we're looking at the larger models."
+  },
+  {
+   "start": 1977.93,
+   "end": 1984.35,
+   "speaker": null,
+   "text": "Mainly because their execution time is mainly dominated by trying to pull in these large matrices of weights."
+  },
+  {
+   "start": 1984.35,
+   "end": 1995.29,
+   "speaker": null,
+   "text": "So there's been a big push there now around trying to get down to pass N8, down to N4, N3, N2 quantization on these active representations."
+  },
+  {
+   "start": 1995.81,
+   "end": 1996.77,
+   "speaker": null,
+   "text": "I'd say that's the other trend."
+  },
+  {
+   "start": 1997.11,
+   "end": 2004.77,
+   "speaker": null,
+   "text": "The final kind of bonus trend that I'd throw in there because I said too, the third one would be more research around sparse training."
+  },
+  {
+   "start": 2004.77,
+   "end": 2012.25,
+   "speaker": null,
+   "text": "so specifically trying to figure out how to start with an unoptimized and untrained model"
+  },
+  {
+   "start": 2012.25,
+   "end": 2017.45,
+   "speaker": null,
+   "text": "and be able to make it sparse from the start and then keep sparsy throughout training because"
+  },
+  {
+   "start": 2017.45,
+   "end": 2024.33,
+   "speaker": null,
+   "text": "generally what we do to guarantee accuracy we'll start from a dense converge model and then"
+  },
+  {
+   "start": 2024.33,
+   "end": 2028.91,
+   "speaker": null,
+   "text": "iteratively print on top of that which adds training time right so now there's a lot of"
+  },
+  {
+   "start": 2028.91,
+   "end": 2035.23,
+   "speaker": null,
+   "text": "research going into trying to figure out how quickly the model can be pruned and then be able"
+  },
+  {
+   "start": 2035.23,
+   "end": 2041.13,
+   "speaker": null,
+   "text": "to carry that over as training so so that's where the other big big pieces and all three of these"
+  },
+  {
+   "start": 2041.13,
+   "end": 2045.89,
+   "speaker": null,
+   "text": "are definitely active areas that we've been investing heavily in especially looking at"
+  },
+  {
+   "start": 2045.89,
+   "end": 2053.19,
+   "speaker": null,
+   "text": "the generative AI space now going through that yeah yeah I know it must be a crazy time for you"
+  },
+  {
+   "start": 2053.19,
+   "end": 2060.13,
+   "speaker": null,
+   "text": "all just like it is a crazy time for everyone. But yeah, I think this is a really important"
+  },
+  {
+   "start": 2060.13,
+   "end": 2065.11,
+   "speaker": null,
+   "text": "piece of it. I know one of the trends we've even talked here on the show about, it seems like a lot"
+  },
+  {
+   "start": 2065.11,
+   "end": 2072.17,
+   "speaker": null,
+   "text": "of people are talking about serverless deployments of machine learning, deep learning models. And"
+  },
+  {
+   "start": 2072.17,
+   "end": 2077.31,
+   "speaker": null,
+   "text": "I know a lot of the issues related to that and things that people are dealing with is cold start"
+  },
+  {
+   "start": 2077.31,
+   "end": 2083.17,
+   "speaker": null,
+   "text": "time and loading models into memory. I don't know if that's impacted you all at all, but it seems"
+  },
+  {
+   "start": 2083.17,
+   "end": 2087.43,
+   "speaker": null,
+   "text": "definitely relevant like if you're going to run your model serverless you probably want it as"
+  },
+  {
+   "start": 2087.43,
+   "end": 2095.11,
+   "speaker": null,
+   "text": "small as possible i would imagine yeah absolutely absolutely so you mentioned um where people can"
+  },
+  {
+   "start": 2095.11,
+   "end": 2100.83,
+   "speaker": null,
+   "text": "find out about neural magic on slack on github i would really encourage people to do this um as we"
+  },
+  {
+   "start": 2100.83,
+   "end": 2107.99,
+   "speaker": null,
+   "text": "close out here what are you kind of personally excited about during this uh i mean it's a like"
+  },
+  {
+   "start": 2107.99,
+   "end": 2112.41,
+   "speaker": null,
+   "text": "i say it's a crazy time for everyone right now with generative ai and the way things are trending"
+  },
+  {
+   "start": 2112.97,
+   "end": 2118.09,
+   "speaker": null,
+   "text": "What's exciting to you right now about the AI community and certain things you're seeing?"
+  },
+  {
+   "start": 2118.43,
+   "end": 2121.27,
+   "speaker": null,
+   "text": "What do you see as kind of positive trends, I guess?"
+  },
+  {
+   "start": 2122.01,
+   "end": 2127.05,
+   "speaker": null,
+   "text": "The part that I'm most excited about is that generative AI space specifically in being"
+  },
+  {
+   "start": 2127.05,
+   "end": 2129.37,
+   "speaker": null,
+   "text": "able to augment humans."
+  },
+  {
+   "start": 2129.59,
+   "end": 2136.51,
+   "speaker": null,
+   "text": "Obviously, there are a lot of privacy concerns and data concerns and bias issues and things"
+  },
+  {
+   "start": 2136.51,
+   "end": 2141.03,
+   "speaker": null,
+   "text": "like that in this, which I don't want to see, you know, LLMs deployed everywhere becoming"
+  },
+  {
+   "start": 2141.03,
+   "end": 2145.99,
+   "speaker": null,
+   "text": "default response for like google search or something like that but it is really exciting"
+  },
+  {
+   "start": 2145.99,
+   "end": 2151.43,
+   "speaker": null,
+   "text": "to see even in my day-to-day starting to use these actively to augment what i'm doing around content"
+  },
+  {
+   "start": 2151.43,
+   "end": 2157.43,
+   "speaker": null,
+   "text": "generation and framing and things like that so it's one piece that i'm really excited for and"
+  },
+  {
+   "start": 2157.43,
+   "end": 2163.39,
+   "speaker": null,
+   "text": "with the work that we're doing in neural magic we're especially looking at these because one we"
+  },
+  {
+   "start": 2163.39,
+   "end": 2166.95,
+   "speaker": null,
+   "text": "want to see that continue to grow to open source and i think that's been the other push that's been"
+  },
+  {
+   "start": 2166.95,
+   "end": 2173.65,
+   "speaker": null,
+   "text": "really big and really exciting to see is that whenever gpt4 came out it was completely privatized"
+  },
+  {
+   "start": 2173.65,
+   "end": 2178.51,
+   "speaker": null,
+   "text": "they put out you know a little white paper on it that had no details about it at all a lot of data"
+  },
+  {
+   "start": 2178.51,
+   "end": 2184.07,
+   "speaker": null,
+   "text": "concerns and things like that within that but the open source community has already released i mean i"
+  },
+  {
+   "start": 2184.07,
+   "end": 2189.81,
+   "speaker": null,
+   "text": "can name probably 10 models so far that have been released since then that are chat gpt like or gpt4"
+  },
+  {
+   "start": 2189.81,
+   "end": 2194.11,
+   "speaker": null,
+   "text": "like so it's really exciting to see that i think the next stage from those open source models"
+  },
+  {
+   "start": 2194.11,
+   "end": 2197.75,
+   "speaker": null,
+   "text": "is going to be making them runnable anywhere, right?"
+  },
+  {
+   "start": 2197.75,
+   "end": 2199.87,
+   "speaker": null,
+   "text": "So you don't need this big GPU cluster farm"
+  },
+  {
+   "start": 2199.87,
+   "end": 2201.87,
+   "speaker": null,
+   "text": "to get something that is usable."
+  },
+  {
+   "start": 2201.95,
+   "end": 2203.87,
+   "speaker": null,
+   "text": "And that's where we're really looking at going."
+  },
+  {
+   "start": 2204.21,
+   "end": 2207.41,
+   "speaker": null,
+   "text": "We're actively working on the LLM deployment issue right now"
+  },
+  {
+   "start": 2207.41,
+   "end": 2211.33,
+   "speaker": null,
+   "text": "and hope to have something out in the next few weeks,"
+  },
+  {
+   "start": 2211.39,
+   "end": 2213.59,
+   "speaker": null,
+   "text": "the next few months that people can start actively using,"
+  },
+  {
+   "start": 2213.99,
+   "end": 2216.89,
+   "speaker": null,
+   "text": "download it, they can run it anywhere they want on any CPU"
+  },
+  {
+   "start": 2216.89,
+   "end": 2219.07,
+   "speaker": null,
+   "text": "and it'll be just as fast as GPUs."
+  },
+  {
+   "start": 2219.67,
+   "end": 2221.87,
+   "speaker": null,
+   "text": "Cool, yeah, well, keep us posted."
+  },
+  {
+   "start": 2221.87,
+   "end": 2224.39,
+   "speaker": null,
+   "text": "I know I'm personally interested in that one."
+  },
+  {
+   "start": 2224.61,
+   "end": 2227.29,
+   "speaker": null,
+   "text": "So yeah, thank you so much for joining us, Mark."
+  },
+  {
+   "start": 2227.45,
+   "end": 2229.71,
+   "speaker": null,
+   "text": "This is a really fun conversation."
+  },
+  {
+   "start": 2230.07,
+   "end": 2233.11,
+   "speaker": null,
+   "text": "I love getting into the weeds of these practicalities"
+  },
+  {
+   "start": 2233.11,
+   "end": 2237.39,
+   "speaker": null,
+   "text": "because this is a topic where people get stuck a lot"
+  },
+  {
+   "start": 2237.39,
+   "end": 2240.97,
+   "speaker": null,
+   "text": "is on the deployment side and the optimization side."
+  },
+  {
+   "start": 2241.45,
+   "end": 2244.73,
+   "speaker": null,
+   "text": "So yeah, thank you for all that you and your team"
+  },
+  {
+   "start": 2244.73,
+   "end": 2246.95,
+   "speaker": null,
+   "text": "are doing at Neural Magic in this area."
+  },
+  {
+   "start": 2247.31,
+   "end": 2249.11,
+   "speaker": null,
+   "text": "And yeah, keep up the good work."
+  },
+  {
+   "start": 2249.19,
+   "end": 2250.27,
+   "speaker": null,
+   "text": "We're excited to see it."
+  },
+  {
+   "start": 2250.27,
+   "end": 2251.37,
+   "speaker": null,
+   "text": "So thanks for joining."
+  },
+  {
+   "start": 2251.87,
+   "end": 2253.73,
+   "speaker": null,
+   "text": "Thanks, Daniel. It's great talking with you."
+  },
+  {
+   "start": 2290.12,
+   "end": 2293.76,
+   "speaker": null,
+   "text": "best beats in the biz. That's all for now. We'll talk to you again next time."
+  }
+ ]
+}

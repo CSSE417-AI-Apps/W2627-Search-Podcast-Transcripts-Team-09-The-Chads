@@ -1,0 +1,4344 @@
+{
+ "filename": "c8ecd60055fc8c67",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: GraphRAG (beyond the hype)"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Seems like we are hearing a lot about GraphRAG these days, but there are lots of questions: what is it, is it hype, what is practical? One of our all time favorite podcast friends, Prashanth Rao, joins us to dig into this topic beyond the hype. Prashanth gives us a bit"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "of background and practical use cases for GraphRAG and graph data. Sponsors: Fly.io – The home of Changelog.com — Deploy your apps close to your users — global Anycast load-balancing, zero-configuration private networking, hardware isolation, and instant WireGuard VPN connections. Push-button"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "deployments that scale to thousands of instances. Check out the speedrun to get started in minutes. Assembly AI – Turn voice data into summaries with AssemblyAI’s leading Speech AI models. Built by AI experts, their Speech AI models include accurate speech-to-text for voice data (such as calls,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "virtual meetings, and podcasts), speaker detection, sentiment analysis, chapter detection, PII redaction, and more. Speakeasy – Production-ready, enterprise-resilient, best-in-class SDKs crafted in minutes. Speakeasy takes care of the entire SDK workflow to save you significant time, delivering SDKs"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "to your customers in minutes with just a few clicks! Create your first SDK for free! Featuring: Prashanth Rao – Website, GitHub, LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Kùzu: A highly scalable, extremely fast, easy-to-use embeddable,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "open source graph database: GitHub repo The goals and vision of Kùzu: Blog post Kùzu YouTube channel Graph RAG strategies with Kùzu: GitHub repo Prashanth Rao’s blog: thedataquarry.com Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 4.98,
+   "end": 7.28,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 7.8,
+   "end": 17.72,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 18.08,
+   "end": 20.66,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io."
+  },
+  {
+   "start": 21.16,
+   "end": 27.92,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30 plus regions on six continents."
+  },
+  {
+   "start": 28.36,
+   "end": 30.72,
+   "speaker": null,
+   "text": "So you can launch your app near your users."
+  },
+  {
+   "start": 31.26,
+   "end": 33.22,
+   "speaker": null,
+   "text": "Learn more at Fly.io."
+  },
+  {
+   "start": 33.22,
+   "end": 42.22,
+   "speaker": null,
+   "text": "okay friends i'm here with annie sexton over at fly and you know we use fly here at changelow we"
+  },
+  {
+   "start": 42.22,
+   "end": 47.24,
+   "speaker": null,
+   "text": "love fly it is such an awesome platform and we love building on it but for those who don't know"
+  },
+  {
+   "start": 47.24,
+   "end": 54.54,
+   "speaker": null,
+   "text": "much about fly what's special about building on fly fly gives you a lot of flexibility like a lot"
+  },
+  {
+   "start": 54.54,
+   "end": 60.28,
+   "speaker": null,
+   "text": "of flexibility on multiple fronts and on top of that you get so i've talked a lot about the the"
+  },
+  {
+   "start": 60.28,
+   "end": 65.92,
+   "speaker": null,
+   "text": "networking. And that's obviously one thing, but there's various data stores that we partner with"
+  },
+  {
+   "start": 65.92,
+   "end": 72.2,
+   "speaker": null,
+   "text": "that are really easy to use. Um, actually one of my favorite partners is Tigris. I can't say enough"
+  },
+  {
+   "start": 72.2,
+   "end": 77.04,
+   "speaker": null,
+   "text": "good things about them when it comes to object storage. I've never in my life thought I would"
+  },
+  {
+   "start": 77.04,
+   "end": 82.6,
+   "speaker": null,
+   "text": "have so many opinions about object storage, but I do now. Tigris is a partner of Fly and it's S3"
+  },
+  {
+   "start": 82.6,
+   "end": 87.94,
+   "speaker": null,
+   "text": "compatible object storage that basically seems like it's a CDN, but it's not. It's basically"
+  },
+  {
+   "start": 87.94,
+   "end": 93.46,
+   "speaker": null,
+   "text": "object storage that's globally distributed without needing to actually set up a cdn at all it's it's"
+  },
+  {
+   "start": 93.46,
+   "end": 99.54,
+   "speaker": null,
+   "text": "like automatically distributed around the world um and it's also incredibly easy to use and set up"
+  },
+  {
+   "start": 99.54,
+   "end": 104.66,
+   "speaker": null,
+   "text": "like creating a bucket is literally one command so it's partners like that that i think are this"
+  },
+  {
+   "start": 104.66,
+   "end": 110.02,
+   "speaker": null,
+   "text": "sort of extra icing on top of fly that really makes it sort of the platform that has everything"
+  },
+  {
+   "start": 110.02,
+   "end": 115.46,
+   "speaker": null,
+   "text": "that you need so we use tigress here at changelog are they built on top of fly is this one of those"
+  },
+  {
+   "start": 115.46,
+   "end": 121.4,
+   "speaker": null,
+   "text": "examples of being able to build on fly yeah so tigris is built on top of fly's infrastructure"
+  },
+  {
+   "start": 121.4,
+   "end": 125.32,
+   "speaker": null,
+   "text": "and that's what allows it to be globally distributed i do have a video on this but"
+  },
+  {
+   "start": 125.32,
+   "end": 132.14,
+   "speaker": null,
+   "text": "basically the way it works is whenever like let's say a user uploads an asset to a particular"
+  },
+  {
+   "start": 132.14,
+   "end": 137.5,
+   "speaker": null,
+   "text": "bucket well that gets uploaded directly to the region closest to the user whereas with a cdn"
+  },
+  {
+   "start": 137.5,
+   "end": 141.3,
+   "speaker": null,
+   "text": "there's sort of like a centralized place where assets need to get copied to and then eventually"
+  },
+  {
+   "start": 141.3,
+   "end": 145.32,
+   "speaker": null,
+   "text": "they get sort of trickled out to all of the different global locations whereas with tigris"
+  },
+  {
+   "start": 145.32,
+   "end": 150.08,
+   "speaker": null,
+   "text": "the moment you upload something, it's available in that region instantly. And then it's eventually"
+  },
+  {
+   "start": 150.08,
+   "end": 154.72,
+   "speaker": null,
+   "text": "cached in all the other regions as well as it's requested. In fact, with Tigris, you don't even"
+  },
+  {
+   "start": 154.72,
+   "end": 159.64,
+   "speaker": null,
+   "text": "have to select which regions things are stored in. You just get these regions for free. And then on"
+  },
+  {
+   "start": 159.64,
+   "end": 166.56,
+   "speaker": null,
+   "text": "top of that, it is so much easier to work with. I feel like the way they manage permissions, the way"
+  },
+  {
+   "start": 166.56,
+   "end": 172.84,
+   "speaker": null,
+   "text": "they handle bucket creation, making things public or private is just so much simpler than other"
+  },
+  {
+   "start": 172.84,
+   "end": 176.92,
+   "speaker": null,
+   "text": "solutions um and the good news is that you don't actually need to change your code if you're already"
+  },
+  {
+   "start": 176.92,
+   "end": 181.96,
+   "speaker": null,
+   "text": "using s3 it's s3 compatible so like whatever sdk you're using is probably just fine and all you got"
+  },
+  {
+   "start": 181.96,
+   "end": 188.28,
+   "speaker": null,
+   "text": "to do is update the credentials so it's super easy very cool thanks annie so fly has everything"
+  },
+  {
+   "start": 188.28,
+   "end": 193.96,
+   "speaker": null,
+   "text": "you need over three million applications including ours here at changelog multiple applications"
+  },
+  {
+   "start": 193.96,
+   "end": 201.16,
+   "speaker": null,
+   "text": "have launched on fly boosted by global anycast low balancing zero configuration private networking"
+  },
+  {
+   "start": 201.16,
+   "end": 207.88,
+   "speaker": null,
+   "text": "Hardware isolation, instant WireGuard VPN connections, push-button deployments that scale to thousands of instances."
+  },
+  {
+   "start": 208.24,
+   "end": 210.18,
+   "speaker": null,
+   "text": "It's all there for you right now."
+  },
+  {
+   "start": 210.6,
+   "end": 211.76,
+   "speaker": null,
+   "text": "Deploy your app in five minutes."
+  },
+  {
+   "start": 211.9,
+   "end": 213.86,
+   "speaker": null,
+   "text": "Go to fly.io."
+  },
+  {
+   "start": 214.22,
+   "end": 216.3,
+   "speaker": null,
+   "text": "Again, fly.io."
+  },
+  {
+   "start": 216.74,
+   "end": 233.76,
+   "speaker": null,
+   "text": "To another episode of Practical AI, this is Daniel Whitenack."
+  },
+  {
+   "start": 233.76,
+   "end": 239.98,
+   "speaker": null,
+   "text": "I am CEO and founder at Prediction Guard, and I'm joined, as always, by my co-host, Chris Benson,"
+  },
+  {
+   "start": 240.4,
+   "end": 244.9,
+   "speaker": null,
+   "text": "who is a principal AI research engineer at Lockheed Martin. How are you doing, Chris?"
+  },
+  {
+   "start": 245.04,
+   "end": 246.72,
+   "speaker": null,
+   "text": "Doing very well today, Daniel. How's it going?"
+  },
+  {
+   "start": 247.04,
+   "end": 255.68,
+   "speaker": null,
+   "text": "It's going extra wonderful today because if I think back over the past couple of years"
+  },
+  {
+   "start": 255.68,
+   "end": 262.68,
+   "speaker": null,
+   "text": "and the way that these shows that we produce together have also impacted my day-to-day"
+  },
+  {
+   "start": 262.68,
+   "end": 269.44,
+   "speaker": null,
+   "text": "work. One of the ones that has impacted me a lot, and also I think been super beneficial,"
+  },
+  {
+   "start": 269.7,
+   "end": 276.3,
+   "speaker": null,
+   "text": "just connection, is the one that we did about kind of vector databases, beyond the hype."
+  },
+  {
+   "start": 276.9,
+   "end": 284.9,
+   "speaker": null,
+   "text": "And super happy to have our guest from that show back, who is now an AI engineer at Kuzu,"
+  },
+  {
+   "start": 285.4,
+   "end": 289.08,
+   "speaker": null,
+   "text": "Prashanth Rowe. Great to have you back on the show."
+  },
+  {
+   "start": 289.68,
+   "end": 292.44,
+   "speaker": null,
+   "text": "Oh, yeah. Hi, Daniel. Hi, Chris. Very good to be back on the show again."
+  },
+  {
+   "start": 292.68,
+   "end": 311.58,
+   "speaker": null,
+   "text": "Yeah, I've taught a lot of like workshops over the past couple of years. I've done like trainings with our customers. I've built things with our customers. And always when it gets down to vector databases, I'm like, hey, you know, anything I say, like you can maybe learn some things from me."
+  },
+  {
+   "start": 311.58,
+   "end": 317.04,
+   "speaker": null,
+   "text": "But if you really want to learn about vector databases and get the right sort of intuition,"
+  },
+  {
+   "start": 317.4,
+   "end": 322.82,
+   "speaker": null,
+   "text": "you really need to go to this series of blog posts on the data quarry, which is your blog,"
+  },
+  {
+   "start": 323.2,
+   "end": 327.24,
+   "speaker": null,
+   "text": "which was the first thing that I saw, which brought you originally on the show."
+  },
+  {
+   "start": 327.24,
+   "end": 332.74,
+   "speaker": null,
+   "text": "We talked through vector databases and trade-offs between different types of vector databases"
+  },
+  {
+   "start": 332.74,
+   "end": 334.48,
+   "speaker": null,
+   "text": "and all of those things."
+  },
+  {
+   "start": 334.48,
+   "end": 348.38,
+   "speaker": null,
+   "text": "Since that time, of course, you've moved on to a company, a data company, working in a different type of data, which we'll talk about today, but also is related to some of those things."
+  },
+  {
+   "start": 348.72,
+   "end": 350.56,
+   "speaker": null,
+   "text": "So yeah, how has the year been?"
+  },
+  {
+   "start": 351.32,
+   "end": 354.38,
+   "speaker": null,
+   "text": "Lots of updates and fun things it sounds like you're working on."
+  },
+  {
+   "start": 354.96,
+   "end": 355.4,
+   "speaker": null,
+   "text": "Oh, absolutely."
+  },
+  {
+   "start": 355.4,
+   "end": 363.6,
+   "speaker": null,
+   "text": "So I think I can summarize very briefly where I'm coming from since the last time we spoke, which was, I guess, just about a year ago."
+  },
+  {
+   "start": 364.48,
+   "end": 370.14,
+   "speaker": null,
+   "text": "So as we spoke in our previous episode on vector databases, in 2023, I was working in"
+  },
+  {
+   "start": 370.14,
+   "end": 374.66,
+   "speaker": null,
+   "text": "the Royal Bank of Canada, and I spent most of that year thinking about vector search"
+  },
+  {
+   "start": 374.66,
+   "end": 377.8,
+   "speaker": null,
+   "text": "and the difference between the various database options there."
+  },
+  {
+   "start": 378.26,
+   "end": 382.72,
+   "speaker": null,
+   "text": "And during that time, I was also simultaneously working on using graphs and graph databases."
+  },
+  {
+   "start": 383.08,
+   "end": 385.78,
+   "speaker": null,
+   "text": "And I'll talk a little bit more about what they are and how they're useful."
+  },
+  {
+   "start": 386.34,
+   "end": 390.44,
+   "speaker": null,
+   "text": "But as I was working on them, and I think I mentioned this even in the conversation"
+  },
+  {
+   "start": 390.44,
+   "end": 394.32,
+   "speaker": null,
+   "text": "we had last year, is that I'm very interested in understanding how these two worlds"
+  },
+  {
+   "start": 394.32,
+   "end": 398.82,
+   "speaker": null,
+   "text": "come together. Because I know knowledge graphs and graphs have been around for a long time in"
+  },
+  {
+   "start": 398.82,
+   "end": 405.04,
+   "speaker": null,
+   "text": "their own space. And there was a huge hype around vector search and vector semantic search around"
+  },
+  {
+   "start": 405.04,
+   "end": 410.9,
+   "speaker": null,
+   "text": "this time last year. So there was a lot of scope, I guess, to understand how these two systems and"
+  },
+  {
+   "start": 410.9,
+   "end": 415.48,
+   "speaker": null,
+   "text": "these two methods can work better together in a way that we can build more advanced retrieval"
+  },
+  {
+   "start": 415.48,
+   "end": 420.88,
+   "speaker": null,
+   "text": "systems. So while I was thinking about those topics, I discovered new open source embedded"
+  },
+  {
+   "start": 420.88,
+   "end": 426.44,
+   "speaker": null,
+   "text": "graph database Kuzu, which is where I now work. And I happened to meet the CEO, Semih Saliholu,"
+  },
+  {
+   "start": 426.68,
+   "end": 432.2,
+   "speaker": null,
+   "text": "at a local meetup in Toronto. And that got me really interested in what this tool and technology"
+  },
+  {
+   "start": 432.2,
+   "end": 436.66,
+   "speaker": null,
+   "text": "is all about, because I'd been using other graph databases. And when I discovered Kuzu,"
+  },
+  {
+   "start": 437.02,
+   "end": 440.32,
+   "speaker": null,
+   "text": "the fact that it's embedded and open source, which I talk a little bit more about,"
+  },
+  {
+   "start": 440.58,
+   "end": 446.88,
+   "speaker": null,
+   "text": "was very attractive to start with. So I spent my spare time outside of work experimenting with it"
+  },
+  {
+   "start": 446.88,
+   "end": 450.68,
+   "speaker": null,
+   "text": "and engaging with the developer team, as well as working with other people in the community"
+  },
+  {
+   "start": 450.68,
+   "end": 454.18,
+   "speaker": null,
+   "text": "in terms of understanding how they're using graph databases and graph tooling."
+  },
+  {
+   "start": 454.88,
+   "end": 459.82,
+   "speaker": null,
+   "text": "So long story short, I realized at the end of last year that this was a great and fun"
+  },
+  {
+   "start": 459.82,
+   "end": 463.5,
+   "speaker": null,
+   "text": "opportunity for me to really go deep into the world of graphs and graph databases."
+  },
+  {
+   "start": 464.28,
+   "end": 467.9,
+   "speaker": null,
+   "text": "And at the beginning of this year, I moved over and joined Kuzu as an AI engineer."
+  },
+  {
+   "start": 468.38,
+   "end": 473.1,
+   "speaker": null,
+   "text": "And currently I'm leading the developer relation efforts and I'm engaging with the growing"
+  },
+  {
+   "start": 473.1,
+   "end": 475.96,
+   "speaker": null,
+   "text": "user community of Kuzu, which is really, really fun in itself."
+  },
+  {
+   "start": 476.52,
+   "end": 480.66,
+   "speaker": null,
+   "text": "And of course, working with use cases that are taking this whole space forward and working"
+  },
+  {
+   "start": 480.66,
+   "end": 484.74,
+   "speaker": null,
+   "text": "with the community to understand what they are using these tools for. And I should also add,"
+  },
+  {
+   "start": 484.74,
+   "end": 489.7,
+   "speaker": null,
+   "text": "I'm still very plugged into the vector database ecosystem. I've not left that behind. And I'm"
+  },
+  {
+   "start": 489.7,
+   "end": 493.7,
+   "speaker": null,
+   "text": "actively experimenting with some of those in my spare time as well. And I still very much enjoy"
+  },
+  {
+   "start": 493.7,
+   "end": 498.66,
+   "speaker": null,
+   "text": "using LanceDB, which is the tool I mentioned last year in our conversation as well. So again,"
+  },
+  {
+   "start": 498.66,
+   "end": 503.86,
+   "speaker": null,
+   "text": "it's really exciting to see how these different kinds of tools are coming together. And yeah,"
+  },
+  {
+   "start": 503.86,
+   "end": 508.9,
+   "speaker": null,
+   "text": "I'd love to go deeper into some of these topics in our conversation. Fantastic. Yeah, the episode"
+  },
+  {
+   "start": 508.9,
+   "end": 511.34,
+   "speaker": null,
+   "text": "that we did last time with Lance"
+  },
+  {
+   "start": 511.34,
+   "end": 514.26,
+   "speaker": null,
+   "text": "and with the other vector database issues."
+  },
+  {
+   "start": 514.48,
+   "end": 515.54,
+   "speaker": null,
+   "text": "That was a great episode."
+  },
+  {
+   "start": 515.74,
+   "end": 517.82,
+   "speaker": null,
+   "text": "And if anyone isn't familiar with that,"
+  },
+  {
+   "start": 517.9,
+   "end": 519.14,
+   "speaker": null,
+   "text": "they definitely should go back"
+  },
+  {
+   "start": 519.14,
+   "end": 520.52,
+   "speaker": null,
+   "text": "and listen to that one as well."
+  },
+  {
+   "start": 520.9,
+   "end": 523.78,
+   "speaker": null,
+   "text": "But just to lay a little bit of foundation here,"
+  },
+  {
+   "start": 523.98,
+   "end": 525.44,
+   "speaker": null,
+   "text": "some groundwork for those"
+  },
+  {
+   "start": 525.44,
+   "end": 528.28,
+   "speaker": null,
+   "text": "who may not be intimately familiar with graphs"
+  },
+  {
+   "start": 528.28,
+   "end": 530.9,
+   "speaker": null,
+   "text": "and how are they useful and applicable and such,"
+  },
+  {
+   "start": 531.38,
+   "end": 533.26,
+   "speaker": null,
+   "text": "could you kind of start us off with just,"
+  },
+  {
+   "start": 533.42,
+   "end": 534.48,
+   "speaker": null,
+   "text": "you know, what is a graph"
+  },
+  {
+   "start": 534.48,
+   "end": 536.34,
+   "speaker": null,
+   "text": "and why should we care about it"
+  },
+  {
+   "start": 536.34,
+   "end": 537.68,
+   "speaker": null,
+   "text": "and what's it going to do for us?"
+  },
+  {
+   "start": 537.68,
+   "end": 542.8,
+   "speaker": null,
+   "text": "So graphs are sometimes also known as knowledge graphs, and they're a great way to represent"
+  },
+  {
+   "start": 542.8,
+   "end": 545.28,
+   "speaker": null,
+   "text": "structured data via nodes and edges."
+  },
+  {
+   "start": 545.72,
+   "end": 550.2,
+   "speaker": null,
+   "text": "The nodes are basically entities in the real world, like a person or a company."
+  },
+  {
+   "start": 550.2,
+   "end": 556.48,
+   "speaker": null,
+   "text": "And the edges are relationships between these entities, like worked with or is CEO of, and"
+  },
+  {
+   "start": 556.48,
+   "end": 556.82,
+   "speaker": null,
+   "text": "so on."
+  },
+  {
+   "start": 557.26,
+   "end": 561.8,
+   "speaker": null,
+   "text": "Now, more formally, I also want to make the point here that the term knowledge graph is"
+  },
+  {
+   "start": 561.8,
+   "end": 565.84,
+   "speaker": null,
+   "text": "actually used to mean something slightly more involved than what I just described."
+  },
+  {
+   "start": 566.34,
+   "end": 572.88,
+   "speaker": null,
+   "text": "Knowledge graph, in theory, can be used to express data that's quite hard to tabulate and store as records."
+  },
+  {
+   "start": 573.36,
+   "end": 575.9,
+   "speaker": null,
+   "text": "It supports some logical reasoning over graphs as well."
+  },
+  {
+   "start": 576.24,
+   "end": 579.28,
+   "speaker": null,
+   "text": "This is kind of what you would do when you store Wikipedia data, for example."
+  },
+  {
+   "start": 579.64,
+   "end": 583.46,
+   "speaker": null,
+   "text": "But that's outside the scope of what we should go into for the purposes of this discussion."
+  },
+  {
+   "start": 583.96,
+   "end": 589.64,
+   "speaker": null,
+   "text": "For most people and developer audience, the term graph and knowledge graph can be used interchangeably."
+  },
+  {
+   "start": 589.88,
+   "end": 592.58,
+   "speaker": null,
+   "text": "So I just use them interchangeably for this discussion."
+  },
+  {
+   "start": 592.58,
+   "end": 604.88,
+   "speaker": null,
+   "text": "It's kind of like distinguishing machine learning and AI to some degree. The edges, pun intended, don't matter that much in terms of their actual use."
+  },
+  {
+   "start": 604.88,
+   "end": 610.26,
+   "speaker": null,
+   "text": "I want to direct you for one second before we get past the point is you did mention about"
+  },
+  {
+   "start": 610.26,
+   "end": 615.48,
+   "speaker": null,
+   "text": "graphs and you briefly mentioned it in relation to a relational database."
+  },
+  {
+   "start": 616.1,
+   "end": 621.34,
+   "speaker": null,
+   "text": "And just because they've been around so long and it's where a lot of people are starting"
+  },
+  {
+   "start": 621.34,
+   "end": 627.6,
+   "speaker": null,
+   "text": "from on relational databases, and you talked about the edges of the graph describing those"
+  },
+  {
+   "start": 627.6,
+   "end": 632.46,
+   "speaker": null,
+   "text": "relationships and being able to do that in some ways much better than a relational database"
+  },
+  {
+   "start": 632.46,
+   "end": 632.76,
+   "speaker": null,
+   "text": "can."
+  },
+  {
+   "start": 632.76,
+   "end": 646.36,
+   "speaker": null,
+   "text": "Could you talk just for a moment so people can kind of make the jump from where they're at into this new tool and maybe think next time I'm going to leave whatever database I'm in, Postgres, you name it, and actually try a graph approach."
+  },
+  {
+   "start": 646.76,
+   "end": 651.18,
+   "speaker": null,
+   "text": "Could you talk just for a second about what the difference there is and bring people along on that path?"
+  },
+  {
+   "start": 651.56,
+   "end": 655.94,
+   "speaker": null,
+   "text": "So I think we're going into the description of what a graph database is, right?"
+  },
+  {
+   "start": 656.32,
+   "end": 660.14,
+   "speaker": null,
+   "text": "So I'll just quickly, before I go into the database aspect of things, I just want to"
+  },
+  {
+   "start": 660.14,
+   "end": 666.4,
+   "speaker": null,
+   "text": "point out the benefit of what a graph is even useful for, because most people need to understand"
+  },
+  {
+   "start": 666.4,
+   "end": 669.28,
+   "speaker": null,
+   "text": "what a graph is for, and then you think about where to store it."
+  },
+  {
+   "start": 669.58,
+   "end": 669.96,
+   "speaker": null,
+   "text": "Great point."
+  },
+  {
+   "start": 670.36,
+   "end": 675.14,
+   "speaker": null,
+   "text": "So I think I want to highlight that the benefits of graphs become obvious when you're looking"
+  },
+  {
+   "start": 675.14,
+   "end": 676.92,
+   "speaker": null,
+   "text": "at data itself that's highly interconnected."
+  },
+  {
+   "start": 677.5,
+   "end": 682.36,
+   "speaker": null,
+   "text": "So for example, in medicine, you can have relationships between patients and symptoms"
+  },
+  {
+   "start": 682.36,
+   "end": 687.46,
+   "speaker": null,
+   "text": "of diseases, drugs that treat those diseases, and their side effects. And these all have complex"
+  },
+  {
+   "start": 687.46,
+   "end": 692.02,
+   "speaker": null,
+   "text": "interweaving relationships with one another. Similarly, in finance, you can have chains of"
+  },
+  {
+   "start": 692.02,
+   "end": 697.38,
+   "speaker": null,
+   "text": "direct or indirect transactions, let's say between onshore and offshore accounts. And these"
+  },
+  {
+   "start": 697.38,
+   "end": 702.22,
+   "speaker": null,
+   "text": "ultimately connect to given individuals anywhere in the world. So you could choose to model these"
+  },
+  {
+   "start": 702.22,
+   "end": 707.48,
+   "speaker": null,
+   "text": "using tables in a relational database, or you could choose to model this as a graph in a graph"
+  },
+  {
+   "start": 707.48,
+   "end": 713.94,
+   "speaker": null,
+   "text": "database. And in either case, there are pros and cons. But specifically, when you're analyzing"
+  },
+  {
+   "start": 713.94,
+   "end": 718.62,
+   "speaker": null,
+   "text": "patterns and you want to actually understand these complex relationships in an analytical way,"
+  },
+  {
+   "start": 719.02,
+   "end": 722.74,
+   "speaker": null,
+   "text": "using a graph database can actually be very powerful. It's a lot more intuitive. It's much"
+  },
+  {
+   "start": 722.74,
+   "end": 727.08,
+   "speaker": null,
+   "text": "easier to construct the queries that can answer these questions. And this is where the idea of a"
+  },
+  {
+   "start": 727.08,
+   "end": 731.08,
+   "speaker": null,
+   "text": "graph and how you model the data as a graph becomes very, very powerful. But going back to"
+  },
+  {
+   "start": 731.08,
+   "end": 737.12,
+   "speaker": null,
+   "text": "the idea of databases. So a graph database can be thought of as a specialized database that allows"
+  },
+  {
+   "start": 737.12,
+   "end": 742.0,
+   "speaker": null,
+   "text": "you to scalably manage and query data that's organized as a graph. And the performance aspects"
+  },
+  {
+   "start": 742.0,
+   "end": 747.5,
+   "speaker": null,
+   "text": "of these graph databases come from specialized data structures and operators that allow you to"
+  },
+  {
+   "start": 747.5,
+   "end": 753.66,
+   "speaker": null,
+   "text": "express complex joins and efficiently traverse paths in your data. Now, a lot of listeners may"
+  },
+  {
+   "start": 753.66,
+   "end": 758.06,
+   "speaker": null,
+   "text": "have heard of graph databases already. And the most popular graph database model is called the"
+  },
+  {
+   "start": 758.06,
+   "end": 763.1,
+   "speaker": null,
+   "text": "property graph data model, which was invented and popularized by Neo4j. And I've been a user"
+  },
+  {
+   "start": 763.1,
+   "end": 768.22,
+   "speaker": null,
+   "text": "of Neo4j myself in the past. Today, you have many other graph databases like Kuzu that also"
+  },
+  {
+   "start": 768.22,
+   "end": 774.24,
+   "speaker": null,
+   "text": "implement the property graph data model. But in general, you start off with a data model,"
+  },
+  {
+   "start": 774.44,
+   "end": 779.3,
+   "speaker": null,
+   "text": "which is more conceptual, which allows you to express how to store and query your data."
+  },
+  {
+   "start": 779.94,
+   "end": 784.36,
+   "speaker": null,
+   "text": "And a graph database basically is the underlying system that allows you to express the graph data"
+  },
+  {
+   "start": 784.36,
+   "end": 790.84,
+   "speaker": null,
+   "text": "model of choice. And the reason it's more intuitive than a relational database for certain kinds of"
+  },
+  {
+   "start": 790.84,
+   "end": 796.36,
+   "speaker": null,
+   "text": "queries that involve connected data and the sort of interrelated data is that it allows you to"
+  },
+  {
+   "start": 796.36,
+   "end": 801.02,
+   "speaker": null,
+   "text": "express your queries in a much more concise and intuitive manner using the query languages that"
+  },
+  {
+   "start": 801.02,
+   "end": 805.32,
+   "speaker": null,
+   "text": "graph databases offer, as well as the performance aspects of traversing the parts in the data."
+  },
+  {
+   "start": 806.14,
+   "end": 814.94,
+   "speaker": null,
+   "text": "And just to sort of hone this in a concrete way, are you able to give a few examples? There's sort"
+  },
+  {
+   "start": 814.94,
+   "end": 822.52,
+   "speaker": null,
+   "text": "of the typical personnel related things that you already mentioned like you know daniel is a node"
+  },
+  {
+   "start": 822.52,
+   "end": 828.68,
+   "speaker": null,
+   "text": "and he's ceo of of prediction art and that's another node and there's organizations maybe for"
+  },
+  {
+   "start": 828.68,
+   "end": 836.96,
+   "speaker": null,
+   "text": "people that can't connect uh how such a structure would kind of be relevant to data that maybe they"
+  },
+  {
+   "start": 836.96,
+   "end": 842.08,
+   "speaker": null,
+   "text": "have in their enterprise could you give just a couple other examples of data that could be"
+  },
+  {
+   "start": 842.08,
+   "end": 847.16,
+   "speaker": null,
+   "text": "represented as a graph in maybe in different verticals or that you've run across in your use"
+  },
+  {
+   "start": 847.16,
+   "end": 852.48,
+   "speaker": null,
+   "text": "cases with Kuzu sort of data that's kind of beyond that kind of social network type of data,"
+  },
+  {
+   "start": 852.56,
+   "end": 857.56,
+   "speaker": null,
+   "text": "I guess. Oh, absolutely. I think social networks get a little excessive credit for being the"
+  },
+  {
+   "start": 857.56,
+   "end": 862.3,
+   "speaker": null,
+   "text": "original graphs that we know about. Of course, they're very powerful. And of course, they're used"
+  },
+  {
+   "start": 862.3,
+   "end": 867.4,
+   "speaker": null,
+   "text": "graphs are heavily used in social networks. But yeah, I think I mentioned an example of"
+  },
+  {
+   "start": 867.4,
+   "end": 874.34,
+   "speaker": null,
+   "text": "the medicine scenario which I described, which is you have not just individual persons or patients"
+  },
+  {
+   "start": 874.34,
+   "end": 879.66,
+   "speaker": null,
+   "text": "in a network, but you also have the drugs and the different symptoms of the diseases that are"
+  },
+  {
+   "start": 879.66,
+   "end": 884.38,
+   "speaker": null,
+   "text": "being treated by those drugs. Each of these can branch out into much more complex relationships"
+  },
+  {
+   "start": 884.38,
+   "end": 890.32,
+   "speaker": null,
+   "text": "themselves. And a lot of this data that you might imagine in a healthcare scenario or a biomedical"
+  },
+  {
+   "start": 890.32,
+   "end": 896.22,
+   "speaker": null,
+   "text": "scenario, this data pre-exists in structured form in many different sources. You might actually have"
+  },
+  {
+   "start": 896.22,
+   "end": 901.5,
+   "speaker": null,
+   "text": "medical records of people in a relational database or a data lake somewhere. A lot of"
+  },
+  {
+   "start": 901.5,
+   "end": 907.5,
+   "speaker": null,
+   "text": "existing workflows that work with these kinds of data sets tend to just stick with the database"
+  },
+  {
+   "start": 907.5,
+   "end": 912.64,
+   "speaker": null,
+   "text": "that is already used as a primary store. And many of those happen to be relational databases,"
+  },
+  {
+   "start": 912.86,
+   "end": 918.18,
+   "speaker": null,
+   "text": "which is fine because they're the most, I guess, efficient and convenient way to store this kind"
+  },
+  {
+   "start": 918.18,
+   "end": 922.3,
+   "speaker": null,
+   "text": "of data. When you have records of people, let's say what drugs they've been taking and what"
+  },
+  {
+   "start": 922.3,
+   "end": 928.14,
+   "speaker": null,
+   "text": "symptoms those drugs may cause and so on. So I guess the idea here is that you can actually think"
+  },
+  {
+   "start": 928.14,
+   "end": 933.34,
+   "speaker": null,
+   "text": "of that very same data that exists in a relational database as a graph and store that in a graph"
+  },
+  {
+   "start": 933.34,
+   "end": 939.04,
+   "speaker": null,
+   "text": "database and apply your graph query logic in a way that allows you to answer specific questions"
+  },
+  {
+   "start": 939.04,
+   "end": 944.44,
+   "speaker": null,
+   "text": "that might have been quite complicated to answer using SQL in the relational database. So that's"
+  },
+  {
+   "start": 944.44,
+   "end": 948.7,
+   "speaker": null,
+   "text": "one example of, let's say, a healthcare scenario. I've already mentioned the financial transaction"
+  },
+  {
+   "start": 948.7,
+   "end": 954.28,
+   "speaker": null,
+   "text": "scenario where you have a transaction graph between individuals, the merchants they've"
+  },
+  {
+   "start": 954.28,
+   "end": 959.0,
+   "speaker": null,
+   "text": "interacted with, the money transfers they've made between their accounts, how these accounts"
+  },
+  {
+   "start": 959.0,
+   "end": 959.6,
+   "speaker": null,
+   "text": "are connected."
+  },
+  {
+   "start": 960.04,
+   "end": 964.92,
+   "speaker": null,
+   "text": "So financial institutions make heavy use of graphs to answer these kinds of questions."
+  },
+  {
+   "start": 965.38,
+   "end": 967.74,
+   "speaker": null,
+   "text": "Traffic networks is another common use case."
+  },
+  {
+   "start": 968.16,
+   "end": 972.18,
+   "speaker": null,
+   "text": "If you're working with city authorities and you want to understand the flow of traffic"
+  },
+  {
+   "start": 972.18,
+   "end": 977.5,
+   "speaker": null,
+   "text": "and the numbers of people moving between locations, this is something that can actually be well"
+  },
+  {
+   "start": 977.5,
+   "end": 978.3,
+   "speaker": null,
+   "text": "modeled in a graph."
+  },
+  {
+   "start": 978.3,
+   "end": 984.36,
+   "speaker": null,
+   "text": "And the kinds of questions you can answer can also change based on whether you choose to model this as tables or as a graph."
+  },
+  {
+   "start": 984.86,
+   "end": 986.26,
+   "speaker": null,
+   "text": "And there are many, many other examples."
+  },
+  {
+   "start": 986.7,
+   "end": 990.86,
+   "speaker": null,
+   "text": "I will highlight one thing, though, the example of Wikipedia that I gave earlier."
+  },
+  {
+   "start": 991.28,
+   "end": 1007.54,
+   "speaker": null,
+   "text": "The idea of Wikipedia as a graph, I think, reinforces the idea that knowledge graphs are a term to be used, I guess, with a bit of caution in the sense that, in general, a graph is a general representation of how nodes and entity, like nodes are connected to other nodes in the network."
+  },
+  {
+   "start": 1007.54,
+   "end": 1014.04,
+   "speaker": null,
+   "text": "A knowledge graph is something that you can think of as the collection of all knowledge that is available in that domain."
+  },
+  {
+   "start": 1014.6,
+   "end": 1020.84,
+   "speaker": null,
+   "text": "In the case of Wikipedia, you can imagine that there are certain scenarios where it's quite hard to tabulate every bit of information."
+  },
+  {
+   "start": 1021.32,
+   "end": 1028.42,
+   "speaker": null,
+   "text": "As an example, if you have, I don't know, the current president of the US is Joe Biden."
+  },
+  {
+   "start": 1028.42,
+   "end": 1046.6,
+   "speaker": null,
+   "text": "So based on the current political structure and the different parties that Joe Biden represents and all the other people represented in those parties, and then the relationship between a party and a state, the relationship between the state and the country, you can imagine that this becomes a very complicated branching sort of structure."
+  },
+  {
+   "start": 1047.1,
+   "end": 1055.72,
+   "speaker": null,
+   "text": "And not all of it renders very well in a table because you can't imagine like one table that connects to another table when you have this kind of complicated data."
+  },
+  {
+   "start": 1056.26,
+   "end": 1060.24,
+   "speaker": null,
+   "text": "So there are certain scenarios where actually the data model and the way you build your graph"
+  },
+  {
+   "start": 1060.24,
+   "end": 1064.42,
+   "speaker": null,
+   "text": "can actually really have a big impact on the kinds of questions you can ask of your data."
+  },
+  {
+   "start": 1064.92,
+   "end": 1069.26,
+   "speaker": null,
+   "text": "So that's why I tend to use the term knowledge graph in a bit more specialized way."
+  },
+  {
+   "start": 1069.26,
+   "end": 1075.68,
+   "speaker": null,
+   "text": "In general, I would say that you can think of your tabular data or records as a graph"
+  },
+  {
+   "start": 1075.68,
+   "end": 1079.66,
+   "speaker": null,
+   "text": "very conveniently using the property graph model and model things like transaction networks"
+  },
+  {
+   "start": 1079.66,
+   "end": 1082.18,
+   "speaker": null,
+   "text": "and social networks and drug interaction networks and so on."
+  },
+  {
+   "start": 1097.82,
+   "end": 1098.44,
+   "speaker": null,
+   "text": "What's up, friends?"
+  },
+  {
+   "start": 1098.44,
+   "end": 1104.42,
+   "speaker": null,
+   "text": "I'm here with a new friend of ours over at Assembly AI, founder and CEO, Dylan Fox."
+  },
+  {
+   "start": 1104.86,
+   "end": 1106.72,
+   "speaker": null,
+   "text": "Dylan, tell me about Universal One."
+  },
+  {
+   "start": 1106.8,
+   "end": 1110.52,
+   "speaker": null,
+   "text": "This is the newest, most powerful speech AI model to date."
+  },
+  {
+   "start": 1110.78,
+   "end": 1111.86,
+   "speaker": null,
+   "text": "He released this recently."
+  },
+  {
+   "start": 1112.24,
+   "end": 1112.7,
+   "speaker": null,
+   "text": "Tell me more."
+  },
+  {
+   "start": 1113.14,
+   "end": 1119.56,
+   "speaker": null,
+   "text": "So Universal One is our flagship industry leading model for speech to text and various"
+  },
+  {
+   "start": 1119.56,
+   "end": 1120.98,
+   "speaker": null,
+   "text": "other speech understanding tasks."
+  },
+  {
+   "start": 1121.32,
+   "end": 1126.38,
+   "speaker": null,
+   "text": "So it's about a year long effort that really is the culmination of like the years that"
+  },
+  {
+   "start": 1126.38,
+   "end": 1131.94,
+   "speaker": null,
+   "text": "we've spent building infrastructure and tooling at Assembly to even train large-scale speech AI"
+  },
+  {
+   "start": 1131.94,
+   "end": 1139.06,
+   "speaker": null,
+   "text": "models. It was trained on about 12.5 million hours of voice data, multilingual, super wide range of"
+  },
+  {
+   "start": 1139.06,
+   "end": 1144.02,
+   "speaker": null,
+   "text": "domains and sources of audio data, so it's a super robust model. We're seeing developers use it for"
+  },
+  {
+   "start": 1144.02,
+   "end": 1150.26,
+   "speaker": null,
+   "text": "extremely high accuracy, low cost, super fast speech-to-text and speech understanding tasks"
+  },
+  {
+   "start": 1150.26,
+   "end": 1154.08,
+   "speaker": null,
+   "text": "within their products, within automations, within workflows that they're building at their"
+  },
+  {
+   "start": 1154.08,
+   "end": 1159.68,
+   "speaker": null,
+   "text": "companies or with other products. Very cool. So Dylan, one thing I love is this playground you"
+  },
+  {
+   "start": 1159.68,
+   "end": 1165.42,
+   "speaker": null,
+   "text": "have. You can go there, assemblyai.com slash playground, and you can just play around with"
+  },
+  {
+   "start": 1165.42,
+   "end": 1171.4,
+   "speaker": null,
+   "text": "all the things that is assembly. Is this the recommended path? Is this the try before you"
+  },
+  {
+   "start": 1171.4,
+   "end": 1177.72,
+   "speaker": null,
+   "text": "buy experience? What can people do? Yeah. So our playground is a GUI experience over the API"
+  },
+  {
+   "start": 1177.72,
+   "end": 1183.1,
+   "speaker": null,
+   "text": "that's free. You can just go to it on our website, assemblyai.com slash playground. You drop in an"
+  },
+  {
+   "start": 1183.1,
+   "end": 1187.04,
+   "speaker": null,
+   "text": "audio file, you can talk to the play around. And it's a way to, in a no-code environment,"
+  },
+  {
+   "start": 1187.36,
+   "end": 1192.82,
+   "speaker": null,
+   "text": "interact with our models, interact with our API to see what our models and what our API can do"
+  },
+  {
+   "start": 1192.82,
+   "end": 1197.26,
+   "speaker": null,
+   "text": "without having to write any code. Then once you see what the models can do and you're ready to"
+  },
+  {
+   "start": 1197.26,
+   "end": 1201.36,
+   "speaker": null,
+   "text": "start building with the API, you can quickly transition to the API docs, start writing code,"
+  },
+  {
+   "start": 1201.48,
+   "end": 1207.28,
+   "speaker": null,
+   "text": "start integrating our SDKs into your code to start leveraging our models and all our tech via our"
+  },
+  {
+   "start": 1207.28,
+   "end": 1214.24,
+   "speaker": null,
+   "text": "SDKs instead. Okay. Constantly updated speech AI models at your fingertips. Well, at your API"
+  },
+  {
+   "start": 1214.24,
+   "end": 1219.62,
+   "speaker": null,
+   "text": "fingertips, that is. A good next step is to go to their playground. You can test out their models"
+  },
+  {
+   "start": 1219.62,
+   "end": 1225.56,
+   "speaker": null,
+   "text": "for free right there in the browser, or you can get started with a $50 credit at assemblyai.com"
+  },
+  {
+   "start": 1225.56,
+   "end": 1231.88,
+   "speaker": null,
+   "text": "slash practical AI. Again, that's assemblyai.com slash practical AI."
+  },
+  {
+   "start": 1231.88,
+   "end": 1251.79,
+   "speaker": null,
+   "text": "Prashant, before we get into one thing that I'm really excited to talk about on the show,"
+  },
+  {
+   "start": 1251.87,
+   "end": 1255.77,
+   "speaker": null,
+   "text": "which I've been telling Chris we need to talk about for a while, which is GraphRag."
+  },
+  {
+   "start": 1256.01,
+   "end": 1259.03,
+   "speaker": null,
+   "text": "But before we get there, we sort of talked a bit about graphs."
+  },
+  {
+   "start": 1259.77,
+   "end": 1265.03,
+   "speaker": null,
+   "text": "I think it would be useful to kind of just give people a reminder of the kind of what"
+  },
+  {
+   "start": 1265.03,
+   "end": 1271.61,
+   "speaker": null,
+   "text": "most people would refer to maybe when they're referring to a RAG workflow, an AI RAG workflow."
+  },
+  {
+   "start": 1271.61,
+   "end": 1277.43,
+   "speaker": null,
+   "text": "So I was at a CIO dinner last night and one of the speakers is like, we all hear about"
+  },
+  {
+   "start": 1277.43,
+   "end": 1281.13,
+   "speaker": null,
+   "text": "the rag and the raggedy rag, ragged, rag, rags."
+  },
+  {
+   "start": 1281.81,
+   "end": 1288.65,
+   "speaker": null,
+   "text": "And everybody's hearing about these things, but maybe it's worth just a quick 30-second,"
+  },
+  {
+   "start": 1288.73,
+   "end": 1289.53,
+   "speaker": null,
+   "text": "one-minute reminder."
+  },
+  {
+   "start": 1289.53,
+   "end": 1297.13,
+   "speaker": null,
+   "text": "So when most people are referring to the rags or the rag workflow, what are they referring"
+  },
+  {
+   "start": 1297.13,
+   "end": 1297.39,
+   "speaker": null,
+   "text": "to?"
+  },
+  {
+   "start": 1297.93,
+   "end": 1299.99,
+   "speaker": null,
+   "text": "Yeah, this is a very fascinating topic."
+  },
+  {
+   "start": 1299.99,
+   "end": 1308.41,
+   "speaker": null,
+   "text": "I think about RAG a lot. So let me just, I think, take a step back and describe the term itself."
+  },
+  {
+   "start": 1309.15,
+   "end": 1314.77,
+   "speaker": null,
+   "text": "So the term RAG itself is really interesting to me. As we know, it stands for Retrieval Augmented"
+  },
+  {
+   "start": 1314.77,
+   "end": 1321.53,
+   "speaker": null,
+   "text": "Generation. The key thing to note here is that the term RAG emerged prior to the emergence of"
+  },
+  {
+   "start": 1321.53,
+   "end": 1327.67,
+   "speaker": null,
+   "text": "the term LLM. And it's come as a result of generative language model improvements that"
+  },
+  {
+   "start": 1327.67,
+   "end": 1333.21,
+   "speaker": null,
+   "text": "came, I think, in the end of 2019, early 2020 time period. And there were two papers that came"
+  },
+  {
+   "start": 1333.21,
+   "end": 1338.63,
+   "speaker": null,
+   "text": "around in early 2020, one by Google and another by Facebook research that introduced the term"
+  },
+  {
+   "start": 1338.63,
+   "end": 1343.73,
+   "speaker": null,
+   "text": "retrieval augmented generation. Now, note that retrieval itself is not new. We know information"
+  },
+  {
+   "start": 1343.73,
+   "end": 1349.27,
+   "speaker": null,
+   "text": "retrieval is a field that's been around for decades. And we've also had systems that can do"
+  },
+  {
+   "start": 1349.27,
+   "end": 1355.15,
+   "speaker": null,
+   "text": "keyword-based information retrieval for decades. So what is new right now is the fact that"
+  },
+  {
+   "start": 1355.15,
+   "end": 1359.79,
+   "speaker": null,
+   "text": "generative models. Generative models have become much better than they used to be. So the generation"
+  },
+  {
+   "start": 1359.79,
+   "end": 1365.55,
+   "speaker": null,
+   "text": "capability is what's new. So when you look at the term RAG, the term retrieval augmented comes before"
+  },
+  {
+   "start": 1365.55,
+   "end": 1371.61,
+   "speaker": null,
+   "text": "the term generation in that acronym. So I hope that makes it clear as to the fact that the generation"
+  },
+  {
+   "start": 1371.61,
+   "end": 1378.35,
+   "speaker": null,
+   "text": "part is what we are stressing is the novel aspect of it. Now, in 2020, the way RAG was done was to"
+  },
+  {
+   "start": 1378.35,
+   "end": 1382.77,
+   "speaker": null,
+   "text": "combine sequence-to-sequence language model, which was the standard way of doing language"
+  },
+  {
+   "start": 1382.77,
+   "end": 1387.27,
+   "speaker": null,
+   "text": "modeling back then. And those models could generate text quite convincingly. And you combine"
+  },
+  {
+   "start": 1387.27,
+   "end": 1392.43,
+   "speaker": null,
+   "text": "those models with the retrieval capabilities of dense embeddings. And the Facebook research paper"
+  },
+  {
+   "start": 1392.43,
+   "end": 1397.01,
+   "speaker": null,
+   "text": "that introduced the term RAG based their work on dense embeddings of Wikipedia articles."
+  },
+  {
+   "start": 1397.63,
+   "end": 1402.21,
+   "speaker": null,
+   "text": "Now, you had the initial makings of vector embedding-based retrievals that we are taking"
+  },
+  {
+   "start": 1402.21,
+   "end": 1407.79,
+   "speaker": null,
+   "text": "for granted today. And later in 2020, GPT-3 was released. So you had the coinage of the term"
+  },
+  {
+   "start": 1407.79,
+   "end": 1414.47,
+   "speaker": null,
+   "text": "LLM or Large Language Model. And you could think of GPT-3 as one of the first large language models"
+  },
+  {
+   "start": 1414.47,
+   "end": 1418.71,
+   "speaker": null,
+   "text": "that really extended the capabilities of pre-existing models at that time. But what"
+  },
+  {
+   "start": 1418.71,
+   "end": 1424.65,
+   "speaker": null,
+   "text": "really made RAG take off, in my opinion, from 2021 and beyond was the arrival of this whole"
+  },
+  {
+   "start": 1424.65,
+   "end": 1429.73,
+   "speaker": null,
+   "text": "host of new systems that we call vector databases. And they began offering specialized features to"
+  },
+  {
+   "start": 1429.73,
+   "end": 1434.75,
+   "speaker": null,
+   "text": "make retrieval from these dense embeddings far easier and also more scalable. And this is what"
+  },
+  {
+   "start": 1434.75,
+   "end": 1438.95,
+   "speaker": null,
+   "text": "led to the explosion of all those vector database companies that we discussed about last year."
+  },
+  {
+   "start": 1439.35,
+   "end": 1444.91,
+   "speaker": null,
+   "text": "And I hope this gives some context as to the term RAG itself and how, I guess, it grew to what it has"
+  },
+  {
+   "start": 1444.91,
+   "end": 1450.99,
+   "speaker": null,
+   "text": "become today. So I guess we've been teasing this for a while on the show here. We've talked about"
+  },
+  {
+   "start": 1450.99,
+   "end": 1456.39,
+   "speaker": null,
+   "text": "graphs. We've talked a little bit about RAG to get people. Everyone's waiting for us to ask you"
+  },
+  {
+   "start": 1456.39,
+   "end": 1461.67,
+   "speaker": null,
+   "text": "the question about, you know, graph RAG and get into the topic. So without further ado, if you"
+  },
+  {
+   "start": 1461.67,
+   "end": 1467.45,
+   "speaker": null,
+   "text": "want to dive in and kind of give us an intro to that would love to hear that absolutely so let's"
+  },
+  {
+   "start": 1467.45,
+   "end": 1471.81,
+   "speaker": null,
+   "text": "understand what we were doing with rag and then going to graph rag yep so the early approach to"
+  },
+  {
+   "start": 1471.81,
+   "end": 1479.03,
+   "speaker": null,
+   "text": "doing drag uh is which we call it naive rag now and in that approach you just create chunks of"
+  },
+  {
+   "start": 1479.03,
+   "end": 1484.31,
+   "speaker": null,
+   "text": "your data you embed that using an embedding model and you store them in a vector database"
+  },
+  {
+   "start": 1484.31,
+   "end": 1490.01,
+   "speaker": null,
+   "text": "so essentially you just store the chunks on the chunk embeddings in a vector database and when"
+  },
+  {
+   "start": 1490.01,
+   "end": 1495.07,
+   "speaker": null,
+   "text": "you do a retrieval, you convert your query into an embedding model using the same embedding model"
+  },
+  {
+   "start": 1495.07,
+   "end": 1501.71,
+   "speaker": null,
+   "text": "that you used to embed the data. And this returns the most similar chunks that are similar to the"
+  },
+  {
+   "start": 1501.71,
+   "end": 1506.13,
+   "speaker": null,
+   "text": "query vector. So you typically return like the top K, like let's say top five or top 10, whatever"
+  },
+  {
+   "start": 1506.13,
+   "end": 1512.75,
+   "speaker": null,
+   "text": "number you choose. And these top K chunks can then be sent to the LLM as context to synthesize a"
+  },
+  {
+   "start": 1512.75,
+   "end": 1516.85,
+   "speaker": null,
+   "text": "response in natural language. So in a nutshell, that's kind of what you could say traditional"
+  },
+  {
+   "start": 1516.85,
+   "end": 1523.27,
+   "speaker": null,
+   "text": "RAG does. Now on paper, this naive approach to doing RAG is great, but it quickly became obvious"
+  },
+  {
+   "start": 1523.27,
+   "end": 1529.19,
+   "speaker": null,
+   "text": "that this has limitations. The first limitation is that the dense embeddings are typically done"
+  },
+  {
+   "start": 1529.19,
+   "end": 1535.09,
+   "speaker": null,
+   "text": "at the sentence level. And many user queries use keywords. And keyword-based search methods like"
+  },
+  {
+   "start": 1535.09,
+   "end": 1540.69,
+   "speaker": null,
+   "text": "BM25 can do a fair job at this, and they've been around for a long time. So towards the end of"
+  },
+  {
+   "start": 1540.69,
+   "end": 1545.19,
+   "speaker": null,
+   "text": "last year, you could see a lot of these vector database vendors starting to offer a combination"
+  },
+  {
+   "start": 1545.19,
+   "end": 1550.09,
+   "speaker": null,
+   "text": "of hybrid search methods and the term hybrid search itself becoming more popular, where you"
+  },
+  {
+   "start": 1550.09,
+   "end": 1555.13,
+   "speaker": null,
+   "text": "perform both keyword-based search, which is a form of sparse vector search, with dense vector"
+  },
+  {
+   "start": 1555.13,
+   "end": 1560.27,
+   "speaker": null,
+   "text": "search, which is a search via dense embeddings. And you pass the retrieved chunks from either of"
+  },
+  {
+   "start": 1560.27,
+   "end": 1565.79,
+   "speaker": null,
+   "text": "these approaches to a re-ranker module. So you had specialized modules that do re-ranking that give"
+  },
+  {
+   "start": 1565.79,
+   "end": 1571.55,
+   "speaker": null,
+   "text": "you the most relevant chunks from either of these retrievals. And this is how you combine the sparse"
+  },
+  {
+   "start": 1571.55,
+   "end": 1576.11,
+   "speaker": null,
+   "text": "and dense vectors into what you call hybrid search. Now, even hybrid search can have its"
+  },
+  {
+   "start": 1576.11,
+   "end": 1580.93,
+   "speaker": null,
+   "text": "limitations, which is, I guess, where people began exploring further options earlier this year and"
+  },
+  {
+   "start": 1580.93,
+   "end": 1587.03,
+   "speaker": null,
+   "text": "maybe beyond. Because neither sparse nor dense embeddings can capture explicit relationships"
+  },
+  {
+   "start": 1587.03,
+   "end": 1591.93,
+   "speaker": null,
+   "text": "between entities very well. And I'll demonstrate this with an example. In certain cases, you can"
+  },
+  {
+   "start": 1591.93,
+   "end": 1597.75,
+   "speaker": null,
+   "text": "really benefit by modeling some of these entities explicitly. So let's look at an example of"
+  },
+  {
+   "start": 1597.75,
+   "end": 1603.63,
+   "speaker": null,
+   "text": "a professor and let's say the PhD students, the professor is advising. So let's say you had a"
+  },
+  {
+   "start": 1603.63,
+   "end": 1607.61,
+   "speaker": null,
+   "text": "block of text, which is talking about the students and the professor and a bunch of other things"
+  },
+  {
+   "start": 1607.61,
+   "end": 1613.61,
+   "speaker": null,
+   "text": "related to their work in the university. So in natural language, we understand the relationship"
+  },
+  {
+   "start": 1613.61,
+   "end": 1620.17,
+   "speaker": null,
+   "text": "between the professor and the student as follows. Student X worked with professor Y, because we know"
+  },
+  {
+   "start": 1620.17,
+   "end": 1624.77,
+   "speaker": null,
+   "text": "that the act of being a student of a professor means that you worked with them. But in the text"
+  },
+  {
+   "start": 1624.77,
+   "end": 1630.75,
+   "speaker": null,
+   "text": "itself you may not have expressed it that way the text may be written as so and so person x was a"
+  },
+  {
+   "start": 1630.75,
+   "end": 1637.03,
+   "speaker": null,
+   "text": "student of person y now if you try to search this using the query who did x work with but this is a"
+  },
+  {
+   "start": 1637.03,
+   "end": 1641.47,
+   "speaker": null,
+   "text": "very intuitive question in natural language we humans immediately can put two and two together"
+  },
+  {
+   "start": 1641.47,
+   "end": 1648.69,
+   "speaker": null,
+   "text": "that work with and a student relationship are more or less semantically similar here so we are able"
+  },
+  {
+   "start": 1648.69,
+   "end": 1653.33,
+   "speaker": null,
+   "text": "to piece together this information and know that a person was a student of someone and inherently"
+  },
+  {
+   "start": 1653.33,
+   "end": 1657.27,
+   "speaker": null,
+   "text": "they worked with that person. However, if you try to search for this using vector search,"
+  },
+  {
+   "start": 1657.81,
+   "end": 1662.23,
+   "speaker": null,
+   "text": "the dense embedding may not capture the relationship correctly where student of isn't"
+  },
+  {
+   "start": 1662.23,
+   "end": 1668.01,
+   "speaker": null,
+   "text": "close enough to work with in the vector space. So your vector search alone may not retrieve this"
+  },
+  {
+   "start": 1668.01,
+   "end": 1672.89,
+   "speaker": null,
+   "text": "answer because you didn't model the relationships in that explicit way. However, if you had chosen"
+  },
+  {
+   "start": 1672.89,
+   "end": 1677.77,
+   "speaker": null,
+   "text": "to model this as a graph, you would explicitly capture this relationship using this concept of"
+  },
+  {
+   "start": 1677.77,
+   "end": 1684.63,
+   "speaker": null,
+   "text": "a triple, which is person X worked with person Y. So this is the idea of where triples come in."
+  },
+  {
+   "start": 1684.69,
+   "end": 1689.05,
+   "speaker": null,
+   "text": "A triple essentially is two nodes that are connected via a relationship. You have a source"
+  },
+  {
+   "start": 1689.05,
+   "end": 1695.17,
+   "speaker": null,
+   "text": "and a target. And the person X is a source, person Y is a target, and the worked with is what"
+  },
+  {
+   "start": 1695.17,
+   "end": 1700.95,
+   "speaker": null,
+   "text": "represents the relationship. So the very powerful idea here is that where graphs come into this"
+  },
+  {
+   "start": 1700.95,
+   "end": 1706.45,
+   "speaker": null,
+   "text": "whole picture and why it's relevant to RAG is that you can actually provide additional valuable"
+  },
+  {
+   "start": 1706.45,
+   "end": 1714.21,
+   "speaker": null,
+   "text": "context to an LLM by modeling these relationships explicitly and simultaneously retrieving both from"
+  },
+  {
+   "start": 1714.21,
+   "end": 1720.81,
+   "speaker": null,
+   "text": "a dense embedding vector search as well as a graph traversal and then using the retrievals"
+  },
+  {
+   "start": 1720.81,
+   "end": 1726.65,
+   "speaker": null,
+   "text": "in combination with one another to provide additional context to the generation LLM so"
+  },
+  {
+   "start": 1726.65,
+   "end": 1730.71,
+   "speaker": null,
+   "text": "that you can actually include this explicit relationship in your answer. And this actually"
+  },
+  {
+   "start": 1730.71,
+   "end": 1735.57,
+   "speaker": null,
+   "text": "has been proven in practice from some work that's been done recently. I want to ask a question that"
+  },
+  {
+   "start": 1735.57,
+   "end": 1740.31,
+   "speaker": null,
+   "text": "maybe a bit of a stretch, but could, as you were describing that and that failure of making those"
+  },
+  {
+   "start": 1740.31,
+   "end": 1745.63,
+   "speaker": null,
+   "text": "explicit, if you're doing that, could that lead to hallucination in terms of your output from the"
+  },
+  {
+   "start": 1745.63,
+   "end": 1750.01,
+   "speaker": null,
+   "text": "model? Because it's not able to make that explicit. And so it's still trying to provide"
+  },
+  {
+   "start": 1750.01,
+   "end": 1754.39,
+   "speaker": null,
+   "text": "information and it comes up with whatever it comes up with. Is that a possibility there?"
+  },
+  {
+   "start": 1754.73,
+   "end": 1759.01,
+   "speaker": null,
+   "text": "That's a very fair point. And you're absolutely right. Hallucination, I think it's definitely"
+  },
+  {
+   "start": 1759.01,
+   "end": 1763.63,
+   "speaker": null,
+   "text": "a high possibility or like it's definitely likely in certain scenarios. You obviously"
+  },
+  {
+   "start": 1763.63,
+   "end": 1767.33,
+   "speaker": null,
+   "text": "cannot predict when hallucination happens, which is a big issue in general with LLMs."
+  },
+  {
+   "start": 1767.87,
+   "end": 1774.29,
+   "speaker": null,
+   "text": "Now, I think I definitely want to expand on this a little bit. The selling point for graph rag,"
+  },
+  {
+   "start": 1774.97,
+   "end": 1778.33,
+   "speaker": null,
+   "text": "by the way, the process I was just talking about before is essentially what you could"
+  },
+  {
+   "start": 1778.33,
+   "end": 1782.95,
+   "speaker": null,
+   "text": "loosely define as graph rag, where you bring a graph as part of the retrieval process."
+  },
+  {
+   "start": 1783.51,
+   "end": 1789.51,
+   "speaker": null,
+   "text": "Now, the so-called, I guess, benefit of graph rag, as it was, you could say, marketed in the last"
+  },
+  {
+   "start": 1789.51,
+   "end": 1796.09,
+   "speaker": null,
+   "text": "several months by various sources is the fact that it reduces hallucinations. And it's important"
+  },
+  {
+   "start": 1796.09,
+   "end": 1802.87,
+   "speaker": null,
+   "text": "to note that whenever context is provided to an LLM for the purposes of generation, essentially"
+  },
+  {
+   "start": 1802.87,
+   "end": 1808.67,
+   "speaker": null,
+   "text": "you provide a prompt and prompt is what LLM uses to provide a response. In the event of providing"
+  },
+  {
+   "start": 1808.67,
+   "end": 1813.17,
+   "speaker": null,
+   "text": "such a prompt, it's always possible that at some point of time you will have a hallucination. It"
+  },
+  {
+   "start": 1813.17,
+   "end": 1816.55,
+   "speaker": null,
+   "text": "doesn't matter whether the information came from a graph or the information came from a vector"
+  },
+  {
+   "start": 1816.55,
+   "end": 1822.01,
+   "speaker": null,
+   "text": "retrieval, the source of the information is irrelevant. So the very act of using an LLM to"
+  },
+  {
+   "start": 1822.01,
+   "end": 1827.19,
+   "speaker": null,
+   "text": "generate text means that there is an inherent chance of hallucination. So I wouldn't state that"
+  },
+  {
+   "start": 1827.19,
+   "end": 1831.87,
+   "speaker": null,
+   "text": "the benefit of GraphRag is that it eliminates or reduces hallucination. What I would state the"
+  },
+  {
+   "start": 1831.87,
+   "end": 1838.75,
+   "speaker": null,
+   "text": "benefit is that it actually increases the chance of factual accuracy in the sense that a relationship"
+  },
+  {
+   "start": 1838.75,
+   "end": 1844.31,
+   "speaker": null,
+   "text": "that was not explicitly captured in this vector embedding is now explicitly captured in the graph"
+  },
+  {
+   "start": 1844.31,
+   "end": 1851.73,
+   "speaker": null,
+   "text": "And by providing both these pieces of context to the LLM, you're essentially increasing the chances of a factually correct or a more relevant response."
+  },
+  {
+   "start": 1852.11,
+   "end": 1858.55,
+   "speaker": null,
+   "text": "Yeah. So one of the things I'm thinking about is people might have some thoughts in their mind."
+  },
+  {
+   "start": 1858.63,
+   "end": 1867.31,
+   "speaker": null,
+   "text": "Like, I know maybe people have built some sort of naive RAG system or maybe even implemented some advanced RAG methodologies."
+  },
+  {
+   "start": 1867.31,
+   "end": 1870.69,
+   "speaker": null,
+   "text": "But most of the time what they've had is a sort of set of documents."
+  },
+  {
+   "start": 1870.87,
+   "end": 1873.03,
+   "speaker": null,
+   "text": "Like you say, they split up into chunks."
+  },
+  {
+   "start": 1873.03,
+   "end": 1879.39,
+   "speaker": null,
+   "text": "they embed those they retrieve one or more chunks maybe in a even in a hybrid way or in some advanced"
+  },
+  {
+   "start": 1879.39,
+   "end": 1885.17,
+   "speaker": null,
+   "text": "way but here you're saying you're combining the the vector approach and the graph approach i'm"
+  },
+  {
+   "start": 1885.17,
+   "end": 1891.55,
+   "speaker": null,
+   "text": "wondering if you could break down very concretely for us the data side so if i if i have like"
+  },
+  {
+   "start": 1891.55,
+   "end": 1896.57,
+   "speaker": null,
+   "text": "documents or if i have internal data what i would need to have in place and how i would construct"
+  },
+  {
+   "start": 1896.57,
+   "end": 1903.45,
+   "speaker": null,
+   "text": "the data side to be ready to do graph rag and then at the time that i let's say i receive a user"
+  },
+  {
+   "start": 1903.45,
+   "end": 1911.17,
+   "speaker": null,
+   "text": "query question in my chat bot or whatever that is what is actually kind of concretely retrieved"
+  },
+  {
+   "start": 1911.17,
+   "end": 1916.01,
+   "speaker": null,
+   "text": "and how is that combined or how could that be combined with the prompt into the model so"
+  },
+  {
+   "start": 1916.01,
+   "end": 1921.15,
+   "speaker": null,
+   "text": "just walking us through that those kind of very concrete things might be helpful for people sure"
+  },
+  {
+   "start": 1921.35,
+   "end": 1922.17,
+   "speaker": null,
+   "text": "That makes a lot of sense."
+  },
+  {
+   "start": 1922.75,
+   "end": 1926.03,
+   "speaker": null,
+   "text": "So the two key stages in any RAG application,"
+  },
+  {
+   "start": 1926.17,
+   "end": 1927.17,
+   "speaker": null,
+   "text": "not just GraphRAG,"
+  },
+  {
+   "start": 1927.51,
+   "end": 1931.31,
+   "speaker": null,
+   "text": "is the fact that you divide it into an indexing stage"
+  },
+  {
+   "start": 1931.31,
+   "end": 1933.95,
+   "speaker": null,
+   "text": "and a retrieval or a serving stage."
+  },
+  {
+   "start": 1934.53,
+   "end": 1938.21,
+   "speaker": null,
+   "text": "So to get the data in and store it and index it"
+  },
+  {
+   "start": 1938.21,
+   "end": 1939.67,
+   "speaker": null,
+   "text": "is what we call as indexing stage."
+  },
+  {
+   "start": 1940.15,
+   "end": 1942.27,
+   "speaker": null,
+   "text": "So this is the stage that is upfront or upstream"
+  },
+  {
+   "start": 1942.27,
+   "end": 1945.61,
+   "speaker": null,
+   "text": "where you have data that already exists"
+  },
+  {
+   "start": 1945.61,
+   "end": 1948.07,
+   "speaker": null,
+   "text": "in different structured or unstructured sources."
+  },
+  {
+   "start": 1948.07,
+   "end": 1966.57,
+   "speaker": null,
+   "text": "Now, you could apply a variety of techniques, including using NLMs itself for this stage, where you could extract the entities or you could say named entities from the unstructured data or structured data that already exists and store them as entities or nodes in a graph database."
+  },
+  {
+   "start": 1967.19,
+   "end": 1970.91,
+   "speaker": null,
+   "text": "And simultaneously, you can also extract relationships from this unstructured text."
+  },
+  {
+   "start": 1971.03,
+   "end": 1973.59,
+   "speaker": null,
+   "text": "There are many different methods that you could use to extract relationships."
+  },
+  {
+   "start": 1974.29,
+   "end": 1982.51,
+   "speaker": null,
+   "text": "Now, what I've noticed in recent times is a lot of these recent papers are using LLMs to help with this information extraction step,"
+  },
+  {
+   "start": 1982.87,
+   "end": 1988.01,
+   "speaker": null,
+   "text": "where you actually use the LLM to extract portions of your chunks."
+  },
+  {
+   "start": 1988.01,
+   "end": 1995.07,
+   "speaker": null,
+   "text": "And then from those portions, you further refine it and say, OK, from this block of text, tell me what are the triples,"
+  },
+  {
+   "start": 1995.25,
+   "end": 2000.17,
+   "speaker": null,
+   "text": "which is nodes connected to other nodes by a relationship, exist in that block of text."
+  },
+  {
+   "start": 2000.71,
+   "end": 2003.53,
+   "speaker": null,
+   "text": "So once all the triples are extracted,"
+  },
+  {
+   "start": 2004.03,
+   "end": 2006.03,
+   "speaker": null,
+   "text": "they're essentially stored in a graph database."
+  },
+  {
+   "start": 2006.67,
+   "end": 2009.37,
+   "speaker": null,
+   "text": "And simultaneously, you can also have a parallel pipeline"
+  },
+  {
+   "start": 2009.37,
+   "end": 2012.31,
+   "speaker": null,
+   "text": "that stores the vector embeddings in a vector database."
+  },
+  {
+   "start": 2012.71,
+   "end": 2016.01,
+   "speaker": null,
+   "text": "In some cases, you can have both the vectors"
+  },
+  {
+   "start": 2016.01,
+   "end": 2019.53,
+   "speaker": null,
+   "text": "as well as the graph entities sitting in the same database."
+  },
+  {
+   "start": 2019.95,
+   "end": 2021.49,
+   "speaker": null,
+   "text": "Certain databases have those features."
+  },
+  {
+   "start": 2022.05,
+   "end": 2024.91,
+   "speaker": null,
+   "text": "In other cases, you may not want to have them both in the same database."
+  },
+  {
+   "start": 2024.91,
+   "end": 2028.17,
+   "speaker": null,
+   "text": "You may want to leverage the graph database for its strengths"
+  },
+  {
+   "start": 2028.17,
+   "end": 2029.99,
+   "speaker": null,
+   "text": "and the vector database for its strengths."
+  },
+  {
+   "start": 2030.17,
+   "end": 2034.19,
+   "speaker": null,
+   "text": "And you may also have pre-existing workflows that already have the data in those systems."
+  },
+  {
+   "start": 2034.81,
+   "end": 2043.15,
+   "speaker": null,
+   "text": "So it's perfectly valid to have your independent sources of data move the respective data into those respective databases."
+  },
+  {
+   "start": 2043.47,
+   "end": 2048.71,
+   "speaker": null,
+   "text": "For example, your graph entities would go into your graph database and the vector embeddings would go into a vector database."
+  },
+  {
+   "start": 2049.13,
+   "end": 2056.61,
+   "speaker": null,
+   "text": "Downstream of this, you could do additional post-processing, like linking the chunk reference IDs to individual entities in the graph."
+  },
+  {
+   "start": 2056.61,
+   "end": 2062.19,
+   "speaker": null,
+   "text": "essentially the node that represents an entity in the graph can have an id that links it back to"
+  },
+  {
+   "start": 2062.19,
+   "end": 2066.85,
+   "speaker": null,
+   "text": "which chunk it is a part of so that when you retrieve a particular chunk you can actually"
+  },
+  {
+   "start": 2066.85,
+   "end": 2071.59,
+   "speaker": null,
+   "text": "point to which entities are existing in that chunk so these are a lot of additional upfront"
+  },
+  {
+   "start": 2071.59,
+   "end": 2077.33,
+   "speaker": null,
+   "text": "steps that people are doing to construct both the graph as well as the vector store and once this"
+  },
+  {
+   "start": 2077.33,
+   "end": 2082.91,
+   "speaker": null,
+   "text": "indexing stage is complete the retrieval stage can actually begin which is the stage that we are"
+  },
+  {
+   "start": 2082.91,
+   "end": 2088.11,
+   "speaker": null,
+   "text": "very familiar with. You have a user query that comes in in natural language. You transform that"
+  },
+  {
+   "start": 2088.11,
+   "end": 2094.57,
+   "speaker": null,
+   "text": "into an embedding. You find a similarity search on that embedding, which returns the most similar"
+  },
+  {
+   "start": 2094.57,
+   "end": 2099.43,
+   "speaker": null,
+   "text": "vectors from the vector database. And then simultaneously, you can also use whatever"
+  },
+  {
+   "start": 2099.43,
+   "end": 2104.87,
+   "speaker": null,
+   "text": "methods you have to translate that query into a graph query and retrieve the entities and"
+  },
+  {
+   "start": 2104.87,
+   "end": 2109.31,
+   "speaker": null,
+   "text": "relations from the graph that answer that same question, and then use a re-ranker to combine"
+  },
+  {
+   "start": 2109.31,
+   "end": 2113.85,
+   "speaker": null,
+   "text": "the retrievals in a way that provides additional context to the LLM for generation."
+  },
+  {
+   "start": 2113.85,
+   "end": 2119.87,
+   "speaker": null,
+   "text": "So again, just to summarize the two key stages in the RAG pipeline include indexing and serving."
+  },
+  {
+   "start": 2120.45,
+   "end": 2126.07,
+   "speaker": null,
+   "text": "And each of these stages has a suite of tools that you can use to help the user achieve the"
+  },
+  {
+   "start": 2126.07,
+   "end": 2126.81,
+   "speaker": null,
+   "text": "required outcome."
+  },
+  {
+   "start": 2135.33,
+   "end": 2141.03,
+   "speaker": null,
+   "text": "Well, our friends over at SpeakEasy have the complete platform for API developer experience."
+  },
+  {
+   "start": 2141.19,
+   "end": 2146.69,
+   "speaker": null,
+   "text": "They can generate SDKs, Terraform providers, API testing, docs, and more."
+  },
+  {
+   "start": 2146.69,
+   "end": 2153.19,
+   "speaker": null,
+   "text": "and they just released a new version of their python sdk generation that's optimized for anyone"
+  },
+  {
+   "start": 2153.19,
+   "end": 2160.55,
+   "speaker": null,
+   "text": "building an ai api every python sdk comes with pydantic models for request and response objects"
+  },
+  {
+   "start": 2160.55,
+   "end": 2168.35,
+   "speaker": null,
+   "text": "and http x client for async and synchronous method calls and support for server sent events"
+  },
+  {
+   "start": 2168.35,
+   "end": 2174.33,
+   "speaker": null,
+   "text": "as well speakeasy is everything you need to give your python users an amazing experience"
+  },
+  {
+   "start": 2174.33,
+   "end": 2182.39,
+   "speaker": null,
+   "text": "integrating with your API. Learn more at speakeasy.com slash Python. Again, speakeasy.com"
+  },
+  {
+   "start": 2182.39,
+   "end": 2202.15,
+   "speaker": null,
+   "text": "slash Python. So I am, uh, here we are after break. I am still thinking about what you were"
+  },
+  {
+   "start": 2202.15,
+   "end": 2207.09,
+   "speaker": null,
+   "text": "telling us going into break and trying to grok it myself. And I'm kind of thinking about how I"
+  },
+  {
+   "start": 2207.09,
+   "end": 2213.81,
+   "speaker": null,
+   "text": "can use it in a practical sense to help me get it down and kind of get it from the notional sense"
+  },
+  {
+   "start": 2213.81,
+   "end": 2217.67,
+   "speaker": null,
+   "text": "into more of a practical thing that I can go do"
+  },
+  {
+   "start": 2217.67,
+   "end": 2219.53,
+   "speaker": null,
+   "text": "after we stop talking on the podcast."
+  },
+  {
+   "start": 2219.99,
+   "end": 2221.37,
+   "speaker": null,
+   "text": "Can you give me like an example,"
+  },
+  {
+   "start": 2221.87,
+   "end": 2224.83,
+   "speaker": null,
+   "text": "something really hands-on that folks out there"
+  },
+  {
+   "start": 2224.83,
+   "end": 2228.99,
+   "speaker": null,
+   "text": "might be doing that really puts it into that,"
+  },
+  {
+   "start": 2229.13,
+   "end": 2232.43,
+   "speaker": null,
+   "text": "okay, I get it, now I'm going to go do it kind of context?"
+  },
+  {
+   "start": 2233.03,
+   "end": 2235.35,
+   "speaker": null,
+   "text": "I actually have a repo that I can share"
+  },
+  {
+   "start": 2235.35,
+   "end": 2236.99,
+   "speaker": null,
+   "text": "once we're done with this conversation."
+  },
+  {
+   "start": 2237.39,
+   "end": 2239.47,
+   "speaker": null,
+   "text": "And I would love for people to pick this up"
+  },
+  {
+   "start": 2239.47,
+   "end": 2240.33,
+   "speaker": null,
+   "text": "and experiment with it."
+  },
+  {
+   "start": 2240.71,
+   "end": 2242.39,
+   "speaker": null,
+   "text": "And obviously, because I work at a company"
+  },
+  {
+   "start": 2242.39,
+   "end": 2243.87,
+   "speaker": null,
+   "text": "that builds a graph database,"
+  },
+  {
+   "start": 2243.97,
+   "end": 2246.07,
+   "speaker": null,
+   "text": "I'm very eager to talk to users"
+  },
+  {
+   "start": 2246.07,
+   "end": 2247.51,
+   "speaker": null,
+   "text": "who are using these kinds of tools."
+  },
+  {
+   "start": 2247.83,
+   "end": 2248.95,
+   "speaker": null,
+   "text": "So for my experiment,"
+  },
+  {
+   "start": 2249.09,
+   "end": 2250.83,
+   "speaker": null,
+   "text": "I've used Kuzu as a graph database"
+  },
+  {
+   "start": 2250.83,
+   "end": 2252.25,
+   "speaker": null,
+   "text": "and LanceDB as a vector database"
+  },
+  {
+   "start": 2252.25,
+   "end": 2253.87,
+   "speaker": null,
+   "text": "because each of these, as I mentioned,"
+  },
+  {
+   "start": 2253.99,
+   "end": 2256.55,
+   "speaker": null,
+   "text": "have their own benefits in their domains."
+  },
+  {
+   "start": 2257.29,
+   "end": 2259.15,
+   "speaker": null,
+   "text": "And a practical example"
+  },
+  {
+   "start": 2259.15,
+   "end": 2260.77,
+   "speaker": null,
+   "text": "that I want to demonstrate is this."
+  },
+  {
+   "start": 2261.25,
+   "end": 2262.91,
+   "speaker": null,
+   "text": "So the data set I'm thinking about,"
+  },
+  {
+   "start": 2263.41,
+   "end": 2265.07,
+   "speaker": null,
+   "text": "which I can showcase in the repo,"
+  },
+  {
+   "start": 2265.31,
+   "end": 2267.65,
+   "speaker": null,
+   "text": "is you have a block of text"
+  },
+  {
+   "start": 2267.65,
+   "end": 2269.79,
+   "speaker": null,
+   "text": "about the scientist, Madam Curie."
+  },
+  {
+   "start": 2270.11,
+   "end": 2271.85,
+   "speaker": null,
+   "text": "You know, she discovered radium and polonium"
+  },
+  {
+   "start": 2271.85,
+   "end": 2278.27,
+   "speaker": null,
+   "text": "and she won two Nobel Prizes and she was related to Pierre Curie. They were spouses and she also"
+  },
+  {
+   "start": 2278.27,
+   "end": 2284.19,
+   "speaker": null,
+   "text": "was related to other scientists in the whole ecosystem. So I have a text sample that contains"
+  },
+  {
+   "start": 2284.19,
+   "end": 2289.81,
+   "speaker": null,
+   "text": "Madame Curie's contributions to science and the relationships that existed in her life."
+  },
+  {
+   "start": 2289.81,
+   "end": 2296.05,
+   "speaker": null,
+   "text": "So this is unstructured text. So the first step is we can do two things here. We can do the"
+  },
+  {
+   "start": 2296.05,
+   "end": 2302.11,
+   "speaker": null,
+   "text": "conventional naive RAG retrieval, where I try to ask a question, who did Pierre Curie work with?"
+  },
+  {
+   "start": 2302.69,
+   "end": 2306.99,
+   "speaker": null,
+   "text": "And that's a very simple question to answer. And a vector search will definitely give you an answer"
+  },
+  {
+   "start": 2306.99,
+   "end": 2313.61,
+   "speaker": null,
+   "text": "if you embed the text and do the required steps. So what I noticed in this data set is there is an"
+  },
+  {
+   "start": 2313.61,
+   "end": 2317.65,
+   "speaker": null,
+   "text": "implicit relationship. And this is why I gave that example earlier about the professor and the"
+  },
+  {
+   "start": 2317.65,
+   "end": 2323.71,
+   "speaker": null,
+   "text": "students. There is one particular person in this data set, Paul Langevin, who was a student of"
+  },
+  {
+   "start": 2323.71,
+   "end": 2328.37,
+   "speaker": null,
+   "text": "Pierre Curie and who later had a relationship with Marie Curie after Pierre Curie passed away."
+  },
+  {
+   "start": 2328.91,
+   "end": 2334.79,
+   "speaker": null,
+   "text": "So it's mentioned in the text that Paul Langevin was a student of Pierre Curie. Now, the question"
+  },
+  {
+   "start": 2334.79,
+   "end": 2339.83,
+   "speaker": null,
+   "text": "asks, who did Pierre Curie work with? We obviously know that Pierre Curie worked with Madam Curie to"
+  },
+  {
+   "start": 2339.83,
+   "end": 2344.43,
+   "speaker": null,
+   "text": "find or discover these elements. Now, we also know implicitly that Pierre Curie worked with Paul"
+  },
+  {
+   "start": 2344.43,
+   "end": 2349.63,
+   "speaker": null,
+   "text": "Langevin, who was his student. The vector search, if you naively chunk these and store them in a"
+  },
+  {
+   "start": 2349.63,
+   "end": 2354.59,
+   "speaker": null,
+   "text": "vector database, which I do in LanceDB, gives me one of the answers. It gives me Marie Curie"
+  },
+  {
+   "start": 2354.59,
+   "end": 2360.33,
+   "speaker": null,
+   "text": "worked with PR Curie. But the graph search, because of the fact that I explicitly insert"
+  },
+  {
+   "start": 2360.33,
+   "end": 2364.73,
+   "speaker": null,
+   "text": "the relationship and I have some code that shows how the information was extracted from the"
+  },
+  {
+   "start": 2364.73,
+   "end": 2370.05,
+   "speaker": null,
+   "text": "unstructured data using the Lama Index framework. So it's very intuitive and easy to begin"
+  },
+  {
+   "start": 2370.05,
+   "end": 2375.49,
+   "speaker": null,
+   "text": "experimenting once you actually install the required packages. So what I'm getting at here is in the"
+  },
+  {
+   "start": 2375.49,
+   "end": 2381.17,
+   "speaker": null,
+   "text": "graph, I was able to retrieve both the answers, like Paul Langevin as well as Marie Curie who"
+  },
+  {
+   "start": 2381.17,
+   "end": 2385.85,
+   "speaker": null,
+   "text": "worked with Pierre Curie. And rather than just using the result from the graph, there may be"
+  },
+  {
+   "start": 2385.85,
+   "end": 2391.47,
+   "speaker": null,
+   "text": "other scenarios where my question may have been a little bit more vague or fuzzy, and a vector search"
+  },
+  {
+   "start": 2391.47,
+   "end": 2395.17,
+   "speaker": null,
+   "text": "might have given me a better result. I'm sure if you tinker with the data set and the questions"
+  },
+  {
+   "start": 2395.17,
+   "end": 2401.03,
+   "speaker": null,
+   "text": "here, you'll find such examples. So what I've done is I've included a re-ranker downstream of"
+  },
+  {
+   "start": 2401.03,
+   "end": 2407.17,
+   "speaker": null,
+   "text": "the vector search and the graph search. And when I retrieve the result and pass it as context to"
+  },
+  {
+   "start": 2407.17,
+   "end": 2414.09,
+   "speaker": null,
+   "text": "the LLM, I'm adding that re-ranker step so that I get the most relevant graph search results as well"
+  },
+  {
+   "start": 2414.09,
+   "end": 2417.93,
+   "speaker": null,
+   "text": "as the most relevant vector search results. In this case, the vector search missed one of the"
+  },
+  {
+   "start": 2417.93,
+   "end": 2423.83,
+   "speaker": null,
+   "text": "entities, but the graph search captured it. So the combined context from both these retrievals"
+  },
+  {
+   "start": 2423.83,
+   "end": 2428.45,
+   "speaker": null,
+   "text": "allowed me to get the generator model to actually give me the correct response."
+  },
+  {
+   "start": 2429.35,
+   "end": 2431.33,
+   "speaker": null,
+   "text": "And if you want to experiment more with this,"
+  },
+  {
+   "start": 2431.37,
+   "end": 2432.29,
+   "speaker": null,
+   "text": "I think it's pretty straightforward"
+  },
+  {
+   "start": 2432.29,
+   "end": 2433.31,
+   "speaker": null,
+   "text": "to come up with other queries"
+  },
+  {
+   "start": 2433.31,
+   "end": 2435.61,
+   "speaker": null,
+   "text": "that will show the reverse result to be true,"
+  },
+  {
+   "start": 2435.71,
+   "end": 2439.57,
+   "speaker": null,
+   "text": "where the semantic match between the vector search"
+  },
+  {
+   "start": 2439.57,
+   "end": 2441.19,
+   "speaker": null,
+   "text": "and the query might be closer."
+  },
+  {
+   "start": 2441.49,
+   "end": 2442.59,
+   "speaker": null,
+   "text": "You might get a more relevant result"
+  },
+  {
+   "start": 2442.59,
+   "end": 2443.25,
+   "speaker": null,
+   "text": "from the vector search"
+  },
+  {
+   "start": 2443.25,
+   "end": 2444.93,
+   "speaker": null,
+   "text": "and the graph search missed the result"
+  },
+  {
+   "start": 2444.93,
+   "end": 2446.41,
+   "speaker": null,
+   "text": "because of a mismatch."
+  },
+  {
+   "start": 2446.93,
+   "end": 2448.87,
+   "speaker": null,
+   "text": "So that's kind of where I'm going at here."
+  },
+  {
+   "start": 2449.17,
+   "end": 2451.93,
+   "speaker": null,
+   "text": "There are many ways you can combine vector search"
+  },
+  {
+   "start": 2451.93,
+   "end": 2455.17,
+   "speaker": null,
+   "text": "and graph reversals to improve the retrieval accuracy."
+  },
+  {
+   "start": 2455.69,
+   "end": 2457.25,
+   "speaker": null,
+   "text": "So I'd love for the community"
+  },
+  {
+   "start": 2457.25,
+   "end": 2460.01,
+   "speaker": null,
+   "text": "to think about these individual parts."
+  },
+  {
+   "start": 2460.37,
+   "end": 2462.99,
+   "speaker": null,
+   "text": "I think my biggest takeaway from what I've seen"
+  },
+  {
+   "start": 2462.99,
+   "end": 2464.83,
+   "speaker": null,
+   "text": "in the last few months of reading the literature"
+  },
+  {
+   "start": 2464.83,
+   "end": 2467.33,
+   "speaker": null,
+   "text": "and talking to people who are questioning"
+  },
+  {
+   "start": 2467.33,
+   "end": 2468.39,
+   "speaker": null,
+   "text": "what GraphRAG is,"
+  },
+  {
+   "start": 2468.89,
+   "end": 2471.89,
+   "speaker": null,
+   "text": "is that people tend to think of GraphRAG"
+  },
+  {
+   "start": 2471.89,
+   "end": 2474.89,
+   "speaker": null,
+   "text": "as like a graph-based solution alone."
+  },
+  {
+   "start": 2475.29,
+   "end": 2477.09,
+   "speaker": null,
+   "text": "Whereas the more I think about it,"
+  },
+  {
+   "start": 2477.09,
+   "end": 2479.87,
+   "speaker": null,
+   "text": "I think that the two approaches"
+  },
+  {
+   "start": 2479.87,
+   "end": 2483.21,
+   "speaker": null,
+   "text": "of using dense vector retrieval and using graphs"
+  },
+  {
+   "start": 2483.21,
+   "end": 2485.89,
+   "speaker": null,
+   "text": "kind of go hand in hand for the purposes of RAG."
+  },
+  {
+   "start": 2486.43,
+   "end": 2494.01,
+   "speaker": null,
+   "text": "All this being said, there are a lot of, I guess, conflicting articles that you may see online and blog posts claiming that this is the way to do GraphRag."
+  },
+  {
+   "start": 2494.01,
+   "end": 2503.61,
+   "speaker": null,
+   "text": "The key takeaway for everyone should be, think of it as a suite of tools and methodologies that come together to enhance retrieval in a way that you can get better generation."
+  },
+  {
+   "start": 2504.21,
+   "end": 2511.55,
+   "speaker": null,
+   "text": "I would love to maybe double click on one of the things that you mentioned, which I had in my mind and I think other people might have in their mind."
+  },
+  {
+   "start": 2511.55,
+   "end": 2518.23,
+   "speaker": null,
+   "text": "mainly because i don't know how many years ago it was five or six years ago i was doing some graph"
+  },
+  {
+   "start": 2518.23,
+   "end": 2523.89,
+   "speaker": null,
+   "text": "related data work and i know i looked at a lot of things at that time there was even a whole"
+  },
+  {
+   "start": 2523.89,
+   "end": 2530.99,
+   "speaker": null,
+   "text": "area of research called automatic or automated knowledge graph creation and there's sort of"
+  },
+  {
+   "start": 2530.99,
+   "end": 2537.65,
+   "speaker": null,
+   "text": "this idea that you know if once you have a graph there's so much that is opened up to you in terms"
+  },
+  {
+   "start": 2537.65,
+   "end": 2543.75,
+   "speaker": null,
+   "text": "of querying and the rich structure and all of that but sometimes it can be daunting to construct"
+  },
+  {
+   "start": 2543.75,
+   "end": 2549.31,
+   "speaker": null,
+   "text": "the graph in the first place and you mentioned kind of this nice tooling around llama index and"
+  },
+  {
+   "start": 2549.31,
+   "end": 2555.57,
+   "speaker": null,
+   "text": "of course we we had jerry on the on the show in the past and such an amazing project there that's"
+  },
+  {
+   "start": 2555.57,
+   "end": 2560.43,
+   "speaker": null,
+   "text": "helping many people but i'm wondering if i could double click on that point like what has been your"
+  },
+  {
+   "start": 2560.43,
+   "end": 2567.23,
+   "speaker": null,
+   "text": "experience kind of current state in terms of how much work and how hard it is to do that"
+  },
+  {
+   "start": 2567.23,
+   "end": 2572.75,
+   "speaker": null,
+   "text": "graph construction piece in addition to because I think one of the things people love about rag"
+  },
+  {
+   "start": 2572.75,
+   "end": 2578.07,
+   "speaker": null,
+   "text": "right is you just kind of put a bunch of documents in and hands off you construct these"
+  },
+  {
+   "start": 2578.07,
+   "end": 2584.41,
+   "speaker": null,
+   "text": "chunks and oh cool like you get some some nifty uh things out of it of course there's the element"
+  },
+  {
+   "start": 2584.41,
+   "end": 2590.15,
+   "speaker": null,
+   "text": "that you you highlighted which is sometimes it's hard for people to get that last bit of performance"
+  },
+  {
+   "start": 2590.15,
+   "end": 2596.59,
+   "speaker": null,
+   "text": "that isn't you know captured by naive rag but yeah on that on that graph data construction piece"
+  },
+  {
+   "start": 2596.59,
+   "end": 2601.63,
+   "speaker": null,
+   "text": "yeah how does that look right now and what have you found to be useful you hit the nail on the"
+  },
+  {
+   "start": 2601.63,
+   "end": 2607.27,
+   "speaker": null,
+   "text": "head uh i think the biggest issue that people i speak to are having in relation to both graph rag"
+  },
+  {
+   "start": 2607.27,
+   "end": 2612.29,
+   "speaker": null,
+   "text": "and in general using graphs is how do you create the graph from existing data that you have in"
+  },
+  {
+   "start": 2612.29,
+   "end": 2617.39,
+   "speaker": null,
+   "text": "other forms and yeah i was exactly going to touch upon this anyway as my next point which is graph"
+  },
+  {
+   "start": 2617.39,
+   "end": 2622.49,
+   "speaker": null,
+   "text": "RAG is by no means perfect, and the most significant challenge is indeed around graph"
+  },
+  {
+   "start": 2622.49,
+   "end": 2627.91,
+   "speaker": null,
+   "text": "construction. Now, there's two things regarding graph construction that we can delve into. The first"
+  },
+  {
+   "start": 2627.91,
+   "end": 2633.31,
+   "speaker": null,
+   "text": "is that the quality of the graph is absolutely paramount, because as we know in any RAG system,"
+  },
+  {
+   "start": 2633.97,
+   "end": 2638.95,
+   "speaker": null,
+   "text": "the quality of your retrieval greatly impacts the quality of the generation downstream. Like a poor"
+  },
+  {
+   "start": 2638.95,
+   "end": 2643.41,
+   "speaker": null,
+   "text": "retrieval with garbage results is going to result in a garbage output from the generation model."
+  },
+  {
+   "start": 2644.07,
+   "end": 2650.35,
+   "speaker": null,
+   "text": "So first of all, we have to stress on the fact that to get the most out of GraphFrag,"
+  },
+  {
+   "start": 2650.53,
+   "end": 2651.81,
+   "speaker": null,
+   "text": "we need a high-quality graph."
+  },
+  {
+   "start": 2652.11,
+   "end": 2656.69,
+   "speaker": null,
+   "text": "But then you go one step further back, which is how do you even get a graph from unstructured"
+  },
+  {
+   "start": 2656.69,
+   "end": 2657.45,
+   "speaker": null,
+   "text": "text?"
+  },
+  {
+   "start": 2658.11,
+   "end": 2662.31,
+   "speaker": null,
+   "text": "So as you mentioned, LlamaIndex and I think Langchain as well, some of these frameworks"
+  },
+  {
+   "start": 2662.31,
+   "end": 2667.37,
+   "speaker": null,
+   "text": "offer valuable tooling to help you extract triples or entities and relationships from"
+  },
+  {
+   "start": 2667.37,
+   "end": 2668.31,
+   "speaker": null,
+   "text": "unstructured text."
+  },
+  {
+   "start": 2668.73,
+   "end": 2670.87,
+   "speaker": null,
+   "text": "And they do this primarily through the use of LLMs."
+  },
+  {
+   "start": 2670.87,
+   "end": 2678.59,
+   "speaker": null,
+   "text": "But as we know, LLMs themselves have issues with hallucinations or they just have issues in general with reproducibility."
+  },
+  {
+   "start": 2678.91,
+   "end": 2682.81,
+   "speaker": null,
+   "text": "You are not guaranteed to get the same results if you run the same LLM multiple times."
+  },
+  {
+   "start": 2682.99,
+   "end": 2689.43,
+   "speaker": null,
+   "text": "And although some APIs provide seeds where you can control the reproducibility, that still doesn't mean that it's not random."
+  },
+  {
+   "start": 2689.73,
+   "end": 2692.29,
+   "speaker": null,
+   "text": "The output of an LLM is still more or less unpredictable."
+  },
+  {
+   "start": 2692.69,
+   "end": 2695.99,
+   "speaker": null,
+   "text": "So there are a lot of other parallel works going on"
+  },
+  {
+   "start": 2695.99,
+   "end": 2699.91,
+   "speaker": null,
+   "text": "that are not using LLMs to extract triples"
+  },
+  {
+   "start": 2699.91,
+   "end": 2701.51,
+   "speaker": null,
+   "text": "from an unstructured text source."
+  },
+  {
+   "start": 2702.19,
+   "end": 2703.83,
+   "speaker": null,
+   "text": "And I can talk about a few of those"
+  },
+  {
+   "start": 2703.83,
+   "end": 2704.81,
+   "speaker": null,
+   "text": "that I found really exciting."
+  },
+  {
+   "start": 2704.91,
+   "end": 2706.45,
+   "speaker": null,
+   "text": "And in fact, that's kind of the stuff"
+  },
+  {
+   "start": 2706.45,
+   "end": 2707.89,
+   "speaker": null,
+   "text": "I've been exploring in this space."
+  },
+  {
+   "start": 2707.91,
+   "end": 2709.15,
+   "speaker": null,
+   "text": "And I'd love to chat with people"
+  },
+  {
+   "start": 2709.15,
+   "end": 2710.15,
+   "speaker": null,
+   "text": "who've been doing this as well."
+  },
+  {
+   "start": 2710.93,
+   "end": 2713.87,
+   "speaker": null,
+   "text": "So there are custom machine learning models coming out."
+  },
+  {
+   "start": 2714.17,
+   "end": 2716.89,
+   "speaker": null,
+   "text": "One of them is called Rebel, which is R-E-B-E-L."
+  },
+  {
+   "start": 2717.61,
+   "end": 2719.57,
+   "speaker": null,
+   "text": "And it's been around for a while,"
+  },
+  {
+   "start": 2719.63,
+   "end": 2722.21,
+   "speaker": null,
+   "text": "but I think they're upgrading their internals"
+  },
+  {
+   "start": 2722.21,
+   "end": 2728.19,
+   "speaker": null,
+   "text": "now for a newer version. So that's a model that's trained explicitly for the purposes of extracting"
+  },
+  {
+   "start": 2728.19,
+   "end": 2733.13,
+   "speaker": null,
+   "text": "triples for the purposes of a graph. And there's another model, I think, called Relic, R-E-L-I-K."
+  },
+  {
+   "start": 2733.75,
+   "end": 2738.95,
+   "speaker": null,
+   "text": "That's also an open source model that's been released recently, and people have been using it"
+  },
+  {
+   "start": 2738.95,
+   "end": 2744.65,
+   "speaker": null,
+   "text": "to extract relationships from unstructured text. Now, it's not to say that these are mature models."
+  },
+  {
+   "start": 2744.77,
+   "end": 2750.15,
+   "speaker": null,
+   "text": "It still requires a little bit of coercing, and people need to understand their outputs and what"
+  },
+  {
+   "start": 2750.15,
+   "end": 2755.97,
+   "speaker": null,
+   "text": "they're getting from them. But the idea here is that these models are, I guess, more controllable"
+  },
+  {
+   "start": 2755.97,
+   "end": 2759.39,
+   "speaker": null,
+   "text": "in what you can output from them. It's not like an LLM where you just don't know what you're going"
+  },
+  {
+   "start": 2759.39,
+   "end": 2762.93,
+   "speaker": null,
+   "text": "to get. And of course, I think because of the fact that they're small models, you can actually"
+  },
+  {
+   "start": 2762.93,
+   "end": 2769.07,
+   "speaker": null,
+   "text": "use them at scale on very large data. So that's one angle of things. I'm sure a lot of users have"
+  },
+  {
+   "start": 2769.07,
+   "end": 2774.01,
+   "speaker": null,
+   "text": "heard of the NLP library Spacey. And I've been using Spacey for many years myself. It's a very,"
+  },
+  {
+   "start": 2774.13,
+   "end": 2779.25,
+   "speaker": null,
+   "text": "like, it's an amazing library. On its own, Spacey doesn't have the tools to extract relationships"
+  },
+  {
+   "start": 2779.25,
+   "end": 2780.33,
+   "speaker": null,
+   "text": "and entities from text."
+  },
+  {
+   "start": 2780.39,
+   "end": 2782.39,
+   "speaker": null,
+   "text": "Of course, you can extract named entities"
+  },
+  {
+   "start": 2782.39,
+   "end": 2784.19,
+   "speaker": null,
+   "text": "or named entity recognition, NER."
+  },
+  {
+   "start": 2784.91,
+   "end": 2787.99,
+   "speaker": null,
+   "text": "But recently, there have been some add-on modules"
+  },
+  {
+   "start": 2787.99,
+   "end": 2790.09,
+   "speaker": null,
+   "text": "or libraries that plug into spaCy."
+  },
+  {
+   "start": 2790.53,
+   "end": 2792.33,
+   "speaker": null,
+   "text": "Two of them, which I'll name here,"
+  },
+  {
+   "start": 2792.71,
+   "end": 2794.21,
+   "speaker": null,
+   "text": "they're called Gliner and Glyrel,"
+  },
+  {
+   "start": 2794.47,
+   "end": 2797.03,
+   "speaker": null,
+   "text": "G-L-I-N-E-R and G-L-I-R-E-L."
+  },
+  {
+   "start": 2797.63,
+   "end": 2798.71,
+   "speaker": null,
+   "text": "And as their name suggests,"
+  },
+  {
+   "start": 2799.07,
+   "end": 2801.67,
+   "speaker": null,
+   "text": "one of them is for extracting named entities from text"
+  },
+  {
+   "start": 2801.67,
+   "end": 2802.83,
+   "speaker": null,
+   "text": "and the other one is for extracting"
+  },
+  {
+   "start": 2802.83,
+   "end": 2804.97,
+   "speaker": null,
+   "text": "explicit relationships from text."
+  },
+  {
+   "start": 2805.41,
+   "end": 2808.73,
+   "speaker": null,
+   "text": "But they plug into the underlying spaCy tokenizer"
+  },
+  {
+   "start": 2808.73,
+   "end": 2811.03,
+   "speaker": null,
+   "text": "and the underlying spaCy representation of the data."
+  },
+  {
+   "start": 2811.19,
+   "end": 2813.57,
+   "speaker": null,
+   "text": "So I feel like it's a lot more usable"
+  },
+  {
+   "start": 2813.57,
+   "end": 2815.37,
+   "speaker": null,
+   "text": "and there are some experimental notebooks"
+  },
+  {
+   "start": 2815.37,
+   "end": 2816.79,
+   "speaker": null,
+   "text": "that I've been working on"
+  },
+  {
+   "start": 2816.79,
+   "end": 2818.79,
+   "speaker": null,
+   "text": "and I'm going to be experimenting more on this"
+  },
+  {
+   "start": 2818.79,
+   "end": 2821.55,
+   "speaker": null,
+   "text": "to see how they compare in relation"
+  },
+  {
+   "start": 2821.55,
+   "end": 2824.29,
+   "speaker": null,
+   "text": "to using just LLMs alone to extract data."
+  },
+  {
+   "start": 2824.45,
+   "end": 2826.83,
+   "speaker": null,
+   "text": "So yeah, I think this is a very active space"
+  },
+  {
+   "start": 2826.83,
+   "end": 2828.77,
+   "speaker": null,
+   "text": "and there is no right answer"
+  },
+  {
+   "start": 2828.77,
+   "end": 2830.63,
+   "speaker": null,
+   "text": "in terms of how you can use these tools,"
+  },
+  {
+   "start": 2830.75,
+   "end": 2832.39,
+   "speaker": null,
+   "text": "but I feel like there's enough options"
+  },
+  {
+   "start": 2832.39,
+   "end": 2833.43,
+   "speaker": null,
+   "text": "and methods out there"
+  },
+  {
+   "start": 2833.43,
+   "end": 2834.91,
+   "speaker": null,
+   "text": "that people don't have to feel"
+  },
+  {
+   "start": 2834.91,
+   "end": 2836.51,
+   "speaker": null,
+   "text": "that I'm relying on, you know,"
+  },
+  {
+   "start": 2836.51,
+   "end": 2837.69,
+   "speaker": null,
+   "text": "completely black box,"
+  },
+  {
+   "start": 2837.95,
+   "end": 2839.55,
+   "speaker": null,
+   "text": "unreliable LLM to do things."
+  },
+  {
+   "start": 2840.29,
+   "end": 2841.17,
+   "speaker": null,
+   "text": "What you've covered so far"
+  },
+  {
+   "start": 2841.17,
+   "end": 2842.55,
+   "speaker": null,
+   "text": "is really fascinating to me."
+  },
+  {
+   "start": 2842.65,
+   "end": 2843.91,
+   "speaker": null,
+   "text": "It's, and I'm learning a lot"
+  },
+  {
+   "start": 2843.91,
+   "end": 2845.33,
+   "speaker": null,
+   "text": "in this conversation."
+  },
+  {
+   "start": 2846.23,
+   "end": 2849.35,
+   "speaker": null,
+   "text": "As we're kind of winding up on this,"
+  },
+  {
+   "start": 2849.93,
+   "end": 2851.15,
+   "speaker": null,
+   "text": "you know, and we've been covering,"
+  },
+  {
+   "start": 2851.35,
+   "end": 2852.65,
+   "speaker": null,
+   "text": "you know, GraphRag"
+  },
+  {
+   "start": 2852.65,
+   "end": 2853.77,
+   "speaker": null,
+   "text": "as well as the components"
+  },
+  {
+   "start": 2853.77,
+   "end": 2854.51,
+   "speaker": null,
+   "text": "that make that up"
+  },
+  {
+   "start": 2854.51,
+   "end": 2855.89,
+   "speaker": null,
+   "text": "and kind of talking about"
+  },
+  {
+   "start": 2855.89,
+   "end": 2858.07,
+   "speaker": null,
+   "text": "how to combine vector search,"
+  },
+  {
+   "start": 2858.19,
+   "end": 2858.91,
+   "speaker": null,
+   "text": "graph search."
+  },
+  {
+   "start": 2859.55,
+   "end": 2860.85,
+   "speaker": null,
+   "text": "And it feels like a,"
+  },
+  {
+   "start": 2860.85,
+   "end": 2862.31,
+   "speaker": null,
+   "text": "you know, a brave new world"
+  },
+  {
+   "start": 2862.31,
+   "end": 2863.55,
+   "speaker": null,
+   "text": "that we're leaping into,"
+  },
+  {
+   "start": 2863.65,
+   "end": 2865.61,
+   "speaker": null,
+   "text": "even for the AI topic,"
+  },
+  {
+   "start": 2865.61,
+   "end": 2871.25,
+   "speaker": null,
+   "text": "which is that way anyway where's this going like where where where do you envision this going over"
+  },
+  {
+   "start": 2871.25,
+   "end": 2875.53,
+   "speaker": null,
+   "text": "various timelines in the future you know things are happening at light speed so you just go a"
+  },
+  {
+   "start": 2875.53,
+   "end": 2881.59,
+   "speaker": null,
+   "text": "few months and there's a lot of change but if you could maybe pick a couple of points out and tell"
+  },
+  {
+   "start": 2881.59,
+   "end": 2887.01,
+   "speaker": null,
+   "text": "us kind of what you think might happen um if you're wrong no big deal but i'd love to see what your"
+  },
+  {
+   "start": 2887.01,
+   "end": 2892.87,
+   "speaker": null,
+   "text": "imagination has in store for us there yeah i'd love to see this from a year from now because i"
+  },
+  {
+   "start": 2892.87,
+   "end": 2897.15,
+   "speaker": null,
+   "text": "know half the stuff i'll say will be out of date or wrong but of course but that's fine that's this"
+  },
+  {
+   "start": 2897.15,
+   "end": 2902.05,
+   "speaker": null,
+   "text": "topic the stuff i said last year i think i was still spot on in the sense that i did talk about"
+  },
+  {
+   "start": 2902.05,
+   "end": 2907.07,
+   "speaker": null,
+   "text": "graphs and vectors last year too and it's still relevant today so yeah i'll take my chances this"
+  },
+  {
+   "start": 2907.07,
+   "end": 2913.43,
+   "speaker": null,
+   "text": "time around so i think yeah you're absolutely right things change way too fast and my personal"
+  },
+  {
+   "start": 2913.43,
+   "end": 2920.49,
+   "speaker": null,
+   "text": "take here is that graph rag is at a point in time and we don't even know in the next three to five"
+  },
+  {
+   "start": 2920.49,
+   "end": 2926.53,
+   "speaker": null,
+   "text": "year timeframe, whether RAG is going to be as hot as it is today, right? I don't think LLMs are"
+  },
+  {
+   "start": 2926.53,
+   "end": 2930.19,
+   "speaker": null,
+   "text": "going away anywhere. Let's face it. I mean, they're here to stay and they're going to continue"
+  },
+  {
+   "start": 2930.19,
+   "end": 2934.87,
+   "speaker": null,
+   "text": "to evolve. We've just seen with the O1 model that came out from OpenAI, they are able to do"
+  },
+  {
+   "start": 2934.87,
+   "end": 2940.47,
+   "speaker": null,
+   "text": "reasoning. They're able to do so much more than what people give them credit for. So as this"
+  },
+  {
+   "start": 2940.47,
+   "end": 2946.11,
+   "speaker": null,
+   "text": "capability keeps evolving and LLMs keep morphing into whatever else they become, there's no"
+  },
+  {
+   "start": 2946.11,
+   "end": 2952.41,
+   "speaker": null,
+   "text": "guarantee that the kinds of tasks being done today using, you know, custom models, machine"
+  },
+  {
+   "start": 2952.41,
+   "end": 2958.49,
+   "speaker": null,
+   "text": "learning models won't be done by an LLM. Now, some of the wild takes that I've seen involve the fact"
+  },
+  {
+   "start": 2958.49,
+   "end": 2962.69,
+   "speaker": null,
+   "text": "that you don't need to index anything in a database. You could potentially have your LLM's"
+  },
+  {
+   "start": 2962.69,
+   "end": 2968.43,
+   "speaker": null,
+   "text": "parameters store the index in a very fuzzy way, and you could retrieve from that index, assuming"
+  },
+  {
+   "start": 2968.43,
+   "end": 2972.83,
+   "speaker": null,
+   "text": "that research goes in a certain way. But obviously that's a long way away. I don't see that happening"
+  },
+  {
+   "start": 2972.83,
+   "end": 2973.73,
+   "speaker": null,
+   "text": "in the next few years."
+  },
+  {
+   "start": 2974.19,
+   "end": 2975.87,
+   "speaker": null,
+   "text": "What I'm particularly excited about"
+  },
+  {
+   "start": 2975.87,
+   "end": 2977.05,
+   "speaker": null,
+   "text": "in the next few years"
+  },
+  {
+   "start": 2977.05,
+   "end": 2980.49,
+   "speaker": null,
+   "text": "is everyone's been talking about agentic systems."
+  },
+  {
+   "start": 2980.85,
+   "end": 2982.11,
+   "speaker": null,
+   "text": "And if you look at the pivots"
+  },
+  {
+   "start": 2982.11,
+   "end": 2984.71,
+   "speaker": null,
+   "text": "that all these framework companies have had"
+  },
+  {
+   "start": 2984.71,
+   "end": 2985.25,
+   "speaker": null,
+   "text": "in the last year,"
+  },
+  {
+   "start": 2985.37,
+   "end": 2986.29,
+   "speaker": null,
+   "text": "like Chain, Lama Index,"
+  },
+  {
+   "start": 2986.65,
+   "end": 2989.53,
+   "speaker": null,
+   "text": "like they're heavily trying to push this field forward"
+  },
+  {
+   "start": 2989.53,
+   "end": 2991.97,
+   "speaker": null,
+   "text": "in terms of how agents can help build,"
+  },
+  {
+   "start": 2992.17,
+   "end": 2993.57,
+   "speaker": null,
+   "text": "I guess, more capable systems."
+  },
+  {
+   "start": 2994.01,
+   "end": 2995.69,
+   "speaker": null,
+   "text": "Now, RAG is just one small subset"
+  },
+  {
+   "start": 2995.69,
+   "end": 2997.83,
+   "speaker": null,
+   "text": "of the things agents are orchestrating."
+  },
+  {
+   "start": 2997.95,
+   "end": 2999.83,
+   "speaker": null,
+   "text": "They can actually do many other things"
+  },
+  {
+   "start": 2999.83,
+   "end": 3000.95,
+   "speaker": null,
+   "text": "related to recommendation"
+  },
+  {
+   "start": 3000.95,
+   "end": 3004.01,
+   "speaker": null,
+   "text": "and could say like search and retrieval"
+  },
+  {
+   "start": 3004.01,
+   "end": 3006.45,
+   "speaker": null,
+   "text": "and a host of other activities."
+  },
+  {
+   "start": 3007.03,
+   "end": 3008.55,
+   "speaker": null,
+   "text": "So the conventional way"
+  },
+  {
+   "start": 3008.55,
+   "end": 3010.21,
+   "speaker": null,
+   "text": "or the standard way of doing agents"
+  },
+  {
+   "start": 3010.21,
+   "end": 3012.35,
+   "speaker": null,
+   "text": "has been using this framework called React,"
+  },
+  {
+   "start": 3012.73,
+   "end": 3013.99,
+   "speaker": null,
+   "text": "which is, you could say like,"
+  },
+  {
+   "start": 3014.37,
+   "end": 3016.21,
+   "speaker": null,
+   "text": "it's sort of like a graph-based framework,"
+  },
+  {
+   "start": 3016.39,
+   "end": 3017.81,
+   "speaker": null,
+   "text": "but it's sort of static"
+  },
+  {
+   "start": 3017.81,
+   "end": 3021.47,
+   "speaker": null,
+   "text": "where you kind of decide the behavior of the system"
+  },
+  {
+   "start": 3021.47,
+   "end": 3023.73,
+   "speaker": null,
+   "text": "by programming in these paths"
+  },
+  {
+   "start": 3023.73,
+   "end": 3025.67,
+   "speaker": null,
+   "text": "and the agent acts on it"
+  },
+  {
+   "start": 3025.67,
+   "end": 3026.53,
+   "speaker": null,
+   "text": "and then you send it back"
+  },
+  {
+   "start": 3026.53,
+   "end": 3028.61,
+   "speaker": null,
+   "text": "after the reasoning step is over and so on."
+  },
+  {
+   "start": 3029.05,
+   "end": 3030.25,
+   "speaker": null,
+   "text": "But where I think actually graphs"
+  },
+  {
+   "start": 3030.25,
+   "end": 3032.25,
+   "speaker": null,
+   "text": "are going to be very interestingly used in the future,"
+  },
+  {
+   "start": 3032.81,
+   "end": 3034.67,
+   "speaker": null,
+   "text": "and I've seen some examples of frameworks"
+  },
+  {
+   "start": 3034.67,
+   "end": 3035.77,
+   "speaker": null,
+   "text": "that are already doing this,"
+  },
+  {
+   "start": 3036.25,
+   "end": 3039.63,
+   "speaker": null,
+   "text": "is can you use an underlying graph representation"
+  },
+  {
+   "start": 3039.63,
+   "end": 3043.23,
+   "speaker": null,
+   "text": "of action spaces to guide your agents?"
+  },
+  {
+   "start": 3043.23,
+   "end": 3046.71,
+   "speaker": null,
+   "text": "That is, can the agent actually actively update"
+  },
+  {
+   "start": 3046.71,
+   "end": 3049.01,
+   "speaker": null,
+   "text": "the action space via a graph structure?"
+  },
+  {
+   "start": 3049.77,
+   "end": 3051.05,
+   "speaker": null,
+   "text": "And once that happens,"
+  },
+  {
+   "start": 3051.09,
+   "end": 3054.03,
+   "speaker": null,
+   "text": "you can essentially have sort of more powerful agents"
+  },
+  {
+   "start": 3054.03,
+   "end": 3055.79,
+   "speaker": null,
+   "text": "that are not constrained"
+  },
+  {
+   "start": 3055.79,
+   "end": 3057.73,
+   "speaker": null,
+   "text": "by a rigid static sort of framework."
+  },
+  {
+   "start": 3057.73,
+   "end": 3064.25,
+   "speaker": null,
+   "text": "You kind of have a dynamically updating agentic system, but it's not as open-ended as having"
+  },
+  {
+   "start": 3064.25,
+   "end": 3066.65,
+   "speaker": null,
+   "text": "this recursive agent calling that we have today, right?"
+  },
+  {
+   "start": 3066.75,
+   "end": 3067.79,
+   "speaker": null,
+   "text": "You still have a framework."
+  },
+  {
+   "start": 3067.89,
+   "end": 3071.25,
+   "speaker": null,
+   "text": "The graph kind of acts as like a base structure for the agent to take its actions."
+  },
+  {
+   "start": 3071.81,
+   "end": 3074.37,
+   "speaker": null,
+   "text": "So that's definitely one aspect of where agents are going."
+  },
+  {
+   "start": 3074.89,
+   "end": 3080.13,
+   "speaker": null,
+   "text": "But that being said, the field of graph, you could say knowledge graphs and their role"
+  },
+  {
+   "start": 3080.13,
+   "end": 3082.65,
+   "speaker": null,
+   "text": "in symbolic systems, they've been around."
+  },
+  {
+   "start": 3082.73,
+   "end": 3083.89,
+   "speaker": null,
+   "text": "It's been around for so long."
+  },
+  {
+   "start": 3084.55,
+   "end": 3097.05,
+   "speaker": null,
+   "text": "And in the future, they could potentially be symbolic systems that utilize graphs in conjunction with these statistical models that are based on LLMs and a hybrid sort of symbolic statistical system that combines these tools together."
+  },
+  {
+   "start": 3097.05,
+   "end": 3109.25,
+   "speaker": null,
+   "text": "That may not technically be called an agent, but it's still a hybrid sort of AI system in the sense that you might have leveraged the power of an LLM for the language capabilities, but then use symbolic systems to do the other tasks."
+  },
+  {
+   "start": 3109.79,
+   "end": 3114.45,
+   "speaker": null,
+   "text": "All this is to say that I think graphs are way broader of an entity than what we are"
+  },
+  {
+   "start": 3114.45,
+   "end": 3116.89,
+   "speaker": null,
+   "text": "seeing today in terms of how they're used."
+  },
+  {
+   "start": 3117.33,
+   "end": 3120.47,
+   "speaker": null,
+   "text": "There's a lot of other use cases that we couldn't go into in this discussion."
+  },
+  {
+   "start": 3120.97,
+   "end": 3122.77,
+   "speaker": null,
+   "text": "And GraphRag obviously is a very, very small part of it."
+  },
+  {
+   "start": 3122.83,
+   "end": 3128.73,
+   "speaker": null,
+   "text": "So I would say I'm currently excited about GraphRag, but I don't see this being like"
+  },
+  {
+   "start": 3128.73,
+   "end": 3132.47,
+   "speaker": null,
+   "text": "a topic that is going to be as talked about in the long term."
+  },
+  {
+   "start": 3133.03,
+   "end": 3137.77,
+   "speaker": null,
+   "text": "But graphs as an entity and graph databases, these are systems that are going to actually"
+  },
+  {
+   "start": 3137.77,
+   "end": 3143.83,
+   "speaker": null,
+   "text": "be a core component of many systems of the future yeah it's a good perspective to have because this"
+  },
+  {
+   "start": 3143.83,
+   "end": 3150.43,
+   "speaker": null,
+   "text": "this is such a broad topic and of course we'll look forward to you coming back onto the show to"
+  },
+  {
+   "start": 3150.43,
+   "end": 3156.49,
+   "speaker": null,
+   "text": "give us more of a more of a deep dive and or reading your your blog post i highly recommend"
+  },
+  {
+   "start": 3156.49,
+   "end": 3162.51,
+   "speaker": null,
+   "text": "people check out the links to prashant's blog posts and also we'll make sure and include in the show"
+  },
+  {
+   "start": 3162.51,
+   "end": 3167.51,
+   "speaker": null,
+   "text": "notes links to the things that we've discussed here but yeah thank you so much for for joining"
+  },
+  {
+   "start": 3167.51,
+   "end": 3174.71,
+   "speaker": null,
+   "text": "again um this has been a real pleasure and i feel like i i've got uh a lot uh a lot of things now"
+  },
+  {
+   "start": 3174.71,
+   "end": 3181.97,
+   "speaker": null,
+   "text": "that i want to go check out and and try hands-on and learn more so that so thanks for uh um yeah"
+  },
+  {
+   "start": 3181.97,
+   "end": 3186.89,
+   "speaker": null,
+   "text": "bringing out my my curiosity on the topic yeah no thanks a lot daniel thanks a lot chris and i just"
+  },
+  {
+   "start": 3186.89,
+   "end": 3192.83,
+   "speaker": null,
+   "text": "want to end by saying uh you kuzu is a embedded database so you can just pip install kuzu and"
+  },
+  {
+   "start": 3192.83,
+   "end": 3196.77,
+   "speaker": null,
+   "text": "it's super easy to get started and you can find me on twitter and linkedin i'm sure daniel will"
+  },
+  {
+   "start": 3196.77,
+   "end": 3201.83,
+   "speaker": null,
+   "text": "share the links and we can always chat more uh with anyone who's interested about graphs yeah"
+  },
+  {
+   "start": 3201.83,
+   "end": 3207.63,
+   "speaker": null,
+   "text": "definitely check it out and um we'll also link some of the examples that uh that you mentioned"
+  },
+  {
+   "start": 3207.63,
+   "end": 3213.67,
+   "speaker": null,
+   "text": "as well so people can get hands-on and and try some things i love this element of these embedded"
+  },
+  {
+   "start": 3213.67,
+   "end": 3220.29,
+   "speaker": null,
+   "text": "tools out there that both let you try things locally and then even you know have a pathway"
+  },
+  {
+   "start": 3220.29,
+   "end": 3226.27,
+   "speaker": null,
+   "text": "to to getting those things into production so yeah also thank you for for building great tools that's"
+  },
+  {
+   "start": 3226.27,
+   "end": 3228.01,
+   "speaker": null,
+   "text": "a great contribution."
+  },
+  {
+   "start": 3228.45,
+   "end": 3230.67,
+   "speaker": null,
+   "text": "So thanks, and we'll talk to you soon."
+  },
+  {
+   "start": 3231.21,
+   "end": 3231.83,
+   "speaker": null,
+   "text": "Thank you very much."
+  },
+  {
+   "start": 3231.89,
+   "end": 3232.97,
+   "speaker": null,
+   "text": "It was a pleasure talking to you both."
+  },
+  {
+   "start": 3236.82,
+   "end": 3239.68,
+   "speaker": null,
+   "text": "Thank you for listening to Practical AI."
+  },
+  {
+   "start": 3240.42,
+   "end": 3241.14,
+   "speaker": null,
+   "text": "You know what's cool?"
+  },
+  {
+   "start": 3241.44,
+   "end": 3242.28,
+   "speaker": null,
+   "text": "Free stickers."
+  },
+  {
+   "start": 3242.98,
+   "end": 3244.54,
+   "speaker": null,
+   "text": "During the month of September,"
+  },
+  {
+   "start": 3244.86,
+   "end": 3247.38,
+   "speaker": null,
+   "text": "we're mailing out ChangeLog sticker packs"
+  },
+  {
+   "start": 3247.38,
+   "end": 3249.6,
+   "speaker": null,
+   "text": "to everyone who leaves us a thoughtful"
+  },
+  {
+   "start": 3249.6,
+   "end": 3253.3,
+   "speaker": null,
+   "text": "five-star review or blog post about our pods."
+  },
+  {
+   "start": 3253.74,
+   "end": 3256.2,
+   "speaker": null,
+   "text": "Simply email proof of your review"
+  },
+  {
+   "start": 3256.2,
+   "end": 3258.74,
+   "speaker": null,
+   "text": "to stickers at changelog.com"
+  },
+  {
+   "start": 3258.74,
+   "end": 3264.62,
+   "speaker": null,
+   "text": "alongside your address and we'll mail out the goods anywhere in the world once again that's"
+  },
+  {
+   "start": 3264.62,
+   "end": 3270.84,
+   "speaker": null,
+   "text": "stickers at changelog.com picks or it didn't happen only in the month of september let's do"
+  },
+  {
+   "start": 3270.84,
+   "end": 3277.7,
+   "speaker": null,
+   "text": "this thanks again to our partners at fly.io to our beat freak in residence the one and only"
+  },
+  {
+   "start": 3277.7,
+   "end": 3284.48,
+   "speaker": null,
+   "text": "breakmaster cylinder and to our longtime sponsors at sentry use code changelog when signing up for"
+  },
+  {
+   "start": 3284.48,
+   "end": 3289.78,
+   "speaker": null,
+   "text": "a new center team plan and save a hundred bucks. That's all for now. We'll talk to you again next"
+  },
+  {
+   "start": 3289.78,
+   "end": 3290.36,
+   "speaker": null,
+   "text": "time."
+  }
+ ]
+}

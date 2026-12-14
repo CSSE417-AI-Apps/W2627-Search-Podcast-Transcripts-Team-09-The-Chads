@@ -1,0 +1,2754 @@
+{
+ "filename": "1b53e9686192ab39",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Open source, on-disk vector search with LanceDB"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Prashanth Rao mentioned LanceDB as a stand out amongst the many vector DB options in episode #234. Now, Chang She (co-founder and CEO of LanceDB) joins us to talk through the specifics of their open source, on-disk, embedded vector search offering. We talk about how"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "their unique columnar database structure enables serverless deployments and drastic savings (without performance hits) at scale. This one is super practical, so don’t miss it! Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "required. Learn more at fly.io/changelog and check out the speedrun in their docs. Typesense – Lightning fast, globally distributed Search-as-a-Service that runs in memory. You literally can’t get any faster! Featuring: Chang She – GitHub, LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Daniel Whitenack – Website, GitHub, X Show Notes: LanceDB Episode #234 “Vector DBs beyond the hype” Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.77,
+   "end": 8.59,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.15,
+   "end": 18.73,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.21,
+   "end": 24.61,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.89,
+   "end": 26.71,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.15,
+   "end": 28.45,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.75,
+   "end": 31.97,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.39,
+   "end": 33.59,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.97,
+   "end": 35.99,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 35.99,
+   "end": 50.14,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I am CEO and founder"
+  },
+  {
+   "start": 50.14,
+   "end": 56.64,
+   "speaker": null,
+   "text": "at Prediction Guard and I'm joined as always by my co-host Chris Benson who is a tech strategist"
+  },
+  {
+   "start": 56.64,
+   "end": 60.34,
+   "speaker": null,
+   "text": "at Lockheed Martin. How are you doing Chris? Doing good today. How's it going Daniel?"
+  },
+  {
+   "start": 60.76,
+   "end": 66.24,
+   "speaker": null,
+   "text": "Oh it's going great. I was just well we were just remarking before actually starting the recording"
+  },
+  {
+   "start": 66.24,
+   "end": 71.9,
+   "speaker": null,
+   "text": "that one of the great things about doing these episodes is that we get the excuse to bring"
+  },
+  {
+   "start": 71.9,
+   "end": 80.68,
+   "speaker": null,
+   "text": "bring on the show, the coolest open source and tooling and other projects that I'm using day to"
+  },
+  {
+   "start": 80.68,
+   "end": 86.58,
+   "speaker": null,
+   "text": "day and get the chance to interact with. And one of those is LanceDB. And we're really excited"
+  },
+  {
+   "start": 86.58,
+   "end": 93.1,
+   "speaker": null,
+   "text": "today to have with us Chung Shi, who is the CEO and co-founder at LanceDB. Welcome."
+  },
+  {
+   "start": 93.54,
+   "end": 96.98,
+   "speaker": null,
+   "text": "Thanks. Hey, guys. Super excited to be here. Thanks for having me on."
+  },
+  {
+   "start": 96.98,
+   "end": 105.1,
+   "speaker": null,
+   "text": "yeah yeah well first off congrats on on all your success i was scrolling through linkedin and saw"
+  },
+  {
+   "start": 105.1,
+   "end": 112.0,
+   "speaker": null,
+   "text": "like a video of lance db up on the nasdaq screen in in times square so that that was cool to see"
+  },
+  {
+   "start": 112.0,
+   "end": 120.88,
+   "speaker": null,
+   "text": "that must mean good things i'm assuming yeah it was possible for um via brex and also uh essence"
+  },
+  {
+   "start": 120.88,
+   "end": 127.46,
+   "speaker": null,
+   "text": "VC. So big thanks goes out to them. Cool, cool. Yeah, well, I mentioned, I've had a chance to look"
+  },
+  {
+   "start": 127.46,
+   "end": 132.9,
+   "speaker": null,
+   "text": "through some of what you're doing and actually use it day to day. Actually, that was a result"
+  },
+  {
+   "start": 132.9,
+   "end": 138.9,
+   "speaker": null,
+   "text": "of a previous episode that was, I think, titled, you know, Vector Databases Beyond the Hype with"
+  },
+  {
+   "start": 138.9,
+   "end": 144.24,
+   "speaker": null,
+   "text": "Prashant. I think the question that we asked him was like, Oh, there's all these vector databases,"
+  },
+  {
+   "start": 144.24,
+   "end": 149.66,
+   "speaker": null,
+   "text": "you've compared all of them. What are some of the things that stand out or some of the"
+  },
+  {
+   "start": 149.66,
+   "end": 155.34,
+   "speaker": null,
+   "text": "vector databases that stand out in terms of what they're doing technically or how they're"
+  },
+  {
+   "start": 155.34,
+   "end": 160.42,
+   "speaker": null,
+   "text": "approaching things. And one of them he called out was LanceDB. I think in particular, he was"
+  },
+  {
+   "start": 160.42,
+   "end": 166.88,
+   "speaker": null,
+   "text": "talking about kind of on disk index stuff. And so I'm sure we'll get into that and a little bit"
+  },
+  {
+   "start": 166.88,
+   "end": 173.0,
+   "speaker": null,
+   "text": "more. But that's how I got into it. So I recommend listeners maybe go back and get some context from"
+  },
+  {
+   "start": 173.0,
+   "end": 180.04,
+   "speaker": null,
+   "text": "that episode. But as we get into things, could you maybe give us a little bit of a picture as to"
+  },
+  {
+   "start": 180.04,
+   "end": 187.56,
+   "speaker": null,
+   "text": "how LanceDB came about? I know there's a lot of hyped vector database stuff out there and people"
+  },
+  {
+   "start": 187.56,
+   "end": 193.14,
+   "speaker": null,
+   "text": "might not sort of realize how these things were developed, how they came about, what the motivation"
+  },
+  {
+   "start": 193.14,
+   "end": 198.52,
+   "speaker": null,
+   "text": "was. And so if you could just give us a little bit of a sense of that, at least for LanceDB."
+  },
+  {
+   "start": 199.24,
+   "end": 199.88,
+   "speaker": null,
+   "text": "Yeah, absolutely."
+  },
+  {
+   "start": 200.3,
+   "end": 203.7,
+   "speaker": null,
+   "text": "And first, I wanted to also give a big shout out to Prashant as well."
+  },
+  {
+   "start": 204.18,
+   "end": 207.24,
+   "speaker": null,
+   "text": "As you were saying, there's a lot of hype and noise in this area."
+  },
+  {
+   "start": 207.34,
+   "end": 208.54,
+   "speaker": null,
+   "text": "There are a lot of different choices."
+  },
+  {
+   "start": 209.32,
+   "end": 215.08,
+   "speaker": null,
+   "text": "And for users and developers who are building generative AI tooling and applications,"
+  },
+  {
+   "start": 215.08,
+   "end": 218.94,
+   "speaker": null,
+   "text": "it's always kind of confusing, like, which one is good?"
+  },
+  {
+   "start": 218.94,
+   "end": 223.94,
+   "speaker": null,
+   "text": "And should you listen to the marketing from one tool versus another?"
+  },
+  {
+   "start": 223.94,
+   "end": 235.76,
+   "speaker": null,
+   "text": "So it's great to see someone with an engineering background who can write so well to actually take the time and just try out a ton of different tools and interview a bunch of different companies and come to his own conclusions."
+  },
+  {
+   "start": 236.04,
+   "end": 243.4,
+   "speaker": null,
+   "text": "I'm super happy and excited that he's a fan of LAN-CV, and we hope to make that better for him and also all of our users."
+  },
+  {
+   "start": 243.4,
+   "end": 260.3,
+   "speaker": null,
+   "text": "So, you know, back to LandCV, I think, so we started the company two years ago at this point, and we didn't start out as a vector database company, actually, because I think if you kind of remember, ChatGPT is barely one year old."
+  },
+  {
+   "start": 260.5,
+   "end": 261.82,
+   "speaker": null,
+   "text": "Yeah, the dawn of AI."
+  },
+  {
+   "start": 261.82,
+   "end": 282.12,
+   "speaker": null,
+   "text": "Yes, exactly. And so the original motivation was actually serving companies building computer vision and building new data infrastructure for computer vision. So I had been working in this space for a long time. I'd been building data and machine learning tooling for about almost two decades at this point."
+  },
+  {
+   "start": 282.12,
+   "end": 287.04,
+   "speaker": null,
+   "text": "I started out my career as a financial quant, and then I became involved in Python open source."
+  },
+  {
+   "start": 287.2,
+   "end": 289.7,
+   "speaker": null,
+   "text": "I was one of the original co-authors of the Pandas library."
+  },
+  {
+   "start": 290.02,
+   "end": 297.44,
+   "speaker": null,
+   "text": "And that really got me sort of excited about open source, about Python and building tools for data scientists and machine learning engineers."
+  },
+  {
+   "start": 298.14,
+   "end": 309.12,
+   "speaker": null,
+   "text": "And so at the time, this was in 2020 and 2021, what I observed was that the company I was working for, TubiTV, so it was a streaming company."
+  },
+  {
+   "start": 309.12,
+   "end": 319.3,
+   "speaker": null,
+   "text": "So we dealt with both machine learning problems for tabular data and also for unstructured data like images and the video assets and things like that."
+  },
+  {
+   "start": 319.6,
+   "end": 335.62,
+   "speaker": null,
+   "text": "And what I had noticed was that anytime a project touched this multimodal data for AI, from images to like the text for, you know, let's say subtitles or summaries to the poster images, these projects always took a lot longer."
+  },
+  {
+   "start": 335.62,
+   "end": 342.14,
+   "speaker": null,
+   "text": "they were much harder to maintain and it was difficult to actually put into production"
+  },
+  {
+   "start": 342.14,
+   "end": 349.16,
+   "speaker": null,
+   "text": "at the same time so my co-founder lay when i had met during my days at cloudera he was working at"
+  },
+  {
+   "start": 349.16,
+   "end": 354.18,
+   "speaker": null,
+   "text": "cruise and sort of dealing with the same issues and so we put our heads together and our conclusion"
+  },
+  {
+   "start": 354.18,
+   "end": 360.46,
+   "speaker": null,
+   "text": "was that hey it's not the sort of top application or workflow layer or orchestration layer that's"
+  },
+  {
+   "start": 360.46,
+   "end": 365.58,
+   "speaker": null,
+   "text": "the problem. It's the underlying data infrastructure. If you look at sort of what's"
+  },
+  {
+   "start": 365.58,
+   "end": 370.7,
+   "speaker": null,
+   "text": "been out there, like Parquet and Org has been around, and they've been great for tabular data,"
+  },
+  {
+   "start": 370.8,
+   "end": 376.86,
+   "speaker": null,
+   "text": "but they really suck for managing unstructured data. And so we essentially said, hey,"
+  },
+  {
+   "start": 377.02,
+   "end": 384.7,
+   "speaker": null,
+   "text": "what would it take to build a single source of truth where we can toss in the tabular data plus"
+  },
+  {
+   "start": 384.7,
+   "end": 391.1,
+   "speaker": null,
+   "text": "the unstructured data and give much better performance at a much lower cost, a total cost"
+  },
+  {
+   "start": 391.1,
+   "end": 397.74,
+   "speaker": null,
+   "text": "of ownership, an easier foundation to build on top of for companies dealing with a lot of vision"
+  },
+  {
+   "start": 397.74,
+   "end": 404.78,
+   "speaker": null,
+   "text": "data. And so this comes in handy when you want to explore your large vision data sets for, let's"
+  },
+  {
+   "start": 404.78,
+   "end": 411.28,
+   "speaker": null,
+   "text": "say, autonomous driving. This comes in really handy for things like recommender systems and things like"
+  },
+  {
+   "start": 411.28,
+   "end": 417.98,
+   "speaker": null,
+   "text": "that. So we started out building out that layer, that storage layer in the open source. And that"
+  },
+  {
+   "start": 417.98,
+   "end": 425.3,
+   "speaker": null,
+   "text": "took about a year's worth of effort to really get to a shape that is usable, kind of like Parquet"
+  },
+  {
+   "start": 425.3,
+   "end": 434.48,
+   "speaker": null,
+   "text": "or Orc and other formats in these tools. And that was when generative AI burst onto the scene and"
+  },
+  {
+   "start": 434.48,
+   "end": 440.9,
+   "speaker": null,
+   "text": "became sort of a revolutionary technology. And what happened at the time was we had originally"
+  },
+  {
+   "start": 440.9,
+   "end": 446.52,
+   "speaker": null,
+   "text": "built-in vector index for our computer vision users to say, hey, let's deduplicate a bunch of"
+  },
+  {
+   "start": 446.52,
+   "end": 451.52,
+   "speaker": null,
+   "text": "images, or let's find the most relevant samples for training, for active learning, and things like"
+  },
+  {
+   "start": 451.52,
+   "end": 458.22,
+   "speaker": null,
+   "text": "that. And it was sort of that open source community that discovered, hey, this can be really good for"
+  },
+  {
+   "start": 458.22,
+   "end": 463.9,
+   "speaker": null,
+   "text": "genitive AI as well. That's when we sort of separated out another repo to say, hey, this is"
+  },
+  {
+   "start": 463.9,
+   "end": 470.32,
+   "speaker": null,
+   "text": "a vector database. And it's much easier to communicate with the community than to say,"
+  },
+  {
+   "start": 470.32,
+   "end": 476.32,
+   "speaker": null,
+   "text": "hey you're looking for a vector search use this column or format and so that's how we got on to"
+  },
+  {
+   "start": 476.32,
+   "end": 481.44,
+   "speaker": null,
+   "text": "this path quick question for you it's really a follow-up to something you said in it's been a"
+  },
+  {
+   "start": 481.44,
+   "end": 485.44,
+   "speaker": null,
+   "text": "couple of moments now as we were going through that but i was just curious um when you were"
+  },
+  {
+   "start": 485.44,
+   "end": 490.4,
+   "speaker": null,
+   "text": "talking about kind of going through the analysis on the top workflow versus whether it was"
+  },
+  {
+   "start": 490.4,
+   "end": 494.82,
+   "speaker": null,
+   "text": "infrastructure and you said y'all concluded infrastructure i was just wondering you kind"
+  },
+  {
+   "start": 494.82,
+   "end": 499.02,
+   "speaker": null,
+   "text": "of went on past that into that but i was kind of wondering how did y'all come to that determination"
+  },
+  {
+   "start": 499.02,
+   "end": 504.02,
+   "speaker": null,
+   "text": "For those of us who are not deeply into that thought process, I was wondering where your head was at when you were doing that."
+  },
+  {
+   "start": 504.66,
+   "end": 508.08,
+   "speaker": null,
+   "text": "Yeah, it wasn't an easy decision or conclusion."
+  },
+  {
+   "start": 508.9,
+   "end": 517.14,
+   "speaker": null,
+   "text": "Thinking back, it was kind of, you know, so it was like 2022 initially seemed pretty crazy when we sort of first came up on it, right?"
+  },
+  {
+   "start": 517.42,
+   "end": 521.28,
+   "speaker": null,
+   "text": "If you think about it, it's like, why would you make a new data format like in 2022?"
+  },
+  {
+   "start": 521.58,
+   "end": 523.0,
+   "speaker": null,
+   "text": "Like Parquet has been working so well."
+  },
+  {
+   "start": 523.3,
+   "end": 527.84,
+   "speaker": null,
+   "text": "And I think it was really observing the pain in our own teams."
+  },
+  {
+   "start": 527.84,
+   "end": 532.22,
+   "speaker": null,
+   "text": "And also, we went out and interviewed a lot of folks managing unstructured data."
+  },
+  {
+   "start": 533.22,
+   "end": 538.9,
+   "speaker": null,
+   "text": "And so for them, it was, you know, one, data was split into many different places, like"
+  },
+  {
+   "start": 538.9,
+   "end": 543.52,
+   "speaker": null,
+   "text": "the metadata might be managed in Parquet, and the raw assets are just dumped onto local"
+  },
+  {
+   "start": 543.52,
+   "end": 544.66,
+   "speaker": null,
+   "text": "hard drives or S3."
+  },
+  {
+   "start": 545.12,
+   "end": 550.02,
+   "speaker": null,
+   "text": "And then you might have, you know, other tabular data managed in other systems."
+  },
+  {
+   "start": 550.02,
+   "end": 555.68,
+   "speaker": null,
+   "text": "And they would always talk about how painful it is to stitch everything together and manage"
+  },
+  {
+   "start": 555.68,
+   "end": 556.28,
+   "speaker": null,
+   "text": "it all together."
+  },
+  {
+   "start": 556.28,
+   "end": 562.18,
+   "speaker": null,
+   "text": "and some of the outcomes are like it's really hard to maintain those data sets in production like"
+  },
+  {
+   "start": 562.18,
+   "end": 568.84,
+   "speaker": null,
+   "text": "you have a parquet data set that has the metadata and then links to s3 or something like that to"
+  },
+  {
+   "start": 568.84,
+   "end": 575.06,
+   "speaker": null,
+   "text": "all the images and then somebody moves uh that s3 directory or something like that and now all"
+  },
+  {
+   "start": 575.06,
+   "end": 579.48,
+   "speaker": null,
+   "text": "of your data sets are broken or something like we would interview folks are like hey what are you"
+  },
+  {
+   "start": 579.48,
+   "end": 584.98,
+   "speaker": null,
+   "text": "doing to explore your visual data sets and things like that and they're like well you know i use"
+  },
+  {
+   "start": 584.98,
+   "end": 590.56,
+   "speaker": null,
+   "text": "macbook and there's this app on that called finder and if you single click on a folder it shows you a"
+  },
+  {
+   "start": 590.56,
+   "end": 595.7,
+   "speaker": null,
+   "text": "bunch of thumbnails right it's sort of this horrible way to actually work with your data but"
+  },
+  {
+   "start": 595.7,
+   "end": 601.54,
+   "speaker": null,
+   "text": "it was because it was so hard to manage all that that machine learning engineers and researchers"
+  },
+  {
+   "start": 601.54,
+   "end": 609.02,
+   "speaker": null,
+   "text": "were stuck with these subpar tools you mentioned kind of this transition of thinking from some of"
+  },
+  {
+   "start": 609.02,
+   "end": 614.86,
+   "speaker": null,
+   "text": "the original use cases that you were talking about with computer vision to this world of"
+  },
+  {
+   "start": 614.86,
+   "end": 621.2,
+   "speaker": null,
+   "text": "generative AI that we're living in now. From my impression, from an outsider's perspective,"
+  },
+  {
+   "start": 621.4,
+   "end": 628.66,
+   "speaker": null,
+   "text": "it seems like LanceDB has kind of positioned itself very well to serve this kind of generative"
+  },
+  {
+   "start": 628.66,
+   "end": 633.44,
+   "speaker": null,
+   "text": "AI use cases, which I'm sure we'll talk about in a lot more detail later on. I'm wondering,"
+  },
+  {
+   "start": 633.44,
+   "end": 639.68,
+   "speaker": null,
+   "text": "from your perspective, like, how has that overwhelming demand for the generative AI"
+  },
+  {
+   "start": 639.68,
+   "end": 645.48,
+   "speaker": null,
+   "text": "use case kind of changed your mindset and direction as a company and a project and"
+  },
+  {
+   "start": 645.48,
+   "end": 651.52,
+   "speaker": null,
+   "text": "open source tooling and all of that? And how do you envision the kind of what you're targeting as"
+  },
+  {
+   "start": 651.52,
+   "end": 658.3,
+   "speaker": null,
+   "text": "the use cases moving forward, I guess? I think certainly generative AI has brought in a lot of"
+  },
+  {
+   "start": 658.3,
+   "end": 667.58,
+   "speaker": null,
+   "text": "different changes and new thinking. One was the sort of focus around use cases of semantic search"
+  },
+  {
+   "start": 667.58,
+   "end": 674.7,
+   "speaker": null,
+   "text": "and just retrieval in general. I think with the advent of generative AI, I think retrieval becomes"
+  },
+  {
+   "start": 674.7,
+   "end": 682.86,
+   "speaker": null,
+   "text": "much more important and ubiquitous. For us, what that means is increased investments in terms of"
+  },
+  {
+   "start": 682.86,
+   "end": 688.84,
+   "speaker": null,
+   "text": "getting the index to work really well and really scalable and then sort of making that data"
+  },
+  {
+   "start": 688.84,
+   "end": 696.28,
+   "speaker": null,
+   "text": "management piece to work really well as well and integrating with frameworks for RAG and for"
+  },
+  {
+   "start": 696.28,
+   "end": 705.08,
+   "speaker": null,
+   "text": "agents and for just generative AI in particular. When we started out, inevitably, we were dealing"
+  },
+  {
+   "start": 705.08,
+   "end": 712.0,
+   "speaker": null,
+   "text": "with multi-terabyte to petabyte scale vision data sets and things like that. And we're still"
+  },
+  {
+   "start": 712.0,
+   "end": 718.16,
+   "speaker": null,
+   "text": "dealing with a lot of that. But for generative AI, I think there was a renewed focus on ease of use"
+  },
+  {
+   "start": 718.16,
+   "end": 724.04,
+   "speaker": null,
+   "text": "because a lot of users are coming in who don't have, you know, years of experience in like data"
+  },
+  {
+   "start": 724.04,
+   "end": 730.52,
+   "speaker": null,
+   "text": "engineering or machine learning engineering. And what they're looking for is a easy to use and easy"
+  },
+  {
+   "start": 730.52,
+   "end": 737.44,
+   "speaker": null,
+   "text": "to install package that doesn't require, you know, you to like be an expert in any of these"
+  },
+  {
+   "start": 737.44,
+   "end": 743.38,
+   "speaker": null,
+   "text": "underlying technologies. We also spent some effort into, okay, that was sort of the motivation behind"
+  },
+  {
+   "start": 743.38,
+   "end": 749.98,
+   "speaker": null,
+   "text": "us making LANsDB, the vector database, one, open source, and two, embedded, because we felt like"
+  },
+  {
+   "start": 749.98,
+   "end": 756.44,
+   "speaker": null,
+   "text": "there were lots of options on the market that required you to say, figure out, okay, like,"
+  },
+  {
+   "start": 756.52,
+   "end": 762.08,
+   "speaker": null,
+   "text": "what is the instance I need? How many instances do I need? What type of it? Okay, like now I have"
+  },
+  {
+   "start": 762.08,
+   "end": 767.8,
+   "speaker": null,
+   "text": "to shard the data and blah blah blah and coming from that data background you know what i had been"
+  },
+  {
+   "start": 767.8,
+   "end": 773.54,
+   "speaker": null,
+   "text": "working with a lot is like you know sqlite or duck db that just runs as part of your like"
+  },
+  {
+   "start": 773.54,
+   "end": 778.84,
+   "speaker": null,
+   "text": "application code that was and just would just talk to files that live anywhere and it was super"
+  },
+  {
+   "start": 778.84,
+   "end": 785.52,
+   "speaker": null,
+   "text": "easy to install and use and so that's sort of what gave us that inspiration to make an embedded"
+  },
+  {
+   "start": 785.52,
+   "end": 792.54,
+   "speaker": null,
+   "text": "vector database. You had just got into this sort of idea of embeddings, or sorry, embedded"
+  },
+  {
+   "start": 792.54,
+   "end": 798.0,
+   "speaker": null,
+   "text": "databases, which, well, embeddings are related, but that's another topic. But the idea that Lance"
+  },
+  {
+   "start": 798.0,
+   "end": 804.32,
+   "speaker": null,
+   "text": "DB is embedded, you mentioned DuckDB and other things that kind of operate in the same sort of"
+  },
+  {
+   "start": 804.32,
+   "end": 812.72,
+   "speaker": null,
+   "text": "sphere. I'm wondering, for those that maybe are trying to position Lance DB's vector database"
+  },
+  {
+   "start": 812.72,
+   "end": 820.22,
+   "speaker": null,
+   "text": "tooling within a kind of wider ecosystem of vector databases and like plugins to other"
+  },
+  {
+   "start": 820.22,
+   "end": 826.5,
+   "speaker": null,
+   "text": "databases that support vector search could you explain a little bit about like what does it mean"
+  },
+  {
+   "start": 826.5,
+   "end": 832.26,
+   "speaker": null,
+   "text": "that lance db is embedded like what does that mean practically for the user maybe people aren't"
+  },
+  {
+   "start": 832.26,
+   "end": 837.14,
+   "speaker": null,
+   "text": "familiar with that term quite as much um so what does that mean practically for the user and are"
+  },
+  {
+   "start": 837.14,
+   "end": 844.16,
+   "speaker": null,
+   "text": "there other kind of like general ways that you would differentiate LanceDB's tooling and the"
+  },
+  {
+   "start": 844.16,
+   "end": 849.28,
+   "speaker": null,
+   "text": "database versus some other things out there? So I love sort of geeking out about these topics."
+  },
+  {
+   "start": 849.66,
+   "end": 854.72,
+   "speaker": null,
+   "text": "So at the very bottom layer, in terms of technology, I think there's a couple of things"
+  },
+  {
+   "start": 854.72,
+   "end": 861.8,
+   "speaker": null,
+   "text": "that fundamentally sets LanceDB apart. One, as you mentioned, is the fact that it's embedded or"
+  },
+  {
+   "start": 861.8,
+   "end": 867.86,
+   "speaker": null,
+   "text": "runs in process. I think we are one of two that can run in process in Python. We're the only one"
+  },
+  {
+   "start": 867.86,
+   "end": 874.46,
+   "speaker": null,
+   "text": "in JavaScript that runs in process. Number two is the fact that we have a totally new storage layer"
+  },
+  {
+   "start": 874.46,
+   "end": 881.24,
+   "speaker": null,
+   "text": "through LAN's columnar format. What this allows us to do is add data management features on top"
+  },
+  {
+   "start": 881.24,
+   "end": 887.9,
+   "speaker": null,
+   "text": "of the index. And then number three is the fact that the indices, the vector indices and others"
+  },
+  {
+   "start": 887.9,
+   "end": 894.94,
+   "speaker": null,
+   "text": "in LAN CB are disk-based rather than memory-based, so that it allows us to separate compute and"
+  },
+  {
+   "start": 894.94,
+   "end": 899.7,
+   "speaker": null,
+   "text": "storage and allows us to scale up a lot better, right? So those are kind of the big value"
+  },
+  {
+   "start": 899.7,
+   "end": 906.36,
+   "speaker": null,
+   "text": "propositions that these technological choices bring to users of LAN CB. So number one, ease of"
+  },
+  {
+   "start": 906.36,
+   "end": 913.24,
+   "speaker": null,
+   "text": "use. Number two, hyperscalability. Number three, cost-effectiveness. And then number four, the"
+  },
+  {
+   "start": 913.24,
+   "end": 918.52,
+   "speaker": null,
+   "text": "ability to manage all of your data together and not just the vectors but also if you think about"
+  },
+  {
+   "start": 918.52,
+   "end": 926.2,
+   "speaker": null,
+   "text": "it the metadata and also the raw assets whether they're you know images uh text or you know videos"
+  },
+  {
+   "start": 926.2,
+   "end": 933.22,
+   "speaker": null,
+   "text": "could you kind of describe a typical use case of a developer doing this where you're kind of"
+  },
+  {
+   "start": 933.22,
+   "end": 938.9,
+   "speaker": null,
+   "text": "taking those features that are distinguishing lance db from you know other possibilities"
+  },
+  {
+   "start": 938.9,
+   "end": 944.24,
+   "speaker": null,
+   "text": "other competition but just talk about what that workflow looks like uh you know or if there is a"
+  },
+  {
+   "start": 944.24,
+   "end": 948.9,
+   "speaker": null,
+   "text": "major one or a couple and just kind of get it very grounded so somebody that's listening can kind of"
+  },
+  {
+   "start": 948.9,
+   "end": 953.1,
+   "speaker": null,
+   "text": "understand how they're going to do it from a to z when they're integrating lance db into their"
+  },
+  {
+   "start": 953.1,
+   "end": 960.6,
+   "speaker": null,
+   "text": "workflow so there's a couple of sort of prototypical workflows that we see from our users i think at"
+  },
+  {
+   "start": 960.6,
+   "end": 967.52,
+   "speaker": null,
+   "text": "the smaller scale for lance db you know you're installing it via like pip or npm or something like"
+  },
+  {
+   "start": 967.52,
+   "end": 973.36,
+   "speaker": null,
+   "text": "that and in general you get some input data that comes in as like a pandas data frame or maybe a"
+  },
+  {
+   "start": 973.36,
+   "end": 979.76,
+   "speaker": null,
+   "text": "polars data frame and then you interface with an embedding model you can do that yourself or you"
+  },
+  {
+   "start": 979.76,
+   "end": 986.76,
+   "speaker": null,
+   "text": "can actually configure the land cb table and say hey use um open ai embeddings or hey use uh these"
+  },
+  {
+   "start": 986.76,
+   "end": 991.4,
+   "speaker": null,
+   "text": "hugging face embeddings and lance if you can actually take care of all that so it's a pretty"
+  },
+  {
+   "start": 991.4,
+   "end": 998.68,
+   "speaker": null,
+   "text": "quick sort of data frame to land cb and then you can search it and then that comes out as you know"
+  },
+  {
+   "start": 998.68,
+   "end": 1004.32,
+   "speaker": null,
+   "text": "data frames or python dicks or things like that that plugs into the rest of your workflow that are"
+  },
+  {
+   "start": 1004.32,
+   "end": 1010.5,
+   "speaker": null,
+   "text": "likely data frame or pedantic or python dick based so that's number one and then a kind of number"
+  },
+  {
+   "start": 1010.5,
+   "end": 1016.86,
+   "speaker": null,
+   "text": "two is really these large-scale use cases where some of our users have you know anywhere from"
+  },
+  {
+   "start": 1016.86,
+   "end": 1025.12,
+   "speaker": null,
+   "text": "like 100 million to multiple billions of vectors in one table. And that's a much bigger production"
+  },
+  {
+   "start": 1025.12,
+   "end": 1031.94,
+   "speaker": null,
+   "text": "deployment. And typically, what makes LANsDB stands out in that area is one, it's very easy"
+  },
+  {
+   "start": 1031.94,
+   "end": 1037.66,
+   "speaker": null,
+   "text": "for them to process the data using a distributed engine like Spark, and they can write concurrently"
+  },
+  {
+   "start": 1037.66,
+   "end": 1042.58,
+   "speaker": null,
+   "text": "and get that done really quickly. I think we're one of the few that offers GPU acceleration"
+  },
+  {
+   "start": 1042.58,
+   "end": 1047.54,
+   "speaker": null,
+   "text": "in terms of indexing so even for those really large data sets you can index pretty quickly"
+  },
+  {
+   "start": 1047.54,
+   "end": 1054.6,
+   "speaker": null,
+   "text": "and then number three is because we're able to actually separate the compute and storage even at"
+  },
+  {
+   "start": 1054.6,
+   "end": 1062.86,
+   "speaker": null,
+   "text": "that large vector size you don't really need that many query nodes like you can actually just have"
+  },
+  {
+   "start": 1062.86,
+   "end": 1070.9,
+   "speaker": null,
+   "text": "one or two like fairly average and commodity query nodes that runs on your storage of choice"
+  },
+  {
+   "start": 1070.9,
+   "end": 1073.36,
+   "speaker": null,
+   "text": "depending on what latency requirements you want,"
+  },
+  {
+   "start": 1073.84,
+   "end": 1076.14,
+   "speaker": null,
+   "text": "and then just have a very simple architecture."
+  },
+  {
+   "start": 1076.7,
+   "end": 1078.2,
+   "speaker": null,
+   "text": "For these types of architectures,"
+  },
+  {
+   "start": 1078.8,
+   "end": 1080.02,
+   "speaker": null,
+   "text": "the query nodes are stateless"
+  },
+  {
+   "start": 1080.02,
+   "end": 1081.44,
+   "speaker": null,
+   "text": "and they don't need to talk to each other."
+  },
+  {
+   "start": 1081.86,
+   "end": 1083.1,
+   "speaker": null,
+   "text": "So when you need to scale up"
+  },
+  {
+   "start": 1083.1,
+   "end": 1084.34,
+   "speaker": null,
+   "text": "or when a node drops out,"
+  },
+  {
+   "start": 1084.44,
+   "end": 1085.36,
+   "speaker": null,
+   "text": "it has to come back in."
+  },
+  {
+   "start": 1085.82,
+   "end": 1087.46,
+   "speaker": null,
+   "text": "There's no sort of leader election."
+  },
+  {
+   "start": 1087.66,
+   "end": 1088.48,
+   "speaker": null,
+   "text": "There's no coordination."
+  },
+  {
+   "start": 1088.94,
+   "end": 1091.98,
+   "speaker": null,
+   "text": "It really lowers the complexity of that whole stack."
+  },
+  {
+   "start": 1092.4,
+   "end": 1095.24,
+   "speaker": null,
+   "text": "So another great example of this kind of architecture"
+  },
+  {
+   "start": 1095.24,
+   "end": 1097.94,
+   "speaker": null,
+   "text": "and the benefits that it brings is Neon,"
+  },
+  {
+   "start": 1098.54,
+   "end": 1099.52,
+   "speaker": null,
+   "text": "the Neon database."
+  },
+  {
+   "start": 1099.52,
+   "end": 1110.3,
+   "speaker": null,
+   "text": "So I think Nikita, who's the founder, recently had a good Twitter thread about the difference between Neon and other databases."
+  },
+  {
+   "start": 1111.1,
+   "end": 1115.06,
+   "speaker": null,
+   "text": "And he called it shared data versus shared nothing architecture."
+  },
+  {
+   "start": 1115.54,
+   "end": 1121.14,
+   "speaker": null,
+   "text": "And I think that's also what we kind of strive to deliver in LanceDB versus other vector databases."
+  },
+  {
+   "start": 1121.14,
+   "end": 1143.08,
+   "speaker": null,
+   "text": "Yeah, I know one of the things that I really enjoyed in trying out a lot of things with LanceDB is I can pull up a colab notebook, right, and try out like I can import LanceDB, I can import like a subset of the kind of database that I'm going to be working or the data that I'm working with, it all runs fine."
+  },
+  {
+   "start": 1143.08,
+   "end": 1147.76,
+   "speaker": null,
+   "text": "I don't have to like set up some client server type of scenario."
+  },
+  {
+   "start": 1148.62,
+   "end": 1153.46,
+   "speaker": null,
+   "text": "And then when people ask, well, how are you going to push this out to a larger scale?"
+  },
+  {
+   "start": 1153.72,
+   "end": 1162.14,
+   "speaker": null,
+   "text": "The appeal of just saying, hey, well, we can just throw up this LanceDB database on S3 and then connect to it."
+  },
+  {
+   "start": 1162.14,
+   "end": 1173.6,
+   "speaker": null,
+   "text": "That's a very appealing thing for people because also those storage layers are available everywhere from on-prem to cloud to whatever sort of scenarios you're working with."
+  },
+  {
+   "start": 1173.64,
+   "end": 1175.94,
+   "speaker": null,
+   "text": "So it's very, very flexible for people."
+  },
+  {
+   "start": 1176.38,
+   "end": 1177.46,
+   "speaker": null,
+   "text": "Could you explain a little bit?"
+  },
+  {
+   "start": 1177.48,
+   "end": 1180.88,
+   "speaker": null,
+   "text": "Because this is something like I've been asked a couple times."
+  },
+  {
+   "start": 1180.88,
+   "end": 1184.96,
+   "speaker": null,
+   "text": "So this is my selfish question because I have you on the line."
+  },
+  {
+   "start": 1185.46,
+   "end": 1187.48,
+   "speaker": null,
+   "text": "So you're helping me with my own day-to-day work."
+  },
+  {
+   "start": 1187.48,
+   "end": 1197.02,
+   "speaker": null,
+   "text": "But when I'm when I'm talking to like some people, clients that I'm working with, I'm like, oh, we can just throw this up on on S3 and then access it."
+  },
+  {
+   "start": 1197.02,
+   "end": 1202.04,
+   "speaker": null,
+   "text": "usually their question is something like well like because they have in their mind a database"
+  },
+  {
+   "start": 1202.04,
+   "end": 1209.24,
+   "speaker": null,
+   "text": "has a compute node and like the somehow the performance of queries into the database is"
+  },
+  {
+   "start": 1209.24,
+   "end": 1217.58,
+   "speaker": null,
+   "text": "tied to the sizing of that compute node and maybe like how that's sort of clustered or sharded across"
+  },
+  {
+   "start": 1217.58,
+   "end": 1223.4,
+   "speaker": null,
+   "text": "the the database and then like this idea oh i'm just gonna have even just a lambda function that"
+  },
+  {
+   "start": 1223.4,
+   "end": 1229.38,
+   "speaker": null,
+   "text": "connects to s3 and does a query right like this kind of in some ways it like breaks things in"
+  },
+  {
+   "start": 1229.38,
+   "end": 1234.36,
+   "speaker": null,
+   "text": "people's mind and so a lot of times their question was like how does that work how can a query to this"
+  },
+  {
+   "start": 1234.36,
+   "end": 1241.2,
+   "speaker": null,
+   "text": "large amount of data be efficient when the data is just like sitting there and in s3 or in another"
+  },
+  {
+   "start": 1241.2,
+   "end": 1246.54,
+   "speaker": null,
+   "text": "place so could you help with help me with my answer i guess is what i'm asking yeah absolutely"
+  },
+  {
+   "start": 1246.54,
+   "end": 1251.48,
+   "speaker": null,
+   "text": "so this goes back to um what we talked about earlier with separation of compute and storage"
+  },
+  {
+   "start": 1251.48,
+   "end": 1261.7,
+   "speaker": null,
+   "text": "And if you've been sort of steeped in data warehousing, data engineering land, this has been a big arc of data warehouse innovation in the past decade."
+  },
+  {
+   "start": 1261.94,
+   "end": 1278.64,
+   "speaker": null,
+   "text": "By allowing us to scale up the storage versus the compute separately, this is the thing that makes the system seem magical, where you can process huge amounts of data on what seems like pretty commodity or pretty weak compute."
+  },
+  {
+   "start": 1278.64,
+   "end": 1299.92,
+   "speaker": null,
+   "text": "And so the analogy that I like to make with the situation is kind of like, a lot of us are familiar with, let's say like DuckDB demos or videos. And you can see instance where DuckDB is processing hundreds of gigabytes of data on just a laptop and in a very vast amount of time."
+  },
+  {
+   "start": 1299.92,
+   "end": 1301.86,
+   "speaker": null,
+   "text": "and they are able to spit out results"
+  },
+  {
+   "start": 1301.86,
+   "end": 1303.54,
+   "speaker": null,
+   "text": "almost interactively."
+  },
+  {
+   "start": 1304.36,
+   "end": 1306.44,
+   "speaker": null,
+   "text": "And there are companies"
+  },
+  {
+   "start": 1306.44,
+   "end": 1308.8,
+   "speaker": null,
+   "text": "from MotherDuck"
+  },
+  {
+   "start": 1308.8,
+   "end": 1310.96,
+   "speaker": null,
+   "text": "to there's a new company called"
+  },
+  {
+   "start": 1310.96,
+   "end": 1312.9,
+   "speaker": null,
+   "text": "BowPlan that is looking"
+  },
+  {
+   "start": 1312.9,
+   "end": 1314.44,
+   "speaker": null,
+   "text": "to essentially distribute"
+  },
+  {
+   "start": 1314.44,
+   "end": 1316.66,
+   "speaker": null,
+   "text": "DuckDB queries on AWS Lambdas."
+  },
+  {
+   "start": 1316.98,
+   "end": 1318.26,
+   "speaker": null,
+   "text": "It's basically the same thing."
+  },
+  {
+   "start": 1318.34,
+   "end": 1320.82,
+   "speaker": null,
+   "text": "It's all about the separation of compute"
+  },
+  {
+   "start": 1320.82,
+   "end": 1323.1,
+   "speaker": null,
+   "text": "and storage. And that's only possible"
+  },
+  {
+   "start": 1323.1,
+   "end": 1324.58,
+   "speaker": null,
+   "text": "if you have the right"
+  },
+  {
+   "start": 1324.58,
+   "end": 1326.1,
+   "speaker": null,
+   "text": "underlying data architecture"
+  },
+  {
+   "start": 1326.1,
+   "end": 1328.76,
+   "speaker": null,
+   "text": "for storing vectors and the data itself."
+  },
+  {
+   "start": 1328.76,
+   "end": 1341.74,
+   "speaker": null,
+   "text": "And just for someone that like is not a database developer, can you describe in any words like the generalities of that data structure that enables such a thing?"
+  },
+  {
+   "start": 1342.46,
+   "end": 1343.58,
+   "speaker": null,
+   "text": "Yeah, so it's two things."
+  },
+  {
+   "start": 1343.74,
+   "end": 1346.36,
+   "speaker": null,
+   "text": "One is the columnar format."
+  },
+  {
+   "start": 1346.7,
+   "end": 1351.0,
+   "speaker": null,
+   "text": "So typically, from JNI to machine learning, you can have very wide tables,"
+  },
+  {
+   "start": 1351.0,
+   "end": 1354.82,
+   "speaker": null,
+   "text": "but typically a single query only needs a couple of columns."
+  },
+  {
+   "start": 1355.44,
+   "end": 1358.82,
+   "speaker": null,
+   "text": "So columnar format allows you to only have to fetch"
+  },
+  {
+   "start": 1358.82,
+   "end": 1361.0,
+   "speaker": null,
+   "text": "and look at a very small subset of that data."
+  },
+  {
+   "start": 1361.48,
+   "end": 1368.4,
+   "speaker": null,
+   "text": "Number two is that columnar format needs to be paired with an index,"
+  },
+  {
+   "start": 1368.64,
+   "end": 1371.26,
+   "speaker": null,
+   "text": "like the vector index in this particular scenario."
+  },
+  {
+   "start": 1371.74,
+   "end": 1378.36,
+   "speaker": null,
+   "text": "And that vector index, in order to give this separation of compute and storage, has to be based on disk."
+  },
+  {
+   "start": 1378.36,
+   "end": 1386.12,
+   "speaker": null,
+   "text": "So you have to store the data on disk, not force the user to hold everything into memory, and then be able to access that very quickly."
+  },
+  {
+   "start": 1387.02,
+   "end": 1392.24,
+   "speaker": null,
+   "text": "And then number three is how to connect that index with a columnar format."
+  },
+  {
+   "start": 1392.64,
+   "end": 1398.68,
+   "speaker": null,
+   "text": "So a columnar format like Parquet does not give you the ability to do fast random access."
+  },
+  {
+   "start": 1398.68,
+   "end": 1405.5,
+   "speaker": null,
+   "text": "So even if you had that good index using Parquet, you would not be able to get interactive performance in terms of queries."
+  },
+  {
+   "start": 1405.94,
+   "end": 1416.52,
+   "speaker": null,
+   "text": "And it's only by having a new columnar format like LANs that can give you fast random access and fast scans that you can successfully put these two together and deliver the thing."
+  },
+  {
+   "start": 1416.68,
+   "end": 1422.32,
+   "speaker": null,
+   "text": "So those are the three sort of big pillars that I think in our data architecture that makes this possible."
+  },
+  {
+   "start": 1422.32,
+   "end": 1449.18,
+   "speaker": null,
+   "text": "While we were talking here, I'm going through GitHub on your repo and stuff and was surprised at something that kind of prompting the next question. It looks like you're really addressing a wide range of different types of needs. And so there's obviously Python, as you would expect, but you have JavaScript. And then I was delighted to discover that there's a Rust client in there, which is when I'm not doing AI specific things."
+  },
+  {
+   "start": 1449.18,
+   "end": 1454.54,
+   "speaker": null,
+   "text": "most of the time I'm, that's my language of choice these days. Could you talk a little bit about kind"
+  },
+  {
+   "start": 1454.54,
+   "end": 1459.16,
+   "speaker": null,
+   "text": "of two things, uh, the broader, like what you're trying to achieve, like how you choose what"
+  },
+  {
+   "start": 1459.16,
+   "end": 1464.7,
+   "speaker": null,
+   "text": "languages to support, um, and how you're getting there. And then, uh, if you'll scratch my itch,"
+  },
+  {
+   "start": 1464.7,
+   "end": 1468.32,
+   "speaker": null,
+   "text": "uh, what is your intention with that Rust client? Is it ready? What does it do?"
+  },
+  {
+   "start": 1468.42,
+   "end": 1473.46,
+   "speaker": null,
+   "text": "Just because I'm fascinated with that. Sorry. Yeah, absolutely. Uh, I love talking about Rust."
+  },
+  {
+   "start": 1473.68,
+   "end": 1479.04,
+   "speaker": null,
+   "text": "Um, the Rust package is actually not a client, but so on the core of the, both the data format"
+  },
+  {
+   "start": 1479.04,
+   "end": 1481.18,
+   "speaker": null,
+   "text": "and the vector database is actually in Rust."
+  },
+  {
+   "start": 1481.48,
+   "end": 1485.3,
+   "speaker": null,
+   "text": "So the Rust crate that we have is actually the database"
+  },
+  {
+   "start": 1485.3,
+   "end": 1486.58,
+   "speaker": null,
+   "text": "or the embedded database."
+  },
+  {
+   "start": 1487.22,
+   "end": 1491.08,
+   "speaker": null,
+   "text": "And we actually build, for example, the JavaScript."
+  },
+  {
+   "start": 1491.48,
+   "end": 1493.04,
+   "speaker": null,
+   "text": "Again, the same thing with JavaScript."
+  },
+  {
+   "start": 1493.54,
+   "end": 1494.74,
+   "speaker": null,
+   "text": "It's not just a client,"
+  },
+  {
+   "start": 1494.9,
+   "end": 1497.12,
+   "speaker": null,
+   "text": "but it's also an embedded database in JavaScript."
+  },
+  {
+   "start": 1497.12,
+   "end": 1501.32,
+   "speaker": null,
+   "text": "So that is actually based on top of the Rust crate"
+  },
+  {
+   "start": 1501.32,
+   "end": 1503.44,
+   "speaker": null,
+   "text": "and kind of like you have in,"
+  },
+  {
+   "start": 1503.9,
+   "end": 1505.44,
+   "speaker": null,
+   "text": "say like Polars or something like that."
+  },
+  {
+   "start": 1505.5,
+   "end": 1506.9,
+   "speaker": null,
+   "text": "You have like a Rust core"
+  },
+  {
+   "start": 1506.9,
+   "end": 1508.9,
+   "speaker": null,
+   "text": "and then you connect that into JavaScript."
+  },
+  {
+   "start": 1509.04,
+   "end": 1519.9,
+   "speaker": null,
+   "text": "so we had actually started out in 2022 writing in c++ because parquet is written in c++ you know"
+  },
+  {
+   "start": 1519.9,
+   "end": 1525.08,
+   "speaker": null,
+   "text": "like serious data people and database people write in c++ right until they find rust of course"
+  },
+  {
+   "start": 1525.08,
+   "end": 1532.96,
+   "speaker": null,
+   "text": "right and it was sort of a hack project during christmas time in 2022 at the end of 2022"
+  },
+  {
+   "start": 1532.96,
+   "end": 1538.6,
+   "speaker": null,
+   "text": "where we had to get a hack project for a customer actually"
+  },
+  {
+   "start": 1538.6,
+   "end": 1540.36,
+   "speaker": null,
+   "text": "and where we had to actually re-implement"
+  },
+  {
+   "start": 1540.36,
+   "end": 1543.88,
+   "speaker": null,
+   "text": "partially the repath for Lance Format."
+  },
+  {
+   "start": 1544.52,
+   "end": 1546.1,
+   "speaker": null,
+   "text": "And what we found was just,"
+  },
+  {
+   "start": 1546.8,
+   "end": 1549.64,
+   "speaker": null,
+   "text": "it was so good that we decided to just"
+  },
+  {
+   "start": 1549.64,
+   "end": 1551.82,
+   "speaker": null,
+   "text": "actually rewrite everything in Rust."
+  },
+  {
+   "start": 1552.26,
+   "end": 1553.72,
+   "speaker": null,
+   "text": "I think biggest things were,"
+  },
+  {
+   "start": 1554.32,
+   "end": 1555.48,
+   "speaker": null,
+   "text": "we were a lot more productive."
+  },
+  {
+   "start": 1555.48,
+   "end": 1561.48,
+   "speaker": null,
+   "text": "We rewrote roughly six months of solid C++ development"
+  },
+  {
+   "start": 1561.48,
+   "end": 1569.02,
+   "speaker": null,
+   "text": "development in about three weeks with rust and we had this was like us learning rust as beginners"
+  },
+  {
+   "start": 1569.02,
+   "end": 1576.66,
+   "speaker": null,
+   "text": "as we went along a lot of that initial rust code has again been rewritten over the past year but"
+  },
+  {
+   "start": 1576.66,
+   "end": 1581.78,
+   "speaker": null,
+   "text": "it just made us feel a lot more productive and then number two is the safety that rust offers you"
+  },
+  {
+   "start": 1581.78,
+   "end": 1588.32,
+   "speaker": null,
+   "text": "has been amazing with c plus plus like every release it just didn't have a good feeling it"
+  },
+  {
+   "start": 1588.32,
+   "end": 1594.02,
+   "speaker": null,
+   "text": "was almost like you know where's that next sec vault going to come from whereas with rust you know"
+  },
+  {
+   "start": 1594.02,
+   "end": 1602.46,
+   "speaker": null,
+   "text": "we felt very confident making multiple releases per week with you know major features and we did"
+  },
+  {
+   "start": 1602.46,
+   "end": 1609.48,
+   "speaker": null,
+   "text": "not see anywhere near the sort of issues that we saw with c++ right so everything has been"
+  },
+  {
+   "start": 1609.48,
+   "end": 1616.42,
+   "speaker": null,
+   "text": "really great i know that like rust has become really popular now for actually even with vector"
+  },
+  {
+   "start": 1616.42,
+   "end": 1621.9,
+   "speaker": null,
+   "text": "databases like quadrant i think is rust pine cone they're not open source but in turn they"
+  },
+  {
+   "start": 1621.9,
+   "end": 1627.74,
+   "speaker": null,
+   "text": "publicly said that they've written their whole stack in rust as well um so one more question from"
+  },
+  {
+   "start": 1627.74,
+   "end": 1632.66,
+   "speaker": null,
+   "text": "you along the same line before i let it go because we've hit that a sweet spot that i love do you"
+  },
+  {
+   "start": 1632.66,
+   "end": 1638.12,
+   "speaker": null,
+   "text": "think and this is not specific to lance db but based on what you're saying clearly you're thinking"
+  },
+  {
+   "start": 1638.12,
+   "end": 1645.92,
+   "speaker": null,
+   "text": "ahead on these things um as we go forward and you see both the the ai applications and you see"
+  },
+  {
+   "start": 1645.92,
+   "end": 1651.62,
+   "speaker": null,
+   "text": "the different types of workflows and infrastructures becoming broader and more supportive, the"
+  },
+  {
+   "start": 1651.62,
+   "end": 1657.38,
+   "speaker": null,
+   "text": "multi-language aspect of getting out of only Python, for instance, do you foresee that"
+  },
+  {
+   "start": 1657.38,
+   "end": 1663.32,
+   "speaker": null,
+   "text": "as a convergence where you're seeing language agnosticism developing in this space as it has"
+  },
+  {
+   "start": 1663.32,
+   "end": 1667.8,
+   "speaker": null,
+   "text": "in other areas of computer science? Or do you think that we're still going to be kind of locked"
+  },
+  {
+   "start": 1667.8,
+   "end": 1673.18,
+   "speaker": null,
+   "text": "in on the current sets of infrastructure and tooling, very Python oriented for the indefinite"
+  },
+  {
+   "start": 1673.18,
+   "end": 1675.16,
+   "speaker": null,
+   "text": "future? What is your thinking along those lines?"
+  },
+  {
+   "start": 1675.92,
+   "end": 1678.66,
+   "speaker": null,
+   "text": "So I think generative AI definitely changes the picture"
+  },
+  {
+   "start": 1678.66,
+   "end": 1683.56,
+   "speaker": null,
+   "text": "in that I think there's a very large TypeScript, JavaScript community"
+  },
+  {
+   "start": 1683.56,
+   "end": 1690.0,
+   "speaker": null,
+   "text": "that has been brought into the arena to build AI tools."
+  },
+  {
+   "start": 1690.0,
+   "end": 1694.66,
+   "speaker": null,
+   "text": "And so I think this is also an underserved segment"
+  },
+  {
+   "start": 1694.66,
+   "end": 1697.28,
+   "speaker": null,
+   "text": "where it's not just vector databases,"
+  },
+  {
+   "start": 1697.54,
+   "end": 1700.74,
+   "speaker": null,
+   "text": "but data tooling in general lags far behind"
+  },
+  {
+   "start": 1700.74,
+   "end": 1704.62,
+   "speaker": null,
+   "text": "in JavaScript's life, TypeScript land versus Python."
+  },
+  {
+   "start": 1704.62,
+   "end": 1713.36,
+   "speaker": null,
+   "text": "And I think there's a real opportunity for the open source community to create good tools for this part of the community as well."
+  },
+  {
+   "start": 1713.94,
+   "end": 1722.26,
+   "speaker": null,
+   "text": "I want to hear about some of the actual use cases that you've seen people implement with LanceDB."
+  },
+  {
+   "start": 1722.82,
+   "end": 1733.8,
+   "speaker": null,
+   "text": "Maybe if there's ones that stand out like, oh, this was cool because whatever it was, they used it at scale or it's like fits a very typical generative AI use case or whatever."
+  },
+  {
+   "start": 1733.8,
+   "end": 1739.74,
+   "speaker": null,
+   "text": "and then maybe something that surprised you in terms of, oh, I didn't always when you put a"
+  },
+  {
+   "start": 1739.74,
+   "end": 1744.84,
+   "speaker": null,
+   "text": "project out into the world, there's these things where, oh, I really didn't expect people to be"
+  },
+  {
+   "start": 1744.84,
+   "end": 1751.24,
+   "speaker": null,
+   "text": "using it that way. But yeah, that sort of makes sense. So do you think of anything that fits into"
+  },
+  {
+   "start": 1751.24,
+   "end": 1756.42,
+   "speaker": null,
+   "text": "one or both of those categories? The use cases for LAN CB in the community that I see"
+  },
+  {
+   "start": 1756.42,
+   "end": 1760.08,
+   "speaker": null,
+   "text": "falls into three or four large buckets."
+  },
+  {
+   "start": 1760.34,
+   "end": 1764.88,
+   "speaker": null,
+   "text": "One is, of course, generative AI, RAG, and things like that."
+  },
+  {
+   "start": 1765.9,
+   "end": 1771.06,
+   "speaker": null,
+   "text": "And I think there, I think it's not so much the use of LAN CB"
+  },
+  {
+   "start": 1771.06,
+   "end": 1773.84,
+   "speaker": null,
+   "text": "that I think is really cool, but it's the applications"
+  },
+  {
+   "start": 1773.84,
+   "end": 1777.04,
+   "speaker": null,
+   "text": "that people build with it that is really cool and amazing."
+  },
+  {
+   "start": 1777.64,
+   "end": 1781.42,
+   "speaker": null,
+   "text": "And I think a lot of the applications that people build"
+  },
+  {
+   "start": 1781.42,
+   "end": 1784.42,
+   "speaker": null,
+   "text": "that is cool, that really takes advantage of LAN CB"
+  },
+  {
+   "start": 1784.42,
+   "end": 1789.0,
+   "speaker": null,
+   "text": "is things where you need RAG to be very agile"
+  },
+  {
+   "start": 1789.0,
+   "end": 1794.36,
+   "speaker": null,
+   "text": "and that you need it to be really sort of tightly bundled"
+  },
+  {
+   "start": 1794.36,
+   "end": 1795.72,
+   "speaker": null,
+   "text": "with your application."
+  },
+  {
+   "start": 1795.72,
+   "end": 1798.64,
+   "speaker": null,
+   "text": "You can sort of call this RAG from anywhere"
+  },
+  {
+   "start": 1798.64,
+   "end": 1801.02,
+   "speaker": null,
+   "text": "and have it return pretty quickly"
+  },
+  {
+   "start": 1801.02,
+   "end": 1802.72,
+   "speaker": null,
+   "text": "and without too much complexity."
+  },
+  {
+   "start": 1803.28,
+   "end": 1806.08,
+   "speaker": null,
+   "text": "And so this is where I see a lot of folks"
+  },
+  {
+   "start": 1806.08,
+   "end": 1809.26,
+   "speaker": null,
+   "text": "from like your standard like chat bots"
+  },
+  {
+   "start": 1809.26,
+   "end": 1810.54,
+   "speaker": null,
+   "text": "and chat with documentation"
+  },
+  {
+   "start": 1810.54,
+   "end": 1813.32,
+   "speaker": null,
+   "text": "to things like productivity tools"
+  },
+  {
+   "start": 1813.32,
+   "end": 1829.86,
+   "speaker": null,
+   "text": "where, you know, they build things that help people organize their daily schedules to, you know, much more high stakes things in production and like, you know, code generation or, you know, like healthcare and legal and things like that."
+  },
+  {
+   "start": 1829.86,
+   "end": 1841.88,
+   "speaker": null,
+   "text": "And so there, I think typically you see vector data set sizes from like the tens of thousands up to single digit millions of vectors typically, right?"
+  },
+  {
+   "start": 1841.88,
+   "end": 1869.02,
+   "speaker": null,
+   "text": "And so, you know, production means you really scale up both the number of data sets that you have, and then the number of vectors that you have. And one of the cool things that I've seen that takes advantage of LANs-EV and LANs format uniquely is there's a code analysis tool that sort of analyzes your GitHub repository and plugs it into a RAG, like customer success sort of tool."
+  },
+  {
+   "start": 1869.02,
+   "end": 1875.94,
+   "speaker": null,
+   "text": "and what they want to be able to do is say query the state of the database like this today versus"
+  },
+  {
+   "start": 1875.94,
+   "end": 1881.74,
+   "speaker": null,
+   "text": "yesterday versus a week ago to say hey was this issue fixed or not and like what's still outstanding"
+  },
+  {
+   "start": 1881.74,
+   "end": 1889.32,
+   "speaker": null,
+   "text": "and so land cb uniquely gives you this ability to version your table and also do time travel so you"
+  },
+  {
+   "start": 1889.32,
+   "end": 1895.18,
+   "speaker": null,
+   "text": "can say any data vector database can do like give me the 10 most similar things to this input"
+  },
+  {
+   "start": 1895.18,
+   "end": 1901.86,
+   "speaker": null,
+   "text": "uniquely, but what LandCV gives you the ability to do is say, give me the demo similar as of yesterday"
+  },
+  {
+   "start": 1901.86,
+   "end": 1907.78,
+   "speaker": null,
+   "text": "or as of a week ago. And we do that sort of automatically for you. Yeah. And then I think"
+  },
+  {
+   "start": 1907.78,
+   "end": 1913.72,
+   "speaker": null,
+   "text": "the other big buckets are, you know, e-commerce and a search and like recommender engines, right?"
+  },
+  {
+   "start": 1913.72,
+   "end": 1919.3,
+   "speaker": null,
+   "text": "This is like the traditional use case for vector databases. And there you tend to see much bigger"
+  },
+  {
+   "start": 1919.3,
+   "end": 1924.16,
+   "speaker": null,
+   "text": "like single data sets that are, you know, say I want to store like item embeddings. Maybe that's"
+  },
+  {
+   "start": 1924.16,
+   "end": 1928.46,
+   "speaker": null,
+   "text": "you know, up to a couple of million, up to 10 million on a store item embeddings, that could"
+  },
+  {
+   "start": 1928.46,
+   "end": 1933.76,
+   "speaker": null,
+   "text": "get up to like hundreds of millions. And you don't have as many tables, but you have potentially"
+  },
+  {
+   "start": 1933.76,
+   "end": 1939.06,
+   "speaker": null,
+   "text": "have very large tables, right? And then, of course, the last bucket is this like computer vision,"
+  },
+  {
+   "start": 1939.56,
+   "end": 1944.9,
+   "speaker": null,
+   "text": "like AI native computer vision, either generative computer vision or things like autonomous"
+  },
+  {
+   "start": 1944.9,
+   "end": 1950.58,
+   "speaker": null,
+   "text": "vehicles and things like that. And there's a whole sort of combination of more complicated"
+  },
+  {
+   "start": 1950.58,
+   "end": 1956.68,
+   "speaker": null,
+   "text": "use cases that enables active learning, deduplication, things like that. And the thing"
+  },
+  {
+   "start": 1956.68,
+   "end": 1963.46,
+   "speaker": null,
+   "text": "that is very unique about the use case of LAN-CV in there is companies that are managing all of"
+  },
+  {
+   "start": 1963.46,
+   "end": 1969.0,
+   "speaker": null,
+   "text": "their training data in LAN-CV and LAN format as well. So you can use the vector database to find"
+  },
+  {
+   "start": 1969.0,
+   "end": 1975.22,
+   "speaker": null,
+   "text": "the most interesting samples, and then you can actually use the tooling on top of the format to"
+  },
+  {
+   "start": 1975.22,
+   "end": 1981.62,
+   "speaker": null,
+   "text": "essentially keep your gpu utilization high and keep your gpu fed very quickly during training"
+  },
+  {
+   "start": 1981.62,
+   "end": 1986.92,
+   "speaker": null,
+   "text": "or if you're fine tuning or you know if you're running evals and things like that yeah so cool"
+  },
+  {
+   "start": 1986.92,
+   "end": 1995.04,
+   "speaker": null,
+   "text": "i one of the things uh that has been most fun for me recently is this combination of an llm"
+  },
+  {
+   "start": 1995.04,
+   "end": 2003.92,
+   "speaker": null,
+   "text": "lance db and duck db where like you can create these really cool so um if i'm using an open llm"
+  },
+  {
+   "start": 2003.92,
+   "end": 2007.8,
+   "speaker": null,
+   "text": "that can generate like SQL queries or something."
+  },
+  {
+   "start": 2008.02,
+   "end": 2011.06,
+   "speaker": null,
+   "text": "But I have like all of these different SQL tables."
+  },
+  {
+   "start": 2011.3,
+   "end": 2013.84,
+   "speaker": null,
+   "text": "Like what we're doing is like putting descriptions"
+  },
+  {
+   "start": 2013.84,
+   "end": 2017.4,
+   "speaker": null,
+   "text": "of the SQL fields and tables in LanceDB"
+  },
+  {
+   "start": 2017.4,
+   "end": 2018.62,
+   "speaker": null,
+   "text": "and actually on the fly,"
+  },
+  {
+   "start": 2018.74,
+   "end": 2022.48,
+   "speaker": null,
+   "text": "like matching and pulling those to generate a prompt,"
+  },
+  {
+   "start": 2022.58,
+   "end": 2025.12,
+   "speaker": null,
+   "text": "which goes to the LLM to generate the SQL code,"
+  },
+  {
+   "start": 2025.12,
+   "end": 2026.8,
+   "speaker": null,
+   "text": "which is executed with DuckDB."
+  },
+  {
+   "start": 2027.06,
+   "end": 2029.78,
+   "speaker": null,
+   "text": "And this gives you like the kind of really nice"
+  },
+  {
+   "start": 2029.78,
+   "end": 2034.58,
+   "speaker": null,
+   "text": "natural language query to your data type of scenario,"
+  },
+  {
+   "start": 2034.58,
+   "end": 2036.44,
+   "speaker": null,
+   "text": "which has been really fun to play with."
+  },
+  {
+   "start": 2036.56,
+   "end": 2037.36,
+   "speaker": null,
+   "text": "That's really good to hear."
+  },
+  {
+   "start": 2037.52,
+   "end": 2038.9,
+   "speaker": null,
+   "text": "Actually, sorry to interrupt."
+  },
+  {
+   "start": 2039.26,
+   "end": 2041.16,
+   "speaker": null,
+   "text": "So, because you kind of nerd-signed me."
+  },
+  {
+   "start": 2041.54,
+   "end": 2042.68,
+   "speaker": null,
+   "text": "So, get it up there."
+  },
+  {
+   "start": 2043.06,
+   "end": 2045.28,
+   "speaker": null,
+   "text": "So, one of the things that's really cool about DuckDV"
+  },
+  {
+   "start": 2045.28,
+   "end": 2047.9,
+   "speaker": null,
+   "text": "is its extension mechanism."
+  },
+  {
+   "start": 2048.82,
+   "end": 2051.52,
+   "speaker": null,
+   "text": "And so, I think they've also published"
+  },
+  {
+   "start": 2051.52,
+   "end": 2055.46,
+   "speaker": null,
+   "text": "like an extension framework for Rust-based extensions."
+  },
+  {
+   "start": 2055.94,
+   "end": 2058.92,
+   "speaker": null,
+   "text": "And so, we have sort of a basic integration going there."
+  },
+  {
+   "start": 2058.92,
+   "end": 2075.42,
+   "speaker": null,
+   "text": "And I think in New Year, what you can expect from us is actually we're going to be spending a little more time to make that integration be more rich, meaning our goal is to be for you to be able to say, to write like a DuckDB UDF to do vector search."
+  },
+  {
+   "start": 2075.94,
+   "end": 2084.16,
+   "speaker": null,
+   "text": "And then the results come back as like a DuckDB table where you can then run additional query, like DuckDB queries on top of that."
+  },
+  {
+   "start": 2084.16,
+   "end": 2089.14,
+   "speaker": null,
+   "text": "And so, and sort of the same thing with like Polars, right?"
+  },
+  {
+   "start": 2089.2,
+   "end": 2093.36,
+   "speaker": null,
+   "text": "So you can, and the goal is to essentially make it"
+  },
+  {
+   "start": 2093.36,
+   "end": 2097.26,
+   "speaker": null,
+   "text": "so that like vector database is no longer a thing"
+  },
+  {
+   "start": 2097.26,
+   "end": 2098.54,
+   "speaker": null,
+   "text": "that you even have to think about."
+  },
+  {
+   "start": 2098.68,
+   "end": 2101.2,
+   "speaker": null,
+   "text": "It's people are generally more familiar with like DuckDB"
+  },
+  {
+   "start": 2101.2,
+   "end": 2103.46,
+   "speaker": null,
+   "text": "or Polars as the sort of that tool"
+  },
+  {
+   "start": 2103.46,
+   "end": 2105.3,
+   "speaker": null,
+   "text": "that just stitches together the workflow."
+  },
+  {
+   "start": 2105.84,
+   "end": 2109.16,
+   "speaker": null,
+   "text": "So we just want that to make it feel even smoother"
+  },
+  {
+   "start": 2109.16,
+   "end": 2110.36,
+   "speaker": null,
+   "text": "and more transparent."
+  },
+  {
+   "start": 2111.14,
+   "end": 2111.96,
+   "speaker": null,
+   "text": "A couple of moments ago,"
+  },
+  {
+   "start": 2111.96,
+   "end": 2113.14,
+   "speaker": null,
+   "text": "when you were talking about the use cases,"
+  },
+  {
+   "start": 2113.14,
+   "end": 2116.82,
+   "speaker": null,
+   "text": "you were talking about you know like autonomous vehicles and stuff and i was wondering if"
+  },
+  {
+   "start": 2116.82,
+   "end": 2122.06,
+   "speaker": null,
+   "text": "if we could pull that thread a little bit more it seems like it is a fantastic chris loves drones"
+  },
+  {
+   "start": 2122.06,
+   "end": 2128.9,
+   "speaker": null,
+   "text": "yeah i love drones and i love things that are not by data centers yeah i love things that are off on"
+  },
+  {
+   "start": 2128.9,
+   "end": 2135.12,
+   "speaker": null,
+   "text": "the edge whether it be for inference or including training concerns that uh you may not have all the"
+  },
+  {
+   "start": 2135.12,
+   "end": 2140.68,
+   "speaker": null,
+   "text": "things that we're so spoiled with with our cloud providers uh out there and and it seems like you"
+  },
+  {
+   "start": 2140.68,
+   "end": 2144.28,
+   "speaker": null,
+   "text": "There's many types of opportunities to use that."
+  },
+  {
+   "start": 2144.78,
+   "end": 2146.42,
+   "speaker": null,
+   "text": "What's your thinking around that?"
+  },
+  {
+   "start": 2146.52,
+   "end": 2149.6,
+   "speaker": null,
+   "text": "Have you seen any use cases, any ideas for the future"
+  },
+  {
+   "start": 2149.6,
+   "end": 2152.68,
+   "speaker": null,
+   "text": "in that kind of autonomous on-the-edge world?"
+  },
+  {
+   "start": 2153.3,
+   "end": 2153.94,
+   "speaker": null,
+   "text": "Yeah, definitely."
+  },
+  {
+   "start": 2153.94,
+   "end": 2159.46,
+   "speaker": null,
+   "text": "So we certainly have, so some of our users are like robotics or device companies"
+  },
+  {
+   "start": 2159.46,
+   "end": 2164.08,
+   "speaker": null,
+   "text": "where they either collect data and write it as Lance on the edge"
+  },
+  {
+   "start": 2164.08,
+   "end": 2168.38,
+   "speaker": null,
+   "text": "or they sort of collect data as like, let's say, protobuf or something like that"
+  },
+  {
+   "start": 2168.38,
+   "end": 2171.5,
+   "speaker": null,
+   "text": "and send it off to be converted into LANs"
+  },
+  {
+   "start": 2171.5,
+   "end": 2174.22,
+   "speaker": null,
+   "text": "for like analytics, vector search, and so on and so forth."
+  },
+  {
+   "start": 2174.48,
+   "end": 2177.7,
+   "speaker": null,
+   "text": "I think in this world, you're going to know it better than me."
+  },
+  {
+   "start": 2177.7,
+   "end": 2182.14,
+   "speaker": null,
+   "text": "But what I see is that one is the data is super complicated."
+  },
+  {
+   "start": 2182.38,
+   "end": 2186.22,
+   "speaker": null,
+   "text": "So especially with, let's say, like a vehicle's types of use cases,"
+  },
+  {
+   "start": 2186.36,
+   "end": 2188.78,
+   "speaker": null,
+   "text": "you're getting visual data from the cameras,"
+  },
+  {
+   "start": 2189.22,
+   "end": 2191.92,
+   "speaker": null,
+   "text": "you're getting point clouds from the lidars,"
+  },
+  {
+   "start": 2192.4,
+   "end": 2196.96,
+   "speaker": null,
+   "text": "you're getting time series data from the sensor readings over time,"
+  },
+  {
+   "start": 2196.96,
+   "end": 2224.66,
+   "speaker": null,
+   "text": "And then you've got manual input data from like the auditors and the drivers that are sitting in the car. You're also getting metadata about the car, about the weather, about the geography and all that. Right. So like being able to manage that and query all that together, I think will be super important for, you know, robotics and vehicles and any sort of any company that's putting things out there in the real world that's generating data and then the physical world."
+  },
+  {
+   "start": 2224.66,
+   "end": 2244.9,
+   "speaker": null,
+   "text": "And I think that, yeah, I mean, it's a really hard problem, but I think that the potential is huge, right? Because I think for AI, we're going from this era of very canned question and answer to much more freeform question and answer, but it's still a little bit passive, right?"
+  },
+  {
+   "start": 2244.9,
+   "end": 2250.14,
+   "speaker": null,
+   "text": "you're like, you're asking it for information. But what's really exciting would be like, you know,"
+  },
+  {
+   "start": 2250.22,
+   "end": 2257.62,
+   "speaker": null,
+   "text": "you marry these sort of generalized AI capabilities with a drone or a robot or, you know, something"
+  },
+  {
+   "start": 2257.62,
+   "end": 2264.62,
+   "speaker": null,
+   "text": "that can go out and be active out in the real world. That gets me super excited about what's"
+  },
+  {
+   "start": 2264.62,
+   "end": 2271.78,
+   "speaker": null,
+   "text": "to come. I'm wondering as we close out here, it's been a fascinating discussion. At the end here,"
+  },
+  {
+   "start": 2271.78,
+   "end": 2278.94,
+   "speaker": null,
+   "text": "could you just take a moment and make a few observations about what is exciting from your"
+  },
+  {
+   "start": 2278.94,
+   "end": 2285.0,
+   "speaker": null,
+   "text": "perspective right now in this sort of practical AI space? Because that's where you're living."
+  },
+  {
+   "start": 2285.22,
+   "end": 2290.52,
+   "speaker": null,
+   "text": "What excites you about, you know, whatever it is, the next six months, the next year,"
+  },
+  {
+   "start": 2290.52,
+   "end": 2295.64,
+   "speaker": null,
+   "text": "and what you think is kind of coming as this tooling rolls out there further and further,"
+  },
+  {
+   "start": 2295.78,
+   "end": 2299.22,
+   "speaker": null,
+   "text": "people learn to apply it better and better. What's exciting for you?"
+  },
+  {
+   "start": 2299.22,
+   "end": 2316.96,
+   "speaker": null,
+   "text": "That's a great question. I think there are lots of things that I think holds a lot of promise in the next six to 12 months. I think we'll see one is this explosion of retrieval, kind of information retrieval tools."
+  },
+  {
+   "start": 2316.96,
+   "end": 2327.74,
+   "speaker": null,
+   "text": "So we already see a lot of companies that are adding like generative AI in like customer success management and like documentation and things like that."
+  },
+  {
+   "start": 2327.84,
+   "end": 2344.36,
+   "speaker": null,
+   "text": "And so I think we'll see a lot of applications providing value that is, you know, that can be also personalized and, you know, not just like chat GPT style answers, but actually personalized to their own data or their own, you know, cases or things like that."
+  },
+  {
+   "start": 2344.36,
+   "end": 2373.44,
+   "speaker": null,
+   "text": "And then number two is I see a lot of successes in very domain specific agents that are able to dive deep into legal or healthcare or some domain very specifically and build things that seem sort of magical, whether it's compliance or driving better outcomes or, you know, creating things that would democratize a lot of these sort of like very deep expertise type of domains."
+  },
+  {
+   "start": 2373.44,
+   "end": 2392.14,
+   "speaker": null,
+   "text": "And then I think a little bit further out are generalized, like low code to no code tools for you to build, you know, very sophisticated applications using generative AI through code generation and sort of creative, let's say creative interfaces and things like that."
+  },
+  {
+   "start": 2392.14,
+   "end": 2403.38,
+   "speaker": null,
+   "text": "So those are things I think will deliver in the short term. And then, you know, personally, like, I love games, and I'm actually super excited about what generative AI brings to gaming."
+  },
+  {
+   "start": 2403.44,
+   "end": 2409.52,
+   "speaker": null,
+   "text": "you know we talk about open world and things like that and this is this can be really open"
+  },
+  {
+   "start": 2409.52,
+   "end": 2415.94,
+   "speaker": null,
+   "text": "uh where you could just get lost for a long long time in a generative world it's awesome thank you"
+  },
+  {
+   "start": 2415.94,
+   "end": 2422.42,
+   "speaker": null,
+   "text": "so much for taking time to talk with us uh and please pass on my thanks to the lance db team for"
+  },
+  {
+   "start": 2422.42,
+   "end": 2428.66,
+   "speaker": null,
+   "text": "making me look good uh in my in my day job by giving me great great tools that work really well"
+  },
+  {
+   "start": 2428.66,
+   "end": 2435.4,
+   "speaker": null,
+   "text": "appreciate what what you all are doing and yeah i just uh looking forward to seeing what comes over"
+  },
+  {
+   "start": 2435.4,
+   "end": 2440.3,
+   "speaker": null,
+   "text": "over the coming months and um yeah encourage our listeners to check out the show notes"
+  },
+  {
+   "start": 2440.3,
+   "end": 2445.9,
+   "speaker": null,
+   "text": "follow the links to lance db try it out it only takes a few minutes and i hope to talk to you"
+  },
+  {
+   "start": 2445.9,
+   "end": 2450.04,
+   "speaker": null,
+   "text": "again soon thanks so much thank you daniel thank you chris it was a super fun talking"
+  },
+  {
+   "start": 2450.04,
+   "end": 2455.76,
+   "speaker": null,
+   "text": "with you guys and if you have any feedback please let us know we hope to make you look even better"
+  },
+  {
+   "start": 2455.76,
+   "end": 2456.34,
+   "speaker": null,
+   "text": "and the new year."
+  },
+  {
+   "start": 2465.1,
+   "end": 2466.32,
+   "speaker": null,
+   "text": "Thank you for listening"
+  },
+  {
+   "start": 2466.32,
+   "end": 2467.52,
+   "speaker": null,
+   "text": "to Practical AI."
+  },
+  {
+   "start": 2468.22,
+   "end": 2469.28,
+   "speaker": null,
+   "text": "Your next step"
+  },
+  {
+   "start": 2469.28,
+   "end": 2470.6,
+   "speaker": null,
+   "text": "is to subscribe now"
+  },
+  {
+   "start": 2470.6,
+   "end": 2471.84,
+   "speaker": null,
+   "text": "if you haven't already."
+  },
+  {
+   "start": 2472.28,
+   "end": 2473.32,
+   "speaker": null,
+   "text": "And if you're a long time"
+  },
+  {
+   "start": 2473.32,
+   "end": 2474.08,
+   "speaker": null,
+   "text": "listener of the show,"
+  },
+  {
+   "start": 2474.42,
+   "end": 2475.76,
+   "speaker": null,
+   "text": "help us reach more people"
+  },
+  {
+   "start": 2475.76,
+   "end": 2477.18,
+   "speaker": null,
+   "text": "by sharing Practical AI"
+  },
+  {
+   "start": 2477.18,
+   "end": 2478.34,
+   "speaker": null,
+   "text": "with your friends and colleagues."
+  },
+  {
+   "start": 2478.96,
+   "end": 2479.68,
+   "speaker": null,
+   "text": "Thanks once again"
+  },
+  {
+   "start": 2479.68,
+   "end": 2480.78,
+   "speaker": null,
+   "text": "to Fastly and Fly"
+  },
+  {
+   "start": 2480.78,
+   "end": 2482.06,
+   "speaker": null,
+   "text": "for partnering with us"
+  },
+  {
+   "start": 2482.06,
+   "end": 2482.74,
+   "speaker": null,
+   "text": "to bring you all"
+  },
+  {
+   "start": 2482.74,
+   "end": 2483.7,
+   "speaker": null,
+   "text": "Change Talk podcasts."
+  },
+  {
+   "start": 2484.3,
+   "end": 2485.2,
+   "speaker": null,
+   "text": "Check out what they're up to"
+  },
+  {
+   "start": 2485.2,
+   "end": 2486.46,
+   "speaker": null,
+   "text": "at Fastly.com"
+  },
+  {
+   "start": 2486.46,
+   "end": 2488.08,
+   "speaker": null,
+   "text": "and Fly.io."
+  },
+  {
+   "start": 2488.48,
+   "end": 2489.9,
+   "speaker": null,
+   "text": "And to our Beat Freakin' Residence"
+  },
+  {
+   "start": 2489.9,
+   "end": 2490.88,
+   "speaker": null,
+   "text": "Breakmaster Cylinder"
+  },
+  {
+   "start": 2490.88,
+   "end": 2493.8,
+   "speaker": null,
+   "text": "for continuously cranking out the best beats in the biz."
+  },
+  {
+   "start": 2494.08,
+   "end": 2494.98,
+   "speaker": null,
+   "text": "That's all for now."
+  },
+  {
+   "start": 2495.26,
+   "end": 2496.4,
+   "speaker": null,
+   "text": "We'll talk to you again next time."
+  }
+ ]
+}

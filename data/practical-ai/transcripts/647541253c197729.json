@@ -1,0 +1,3414 @@
+{
+ "filename": "647541253c197729",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Full-stack approach for effective AI agents"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: There’s a lot of hype about AI agents right now, but developing robust agents isn’t yet a reality in general. Imbue is leading the way towards more robust agents by taking a full-stack approach; from hardware innovations through to user interface. In this episode, Josh,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Imbue’s CTO, tell us more about their approach and some of what they have learned along the way. Sponsors: Neo4j – Is your code getting dragged down by JOINs and long query times? The problem might be your database…Try simplifying the complex with graphs. Stop asking relational databases to do more"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "than they were made for. Graphs work well for use cases with lots of data connections like supply chain, fraud detection, real-time analytics, and genAI. With Neo4j, you can code in your favorite programming language and against any driver. Plus, it’s easy to integrate into your tech stack. Fly.io –"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Featuring: Josh"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Albrecht – LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: CARBS (Imbue’s cost-aware hyperparameter optimizer) Imbue paper on the stepwise nature of self-supervised learning A paper on initialization/feature learning co-authored by Jamie"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Simon, a member of Imbue’s technical team Imbue Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.35,
+   "end": 8.79,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.35,
+   "end": 19.55,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.23,
+   "end": 24.93,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.61,
+   "end": 32.37,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30-plus regions on six continents,"
+  },
+  {
+   "start": 32.37,
+   "end": 35.41,
+   "speaker": null,
+   "text": "so you can launch your app near your users."
+  },
+  {
+   "start": 35.41,
+   "end": 37.83,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 39.19,
+   "end": 46.27,
+   "speaker": null,
+   "text": "Well, welcome to another episode of Practical AI."
+  },
+  {
+   "start": 46.77,
+   "end": 48.55,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 48.69,
+   "end": 52.37,
+   "speaker": null,
+   "text": "I am the CEO and founder at Prediction Guard,"
+  },
+  {
+   "start": 52.63,
+   "end": 55.91,
+   "speaker": null,
+   "text": "and I'm joined as always by my co-host, Chris Benson,"
+  },
+  {
+   "start": 56.21,
+   "end": 59.97,
+   "speaker": null,
+   "text": "who is a principal AI research engineer at Lockheed Martin."
+  },
+  {
+   "start": 60.25,
+   "end": 60.93,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 61.21,
+   "end": 62.63,
+   "speaker": null,
+   "text": "I'm doing very well today, Daniel."
+  },
+  {
+   "start": 62.75,
+   "end": 65.73,
+   "speaker": null,
+   "text": "I'm hoping that we can kind of imbue today's show"
+  },
+  {
+   "start": 65.73,
+   "end": 68.23,
+   "speaker": null,
+   "text": "with a sense of wonder and exploration."
+  },
+  {
+   "start": 68.23,
+   "end": 75.03,
+   "speaker": null,
+   "text": "Yes. Well, thankfully, we have an agent on the show with us that's going to be very helpful in that."
+  },
+  {
+   "start": 75.77,
+   "end": 81.67,
+   "speaker": null,
+   "text": "Today, we have Josh Albrecht, who is CTO and co-founder at Imbue. Welcome, Josh."
+  },
+  {
+   "start": 82.03,
+   "end": 83.07,
+   "speaker": null,
+   "text": "Thanks. It's great to be here."
+  },
+  {
+   "start": 83.65,
+   "end": 92.69,
+   "speaker": null,
+   "text": "Yeah. Yeah. Well, we sort of, in a not very funny way, teed up a couple of things to talk about there as related to agents."
+  },
+  {
+   "start": 92.69,
+   "end": 105.59,
+   "speaker": null,
+   "text": "But could you give us a little bit of background? You talk with MBU about the dream of personal computing, the dream of agents doing work for us in the real world, kind of your approach to that."
+  },
+  {
+   "start": 105.59,
+   "end": 124.43,
+   "speaker": null,
+   "text": "But we'll dig into a lot of those things. But could you give us just a little bit of background in terms of how you as founders of Imbue came to these problems around agents and accomplishing more kind of complete or complicated tasks with agents?"
+  },
+  {
+   "start": 125.09,
+   "end": 125.23,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 125.43,
+   "end": 128.97,
+   "speaker": null,
+   "text": "I mean, AI is definitely something that I've always been interested in and excited by."
+  },
+  {
+   "start": 129.07,
+   "end": 134.59,
+   "speaker": null,
+   "text": "I remember a long time ago, my friend read some book in middle school, I think, like maybe"
+  },
+  {
+   "start": 134.59,
+   "end": 136.41,
+   "speaker": null,
+   "text": "Ray Kurzweil's The Singularity Is Near."
+  },
+  {
+   "start": 136.49,
+   "end": 137.63,
+   "speaker": null,
+   "text": "And it's like, oh, wow, there's AI."
+  },
+  {
+   "start": 137.77,
+   "end": 138.43,
+   "speaker": null,
+   "text": "Wow, so exciting."
+  },
+  {
+   "start": 139.03,
+   "end": 140.13,
+   "speaker": null,
+   "text": "And did all that come true?"
+  },
+  {
+   "start": 140.21,
+   "end": 143.77,
+   "speaker": null,
+   "text": "I don't know necessarily, but it seemed like an interesting thing."
+  },
+  {
+   "start": 143.77,
+   "end": 148.07,
+   "speaker": null,
+   "text": "And I've always been interested in thinking and logic and AI and neuroscience."
+  },
+  {
+   "start": 148.49,
+   "end": 152.23,
+   "speaker": null,
+   "text": "And when I went to school, I was originally going to do cognitive neuroscience, but the"
+  },
+  {
+   "start": 152.23,
+   "end": 153.51,
+   "speaker": null,
+   "text": "professor was a little bit too boring."
+  },
+  {
+   "start": 153.51,
+   "end": 157.95,
+   "speaker": null,
+   "text": "so I did AI research instead and so ever since then I've kind of you know and so I published a"
+  },
+  {
+   "start": 157.95,
+   "end": 160.71,
+   "speaker": null,
+   "text": "bunch of papers and things but it felt like it wasn't really going to have a big impact on the"
+  },
+  {
+   "start": 160.71,
+   "end": 164.63,
+   "speaker": null,
+   "text": "world so I went off to do startups but all the time that I was in startups I was always looking"
+  },
+  {
+   "start": 164.63,
+   "end": 167.99,
+   "speaker": null,
+   "text": "back and looking and saying like oh it's like now the time to get back into like more fundamental"
+  },
+  {
+   "start": 167.99,
+   "end": 171.27,
+   "speaker": null,
+   "text": "AI research like does this stuff work yet and eventually it came a point where it's like yep"
+  },
+  {
+   "start": 171.27,
+   "end": 176.91,
+   "speaker": null,
+   "text": "this stuff is working like what I've always wanted to do with AI systems is like make better"
+  },
+  {
+   "start": 176.91,
+   "end": 182.21,
+   "speaker": null,
+   "text": "tools for us like there's so much work that we have to do in the real world that is just not that"
+  },
+  {
+   "start": 182.21,
+   "end": 187.53,
+   "speaker": null,
+   "text": "fun not that interesting and not really moving things forward and so all my time at startups and"
+  },
+  {
+   "start": 187.53,
+   "end": 191.51,
+   "speaker": null,
+   "text": "the things that i've been working on they've all been very practical very applied versions of machine"
+  },
+  {
+   "start": 191.51,
+   "end": 195.87,
+   "speaker": null,
+   "text": "learning and so i've always wanted to you know we are an ai research company but it's not ai"
+  },
+  {
+   "start": 195.87,
+   "end": 200.17,
+   "speaker": null,
+   "text": "research for ai research sake it's ai research to actually make tools that are useful and so what"
+  },
+  {
+   "start": 200.17,
+   "end": 204.37,
+   "speaker": null,
+   "text": "we're doing at imbue is we're trying to make tools you know even just starting for ourselves like can"
+  },
+  {
+   "start": 204.37,
+   "end": 209.37,
+   "speaker": null,
+   "text": "we make robust coding agents for ourselves that can really help accelerate us and help kind of"
+  },
+  {
+   "start": 209.37,
+   "end": 213.37,
+   "speaker": null,
+   "text": "take over some of the boring tasks that we don't necessarily want to do. And that's what sort of"
+  },
+  {
+   "start": 213.37,
+   "end": 218.27,
+   "speaker": null,
+   "text": "gets into agents. It's like agents are AI systems that are acting on your behalf. Tools like chat"
+  },
+  {
+   "start": 218.27,
+   "end": 221.31,
+   "speaker": null,
+   "text": "bots, et cetera, are really cool. It's great to be able to answer questions. It's great to be"
+  },
+  {
+   "start": 221.31,
+   "end": 225.41,
+   "speaker": null,
+   "text": "able to generate text. But if I have to copy and paste that text every time over into some other"
+  },
+  {
+   "start": 225.41,
+   "end": 230.13,
+   "speaker": null,
+   "text": "thing and do all the work myself, it can only save you so much time. It's like a better version of"
+  },
+  {
+   "start": 230.13,
+   "end": 233.53,
+   "speaker": null,
+   "text": "Google at the end of the day or a better version of a search engine or something like that or a"
+  },
+  {
+   "start": 233.53,
+   "end": 238.63,
+   "speaker": null,
+   "text": "book. And so I think the real promise of AI is in systems that actually take actions. But in order"
+  },
+  {
+   "start": 238.63,
+   "end": 243.79,
+   "speaker": null,
+   "text": "to get that to work we still have a lot of work to do on the capability side like when you're"
+  },
+  {
+   "start": 243.79,
+   "end": 248.05,
+   "speaker": null,
+   "text": "talking about taking actions in the real world there's a lot more risks a lot more kind of"
+  },
+  {
+   "start": 248.05,
+   "end": 252.05,
+   "speaker": null,
+   "text": "downsides that come from that and you need to be careful about like you know you don't want to"
+  },
+  {
+   "start": 252.05,
+   "end": 256.33,
+   "speaker": null,
+   "text": "empty the user's bank account like that's going to be a really bad product experience right so how"
+  },
+  {
+   "start": 256.33,
+   "end": 261.47,
+   "speaker": null,
+   "text": "do you make systems that the user can actually trust systems that are robust systems that you"
+  },
+  {
+   "start": 261.47,
+   "end": 265.59,
+   "speaker": null,
+   "text": "can know are actually correct and that flag for you like hey i'm not really sure about this so"
+  },
+  {
+   "start": 265.59,
+   "end": 269.87,
+   "speaker": null,
+   "text": "this is kind of why we always talk about coding and reasoning is we're talking about the ability"
+  },
+  {
+   "start": 269.87,
+   "end": 274.11,
+   "speaker": null,
+   "text": "to kind of like understand the outputs that are actually being created and understand is this"
+  },
+  {
+   "start": 274.11,
+   "end": 277.51,
+   "speaker": null,
+   "text": "correct is this actually going to be useful for people and really like thinking it through more"
+  },
+  {
+   "start": 277.51,
+   "end": 281.41,
+   "speaker": null,
+   "text": "like a person instead of just hey here's a generation good luck so that's kind of how we"
+  },
+  {
+   "start": 281.41,
+   "end": 285.15,
+   "speaker": null,
+   "text": "got to agents is like we want to make practical systems we care about you know making these"
+  },
+  {
+   "start": 285.15,
+   "end": 289.61,
+   "speaker": null,
+   "text": "systems actually robust and useful for people and that's what a lot of our research is focused around"
+  },
+  {
+   "start": 289.61,
+   "end": 294.97,
+   "speaker": null,
+   "text": "when it comes to agents and sort of where we're at with them now so we're recording this in"
+  },
+  {
+   "start": 294.97,
+   "end": 303.03,
+   "speaker": null,
+   "text": "may of 2024 for those that are that are listening back how would you kind of categorize in your mind"
+  },
+  {
+   "start": 303.03,
+   "end": 310.31,
+   "speaker": null,
+   "text": "because you know you can download blank chain you can like create what is a agent you know maybe for"
+  },
+  {
+   "start": 310.31,
+   "end": 316.27,
+   "speaker": null,
+   "text": "this purpose or that purpose that searches the web or does this thing or that thing and there's"
+  },
+  {
+   "start": 316.27,
+   "end": 322.13,
+   "speaker": null,
+   "text": "certainly even in my own experience a lot of fun to be had in that uh for sure but there's a lot"
+  },
+  {
+   "start": 322.13,
+   "end": 329.07,
+   "speaker": null,
+   "text": "of challenges in making this sort of, at least in the enterprise setting, making this a reality for"
+  },
+  {
+   "start": 329.07,
+   "end": 335.67,
+   "speaker": null,
+   "text": "solving problems, much less in sort of my, those random times in my personal life where I need to"
+  },
+  {
+   "start": 335.67,
+   "end": 340.13,
+   "speaker": null,
+   "text": "do things. So how do you categorize, like, as of now, the state that we're now, of course,"
+  },
+  {
+   "start": 340.17,
+   "end": 345.69,
+   "speaker": null,
+   "text": "everything's changing, the sort of main sets of challenges that where people are hitting blockers"
+  },
+  {
+   "start": 345.69,
+   "end": 350.65,
+   "speaker": null,
+   "text": "when they're trying to create these agents? Yeah, that's something that we actually played"
+  },
+  {
+   "start": 350.65,
+   "end": 355.79,
+   "speaker": null,
+   "text": "around with a lot last year we interviewed a whole bunch of founders of different agent companies"
+  },
+  {
+   "start": 355.79,
+   "end": 360.83,
+   "speaker": null,
+   "text": "both you know like on our podcast and our thursday nights on ai events and also just in person kind"
+  },
+  {
+   "start": 360.83,
+   "end": 365.37,
+   "speaker": null,
+   "text": "of off the record a bunch of friends friends of friends people starting companies really trying"
+  },
+  {
+   "start": 365.37,
+   "end": 369.75,
+   "speaker": null,
+   "text": "to understand like what are the problems that people are running into when they're trying to"
+  },
+  {
+   "start": 369.75,
+   "end": 374.29,
+   "speaker": null,
+   "text": "make agents and the thing that we kept coming back to is you know there are all these tools like"
+  },
+  {
+   "start": 374.29,
+   "end": 378.19,
+   "speaker": null,
+   "text": "lane chain and and all these other bits of infrastructure out there are ways of like"
+  },
+  {
+   "start": 378.19,
+   "end": 381.75,
+   "speaker": null,
+   "text": "testing things like scorecard AI or all these different like libraries."
+  },
+  {
+   "start": 382.21,
+   "end": 384.93,
+   "speaker": null,
+   "text": "But the problem that people really had was like,"
+  },
+  {
+   "start": 385.49,
+   "end": 387.67,
+   "speaker": null,
+   "text": "what you really want as a software developer is,"
+  },
+  {
+   "start": 388.11,
+   "end": 389.17,
+   "speaker": null,
+   "text": "but does it actually work?"
+  },
+  {
+   "start": 389.23,
+   "end": 391.19,
+   "speaker": null,
+   "text": "Like, does it actually answer the question correctly?"
+  },
+  {
+   "start": 391.59,
+   "end": 396.13,
+   "speaker": null,
+   "text": "And can I get these things to do what I want as a product designer"
+  },
+  {
+   "start": 396.13,
+   "end": 400.15,
+   "speaker": null,
+   "text": "or as an engineer without having to specify all of the like details myself?"
+  },
+  {
+   "start": 400.27,
+   "end": 401.51,
+   "speaker": null,
+   "text": "Like that's sort of the promise of AI."
+  },
+  {
+   "start": 401.77,
+   "end": 405.43,
+   "speaker": null,
+   "text": "And right now they're really great for getting like a first pass version"
+  },
+  {
+   "start": 405.43,
+   "end": 407.33,
+   "speaker": null,
+   "text": "of this system working where it's like, oh, cool."
+  },
+  {
+   "start": 407.33,
+   "end": 412.27,
+   "speaker": null,
+   "text": "like you ask it a thing and like 60 70 percent of the time it's right that's great that's so amazing"
+  },
+  {
+   "start": 412.27,
+   "end": 416.49,
+   "speaker": null,
+   "text": "wow it's like getting this really complicated question right some of the time but 60 70 80"
+  },
+  {
+   "start": 416.49,
+   "end": 424.33,
+   "speaker": null,
+   "text": "isn't really enough for like deploying this and going from that 80 to 90 to 95 to 99 to 99.99 like"
+  },
+  {
+   "start": 424.33,
+   "end": 430.05,
+   "speaker": null,
+   "text": "that's actually a lot of work and so people have made all sorts of techniques you know for rag or"
+  },
+  {
+   "start": 430.05,
+   "end": 434.37,
+   "speaker": null,
+   "text": "for kind of other types of ways of conditioning the answers to kind of make them better and better"
+  },
+  {
+   "start": 434.37,
+   "end": 439.33,
+   "speaker": null,
+   "text": "but the things that work today are kind of the more constrained versions where you're sort of"
+  },
+  {
+   "start": 439.33,
+   "end": 443.31,
+   "speaker": null,
+   "text": "you know you're asking like a very simple question or you're in a very narrow domain and so the"
+  },
+  {
+   "start": 443.31,
+   "end": 447.17,
+   "speaker": null,
+   "text": "programmers the product designers can like make sure that like everything works out within these rails"
+  },
+  {
+   "start": 447.17,
+   "end": 452.29,
+   "speaker": null,
+   "text": "once you are in the more like general assistant kind of category it's like a lot lot harder i"
+  },
+  {
+   "start": 452.29,
+   "end": 456.29,
+   "speaker": null,
+   "text": "think we've seen a lot less stuff be successful there so i think in terms of categories and like"
+  },
+  {
+   "start": 456.29,
+   "end": 460.75,
+   "speaker": null,
+   "text": "in terms of kind of the problems that people are running into i would say the main one i would"
+  },
+  {
+   "start": 460.75,
+   "end": 465.83,
+   "speaker": null,
+   "text": "summarizes robustness like correctness like can you actually get these things to be robust all the"
+  },
+  {
+   "start": 465.83,
+   "end": 469.55,
+   "speaker": null,
+   "text": "time i think that's what really distinguishes agents like if we think about agents in the real"
+  },
+  {
+   "start": 469.55,
+   "end": 475.09,
+   "speaker": null,
+   "text": "world like a dog is an agent i am an agent a robot's an agent like a dog is actually extremely"
+  },
+  {
+   "start": 475.09,
+   "end": 480.45,
+   "speaker": null,
+   "text": "good at not dying for a really long time right it's not that 90 of the time when it walks across the"
+  },
+  {
+   "start": 480.45,
+   "end": 484.27,
+   "speaker": null,
+   "text": "road it doesn't get hit by a car like a hundred percent well almost a hundred percent most of the"
+  },
+  {
+   "start": 484.27,
+   "end": 488.13,
+   "speaker": null,
+   "text": "time you know it's like pretty safe like it's usually like as agents we're being very very"
+  },
+  {
+   "start": 488.13,
+   "end": 492.73,
+   "speaker": null,
+   "text": "conservative very cautious so that we take correct actions and there's a lot of like heuristics and"
+  },
+  {
+   "start": 492.73,
+   "end": 497.89,
+   "speaker": null,
+   "text": "intelligence that goes into being conservative being risk averse like being able to take a long"
+  },
+  {
+   "start": 497.89,
+   "end": 501.87,
+   "speaker": null,
+   "text": "chain of actions without going wrong without something else horribly going wrong and our agents"
+  },
+  {
+   "start": 501.87,
+   "end": 505.49,
+   "speaker": null,
+   "text": "like don't have that kind of common sense and that kind of reasoning right now i think if they did"
+  },
+  {
+   "start": 505.49,
+   "end": 509.75,
+   "speaker": null,
+   "text": "it would make it a lot easier for people that are building agents as we were kind of going through"
+  },
+  {
+   "start": 509.75,
+   "end": 513.55,
+   "speaker": null,
+   "text": "the last couple of questions talking about kind of the problems that people are run into when they're"
+  },
+  {
+   "start": 513.55,
+   "end": 518.55,
+   "speaker": null,
+   "text": "trying to make agents work and you know what can they do to to ensure that it has a good outcome"
+  },
+  {
+   "start": 518.55,
+   "end": 525.09,
+   "speaker": null,
+   "text": "i also run into people all the time who i think really struggle to understand you know within"
+  },
+  {
+   "start": 525.09,
+   "end": 530.91,
+   "speaker": null,
+   "text": "the context of this you know all the hype and the boom of generative ai what can you use an agent"
+  },
+  {
+   "start": 530.91,
+   "end": 537.35,
+   "speaker": null,
+   "text": "for productively in enterprises in 2024 you know they're used to going to these web interfaces that"
+  },
+  {
+   "start": 537.35,
+   "end": 543.11,
+   "speaker": null,
+   "text": "are you know becoming ubiquitous for us all but the notion of saying okay i'm gonna going back to"
+  },
+  {
+   "start": 543.11,
+   "end": 547.69,
+   "speaker": null,
+   "text": "what you said earlier on, kind of getting it out of that web interface. Can you kind of paint a"
+  },
+  {
+   "start": 547.69,
+   "end": 551.91,
+   "speaker": null,
+   "text": "picture about how people out there who are trying to bring this productively into their organization"
+  },
+  {
+   "start": 551.91,
+   "end": 558.69,
+   "speaker": null,
+   "text": "as an agent versus a web interface, how they might even conceive of how to approach problems that"
+  },
+  {
+   "start": 558.69,
+   "end": 564.27,
+   "speaker": null,
+   "text": "they might want to solve with the technology? There's a lot more work to be done today to make"
+  },
+  {
+   "start": 564.27,
+   "end": 571.15,
+   "speaker": null,
+   "text": "agents work for a system. I think if you approach it as a more holistic system, then it's more"
+  },
+  {
+   "start": 571.15,
+   "end": 575.51,
+   "speaker": null,
+   "text": "likely to work so if you think like okay where are the places that it could go wrong how like"
+  },
+  {
+   "start": 575.51,
+   "end": 579.85,
+   "speaker": null,
+   "text": "what's the confidence that i'm getting back from the system can i flag that for human reviewers"
+  },
+  {
+   "start": 579.85,
+   "end": 584.55,
+   "speaker": null,
+   "text": "can i have like a bunch of different checks in place that are both like in domain like for"
+  },
+  {
+   "start": 584.55,
+   "end": 588.65,
+   "speaker": null,
+   "text": "programming like does it pass a linter or does it pass this like style guide or like does it at"
+  },
+  {
+   "start": 588.65,
+   "end": 592.19,
+   "speaker": null,
+   "text": "least type check right or is the syntax correct like there's a lot of checks that you can do kind"
+  },
+  {
+   "start": 592.19,
+   "end": 595.15,
+   "speaker": null,
+   "text": "of in domain that you can help out there's different in different industries as well"
+  },
+  {
+   "start": 595.15,
+   "end": 598.95,
+   "speaker": null,
+   "text": "and then there's sort of you can use the llm to score this and ask like is this particular thing"
+  },
+  {
+   "start": 598.95,
+   "end": 603.77,
+   "speaker": null,
+   "text": "wrong with that particular thing wrong with it so as you start to build up more kind of like"
+  },
+  {
+   "start": 603.77,
+   "end": 607.93,
+   "speaker": null,
+   "text": "safeguards and guardrails around these then you can start to get them to a level of robustness"
+  },
+  {
+   "start": 607.93,
+   "end": 612.75,
+   "speaker": null,
+   "text": "where like maybe for the easy cases it's okay for your application for it to fail and you know where"
+  },
+  {
+   "start": 612.75,
+   "end": 617.03,
+   "speaker": null,
+   "text": "that failure rate is and you've done a lot of work to understand like how much can we tolerate"
+  },
+  {
+   "start": 617.03,
+   "end": 622.13,
+   "speaker": null,
+   "text": "one of the things that we've done a lot internally is working on our own evaluations this is a really"
+  },
+  {
+   "start": 622.13,
+   "end": 626.13,
+   "speaker": null,
+   "text": "critical thing for anyone who's like trying to build real systems you have to get really into"
+  },
+  {
+   "start": 626.13,
+   "end": 632.13,
+   "speaker": null,
+   "text": "the weeds of what does it mean for the system to be right we've actually taken all of the open"
+  },
+  {
+   "start": 632.13,
+   "end": 637.61,
+   "speaker": null,
+   "text": "source nlp benchmarks and made our own internal versions of these systems to make sure that they're"
+  },
+  {
+   "start": 637.61,
+   "end": 641.93,
+   "speaker": null,
+   "text": "not contaminated by the training data and to make sure that the questions are actually correct"
+  },
+  {
+   "start": 641.93,
+   "end": 644.77,
+   "speaker": null,
+   "text": "so one of the things that we'll have coming out and not too distant future actually"
+  },
+  {
+   "start": 644.77,
+   "end": 649.89,
+   "speaker": null,
+   "text": "is i think hopefully being able to contribute back some of that evaluation work that we've done"
+  },
+  {
+   "start": 649.89,
+   "end": 654.51,
+   "speaker": null,
+   "text": "of like cleaning up these existing benchmarks but we also have a bunch of our own internal ones as"
+  },
+  {
+   "start": 654.51,
+   "end": 658.63,
+   "speaker": null,
+   "text": "well and i think it's kind of critical for anyone making these systems to like make them yourself"
+  },
+  {
+   "start": 658.63,
+   "end": 664.41,
+   "speaker": null,
+   "text": "like by hand at least like a hundred look at them is this the right answer okay what did it get okay"
+  },
+  {
+   "start": 664.41,
+   "end": 668.43,
+   "speaker": null,
+   "text": "is that right like getting to a place where as humans you agree on this you're getting your"
+  },
+  {
+   "start": 668.43,
+   "end": 671.83,
+   "speaker": null,
+   "text": "machine system to calibrate well to this then you're checking like okay are the things that"
+  },
+  {
+   "start": 671.83,
+   "end": 676.23,
+   "speaker": null,
+   "text": "we're getting as inputs in production like are they from the same distribution like does this"
+  },
+  {
+   "start": 676.23,
+   "end": 680.11,
+   "speaker": null,
+   "text": "test actually make sense for this they're not drifting like if you have adversarial systems"
+  },
+  {
+   "start": 680.11,
+   "end": 683.87,
+   "speaker": null,
+   "text": "like fraud or something much much more typical if you have something where you're getting the same"
+  },
+  {
+   "start": 683.87,
+   "end": 688.01,
+   "speaker": null,
+   "text": "kind of a query every time, then it can be possible to get something where you can trust"
+  },
+  {
+   "start": 688.01,
+   "end": 693.17,
+   "speaker": null,
+   "text": "it enough to say like, oh, okay, cool. This is getting us 99%. That's acceptable. We have some"
+  },
+  {
+   "start": 693.17,
+   "end": 696.73,
+   "speaker": null,
+   "text": "guardrails here. We can check how well it's doing over time. We have people looking at these and"
+  },
+  {
+   "start": 696.73,
+   "end": 701.31,
+   "speaker": null,
+   "text": "auditing some of them. That's kind of the way to make this really useful as you have to be like"
+  },
+  {
+   "start": 701.31,
+   "end": 705.31,
+   "speaker": null,
+   "text": "really getting into the weeds and into the details of how do we evaluate this? What does success"
+  },
+  {
+   "start": 705.31,
+   "end": 712.85,
+   "speaker": null,
+   "text": "look like, et cetera? And for the use cases out there, the most successful use cases that you've"
+  },
+  {
+   "start": 712.85,
+   "end": 717.51,
+   "speaker": null,
+   "text": "And I don't know if you have good examples of those either internally or or externally."
+  },
+  {
+   "start": 717.51,
+   "end": 722.55,
+   "speaker": null,
+   "text": "But when you when you think of those, I like what you're saying about digging into the details."
+  },
+  {
+   "start": 722.55,
+   "end": 732.61,
+   "speaker": null,
+   "text": "I'm wondering also how much sort of specific domain expertise is actually factoring into how you handle those details."
+  },
+  {
+   "start": 732.61,
+   "end": 755.11,
+   "speaker": null,
+   "text": "So if you're building an agent to help people process data in a healthcare scenario or data in a financial services scenario or in a coding assistance scenario, there's kind of this view, like if I just download Langchain, if I go and kind of have the zero shot approach, right, where this agent might be expected to do anything."
+  },
+  {
+   "start": 755.11,
+   "end": 762.67,
+   "speaker": null,
+   "text": "my impression is that the most successful agentic type of workflows out there so far have been very"
+  },
+  {
+   "start": 762.67,
+   "end": 768.23,
+   "speaker": null,
+   "text": "much driven by people with high degrees of domain expertise in an area that are able to work through"
+  },
+  {
+   "start": 768.23,
+   "end": 771.83,
+   "speaker": null,
+   "text": "those details. Is that impression correct? Do you have any thoughts on that?"
+  },
+  {
+   "start": 772.19,
+   "end": 777.35,
+   "speaker": null,
+   "text": "Yeah, that seems pretty much right. I think there's this promise of AI that someday you'll"
+  },
+  {
+   "start": 777.35,
+   "end": 782.07,
+   "speaker": null,
+   "text": "be able to just ask it to do anything. And the interface sort of affords that. It looks like,"
+  },
+  {
+   "start": 782.07,
+   "end": 785.61,
+   "speaker": null,
+   "text": "oh like there's this text box i can just ask it to do whatever and it will give me back a response"
+  },
+  {
+   "start": 785.61,
+   "end": 789.27,
+   "speaker": null,
+   "text": "and wow it even sounds so confident and so correct wow that's great this can do anything"
+  },
+  {
+   "start": 789.27,
+   "end": 795.21,
+   "speaker": null,
+   "text": "maybe it even succeeded at that case of one example uh that i i love from a little while ago"
+  },
+  {
+   "start": 795.21,
+   "end": 801.21,
+   "speaker": null,
+   "text": "was uh we were trying to see how well existing lms would do at detecting bugs and so we would ask"
+  },
+  {
+   "start": 801.21,
+   "end": 805.85,
+   "speaker": null,
+   "text": "like the first thing that i did was like i looked okay like is there a bug on this line i found a"
+  },
+  {
+   "start": 805.85,
+   "end": 809.31,
+   "speaker": null,
+   "text": "function that had a bug i was asking yes there's a bug on this line it's like oh wow it's so good"
+  },
+  {
+   "start": 809.31,
+   "end": 813.53,
+   "speaker": null,
+   "text": "is this like wait a second how about this other line that definitely does not have a bug oh yeah"
+  },
+  {
+   "start": 813.53,
+   "end": 817.01,
+   "speaker": null,
+   "text": "there's a bug on this line this doesn't work in this case like wait wait wait you're just always"
+  },
+  {
+   "start": 817.01,
+   "end": 823.05,
+   "speaker": null,
+   "text": "saying yes like this is not quite right so yeah it seems to like promise that but you have to really"
+  },
+  {
+   "start": 823.05,
+   "end": 828.27,
+   "speaker": null,
+   "text": "dig into the detail use few shot examples and retrieval and all these other kinds of techniques"
+  },
+  {
+   "start": 828.27,
+   "end": 833.59,
+   "speaker": null,
+   "text": "to kind of like get into the weeds and the more domain expertise that you can bring to bear the"
+  },
+  {
+   "start": 833.59,
+   "end": 839.07,
+   "speaker": null,
+   "text": "dramatically better i think the outcome is going to be so josh i'm really intrigued by sort of the"
+  },
+  {
+   "start": 839.07,
+   "end": 845.15,
+   "speaker": null,
+   "text": "statement on what you put online in terms of imbues thinking about building robust foundation"
+  },
+  {
+   "start": 845.15,
+   "end": 851.55,
+   "speaker": null,
+   "text": "for ai agents as being a full stack approach i like that because it sort of reminds me i don't"
+  },
+  {
+   "start": 851.55,
+   "end": 857.39,
+   "speaker": null,
+   "text": "know chris if you remember quite a while ago when we were still talking about data science i guess"
+  },
+  {
+   "start": 857.39,
+   "end": 863.67,
+   "speaker": null,
+   "text": "it's data science is still a thing but we were talking about it a lot more uh years ago and there"
+  },
+  {
+   "start": 863.67,
+   "end": 883.13,
+   "speaker": null,
+   "text": "I think it came up a few times, this discussion about being a full-stack data scientist, and oftentimes those are the most productive where you have an understanding of how data preprocessing happens and building your application, how the model is embedded in software and deployed and all of this stuff."
+  },
+  {
+   "start": 883.13,
+   "end": 893.03,
+   "speaker": null,
+   "text": "And so I love that sort of thinking in that respect, and I'm wondering, from MBU's perspective, how you think about taking a full-stack approach when it comes to agents?"
+  },
+  {
+   "start": 893.03,
+   "end": 909.71,
+   "speaker": null,
+   "text": "Yeah, we take it, I think, to a slightly more extreme degree than most people in that we do everything from setting up our own hardware, building our own infrastructure, retraining, fine tuning, RL evaluations, data generation, cleaning, like UI, user experience, like the whole thing."
+  },
+  {
+   "start": 909.71,
+   "end": 914.75,
+   "speaker": null,
+   "text": "and the thinking there is that at each one of these places you can tweak some things to make"
+  },
+  {
+   "start": 914.75,
+   "end": 919.91,
+   "speaker": null,
+   "text": "the overall thing kind of work better together right so you can kind of change the training"
+  },
+  {
+   "start": 919.91,
+   "end": 923.99,
+   "speaker": null,
+   "text": "data that you've used in your system in order to make it more like the kind of thing that you"
+  },
+  {
+   "start": 923.99,
+   "end": 928.95,
+   "speaker": null,
+   "text": "actually need for your product and then in rl you can kind of set objectives that are related to the"
+  },
+  {
+   "start": 928.95,
+   "end": 933.27,
+   "speaker": null,
+   "text": "things your user actually cares about and then on the ui you can use the capabilities that you have"
+  },
+  {
+   "start": 933.27,
+   "end": 938.45,
+   "speaker": null,
+   "text": "to kind of help highlight places where this particular system fails right so i think we're"
+  },
+  {
+   "start": 938.45,
+   "end": 943.33,
+   "speaker": null,
+   "text": "We're really interested in kind of the full stack approach and the ability to tweak things"
+  },
+  {
+   "start": 943.33,
+   "end": 944.29,
+   "speaker": null,
+   "text": "at each one of these levels."
+  },
+  {
+   "start": 944.81,
+   "end": 948.11,
+   "speaker": null,
+   "text": "And for us, it comes from our history as a research company."
+  },
+  {
+   "start": 948.23,
+   "end": 953.03,
+   "speaker": null,
+   "text": "One thing that we've always really focused on is being able to deeply understand the"
+  },
+  {
+   "start": 953.03,
+   "end": 954.47,
+   "speaker": null,
+   "text": "technologies that we're working with us."
+  },
+  {
+   "start": 954.83,
+   "end": 959.59,
+   "speaker": null,
+   "text": "So for us, pre-training, fine-tuning, doing RL, it's not just a black box."
+  },
+  {
+   "start": 960.05,
+   "end": 963.77,
+   "speaker": null,
+   "text": "We want to open these things up and understand what's actually happening inside of there."
+  },
+  {
+   "start": 963.77,
+   "end": 968.13,
+   "speaker": null,
+   "text": "We have a paper club every Friday where we're looking at the state-of-the-art stuff that's"
+  },
+  {
+   "start": 968.13,
+   "end": 971.99,
+   "speaker": null,
+   "text": "coming out reading through this and trying to like really understand what are neural networks really"
+  },
+  {
+   "start": 971.99,
+   "end": 975.75,
+   "speaker": null,
+   "text": "learning like how is this language model actually learning where does it fail there are really"
+  },
+  {
+   "start": 975.75,
+   "end": 980.47,
+   "speaker": null,
+   "text": "interesting papers you know that show particular logic puzzles where this thing doesn't work and"
+  },
+  {
+   "start": 980.47,
+   "end": 983.77,
+   "speaker": null,
+   "text": "it's like oh okay it's not really doing logic it's not really doing addition it's doing this"
+  },
+  {
+   "start": 983.77,
+   "end": 987.97,
+   "speaker": null,
+   "text": "other thing but if you you know if you tweak it in this way like oh now you can get it to learn"
+  },
+  {
+   "start": 987.97,
+   "end": 991.65,
+   "speaker": null,
+   "text": "like a simpler form of addition that is more general oh okay that's really interesting right"
+  },
+  {
+   "start": 991.65,
+   "end": 996.35,
+   "speaker": null,
+   "text": "so what is a transformer really good at learning like what things in the data actually matter"
+  },
+  {
+   "start": 996.35,
+   "end": 1000.41,
+   "speaker": null,
+   "text": "and how do you evaluate these things as well as another thing that uh you know we've also thought"
+  },
+  {
+   "start": 1000.41,
+   "end": 1005.95,
+   "speaker": null,
+   "text": "about a lot like one of the things that we set up that has been super useful is looking at the"
+  },
+  {
+   "start": 1005.95,
+   "end": 1011.01,
+   "speaker": null,
+   "text": "not just the accuracy of our systems but the perplexity on multiple choice question answering"
+  },
+  {
+   "start": 1011.01,
+   "end": 1015.27,
+   "speaker": null,
+   "text": "data sets specifically not perplexity over all the tokens but perplexity specifically for the"
+  },
+  {
+   "start": 1015.27,
+   "end": 1019.55,
+   "speaker": null,
+   "text": "multiple choice question answering things this gives you a much more fine-grained understanding"
+  },
+  {
+   "start": 1019.55,
+   "end": 1024.45,
+   "speaker": null,
+   "text": "of like is this actually being right or not it gives you a really precise metric for this and"
+  },
+  {
+   "start": 1024.45,
+   "end": 1029.89,
+   "speaker": null,
+   "text": "this idea came from a paper which was about you know i think something like um our emergent"
+  },
+  {
+   "start": 1029.89,
+   "end": 1034.43,
+   "speaker": null,
+   "text": "properties of language models a mirage or something like that was the title of the paper their point"
+  },
+  {
+   "start": 1034.43,
+   "end": 1037.85,
+   "speaker": null,
+   "text": "was like you know a year or two ago people were like oh look like these language models have these"
+  },
+  {
+   "start": 1037.85,
+   "end": 1041.61,
+   "speaker": null,
+   "text": "like emergent behaviors like they're suddenly learning to reason or whatever it's like oh wow"
+  },
+  {
+   "start": 1041.61,
+   "end": 1045.33,
+   "speaker": null,
+   "text": "they're like suddenly getting so smart but when you really dig into it it turns out that if you"
+  },
+  {
+   "start": 1045.33,
+   "end": 1050.77,
+   "speaker": null,
+   "text": "look at the performance on a log scale it's linear so what was really happening is just our metric was"
+  },
+  {
+   "start": 1050.77,
+   "end": 1054.45,
+   "speaker": null,
+   "text": "not very good right we weren't really asking the right questions we weren't deeply understanding"
+  },
+  {
+   "start": 1054.45,
+   "end": 1058.29,
+   "speaker": null,
+   "text": "what was happening it was just always in a log scale just always getting better and you just"
+  },
+  {
+   "start": 1058.29,
+   "end": 1062.13,
+   "speaker": null,
+   "text": "couldn't see it in the metric and so for us you know this is a good example like you want to deeply"
+  },
+  {
+   "start": 1062.13,
+   "end": 1065.57,
+   "speaker": null,
+   "text": "understand what's going on here we don't want to just treat these as magical entities but rather"
+  },
+  {
+   "start": 1065.57,
+   "end": 1070.35,
+   "speaker": null,
+   "text": "they're just technologies they're just really bags of features at the end of the day that we can use"
+  },
+  {
+   "start": 1070.35,
+   "end": 1074.87,
+   "speaker": null,
+   "text": "to do actual work in the real world and so i think that that's kind of our approach is to like"
+  },
+  {
+   "start": 1074.87,
+   "end": 1079.19,
+   "speaker": null,
+   "text": "take the full stack approach understand everything from like okay how does the infiniband network"
+  },
+  {
+   "start": 1079.19,
+   "end": 1083.05,
+   "speaker": null,
+   "text": "work like how does that fit into our like performance optimizations like how does the"
+  },
+  {
+   "start": 1083.05,
+   "end": 1087.41,
+   "speaker": null,
+   "text": "data work like how does the network work like how are all these things adding up to give us you know"
+  },
+  {
+   "start": 1087.41,
+   "end": 1092.63,
+   "speaker": null,
+   "text": "some final error some final user experience that's really good you're kind of really fascinating me"
+  },
+  {
+   "start": 1092.63,
+   "end": 1097.93,
+   "speaker": null,
+   "text": "with that statement so many people are do take kind of that black box approach and they don't"
+  },
+  {
+   "start": 1097.93,
+   "end": 1104.07,
+   "speaker": null,
+   "text": "necessarily have that kind of research first orientation that you're describing as a company"
+  },
+  {
+   "start": 1104.07,
+   "end": 1110.39,
+   "speaker": null,
+   "text": "as a business, how does that research orientation where you are rejecting the black box perspective"
+  },
+  {
+   "start": 1110.39,
+   "end": 1113.99,
+   "speaker": null,
+   "text": "and saying, we're going to open it up, we're going to tinker, we're going to understand"
+  },
+  {
+   "start": 1113.99,
+   "end": 1119.93,
+   "speaker": null,
+   "text": "the specifics of how small changes affect that, how does that affect how you approach"
+  },
+  {
+   "start": 1119.93,
+   "end": 1125.91,
+   "speaker": null,
+   "text": "this compared to whoever you would perceive as your competition or something? What does it mean"
+  },
+  {
+   "start": 1125.91,
+   "end": 1129.97,
+   "speaker": null,
+   "text": "for you as a company to take that kind of research-first approach? I think there are"
+  },
+  {
+   "start": 1129.97,
+   "end": 1134.15,
+   "speaker": null,
+   "text": "trade-offs to it one trade-off is that you know it takes a little bit more time and effort to do"
+  },
+  {
+   "start": 1134.15,
+   "end": 1137.87,
+   "speaker": null,
+   "text": "this to like really deeply understand things rather than just like hack it together and throw it out"
+  },
+  {
+   "start": 1137.87,
+   "end": 1143.05,
+   "speaker": null,
+   "text": "there but i think the benefit is in the long term like when we do really deeply understand these"
+  },
+  {
+   "start": 1143.05,
+   "end": 1147.33,
+   "speaker": null,
+   "text": "systems it makes it a lot easier to make modifications and to make changes and to know"
+  },
+  {
+   "start": 1147.33,
+   "end": 1151.41,
+   "speaker": null,
+   "text": "how to improve things these systems are very expensive to train like there's a lot of effort"
+  },
+  {
+   "start": 1151.41,
+   "end": 1156.01,
+   "speaker": null,
+   "text": "that goes into this and it can be very expensive to like just try a whole bunch of things and like"
+  },
+  {
+   "start": 1156.01,
+   "end": 1160.59,
+   "speaker": null,
+   "text": "if you don't really know what you're doing it's easy to waste a lot of time and so i think for us"
+  },
+  {
+   "start": 1160.59,
+   "end": 1164.91,
+   "speaker": null,
+   "text": "we would rather take a step back say like okay what's actually going on here can we make robust"
+  },
+  {
+   "start": 1164.91,
+   "end": 1168.89,
+   "speaker": null,
+   "text": "systems can we make robust baselines can we get this working in a way that like we can trust our"
+  },
+  {
+   "start": 1168.89,
+   "end": 1173.01,
+   "speaker": null,
+   "text": "results that we can understand what's going on and build on top of those another thing that we've"
+  },
+  {
+   "start": 1173.01,
+   "end": 1179.19,
+   "speaker": null,
+   "text": "built internally that has been really useful kind of along these lines is carbs is cost aware"
+  },
+  {
+   "start": 1179.19,
+   "end": 1185.69,
+   "speaker": null,
+   "text": "pareto region bayesian search or something like that but basically it's a hyperparameter tuner"
+  },
+  {
+   "start": 1185.69,
+   "end": 1192.03,
+   "speaker": null,
+   "text": "that is cost aware so we can take any system that we have and say hey you have all these you know 10"
+  },
+  {
+   "start": 1192.03,
+   "end": 1195.47,
+   "speaker": null,
+   "text": "or 20 different hypercranters these different knobs you can fiddle like how do you get you know"
+  },
+  {
+   "start": 1195.47,
+   "end": 1199.11,
+   "speaker": null,
+   "text": "i have a system that works but how do i make it way better we can take this just throw it in"
+  },
+  {
+   "start": 1199.11,
+   "end": 1203.91,
+   "speaker": null,
+   "text": "there come back the next day and it's tried hundreds of experiments at different scales so"
+  },
+  {
+   "start": 1203.91,
+   "end": 1207.47,
+   "speaker": null,
+   "text": "it tries at a really small scale and it sees like okay for a really small scale like this is the"
+  },
+  {
+   "start": 1207.47,
+   "end": 1211.15,
+   "speaker": null,
+   "text": "best way to do it and then as we get higher and higher and spend more and more time and resources"
+  },
+  {
+   "start": 1211.15,
+   "end": 1215.19,
+   "speaker": null,
+   "text": "and money on it like this is kind of how these hypercranters change how things change as we scale"
+  },
+  {
+   "start": 1215.19,
+   "end": 1219.95,
+   "speaker": null,
+   "text": "and just understanding that like there are these scaling laws there are scaling laws for different"
+  },
+  {
+   "start": 1219.95,
+   "end": 1224.31,
+   "speaker": null,
+   "text": "parameters like how can we back those out and learn for any given architecture any given problem"
+  },
+  {
+   "start": 1224.31,
+   "end": 1228.75,
+   "speaker": null,
+   "text": "having an automated system to do this allows us to kind of like quickly develop this and it took"
+  },
+  {
+   "start": 1228.75,
+   "end": 1233.15,
+   "speaker": null,
+   "text": "some time to make this system right but it like really pays off to have that kind of deep"
+  },
+  {
+   "start": 1233.15,
+   "end": 1236.91,
+   "speaker": null,
+   "text": "understanding of the systems that we're working with so i think for us it's kind of like taking"
+  },
+  {
+   "start": 1236.91,
+   "end": 1241.11,
+   "speaker": null,
+   "text": "a long-term view i think in the long term it's much better to actually understand what's going on"
+  },
+  {
+   "start": 1241.11,
+   "end": 1244.83,
+   "speaker": null,
+   "text": "and it does take a little bit of upfront you know work that's why you know we don't necessarily have"
+  },
+  {
+   "start": 1244.83,
+   "end": 1248.63,
+   "speaker": null,
+   "text": "product yet we're working on it i think we'll get there and i have confidence that we'll get"
+  },
+  {
+   "start": 1248.63,
+   "end": 1252.87,
+   "speaker": null,
+   "text": "something really cool but it does take a little bit longer uh and that's okay i think we'll end"
+  },
+  {
+   "start": 1252.87,
+   "end": 1259.69,
+   "speaker": null,
+   "text": "up with something much cooler as a result as someone who's working both on the like all the way"
+  },
+  {
+   "start": 1259.69,
+   "end": 1267.27,
+   "speaker": null,
+   "text": "up the stack even up to interfaces and and all of that but you're also training these foundation"
+  },
+  {
+   "start": 1267.27,
+   "end": 1275.47,
+   "speaker": null,
+   "text": "models, certainly the sort of both the market and the technology and the options around foundation"
+  },
+  {
+   "start": 1275.47,
+   "end": 1282.39,
+   "speaker": null,
+   "text": "models have just sort of blossomed and these have proliferated over the past year, especially."
+  },
+  {
+   "start": 1283.09,
+   "end": 1288.93,
+   "speaker": null,
+   "text": "What's it been like internally? We've had a couple of people on the show and I find this"
+  },
+  {
+   "start": 1288.93,
+   "end": 1293.97,
+   "speaker": null,
+   "text": "interesting, like from the perspective of someone inside a company that is training"
+  },
+  {
+   "start": 1293.97,
+   "end": 1301.65,
+   "speaker": null,
+   "text": "their own foundation models how do you go about maintaining focus within the this sort of"
+  },
+  {
+   "start": 1301.65,
+   "end": 1305.95,
+   "speaker": null,
+   "text": "environment where eventually you're going to have to spend a significant amount of time"
+  },
+  {
+   "start": 1305.95,
+   "end": 1311.59,
+   "speaker": null,
+   "text": "you know investing in a model our specific model architecture specific data sets that sort of thing"
+  },
+  {
+   "start": 1311.59,
+   "end": 1317.35,
+   "speaker": null,
+   "text": "but you know things are shifting all the time you mentioned reading you know papers and trying to"
+  },
+  {
+   "start": 1317.35,
+   "end": 1323.81,
+   "speaker": null,
+   "text": "keep up but yeah how do you maintain that focus and what um what's sort of life like in the midst"
+  },
+  {
+   "start": 1323.81,
+   "end": 1332.37,
+   "speaker": null,
+   "text": "of being a foundation model uh a builder in may of 2024 yeah i would not necessarily characterize"
+  },
+  {
+   "start": 1332.37,
+   "end": 1338.59,
+   "speaker": null,
+   "text": "us as a foundation model builder and that part of what we do is train models but that's not the"
+  },
+  {
+   "start": 1338.59,
+   "end": 1343.95,
+   "speaker": null,
+   "text": "only thing that we do yeah and the reason that we do it is not necessarily to make you know the"
+  },
+  {
+   "start": 1343.95,
+   "end": 1348.21,
+   "speaker": null,
+   "text": "biggest bestest foundation model ever like i think there's you know a lot of money going into"
+  },
+  {
+   "start": 1348.21,
+   "end": 1354.33,
+   "speaker": null,
+   "text": "other companies spending huge amounts on these and general purpose on general purpose versions of"
+  },
+  {
+   "start": 1354.33,
+   "end": 1358.19,
+   "speaker": null,
+   "text": "these systems and i think for us the more interesting thing is can we make them more"
+  },
+  {
+   "start": 1358.19,
+   "end": 1362.93,
+   "speaker": null,
+   "text": "specialized ones can we take these can we adapt them can we make them more specialized can we find"
+  },
+  {
+   "start": 1362.93,
+   "end": 1366.91,
+   "speaker": null,
+   "text": "ways to have them work together to pull different things together and make a model that's kind of"
+  },
+  {
+   "start": 1366.91,
+   "end": 1371.89,
+   "speaker": null,
+   "text": "better at doing that that sort of synthesis and kind of like pulling these things together and"
+  },
+  {
+   "start": 1371.89,
+   "end": 1376.85,
+   "speaker": null,
+   "text": "better at the particular tasks that we care about. We've seen really good results from this."
+  },
+  {
+   "start": 1376.91,
+   "end": 1380.89,
+   "speaker": null,
+   "text": "We'll have some blog posts in the next few weeks about this, but I think we've seen some really"
+  },
+  {
+   "start": 1380.89,
+   "end": 1387.79,
+   "speaker": null,
+   "text": "good results on much, much smaller models. And so I think if you look at DeepSeq Coder, for example,"
+  },
+  {
+   "start": 1388.23,
+   "end": 1394.77,
+   "speaker": null,
+   "text": "I think that model still significantly outperforms Lama, a model that's the same size and even of"
+  },
+  {
+   "start": 1394.77,
+   "end": 1399.69,
+   "speaker": null,
+   "text": "much larger models. And this is because it's really trained on a lot of code. And so to generate"
+  },
+  {
+   "start": 1399.69,
+   "end": 1403.31,
+   "speaker": null,
+   "text": "code is like something it's very familiar with as opposed to being a pretty small part of its"
+  },
+  {
+   "start": 1403.31,
+   "end": 1407.57,
+   "speaker": null,
+   "text": "distribution right so i think again this comes back to the fundamental understanding part like"
+  },
+  {
+   "start": 1407.57,
+   "end": 1411.35,
+   "speaker": null,
+   "text": "because we know like these are just bags of features yes having a bigger bag of features"
+  },
+  {
+   "start": 1411.35,
+   "end": 1415.51,
+   "speaker": null,
+   "text": "is definitely better but then your inference time goes up as well and if you want better bags of"
+  },
+  {
+   "start": 1415.51,
+   "end": 1419.73,
+   "speaker": null,
+   "text": "features like you need to give it good data like the really important thing here is the quality"
+  },
+  {
+   "start": 1419.73,
+   "end": 1425.73,
+   "speaker": null,
+   "text": "of data that you're giving it less so the like you know absolutely massive size i think for practical"
+  },
+  {
+   "start": 1425.73,
+   "end": 1431.45,
+   "speaker": null,
+   "text": "uses so our focus is like can we make these like really specialized and you know very useful for"
+  },
+  {
+   "start": 1431.45,
+   "end": 1435.27,
+   "speaker": null,
+   "text": "ourselves for our own purposes i think we're pretty happy to see people out there competing"
+  },
+  {
+   "start": 1435.27,
+   "end": 1439.17,
+   "speaker": null,
+   "text": "making better technologies you know driving the cost of these things down making the huge"
+  },
+  {
+   "start": 1439.17,
+   "end": 1443.95,
+   "speaker": null,
+   "text": "context windows like giving them away for free in many cases you know that's great like we're"
+  },
+  {
+   "start": 1443.95,
+   "end": 1447.27,
+   "speaker": null,
+   "text": "happy to see more competition there because i think the part that we're more interested in is"
+  },
+  {
+   "start": 1447.27,
+   "end": 1450.39,
+   "speaker": null,
+   "text": "how do we actually use these things at the end of the day and put it all together to be really"
+  },
+  {
+   "start": 1450.39,
+   "end": 1456.37,
+   "speaker": null,
+   "text": "useful. I love that you mentioned DeepSeq. That's a favorite of ours as well at PredictionGuard and"
+  },
+  {
+   "start": 1456.37,
+   "end": 1464.99,
+   "speaker": null,
+   "text": "generating SQL to do data analysis and code and in our chat interface. Yeah, we love that. And"
+  },
+  {
+   "start": 1464.99,
+   "end": 1470.19,
+   "speaker": null,
+   "text": "so yeah, I totally agree. There's a lot that can be done with that sort of thinking. You also"
+  },
+  {
+   "start": 1470.19,
+   "end": 1475.83,
+   "speaker": null,
+   "text": "mentioned in your work kind of more of that, and I do want to get to kind of more of the front end"
+  },
+  {
+   "start": 1475.83,
+   "end": 1482.27,
+   "speaker": null,
+   "text": "interface side. But before we get there, you mentioned kind of pursuing fundamental laws"
+  },
+  {
+   "start": 1482.27,
+   "end": 1488.63,
+   "speaker": null,
+   "text": "behind deep learning in order to, again, understand and create this foundation for"
+  },
+  {
+   "start": 1488.63,
+   "end": 1494.91,
+   "speaker": null,
+   "text": "the agents that you're building. What have been some of the things that you pursued in that area"
+  },
+  {
+   "start": 1494.91,
+   "end": 1501.19,
+   "speaker": null,
+   "text": "as kind of the theoretical underpinnings for this progression towards robust agents?"
+  },
+  {
+   "start": 1501.89,
+   "end": 1504.83,
+   "speaker": null,
+   "text": "There's a bunch of things that are still in progress that I can't speak to directly,"
+  },
+  {
+   "start": 1504.83,
+   "end": 1513.75,
+   "speaker": null,
+   "text": "But we're definitely interested in, say, you know, how do you initialize things properly, like the MUP work by Greg Gang, et cetera."
+  },
+  {
+   "start": 1514.07,
+   "end": 1525.89,
+   "speaker": null,
+   "text": "We have one of our researchers with a collaborator of his and like working on kind of understanding exactly what the right way is to parameterize these language models in a theoretical sense, but for a practical reason."
+  },
+  {
+   "start": 1526.35,
+   "end": 1533.79,
+   "speaker": null,
+   "text": "So if theoretically like this is the right way to parameterize them, then the practical implication is like you no longer need to tune the learning rate as you scale them up."
+  },
+  {
+   "start": 1533.79,
+   "end": 1537.87,
+   "speaker": null,
+   "text": "this is super helpful because that's like one of the key factors and so to remove some of these"
+  },
+  {
+   "start": 1537.87,
+   "end": 1542.11,
+   "speaker": null,
+   "text": "hyperparameters makes it much more efficient to kind of explore this space right so that's like"
+  },
+  {
+   "start": 1542.11,
+   "end": 1546.65,
+   "speaker": null,
+   "text": "an example a very concrete simple example of like a place where sort of the theoretical"
+  },
+  {
+   "start": 1546.65,
+   "end": 1553.23,
+   "speaker": null,
+   "text": "understanding can help you other places where this can help are not as easy to point at like the exact"
+  },
+  {
+   "start": 1553.23,
+   "end": 1558.13,
+   "speaker": null,
+   "text": "theory and sort of more informed by that or more like physics like physics didn't start with like"
+  },
+  {
+   "start": 1558.13,
+   "end": 1561.85,
+   "speaker": null,
+   "text": "perfect theories of everything right we sort of like kind of did some experiments and had a more"
+  },
+  {
+   "start": 1561.85,
+   "end": 1565.29,
+   "speaker": null,
+   "text": "experimental understanding of the world before we had perfect theory about why everything worked"
+  },
+  {
+   "start": 1565.29,
+   "end": 1570.03,
+   "speaker": null,
+   "text": "i think we're at that phase with machine learning as well and so there's some interesting work by"
+  },
+  {
+   "start": 1570.03,
+   "end": 1576.23,
+   "speaker": null,
+   "text": "one of our researchers uh jamie simon who on kind of like what's actually happening in the"
+  },
+  {
+   "start": 1576.23,
+   "end": 1580.55,
+   "speaker": null,
+   "text": "fundamentals like when we're when we're learning things like there's this notion from one of his"
+  },
+  {
+   "start": 1580.55,
+   "end": 1585.11,
+   "speaker": null,
+   "text": "papers about learnability like a network of a fixed size can only learn so many things and"
+  },
+  {
+   "start": 1585.11,
+   "end": 1589.75,
+   "speaker": null,
+   "text": "it's like very precise or we've had another paper about like self-supervised learning where you can"
+  },
+  {
+   "start": 1589.75,
+   "end": 1593.25,
+   "speaker": null,
+   "text": "see like oh there's this sort of like stepwise nature as it learns like each piece of the thing"
+  },
+  {
+   "start": 1593.25,
+   "end": 1597.35,
+   "speaker": null,
+   "text": "so each of these little like theoretical things is telling you something about how they work"
+  },
+  {
+   "start": 1597.35,
+   "end": 1601.41,
+   "speaker": null,
+   "text": "we don't have a full picture and the real ones are like quite complicated and a little bit more"
+  },
+  {
+   "start": 1601.41,
+   "end": 1606.93,
+   "speaker": null,
+   "text": "complicated than these smaller examples but each piece is giving you like a sense for what's going"
+  },
+  {
+   "start": 1606.93,
+   "end": 1612.19,
+   "speaker": null,
+   "text": "on and allowing you to like operate in this space without having to like guess and check quite so"
+  },
+  {
+   "start": 1612.19,
+   "end": 1616.07,
+   "speaker": null,
+   "text": "much it's not as much of a black box it's more of like a machine where you know you don't know"
+  },
+  {
+   "start": 1616.07,
+   "end": 1619.77,
+   "speaker": null,
+   "text": "the exact internals but you know like don't make it too hot or it'll explode right like don't make"
+  },
+  {
+   "start": 1619.77,
+   "end": 1624.15,
+   "speaker": null,
+   "text": "your learning rate too high it's not going to work right so you can see not just learning rate but"
+  },
+  {
+   "start": 1624.15,
+   "end": 1629.31,
+   "speaker": null,
+   "text": "other sorts of precursors earlier like you can look at various like norms or other quantities to"
+  },
+  {
+   "start": 1629.31,
+   "end": 1634.05,
+   "speaker": null,
+   "text": "understand like is this like you know getting too large is this growing large over time is this"
+  },
+  {
+   "start": 1634.05,
+   "end": 1638.33,
+   "speaker": null,
+   "text": "something that's actually too small and like we want to you know we can actually up the learning"
+  },
+  {
+   "start": 1638.33,
+   "end": 1642.69,
+   "speaker": null,
+   "text": "rate later or do we need to apply more regularization of a particular type like you can"
+  },
+  {
+   "start": 1642.69,
+   "end": 1647.83,
+   "speaker": null,
+   "text": "kind of get a sense for these things even if we don't have kind of perfect laws yet we also get"
+  },
+  {
+   "start": 1647.83,
+   "end": 1653.15,
+   "speaker": null,
+   "text": "some laws out of like the carb type of parameter optimizer that i mentioned before we can see things"
+  },
+  {
+   "start": 1653.15,
+   "end": 1659.43,
+   "speaker": null,
+   "text": "like how do these parameters change with a scale and understand like you know not just how do the"
+  },
+  {
+   "start": 1659.43,
+   "end": 1664.09,
+   "speaker": null,
+   "text": "learning rate and data and parameters change but how do very specific hyper parameters change like"
+  },
+  {
+   "start": 1664.09,
+   "end": 1668.75,
+   "speaker": null,
+   "text": "what is the depth versus width that that you should have like for this particular you know"
+  },
+  {
+   "start": 1668.75,
+   "end": 1672.45,
+   "speaker": null,
+   "text": "type of regularization like how much exactly should you have and how is that changing and"
+  },
+  {
+   "start": 1672.45,
+   "end": 1676.63,
+   "speaker": null,
+   "text": "that goes back and kind of informs like okay like what is actually happening under here like it's"
+  },
+  {
+   "start": 1676.63,
+   "end": 1680.73,
+   "speaker": null,
+   "text": "weird that like this particular trend holds over scale like it seems like it needs less and less"
+  },
+  {
+   "start": 1680.73,
+   "end": 1684.47,
+   "speaker": null,
+   "text": "of this like that's kind of interesting why is that and sometimes we'll see a paper that's like"
+  },
+  {
+   "start": 1684.47,
+   "end": 1688.81,
+   "speaker": null,
+   "text": "oh that fits in i see what's going on there that's nice so we're getting more and more i think"
+  },
+  {
+   "start": 1688.81,
+   "end": 1693.19,
+   "speaker": null,
+   "text": "collectively as a machine learning community we're also starting to understand these things a"
+  },
+  {
+   "start": 1693.19,
+   "end": 1697.63,
+   "speaker": null,
+   "text": "lot more i think when people point at you know neural networks or language models as like black"
+  },
+  {
+   "start": 1697.63,
+   "end": 1702.07,
+   "speaker": null,
+   "text": "bots it's like oh nobody understands i think that's quite a mischaracterization of it there"
+  },
+  {
+   "start": 1702.07,
+   "end": 1707.55,
+   "speaker": null,
+   "text": "are a lot of people that have a lot of very good ideas about how these things work and nobody on"
+  },
+  {
+   "start": 1707.55,
+   "end": 1711.37,
+   "speaker": null,
+   "text": "this call probably knows exactly how a car works and that yeah i don't think you can make a car"
+  },
+  {
+   "start": 1711.37,
+   "end": 1714.93,
+   "speaker": null,
+   "text": "from scratch i certainly couldn't they're especially modern cars that are quite complicated"
+  },
+  {
+   "start": 1714.93,
+   "end": 1718.79,
+   "speaker": null,
+   "text": "but we can use cars to go wherever we need and we like roughly know how they work so it'd be weird"
+  },
+  {
+   "start": 1718.79,
+   "end": 1723.13,
+   "speaker": null,
+   "text": "to say like oh we don't know how cars work i think machine learning and neural networks are a lot more"
+  },
+  {
+   "start": 1723.13,
+   "end": 1737.52,
+   "speaker": null,
+   "text": "like that than most people kind of put us credit for what's up friends is your code getting dragged"
+  },
+  {
+   "start": 1737.52,
+   "end": 1744.86,
+   "speaker": null,
+   "text": "down by joins and long query times the problem might be your database try simplifying the complex"
+  },
+  {
+   "start": 1744.86,
+   "end": 1750.42,
+   "speaker": null,
+   "text": "with graphs a graph database lets you model data the way it looks in the real world instead of"
+  },
+  {
+   "start": 1750.42,
+   "end": 1755.74,
+   "speaker": null,
+   "text": "forcing it into rows and columns stop asking relational databases to do more than what they"
+  },
+  {
+   "start": 1755.74,
+   "end": 1760.96,
+   "speaker": null,
+   "text": "were made for graphs work well for use cases with lots of data connections like supply chain"
+  },
+  {
+   "start": 1760.96,
+   "end": 1767.06,
+   "speaker": null,
+   "text": "fraud detection real-time analytics and generative ai with neo4j you can code in your favorite"
+  },
+  {
+   "start": 1767.06,
+   "end": 1772.14,
+   "speaker": null,
+   "text": "programming language and against any driver plus it's easy to integrate into your tech stack"
+  },
+  {
+   "start": 1772.14,
+   "end": 1775.9,
+   "speaker": null,
+   "text": "people are solving some of the world's biggest problems with graphs and now it's your turn"
+  },
+  {
+   "start": 1775.9,
+   "end": 1785.66,
+   "speaker": null,
+   "text": "visit neo4j.com slash developer to get started again neo4j.com slash developer that's n-e-o-4-j"
+  },
+  {
+   "start": 1785.66,
+   "end": 1806.64,
+   "speaker": null,
+   "text": "dot com slash developer so josh going into the break uh you had a really good analogy there about"
+  },
+  {
+   "start": 1806.64,
+   "end": 1811.88,
+   "speaker": null,
+   "text": "the fact that, you know, the sophistication of cars, it means that while we all use them all"
+  },
+  {
+   "start": 1811.88,
+   "end": 1816.96,
+   "speaker": null,
+   "text": "the time, we may not understand every aspect of them. And I wanted to go back for a moment because"
+  },
+  {
+   "start": 1816.96,
+   "end": 1820.58,
+   "speaker": null,
+   "text": "I've been kind of percolating on some of the things that you said earlier, and you've been"
+  },
+  {
+   "start": 1820.58,
+   "end": 1826.36,
+   "speaker": null,
+   "text": "talking about kind of the trust and robust systems and all, but I was wondering, I know in my own"
+  },
+  {
+   "start": 1826.36,
+   "end": 1832.84,
+   "speaker": null,
+   "text": "life, I'm very involved in the trustworthiness of models. And you talked a bit about, you know,"
+  },
+  {
+   "start": 1832.84,
+   "end": 1839.42,
+   "speaker": null,
+   "text": "getting good outcomes and being able to detect that. Do you have any guidance on what it means"
+  },
+  {
+   "start": 1839.42,
+   "end": 1846.34,
+   "speaker": null,
+   "text": "to engineer trust into model training? So many organizations that I, that I've seen kind of"
+  },
+  {
+   "start": 1846.34,
+   "end": 1851.02,
+   "speaker": null,
+   "text": "tag the trustworthiness of models on at the end as though, oh yes, we have to do that too."
+  },
+  {
+   "start": 1851.42,
+   "end": 1858.0,
+   "speaker": null,
+   "text": "And with you have such a insightful and deep way of approaching the engineering, you know,"
+  },
+  {
+   "start": 1858.0,
+   "end": 1864.38,
+   "speaker": null,
+   "text": "rejecting the black box approach any guidance you have on how you engineer trust in it from"
+  },
+  {
+   "start": 1864.38,
+   "end": 1870.1,
+   "speaker": null,
+   "text": "up front so that as you get through the the training life cycle you come out with something"
+  },
+  {
+   "start": 1870.1,
+   "end": 1875.46,
+   "speaker": null,
+   "text": "that kind of you have a high degree of confidence is what you're intending it to be i think a lot"
+  },
+  {
+   "start": 1875.46,
+   "end": 1879.14,
+   "speaker": null,
+   "text": "of people are trying to do this and there is good work to be done there and we can do things to"
+  },
+  {
+   "start": 1879.14,
+   "end": 1883.46,
+   "speaker": null,
+   "text": "improve the models and make them more trustworthy and during training and that's great but i think"
+  },
+  {
+   "start": 1883.46,
+   "end": 1888.14,
+   "speaker": null,
+   "text": "by far the largest place that we should be focusing is actually after training. We don't"
+  },
+  {
+   "start": 1888.14,
+   "end": 1891.88,
+   "speaker": null,
+   "text": "trust people because like, oh, I looked at their schooling and like, you know, they seem real"
+  },
+  {
+   "start": 1891.88,
+   "end": 1894.52,
+   "speaker": null,
+   "text": "trustworthy up to this point. Like I'm going to give them my credit card and I'm going to give"
+  },
+  {
+   "start": 1894.52,
+   "end": 1899.56,
+   "speaker": null,
+   "text": "them my bank account. Like, no, you know, we're going to be like looking like, what is this person"
+  },
+  {
+   "start": 1899.56,
+   "end": 1903.74,
+   "speaker": null,
+   "text": "doing? You know, okay. We're going to be checking things afterwards. Like, you know, there's a lot"
+  },
+  {
+   "start": 1903.74,
+   "end": 1908.66,
+   "speaker": null,
+   "text": "of other stuff that needs to happen post training and in deployment where we can actually trust"
+  },
+  {
+   "start": 1908.66,
+   "end": 1912.9,
+   "speaker": null,
+   "text": "things. So I think for me, it's actually a lot more about like what is happening when you're"
+  },
+  {
+   "start": 1912.9,
+   "end": 1919.04,
+   "speaker": null,
+   "text": "actually using the model like what kind of auditing or real-time verification or user interaction or"
+  },
+  {
+   "start": 1919.04,
+   "end": 1923.3,
+   "speaker": null,
+   "text": "other sorts of checks or things that you have can you have other systems that are checking the"
+  },
+  {
+   "start": 1923.3,
+   "end": 1928.44,
+   "speaker": null,
+   "text": "behavior of this like for an agent you know maybe you'd want to predict like is this action going to"
+  },
+  {
+   "start": 1928.44,
+   "end": 1932.18,
+   "speaker": null,
+   "text": "have potentially going to have a negative consequences or is this going to be potentially"
+  },
+  {
+   "start": 1932.18,
+   "end": 1936.2,
+   "speaker": null,
+   "text": "dangerous or will this be something that the user might not want and those seem like good things to"
+  },
+  {
+   "start": 1936.2,
+   "end": 1940.02,
+   "speaker": null,
+   "text": "have as totally separate systems that are completely unrelated to the development of"
+  },
+  {
+   "start": 1940.02,
+   "end": 1944.26,
+   "speaker": null,
+   "text": "your original model you would not want the original model to be responsible or connected"
+  },
+  {
+   "start": 1944.26,
+   "end": 1947.54,
+   "speaker": null,
+   "text": "to this at all you'd want to have a totally separate thing that's looking at this right"
+  },
+  {
+   "start": 1947.54,
+   "end": 1954.34,
+   "speaker": null,
+   "text": "and so i think trust is better thought of as like a set of different types of data that can give you"
+  },
+  {
+   "start": 1954.34,
+   "end": 1959.92,
+   "speaker": null,
+   "text": "confidence that things are going well that have gone well and will continue to go well and so you"
+  },
+  {
+   "start": 1959.92,
+   "end": 1964.98,
+   "speaker": null,
+   "text": "can only get so much trust up ahead by kind of designing the system in a particular way and you"
+  },
+  {
+   "start": 1964.98,
+   "end": 1970.68,
+   "speaker": null,
+   "text": "have to understand like what is that model good at what distribution was it trained on have we"
+  },
+  {
+   "start": 1970.68,
+   "end": 1974.86,
+   "speaker": null,
+   "text": "shifted from that distribution have we shifted from the task that it's good at how well has it"
+  },
+  {
+   "start": 1974.86,
+   "end": 1979.72,
+   "speaker": null,
+   "text": "done over time is it likely to you know go wrong in this new example so i think it's it's more of"
+  },
+  {
+   "start": 1979.72,
+   "end": 1984.4,
+   "speaker": null,
+   "text": "a post training more of a practical kind of a problem and the idea that we could like solve this"
+  },
+  {
+   "start": 1984.4,
+   "end": 1989.1,
+   "speaker": null,
+   "text": "all by making like safe or trustworthy models is a little bit it's going to be difficult to succeed"
+  },
+  {
+   "start": 1989.1,
+   "end": 1995.24,
+   "speaker": null,
+   "text": "at that task. Maybe this ties into the trust element, certainly the kind of collaborative"
+  },
+  {
+   "start": 1995.24,
+   "end": 2002.14,
+   "speaker": null,
+   "text": "approach with agents, but you do talk also a lot about some of the thinking that you're doing"
+  },
+  {
+   "start": 2002.14,
+   "end": 2009.18,
+   "speaker": null,
+   "text": "around interfaces as well. And it sounds like you've also been utilizing or trying to utilize"
+  },
+  {
+   "start": 2009.18,
+   "end": 2014.26,
+   "speaker": null,
+   "text": "some of what you're developing internally for coding and other things. So what are you thinking"
+  },
+  {
+   "start": 2014.26,
+   "end": 2020.14,
+   "speaker": null,
+   "text": "about in terms of interfaces? And kind of how are you dogfooding some of those things internally to"
+  },
+  {
+   "start": 2020.14,
+   "end": 2026.64,
+   "speaker": null,
+   "text": "kind of learn about interfaces beyond the kind of AI chat interfaces that we're all familiar with?"
+  },
+  {
+   "start": 2027.16,
+   "end": 2032.38,
+   "speaker": null,
+   "text": "Yeah. So I think the learning internally from using our own kind of prototypes and internal,"
+  },
+  {
+   "start": 2032.6,
+   "end": 2038.02,
+   "speaker": null,
+   "text": "you know, products and demos has been, there's been quite a lot of that. Like without actually using"
+  },
+  {
+   "start": 2038.02,
+   "end": 2042.28,
+   "speaker": null,
+   "text": "it, it's hard to kind of get this learning about like, okay, you know, is this trustworthy or not?"
+  },
+  {
+   "start": 2042.28,
+   "end": 2043.46,
+   "speaker": null,
+   "text": "or like, does this actually work?"
+  },
+  {
+   "start": 2043.52,
+   "end": 2045.32,
+   "speaker": null,
+   "text": "Like what UI do I want to use for this?"
+  },
+  {
+   "start": 2045.64,
+   "end": 2047.56,
+   "speaker": null,
+   "text": "I think when I, you know, I made some prototype,"
+  },
+  {
+   "start": 2047.78,
+   "end": 2048.96,
+   "speaker": null,
+   "text": "it generates a bunch of code."
+  },
+  {
+   "start": 2049.08,
+   "end": 2051.24,
+   "speaker": null,
+   "text": "And very quickly I started to realize like,"
+  },
+  {
+   "start": 2051.32,
+   "end": 2052.46,
+   "speaker": null,
+   "text": "hmm, that's great."
+  },
+  {
+   "start": 2052.56,
+   "end": 2055.2,
+   "speaker": null,
+   "text": "But like, it's really annoying to review this much code, right?"
+  },
+  {
+   "start": 2055.2,
+   "end": 2057.02,
+   "speaker": null,
+   "text": "I see a lot of products out there and they're like,"
+  },
+  {
+   "start": 2057.08,
+   "end": 2058.66,
+   "speaker": null,
+   "text": "oh, look, it'll like make a PR for you."
+  },
+  {
+   "start": 2059.08,
+   "end": 2061.42,
+   "speaker": null,
+   "text": "Yeah, I mean, how fun is it to review a PR of,"
+  },
+  {
+   "start": 2061.56,
+   "end": 2062.54,
+   "speaker": null,
+   "text": "you know, a few hundred lines"
+  },
+  {
+   "start": 2062.54,
+   "end": 2064.0,
+   "speaker": null,
+   "text": "if there's like a few lines that are wrong?"
+  },
+  {
+   "start": 2064.1,
+   "end": 2066.0,
+   "speaker": null,
+   "text": "You have to like search through for this bug."
+  },
+  {
+   "start": 2066.08,
+   "end": 2067.66,
+   "speaker": null,
+   "text": "It doesn't really tell you anything about where it is."
+  },
+  {
+   "start": 2067.72,
+   "end": 2070.76,
+   "speaker": null,
+   "text": "Like this is just a really awful user experience."
+  },
+  {
+   "start": 2071.46,
+   "end": 2076.42,
+   "speaker": null,
+   "text": "And so I think instead, if we approach it from the perspective of like, OK, what do I want as the user here?"
+  },
+  {
+   "start": 2076.86,
+   "end": 2081.94,
+   "speaker": null,
+   "text": "What I want is for this to be pretty interactive and for this to tell me like, OK, maybe there is a bug here."
+  },
+  {
+   "start": 2081.94,
+   "end": 2087.96,
+   "speaker": null,
+   "text": "Or, yeah, you asked me to make this PR, but like your ask was like kind of ambiguous and I needed to make some assumptions."
+  },
+  {
+   "start": 2088.08,
+   "end": 2091.68,
+   "speaker": null,
+   "text": "Here's the assumptions I made. Like, here's how confident I am. Do you want to change them?"
+  },
+  {
+   "start": 2091.8,
+   "end": 2099.98,
+   "speaker": null,
+   "text": "Yes, I do. OK, like once it's more interactive, once you're going back with the back and forth with the user and trying to flag places of ambiguity,"
+  },
+  {
+   "start": 2099.98,
+   "end": 2105.44,
+   "speaker": null,
+   "text": "uncertainty risk etc to the extent that you can be correct about those it can make the user"
+  },
+  {
+   "start": 2105.44,
+   "end": 2111.84,
+   "speaker": null,
+   "text": "experience feel a lot lot better any anecdotes from your own sort of internal experiences with"
+  },
+  {
+   "start": 2111.84,
+   "end": 2118.26,
+   "speaker": null,
+   "text": "these or or things that you've tried either on the positive or or negative side one thing that i really"
+  },
+  {
+   "start": 2118.26,
+   "end": 2122.46,
+   "speaker": null,
+   "text": "like about copilot just as an example is that it keeps it short right so it's easy to review"
+  },
+  {
+   "start": 2122.46,
+   "end": 2127.84,
+   "speaker": null,
+   "text": "i think when copilot style things make these huge like generations that's why they normally don't"
+  },
+  {
+   "start": 2127.84,
+   "end": 2132.58,
+   "speaker": null,
+   "text": "because it's kind of hard to review it and to trust it and to like do that but i'm imagining"
+  },
+  {
+   "start": 2132.58,
+   "end": 2136.24,
+   "speaker": null,
+   "text": "that people are probably going to get to a world where they realize like oh okay this is kind of"
+  },
+  {
+   "start": 2136.24,
+   "end": 2142.22,
+   "speaker": null,
+   "text": "annoying maybe you could point out you know places where there are potential bugs like can you just"
+  },
+  {
+   "start": 2142.22,
+   "end": 2147.2,
+   "speaker": null,
+   "text": "tell me what lines like seem like the most suspect so we for example made some you know like"
+  },
+  {
+   "start": 2147.2,
+   "end": 2152.22,
+   "speaker": null,
+   "text": "internal error checkers and linters that'll sort of highlight like oh okay yeah you know this thing's"
+  },
+  {
+   "start": 2152.22,
+   "end": 2156.48,
+   "speaker": null,
+   "text": "not even important like your your editor does this for you right but you can also highlight"
+  },
+  {
+   "start": 2156.48,
+   "end": 2160.96,
+   "speaker": null,
+   "text": "things like hey this spec doesn't look like it was actually properly implemented here or this"
+  },
+  {
+   "start": 2160.96,
+   "end": 2166.22,
+   "speaker": null,
+   "text": "function specification is like kind of ambiguous for these edge cases like do you want to take a"
+  },
+  {
+   "start": 2166.22,
+   "end": 2171.28,
+   "speaker": null,
+   "text": "look at that a lot of the work that we've done uh for our evaluations is related to this as well"
+  },
+  {
+   "start": 2171.28,
+   "end": 2177.2,
+   "speaker": null,
+   "text": "so when we look at evaluation data most of the time when systems fail it's actually from like"
+  },
+  {
+   "start": 2177.2,
+   "end": 2182.56,
+   "speaker": null,
+   "text": "under specification and not from oh the model like messing it up fundamentally it's more like"
+  },
+  {
+   "start": 2182.56,
+   "end": 2186.46,
+   "speaker": null,
+   "text": "as a user i didn't really decide what i wanted so i think one thing that's really interesting to"
+  },
+  {
+   "start": 2186.46,
+   "end": 2191.24,
+   "speaker": null,
+   "text": "me is that coding is not really about like pure correctness in this like abstract mathematical"
+  },
+  {
+   "start": 2191.24,
+   "end": 2194.76,
+   "speaker": null,
+   "text": "form where there's like a perfectly correct version of this. The version of the function"
+  },
+  {
+   "start": 2194.76,
+   "end": 2198.56,
+   "speaker": null,
+   "text": "that you want and that I want are actually subtly different. And like what I want in the moment"
+  },
+  {
+   "start": 2198.56,
+   "end": 2203.7,
+   "speaker": null,
+   "text": "might change, you know, from moment to moment as well. And so the user like really needs to be"
+  },
+  {
+   "start": 2203.7,
+   "end": 2208.12,
+   "speaker": null,
+   "text": "connected to that. And as it happens, I also, you know, learn about things where I'm like,"
+  },
+  {
+   "start": 2208.2,
+   "end": 2211.92,
+   "speaker": null,
+   "text": "yes, you did exactly what I wanted, but that turned out to be not a good idea."
+  },
+  {
+   "start": 2212.46,
+   "end": 2216.04,
+   "speaker": null,
+   "text": "And so I think the user needs to be there and able to learn and refine like what they even"
+  },
+  {
+   "start": 2216.04,
+   "end": 2221.32,
+   "speaker": null,
+   "text": "one and what's even possible in the world so you peek my interest in there it's with as a coder"
+  },
+  {
+   "start": 2221.32,
+   "end": 2229.5,
+   "speaker": null,
+   "text": "myself who makes all sorts of errors in my code uh constantly um as you're doing that and and"
+  },
+  {
+   "start": 2229.5,
+   "end": 2236.28,
+   "speaker": null,
+   "text": "you're kind of changing the workflow uh over time of how the coder is spending their time and then"
+  },
+  {
+   "start": 2236.28,
+   "end": 2242.52,
+   "speaker": null,
+   "text": "ultimately potentially how they're thinking about coding as they adjust to the the new approach that"
+  },
+  {
+   "start": 2242.52,
+   "end": 2249.5,
+   "speaker": null,
+   "text": "tools are doing, how does that look for the coder going forward in terms of how does it change their"
+  },
+  {
+   "start": 2249.5,
+   "end": 2255.94,
+   "speaker": null,
+   "text": "day-to-day experience of coding? Are you able to rescue me from spending 90% of my time coding"
+  },
+  {
+   "start": 2255.94,
+   "end": 2261.9,
+   "speaker": null,
+   "text": "errors and forever trying to get myself back out of that hole? That's really like the vision for"
+  },
+  {
+   "start": 2261.9,
+   "end": 2266.72,
+   "speaker": null,
+   "text": "Imbue and for the company and for the work that we're doing is can we get to a place where people,"
+  },
+  {
+   "start": 2266.72,
+   "end": 2272.84,
+   "speaker": null,
+   "text": "not just coders but other even non-technical people can effectively write higher level pseudocode"
+  },
+  {
+   "start": 2272.84,
+   "end": 2277.92,
+   "speaker": null,
+   "text": "or code or intent and like actually have this translated into real code and into something that"
+  },
+  {
+   "start": 2277.92,
+   "end": 2281.92,
+   "speaker": null,
+   "text": "you know actually makes your computer do what you want that's why you know when we're talking about"
+  },
+  {
+   "start": 2281.92,
+   "end": 2287.1,
+   "speaker": null,
+   "text": "like making a new you know personal computer etc like we're really at the end of the day the thing"
+  },
+  {
+   "start": 2287.1,
+   "end": 2292.52,
+   "speaker": null,
+   "text": "that is missing is the ability to robustly write this software and you can we can as software"
+  },
+  {
+   "start": 2292.52,
+   "end": 2295.82,
+   "speaker": null,
+   "text": "engineers like get down to the details like you know get everything there we spend a lot of time"
+  },
+  {
+   "start": 2295.82,
+   "end": 2301.88,
+   "speaker": null,
+   "text": "fixing our own bugs etc and our goal is to make it so that as a user you can keep working at a"
+  },
+  {
+   "start": 2301.88,
+   "end": 2305.8,
+   "speaker": null,
+   "text": "higher and higher level of abstraction and feel confident in that right now you can work at a"
+  },
+  {
+   "start": 2305.8,
+   "end": 2309.7,
+   "speaker": null,
+   "text": "super high level of abstraction just say like make this whole thing for me it doesn't work and so"
+  },
+  {
+   "start": 2309.7,
+   "end": 2315.46,
+   "speaker": null,
+   "text": "it's not very fun because it's busted and now you like how do you get into details etc so how can we"
+  },
+  {
+   "start": 2315.46,
+   "end": 2319.3,
+   "speaker": null,
+   "text": "make it robust enough so that you can work at a higher level of abstraction and trust that this"
+  },
+  {
+   "start": 2319.3,
+   "end": 2324.16,
+   "speaker": null,
+   "text": "part was actually correct and be able to have that dialogue back and forth when like okay you"
+  },
+  {
+   "start": 2324.16,
+   "end": 2327.82,
+   "speaker": null,
+   "text": "know maybe it's not quite working like i wanted or maybe it's not possible to do this thing or not as"
+  },
+  {
+   "start": 2327.82,
+   "end": 2332.08,
+   "speaker": null,
+   "text": "easy to do it in the way that i wanted to do it etc so how do you have a dialogue and help educate"
+  },
+  {
+   "start": 2332.08,
+   "end": 2336.16,
+   "speaker": null,
+   "text": "the person about what is possible what isn't working what might not be working where they"
+  },
+  {
+   "start": 2336.16,
+   "end": 2341.04,
+   "speaker": null,
+   "text": "should dig in so it changes the workflow and i think we're interested in how do you change this"
+  },
+  {
+   "start": 2341.04,
+   "end": 2345.2,
+   "speaker": null,
+   "text": "workflow in a slightly more incremental way you could you know just say like oh we're gonna have"
+  },
+  {
+   "start": 2345.2,
+   "end": 2349.52,
+   "speaker": null,
+   "text": "the ai system do everything for you and like magically try and figure it out but i think from"
+  },
+  {
+   "start": 2349.52,
+   "end": 2354.86,
+   "speaker": null,
+   "text": "our previous experience we don't think that these types of products are nearly as like good to use"
+  },
+  {
+   "start": 2354.86,
+   "end": 2360.14,
+   "speaker": null,
+   "text": "as a user experience like trying to fully automate something kind of is disempowering to people and"
+  },
+  {
+   "start": 2360.14,
+   "end": 2364.94,
+   "speaker": null,
+   "text": "also results in kind of a worse experience and a worse product so we're more interested in this"
+  },
+  {
+   "start": 2364.94,
+   "end": 2371.04,
+   "speaker": null,
+   "text": "like interactive dialogue like tool that as a person i'm trying like maybe you know you can just"
+  },
+  {
+   "start": 2371.04,
+   "end": 2375.12,
+   "speaker": null,
+   "text": "write a line of pseudocode you get a big block out it tells you like one line that is you know"
+  },
+  {
+   "start": 2375.12,
+   "end": 2378.22,
+   "speaker": null,
+   "text": "potentially problematic for you to look at or maybe it just gets it right okay great you can"
+  },
+  {
+   "start": 2378.22,
+   "end": 2382.86,
+   "speaker": null,
+   "text": "move on to the next one so that's like one imagine like one way that you can think about writing code"
+  },
+  {
+   "start": 2382.86,
+   "end": 2385.98,
+   "speaker": null,
+   "text": "is like writing pseudocode but there's other ways you could write it you might also write a command"
+  },
+  {
+   "start": 2385.98,
+   "end": 2391.02,
+   "speaker": null,
+   "text": "like you know change the file to add lots of log statements or you might also you know say like"
+  },
+  {
+   "start": 2391.02,
+   "end": 2395.34,
+   "speaker": null,
+   "text": "make this function more robust or there's like lots of different ways that you can interact with"
+  },
+  {
+   "start": 2395.34,
+   "end": 2400.88,
+   "speaker": null,
+   "text": "this and how can we give people more tools more like paintbrushes for being able to change code"
+  },
+  {
+   "start": 2400.88,
+   "end": 2404.94,
+   "speaker": null,
+   "text": "and ultimately like make their computer do what they want i think the thing that's really exciting"
+  },
+  {
+   "start": 2404.94,
+   "end": 2410.54,
+   "speaker": null,
+   "text": "about this is that when you can robustly write software, what you're really doing is being able"
+  },
+  {
+   "start": 2410.54,
+   "end": 2418.0,
+   "speaker": null,
+   "text": "to create agents that can do a huge swath of tasks. If you're not able to write robust software,"
+  },
+  {
+   "start": 2418.26,
+   "end": 2422.6,
+   "speaker": null,
+   "text": "then the only way your agent can interact with your computer is with things that we have already"
+  },
+  {
+   "start": 2422.6,
+   "end": 2426.42,
+   "speaker": null,
+   "text": "programmed as actions. Like, okay, we programmed it to go to a website and click a button, that's"
+  },
+  {
+   "start": 2426.42,
+   "end": 2431.16,
+   "speaker": null,
+   "text": "it. But if it can write software, now it can do some huge set of things and even things that you"
+  },
+  {
+   "start": 2431.16,
+   "end": 2436.66,
+   "speaker": null,
+   "text": "never intended or programmed in the first place so for us like agents and writing code and reasoning"
+  },
+  {
+   "start": 2436.66,
+   "end": 2442.38,
+   "speaker": null,
+   "text": "are all like intimately connected i have one more tiny follow-up to that that's a personal thing i"
+  },
+  {
+   "start": 2442.38,
+   "end": 2447.88,
+   "speaker": null,
+   "text": "run into all the time and having someone with your expertise i want to throw it at you does it make"
+  },
+  {
+   "start": 2447.88,
+   "end": 2453.82,
+   "speaker": null,
+   "text": "a difference um is most software developers including people in the ai space doing models"
+  },
+  {
+   "start": 2453.82,
+   "end": 2458.78,
+   "speaker": null,
+   "text": "and stuff you know they write in python they write in usually a variety of different languages"
+  },
+  {
+   "start": 2458.78,
+   "end": 2470.06,
+   "speaker": null,
+   "text": "And as I shift from one to the other, I find that some of the capabilities that are currently out there, they are great on Python because everyone on the planet is writing Python."
+  },
+  {
+   "start": 2470.4,
+   "end": 2481.76,
+   "speaker": null,
+   "text": "But if I'm writing on something that's slightly more obscure, maybe even something big like Rust, it struggles to do the exact same thing that it can do flawlessly on the Python side."
+  },
+  {
+   "start": 2481.76,
+   "end": 2488.34,
+   "speaker": null,
+   "text": "do you anticipate a time where that context shifting no longer applies very well and that"
+  },
+  {
+   "start": 2488.34,
+   "end": 2493.56,
+   "speaker": null,
+   "text": "they're all high fidelity in terms of what they can do are we always going to be dogged a bit"
+  },
+  {
+   "start": 2493.56,
+   "end": 2500.32,
+   "speaker": null,
+   "text": "with the the obscurity issue of certain languages it might go the other way it might be that like"
+  },
+  {
+   "start": 2500.32,
+   "end": 2504.92,
+   "speaker": null,
+   "text": "because it's so much more robust in python we should only ever write in python and so what we"
+  },
+  {
+   "start": 2504.92,
+   "end": 2508.62,
+   "speaker": null,
+   "text": "do is we just write in python and we make a python a russ converter or we make a thing that"
+  },
+  {
+   "start": 2508.62,
+   "end": 2512.84,
+   "speaker": null,
+   "text": "assembles python to assembly or whatever right like it might be that it's sort of better to like"
+  },
+  {
+   "start": 2512.84,
+   "end": 2517.34,
+   "speaker": null,
+   "text": "double down on like a really small set of things that we've made tons of data for and works really"
+  },
+  {
+   "start": 2517.34,
+   "end": 2522.62,
+   "speaker": null,
+   "text": "robustly because you get a better kind of user experience like one of the things that you know a"
+  },
+  {
+   "start": 2522.62,
+   "end": 2526.92,
+   "speaker": null,
+   "text": "lot of these models struggle with now is like you have different versions of like numpy or python"
+  },
+  {
+   "start": 2526.92,
+   "end": 2531.6,
+   "speaker": null,
+   "text": "or ubuntu or whatever things are different how is it supposed to know what version you're using"
+  },
+  {
+   "start": 2531.6,
+   "end": 2536.26,
+   "speaker": null,
+   "text": "right and so there's this combinatoric like explosion of like complexity that comes from"
+  },
+  {
+   "start": 2536.26,
+   "end": 2540.92,
+   "speaker": null,
+   "text": "all these different possibilities and so you know an alternative way to do this would be to say you"
+  },
+  {
+   "start": 2540.92,
+   "end": 2545.72,
+   "speaker": null,
+   "text": "know what let's not do that let's just say you got a boot 2204 you've got this library version"
+  },
+  {
+   "start": 2545.72,
+   "end": 2549.56,
+   "speaker": null,
+   "text": "you've got that one like if you do this i think it might work a lot better so it could go actually"
+  },
+  {
+   "start": 2549.56,
+   "end": 2553.46,
+   "speaker": null,
+   "text": "in the other direction instead of it making it more robust on all these niche things we might"
+  },
+  {
+   "start": 2553.46,
+   "end": 2557.62,
+   "speaker": null,
+   "text": "say like you know what just just all work at that level and like let's not worry about what language"
+  },
+  {
+   "start": 2557.62,
+   "end": 2560.5,
+   "speaker": null,
+   "text": "it writes maybe we only write at this higher level we never even look at that code anymore"
+  },
+  {
+   "start": 2560.5,
+   "end": 2565.3,
+   "speaker": null,
+   "text": "so we don't care if it's in rust or python i think once that happens once we sort of abstracted"
+  },
+  {
+   "start": 2565.3,
+   "end": 2569.24,
+   "speaker": null,
+   "text": "up a level then you might be able to come back and say why are we writing this in python like"
+  },
+  {
+   "start": 2569.24,
+   "end": 2574.18,
+   "speaker": null,
+   "text": "this is not a type safe language this is really slow like why don't we change it to like be a"
+  },
+  {
+   "start": 2574.18,
+   "end": 2578.88,
+   "speaker": null,
+   "text": "language that fits better for language models uh and that might be an even better future thing"
+  },
+  {
+   "start": 2578.88,
+   "end": 2583.42,
+   "speaker": null,
+   "text": "but that will require generating a ton of data to make this actually work uh so i see that as like"
+  },
+  {
+   "start": 2583.42,
+   "end": 2588.0,
+   "speaker": null,
+   "text": "a maybe probably a future thing not a thing to focus on right now but that's my guess as to how"
+  },
+  {
+   "start": 2588.0,
+   "end": 2592.42,
+   "speaker": null,
+   "text": "it'll evolve but also an alternative world would be you know what it gets really cheap to just"
+  },
+  {
+   "start": 2592.42,
+   "end": 2596.34,
+   "speaker": null,
+   "text": "generate all this data so we just make a converter from our all of our python pre-training data"
+  },
+  {
+   "start": 2596.34,
+   "end": 2600.84,
+   "speaker": null,
+   "text": "to just make it do it in javascript and rust and elixir and whatever all the time anyway"
+  },
+  {
+   "start": 2600.84,
+   "end": 2605.54,
+   "speaker": null,
+   "text": "uh so fine uh we just like train it to be good on all these i don't know we'll see which way it goes"
+  },
+  {
+   "start": 2605.54,
+   "end": 2612.38,
+   "speaker": null,
+   "text": "yeah well uh chris will be happy if anything stays in rust i i'm sure i wasn't saying that"
+  },
+  {
+   "start": 2612.38,
+   "end": 2617.4,
+   "speaker": null,
+   "text": "happy we just started we just started working on our official rust client for for prediction"
+  },
+  {
+   "start": 2617.4,
+   "end": 2623.38,
+   "speaker": null,
+   "text": "guard, Chris. So you can be a beta user. There you go. It's been great to talk through. Again,"
+  },
+  {
+   "start": 2623.42,
+   "end": 2629.44,
+   "speaker": null,
+   "text": "I love this concept of the sort of full stack approach that you're taking and triggering things"
+  },
+  {
+   "start": 2629.44,
+   "end": 2636.24,
+   "speaker": null,
+   "text": "in my own mind to think through in my own work. But as you look forward, either you personally or"
+  },
+  {
+   "start": 2636.24,
+   "end": 2642.6,
+   "speaker": null,
+   "text": "you at Imbue look forward to kind of the things that are happening this year, either in the"
+  },
+  {
+   "start": 2642.6,
+   "end": 2649.06,
+   "speaker": null,
+   "text": "in the community as a whole or or at imbue um what's kind of most exciting for you that that"
+  },
+  {
+   "start": 2649.06,
+   "end": 2657.46,
+   "speaker": null,
+   "text": "you see as a possibility kind of coming coming um into the future we whether that be multi-modal"
+  },
+  {
+   "start": 2657.46,
+   "end": 2664.54,
+   "speaker": null,
+   "text": "stuff or new types of agents or uh products or directions that the community's going or the"
+  },
+  {
+   "start": 2664.54,
+   "end": 2670.06,
+   "speaker": null,
+   "text": "research is going um what what kind of stands out to you about uh that as you look to the future"
+  },
+  {
+   "start": 2670.5,
+   "end": 2684.06,
+   "speaker": null,
+   "text": "I think the thing that is going to be most exciting over the next year or two, at least for us internally and probably for other providers externally, is I think we're going to make really good progress on what we have been talking about today on actually reasoning on robustness."
+  },
+  {
+   "start": 2684.7,
+   "end": 2693.22,
+   "speaker": null,
+   "text": "Like, I think once you can get to a place where you ask this question and you get back an answer that is really correct and like robust and grounded, it's not just, oh, it said yes."
+  },
+  {
+   "start": 2693.22,
+   "end": 2698.0,
+   "speaker": null,
+   "text": "but like it has all the right reasons and it kind of like understands the nuance of like okay yeah"
+  },
+  {
+   "start": 2698.0,
+   "end": 2702.2,
+   "speaker": null,
+   "text": "it's like yes ish but like there's like a little bit of complexity here you can ask follow-up"
+  },
+  {
+   "start": 2702.2,
+   "end": 2708.18,
+   "speaker": null,
+   "text": "questions and those are also right and robust like that ability to robustly reason and answer"
+  },
+  {
+   "start": 2708.18,
+   "end": 2712.54,
+   "speaker": null,
+   "text": "questions is going to unlock some huge amount of work that i think people are not really anticipating"
+  },
+  {
+   "start": 2712.54,
+   "end": 2717.54,
+   "speaker": null,
+   "text": "like once we really have the ability to robustly reason through scenarios now we're talking about"
+  },
+  {
+   "start": 2717.54,
+   "end": 2722.46,
+   "speaker": null,
+   "text": "a lot more like labor displacement and disruption than we were before there's a lot of jobs that"
+  },
+  {
+   "start": 2722.46,
+   "end": 2727.74,
+   "speaker": null,
+   "text": "like all of us like can pretty easily put together like well first I do this then I do that then I"
+  },
+  {
+   "start": 2727.74,
+   "end": 2732.24,
+   "speaker": null,
+   "text": "think about this like okay it only takes like one person to do that when you have these tools that"
+  },
+  {
+   "start": 2732.24,
+   "end": 2738.04,
+   "speaker": null,
+   "text": "are that powerful so I think there's going to be a lot more change in this area than people are really"
+  },
+  {
+   "start": 2738.04,
+   "end": 2742.04,
+   "speaker": null,
+   "text": "expecting right now you know it's not to say that all jobs disappear or something but the nature"
+  },
+  {
+   "start": 2742.04,
+   "end": 2745.86,
+   "speaker": null,
+   "text": "of work might change pretty dramatically and we might have like much more powerful tools than I"
+  },
+  {
+   "start": 2745.86,
+   "end": 2752.18,
+   "speaker": null,
+   "text": "think people are anticipating right yeah well uh we we're really happy that imbue is thinking"
+  },
+  {
+   "start": 2752.18,
+   "end": 2759.58,
+   "speaker": null,
+   "text": "deeply about those things as we look to the future and and at a really practical and useful way as"
+  },
+  {
+   "start": 2759.58,
+   "end": 2764.3,
+   "speaker": null,
+   "text": "we look forward so thank you for doing that thank you for your research and and for taking time to"
+  },
+  {
+   "start": 2764.3,
+   "end": 2777.15,
+   "speaker": null,
+   "text": "join us this has been great yeah that's been great thanks a bunch guys all right that is"
+  },
+  {
+   "start": 2777.15,
+   "end": 2784.29,
+   "speaker": null,
+   "text": "practical ai for this week subscribe now if you haven't already head to practical ai.fm"
+  },
+  {
+   "start": 2784.29,
+   "end": 2790.21,
+   "speaker": null,
+   "text": "for all the ways and join our free slack team where you can hang out with daniel chris and"
+  },
+  {
+   "start": 2790.21,
+   "end": 2798.69,
+   "speaker": null,
+   "text": "the entire changelog community sign up today at practical ai.fm slash community thanks again to"
+  },
+  {
+   "start": 2798.69,
+   "end": 2804.49,
+   "speaker": null,
+   "text": "our partners at fly.io to our beat freaking residents breakmaster cylinder and to you for"
+  },
+  {
+   "start": 2804.49,
+   "end": 2810.33,
+   "speaker": null,
+   "text": "listening. We appreciate you spending time with us. That's all for now. We'll talk to you again next time."
+  }
+ ]
+}

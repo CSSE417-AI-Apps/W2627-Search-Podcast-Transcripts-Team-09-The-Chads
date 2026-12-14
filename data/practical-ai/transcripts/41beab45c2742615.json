@@ -1,0 +1,3072 @@
+{
+ "filename": "41beab45c2742615",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Metrics Driven Development"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: How do you systematically measure, optimize, and improve the performance of LLM applications (like those powered by RAG or tool use)? Ragas is an open source effort that has been trying to answer this question comprehensively, and they are promoting a “Metrics Driven"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Development” approach. Shahul from Ragas joins us to discuss Ragas in this episode, and we dig into specific metrics, the difference between benchmarking models and evaluating LLM apps, generating synthetic test data and more. Sponsors: Assembly AI – Turn voice data into summaries with AssemblyAI’s"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "leading Speech AI models. Built by AI experts, their Speech AI models include accurate speech-to-text for voice data (such as calls, virtual meetings, and podcasts), speaker detection, sentiment analysis, chapter detection, PII redaction, and more. Featuring: Shahul Es – GitHub, LinkedIn, X Daniel"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Whitenack – Website, GitHub, X Show Notes: Ragas Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.35,
+   "end": 8.65,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.35,
+   "end": 19.55,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.23,
+   "end": 24.93,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.61,
+   "end": 32.37,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30-plus regions on six continents,"
+  },
+  {
+   "start": 32.37,
+   "end": 35.41,
+   "speaker": null,
+   "text": "so you can launch your app near your users."
+  },
+  {
+   "start": 35.41,
+   "end": 37.83,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 38.71,
+   "end": 45.88,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI."
+  },
+  {
+   "start": 46.24,
+   "end": 47.8,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 47.94,
+   "end": 55.78,
+   "speaker": null,
+   "text": "I am the founder and CEO at Prediction Guard, and I'm really excited to talk to another founder"
+  },
+  {
+   "start": 55.78,
+   "end": 57.84,
+   "speaker": null,
+   "text": "today in the AI space."
+  },
+  {
+   "start": 58.06,
+   "end": 60.98,
+   "speaker": null,
+   "text": "Today, we have with us Shahul from Ragas."
+  },
+  {
+   "start": 61.08,
+   "end": 62.26,
+   "speaker": null,
+   "text": "He's one of the co-founders."
+  },
+  {
+   "start": 62.42,
+   "end": 63.0,
+   "speaker": null,
+   "text": "Welcome, Shahul."
+  },
+  {
+   "start": 63.12,
+   "end": 63.6,
+   "speaker": null,
+   "text": "How are you doing?"
+  },
+  {
+   "start": 64.14,
+   "end": 65.42,
+   "speaker": null,
+   "text": "Hey, I'm doing good."
+  },
+  {
+   "start": 65.64,
+   "end": 66.06,
+   "speaker": null,
+   "text": "Hi, Daniel."
+  },
+  {
+   "start": 66.28,
+   "end": 66.8,
+   "speaker": null,
+   "text": "Hey, folks."
+  },
+  {
+   "start": 67.06,
+   "end": 67.64,
+   "speaker": null,
+   "text": "What are you doing with me?"
+  },
+  {
+   "start": 68.46,
+   "end": 69.42,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 69.42,
+   "end": 77.26,
+   "speaker": null,
+   "text": "Yeah. Well, thanks for joining at a late hour in India. Appreciate that. But yeah,"
+  },
+  {
+   "start": 77.44,
+   "end": 83.26,
+   "speaker": null,
+   "text": "I would love to hear a little bit, maybe for those that aren't familiar with what you're doing,"
+  },
+  {
+   "start": 83.26,
+   "end": 90.46,
+   "speaker": null,
+   "text": "maybe share a little bit about what that is and also maybe how you came upon the types of"
+  },
+  {
+   "start": 90.46,
+   "end": 96.04,
+   "speaker": null,
+   "text": "problems that you're solving with your current work. Sure. That's a very good place to start."
+  },
+  {
+   "start": 96.04,
+   "end": 103.24,
+   "speaker": null,
+   "text": "uh so i put ragas ragas is an open source library for evaluating lllm applications"
+  },
+  {
+   "start": 103.24,
+   "end": 109.96,
+   "speaker": null,
+   "text": "and what we are trying to do with ragas as an open source library is to provide the developers"
+  },
+  {
+   "start": 109.96,
+   "end": 116.92,
+   "speaker": null,
+   "text": "for a engineers who are building lllm applications the tools and the workflows that are necessary to"
+  },
+  {
+   "start": 116.92,
+   "end": 121.96,
+   "speaker": null,
+   "text": "automate or partially automate the process of evaluation through using different techniques"
+  },
+  {
+   "start": 121.96,
+   "end": 129.4,
+   "speaker": null,
+   "text": "different methods and techniques that we bring out to ragas and how we came up to the idea of ragas"
+  },
+  {
+   "start": 129.4,
+   "end": 135.24,
+   "speaker": null,
+   "text": "is uh basically me and my co-founder jayden we have been working in ml for the past uh six seven"
+  },
+  {
+   "start": 135.24,
+   "end": 142.52,
+   "speaker": null,
+   "text": "years and when lms came out we were already working with natural image models uh jayden mostly uh"
+  },
+  {
+   "start": 142.52,
+   "end": 147.72,
+   "speaker": null,
+   "text": "worked on the inference and infrastructure point of it and myself i was working as an"
+  },
+  {
+   "start": 147.72,
+   "end": 154.84,
+   "speaker": null,
+   "text": "applied researcher. So we were practically, we loved it. We were practically doing a lot of"
+  },
+  {
+   "start": 154.84,
+   "end": 160.06,
+   "speaker": null,
+   "text": "experiments with it. We were part of different open source initiatives, building LLMs and also"
+  },
+  {
+   "start": 160.06,
+   "end": 165.54,
+   "speaker": null,
+   "text": "using LLMs to build different frameworks at that point. Even Langchain and Lambda Index was coming"
+  },
+  {
+   "start": 165.54,
+   "end": 172.68,
+   "speaker": null,
+   "text": "out as one of the earlier frameworks at that point. This is around early 2023. And we were also"
+  },
+  {
+   "start": 172.68,
+   "end": 175.2,
+   "speaker": null,
+   "text": "working with different applications and stuff."
+  },
+  {
+   "start": 175.38,
+   "end": 177.72,
+   "speaker": null,
+   "text": "And RAG was one of the most popular applications"
+  },
+  {
+   "start": 177.72,
+   "end": 180.72,
+   "speaker": null,
+   "text": "that went into production very easily with LLMs."
+  },
+  {
+   "start": 180.86,
+   "end": 183.28,
+   "speaker": null,
+   "text": "And this is one of the first things that LLMs"
+  },
+  {
+   "start": 183.28,
+   "end": 185.46,
+   "speaker": null,
+   "text": "actually opened up as a possibility"
+  },
+  {
+   "start": 185.46,
+   "end": 188.52,
+   "speaker": null,
+   "text": "for enterprises to build something on top of them,"
+  },
+  {
+   "start": 188.94,
+   "end": 191.54,
+   "speaker": null,
+   "text": "which can save a lot of time and money for that."
+  },
+  {
+   "start": 192.02,
+   "end": 193.9,
+   "speaker": null,
+   "text": "So we were also building RAGs."
+  },
+  {
+   "start": 195.08,
+   "end": 198.32,
+   "speaker": null,
+   "text": "And we initially, after a couple of experiments"
+  },
+  {
+   "start": 198.32,
+   "end": 201.7,
+   "speaker": null,
+   "text": "with some clients, we found out that,"
+  },
+  {
+   "start": 201.7,
+   "end": 206.58,
+   "speaker": null,
+   "text": "okay, we are able to build these LLM applications, this RAG application using any LLM."
+  },
+  {
+   "start": 207.22,
+   "end": 212.26,
+   "speaker": null,
+   "text": "It has different moving components, and going forward, there will be a lot more moving components"
+  },
+  {
+   "start": 212.26,
+   "end": 217.46,
+   "speaker": null,
+   "text": "to any LLM applications. It will be something like a common system where there are, as you can"
+  },
+  {
+   "start": 217.46,
+   "end": 224.66,
+   "speaker": null,
+   "text": "see now, it's not only RAG, now it's tool use cases. There are different words that constitute a"
+  },
+  {
+   "start": 224.66,
+   "end": 231.06,
+   "speaker": null,
+   "text": "compound system kind of stuff. And we thought, okay, why don't we build something, some evaluation"
+  },
+  {
+   "start": 231.06,
+   "end": 236.12,
+   "speaker": null,
+   "text": "metrics, view evaluation metrics that can be used to understand the quality of any"
+  },
+  {
+   "start": 236.12,
+   "end": 239.54,
+   "speaker": null,
+   "text": "RAC application that any AI engineer is building."
+  },
+  {
+   "start": 240.22,
+   "end": 246.32,
+   "speaker": null,
+   "text": "And we also found out that going through these answers or going through these intermediate"
+  },
+  {
+   "start": 246.32,
+   "end": 248.52,
+   "speaker": null,
+   "text": "results manually is not a scalable approach."
+  },
+  {
+   "start": 249.1,
+   "end": 253.56,
+   "speaker": null,
+   "text": "I could rephrase it to say that it's a very boring thing to do and nobody is very keen"
+  },
+  {
+   "start": 253.56,
+   "end": 254.06,
+   "speaker": null,
+   "text": "to do it."
+  },
+  {
+   "start": 254.5,
+   "end": 259.36,
+   "speaker": null,
+   "text": "This is something everybody will push into someone else's responsibility, but it is something"
+  },
+  {
+   "start": 259.36,
+   "end": 260.16,
+   "speaker": null,
+   "text": "very important too."
+  },
+  {
+   "start": 260.16,
+   "end": 266.26,
+   "speaker": null,
+   "text": "So we need thought of identifying methods or coming up with solutions that could help"
+  },
+  {
+   "start": 266.26,
+   "end": 271.86,
+   "speaker": null,
+   "text": "developers do the evaluation, but also save them a lot of time while doing it."
+  },
+  {
+   "start": 271.98,
+   "end": 277.74,
+   "speaker": null,
+   "text": "So it should not be something like, you know, it is basically an evaluation of another application"
+  },
+  {
+   "start": 277.74,
+   "end": 280.82,
+   "speaker": null,
+   "text": "regardless of RAG or any agency workflow."
+  },
+  {
+   "start": 280.94,
+   "end": 285.12,
+   "speaker": null,
+   "text": "It's basically a very tedious process that takes up a lot of time if you go through manually."
+  },
+  {
+   "start": 285.12,
+   "end": 290.22,
+   "speaker": null,
+   "text": "We want to make sure that this tedious process, this manual process that takes a lot of time"
+  },
+  {
+   "start": 290.22,
+   "end": 295.22,
+   "speaker": null,
+   "text": "is cut down into one by tenth of the time, and it should get you the same insights as"
+  },
+  {
+   "start": 295.22,
+   "end": 296.24,
+   "speaker": null,
+   "text": "you go as in manually."
+  },
+  {
+   "start": 296.8,
+   "end": 304.56,
+   "speaker": null,
+   "text": "So that's how we came with our initial MVP of progress, and we released an open source"
+  },
+  {
+   "start": 304.56,
+   "end": 311.24,
+   "speaker": null,
+   "text": "library in the middle of 2023, and since then, we have been continuously iterating, and"
+  },
+  {
+   "start": 311.24,
+   "end": 314.7,
+   "speaker": null,
+   "text": "we have been getting organic growth and usage from there."
+  },
+  {
+   "start": 315.12,
+   "end": 317.1,
+   "speaker": null,
+   "text": "And that's that's what we're going to do."
+  },
+  {
+   "start": 317.84,
+   "end": 318.62,
+   "speaker": null,
+   "text": "Yeah, that's awesome."
+  },
+  {
+   "start": 318.62,
+   "end": 326.48,
+   "speaker": null,
+   "text": "I noticed that you very specifically refer to the evaluation of LLM applications, not"
+  },
+  {
+   "start": 326.48,
+   "end": 329.56,
+   "speaker": null,
+   "text": "necessarily the evaluation of LLMs."
+  },
+  {
+   "start": 329.84,
+   "end": 336.8,
+   "speaker": null,
+   "text": "Could you explain like what might be the difference between those mindsets for people"
+  },
+  {
+   "start": 336.8,
+   "end": 338.12,
+   "speaker": null,
+   "text": "that are maybe getting into this?"
+  },
+  {
+   "start": 338.24,
+   "end": 343.62,
+   "speaker": null,
+   "text": "Maybe they're looking at they have looked at benchmarks, let's say, for like a leaderboard"
+  },
+  {
+   "start": 343.62,
+   "end": 344.5,
+   "speaker": null,
+   "text": "for LLMs."
+  },
+  {
+   "start": 344.62,
+   "end": 344.78,
+   "speaker": null,
+   "text": "Right."
+  },
+  {
+   "start": 344.78,
+   "end": 349.0,
+   "speaker": null,
+   "text": "And there's a certain level of, you know, evaluation or benchmarking there."
+  },
+  {
+   "start": 349.0,
+   "end": 354.72,
+   "speaker": null,
+   "text": "But then you're talking about the evaluation of LLM application."
+  },
+  {
+   "start": 354.96,
+   "end": 364.76,
+   "speaker": null,
+   "text": "So could you help us understand kind of some of the differences there, some of what needs to be thought of at the application level versus at the model level?"
+  },
+  {
+   "start": 365.4,
+   "end": 372.44,
+   "speaker": null,
+   "text": "this this goes to the you know ideology of a as a consumer uh product as of now because"
+  },
+  {
+   "start": 372.44,
+   "end": 379.56,
+   "speaker": null,
+   "text": "pre-llms nobody everyone most of the enterprises or most of the startups who are building a"
+  },
+  {
+   "start": 379.56,
+   "end": 385.56,
+   "speaker": null,
+   "text": "powered applications used to have their own models and they will obviously also have a"
+  },
+  {
+   "start": 385.56,
+   "end": 391.16,
+   "speaker": null,
+   "text": "theme of writers and this was building and managing these models so in that spectrum the"
+  },
+  {
+   "start": 391.16,
+   "end": 404.14,
+   "speaker": null,
+   "text": "That building of the LLM itself or the model itself and also the evaluation of the model itself was the responsibility of the researcher, the edge slash engineer slash data scientist who were working on it."
+  },
+  {
+   "start": 404.94,
+   "end": 408.46,
+   "speaker": null,
+   "text": "But now it's known that people are building an LLM application."
+  },
+  {
+   "start": 408.64,
+   "end": 411.36,
+   "speaker": null,
+   "text": "So A applications is not really building their own models."
+  },
+  {
+   "start": 411.36,
+   "end": 420.34,
+   "speaker": null,
+   "text": "They are consuming models from an external endpoint or even open source models that are being released and building applications on top of it."
+  },
+  {
+   "start": 420.34,
+   "end": 428.12,
+   "speaker": null,
+   "text": "Now, this actually forms a wide spectrum, where at the left end of the spectrum, there are people building the LLMS itself."
+  },
+  {
+   "start": 428.54,
+   "end": 433.84,
+   "speaker": null,
+   "text": "They have a separate list of targets, loss functions, metrics, and benchmarks to evaluate one."
+  },
+  {
+   "start": 434.34,
+   "end": 440.72,
+   "speaker": null,
+   "text": "And towards the right end of the spectrum, there are people who doesn't really care about how the LLMS build itself."
+  },
+  {
+   "start": 440.72,
+   "end": 449.9,
+   "speaker": null,
+   "text": "They only care about, you know, can this thing, which I'm consuming using an API, do what I'm trying to do here, using this A as a technology."
+  },
+  {
+   "start": 450.34,
+   "end": 453.24,
+   "speaker": null,
+   "text": "Now, when a researcher or an organization"
+  },
+  {
+   "start": 453.24,
+   "end": 456.8,
+   "speaker": null,
+   "text": "like who builds LLM, evaluates LLM,"
+  },
+  {
+   "start": 456.8,
+   "end": 460.38,
+   "speaker": null,
+   "text": "they don't really know what is the exact use case"
+  },
+  {
+   "start": 460.38,
+   "end": 464.78,
+   "speaker": null,
+   "text": "for which this AA or LLM is going to be used against"
+  },
+  {
+   "start": 464.78,
+   "end": 467.98,
+   "speaker": null,
+   "text": "or the type of data this will be used against."
+  },
+  {
+   "start": 467.98,
+   "end": 471.22,
+   "speaker": null,
+   "text": "No, when the evaluation is done at the researcher"
+  },
+  {
+   "start": 471.22,
+   "end": 474.02,
+   "speaker": null,
+   "text": "or an LLM builder part of the spectrum,"
+  },
+  {
+   "start": 474.02,
+   "end": 478.38,
+   "speaker": null,
+   "text": "they are limited to the evaluation or, you know,"
+  },
+  {
+   "start": 478.38,
+   "end": 483.44,
+   "speaker": null,
+   "text": "testing of this LLM's capabilities on a general purpose basis, they are not really tailoring"
+  },
+  {
+   "start": 483.44,
+   "end": 488.24,
+   "speaker": null,
+   "text": "this evaluation or testing to your application because they don't really have a control over"
+  },
+  {
+   "start": 488.24,
+   "end": 489.84,
+   "speaker": null,
+   "text": "what you are trying to build with it."
+  },
+  {
+   "start": 490.14,
+   "end": 493.68,
+   "speaker": null,
+   "text": "They can only say that, okay, this is a general capability of the model."
+  },
+  {
+   "start": 494.12,
+   "end": 500.16,
+   "speaker": null,
+   "text": "And we know that even the general capabilities of the models and benchmarks are highly leaked"
+  },
+  {
+   "start": 500.16,
+   "end": 501.16,
+   "speaker": null,
+   "text": "into the training data."
+  },
+  {
+   "start": 501.46,
+   "end": 503.66,
+   "speaker": null,
+   "text": "And even that is questionable, but that's a different question."
+  },
+  {
+   "start": 503.66,
+   "end": 508.56,
+   "speaker": null,
+   "text": "This is what a search over LLM builder does at his end."
+  },
+  {
+   "start": 508.56,
+   "end": 511.1,
+   "speaker": null,
+   "text": "But when it comes to LLM application builder,"
+  },
+  {
+   "start": 511.1,
+   "end": 514.18,
+   "speaker": null,
+   "text": "he can't really, if someone builds a rag"
+  },
+  {
+   "start": 514.18,
+   "end": 517.5,
+   "speaker": null,
+   "text": "or a tooling agent on top of an LLM,"
+  },
+  {
+   "start": 517.5,
+   "end": 519.44,
+   "speaker": null,
+   "text": "he can't really say that, okay,"
+  },
+  {
+   "start": 519.44,
+   "end": 522.24,
+   "speaker": null,
+   "text": "the LLM builder has sent X and X accuracy,"
+  },
+  {
+   "start": 522.24,
+   "end": 523.72,
+   "speaker": null,
+   "text": "so I should get X and X."
+  },
+  {
+   "start": 523.72,
+   "end": 525.56,
+   "speaker": null,
+   "text": "That would be a wild assumption today."
+  },
+  {
+   "start": 525.56,
+   "end": 527.16,
+   "speaker": null,
+   "text": "So what we are trying to do here"
+  },
+  {
+   "start": 527.16,
+   "end": 531.26,
+   "speaker": null,
+   "text": "is giving that user, a application builder,"
+  },
+  {
+   "start": 531.26,
+   "end": 533.46,
+   "speaker": null,
+   "text": "who is at the right end of the spectrum,"
+  },
+  {
+   "start": 533.46,
+   "end": 537.36,
+   "speaker": null,
+   "text": "the power, the tools to evaluate this application"
+  },
+  {
+   "start": 537.36,
+   "end": 539.84,
+   "speaker": null,
+   "text": "without knowing so much about ML"
+  },
+  {
+   "start": 539.84,
+   "end": 542.14,
+   "speaker": null,
+   "text": "or getting into so much jargon or anything."
+  },
+  {
+   "start": 542.14,
+   "end": 544.42,
+   "speaker": null,
+   "text": "You want to make it as easy as possible"
+  },
+  {
+   "start": 544.42,
+   "end": 546.52,
+   "speaker": null,
+   "text": "so that as intuitive as possible,"
+  },
+  {
+   "start": 546.52,
+   "end": 549.2,
+   "speaker": null,
+   "text": "because most of the people who are building AI applications"
+  },
+  {
+   "start": 549.2,
+   "end": 550.7,
+   "speaker": null,
+   "text": "are not from an ML background,"
+  },
+  {
+   "start": 550.7,
+   "end": 552.56,
+   "speaker": null,
+   "text": "they are from a software engineer background"
+  },
+  {
+   "start": 552.56,
+   "end": 555.44,
+   "speaker": null,
+   "text": "or application building application background"
+  },
+  {
+   "start": 555.44,
+   "end": 557.82,
+   "speaker": null,
+   "text": "where their speciality is building"
+  },
+  {
+   "start": 557.82,
+   "end": 559.02,
+   "speaker": null,
+   "text": "and scaling this application,"
+  },
+  {
+   "start": 559.02,
+   "end": 561.04,
+   "speaker": null,
+   "text": "not building and scaling them all."
+  },
+  {
+   "start": 561.04,
+   "end": 563.26,
+   "speaker": null,
+   "text": "So we are trying to be intuitive as possible."
+  },
+  {
+   "start": 563.26,
+   "end": 568.4,
+   "speaker": null,
+   "text": "We also want to make sure that we do not take a lot of their time while doing the evaluation."
+  },
+  {
+   "start": 568.58,
+   "end": 574.98,
+   "speaker": null,
+   "text": "So we want to make sure that their time is valuable and we want to make sure that we, you know, we do the heavy lifting of this evaluation for them."
+  },
+  {
+   "start": 575.62,
+   "end": 576.94,
+   "speaker": null,
+   "text": "Yeah, that makes a lot of sense."
+  },
+  {
+   "start": 576.94,
+   "end": 583.32,
+   "speaker": null,
+   "text": "And also I'm realizing there's this kind of spectrum that I was thinking about while you were talking."
+  },
+  {
+   "start": 583.42,
+   "end": 591.58,
+   "speaker": null,
+   "text": "On the one side, you have kind of data scientists or researchers who are building out benchmarks or metrics for models."
+  },
+  {
+   "start": 591.58,
+   "end": 596.32,
+   "speaker": null,
+   "text": "on the other end of the spectrum, you have maybe software engineers who are used to writing"
+  },
+  {
+   "start": 596.32,
+   "end": 602.02,
+   "speaker": null,
+   "text": "unit tests or integration tests for their software. And then like what we're really"
+  },
+  {
+   "start": 602.02,
+   "end": 609.18,
+   "speaker": null,
+   "text": "talking about is integration of LLMs into software applications or into certain workflows."
+  },
+  {
+   "start": 609.46,
+   "end": 617.44,
+   "speaker": null,
+   "text": "You talked a lot about kind of this distinction between LLM benchmarks and evaluating LLM"
+  },
+  {
+   "start": 617.44,
+   "end": 621.9,
+   "speaker": null,
+   "text": "applications. Could you talk a little bit about the differences? Maybe there are software engineers"
+  },
+  {
+   "start": 621.9,
+   "end": 627.48,
+   "speaker": null,
+   "text": "in the audience that maybe they're used to writing unit tests and integration tests for their"
+  },
+  {
+   "start": 627.48,
+   "end": 634.16,
+   "speaker": null,
+   "text": "software. Now, as a consumer, like you said, they're integrating some LLM functionality or"
+  },
+  {
+   "start": 634.16,
+   "end": 640.5,
+   "speaker": null,
+   "text": "maybe a reasoning, you know, a chain of reasoning with LLMs into their software. From a practical"
+  },
+  {
+   "start": 640.5,
+   "end": 646.52,
+   "speaker": null,
+   "text": "standpoint, what are the new types of things that they might need to consider that are different"
+  },
+  {
+   "start": 646.52,
+   "end": 649.28,
+   "speaker": null,
+   "text": "maybe from the way that they've unit tested in the past"
+  },
+  {
+   "start": 649.28,
+   "end": 651.06,
+   "speaker": null,
+   "text": "or written tests in the past"
+  },
+  {
+   "start": 651.06,
+   "end": 654.84,
+   "speaker": null,
+   "text": "now that they're working with these LLM workflows?"
+  },
+  {
+   "start": 655.72,
+   "end": 657.6,
+   "speaker": null,
+   "text": "Sure, that's a very interesting question."
+  },
+  {
+   "start": 658.02,
+   "end": 660.72,
+   "speaker": null,
+   "text": "So when it comes to the application builder"
+  },
+  {
+   "start": 660.72,
+   "end": 663.56,
+   "speaker": null,
+   "text": "slash software engineer who is building with AI,"
+  },
+  {
+   "start": 663.88,
+   "end": 666.86,
+   "speaker": null,
+   "text": "as you said, most of them are already familiar"
+  },
+  {
+   "start": 666.86,
+   "end": 668.46,
+   "speaker": null,
+   "text": "with unit tests and integration tests"
+  },
+  {
+   "start": 668.46,
+   "end": 671.86,
+   "speaker": null,
+   "text": "that they regularly write for their softwares."
+  },
+  {
+   "start": 671.86,
+   "end": 675.08,
+   "speaker": null,
+   "text": "Now, the major difference is that"
+  },
+  {
+   "start": 675.08,
+   "end": 681.56,
+   "speaker": null,
+   "text": "uh i also have also with many of the software engineers uh who are relating to evaluation"
+  },
+  {
+   "start": 682.2,
+   "end": 687.8,
+   "speaker": null,
+   "text": "using this analogy okay you know this is testing i am praying i will you know learn or understand"
+  },
+  {
+   "start": 687.8,
+   "end": 693.8,
+   "speaker": null,
+   "text": "evaluation using the you know my understanding of the testing so so the thing is that this is a"
+  },
+  {
+   "start": 693.8,
+   "end": 698.84,
+   "speaker": null,
+   "text": "fundamental thing about analogy itself so now you are using analogy to understand one thing"
+  },
+  {
+   "start": 698.84,
+   "end": 703.16,
+   "speaker": null,
+   "text": "but it could be that these two things can have different physical and chemical different"
+  },
+  {
+   "start": 703.16,
+   "end": 710.12,
+   "speaker": null,
+   "text": "properties here. For example now for when it comes to valuation and versus traditional software"
+  },
+  {
+   "start": 710.12,
+   "end": 716.2,
+   "speaker": null,
+   "text": "testing, traditional software testing is mostly a discrete space where you know you have an input,"
+  },
+  {
+   "start": 716.2,
+   "end": 722.12,
+   "speaker": null,
+   "text": "you have an expected output, and if you give this input you are supposed to get this expected"
+  },
+  {
+   "start": 722.12,
+   "end": 728.76,
+   "speaker": null,
+   "text": "output from the software. There is no variation in that that satisfies the test. Now you know if"
+  },
+  {
+   "start": 728.76,
+   "end": 736.44,
+   "speaker": null,
+   "text": "the logic is basically to add one plus one you should get if the whole logic is basically addition"
+  },
+  {
+   "start": 736.44,
+   "end": 742.04,
+   "speaker": null,
+   "text": "if you give input as one plus one the output should be two there is no other possibility that access"
+  },
+  {
+   "start": 742.04,
+   "end": 747.64,
+   "speaker": null,
+   "text": "that would you know satisfy that this case is correct but when it comes to natural language"
+  },
+  {
+   "start": 747.64,
+   "end": 754.68,
+   "speaker": null,
+   "text": "there is more of a continuous space like if you have an LLM that does the same thing let's say"
+  },
+  {
+   "start": 754.68,
+   "end": 762.12,
+   "speaker": null,
+   "text": "one plus one uh or you know addition llm could even say two in natural language or two in the"
+  },
+  {
+   "start": 762.12,
+   "end": 767.32,
+   "speaker": null,
+   "text": "decimal point numbers right so both are actually correct so here there are like a continuous space"
+  },
+  {
+   "start": 767.32,
+   "end": 772.76,
+   "speaker": null,
+   "text": "where the output cannot be exactly matched against or you are sorted against but you should have an"
+  },
+  {
+   "start": 772.76,
+   "end": 778.2,
+   "speaker": null,
+   "text": "understand but there is a in this continuous space of outputs that are possible there's obviously a"
+  },
+  {
+   "start": 778.2,
+   "end": 783.64,
+   "speaker": null,
+   "text": "subset that is actually can be regardless correct obviously if the llm gives an answer us three in"
+  },
+  {
+   "start": 783.64,
+   "end": 789.0,
+   "speaker": null,
+   "text": "natural language or something that means wrong that is out of out of the bay right so hello and"
+  },
+  {
+   "start": 789.0,
+   "end": 796.12,
+   "speaker": null,
+   "text": "out of work so what uh software engineers should really understand is that when you deal with ml"
+  },
+  {
+   "start": 796.12,
+   "end": 800.76,
+   "speaker": null,
+   "text": "when you deal with when you integrate a into your application you should try to think about"
+  },
+  {
+   "start": 800.76,
+   "end": 805.48,
+   "speaker": null,
+   "text": "it as in a continuous space rather than a very discrete space of or in a black and white manner"
+  },
+  {
+   "start": 805.48,
+   "end": 809.56,
+   "speaker": null,
+   "text": "you know it's yes or no it's it could be that it is like in the middle of here and it could there"
+  },
+  {
+   "start": 809.56,
+   "end": 815.8,
+   "speaker": null,
+   "text": "are like a lot of space in the gray area here. So, you know, that is what a software engineer"
+  },
+  {
+   "start": 815.8,
+   "end": 822.28,
+   "speaker": null,
+   "text": "should understand. And then there is also a non-deterministic part of the whole AI thing."
+  },
+  {
+   "start": 822.28,
+   "end": 828.76,
+   "speaker": null,
+   "text": "Basically, if you have a system, which is part of core and part of AI, the system is going to be"
+  },
+  {
+   "start": 828.76,
+   "end": 834.12,
+   "speaker": null,
+   "text": "somewhat non-deterministic, whatever you do. So this is also something that traditional software"
+  },
+  {
+   "start": 834.12,
+   "end": 838.68,
+   "speaker": null,
+   "text": "is not like that. Traditional software is very deterministic. So you have an input, you will"
+  },
+  {
+   "start": 838.68,
+   "end": 843.8,
+   "speaker": null,
+   "text": "have an output given that the intermediate states remain the same so here again uh you have this"
+  },
+  {
+   "start": 843.8,
+   "end": 849.0,
+   "speaker": null,
+   "text": "known domestic thing to take up for so that's also one thing these are the two major differences"
+  },
+  {
+   "start": 849.0,
+   "end": 853.48,
+   "speaker": null,
+   "text": "that exist between software testing traditional software testing and you know this a application"
+  },
+  {
+   "start": 853.48,
+   "end": 859.08,
+   "speaker": null,
+   "text": "or combo a application testing that makes it different from each other yeah super interesting"
+  },
+  {
+   "start": 859.08,
+   "end": 866.68,
+   "speaker": null,
+   "text": "and i i know in the software world there's all of these sort of frameworks for development around"
+  },
+  {
+   "start": 866.68,
+   "end": 872.24,
+   "speaker": null,
+   "text": "you know, test-driven development or data-driven development or these different things. I notice"
+  },
+  {
+   "start": 872.24,
+   "end": 878.94,
+   "speaker": null,
+   "text": "in, Ragas, in your core concepts and your documentation, you talk about metrics-driven"
+  },
+  {
+   "start": 878.94,
+   "end": 885.54,
+   "speaker": null,
+   "text": "development for these LLM applications. So for those that are maybe developing LLM applications"
+  },
+  {
+   "start": 885.54,
+   "end": 892.04,
+   "speaker": null,
+   "text": "out there, could you describe a little bit the mindset of metrics-driven development,"
+  },
+  {
+   "start": 892.04,
+   "end": 898.24,
+   "speaker": null,
+   "text": "what you mean by that, and then maybe we can get into a few more of the details of Ragas itself"
+  },
+  {
+   "start": 898.24,
+   "end": 900.7,
+   "speaker": null,
+   "text": "and how you enable that framework."
+  },
+  {
+   "start": 901.28,
+   "end": 908.24,
+   "speaker": null,
+   "text": "Yeah, metrics-driven development is a concept that we think from the test-driven development itself."
+  },
+  {
+   "start": 908.5,
+   "end": 913.98,
+   "speaker": null,
+   "text": "So the idea we want to educate developers and software developers who are more familiar with metrics,"
+  },
+  {
+   "start": 914.58,
+   "end": 918.72,
+   "speaker": null,
+   "text": "but they are familiar with testing to what we're trying to do here."
+  },
+  {
+   "start": 918.72,
+   "end": 933.2,
+   "speaker": null,
+   "text": "So, as I said, metrics versus test is like metrics is like something that delivers a value or, you know, that helps you understand the performance of some application in a scale of, let's say, 0 to 1 or something."
+  },
+  {
+   "start": 933.58,
+   "end": 947.64,
+   "speaker": null,
+   "text": "Now, whenever you have an application, if you want to iterate or, you know, change, let's say you are bumbling a whole application that consists of different agentic workflows plus Iraq workflow, etc."
+  },
+  {
+   "start": 947.64,
+   "end": 959.78,
+   "speaker": null,
+   "text": "And now let's say you want to change one single ROM or one single function code or something, or even the retriever, how would you understand the effect of this change in your pipeline?"
+  },
+  {
+   "start": 960.2,
+   "end": 962.96,
+   "speaker": null,
+   "text": "It's a question that metrics driven development raise your answer."
+  },
+  {
+   "start": 962.96,
+   "end": 979.52,
+   "speaker": null,
+   "text": "So if you have a metric, if you have a way to kind of objectively quantify or understand the performance of your system before and after this change, you can also understand and analyze the systems, you know, responses or the behavior of the system using these numbers."
+  },
+  {
+   "start": 979.52,
+   "end": 1002.94,
+   "speaker": null,
+   "text": "For example, if you are, you know, switching out the retriever and you, let's say you had a set of matrices that effectively quantifies the performance of your system, you could actually switch out the retriever or switch out any function calls or something and then run the NRA pipeline once again for the given test set and understand the change in those matrices in particular dimensions."
+  },
+  {
+   "start": 1002.94,
+   "end": 1008.12,
+   "speaker": null,
+   "text": "and okay let's say once you observe this change you could again easily dig down okay you could"
+  },
+  {
+   "start": 1008.12,
+   "end": 1015.56,
+   "speaker": null,
+   "text": "easily fetch these samples for which the change is reflected the maximum and then you could"
+  },
+  {
+   "start": 1015.56,
+   "end": 1022.98,
+   "speaker": null,
+   "text": "easily analyze and understand that that actually uh helps a lot helps and reduces a lot of time"
+  },
+  {
+   "start": 1022.98,
+   "end": 1028.68,
+   "speaker": null,
+   "text": "when it comes to debugging and they are testing these applications so that's the idea of matrix"
+  },
+  {
+   "start": 1028.68,
+   "end": 1049.93,
+   "speaker": null,
+   "text": "what's up friends i'm here with a new friend of ours over at assembly ai founder and ceo dylan fox"
+  },
+  {
+   "start": 1049.93,
+   "end": 1056.59,
+   "speaker": null,
+   "text": "assembly ai is where you can turn voice data into insights chapters transcripts summaries"
+  },
+  {
+   "start": 1056.59,
+   "end": 1062.29,
+   "speaker": null,
+   "text": "and so much more with their leading speech ai models so dylan give me a glimpse into what"
+  },
+  {
+   "start": 1062.29,
+   "end": 1068.11,
+   "speaker": null,
+   "text": "you're doing with speech ai models at assembly ai so at assembly we're building industry leading"
+  },
+  {
+   "start": 1068.11,
+   "end": 1073.97,
+   "speaker": null,
+   "text": "speech AI models for various tasks like speech-to-text, streaming speech-to-text, speech"
+  },
+  {
+   "start": 1073.97,
+   "end": 1079.23,
+   "speaker": null,
+   "text": "understanding to help developers easily convert voice data, whether it's live or pre-reported"
+  },
+  {
+   "start": 1079.23,
+   "end": 1084.09,
+   "speaker": null,
+   "text": "into super accurate text, and then to help developers extract a ton of information and"
+  },
+  {
+   "start": 1084.09,
+   "end": 1089.13,
+   "speaker": null,
+   "text": "metadata around voice data or even around the text that they just were able to convert from"
+  },
+  {
+   "start": 1089.13,
+   "end": 1089.77,
+   "speaker": null,
+   "text": "that audio data."
+  },
+  {
+   "start": 1089.77,
+   "end": 1096.55,
+   "speaker": null,
+   "text": "So these are things like picking out entities or PII that was spoken in voice files or"
+  },
+  {
+   "start": 1096.55,
+   "end": 1104.09,
+   "speaker": null,
+   "text": "summarizing voice and audio data down into custom summaries. It's things like being able to detect"
+  },
+  {
+   "start": 1104.09,
+   "end": 1107.93,
+   "speaker": null,
+   "text": "how many speakers spoke and who said what and what the names of different speakers were."
+  },
+  {
+   "start": 1108.19,
+   "end": 1114.75,
+   "speaker": null,
+   "text": "So we bundle all those things into a super simple API with really great docs that developers can"
+  },
+  {
+   "start": 1114.75,
+   "end": 1119.63,
+   "speaker": null,
+   "text": "just sign up to for free to start, use the API, build into their apps, and then build these really"
+  },
+  {
+   "start": 1119.63,
+   "end": 1124.15,
+   "speaker": null,
+   "text": "cool AI apps and products and workflows and automations on top of voice data with."
+  },
+  {
+   "start": 1124.15,
+   "end": 1129.31,
+   "speaker": null,
+   "text": "I dig it. Okay. Can you take me a little deeper into the opportunity for developers? Because"
+  },
+  {
+   "start": 1129.31,
+   "end": 1134.59,
+   "speaker": null,
+   "text": "it seems like there's a lot of voice data out there and there's a lot of trapped value in that"
+  },
+  {
+   "start": 1134.59,
+   "end": 1140.71,
+   "speaker": null,
+   "text": "voice data. There's so much voice data being created on the internet now. Podcasts, videos,"
+  },
+  {
+   "start": 1141.29,
+   "end": 1147.51,
+   "speaker": null,
+   "text": "phone calls, voice messages, audio books, virtual meetings. It's crazy. And you can now transform"
+  },
+  {
+   "start": 1147.51,
+   "end": 1152.95,
+   "speaker": null,
+   "text": "and understand all this voice and audio data in ways that were not even possible a year, 18 months"
+  },
+  {
+   "start": 1152.95,
+   "end": 1158.35,
+   "speaker": null,
+   "text": "ago. So what we're seeing with the help of these new AI models that we're creating at Assembly,"
+  },
+  {
+   "start": 1158.59,
+   "end": 1163.93,
+   "speaker": null,
+   "text": "developers and organizations are just racing to build all these new applications, workflows,"
+  },
+  {
+   "start": 1164.23,
+   "end": 1169.53,
+   "speaker": null,
+   "text": "automations that leverage the voice data they have either within their organization or within"
+  },
+  {
+   "start": 1169.53,
+   "end": 1174.41,
+   "speaker": null,
+   "text": "their product to build really cool new products and services workflows that are just like taking"
+  },
+  {
+   "start": 1174.41,
+   "end": 1179.33,
+   "speaker": null,
+   "text": "off in the market. So at Assembly, we're building the industry leading models for all those"
+  },
+  {
+   "start": 1179.33,
+   "end": 1183.81,
+   "speaker": null,
+   "text": "different apps and workflows, whether it's speech to text or speaker diarization or speech"
+  },
+  {
+   "start": 1183.81,
+   "end": 1190.07,
+   "speaker": null,
+   "text": "understanding capabilities to summarize voice data or extract entities or voice data or mask PII from"
+  },
+  {
+   "start": 1190.07,
+   "end": 1195.35,
+   "speaker": null,
+   "text": "phone calls for various types of automations that might be built. And we're exposing that through a"
+  },
+  {
+   "start": 1195.35,
+   "end": 1199.93,
+   "speaker": null,
+   "text": "super simple, super scalable API that's just constantly being updated and constantly getting"
+  },
+  {
+   "start": 1199.93,
+   "end": 1205.39,
+   "speaker": null,
+   "text": "better. And so we're seeing a crazy amount of developers and companies just build really cool"
+  },
+  {
+   "start": 1205.39,
+   "end": 1211.07,
+   "speaker": null,
+   "text": "apps services on top of our api every day uh it's really only just getting started especially with"
+  },
+  {
+   "start": 1211.07,
+   "end": 1215.05,
+   "speaker": null,
+   "text": "the the model updates that we have planned over the second half of the year that are coming out"
+  },
+  {
+   "start": 1215.05,
+   "end": 1221.17,
+   "speaker": null,
+   "text": "they're really excited to launch to the developers on our api okay constantly updated speech ai"
+  },
+  {
+   "start": 1221.17,
+   "end": 1226.95,
+   "speaker": null,
+   "text": "models at your fingertips well at your api fingertips that is a good next step is to go"
+  },
+  {
+   "start": 1226.95,
+   "end": 1231.87,
+   "speaker": null,
+   "text": "to their playground you can test out their models for free right there in the browser or you can"
+  },
+  {
+   "start": 1231.87,
+   "end": 1239.95,
+   "speaker": null,
+   "text": "get started with a $50 credit at assemblyai.com slash practical AI. Again, that's assemblyai.com"
+  },
+  {
+   "start": 1239.95,
+   "end": 1264.05,
+   "speaker": null,
+   "text": "slash practical AI. There's a lot that you've already integrated into Ragas, which are really"
+  },
+  {
+   "start": 1264.05,
+   "end": 1269.29,
+   "speaker": null,
+   "text": "interesting and maybe some people have heard of or some people haven't like faithfulness and"
+  },
+  {
+   "start": 1269.29,
+   "end": 1275.53,
+   "speaker": null,
+   "text": "context recall, noise sensitivity, aspect critique, summarization score, and more that I'm not"
+  },
+  {
+   "start": 1275.53,
+   "end": 1281.79,
+   "speaker": null,
+   "text": "listing. I'm wondering if you could maybe just share a couple of those that you think are maybe"
+  },
+  {
+   "start": 1281.79,
+   "end": 1286.97,
+   "speaker": null,
+   "text": "most utilized or maybe interesting from your standpoint, just to give a sense of people,"
+  },
+  {
+   "start": 1287.09,
+   "end": 1292.15,
+   "speaker": null,
+   "text": "like what types of metrics are we talking about here? I think it would be beneficial to answer"
+  },
+  {
+   "start": 1292.15,
+   "end": 1300.17,
+   "speaker": null,
+   "text": "that in an abstract level. For example, if I say metrics, the whole concept of V devising or"
+  },
+  {
+   "start": 1300.17,
+   "end": 1305.61,
+   "speaker": null,
+   "text": "giving the developers these metrics is that it's not extremely hard to come up with these"
+  },
+  {
+   "start": 1305.61,
+   "end": 1311.53,
+   "speaker": null,
+   "text": "metrics but it's a it is when a software developer or an application developer"
+  },
+  {
+   "start": 1311.53,
+   "end": 1316.97,
+   "speaker": null,
+   "text": "thinks about evaluation because he's already familiar with you know this concept of putting"
+  },
+  {
+   "start": 1316.97,
+   "end": 1321.93,
+   "speaker": null,
+   "text": "a metrics versus deciding the right flows and everything it could take him like two to three"
+  },
+  {
+   "start": 1321.93,
+   "end": 1327.93,
+   "speaker": null,
+   "text": "days to figure out you know the right metrics so what ragas does is if your application developer"
+  },
+  {
+   "start": 1327.93,
+   "end": 1333.77,
+   "speaker": null,
+   "text": "okay you are you are developing this particular type of application you can come to ragas and you"
+  },
+  {
+   "start": 1333.77,
+   "end": 1340.97,
+   "speaker": null,
+   "text": "can go to ragas metrics and there you will find that in enough you know workflows enough"
+  },
+  {
+   "start": 1340.97,
+   "end": 1345.21,
+   "speaker": null,
+   "text": "parts in the documentation that can help you navigate according to use cases according to"
+  },
+  {
+   "start": 1345.21,
+   "end": 1351.13,
+   "speaker": null,
+   "text": "requirements that can land you up in the right metrics that you should use and the documentation"
+  },
+  {
+   "start": 1351.13,
+   "end": 1356.17,
+   "speaker": null,
+   "text": "should will also provide an intuitive understanding of how this metrics is calculated"
+  },
+  {
+   "start": 1356.17,
+   "end": 1361.53,
+   "speaker": null,
+   "text": "underneath so these are the two value props that we provide there uh it's not that a developer can"
+  },
+  {
+   "start": 1361.53,
+   "end": 1367.37,
+   "speaker": null,
+   "text": "easily you know a developer or a data scientist could easily make up these metrics as their own"
+  },
+  {
+   "start": 1367.37,
+   "end": 1372.65,
+   "speaker": null,
+   "text": "but sure if it is mostly if you are a software developer application there it could be very hard"
+  },
+  {
+   "start": 1372.65,
+   "end": 1377.85,
+   "speaker": null,
+   "text": "for you to figure out you know i have to think around all this stuff so we are effectively"
+  },
+  {
+   "start": 1377.85,
+   "end": 1384.81,
+   "speaker": null,
+   "text": "taking that load of you and providing you the you know the ways to easily navigate and understand"
+  },
+  {
+   "start": 1384.81,
+   "end": 1387.85,
+   "speaker": null,
+   "text": "the right metrics is to evaluate your application,"
+  },
+  {
+   "start": 1387.85,
+   "end": 1389.45,
+   "speaker": null,
+   "text": "tell it to your application."
+  },
+  {
+   "start": 1389.45,
+   "end": 1391.69,
+   "speaker": null,
+   "text": "Now we are also expanding,"
+  },
+  {
+   "start": 1391.69,
+   "end": 1393.85,
+   "speaker": null,
+   "text": "we are also expanding the restore metrics"
+  },
+  {
+   "start": 1393.85,
+   "end": 1395.85,
+   "speaker": null,
+   "text": "as to do use case and identity workflows,"
+  },
+  {
+   "start": 1395.85,
+   "end": 1398.21,
+   "speaker": null,
+   "text": "and we are also going to reformulate"
+  },
+  {
+   "start": 1398.21,
+   "end": 1400.41,
+   "speaker": null,
+   "text": "the whole load on that particular so that people"
+  },
+  {
+   "start": 1400.41,
+   "end": 1402.73,
+   "speaker": null,
+   "text": "can easily find the metrics."
+  },
+  {
+   "start": 1402.73,
+   "end": 1406.09,
+   "speaker": null,
+   "text": "What are the metrics that can be LLM-based or non-LLM-based."
+  },
+  {
+   "start": 1406.09,
+   "end": 1409.45,
+   "speaker": null,
+   "text": "These are all, whenever a developer comes to"
+  },
+  {
+   "start": 1409.45,
+   "end": 1411.93,
+   "speaker": null,
+   "text": "Ravascript, obviously ask a lot of questions,"
+  },
+  {
+   "start": 1411.93,
+   "end": 1413.77,
+   "speaker": null,
+   "text": "or even think about metrics,"
+  },
+  {
+   "start": 1413.77,
+   "end": 1419.37,
+   "speaker": null,
+   "text": "he will ask a lot of questions like for example okay what is my use case what are the parts in my"
+  },
+  {
+   "start": 1419.37,
+   "end": 1426.53,
+   "speaker": null,
+   "text": "application that i want to evaluate and then what should i go for a lambs matrix which has high"
+  },
+  {
+   "start": 1426.53,
+   "end": 1431.77,
+   "speaker": null,
+   "text": "correlation with human judgment but also has its own lack of its own issues like you know"
+  },
+  {
+   "start": 1431.77,
+   "end": 1436.57,
+   "speaker": null,
+   "text": "non-determinism and everything or non-alarm based metrics which are traditional it has less"
+  },
+  {
+   "start": 1436.57,
+   "end": 1442.45,
+   "speaker": null,
+   "text": "correlation with human agreement or human judgment but it is you know uh more reproducible so all"
+  },
+  {
+   "start": 1442.45,
+   "end": 1446.67,
+   "speaker": null,
+   "text": "these questions, all these doubts both pop up in mind when another person thinks about"
+  },
+  {
+   "start": 1446.67,
+   "end": 1447.67,
+   "speaker": null,
+   "text": "metrics."
+  },
+  {
+   "start": 1447.67,
+   "end": 1452.51,
+   "speaker": null,
+   "text": "We are trying to abstract all that into RAGAS metrics and provide the developer a way to"
+  },
+  {
+   "start": 1452.51,
+   "end": 1454.51,
+   "speaker": null,
+   "text": "think about metrics."
+  },
+  {
+   "start": 1454.51,
+   "end": 1462.17,
+   "speaker": null,
+   "text": "And with metrics, when they adopt a metric from RAGAS, they also have a related list of"
+  },
+  {
+   "start": 1462.17,
+   "end": 1467.29,
+   "speaker": null,
+   "text": "items or features that they can use because they adopted the metrics from RAGAS."
+  },
+  {
+   "start": 1467.29,
+   "end": 1472.15,
+   "speaker": null,
+   "text": "For example, let's say you designed a metrics for language, English, now let's say you are"
+  },
+  {
+   "start": 1472.15,
+   "end": 1480.39,
+   "speaker": null,
+   "text": "evaluating for Portuguese or in Spanish, you'll have to convert it to the other language or"
+  },
+  {
+   "start": 1480.39,
+   "end": 1486.03,
+   "speaker": null,
+   "text": "whatever. Whenever you're evaluating different language, you'll have to do that. Now, if you're"
+  },
+  {
+   "start": 1486.03,
+   "end": 1490.73,
+   "speaker": null,
+   "text": "using a method from Ragaz, Ragaz could take care of that. Then there are also issues, like if you"
+  },
+  {
+   "start": 1490.73,
+   "end": 1496.23,
+   "speaker": null,
+   "text": "are building an LL-based metric, which is the trend here, and most of the Ragaz metrics are LL-based"
+  },
+  {
+   "start": 1496.23,
+   "end": 1501.97,
+   "speaker": null,
+   "text": "metrics because that has high correlation with human judgment. Then, okay, let's say the LLM,"
+  },
+  {
+   "start": 1502.07,
+   "end": 1509.69,
+   "speaker": null,
+   "text": "you know, you are evaluating with LLM-based metrics and you are finding that the LLM-based"
+  },
+  {
+   "start": 1509.69,
+   "end": 1515.49,
+   "speaker": null,
+   "text": "metrics is actually performing, it's actually not performing well enough in your case. You should"
+  },
+  {
+   "start": 1515.49,
+   "end": 1520.07,
+   "speaker": null,
+   "text": "have a way to allay in these LLM, you know, people will have different expectations for"
+  },
+  {
+   "start": 1520.07,
+   "end": 1525.37,
+   "speaker": null,
+   "text": "different metrics. For example, let's say you are trying to do something like faithfulness"
+  },
+  {
+   "start": 1525.37,
+   "end": 1531.41,
+   "speaker": null,
+   "text": "and facial lens is basically the amount of hallucination or that is happening in the"
+  },
+  {
+   "start": 1531.41,
+   "end": 1537.67,
+   "speaker": null,
+   "text": "internet answer given a contact and if you look at it different developers from different domain"
+  },
+  {
+   "start": 1537.67,
+   "end": 1542.83,
+   "speaker": null,
+   "text": "has different strictness towards hallucination i could have a statement like i have a blue car"
+  },
+  {
+   "start": 1542.83,
+   "end": 1549.07,
+   "speaker": null,
+   "text": "and versus i have a car and i could for me maybe in my domain i could say that these are two"
+  },
+  {
+   "start": 1549.07,
+   "end": 1554.41,
+   "speaker": null,
+   "text": "equal segments but for someone who is working in fintech or something it might not be close"
+  },
+  {
+   "start": 1554.41,
+   "end": 1560.95,
+   "speaker": null,
+   "text": "So there is also a domain kind of bias when it comes to matrixes or in rejectments, because"
+  },
+  {
+   "start": 1560.95,
+   "end": 1564.75,
+   "speaker": null,
+   "text": "developers from the different domain expects different level of strictness and everything."
+  },
+  {
+   "start": 1564.93,
+   "end": 1570.87,
+   "speaker": null,
+   "text": "So bringing out this alignment with these matrixes, depending upon your domain, is also"
+  },
+  {
+   "start": 1570.87,
+   "end": 1574.87,
+   "speaker": null,
+   "text": "one extra thing that we are trying to tackle here, which is called, basically we call it"
+  },
+  {
+   "start": 1574.87,
+   "end": 1582.27,
+   "speaker": null,
+   "text": "as a metric alignment that is trying to align larger language model judges to your specific"
+  },
+  {
+   "start": 1582.27,
+   "end": 1586.91,
+   "speaker": null,
+   "text": "engagements using the feedbacks that you can give to elements. It is also an upcoming feature"
+  },
+  {
+   "start": 1586.91,
+   "end": 1592.09,
+   "speaker": null,
+   "text": "regardless. I want to just dig into a couple of those things. So one is like you talk about"
+  },
+  {
+   "start": 1592.09,
+   "end": 1598.03,
+   "speaker": null,
+   "text": "alignment, but also there's like the idea of it's very important in this case for me to be"
+  },
+  {
+   "start": 1598.03,
+   "end": 1604.43,
+   "speaker": null,
+   "text": "thinking about data and examples from my domain in terms of how I'm evaluating these. So I'm just"
+  },
+  {
+   "start": 1604.43,
+   "end": 1609.91,
+   "speaker": null,
+   "text": "looking through, you know, just to make things for concrete for people, looking at your example"
+  },
+  {
+   "start": 1609.91,
+   "end": 1616.95,
+   "speaker": null,
+   "text": "around answer relevance and there's data samples in there that have a question an answer and then"
+  },
+  {
+   "start": 1616.95,
+   "end": 1624.55,
+   "speaker": null,
+   "text": "a set of contexts and then you can evaluate with ragas using the metric answer relevancy so"
+  },
+  {
+   "start": 1624.55,
+   "end": 1631.49,
+   "speaker": null,
+   "text": "obviously there's a data component there and in that component there's you know answers that are"
+  },
+  {
+   "start": 1631.49,
+   "end": 1637.71,
+   "speaker": null,
+   "text": "there and contexts that are there so one question would be like how much and what type of data"
+  },
+  {
+   "start": 1637.71,
+   "end": 1646.79,
+   "speaker": null,
+   "text": "Will people need to configure such that they can appropriately evaluate their LLM applications?"
+  },
+  {
+   "start": 1647.59,
+   "end": 1653.77,
+   "speaker": null,
+   "text": "And are there metrics that require sort of data upfront or metrics that maybe are reference-free"
+  },
+  {
+   "start": 1653.77,
+   "end": 1655.77,
+   "speaker": null,
+   "text": "that wouldn't require data upfront?"
+  },
+  {
+   "start": 1655.95,
+   "end": 1659.67,
+   "speaker": null,
+   "text": "What's the perspective there in terms of kind of, I guess, the cold start?"
+  },
+  {
+   "start": 1659.81,
+   "end": 1664.41,
+   "speaker": null,
+   "text": "Like if people are starting an LLM application from scratch, they haven't run it in production,"
+  },
+  {
+   "start": 1665.01,
+   "end": 1670.77,
+   "speaker": null,
+   "text": "What's the data burden and the path towards both getting this data in place and getting the alignment in place?"
+  },
+  {
+   "start": 1670.77,
+   "end": 1681.49,
+   "speaker": null,
+   "text": "So regarding the data itself, the number of samples people generally use to evaluate is around 100 to 500 when it comes to off-date evaluation."
+  },
+  {
+   "start": 1681.71,
+   "end": 1685.35,
+   "speaker": null,
+   "text": "So it really depends on how you formulated your test data itself."
+  },
+  {
+   "start": 1685.41,
+   "end": 1692.97,
+   "speaker": null,
+   "text": "So, for example, you could have the same results or same kind of ranking when you have 100 samples at a point."
+  },
+  {
+   "start": 1692.97,
+   "end": 1699.05,
+   "speaker": null,
+   "text": "or in many use cases even 100 may not be enough to you know include all the kind of use cases or"
+  },
+  {
+   "start": 1699.05,
+   "end": 1703.45,
+   "speaker": null,
+   "text": "all the kind of distributions that you see in production so it really depends on the variety"
+  },
+  {
+   "start": 1703.45,
+   "end": 1708.49,
+   "speaker": null,
+   "text": "of items that you see in production you know that you expect in production then let's say you have"
+  },
+  {
+   "start": 1708.49,
+   "end": 1715.37,
+   "speaker": null,
+   "text": "a very niche you know use case and uh variety is very you know uh very skewed your test data can"
+  },
+  {
+   "start": 1715.37,
+   "end": 1721.69,
+   "speaker": null,
+   "text": "be very small yet still serve the purpose but if your use case is very broad and you have you see"
+  },
+  {
+   "start": 1721.69,
+   "end": 1726.01,
+   "speaker": null,
+   "text": "a wide variety of users coming into your application or a wide variety of records,"
+  },
+  {
+   "start": 1726.01,
+   "end": 1732.73,
+   "speaker": null,
+   "text": "your test data has to be broad enough to include all these different distributions in the data"
+  },
+  {
+   "start": 1732.73,
+   "end": 1738.73,
+   "speaker": null,
+   "text": "set itself. So that's about the number. And it's not really about the concrete number,"
+  },
+  {
+   "start": 1738.73,
+   "end": 1744.01,
+   "speaker": null,
+   "text": "but again, basically making sure that you understand what are the different distributions"
+  },
+  {
+   "start": 1744.01,
+   "end": 1749.93,
+   "speaker": null,
+   "text": "of queries coming into your system, and also making sure these distribution of queries"
+  },
+  {
+   "start": 1749.93,
+   "end": 1754.65,
+   "speaker": null,
+   "text": "are also represented in the test data set so that you know when you change a probe or when you change"
+  },
+  {
+   "start": 1754.65,
+   "end": 1759.77,
+   "speaker": null,
+   "text": "a probe which type of queries are being affected you know it could be that when you change a particular"
+  },
+  {
+   "start": 1759.77,
+   "end": 1764.57,
+   "speaker": null,
+   "text": "retriever or particular tool or something when you start out a particular tool or something"
+  },
+  {
+   "start": 1764.57,
+   "end": 1770.09,
+   "speaker": null,
+   "text": "it could be that a specific set of queries are being affected so overall pipeline almost never"
+  },
+  {
+   "start": 1770.09,
+   "end": 1776.41,
+   "speaker": null,
+   "text": "gets affected even if you want to do a huge uh change where for the small changes it's mostly"
+  },
+  {
+   "start": 1776.41,
+   "end": 1781.13,
+   "speaker": null,
+   "text": "a subset of queries a subset of distribution that gets affected and it is very important that you"
+  },
+  {
+   "start": 1781.13,
+   "end": 1787.93,
+   "speaker": null,
+   "text": "identify these items uh so that's about the you know uh how to form later this data set itself"
+  },
+  {
+   "start": 1787.93,
+   "end": 1794.17,
+   "speaker": null,
+   "text": "for evaluating any applications and regarding the second question of uh metrics and reference free"
+  },
+  {
+   "start": 1794.17,
+   "end": 1799.29,
+   "speaker": null,
+   "text": "and uh the reference metrics we usually provide both reference free and reference with reference"
+  },
+  {
+   "start": 1799.29,
+   "end": 1805.21,
+   "speaker": null,
+   "text": "metrics but there is a big shortcoming to reference free metrics itself because reference"
+  },
+  {
+   "start": 1805.21,
+   "end": 1810.45,
+   "speaker": null,
+   "text": "tree matrices are basically, you know, we could estimate things there, but there is an error to"
+  },
+  {
+   "start": 1810.45,
+   "end": 1815.21,
+   "speaker": null,
+   "text": "estimation with reference tree matrices. For example, answer relevancy, you know, you could"
+  },
+  {
+   "start": 1815.21,
+   "end": 1820.91,
+   "speaker": null,
+   "text": "estimate with some way that if the given answer was correct or something, but if you don't really"
+  },
+  {
+   "start": 1820.91,
+   "end": 1827.55,
+   "speaker": null,
+   "text": "have the exact thing, some way not enough, it's really impossible to say that, okay, the LLM"
+  },
+  {
+   "start": 1827.55,
+   "end": 1833.09,
+   "speaker": null,
+   "text": "application arrived at the right thing at the end of the day. So there what we provide, even with"
+  },
+  {
+   "start": 1833.09,
+   "end": 1837.77,
+   "speaker": null,
+   "text": "production data, it's very hard to acquire a test data set because, again, with production"
+  },
+  {
+   "start": 1837.77,
+   "end": 1839.25,
+   "speaker": null,
+   "text": "data, data is very, very messy."
+  },
+  {
+   "start": 1839.25,
+   "end": 1846.81,
+   "speaker": null,
+   "text": "It's a common thing that people, if you ask any researcher or a guy who has put MLs into"
+  },
+  {
+   "start": 1846.81,
+   "end": 1851.87,
+   "speaker": null,
+   "text": "production, MLs into production, and the method of acquiring a test data set, obviously they"
+  },
+  {
+   "start": 1851.87,
+   "end": 1856.35,
+   "speaker": null,
+   "text": "are going to look at production data, but the way in which test data set are being acquired"
+  },
+  {
+   "start": 1856.35,
+   "end": 1861.43,
+   "speaker": null,
+   "text": "is there is a long way to go from production data to formulating it as a test data because"
+  },
+  {
+   "start": 1861.43,
+   "end": 1865.63,
+   "speaker": null,
+   "text": "Because production data is incredibly messy because it's an uncontrolled environment."
+  },
+  {
+   "start": 1865.63,
+   "end": 1868.37,
+   "speaker": null,
+   "text": "It's not a human annotated controlled environment."
+  },
+  {
+   "start": 1868.37,
+   "end": 1874.71,
+   "speaker": null,
+   "text": "People can come and say anything there and they have zero consequences."
+  },
+  {
+   "start": 1874.71,
+   "end": 1879.31,
+   "speaker": null,
+   "text": "So the thing is that production data becomes incredibly messy depending upon the application."
+  },
+  {
+   "start": 1879.31,
+   "end": 1882.89,
+   "speaker": null,
+   "text": "If you have, let's say, if your application is serving an internal set of users like an"
+  },
+  {
+   "start": 1882.89,
+   "end": 1887.21,
+   "speaker": null,
+   "text": "internal company, employees or something, still you have an amount of control there."
+  },
+  {
+   "start": 1887.21,
+   "end": 1891.69,
+   "speaker": null,
+   "text": "your application is strictly b2c and you are opening up the whole application to you know"
+  },
+  {
+   "start": 1891.69,
+   "end": 1897.53,
+   "speaker": null,
+   "text": "anyone and anyone using your application there can be users who are basically pros who just like"
+  },
+  {
+   "start": 1897.53,
+   "end": 1902.49,
+   "speaker": null,
+   "text": "to use your system and you know leave out you know code feedback and so so production data"
+  },
+  {
+   "start": 1902.49,
+   "end": 1908.25,
+   "speaker": null,
+   "text": "being incredibly messy it's some there is a long way from going from production data to you know"
+  },
+  {
+   "start": 1908.97,
+   "end": 1914.89,
+   "speaker": null,
+   "text": "to a good test data set so there again what we are trying to do is providing a way to"
+  },
+  {
+   "start": 1914.89,
+   "end": 1920.25,
+   "speaker": null,
+   "text": "synthetically create these test data sets. Now, these synthetic creation of test data sets will"
+  },
+  {
+   "start": 1920.25,
+   "end": 1925.45,
+   "speaker": null,
+   "text": "be grounded on things like production data. Then there are your internal documents that should be"
+  },
+  {
+   "start": 1926.25,
+   "end": 1930.73,
+   "speaker": null,
+   "text": "taken into account when creating a synthetic test data set. Because again, you are trying to create"
+  },
+  {
+   "start": 1930.73,
+   "end": 1936.33,
+   "speaker": null,
+   "text": "a test data set that's very tailored to use case and not a generic one. So there are two points"
+  },
+  {
+   "start": 1936.33,
+   "end": 1941.37,
+   "speaker": null,
+   "text": "where we ground it, basically the set of internal documents or whatever you have that you ground"
+  },
+  {
+   "start": 1941.37,
+   "end": 1946.25,
+   "speaker": null,
+   "text": "your application and also the production data where the user engages with your application"
+  },
+  {
+   "start": 1946.25,
+   "end": 1952.65,
+   "speaker": null,
+   "text": "and when we when this is again uh one of the upcoming features uh the tested generation is"
+  },
+  {
+   "start": 1952.65,
+   "end": 1959.21,
+   "speaker": null,
+   "text": "already there but we are also trying to extend it to the way that we could ground these into"
+  },
+  {
+   "start": 1959.21,
+   "end": 1964.81,
+   "speaker": null,
+   "text": "the from production data basically we call it seeding from production data basically if a user"
+  },
+  {
+   "start": 1964.81,
+   "end": 1970.33,
+   "speaker": null,
+   "text": "has been already using our last tested generation but he wants to take motivations from production"
+  },
+  {
+   "start": 1970.33,
+   "end": 1976.97,
+   "speaker": null,
+   "text": "to imitate more more behavior in the test data set that is also happening in production now"
+  },
+  {
+   "start": 1976.97,
+   "end": 1983.45,
+   "speaker": null,
+   "text": "there is like a lot of things that has to be done to make sure that to first understand what"
+  },
+  {
+   "start": 1983.45,
+   "end": 1987.37,
+   "speaker": null,
+   "text": "is happening in production you know there can be different distributions again as i said"
+  },
+  {
+   "start": 1987.37,
+   "end": 1990.97,
+   "speaker": null,
+   "text": "different set of users we have to understand different set of queries that's coming in"
+  },
+  {
+   "start": 1990.97,
+   "end": 1995.69,
+   "speaker": null,
+   "text": "different set of interactions that's happening and everything and once then we understand that"
+  },
+  {
+   "start": 1995.69,
+   "end": 2002.33,
+   "speaker": null,
+   "text": "we could also have a way to synthesize these type of data points using L11. Now the developers"
+  },
+  {
+   "start": 2002.33,
+   "end": 2008.81,
+   "speaker": null,
+   "text": "will not be to annotate these data points but to verify these data points. Once this data or test"
+  },
+  {
+   "start": 2008.81,
+   "end": 2018.41,
+   "speaker": null,
+   "text": "data is synthesized by Ravas, you could export it to a simple UI tool and then you could simply"
+  },
+  {
+   "start": 2018.41,
+   "end": 2024.01,
+   "speaker": null,
+   "text": "or even Excel sheet, most of the users could export this data to an Excel sheet and basically"
+  },
+  {
+   "start": 2024.01,
+   "end": 2029.37,
+   "speaker": null,
+   "text": "they go through it and then once they go through it they can easily you know cut out the bad data"
+  },
+  {
+   "start": 2029.37,
+   "end": 2034.17,
+   "speaker": null,
+   "text": "points that they think is ll messed up or something because again we don't really can't really guarantee"
+  },
+  {
+   "start": 2034.17,
+   "end": 2038.65,
+   "speaker": null,
+   "text": "100 percent efficiency while you know synthesizing these data points so what we are trying to do is"
+  },
+  {
+   "start": 2038.65,
+   "end": 2043.45,
+   "speaker": null,
+   "text": "improve the efficiency let's say if you generate 100 data points our goal is to make sure that all"
+  },
+  {
+   "start": 2043.45,
+   "end": 2049.21,
+   "speaker": null,
+   "text": "the 100 data points are equally valid and good but it might not happen like that in every use case"
+  },
+  {
+   "start": 2049.21,
+   "end": 2054.65,
+   "speaker": null,
+   "text": "So the developer can take 10 minutes of his time and go through this data set manually."
+  },
+  {
+   "start": 2054.65,
+   "end": 2060.09,
+   "speaker": null,
+   "text": "It is a fairly quicker process than annotating or creating these data sets"
+  },
+  {
+   "start": 2060.65,
+   "end": 2064.01,
+   "speaker": null,
+   "text": "because creating these data sets would easily take a day or two"
+  },
+  {
+   "start": 2064.01,
+   "end": 2068.25,
+   "speaker": null,
+   "text": "or even a lot of money when you give it to other human annotators."
+  },
+  {
+   "start": 2068.25,
+   "end": 2071.85,
+   "speaker": null,
+   "text": "So the developer basically can go through this data points that's been synthesized"
+  },
+  {
+   "start": 2071.85,
+   "end": 2076.17,
+   "speaker": null,
+   "text": "and then cut out the points that he thinks that is not valuable."
+  },
+  {
+   "start": 2076.17,
+   "end": 2081.45,
+   "speaker": null,
+   "text": "so again that is again one one this these are actually the real ways in which we save a lot of"
+  },
+  {
+   "start": 2081.45,
+   "end": 2086.57,
+   "speaker": null,
+   "text": "developer time in evaluation because again formerly Pinterest data set is very very it's a very you"
+  },
+  {
+   "start": 2086.57,
+   "end": 2092.33,
+   "speaker": null,
+   "text": "know uh cucumber stone it's a very bank consuming boring process that nobody wants to do and it's"
+  },
+  {
+   "start": 2092.33,
+   "end": 2098.09,
+   "speaker": null,
+   "text": "mostly falls upon one developer and the thing to do it and it's a messy process so these are the"
+  },
+  {
+   "start": 2098.09,
+   "end": 2103.13,
+   "speaker": null,
+   "text": "type of innovations what we are trying to bring in the evaluation space itself to save a lot of time"
+  },
+  {
+   "start": 2103.13,
+   "end": 2107.77,
+   "speaker": null,
+   "text": "of the developer and this ideology or this philosophy is why why we are being getting this"
+  },
+  {
+   "start": 2107.77,
+   "end": 2113.13,
+   "speaker": null,
+   "text": "organic growth because we uh it is really kind of hard to come up with these kind of solutions"
+  },
+  {
+   "start": 2113.13,
+   "end": 2118.41,
+   "speaker": null,
+   "text": "but when we come up with these kind of solutions there are you know a lot of developers who are you"
+  },
+  {
+   "start": 2118.41,
+   "end": 2125.13,
+   "speaker": null,
+   "text": "know who wants who who badly wants us and they are you know they are the uh people who uh motivate"
+  },
+  {
+   "start": 2125.13,
+   "end": 2130.41,
+   "speaker": null,
+   "text": "us to uh continually bring these kind of innovations to the animation space yeah that's"
+  },
+  {
+   "start": 2130.41,
+   "end": 2138.13,
+   "speaker": null,
+   "text": "That's great. I love the innovations around synthetic data use in evaluation and utilizing"
+  },
+  {
+   "start": 2138.13,
+   "end": 2146.07,
+   "speaker": null,
+   "text": "kind of the LLMs and these models to help in the evaluation process, but in a way that's"
+  },
+  {
+   "start": 2146.07,
+   "end": 2152.99,
+   "speaker": null,
+   "text": "validated and still fitting with improvement over time. So yeah, as we kind of close out here,"
+  },
+  {
+   "start": 2152.99,
+   "end": 2158.91,
+   "speaker": null,
+   "text": "this has been a fascinating discussion, but maybe just to close out here, what are some of"
+  },
+  {
+   "start": 2158.91,
+   "end": 2166.01,
+   "speaker": null,
+   "text": "the things that you're excited about moving into the next six months or so to either explore,"
+  },
+  {
+   "start": 2166.13,
+   "end": 2171.97,
+   "speaker": null,
+   "text": "or maybe it's things that you see happening in the AI ecosystem more broadly. What really excites"
+  },
+  {
+   "start": 2171.97,
+   "end": 2178.43,
+   "speaker": null,
+   "text": "you about the direction that people are going with their LLM applications? So with LLM applications,"
+  },
+  {
+   "start": 2179.33,
+   "end": 2187.79,
+   "speaker": null,
+   "text": "with early 2023 or mid-2023, RAG was a big thing. And if you remember the time when RAG became"
+  },
+  {
+   "start": 2187.79,
+   "end": 2192.91,
+   "speaker": null,
+   "text": "opener there was again a lot of limitations if there were only 4k contacts or you know l numbers"
+  },
+  {
+   "start": 2192.91,
+   "end": 2198.43,
+   "speaker": null,
+   "text": "and everything and everything i think with agent decode tool use cases we are at the same level"
+  },
+  {
+   "start": 2198.43,
+   "end": 2205.87,
+   "speaker": null,
+   "text": "as of now you know we have been trying to bring more and more you know tool use cases tool use"
+  },
+  {
+   "start": 2205.87,
+   "end": 2211.87,
+   "speaker": null,
+   "text": "cases are actually incredibly useful when it comes to building a whole llm application experience"
+  },
+  {
+   "start": 2211.87,
+   "end": 2217.31,
+   "speaker": null,
+   "text": "because combined with internal knowledge internal knowledge is what you can infuse with rack and"
+  },
+  {
+   "start": 2217.31,
+   "end": 2223.39,
+   "speaker": null,
+   "text": "then taking actions can you is something that infuse with in a tool use cases tool bindings"
+  },
+  {
+   "start": 2223.39,
+   "end": 2230.03,
+   "speaker": null,
+   "text": "so if in a tool binding i'm very excited to see you know the next class of models uh performing"
+  },
+  {
+   "start": 2230.03,
+   "end": 2236.91,
+   "speaker": null,
+   "text": "better on tool use cases again now uh even the these recent uh models uh have been bringing"
+  },
+  {
+   "start": 2236.91,
+   "end": 2243.39,
+   "speaker": null,
+   "text": "abstractions or you know um being uh using tool binding to facilitate this but still it's a little"
+  },
+  {
+   "start": 2243.39,
+   "end": 2248.67,
+   "speaker": null,
+   "text": "shaky as of now but the next class of models i didn't expect it to be better and then the whole"
+  },
+  {
+   "start": 2248.67,
+   "end": 2255.31,
+   "speaker": null,
+   "text": "thing uh drag plus two use case we don't see no more enterprises adopting you know adopting and"
+  },
+  {
+   "start": 2255.31,
+   "end": 2261.87,
+   "speaker": null,
+   "text": "using another applications at you know at different capacities and it's saving a lot of you know"
+  },
+  {
+   "start": 2261.87,
+   "end": 2268.51,
+   "speaker": null,
+   "text": "time and resources for both you know people who are at the back of these application also people"
+  },
+  {
+   "start": 2268.51,
+   "end": 2272.59,
+   "speaker": null,
+   "text": "who are interacting with these applications so that's something i'm really excited uh when it"
+  },
+  {
+   "start": 2272.59,
+   "end": 2274.59,
+   "speaker": null,
+   "text": "it comes to one of the very next six months"
+  },
+  {
+   "start": 2274.59,
+   "end": 2276.65,
+   "speaker": null,
+   "text": "of scheduling applications themselves."
+  },
+  {
+   "start": 2276.65,
+   "end": 2279.35,
+   "speaker": null,
+   "text": "And also, I think when it comes to the frameworks"
+  },
+  {
+   "start": 2279.35,
+   "end": 2282.47,
+   "speaker": null,
+   "text": "or libraries that are being built around the applications,"
+  },
+  {
+   "start": 2282.47,
+   "end": 2285.27,
+   "speaker": null,
+   "text": "I'm seeing more and more better abstractions these days"
+  },
+  {
+   "start": 2285.27,
+   "end": 2289.19,
+   "speaker": null,
+   "text": "when it comes to these frameworks and libraries,"
+  },
+  {
+   "start": 2289.19,
+   "end": 2291.87,
+   "speaker": null,
+   "text": "because people now have almost one and a half year"
+  },
+  {
+   "start": 2291.87,
+   "end": 2294.77,
+   "speaker": null,
+   "text": "of building with another application experience."
+  },
+  {
+   "start": 2294.77,
+   "end": 2297.97,
+   "speaker": null,
+   "text": "Now that experience is yielding more and more understanding"
+  },
+  {
+   "start": 2297.97,
+   "end": 2300.53,
+   "speaker": null,
+   "text": "of what kind of, what is the best abstraction"
+  },
+  {
+   "start": 2300.53,
+   "end": 2303.57,
+   "speaker": null,
+   "text": "to be used to build these applications and everything."
+  },
+  {
+   "start": 2303.57,
+   "end": 2306.43,
+   "speaker": null,
+   "text": "And then there is an overall agreement"
+  },
+  {
+   "start": 2306.43,
+   "end": 2310.05,
+   "speaker": null,
+   "text": "that is coming up with what is the,"
+  },
+  {
+   "start": 2310.05,
+   "end": 2311.59,
+   "speaker": null,
+   "text": "how to format our codes,"
+  },
+  {
+   "start": 2311.59,
+   "end": 2313.79,
+   "speaker": null,
+   "text": "how to build these combo systems itself."
+  },
+  {
+   "start": 2313.79,
+   "end": 2317.17,
+   "speaker": null,
+   "text": "Because earlier, the first, early 2023"
+  },
+  {
+   "start": 2317.17,
+   "end": 2319.03,
+   "speaker": null,
+   "text": "and everything were really, really confused"
+  },
+  {
+   "start": 2319.03,
+   "end": 2320.43,
+   "speaker": null,
+   "text": "on how to build these applications,"
+  },
+  {
+   "start": 2320.43,
+   "end": 2321.89,
+   "speaker": null,
+   "text": "how to use it and everything."
+  },
+  {
+   "start": 2321.89,
+   "end": 2325.41,
+   "speaker": null,
+   "text": "Now that clarity, I can see that more clarity"
+  },
+  {
+   "start": 2325.41,
+   "end": 2326.91,
+   "speaker": null,
+   "text": "is happening at that end too."
+  },
+  {
+   "start": 2326.91,
+   "end": 2328.77,
+   "speaker": null,
+   "text": "So at the model building stage,"
+  },
+  {
+   "start": 2328.77,
+   "end": 2331.63,
+   "speaker": null,
+   "text": "Again, the bottom building spectrum,"
+  },
+  {
+   "start": 2331.63,
+   "end": 2334.89,
+   "speaker": null,
+   "text": "we are again having more clarity on things like,"
+  },
+  {
+   "start": 2334.89,
+   "end": 2336.75,
+   "speaker": null,
+   "text": "the beginning of the models,"
+  },
+  {
+   "start": 2336.75,
+   "end": 2338.49,
+   "speaker": null,
+   "text": "the type of data needed,"
+  },
+  {
+   "start": 2338.49,
+   "end": 2341.45,
+   "speaker": null,
+   "text": "more and more papers and more and more losses happening"
+  },
+  {
+   "start": 2341.45,
+   "end": 2344.01,
+   "speaker": null,
+   "text": "at the data processing and pre-processing stage,"
+  },
+  {
+   "start": 2344.01,
+   "end": 2347.07,
+   "speaker": null,
+   "text": "what is the type of data needed to train"
+  },
+  {
+   "start": 2347.07,
+   "end": 2349.13,
+   "speaker": null,
+   "text": "the higher quality and best quality and elements itself."
+  },
+  {
+   "start": 2349.13,
+   "end": 2352.59,
+   "speaker": null,
+   "text": "Because we think that we have mostly settled"
+  },
+  {
+   "start": 2352.59,
+   "end": 2355.91,
+   "speaker": null,
+   "text": "on the architecture itself from that point of view."
+  },
+  {
+   "start": 2355.91,
+   "end": 2358.77,
+   "speaker": null,
+   "text": "Now, the main thing people are working on this data,"
+  },
+  {
+   "start": 2358.77,
+   "end": 2366.25,
+   "speaker": null,
+   "text": "Again, when it comes to data, people are, again, now, mostly, we will finish up the free data that's available on the internet very quickly."
+  },
+  {
+   "start": 2366.49,
+   "end": 2371.65,
+   "speaker": null,
+   "text": "And now, it's, again, synthetic data that has a really good chance of improving these models and stuff."
+  },
+  {
+   "start": 2371.65,
+   "end": 2382.51,
+   "speaker": null,
+   "text": "So, the idea of models output being used to feed models and improving the models itself on different use cases is, itself, a fascinating thing regarding the model building stage."
+  },
+  {
+   "start": 2382.93,
+   "end": 2388.65,
+   "speaker": null,
+   "text": "When it comes to evaluation, there needs to be more and more innovations happening in that evaluation space."
+  },
+  {
+   "start": 2388.77,
+   "end": 2392.93,
+   "speaker": null,
+   "text": "whether as an open research or as an open approach"
+  },
+  {
+   "start": 2392.93,
+   "end": 2396.17,
+   "speaker": null,
+   "text": "to bringing down the time involved in testing"
+  },
+  {
+   "start": 2396.17,
+   "end": 2398.39,
+   "speaker": null,
+   "text": "and assessing these applications."
+  },
+  {
+   "start": 2398.39,
+   "end": 2402.37,
+   "speaker": null,
+   "text": "Because that's one big pain point"
+  },
+  {
+   "start": 2402.37,
+   "end": 2407.37,
+   "speaker": null,
+   "text": "on why the enterprises or big companies could,"
+  },
+  {
+   "start": 2407.85,
+   "end": 2409.75,
+   "speaker": null,
+   "text": "a big barrier for these big companies"
+  },
+  {
+   "start": 2409.75,
+   "end": 2414.09,
+   "speaker": null,
+   "text": "to adopt LLM applications, LLMs or AAs in their system."
+  },
+  {
+   "start": 2414.09,
+   "end": 2417.53,
+   "speaker": null,
+   "text": "Because these people, they have high responsibilities."
+  },
+  {
+   "start": 2417.53,
+   "end": 2420.19,
+   "speaker": null,
+   "text": "So again, with high responsibility,"
+  },
+  {
+   "start": 2420.19,
+   "end": 2423.03,
+   "speaker": null,
+   "text": "you have to do these testing and evaluations."
+  },
+  {
+   "start": 2423.03,
+   "end": 2424.99,
+   "speaker": null,
+   "text": "And there is a very good way of doing it"
+  },
+  {
+   "start": 2424.99,
+   "end": 2426.61,
+   "speaker": null,
+   "text": "and agreed upon way of doing it,"
+  },
+  {
+   "start": 2427.65,
+   "end": 2429.01,
+   "speaker": null,
+   "text": "it becomes a pain point."
+  },
+  {
+   "start": 2429.01,
+   "end": 2431.15,
+   "speaker": null,
+   "text": "And that's something we are also trying to bring in."
+  },
+  {
+   "start": 2431.15,
+   "end": 2434.03,
+   "speaker": null,
+   "text": "We are trying to formulate all that research,"
+  },
+  {
+   "start": 2434.03,
+   "end": 2435.47,
+   "speaker": null,
+   "text": "all the innovations that are happening"
+  },
+  {
+   "start": 2435.47,
+   "end": 2437.93,
+   "speaker": null,
+   "text": "in the evaluation space to come together"
+  },
+  {
+   "start": 2437.93,
+   "end": 2439.39,
+   "speaker": null,
+   "text": "and build an open source standard"
+  },
+  {
+   "start": 2439.39,
+   "end": 2441.47,
+   "speaker": null,
+   "text": "for evaluating LLM applications itself."
+  },
+  {
+   "start": 2441.47,
+   "end": 2443.41,
+   "speaker": null,
+   "text": "So there is an agreement between everyone"
+  },
+  {
+   "start": 2443.41,
+   "end": 2446.25,
+   "speaker": null,
+   "text": "on how to evaluate LLM applications."
+  },
+  {
+   "start": 2446.25,
+   "end": 2449.21,
+   "speaker": null,
+   "text": "And that's the long-term mission of the company itself."
+  },
+  {
+   "start": 2449.65,
+   "end": 2449.99,
+   "speaker": null,
+   "text": "Awesome."
+  },
+  {
+   "start": 2449.99,
+   "end": 2453.57,
+   "speaker": null,
+   "text": "Yeah, well, thank you, Shahul, for taking time to join"
+  },
+  {
+   "start": 2453.57,
+   "end": 2456.41,
+   "speaker": null,
+   "text": "and, again, joining at a late hour where you're at."
+  },
+  {
+   "start": 2456.53,
+   "end": 2458.79,
+   "speaker": null,
+   "text": "I'm really excited about what you're doing with Ragas,"
+  },
+  {
+   "start": 2458.85,
+   "end": 2461.37,
+   "speaker": null,
+   "text": "and this is a really interesting space"
+  },
+  {
+   "start": 2461.37,
+   "end": 2463.13,
+   "speaker": null,
+   "text": "that we'll be interested to follow."
+  },
+  {
+   "start": 2463.59,
+   "end": 2464.99,
+   "speaker": null,
+   "text": "So thanks for taking time"
+  },
+  {
+   "start": 2464.99,
+   "end": 2467.95,
+   "speaker": null,
+   "text": "and hope you can have a good rest of your week."
+  },
+  {
+   "start": 2468.15,
+   "end": 2469.47,
+   "speaker": null,
+   "text": "Sure. Thanks, Daniel."
+  },
+  {
+   "start": 2470.35,
+   "end": 2472.25,
+   "speaker": null,
+   "text": "This was fun chatting with you,"
+  },
+  {
+   "start": 2472.43,
+   "end": 2476.11,
+   "speaker": null,
+   "text": "and I hope your users learned something from this conversation."
+  },
+  {
+   "start": 2476.25,
+   "end": 2477.75,
+   "speaker": null,
+   "text": "Yeah, thanks. Bye-bye."
+  },
+  {
+   "start": 2513.51,
+   "end": 2514.73,
+   "speaker": null,
+   "text": "and to you for listening."
+  },
+  {
+   "start": 2515.15,
+   "end": 2516.85,
+   "speaker": null,
+   "text": "We appreciate you spending time with us."
+  },
+  {
+   "start": 2517.19,
+   "end": 2518.39,
+   "speaker": null,
+   "text": "That's all for now."
+  },
+  {
+   "start": 2518.67,
+   "end": 2520.29,
+   "speaker": null,
+   "text": "We'll talk to you again next time."
+  }
+ ]
+}

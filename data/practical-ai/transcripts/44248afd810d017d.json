@@ -1,0 +1,3288 @@
+{
+ "filename": "44248afd810d017d",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Data augmentation with LlamaIndex"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Large Language Models (LLMs) continue to amaze us with their capabilities. However, the utilization of LLMs in production AI applications requires the integration of private data. Join us as we have a captivating conversation with Jerry Liu from LlamaIndex, where he"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "provides valuable insights into the process of data ingestion, indexing, and query specifically tailored for LLM applications. Delving into the topic, we uncover different query patterns and venture beyond the realm of vector databases. Sponsors: Fastly – Our bandwidth partner. Fastly powers fast,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "secure, and scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Typesense – Lightning fast, globally distributed Search-as-a-Service that runs in memory. You literally can’t get any faster! Featuring: Jerry Liu – GitHub, X"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: LlamaIndex Docs LlamaHub LlamaIndex Blog Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.67,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.77,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.19,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 36.05,
+   "end": 48.85,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I'm a data scientist and"
+  },
+  {
+   "start": 48.85,
+   "end": 54.19,
+   "speaker": null,
+   "text": "founder of a company called PredictionGuard. And I'm joined as always by my co-host Chris Benson,"
+  },
+  {
+   "start": 54.49,
+   "end": 57.69,
+   "speaker": null,
+   "text": "who is a tech strategist at Lockheed Martin. How are you doing, Chris?"
+  },
+  {
+   "start": 57.91,
+   "end": 62.37,
+   "speaker": null,
+   "text": "Doing very well. Enjoying this fine springtime weather of LLMs."
+  },
+  {
+   "start": 62.83,
+   "end": 66.15,
+   "speaker": null,
+   "text": "He has the spring LLM bloom, I guess."
+  },
+  {
+   "start": 66.15,
+   "end": 67.17,
+   "speaker": null,
+   "text": "That's right. That's right."
+  },
+  {
+   "start": 67.67,
+   "end": 71.03,
+   "speaker": null,
+   "text": "Well, I don't even think we can use the word bloom because that's loaded now."
+  },
+  {
+   "start": 71.03,
+   "end": 73.31,
+   "speaker": null,
+   "text": "Yeah, I was going to say that has a whole different meaning."
+  },
+  {
+   "start": 73.55,
+   "end": 78.09,
+   "speaker": null,
+   "text": "There's no word that's not loaded with some sort of AI meaning at this point."
+  },
+  {
+   "start": 78.31,
+   "end": 80.63,
+   "speaker": null,
+   "text": "Yeah, we should just go straight to our guest."
+  },
+  {
+   "start": 80.89,
+   "end": 90.61,
+   "speaker": null,
+   "text": "Yeah, including llamas, which we're excited today to have with us Jerry Liu, who is co-founder and creator of Llama Index."
+  },
+  {
+   "start": 90.91,
+   "end": 91.45,
+   "speaker": null,
+   "text": "Welcome, Jerry."
+  },
+  {
+   "start": 91.97,
+   "end": 95.09,
+   "speaker": null,
+   "text": "Yeah, thanks, Daniel and Chris, for having me. Super excited to be here."
+  },
+  {
+   "start": 95.09,
+   "end": 108.11,
+   "speaker": null,
+   "text": "Yeah, I'm really excited because we've had a few conversations in the past and I've used Lama Index in some of my own work and also kind of tried some integration stuff with various data sources."
+  },
+  {
+   "start": 108.55,
+   "end": 112.97,
+   "speaker": null,
+   "text": "So I'm really excited to hear a little bit more of the story and kind of the vision behind the project."
+  },
+  {
+   "start": 113.15,
+   "end": 121.59,
+   "speaker": null,
+   "text": "If I'm just reading from the docs, Lama Index is about connecting LLMs or large language models with external data."
+  },
+  {
+   "start": 121.59,
+   "end": 133.71,
+   "speaker": null,
+   "text": "So maybe a first question, kind of a general question, not specific to Llama Index necessarily, is like, why would one want to connect large language models with external data?"
+  },
+  {
+   "start": 134.73,
+   "end": 135.63,
+   "speaker": null,
+   "text": "Yeah, it's a good question."
+  },
+  {
+   "start": 135.91,
+   "end": 142.33,
+   "speaker": null,
+   "text": "And so for those of you who are already in the space of LLM application development, this might sound obvious to you."
+  },
+  {
+   "start": 142.37,
+   "end": 148.89,
+   "speaker": null,
+   "text": "But for those of you who might be still somewhat unfamiliar, large language models have a lot of different sorts of capabilities."
+  },
+  {
+   "start": 148.89,
+   "end": 150.97,
+   "speaker": null,
+   "text": "that are really good at answering questions,"
+  },
+  {
+   "start": 151.23,
+   "end": 153.29,
+   "speaker": null,
+   "text": "doing tasks, being able to summarize stuff,"
+  },
+  {
+   "start": 153.35,
+   "end": 154.87,
+   "speaker": null,
+   "text": "basically anything you throw at it,"
+  },
+  {
+   "start": 154.91,
+   "end": 157.51,
+   "speaker": null,
+   "text": "like generate a short story, write a poem, it can do."
+  },
+  {
+   "start": 157.69,
+   "end": 159.15,
+   "speaker": null,
+   "text": "And the default mode of interacting"
+  },
+  {
+   "start": 159.15,
+   "end": 160.95,
+   "speaker": null,
+   "text": "with a language model like ChatGPT"
+  },
+  {
+   "start": 160.95,
+   "end": 163.35,
+   "speaker": null,
+   "text": "is that you would write stuff to it."
+  },
+  {
+   "start": 163.49,
+   "end": 164.81,
+   "speaker": null,
+   "text": "In the ChatLake interface,"
+  },
+  {
+   "start": 165.27,
+   "end": 166.51,
+   "speaker": null,
+   "text": "this query would hit the model"
+  },
+  {
+   "start": 166.51,
+   "end": 167.61,
+   "speaker": null,
+   "text": "and you'd get back some output."
+  },
+  {
+   "start": 168.11,
+   "end": 169.53,
+   "speaker": null,
+   "text": "I think one of the next questions"
+  },
+  {
+   "start": 169.53,
+   "end": 170.61,
+   "speaker": null,
+   "text": "that people will get into,"
+  },
+  {
+   "start": 170.75,
+   "end": 172.07,
+   "speaker": null,
+   "text": "especially as they're trying to explore"
+  },
+  {
+   "start": 172.07,
+   "end": 175.37,
+   "speaker": null,
+   "text": "building applications on top of large language models"
+  },
+  {
+   "start": 175.37,
+   "end": 178.47,
+   "speaker": null,
+   "text": "is how can this language model understand"
+  },
+  {
+   "start": 178.47,
+   "end": 183.45,
+   "speaker": null,
+   "text": "my own private data, right? Whether you're kind of like a single person or you're an entire"
+  },
+  {
+   "start": 183.45,
+   "end": 188.61,
+   "speaker": null,
+   "text": "organization. And these days, there's like a lot of different ways for actually trying to incorporate"
+  },
+  {
+   "start": 188.61,
+   "end": 193.33,
+   "speaker": null,
+   "text": "new knowledge into a language model. The models themselves are trained on just like a giant"
+  },
+  {
+   "start": 193.33,
+   "end": 197.77,
+   "speaker": null,
+   "text": "corpus of data. And so if you're like an ML researcher, your default mode is just how can I"
+  },
+  {
+   "start": 197.77,
+   "end": 202.17,
+   "speaker": null,
+   "text": "train this model on more data so that I can try to memorize this knowledge, right? And the algorithm"
+  },
+  {
+   "start": 202.17,
+   "end": 206.79,
+   "speaker": null,
+   "text": "there is basically through some sort of like gradient descent or the weights or RLHF or any"
+  },
+  {
+   "start": 206.79,
+   "end": 211.27,
+   "speaker": null,
+   "text": "sort of like fancy ML algorithm that actually includes the knowledge and the weights of the"
+  },
+  {
+   "start": 211.27,
+   "end": 215.57,
+   "speaker": null,
+   "text": "model itself. I think one interesting thing about large language models these days is that"
+  },
+  {
+   "start": 215.57,
+   "end": 221.23,
+   "speaker": null,
+   "text": "instead of like training the model, you can actually take the model as is and just like"
+  },
+  {
+   "start": 221.23,
+   "end": 226.29,
+   "speaker": null,
+   "text": "figure out how to have it reason over new information. And so for instance, like use"
+  },
+  {
+   "start": 226.29,
+   "end": 231.29,
+   "speaker": null,
+   "text": "that input prompt as like the cache space to feed in new information, tell to reason over that data"
+  },
+  {
+   "start": 231.29,
+   "end": 235.99,
+   "speaker": null,
+   "text": "and to answer questions over that data. And I think that's very interesting because you can take"
+  },
+  {
+   "start": 235.99,
+   "end": 240.99,
+   "speaker": null,
+   "text": "the model itself, which, you know, has been trained on a variety of data, but doesn't necessarily have"
+  },
+  {
+   "start": 240.99,
+   "end": 245.97,
+   "speaker": null,
+   "text": "inherent knowledge about, you know, you as a person or your organization data. But then you"
+  },
+  {
+   "start": 245.97,
+   "end": 251.21,
+   "speaker": null,
+   "text": "can tell it, hey, here's some new data that I have. Now, given this data, how can I answer the following"
+  },
+  {
+   "start": 251.21,
+   "end": 256.05,
+   "speaker": null,
+   "text": "questions? And this is part of the stack that a lot of people are discovering these days, where"
+  },
+  {
+   "start": 256.05,
+   "end": 261.93,
+   "speaker": null,
+   "text": "you can actually just use the language model itself as a pre-trained service, and then wrap that in"
+  },
+  {
+   "start": 261.93,
+   "end": 268.37,
+   "speaker": null,
+   "text": "this overall software system to incorporate your data with the language model cool yeah and your"
+  },
+  {
+   "start": 268.37,
+   "end": 274.51,
+   "speaker": null,
+   "text": "project is called llama index now when i before the past like few months or six months or whatever"
+  },
+  {
+   "start": 274.51,
+   "end": 279.61,
+   "speaker": null,
+   "text": "when i was thinking about like indices or an index one of the things that first came to my mind was"
+  },
+  {
+   "start": 279.61,
+   "end": 287.43,
+   "speaker": null,
+   "text": "like oh i have a database maybe and there's an index that i use to query over that database and"
+  },
+  {
+   "start": 287.43,
+   "end": 294.03,
+   "speaker": null,
+   "text": "some of that is a little bit like fuzzy magic to me in terms of how that actually works at the"
+  },
+  {
+   "start": 294.03,
+   "end": 301.33,
+   "speaker": null,
+   "text": "lower level in a database but like what is this idea of an index or indexing in the context of"
+  },
+  {
+   "start": 301.33,
+   "end": 307.41,
+   "speaker": null,
+   "text": "llama index or in the context of data augmentation for large language models it's kind of funny i"
+  },
+  {
+   "start": 307.41,
+   "end": 312.51,
+   "speaker": null,
+   "text": "think when we first started the name it was a bit more of like a casual naming convention you know"
+  },
+  {
+   "start": 312.51,
+   "end": 317.83,
+   "speaker": null,
+   "text": "used to be called GPT index. And I kind of made up the name because it sounded roughly relevant to"
+  },
+  {
+   "start": 317.83,
+   "end": 323.09,
+   "speaker": null,
+   "text": "what I was building at the time. But I think over time, especially as it's morphed into more of a"
+  },
+  {
+   "start": 323.09,
+   "end": 327.39,
+   "speaker": null,
+   "text": "project that people are actually using, this concept of an index has become a bit more concrete."
+  },
+  {
+   "start": 327.39,
+   "end": 332.83,
+   "speaker": null,
+   "text": "And so I can articulate that a bit better. The idea of llama index is, you know, just to step"
+  },
+  {
+   "start": 332.83,
+   "end": 337.49,
+   "speaker": null,
+   "text": "back and talk about the overall purpose of the project is to make it really easy and powerful"
+  },
+  {
+   "start": 337.49,
+   "end": 341.91,
+   "speaker": null,
+   "text": "and fast and cheap to connect your language models with your own private data. And we have"
+  },
+  {
+   "start": 341.91,
+   "end": 347.91,
+   "speaker": null,
+   "text": "a few constructs to do so within a llama index and so part of the way you can think about llama"
+  },
+  {
+   "start": 347.91,
+   "end": 353.89,
+   "speaker": null,
+   "text": "index is how can we build some sort of stateful service around your private data around something"
+  },
+  {
+   "start": 353.89,
+   "end": 358.79,
+   "speaker": null,
+   "text": "that at the moment is somewhat stateless like the language model call is a stateless service right"
+  },
+  {
+   "start": 358.79,
+   "end": 363.11,
+   "speaker": null,
+   "text": "because you feed in some input and you get back some output so how can we wrap that in a stateful"
+  },
+  {
+   "start": 363.11,
+   "end": 368.65,
+   "speaker": null,
+   "text": "service around your own data sources so that you know if you want to ask a question or tell the"
+  },
+  {
+   "start": 368.65,
+   "end": 373.55,
+   "speaker": null,
+   "text": "LLM to do something, it can reference that state that you have stored. And so if you think about"
+  },
+  {
+   "start": 373.55,
+   "end": 378.35,
+   "speaker": null,
+   "text": "any sort of like data system, there is the raw data that's stored somewhere in some storage"
+  },
+  {
+   "start": 378.35,
+   "end": 383.25,
+   "speaker": null,
+   "text": "system. There might be like indexes or views, like similar to like a database analogy,"
+  },
+  {
+   "start": 383.65,
+   "end": 387.25,
+   "speaker": null,
+   "text": "where you can kind of look at the data in different ways. And I can talk a little bit"
+  },
+  {
+   "start": 387.25,
+   "end": 391.37,
+   "speaker": null,
+   "text": "about how that works. And then there's usually some sort of like query interface, right, that"
+  },
+  {
+   "start": 391.37,
+   "end": 395.77,
+   "speaker": null,
+   "text": "you can actually query and retrieve the data. So if you look at like a SQL database, right,"
+  },
+  {
+   "start": 395.77,
+   "end": 401.25,
+   "speaker": null,
+   "text": "You have, you know, the raw data stored in some sort of tables, you define different indexes over"
+  },
+  {
+   "start": 401.25,
+   "end": 405.97,
+   "speaker": null,
+   "text": "different columns. And then the query interface is like a SQL interface, you run SQL, and then it'll"
+  },
+  {
+   "start": 405.97,
+   "end": 410.89,
+   "speaker": null,
+   "text": "be able to execute the query against your database. And there's a lot of like, kind of roughly similar"
+  },
+  {
+   "start": 410.89,
+   "end": 416.77,
+   "speaker": null,
+   "text": "concepts that apply to thinking about the llama index itself as this tool set. Because if we're"
+  },
+  {
+   "start": 416.77,
+   "end": 421.37,
+   "speaker": null,
+   "text": "going to build this like stateful service right on top, that can integrate with large language"
+  },
+  {
+   "start": 421.37,
+   "end": 427.23,
+   "speaker": null,
+   "text": "models by the way to clarify we're not like really solving the storage uh part uh right where we"
+  },
+  {
+   "start": 427.23,
+   "end": 430.49,
+   "speaker": null,
+   "text": "integrate with like a ton of different vector storage providers we integrate with like other"
+  },
+  {
+   "start": 430.49,
+   "end": 435.01,
+   "speaker": null,
+   "text": "databases too but if you even think about us as like some sort of data interface or orchestration"
+  },
+  {
+   "start": 435.01,
+   "end": 439.29,
+   "speaker": null,
+   "text": "you know there's the raw data which needs to be stored somewhere and so if you have like a bunch"
+  },
+  {
+   "start": 439.29,
+   "end": 446.03,
+   "speaker": null,
+   "text": "of text documents you need to store that in like a vector database or mogo db or s3 um all those"
+  },
+  {
+   "start": 446.03,
+   "end": 451.61,
+   "speaker": null,
+   "text": "types of things. And then you can define these different indexes on top of this data. And the"
+  },
+  {
+   "start": 451.61,
+   "end": 456.47,
+   "speaker": null,
+   "text": "way we think about indexes is how do we structure your data in the right way so that you can retrieve"
+  },
+  {
+   "start": 456.47,
+   "end": 461.69,
+   "speaker": null,
+   "text": "it later for use without lens. And so then I can talk a little bit how this works, but the set of"
+  },
+  {
+   "start": 461.69,
+   "end": 465.43,
+   "speaker": null,
+   "text": "like indexes that you can define is actually pretty interesting. Basically, the set of data"
+  },
+  {
+   "start": 465.43,
+   "end": 469.93,
+   "speaker": null,
+   "text": "structures that offers like a view of your data in different ways. And then you wrap that in this"
+  },
+  {
+   "start": 469.93,
+   "end": 476.65,
+   "speaker": null,
+   "text": "overall query interface that can, you know, use these indexes on top of your data to do retrieval"
+  },
+  {
+   "start": 476.65,
+   "end": 481.35,
+   "speaker": null,
+   "text": "and LLM synthesis and give you back a final answer. And so I would look at this in terms of"
+  },
+  {
+   "start": 481.35,
+   "end": 485.63,
+   "speaker": null,
+   "text": "like that components of the overall system. There's just like, if you're building this like"
+  },
+  {
+   "start": 485.63,
+   "end": 489.69,
+   "speaker": null,
+   "text": "stateful service, there is these three components. How do you, you know, address the store of the"
+  },
+  {
+   "start": 489.69,
+   "end": 495.23,
+   "speaker": null,
+   "text": "raw data, index it, and then query it? So I want to actually pull you back for just a moment,"
+  },
+  {
+   "start": 495.23,
+   "end": 497.39,
+   "speaker": null,
+   "text": "as we're kind of learning this."
+  },
+  {
+   "start": 497.63,
+   "end": 499.25,
+   "speaker": null,
+   "text": "And if you're an app developer"
+  },
+  {
+   "start": 499.25,
+   "end": 501.31,
+   "speaker": null,
+   "text": "and you're interested in creating a stateful service"
+  },
+  {
+   "start": 501.31,
+   "end": 503.87,
+   "speaker": null,
+   "text": "and you've started kind of going down the path"
+  },
+  {
+   "start": 503.87,
+   "end": 506.31,
+   "speaker": null,
+   "text": "about like, well, there's kind of the old school way"
+  },
+  {
+   "start": 506.31,
+   "end": 508.53,
+   "speaker": null,
+   "text": "of going and doing a SQL query and all that."
+  },
+  {
+   "start": 508.85,
+   "end": 512.17,
+   "speaker": null,
+   "text": "And now we're using LLM models and adding our data to it."
+  },
+  {
+   "start": 512.55,
+   "end": 515.43,
+   "speaker": null,
+   "text": "I know that we've kind of gone beyond that just a little bit,"
+  },
+  {
+   "start": 515.47,
+   "end": 517.29,
+   "speaker": null,
+   "text": "but if you can back up and talk a little bit"
+  },
+  {
+   "start": 517.29,
+   "end": 518.37,
+   "speaker": null,
+   "text": "about what are you getting?"
+  },
+  {
+   "start": 518.37,
+   "end": 521.31,
+   "speaker": null,
+   "text": "If you're the app developer and you're listening to this"
+  },
+  {
+   "start": 521.31,
+   "end": 522.63,
+   "speaker": null,
+   "text": "and you're trying to understand,"
+  },
+  {
+   "start": 522.81,
+   "end": 524.95,
+   "speaker": null,
+   "text": "like, why would I go down that path?"
+  },
+  {
+   "start": 524.95,
+   "end": 531.65,
+   "speaker": null,
+   "text": "I sense that there's value there, but we haven't talked about it versus a robust set of SQL queries on your own data."
+  },
+  {
+   "start": 532.19,
+   "end": 534.71,
+   "speaker": null,
+   "text": "Why would you bring in that large language model in the beginning?"
+  },
+  {
+   "start": 535.15,
+   "end": 537.87,
+   "speaker": null,
+   "text": "What is it bringing to bear that's worth all of that effort?"
+  },
+  {
+   "start": 538.05,
+   "end": 542.07,
+   "speaker": null,
+   "text": "Could you talk a little bit about that baseline value add to it?"
+  },
+  {
+   "start": 542.61,
+   "end": 543.63,
+   "speaker": null,
+   "text": "Yeah, that's a really good question."
+  },
+  {
+   "start": 543.77,
+   "end": 545.49,
+   "speaker": null,
+   "text": "And I think I might have jumped the gun a little bit."
+  },
+  {
+   "start": 545.51,
+   "end": 547.05,
+   "speaker": null,
+   "text": "So I appreciate you bringing me back."
+  },
+  {
+   "start": 547.43,
+   "end": 547.83,
+   "speaker": null,
+   "text": "No worries."
+  },
+  {
+   "start": 548.35,
+   "end": 550.15,
+   "speaker": null,
+   "text": "It's because you're excited, as are we."
+  },
+  {
+   "start": 550.15,
+   "end": 555.23,
+   "speaker": null,
+   "text": "but I also want to make sure that people listening have a chance to truly understand it at the same"
+  },
+  {
+   "start": 555.23,
+   "end": 560.95,
+   "speaker": null,
+   "text": "way that you are. Definitely. I think one thing about language models that's very powerful is"
+  },
+  {
+   "start": 560.95,
+   "end": 566.65,
+   "speaker": null,
+   "text": "their ability to just comprehend unstructured text and also natural language. And so this"
+  },
+  {
+   "start": 566.65,
+   "end": 572.09,
+   "speaker": null,
+   "text": "matters in both ways in terms of how you can store the data as well as query the data. Because"
+  },
+  {
+   "start": 572.09,
+   "end": 577.09,
+   "speaker": null,
+   "text": "now, you know, let's say you're the end user, you can just type in a natural language like English"
+  },
+  {
+   "start": 577.09,
+   "end": 582.43,
+   "speaker": null,
+   "text": "question right ideally into this interface and get back a response and so the setup is way easier"
+  },
+  {
+   "start": 582.43,
+   "end": 589.01,
+   "speaker": null,
+   "text": "than having to learn sql over some source of data or you know having to even code up like this very"
+  },
+  {
+   "start": 589.01,
+   "end": 594.71,
+   "speaker": null,
+   "text": "complex like pipeline to try to you know like parse the data in different ways because you could"
+  },
+  {
+   "start": 594.71,
+   "end": 599.21,
+   "speaker": null,
+   "text": "treat the language model itself as a black box beat us something get something out right and so"
+  },
+  {
+   "start": 599.21,
+   "end": 604.01,
+   "speaker": null,
+   "text": "i think that by itself is a very very powerful tool and i think these days people are trying to"
+  },
+  {
+   "start": 604.01,
+   "end": 609.43,
+   "speaker": null,
+   "text": "figure out what you can do with that tool. So another kind of like illustrative example of like"
+  },
+  {
+   "start": 609.43,
+   "end": 614.47,
+   "speaker": null,
+   "text": "the power of language models using this as like intelligent natural language interface is you"
+  },
+  {
+   "start": 614.47,
+   "end": 619.53,
+   "speaker": null,
+   "text": "actually don't have to do a ton of data parsing when you actually feed in the data. So for instance,"
+  },
+  {
+   "start": 619.65,
+   "end": 626.29,
+   "speaker": null,
+   "text": "let's say you have a PDF document or like any sort of like Microsoft Word document or even an"
+  },
+  {
+   "start": 626.29,
+   "end": 631.03,
+   "speaker": null,
+   "text": "HTML webpage, just copy and paste that entire thing, right? You know, just extract the text from"
+  },
+  {
+   "start": 631.03,
+   "end": 636.99,
+   "speaker": null,
+   "text": "it, dump it into the input prompt, and then just tell the LLM, hey, here's just this giant blob"
+  },
+  {
+   "start": 636.99,
+   "end": 641.23,
+   "speaker": null,
+   "text": "of text I copied over. Now, given this text, can you please answer this following question?"
+  },
+  {
+   "start": 641.81,
+   "end": 646.53,
+   "speaker": null,
+   "text": "And the crazy thing is the language model can actually do that, assuming it fits within the"
+  },
+  {
+   "start": 646.53,
+   "end": 652.37,
+   "speaker": null,
+   "text": "prompt space. And that's also very powerful because this kind of affects the way you do ETL"
+  },
+  {
+   "start": 652.37,
+   "end": 656.09,
+   "speaker": null,
+   "text": "and data pipelining, right? In the traditional sense, if you had a bunch of this unstructured"
+  },
+  {
+   "start": 656.09,
+   "end": 660.59,
+   "speaker": null,
+   "text": "text, you'd have to spend either manual effort or write a complicated program to pull out the"
+  },
+  {
+   "start": 660.59,
+   "end": 665.89,
+   "speaker": null,
+   "text": "relevant bits from this text, parse it into some table, store it, and then, you know, run SQL or"
+  },
+  {
+   "start": 665.89,
+   "end": 669.85,
+   "speaker": null,
+   "text": "some other like query over this text. Whereas here, you know, with the power of language models,"
+  },
+  {
+   "start": 670.25,
+   "end": 676.31,
+   "speaker": null,
+   "text": "you can store this text in a bit more of like a messy unstructured format as like raw natural"
+  },
+  {
+   "start": 676.31,
+   "end": 681.65,
+   "speaker": null,
+   "text": "language, and then still figure out a way to pull out this unstructured text, just dump it into the"
+  },
+  {
+   "start": 681.65,
+   "end": 687.19,
+   "speaker": null,
+   "text": "prompt and ask a question over. Is it conceivable with what you're saying, if I'm thinking as an"
+  },
+  {
+   "start": 687.19,
+   "end": 692.03,
+   "speaker": null,
+   "text": "app developer about diving into this that i'm hearing you say you're going to do this which"
+  },
+  {
+   "start": 692.03,
+   "end": 696.35,
+   "speaker": null,
+   "text": "is an additional thing to learn and be able to go you know it's an additional skill set that"
+  },
+  {
+   "start": 696.35,
+   "end": 700.73,
+   "speaker": null,
+   "text": "you're adding on but i also hear you talking about other things that i used to have to do"
+  },
+  {
+   "start": 700.73,
+   "end": 706.39,
+   "speaker": null,
+   "text": "that maybe i don't have to do anymore and to some degree is it realistic to say from an effort"
+  },
+  {
+   "start": 706.39,
+   "end": 711.37,
+   "speaker": null,
+   "text": "standpoint it becomes a wash once you have the skills a little bit or maybe even you're gaining"
+  },
+  {
+   "start": 711.37,
+   "end": 716.89,
+   "speaker": null,
+   "text": "more power and doing less work along the way to do it so that it's kind of like of course you"
+  },
+  {
+   "start": 716.89,
+   "end": 720.87,
+   "speaker": null,
+   "text": "would do it going forward. Is that a fair way of thinking about it? Yeah, so it's an interesting"
+  },
+  {
+   "start": 720.87,
+   "end": 724.87,
+   "speaker": null,
+   "text": "way of thinking about it because I think the high level question is just like, you know, what"
+  },
+  {
+   "start": 724.87,
+   "end": 729.69,
+   "speaker": null,
+   "text": "parts have become easier and what parts have gotten harder once you have this language model"
+  },
+  {
+   "start": 729.69,
+   "end": 734.79,
+   "speaker": null,
+   "text": "technology. Because on one hand, things have gotten a bit easier and powerful to build these"
+  },
+  {
+   "start": 734.79,
+   "end": 739.63,
+   "speaker": null,
+   "text": "expressive like question answering systems with less effort. You know, you take in this giant blob"
+  },
+  {
+   "start": 739.63,
+   "end": 743.79,
+   "speaker": null,
+   "text": "of unstructured text, you know, figure out how to store it, you feed it into the language model."
+  },
+  {
+   "start": 743.79,
+   "end": 747.97,
+   "speaker": null,
+   "text": "And then all of a sudden, you can ask these questions over these like files that you couldn't"
+  },
+  {
+   "start": 747.97,
+   "end": 752.43,
+   "speaker": null,
+   "text": "really do before with more kind of like traditional AI technologies or just like manual programming."
+  },
+  {
+   "start": 752.75,
+   "end": 757.49,
+   "speaker": null,
+   "text": "That said, I think this new paradigm kind of involves its own set of challenges that I'm"
+  },
+  {
+   "start": 757.49,
+   "end": 762.35,
+   "speaker": null,
+   "text": "happy to talk about. I think there's a lot of like stacks emerging about how to make the best"
+  },
+  {
+   "start": 762.35,
+   "end": 766.85,
+   "speaker": null,
+   "text": "use of language models on top of your data. And there's some very basic stuff that's happening"
+  },
+  {
+   "start": 766.85,
+   "end": 772.35,
+   "speaker": null,
+   "text": "these days. But there's also kind of like more advanced stuff that we're working on. And I do"
+  },
+  {
+   "start": 772.35,
+   "end": 777.71,
+   "speaker": null,
+   "text": "think it's very interesting to think about what are the technological challenges that are preventing"
+  },
+  {
+   "start": 777.71,
+   "end": 783.77,
+   "speaker": null,
+   "text": "us from unlocking the full capabilities of language models because again with a very basic stack and"
+  },
+  {
+   "start": 783.77,
+   "end": 788.43,
+   "speaker": null,
+   "text": "again like you can see this if you just like play around chat to be teap you can already get a ton"
+  },
+  {
+   "start": 788.43,
+   "end": 793.15,
+   "speaker": null,
+   "text": "of value from your data by just like doing some very basic processing on top of it and you can"
+  },
+  {
+   "start": 793.15,
+   "end": 797.57,
+   "speaker": null,
+   "text": "start asking questions that you couldn't really ask before but you know with some more advanced"
+  },
+  {
+   "start": 797.57,
+   "end": 802.19,
+   "speaker": null,
+   "text": "capabilities and some once you're solving some more interesting technical problems what are"
+  },
+  {
+   "start": 802.19,
+   "end": 805.69,
+   "speaker": null,
+   "text": "kind of like the additional queries that you can ask on top of your data that you also couldn't do"
+  },
+  {
+   "start": 805.69,
+   "end": 811.49,
+   "speaker": null,
+   "text": "before before we jump into so I want to kind of dive into the weeds about like the two things that"
+  },
+  {
+   "start": 811.49,
+   "end": 816.17,
+   "speaker": null,
+   "text": "you talked about like how do I index my data how do I query my data all the goodness around that"
+  },
+  {
+   "start": 816.17,
+   "end": 822.75,
+   "speaker": null,
+   "text": "in llama index before we do that maybe just as also like a to set the stage for some people that"
+  },
+  {
+   "start": 822.75,
+   "end": 828.01,
+   "speaker": null,
+   "text": "are coming into this and maybe parsing some of the jargon that's thrown around so one of the"
+  },
+  {
+   "start": 828.01,
+   "end": 833.37,
+   "speaker": null,
+   "text": "other things that people are really kind of diving into is thinking about like, how do I engineer my"
+  },
+  {
+   "start": 833.37,
+   "end": 838.05,
+   "speaker": null,
+   "text": "prompts? How do I chain prompts together and all of that sort of thing? And could you highlight"
+  },
+  {
+   "start": 838.05,
+   "end": 844.15,
+   "speaker": null,
+   "text": "because my at least the way I would phrase it, like those two things are complementary with the things"
+  },
+  {
+   "start": 844.15,
+   "end": 848.77,
+   "speaker": null,
+   "text": "that you're doing with Llama Index. But could you kind of help people understand like, how do those"
+  },
+  {
+   "start": 848.77,
+   "end": 854.75,
+   "speaker": null,
+   "text": "pieces fit together in terms of like architecting one of these systems? I guess in the end, I'll"
+  },
+  {
+   "start": 854.75,
+   "end": 859.29,
+   "speaker": null,
+   "text": "in the application development to put it in a very oversimplified view is just some fancy form"
+  },
+  {
+   "start": 859.29,
+   "end": 863.59,
+   "speaker": null,
+   "text": "of prompt engineering and prompt chaining, right? It's actually not super different with how we're"
+  },
+  {
+   "start": 863.59,
+   "end": 868.13,
+   "speaker": null,
+   "text": "thinking about building this interface with data. And so just as a very basic example, you know,"
+  },
+  {
+   "start": 868.15,
+   "end": 873.01,
+   "speaker": null,
+   "text": "if you're kind of coming into this space fresh, like a very basic prompt that you could put into"
+  },
+  {
+   "start": 873.01,
+   "end": 878.17,
+   "speaker": null,
+   "text": "a language model is something like the following. Here is my question, right? And then you put the"
+  },
+  {
+   "start": 878.17,
+   "end": 882.99,
+   "speaker": null,
+   "text": "question here, and then you put in, here's some context. And then in this context variable, you"
+  },
+  {
+   "start": 882.99,
+   "end": 887.35,
+   "speaker": null,
+   "text": "just dump all the context that could be relevant to the question, right? You copy and paste a blog"
+  },
+  {
+   "start": 887.35,
+   "end": 891.73,
+   "speaker": null,
+   "text": "post, you copy and paste API documentation, just copy and paste it into the input prompt space."
+  },
+  {
+   "start": 892.05,
+   "end": 896.05,
+   "speaker": null,
+   "text": "And then now at the bottom, say, given this context, give me the answers to this question,"
+  },
+  {
+   "start": 896.23,
+   "end": 900.21,
+   "speaker": null,
+   "text": "and you send it to a language model, and then you get back an answer. So that's like the most"
+  },
+  {
+   "start": 900.21,
+   "end": 904.97,
+   "speaker": null,
+   "text": "basic question and answer prompt that you could use to kind of perform some sort of question"
+  },
+  {
+   "start": 904.97,
+   "end": 910.11,
+   "speaker": null,
+   "text": "answering over your data. It really is just prompting, right? Because you're putting stuff"
+  },
+  {
+   "start": 910.11,
+   "end": 914.21,
+   "speaker": null,
+   "text": "into the prompts, you have this overall prompt template and you have variables that you want to"
+  },
+  {
+   "start": 914.21,
+   "end": 920.19,
+   "speaker": null,
+   "text": "fill in. I think one interesting kind of like challenge that arises is how can you feed in"
+  },
+  {
+   "start": 920.19,
+   "end": 925.73,
+   "speaker": null,
+   "text": "context that exceeds the prompt window? Because for GPT-3, it's 4,000 tokens. For Anthropoc,"
+  },
+  {
+   "start": 925.75,
+   "end": 930.85,
+   "speaker": null,
+   "text": "I guess it's like 100,000 tokens. But if you look at like an Uber SEC 10K filing, it's like"
+  },
+  {
+   "start": 930.85,
+   "end": 934.75,
+   "speaker": null,
+   "text": "160,000 tokens, right? So if you want to ask a question, like, what's a summary of this entire"
+  },
+  {
+   "start": 934.75,
+   "end": 939.75,
+   "speaker": null,
+   "text": "document? Or like, what are the risk factors in this very specific section of the document? How"
+  },
+  {
+   "start": 939.75,
+   "end": 944.35,
+   "speaker": null,
+   "text": "do you feed that entire thing in so that you can basically answer the following question? And I"
+  },
+  {
+   "start": 944.35,
+   "end": 949.15,
+   "speaker": null,
+   "text": "think that's where things get a little bit more interesting because you can basically do one or"
+  },
+  {
+   "start": 949.15,
+   "end": 954.61,
+   "speaker": null,
+   "text": "more of the following things. One is you could have some external model, like something separate"
+  },
+  {
+   "start": 954.61,
+   "end": 959.53,
+   "speaker": null,
+   "text": "from the language model prompt that's actually doing retrieval over your data to figure out what"
+  },
+  {
+   "start": 959.53,
+   "end": 966.07,
+   "speaker": null,
+   "text": "exactly is the best context to actually fit within this prompt space. Two is you can do some sort of"
+  },
+  {
+   "start": 966.07,
+   "end": 971.37,
+   "speaker": null,
+   "text": "synthesis strategies to synthesize an answer over long context, even if that context doesn't"
+  },
+  {
+   "start": 971.37,
+   "end": 975.85,
+   "speaker": null,
+   "text": "actually fit into the prompt. For instance, you could chain repeated LLN calls over sequential"
+  },
+  {
+   "start": 975.85,
+   "end": 980.77,
+   "speaker": null,
+   "text": "chunks of data, then combine the answers together to actually give you back a final answer. That's"
+  },
+  {
+   "start": 980.77,
+   "end": 985.53,
+   "speaker": null,
+   "text": "one example. In the end, all this architecture is just kind of designed around being able to"
+  },
+  {
+   "start": 985.53,
+   "end": 990.31,
+   "speaker": null,
+   "text": "feed in some input to the LLN and get back some output. And the core of that really is a prompting,"
+  },
+  {
+   "start": 990.67,
+   "end": 994.39,
+   "speaker": null,
+   "text": "right? And so part of this is just like developing an overall system around the prompting."
+  },
+  {
+   "start": 994.39,
+   "end": 1015.18,
+   "speaker": null,
+   "text": "Well, Jerry, you had mentioned kind of these three levels of integrating external data into"
+  },
+  {
+   "start": 1015.18,
+   "end": 1016.42,
+   "speaker": null,
+   "text": "your LLM application."
+  },
+  {
+   "start": 1016.42,
+   "end": 1020.34,
+   "speaker": null,
+   "text": "There's sort of data ingestion and there's like indexing and query."
+  },
+  {
+   "start": 1020.6,
+   "end": 1027.0,
+   "speaker": null,
+   "text": "I'm assuming data ingestion has to do with like, oh, I'm going to connect to the Google"
+  },
+  {
+   "start": 1027.0,
+   "end": 1033.28,
+   "speaker": null,
+   "text": "Docs API and like pull the data over and then indexing and query build on top of that."
+  },
+  {
+   "start": 1033.28,
+   "end": 1037.9,
+   "speaker": null,
+   "text": "But before we dive into those second two phases, which is where I think a lot of the"
+  },
+  {
+   "start": 1037.9,
+   "end": 1043.16,
+   "speaker": null,
+   "text": "cool stuff that you're doing is found. What should we know about sort of data and the data"
+  },
+  {
+   "start": 1043.16,
+   "end": 1049.38,
+   "speaker": null,
+   "text": "ingestion layer in terms of relevance to how Llama Index builds on that and other things?"
+  },
+  {
+   "start": 1050.02,
+   "end": 1054.32,
+   "speaker": null,
+   "text": "The data ingestion side is just like the entry point to building a language model application"
+  },
+  {
+   "start": 1054.32,
+   "end": 1059.54,
+   "speaker": null,
+   "text": "on top of your own data. I think LMs are cool. I want to use it on top of some existing services."
+  },
+  {
+   "start": 1059.84,
+   "end": 1064.5,
+   "speaker": null,
+   "text": "What are those services and how can I load in data from those services? One component of Llama"
+  },
+  {
+   "start": 1064.5,
+   "end": 1070.92,
+   "speaker": null,
+   "text": "index is this kind of like community driven hub of data loaders called llama hub where we just offer"
+  },
+  {
+   "start": 1070.92,
+   "end": 1075.38,
+   "speaker": null,
+   "text": "a variety of different data connectors to a lot of different services i think we have over like 90"
+  },
+  {
+   "start": 1075.38,
+   "end": 1080.66,
+   "speaker": null,
+   "text": "something different data connectors now and these include like connections to file formats so for"
+  },
+  {
+   "start": 1080.66,
+   "end": 1087.6,
+   "speaker": null,
+   "text": "instance like pdf files html files like powerpoints images even they can include connectors to apis like"
+  },
+  {
+   "start": 1087.6,
+   "end": 1092.4,
+   "speaker": null,
+   "text": "notion slack discord salesforce actually sorry we actually don't have salesforce yet that's"
+  },
+  {
+   "start": 1092.4,
+   "end": 1098.18,
+   "speaker": null,
+   "text": "something that we want. But it'd be cool. Yeah, it'd be very useful. If you're interested in"
+  },
+  {
+   "start": 1098.18,
+   "end": 1102.44,
+   "speaker": null,
+   "text": "contributing a Salesforce loader, please, I would love that. And then the next part is just like"
+  },
+  {
+   "start": 1102.44,
+   "end": 1108.52,
+   "speaker": null,
+   "text": "being able to connect to kind of like different sorts of multiple formats, like audio images,"
+  },
+  {
+   "start": 1108.64,
+   "end": 1112.02,
+   "speaker": null,
+   "text": "which I think I've already mentioned. So the idea here is you have all this data,"
+  },
+  {
+   "start": 1112.2,
+   "end": 1116.24,
+   "speaker": null,
+   "text": "it's stored in some format, it's unstructured, it could be text or could even be like images or"
+  },
+  {
+   "start": 1116.24,
+   "end": 1121.06,
+   "speaker": null,
+   "text": "some other format. How do you just like load in this data in a pretty simple manner and just wrap"
+  },
+  {
+   "start": 1121.06,
+   "end": 1126.4,
+   "speaker": null,
+   "text": "it with some overall document abstraction. So there's not a ton of tech going on here. And the"
+  },
+  {
+   "start": 1126.4,
+   "end": 1131.32,
+   "speaker": null,
+   "text": "reason it's more just like a convenience utility for developers to just like easily load in a bunch"
+  },
+  {
+   "start": 1131.32,
+   "end": 1135.8,
+   "speaker": null,
+   "text": "of data. And again, going back to the earlier point, the reason there's not too much tech is"
+  },
+  {
+   "start": 1135.8,
+   "end": 1140.26,
+   "speaker": null,
+   "text": "LLMs are very good at reasoning over unstructured information. So you actually don't need to do like"
+  },
+  {
+   "start": 1140.26,
+   "end": 1145.48,
+   "speaker": null,
+   "text": "a ton of parsing on top of this data that you load to basically get some decent results from"
+  },
+  {
+   "start": 1145.48,
+   "end": 1148.94,
+   "speaker": null,
+   "text": "the language model. And so once you actually load in this data in a lightweight container,"
+  },
+  {
+   "start": 1148.94,
+   "end": 1154.16,
+   "speaker": null,
+   "text": "you can then use it for some of the downstream tasks like indexing and querying awesome yeah and"
+  },
+  {
+   "start": 1154.16,
+   "end": 1160.5,
+   "speaker": null,
+   "text": "I see like this is I think where things get super interesting like I mentioned so in llama index I'm"
+  },
+  {
+   "start": 1160.5,
+   "end": 1166.16,
+   "speaker": null,
+   "text": "in the docs right now like you mentioned list and table and tree and vector store and structured"
+  },
+  {
+   "start": 1166.16,
+   "end": 1173.36,
+   "speaker": null,
+   "text": "store and knowledge graph and empty indices could you describe like generally how to think about an"
+  },
+  {
+   "start": 1173.36,
+   "end": 1180.42,
+   "speaker": null,
+   "text": "index within llama index and then like why are there multiple of these and what categories"
+  },
+  {
+   "start": 1180.42,
+   "end": 1185.54,
+   "speaker": null,
+   "text": "generally do they fit in one way of thinking about this is just taking a step back at a high level"
+  },
+  {
+   "start": 1185.54,
+   "end": 1190.74,
+   "speaker": null,
+   "text": "what exactly does the data pipeline look like if you're building a lm application so we started"
+  },
+  {
+   "start": 1190.74,
+   "end": 1196.3,
+   "speaker": null,
+   "text": "with data ingestion where you load in a document from some data source like a pdf document or api"
+  },
+  {
+   "start": 1196.3,
+   "end": 1201.14,
+   "speaker": null,
+   "text": "and now you have this unstructured document the next step typically is you want to chunk up the"
+  },
+  {
+   "start": 1201.14,
+   "end": 1207.06,
+   "speaker": null,
+   "text": "text into text chunks. So let's say, naively, let's say you have just a giant blob of text from"
+  },
+  {
+   "start": 1207.06,
+   "end": 1213.42,
+   "speaker": null,
+   "text": "a PDF. You can split it, you know, every 4,000 words or so or every 500 words into some set of"
+  },
+  {
+   "start": 1213.42,
+   "end": 1219.34,
+   "speaker": null,
+   "text": "text chunks. This just allows you to store this text in units that are easier to feed into the"
+  },
+  {
+   "start": 1219.34,
+   "end": 1223.98,
+   "speaker": null,
+   "text": "language model. And a lot of this is a function of the fact that the language model itself has"
+  },
+  {
+   "start": 1223.98,
+   "end": 1228.22,
+   "speaker": null,
+   "text": "limited prompt space, right? So you want to be able to chunk up a longer document into a set"
+  },
+  {
+   "start": 1228.22,
+   "end": 1232.56,
+   "speaker": null,
+   "text": "of smaller chunks. Now you have these chunks. They're stored somewhere. They could be stored,"
+  },
+  {
+   "start": 1232.74,
+   "end": 1237.34,
+   "speaker": null,
+   "text": "for instance, within a vector database, for instance, like a pinecone VVA chroma. They could"
+  },
+  {
+   "start": 1237.34,
+   "end": 1243.32,
+   "speaker": null,
+   "text": "also be stored, for instance, like a document store like MongoDB, or you could store a file"
+  },
+  {
+   "start": 1243.32,
+   "end": 1248.62,
+   "speaker": null,
+   "text": "system on your local disk. Now they're stored. The next part is how do you actually want to"
+  },
+  {
+   "start": 1248.62,
+   "end": 1253.5,
+   "speaker": null,
+   "text": "define some sort of structure over this data? A basic way of like defining some sort of like"
+  },
+  {
+   "start": 1253.5,
+   "end": 1258.1,
+   "speaker": null,
+   "text": "structure over this data, and this is where we got into indices, is just like adding and embedding"
+  },
+  {
+   "start": 1258.1,
+   "end": 1263.24,
+   "speaker": null,
+   "text": "to each chunk. And so if you have a set of texts, how do you define like an embedding for each set"
+  },
+  {
+   "start": 1263.24,
+   "end": 1269.14,
+   "speaker": null,
+   "text": "of texts? And that in itself could be treated as like an index, right? An index is just like a"
+  },
+  {
+   "start": 1269.14,
+   "end": 1273.6,
+   "speaker": null,
+   "text": "lightweight view over your data. The vector index is just adding an embedding to each piece"
+  },
+  {
+   "start": 1273.6,
+   "end": 1278.18,
+   "speaker": null,
+   "text": "of text. There's other sorts of indexes that you could define to define this like view over your"
+  },
+  {
+   "start": 1278.18,
+   "end": 1283.64,
+   "speaker": null,
+   "text": "data. There's a keyword table that we have where you just have a mapping from keywords to the"
+  },
+  {
+   "start": 1283.64,
+   "end": 1289.12,
+   "speaker": null,
+   "text": "underlying text, you could have like a flat list where you just like basically store a subset of"
+  },
+  {
+   "start": 1289.12,
+   "end": 1294.46,
+   "speaker": null,
+   "text": "node IDs as like its own index. Before I get into the technicals of like the indexes and you know,"
+  },
+  {
+   "start": 1294.54,
+   "end": 1299.62,
+   "speaker": null,
+   "text": "like what they actually do. One thing to maybe think about is just like, what are the end"
+  },
+  {
+   "start": 1299.62,
+   "end": 1303.82,
+   "speaker": null,
+   "text": "questions that you want to ask? And what are some of the use cases that you'd want to solve?"
+  },
+  {
+   "start": 1304.1,
+   "end": 1308.42,
+   "speaker": null,
+   "text": "Before you dive into that, I was going to ask you really quick, could you define what an embedding"
+  },
+  {
+   "start": 1308.42,
+   "end": 1312.02,
+   "speaker": null,
+   "text": "is for those people who are learning large language models at this point, just so they'll"
+  },
+  {
+   "start": 1312.02,
+   "end": 1317.12,
+   "speaker": null,
+   "text": "understand what it is when you say you're defining that as the index. Embaddings is a part of kind of"
+  },
+  {
+   "start": 1317.12,
+   "end": 1323.12,
+   "speaker": null,
+   "text": "a very common stack emerging these days around this LLM data system that's emerging. And so an"
+  },
+  {
+   "start": 1323.12,
+   "end": 1327.48,
+   "speaker": null,
+   "text": "embedding is just a vector of numbers, usually like floating point numbers. You could have like"
+  },
+  {
+   "start": 1327.48,
+   "end": 1332.8,
+   "speaker": null,
+   "text": "a hundred of them, a thousand of them. It depends on the specific embedding model. And the way an"
+  },
+  {
+   "start": 1332.8,
+   "end": 1337.42,
+   "speaker": null,
+   "text": "embedding works, it's just think about this list of numbers as a condensed representation of the"
+  },
+  {
+   "start": 1337.42,
+   "end": 1342.9,
+   "speaker": null,
+   "text": "piece of content that you have. You know, if you can somehow in a very abstract manner take in some"
+  },
+  {
+   "start": 1342.9,
+   "end": 1348.54,
+   "speaker": null,
+   "text": "piece of context, let's say this paragraph is about the biography of like a famous singer, right? And"
+  },
+  {
+   "start": 1348.54,
+   "end": 1353.84,
+   "speaker": null,
+   "text": "then you get an embedding from that. It's a string of numbers. The embedding has certain properties"
+  },
+  {
+   "start": 1353.84,
+   "end": 1359.72,
+   "speaker": null,
+   "text": "such that this string of numbers is closer to other numbers that are semantically about like"
+  },
+  {
+   "start": 1359.72,
+   "end": 1364.52,
+   "speaker": null,
+   "text": "similar content and farther away from other strings and numbers representing texts that are"
+  },
+  {
+   "start": 1364.52,
+   "end": 1369.7,
+   "speaker": null,
+   "text": "farther away in terms of semantic content. So for instance, like, if you look at the biography of a"
+  },
+  {
+   "start": 1369.7,
+   "end": 1375.36,
+   "speaker": null,
+   "text": "singer, it's going to be pretty close to a biography of another singer, versus if it's about, I don't"
+  },
+  {
+   "start": 1375.36,
+   "end": 1378.8,
+   "speaker": null,
+   "text": "know, like the American Revolution or something like that, embedding will probably be a little"
+  },
+  {
+   "start": 1378.8,
+   "end": 1383.66,
+   "speaker": null,
+   "text": "bit farther away. And so it's a way of like condensing a piece of text into some vector"
+  },
+  {
+   "start": 1383.66,
+   "end": 1387.2,
+   "speaker": null,
+   "text": "of numbers that has some mathematical properties where you can measure similarity between,"
+  },
+  {
+   "start": 1387.28,
+   "end": 1391.78,
+   "speaker": null,
+   "text": "you know, different pieces of content. Maybe this is another point of distinction. And I,"
+  },
+  {
+   "start": 1391.78,
+   "end": 1396.56,
+   "speaker": null,
+   "text": "I get all these questions very often so I think it's useful to discuss them on the show like last"
+  },
+  {
+   "start": 1396.56,
+   "end": 1402.3,
+   "speaker": null,
+   "text": "week at ODSC I got a lot of these sorts of questions so like we're talking about bringing in"
+  },
+  {
+   "start": 1402.3,
+   "end": 1410.44,
+   "speaker": null,
+   "text": "data creating an index to access that data that index might involve like a vector store or"
+  },
+  {
+   "start": 1410.44,
+   "end": 1417.4,
+   "speaker": null,
+   "text": "embeddings but llama index is sort of not a a vector store like it's cool to be a vector"
+  },
+  {
+   "start": 1417.4,
+   "end": 1421.88,
+   "speaker": null,
+   "text": "database company right now. But Lama Index is something different. And like, again, these are"
+  },
+  {
+   "start": 1421.88,
+   "end": 1426.34,
+   "speaker": null,
+   "text": "two things that are complementary, I think. Could you draw out that distinction a little bit just to"
+  },
+  {
+   "start": 1426.34,
+   "end": 1432.2,
+   "speaker": null,
+   "text": "help people kind of formulate those compartments in their mind? I think these days there's a lot of"
+  },
+  {
+   "start": 1432.2,
+   "end": 1437.6,
+   "speaker": null,
+   "text": "vector storage providers, and they handle a lot of the underlying storage components. And so if"
+  },
+  {
+   "start": 1437.6,
+   "end": 1441.94,
+   "speaker": null,
+   "text": "you look at like a Pinecone or Weavie, they're actually dealing with the storage of these"
+  },
+  {
+   "start": 1441.94,
+   "end": 1447.08,
+   "speaker": null,
+   "text": "unstructured documents. One thing that we want to do is leverage these existing kind of like"
+  },
+  {
+   "start": 1447.08,
+   "end": 1453.68,
+   "speaker": null,
+   "text": "storage systems and expose query interfaces that, I guess, a broader range of query interfaces"
+  },
+  {
+   "start": 1453.68,
+   "end": 1458.06,
+   "speaker": null,
+   "text": "beyond the ones that are just like directly offered by a vector store. And so for instance,"
+  },
+  {
+   "start": 1458.16,
+   "end": 1462.6,
+   "speaker": null,
+   "text": "a vector store will offer a query interface where you can typically query, you know, the set"
+  },
+  {
+   "start": 1462.6,
+   "end": 1467.12,
+   "speaker": null,
+   "text": "of documents with an embedding, plus like a set of metadata filters, plus maybe some additional"
+  },
+  {
+   "start": 1467.12,
+   "end": 1472.42,
+   "speaker": null,
+   "text": "parameters. But we're really trying to build this like broader set of like abstractions and tools"
+  },
+  {
+   "start": 1472.42,
+   "end": 1477.1,
+   "speaker": null,
+   "text": "through our indices, our query interfaces, plus like other obstructions that we have under the"
+  },
+  {
+   "start": 1477.1,
+   "end": 1482.94,
+   "speaker": null,
+   "text": "hood to basically perform like more interesting and advanced operations and manage the interaction"
+  },
+  {
+   "start": 1482.94,
+   "end": 1487.56,
+   "speaker": null,
+   "text": "between your language model and your data and almost like be a data orchestrator on top of"
+  },
+  {
+   "start": 1487.56,
+   "end": 1491.6,
+   "speaker": null,
+   "text": "your existing storage solutions. And so we do see ourselves as separate because we're not trying"
+  },
+  {
+   "start": 1491.6,
+   "end": 1496.28,
+   "speaker": null,
+   "text": "to build the underlying storage solutions. We're more trying to provide a lot of this like advanced"
+  },
+  {
+   "start": 1496.28,
+   "end": 1501.4,
+   "speaker": null,
+   "text": "query interface capability to the end user using the power of language models on top of your data."
+  },
+  {
+   "start": 1501.4,
+   "end": 1505.26,
+   "speaker": null,
+   "text": "I think we got a little bit off track a little bit, but I think it was good."
+  },
+  {
+   "start": 1505.26,
+   "end": 1513.36,
+   "speaker": null,
+   "text": "So kind of circling back to the indices that are available in Llama Index, and you've talked"
+  },
+  {
+   "start": 1513.36,
+   "end": 1520.48,
+   "speaker": null,
+   "text": "about this pipeline of processing and potentially one index being a vector store, and maybe"
+  },
+  {
+   "start": 1520.48,
+   "end": 1528.34,
+   "speaker": null,
+   "text": "listeners are a little bit more familiar with vector search or semantic search or that sort"
+  },
+  {
+   "start": 1528.34,
+   "end": 1530.28,
+   "speaker": null,
+   "text": "of thing with everything that's going on."
+  },
+  {
+   "start": 1530.28,
+   "end": 1534.96,
+   "speaker": null,
+   "text": "but you have much more than that, like these other patterns and these other indices that"
+  },
+  {
+   "start": 1534.96,
+   "end": 1541.7,
+   "speaker": null,
+   "text": "enable other patterns. Could you describe like some of those alternatives or additions to like"
+  },
+  {
+   "start": 1541.7,
+   "end": 1547.74,
+   "speaker": null,
+   "text": "vector store index and when and how they might come into play? Yeah, that's a good question."
+  },
+  {
+   "start": 1547.92,
+   "end": 1553.42,
+   "speaker": null,
+   "text": "And maybe just kind of like frame this with a bit of context. I think it's useful to think about"
+  },
+  {
+   "start": 1553.42,
+   "end": 1559.84,
+   "speaker": null,
+   "text": "certain use cases for each index. So the thing about a vector index or being able to use a"
+  },
+  {
+   "start": 1559.84,
+   "end": 1564.96,
+   "speaker": null,
+   "text": "vector store is that they're typically well suited for applications where you want to ask"
+  },
+  {
+   "start": 1564.96,
+   "end": 1569.76,
+   "speaker": null,
+   "text": "kind of like fact-based questions. And so if you want to ask a question about like specific facts"
+  },
+  {
+   "start": 1569.76,
+   "end": 1573.78,
+   "speaker": null,
+   "text": "in your knowledge corpus, using a vector store tends to be pretty effective. For instance,"
+  },
+  {
+   "start": 1573.88,
+   "end": 1577.48,
+   "speaker": null,
+   "text": "let's say your question is, let's say your knowledge corpus is about like American history"
+  },
+  {
+   "start": 1577.48,
+   "end": 1582.58,
+   "speaker": null,
+   "text": "or something, right? And your question is, hey, like what happened, you know, in the year of 1780?"
+  },
+  {
+   "start": 1583.0,
+   "end": 1588.04,
+   "speaker": null,
+   "text": "That type of question tends to lend well to using a vector store because the way the overall system"
+  },
+  {
+   "start": 1588.04,
+   "end": 1592.36,
+   "speaker": null,
+   "text": "works is you would take this query, you would generate an embedding for the query, you would"
+  },
+  {
+   "start": 1592.36,
+   "end": 1598.18,
+   "speaker": null,
+   "text": "first do retrieval from the SpectreStore in order to fetch back the most relevant chunks to the"
+  },
+  {
+   "start": 1598.18,
+   "end": 1603.32,
+   "speaker": null,
+   "text": "query, and then you would put this into the input prompt of the language model. And so the set of"
+  },
+  {
+   "start": 1603.32,
+   "end": 1608.28,
+   "speaker": null,
+   "text": "retrieve items that you would get would be those that are most semantically similar to your query"
+  },
+  {
+   "start": 1608.28,
+   "end": 1612.82,
+   "speaker": null,
+   "text": "through embedding distance, right? So again, like going back to embeddings, like the closer"
+  },
+  {
+   "start": 1612.82,
+   "end": 1617.48,
+   "speaker": null,
+   "text": "different embeddings are between your query and your context, the more relevant that context is,"
+  },
+  {
+   "start": 1617.48,
+   "end": 1621.06,
+   "speaker": null,
+   "text": "and the farther apart it is, then the less relevant. And so you get back the most relevant"
+  },
+  {
+   "start": 1621.06,
+   "end": 1626.72,
+   "speaker": null,
+   "text": "context or query, feed it to a language model, get back an answer. There are other settings where"
+  },
+  {
+   "start": 1626.72,
+   "end": 1631.94,
+   "speaker": null,
+   "text": "standard top-k embedding-based lookup, and I can dive into this in as much technical depth that"
+  },
+  {
+   "start": 1631.94,
+   "end": 1635.84,
+   "speaker": null,
+   "text": "you guys would want to, but there's a settings where like standard kind of like top-k embedding-based"
+  },
+  {
+   "start": 1635.84,
+   "end": 1641.08,
+   "speaker": null,
+   "text": "retrieval doesn't work well, right? And one example where it doesn't typically work well, and this is"
+  },
+  {
+   "start": 1641.08,
+   "end": 1646.04,
+   "speaker": null,
+   "text": "a very basic example, is if you just want to get a summary of like an entire document or an entire"
+  },
+  {
+   "start": 1646.04,
+   "end": 1651.46,
+   "speaker": null,
+   "text": "set of documents. Let's say, you know, instead of, like, asking a question about a specific fact,"
+  },
+  {
+   "start": 1651.54,
+   "end": 1655.84,
+   "speaker": null,
+   "text": "like what happened in, like, you know, 1776, maybe you just want to ask the language model,"
+  },
+  {
+   "start": 1656.26,
+   "end": 1662.02,
+   "speaker": null,
+   "text": "can you just give me an entire, like, summary of American history in, like, the 1800s? That type"
+  },
+  {
+   "start": 1662.02,
+   "end": 1666.16,
+   "speaker": null,
+   "text": "of question tends to not lend well to embedding-based lookup, because you typically fix,"
+  },
+  {
+   "start": 1666.16,
+   "end": 1670.2,
+   "speaker": null,
+   "text": "like, a top K value when you do embedding-based lookup, and you would get back very specific"
+  },
+  {
+   "start": 1670.2,
+   "end": 1674.6,
+   "speaker": null,
+   "text": "context. But sometimes you really want the language model to go through all the different contexts"
+  },
+  {
+   "start": 1674.6,
+   "end": 1679.84,
+   "speaker": null,
+   "text": "within your data. So a vector index storing it with embeddings would create a query interface"
+  },
+  {
+   "start": 1679.84,
+   "end": 1684.88,
+   "speaker": null,
+   "text": "where you can only fetch like the K most relevant nodes. If you store it, for instance, with like a"
+  },
+  {
+   "start": 1684.88,
+   "end": 1689.8,
+   "speaker": null,
+   "text": "list index, you could store the items in a way such that it's just like a flat list, right? So"
+  },
+  {
+   "start": 1689.8,
+   "end": 1694.9,
+   "speaker": null,
+   "text": "when you like query this list index, you actually get back all the relevant items within this list,"
+  },
+  {
+   "start": 1695.28,
+   "end": 1700.44,
+   "speaker": null,
+   "text": "and then you'd feed it to our synthesis module to synthesize the final answer. So the way you do"
+  },
+  {
+   "start": 1700.44,
+   "end": 1705.98,
+   "speaker": null,
+   "text": "retrieval over different indices actually depends on the nature of these indices. Another just like"
+  },
+  {
+   "start": 1705.98,
+   "end": 1711.14,
+   "speaker": null,
+   "text": "a very basic example is that we also have like a keyword table index where you can kind of like"
+  },
+  {
+   "start": 1711.14,
+   "end": 1716.14,
+   "speaker": null,
+   "text": "look up specific items by keywords, right, instead of through like embedding based distance."
+  },
+  {
+   "start": 1716.64,
+   "end": 1721.58,
+   "speaker": null,
+   "text": "Keywords, for instance, are typically good for stuff that requires high precision and a little"
+  },
+  {
+   "start": 1721.58,
+   "end": 1726.64,
+   "speaker": null,
+   "text": "bit like lower recall. So you really want to fetch like specific items that match exactly to the"
+  },
+  {
+   "start": 1726.64,
+   "end": 1731.3,
+   "speaker": null,
+   "text": "keywords, this has the advantage of actually allowing you to retrieve a bit more precise"
+  },
+  {
+   "start": 1731.3,
+   "end": 1735.88,
+   "speaker": null,
+   "text": "context than something that like vector-based embedding lookup doesn't. The way I think about"
+  },
+  {
+   "start": 1735.88,
+   "end": 1742.54,
+   "speaker": null,
+   "text": "this is like a lot of what Llama Index wants to provide is this overall query interface of your"
+  },
+  {
+   "start": 1742.54,
+   "end": 1747.56,
+   "speaker": null,
+   "text": "data. Given any class of queries that you might want to ask, whether it's like a fact-based"
+  },
+  {
+   "start": 1747.56,
+   "end": 1752.1,
+   "speaker": null,
+   "text": "question, whether it's a summary question, or whether it's, you know, some more interesting"
+  },
+  {
+   "start": 1752.1,
+   "end": 1757.86,
+   "speaker": null,
+   "text": "questions we want to provide the tool set so that you can answer those questions and indices like"
+  },
+  {
+   "start": 1757.86,
+   "end": 1762.88,
+   "speaker": null,
+   "text": "defining like the right structure of your data is just one step of this overall process and helping"
+  },
+  {
+   "start": 1762.88,
+   "end": 1767.74,
+   "speaker": null,
+   "text": "us achieve this vision of like a very like journalizable query interface over your data"
+  },
+  {
+   "start": 1767.74,
+   "end": 1772.98,
+   "speaker": null,
+   "text": "some examples of like different types of queries that we support there's the fact-based question"
+  },
+  {
+   "start": 1772.98,
+   "end": 1777.44,
+   "speaker": null,
+   "text": "lookup which is like semantic search using vector embeddings you can ask like summarization"
+  },
+  {
+   "start": 1777.44,
+   "end": 1782.56,
+   "speaker": null,
+   "text": "collections through, you know, using our list index, you could actually run like a structured"
+  },
+  {
+   "start": 1782.56,
+   "end": 1786.56,
+   "speaker": null,
+   "text": "query. So you could, if you have a SQL database, you could actually run like structured analytics"
+  },
+  {
+   "start": 1786.56,
+   "end": 1791.62,
+   "speaker": null,
+   "text": "of your database and do like text to SQL. You can do like compare contrast type queries where"
+  },
+  {
+   "start": 1791.62,
+   "end": 1796.26,
+   "speaker": null,
+   "text": "you can actually look at different documents within your collection and then like look at the"
+  },
+  {
+   "start": 1796.26,
+   "end": 1801.08,
+   "speaker": null,
+   "text": "differences between them. You could even look at like temporal queries where you can reason about"
+  },
+  {
+   "start": 1801.08,
+   "end": 1806.2,
+   "speaker": null,
+   "text": "like time and then go forwards and backwards and basically kind of like say, hey, this event"
+  },
+  {
+   "start": 1806.2,
+   "end": 1810.08,
+   "speaker": null,
+   "text": "actually happen after this event, here is the right answer to this question that you're asking"
+  },
+  {
+   "start": 1810.08,
+   "end": 1817.04,
+   "speaker": null,
+   "text": "about. And so a lot of what Lama Index does provide is a set of like tools, the indices,"
+  },
+  {
+   "start": 1817.3,
+   "end": 1821.44,
+   "speaker": null,
+   "text": "the data ingestors, a query interface to solve like any of these queries that you might want to"
+  },
+  {
+   "start": 1821.44,
+   "end": 1846.25,
+   "speaker": null,
+   "text": "answer. So Jerry, you really got me thinking a lot about this. The possibilities of the query"
+  },
+  {
+   "start": 1846.25,
+   "end": 1850.73,
+   "speaker": null,
+   "text": "schemes is pretty darn cool. You know, we kind of started with ingest and moved into kind of"
+  },
+  {
+   "start": 1850.73,
+   "end": 1856.67,
+   "speaker": null,
+   "text": "indexing and now we're talking about queries, could you kind of give me an example with the"
+  },
+  {
+   "start": 1856.67,
+   "end": 1860.91,
+   "speaker": null,
+   "text": "tool at a little bit more of a practical level because you kind of hit the concepts about like"
+  },
+  {
+   "start": 1860.91,
+   "end": 1865.31,
+   "speaker": null,
+   "text": "what the possibilities are. But as someone who hasn't used the tool myself, I'm trying to get a"
+  },
+  {
+   "start": 1865.31,
+   "end": 1871.07,
+   "speaker": null,
+   "text": "sense of what that workflow is like. Pick what would probably be like a really common query"
+  },
+  {
+   "start": 1871.07,
+   "end": 1875.27,
+   "speaker": null,
+   "text": "scheme that you're doing and dive into that just a little bit to give us a sense of a hands-on"
+  },
+  {
+   "start": 1875.27,
+   "end": 1880.21,
+   "speaker": null,
+   "text": "practical, you know, fingers on keyboard sense of it. Because I'm trying to get a sense of where"
+  },
+  {
+   "start": 1880.21,
+   "end": 1886.23,
+   "speaker": null,
+   "text": "i'm going to go for playing after we get done with the episode so i want to try it 100 i think one"
+  },
+  {
+   "start": 1886.23,
+   "end": 1891.75,
+   "speaker": null,
+   "text": "thing that has popped up pretty extensively after talking to a variety of different users is actually"
+  },
+  {
+   "start": 1891.75,
+   "end": 1897.43,
+   "speaker": null,
+   "text": "financial analysis i think looking at sec 10k tends to be a pretty popular example uh if you look at"
+  },
+  {
+   "start": 1897.43,
+   "end": 1903.25,
+   "speaker": null,
+   "text": "the anthropic quad example they also use sec 10ks yep and my guess the reason it's popular is one"
+  },
+  {
+   "start": 1903.25,
+   "end": 1908.09,
+   "speaker": null,
+   "text": "there's just like a ton of text and so it's just very hard to parse uh if you read as a human two"
+  },
+  {
+   "start": 1908.09,
+   "end": 1912.65,
+   "speaker": null,
+   "text": "it's like a useful thing for people in like financial institutions like consulting because"
+  },
+  {
+   "start": 1912.65,
+   "end": 1916.69,
+   "speaker": null,
+   "text": "you want to like compare and contrast the performance of like different businesses you"
+  },
+  {
+   "start": 1916.69,
+   "end": 1921.35,
+   "speaker": null,
+   "text": "know and look at the performance across years believe it or not i actually read 10ks a lot and"
+  },
+  {
+   "start": 1921.35,
+   "end": 1927.09,
+   "speaker": null,
+   "text": "that would be a really useful example for me believe it i'm not kidding you as a result we've"
+  },
+  {
+   "start": 1927.09,
+   "end": 1931.69,
+   "speaker": null,
+   "text": "actually been playing around with it a decent amount too yeah some of the cool like things that"
+  },
+  {
+   "start": 1931.69,
+   "end": 1936.05,
+   "speaker": null,
+   "text": "we've been that we're showing that llama index can do on top of your 10ks is for instance let's say"
+  },
+  {
+   "start": 1936.05,
+   "end": 1940.57,
+   "speaker": null,
+   "text": "you have like two companies, let's say Uber and Lyft, right, for the year 2021, you can actually"
+  },
+  {
+   "start": 1940.57,
+   "end": 1944.97,
+   "speaker": null,
+   "text": "ask a question like, can you actually compare and contrast the risk factors for Uber and Lyft or"
+  },
+  {
+   "start": 1944.97,
+   "end": 1949.79,
+   "speaker": null,
+   "text": "their quarterly earnings across like these two documents? And one is the Uber 10k, one is the Lyft"
+  },
+  {
+   "start": 1949.79,
+   "end": 1955.95,
+   "speaker": null,
+   "text": "10k. This is actually an example where if you do like just top K embedding based lookup, the query"
+  },
+  {
+   "start": 1955.95,
+   "end": 1961.51,
+   "speaker": null,
+   "text": "fails. Because if you ask the question, you know, compare and contrast Uber and Lyft, and don't do"
+  },
+  {
+   "start": 1961.51,
+   "end": 1966.89,
+   "speaker": null,
+   "text": "anything to it and let's say you know your uber and lyft documents are just in some one vector"
+  },
+  {
+   "start": 1966.89,
+   "end": 1971.61,
+   "speaker": null,
+   "text": "index you don't really have a guarantee you're going to fetch the relevant context to this"
+  },
+  {
+   "start": 1971.61,
+   "end": 1975.83,
+   "speaker": null,
+   "text": "question that to be able to answer this thoroughly right and then the model might hallucinate you'll"
+  },
+  {
+   "start": 1975.83,
+   "end": 1980.03,
+   "speaker": null,
+   "text": "get back the wrong answer and then you know it's just not a good experience i think what you typically"
+  },
+  {
+   "start": 1980.03,
+   "end": 1984.77,
+   "speaker": null,
+   "text": "want to do is have some sort of like nicer abstraction layer on top of this query that"
+  },
+  {
+   "start": 1984.77,
+   "end": 1990.45,
+   "speaker": null,
+   "text": "can actually kind of map that query to some plan that that would roughly be like how a human would"
+  },
+  {
+   "start": 1990.45,
+   "end": 1994.49,
+   "speaker": null,
+   "text": "think about like executing or answering this question. Let's say you want to compare and"
+  },
+  {
+   "start": 1994.49,
+   "end": 2000.01,
+   "speaker": null,
+   "text": "contrast the financial performance of Uber and Lyft in the year 2021. Well, first, okay, what was the"
+  },
+  {
+   "start": 2000.01,
+   "end": 2004.73,
+   "speaker": null,
+   "text": "financial performance of Uber in 2021? What was the financial performance of Lyft? You break it"
+  },
+  {
+   "start": 2004.73,
+   "end": 2009.77,
+   "speaker": null,
+   "text": "down into those two questions. And then for each question, use it to kind of like look over"
+  },
+  {
+   "start": 2009.77,
+   "end": 2015.09,
+   "speaker": null,
+   "text": "your respective index. Let's say you have an index corresponding to Uber and the index"
+  },
+  {
+   "start": 2015.09,
+   "end": 2020.79,
+   "speaker": null,
+   "text": "corresponding to Lyft. Get back the answer, right? Get back the actual kind of like revenue, for"
+  },
+  {
+   "start": 2020.79,
+   "end": 2025.35,
+   "speaker": null,
+   "text": "instance, for Uber and Lyft, and then like synthesize both of them at the top level again,"
+  },
+  {
+   "start": 2025.57,
+   "end": 2029.51,
+   "speaker": null,
+   "text": "be able to like pull in the individual components you extracted from each document,"
+  },
+  {
+   "start": 2029.89,
+   "end": 2034.93,
+   "speaker": null,
+   "text": "and then synthesize the final response that's able to compare the two. So that's like an example of"
+  },
+  {
+   "start": 2034.93,
+   "end": 2039.29,
+   "speaker": null,
+   "text": "something that we can actually do pretty well with Wama Index, and we have like a variety of"
+  },
+  {
+   "start": 2039.29,
+   "end": 2043.99,
+   "speaker": null,
+   "text": "tool sets for allowing to do that. And that's an example of a query that's kind of more advanced"
+  },
+  {
+   "start": 2043.99,
+   "end": 2048.21,
+   "speaker": null,
+   "text": "because it requires comparisons beyond just like kind of asking stuff over a single document."
+  },
+  {
+   "start": 2048.71,
+   "end": 2054.03,
+   "speaker": null,
+   "text": "Another example, just to kind of like take the 10k analogy further is, let's say you have the yearly"
+  },
+  {
+   "start": 2054.03,
+   "end": 2058.31,
+   "speaker": null,
+   "text": "reports of the same company across different years, let's say from like 2018 to 2022,"
+  },
+  {
+   "start": 2058.93,
+   "end": 2063.65,
+   "speaker": null,
+   "text": "you can ask the question like, did revenue like decline, go up or down in the last like three"
+  },
+  {
+   "start": 2063.65,
+   "end": 2069.31,
+   "speaker": null,
+   "text": "years? And then you could actually do a very similar process where given the query interface"
+  },
+  {
+   "start": 2069.31,
+   "end": 2073.87,
+   "speaker": null,
+   "text": "that we provide, break this question down into some questions over each year, pull out the"
+  },
+  {
+   "start": 2073.87,
+   "end": 2078.41,
+   "speaker": null,
+   "text": "revenue. And then basically at the end, do a comparison step to see whether or not it increased"
+  },
+  {
+   "start": 2078.41,
+   "end": 2083.13,
+   "speaker": null,
+   "text": "or declined. Just as an aside to any listeners out there wondering why on earth somebody would"
+  },
+  {
+   "start": 2083.13,
+   "end": 2087.87,
+   "speaker": null,
+   "text": "read 10Ks, especially considering that our audience is focused on data and such as that."
+  },
+  {
+   "start": 2088.17,
+   "end": 2092.85,
+   "speaker": null,
+   "text": "If you want to learn about another technology company and really understand what it does and"
+  },
+  {
+   "start": 2092.85,
+   "end": 2098.55,
+   "speaker": null,
+   "text": "be able to compare it, this is an example where you can gain tremendous intelligence on another"
+  },
+  {
+   "start": 2098.55,
+   "end": 2104.23,
+   "speaker": null,
+   "text": "company with publicly available information. And by comparing multi-year 10Ks, like you just said,"
+  },
+  {
+   "start": 2104.27,
+   "end": 2108.71,
+   "speaker": null,
+   "text": "you'll learn way more about that company than its own employees know about it. So anyway,"
+  },
+  {
+   "start": 2108.71,
+   "end": 2113.13,
+   "speaker": null,
+   "text": "just thought I'd mention that as an aside. Yeah. I look forward to hearing your success"
+  },
+  {
+   "start": 2113.13,
+   "end": 2118.19,
+   "speaker": null,
+   "text": "with speeding up your workflows around reading the 10Ks, Chris, with Llama Index."
+  },
+  {
+   "start": 2118.77,
+   "end": 2121.83,
+   "speaker": null,
+   "text": "I'm excited about this. This is going to save me a lot of time."
+  },
+  {
+   "start": 2121.99,
+   "end": 2127.21,
+   "speaker": null,
+   "text": "Jerry, one of the things that we talked a little bit about in one of our previous conversations,"
+  },
+  {
+   "start": 2127.21,
+   "end": 2133.65,
+   "speaker": null,
+   "text": "which I know you've also thought very deeply about and even have like a portion of the docs"
+  },
+  {
+   "start": 2133.65,
+   "end": 2140.83,
+   "speaker": null,
+   "text": "and functionality and llama index devoted to is evaluation, like query response evaluation,"
+  },
+  {
+   "start": 2141.31,
+   "end": 2149.29,
+   "speaker": null,
+   "text": "like how do I know my large language model like barfed up an answer, right? Based on some query"
+  },
+  {
+   "start": 2149.29,
+   "end": 2155.79,
+   "speaker": null,
+   "text": "and I pulled in some external data and I inserted some context and maybe I strung a few things"
+  },
+  {
+   "start": 2155.79,
+   "end": 2162.77,
+   "speaker": null,
+   "text": "together, like how am I to evaluate the output of that? Could you give us maybe a high level"
+  },
+  {
+   "start": 2162.77,
+   "end": 2167.39,
+   "speaker": null,
+   "text": "from your perspective, how you think about this evaluation problem, and then maybe go into a"
+  },
+  {
+   "start": 2167.39,
+   "end": 2171.41,
+   "speaker": null,
+   "text": "little bit of some of the things that you're exploring in that space? Yeah, totally. Just"
+  },
+  {
+   "start": 2171.41,
+   "end": 2177.39,
+   "speaker": null,
+   "text": "to preface this, like we are super interested in evaluation or more tailored towards this"
+  },
+  {
+   "start": 2177.39,
+   "end": 2181.71,
+   "speaker": null,
+   "text": "interface of like your data with LMS. I didn't dive into that a bit more. And we have some"
+  },
+  {
+   "start": 2181.71,
+   "end": 2186.17,
+   "speaker": null,
+   "text": "initial evaluation capabilities, but we're super like community oriented. Like we'd love to just"
+  },
+  {
+   "start": 2186.17,
+   "end": 2189.81,
+   "speaker": null,
+   "text": "like, you know, kind of like chat with, there's a lot of like different tool sets out there that"
+  },
+  {
+   "start": 2189.81,
+   "end": 2194.49,
+   "speaker": null,
+   "text": "allow you to do like different types of evals of your data and building like nice interfaces for"
+  },
+  {
+   "start": 2194.49,
+   "end": 2199.43,
+   "speaker": null,
+   "text": "doing so. And so I think this is an area of active exploration and interest for us as well."
+  },
+  {
+   "start": 2199.71,
+   "end": 2204.15,
+   "speaker": null,
+   "text": "And so just kind of thinking about this a little bit more deeply about evaluation is very interesting"
+  },
+  {
+   "start": 2204.15,
+   "end": 2210.37,
+   "speaker": null,
+   "text": "because there is the evaluation of each language model call itself. And then there is the evaluation"
+  },
+  {
+   "start": 2210.37,
+   "end": 2215.67,
+   "speaker": null,
+   "text": "of the overall system. And so diving into this bit more, at a very basic level, if you have a"
+  },
+  {
+   "start": 2215.67,
+   "end": 2220.43,
+   "speaker": null,
+   "text": "language model, you have an input, and you get back some output, you can try to validate whether or"
+  },
+  {
+   "start": 2220.43,
+   "end": 2225.37,
+   "speaker": null,
+   "text": "not that output is correct, right, given a single language model call. Did the model actually give"
+  },
+  {
+   "start": 2225.37,
+   "end": 2230.21,
+   "speaker": null,
+   "text": "you the correct answer given the input? Did it spit out garbage? Did it like hallucinate? That type of"
+  },
+  {
+   "start": 2230.21,
+   "end": 2235.01,
+   "speaker": null,
+   "text": "thing. The interesting thing about a lot of systems that are emerging these days is that they're really"
+  },
+  {
+   "start": 2235.01,
+   "end": 2239.61,
+   "speaker": null,
+   "text": "like systems around like a repeated sequence of language model calls. And this applies whether or"
+  },
+  {
+   "start": 2239.61,
+   "end": 2243.81,
+   "speaker": null,
+   "text": "not you're dealing with like a more agent-based framework which you know you ask a question that"
+  },
+  {
+   "start": 2243.81,
+   "end": 2248.31,
+   "speaker": null,
+   "text": "can like just repeatedly kind of like do react chain of thought prompting or like be able to"
+  },
+  {
+   "start": 2248.31,
+   "end": 2252.97,
+   "speaker": null,
+   "text": "pick a tool but the end result is it's able to give you back a response another example of this"
+  },
+  {
+   "start": 2252.97,
+   "end": 2256.87,
+   "speaker": null,
+   "text": "like auto gpt where you just let it run for like five minutes and just like keeps on doing stuff"
+  },
+  {
+   "start": 2256.87,
+   "end": 2260.79,
+   "speaker": null,
+   "text": "like over and over again until it gives you back something or you know even in the case of"
+  },
+  {
+   "start": 2260.79,
+   "end": 2264.93,
+   "speaker": null,
+   "text": "retrieval augmented generation is just like a fancy name for roughly like what we're doing with"
+  },
+  {
+   "start": 2264.93,
+   "end": 2269.39,
+   "speaker": null,
+   "text": "llama index which is like a query interface over your data like even with within our system there"
+  },
+  {
+   "start": 2269.39,
+   "end": 2274.53,
+   "speaker": null,
+   "text": "could be a sequence of repeated LLM calls. But the end result is that you send in some input into the"
+  },
+  {
+   "start": 2274.53,
+   "end": 2278.53,
+   "speaker": null,
+   "text": "system and you get back some output. You know, given this high level system, how do you evaluate"
+  },
+  {
+   "start": 2278.53,
+   "end": 2282.57,
+   "speaker": null,
+   "text": "the input and output properly? I think in traditional machine learning, typically what"
+  },
+  {
+   "start": 2282.57,
+   "end": 2286.49,
+   "speaker": null,
+   "text": "you want to have is you want to have like ground truth labels for every input that you send in."
+  },
+  {
+   "start": 2286.81,
+   "end": 2289.97,
+   "speaker": null,
+   "text": "So if you like, for instance, ask a question, you want to know the ground truth answer,"
+  },
+  {
+   "start": 2290.31,
+   "end": 2294.23,
+   "speaker": null,
+   "text": "and you want to compare the predicted answer to the ground truth answer and see how well the"
+  },
+  {
+   "start": 2294.23,
+   "end": 2299.05,
+   "speaker": null,
+   "text": "predicted answer matches up. This is still like something that people are exploring these days."
+  },
+  {
+   "start": 2299.39,
+   "end": 2304.17,
+   "speaker": null,
+   "text": "even in the space of generative AI and LLMs, you have ground truth like text, and then you have"
+  },
+  {
+   "start": 2304.17,
+   "end": 2308.97,
+   "speaker": null,
+   "text": "predicted text, and you want some way of scoring how close this predicted text is to ground truth"
+  },
+  {
+   "start": 2308.97,
+   "end": 2314.57,
+   "speaker": null,
+   "text": "text. I think the core set of eval modules that we have within Llama Index actually are ground"
+  },
+  {
+   "start": 2314.57,
+   "end": 2320.11,
+   "speaker": null,
+   "text": "truth free or label free. And that part in itself is actually very interesting because you have this"
+  },
+  {
+   "start": 2320.11,
+   "end": 2325.25,
+   "speaker": null,
+   "text": "input, you ask a question, you get back this predicted response. You also get back the retrieve"
+  },
+  {
+   "start": 2325.25,
+   "end": 2331.27,
+   "speaker": null,
+   "text": "like sources like the documents themselves. What we found is that you can actually make another LLM"
+  },
+  {
+   "start": 2331.27,
+   "end": 2336.81,
+   "speaker": null,
+   "text": "call to just like compare the sources against the response and then also compare the query against"
+  },
+  {
+   "start": 2336.81,
+   "end": 2342.33,
+   "speaker": null,
+   "text": "the sources and the response to see how well all two or three of these components match up. And this"
+  },
+  {
+   "start": 2342.33,
+   "end": 2347.21,
+   "speaker": null,
+   "text": "doesn't require you to actually specify what the ground truth answer is. You just look at the"
+  },
+  {
+   "start": 2347.21,
+   "end": 2351.93,
+   "speaker": null,
+   "text": "predicted answer, see if it matches up to the query or the context in a separate LLM call. And"
+  },
+  {
+   "start": 2351.93,
+   "end": 2357.55,
+   "speaker": null,
+   "text": "it's interesting because one it makes use of llm based evaluation which is kind of like an"
+  },
+  {
+   "start": 2357.55,
+   "end": 2361.57,
+   "speaker": null,
+   "text": "interesting way to think about it basically using the language model to evaluate itself right i'm"
+  },
+  {
+   "start": 2361.57,
+   "end": 2365.11,
+   "speaker": null,
+   "text": "sure there's like downsides which we can get into but you know a lot of people are doing it these"
+  },
+  {
+   "start": 2365.11,
+   "end": 2370.21,
+   "speaker": null,
+   "text": "days too and then the second part is it doesn't require any ground truth because you're using the"
+  },
+  {
+   "start": 2370.21,
+   "end": 2374.49,
+   "speaker": null,
+   "text": "language model to evaluate the capabilities of its own answer plus context you don't actually"
+  },
+  {
+   "start": 2374.49,
+   "end": 2378.87,
+   "speaker": null,
+   "text": "need to as a human feed in the actual answer and the benefit of this is that it just saves a bunch"
+  },
+  {
+   "start": 2378.87,
+   "end": 2383.57,
+   "speaker": null,
+   "text": "time and cost. You don't actually need to like label your entire dataset to run evals. I still"
+  },
+  {
+   "start": 2383.57,
+   "end": 2388.61,
+   "speaker": null,
+   "text": "think this overall like space is probably relatively early. I think there's still some"
+  },
+  {
+   "start": 2388.61,
+   "end": 2393.71,
+   "speaker": null,
+   "text": "big questions around like latency and cost if you're trying to really do LLM based evals more"
+  },
+  {
+   "start": 2393.71,
+   "end": 2398.63,
+   "speaker": null,
+   "text": "fully. Like using the LLM to evaluate a large dataset takes a lot of time and costs a lot of"
+  },
+  {
+   "start": 2398.63,
+   "end": 2403.01,
+   "speaker": null,
+   "text": "money. And so this is generally kind of like an area that we're still kind of like actively"
+  },
+  {
+   "start": 2403.01,
+   "end": 2409.23,
+   "speaker": null,
+   "text": "thinking about yeah that's awesome as we kind of like get near to the end here i know things are"
+  },
+  {
+   "start": 2409.23,
+   "end": 2415.39,
+   "speaker": null,
+   "text": "like progressing so quickly i can't keep up with all of your tweet threads about like awesome new"
+  },
+  {
+   "start": 2415.39,
+   "end": 2421.43,
+   "speaker": null,
+   "text": "stuff that's happening in llama index but i know there's a lot um as you look to kind of the next"
+  },
+  {
+   "start": 2421.43,
+   "end": 2426.27,
+   "speaker": null,
+   "text": "year and like where your mind is at what you really want to dive into and also what what's"
+  },
+  {
+   "start": 2426.27,
+   "end": 2431.45,
+   "speaker": null,
+   "text": "really exciting to you about the field there's a lot of people excited about a lot of different"
+  },
+  {
+   "start": 2431.45,
+   "end": 2436.67,
+   "speaker": null,
+   "text": "things but from your perspective having been in the trenches building large language model"
+  },
+  {
+   "start": 2436.67,
+   "end": 2442.81,
+   "speaker": null,
+   "text": "applications interacting with users of llama index what is it that really excites you moving into"
+  },
+  {
+   "start": 2442.81,
+   "end": 2449.11,
+   "speaker": null,
+   "text": "this next year in terms of the possibilities the real practical possibilities on the horizon and"
+  },
+  {
+   "start": 2449.11,
+   "end": 2455.09,
+   "speaker": null,
+   "text": "how kind of our development workflows will be changing in the near future yeah totally i think"
+  },
+  {
+   "start": 2455.09,
+   "end": 2461.01,
+   "speaker": null,
+   "text": "there's a few related components to this i'm both excited for as well as like you know there's"
+  },
+  {
+   "start": 2461.01,
+   "end": 2465.35,
+   "speaker": null,
+   "text": "challenges that we're going to solve, probably the first component is just being able to build this"
+  },
+  {
+   "start": 2465.35,
+   "end": 2469.89,
+   "speaker": null,
+   "text": "automated query interface over your data. You know, if you're looking at all the query use cases"
+  },
+  {
+   "start": 2469.89,
+   "end": 2474.35,
+   "speaker": null,
+   "text": "that we solve, one of the key questions that we keep going back to is, here's a new use case on"
+  },
+  {
+   "start": 2474.35,
+   "end": 2479.29,
+   "speaker": null,
+   "text": "top of this data. And here's a new question that you'd want to ask, how do we like figure out how"
+  },
+  {
+   "start": 2479.29,
+   "end": 2484.77,
+   "speaker": null,
+   "text": "to best like fulfill a query request, right? And I think, especially as your data sources become"
+  },
+  {
+   "start": 2484.77,
+   "end": 2490.23,
+   "speaker": null,
+   "text": "more complicated, then it's just like, how do you think about like, how to index and structure the"
+  },
+  {
+   "start": 2490.23,
+   "end": 2494.71,
+   "speaker": null,
+   "text": "data properly? How do you think about interesting automated interactions that happen at the query"
+  },
+  {
+   "start": 2494.71,
+   "end": 2498.65,
+   "speaker": null,
+   "text": "layer between the language model and your data? How do we like basically just like make sure we"
+  },
+  {
+   "start": 2498.65,
+   "end": 2504.11,
+   "speaker": null,
+   "text": "solve this request? And then the second component to this is we want to make sure that we build this"
+  },
+  {
+   "start": 2504.11,
+   "end": 2507.95,
+   "speaker": null,
+   "text": "interface that can handle any type of query you throw at it. Now, how do we do this in a way that"
+  },
+  {
+   "start": 2507.95,
+   "end": 2513.35,
+   "speaker": null,
+   "text": "is like cheap, fast, and easy to use? For a lot of users, once they move on beyond the initial"
+  },
+  {
+   "start": 2513.35,
+   "end": 2517.43,
+   "speaker": null,
+   "text": "prototyping phase, they think about starting to minimize like cost and latency. And then think"
+  },
+  {
+   "start": 2517.43,
+   "end": 2522.17,
+   "speaker": null,
+   "text": "about how do you like pick the best models for the job right there's like the open ai api which"
+  },
+  {
+   "start": 2522.17,
+   "end": 2526.47,
+   "speaker": null,
+   "text": "works well generally you know they're probably the best model out there but it can also be quite"
+  },
+  {
+   "start": 2526.47,
+   "end": 2531.41,
+   "speaker": null,
+   "text": "slow and then there's also these like open source lms popping up probably like a few new ones every"
+  },
+  {
+   "start": 2531.41,
+   "end": 2535.89,
+   "speaker": null,
+   "text": "week and then how do users make the best decisions whether to use that over their data and then i"
+  },
+  {
+   "start": 2535.89,
+   "end": 2541.67,
+   "speaker": null,
+   "text": "think the next part to this is you know a lot of llm development is moving in this overall trend of"
+  },
+  {
+   "start": 2541.67,
+   "end": 2546.49,
+   "speaker": null,
+   "text": "like automated reasoning right if you look at like agents and tools it's and auto gpt and all"
+  },
+  {
+   "start": 2546.49,
+   "end": 2550.97,
+   "speaker": null,
+   "text": "this stuff it's just like how do you make like automated decisions over your data and then i think"
+  },
+  {
+   "start": 2550.97,
+   "end": 2556.65,
+   "speaker": null,
+   "text": "as a consequence there's always going to be this trade-off between how few constraints can we give"
+  },
+  {
+   "start": 2556.65,
+   "end": 2560.75,
+   "speaker": null,
+   "text": "it and how many like like should we give it more constraints or fewer constraints right because if"
+  },
+  {
+   "start": 2560.75,
+   "end": 2565.63,
+   "speaker": null,
+   "text": "your constraints you give to something like this it has more flexibility to potentially do way more"
+  },
+  {
+   "start": 2565.63,
+   "end": 2571.13,
+   "speaker": null,
+   "text": "things but then also just like error right like it'll just like make mistakes and then there's no"
+  },
+  {
+   "start": 2571.13,
+   "end": 2576.47,
+   "speaker": null,
+   "text": "really no way to correct it easily and you can't really trust the decisions whereas if you kind of"
+  },
+  {
+   "start": 2576.47,
+   "end": 2582.27,
+   "speaker": null,
+   "text": "of like constrain the outputs of these like automated decision makers or agents, then you"
+  },
+  {
+   "start": 2582.27,
+   "end": 2586.81,
+   "speaker": null,
+   "text": "can potentially get more interpretable outputs, maybe at the cost of like a little bit of"
+  },
+  {
+   "start": 2586.81,
+   "end": 2591.05,
+   "speaker": null,
+   "text": "flexibility in terms of functionality. And I think we've been thinking a lot about that with respect"
+  },
+  {
+   "start": 2591.05,
+   "end": 2596.83,
+   "speaker": null,
+   "text": "to like the data retrieval and synthesis space too, right? Like how can we give you back results"
+  },
+  {
+   "start": 2596.83,
+   "end": 2601.91,
+   "speaker": null,
+   "text": "that are expressive, but also, you know, like perform well and aren't going to make mistakes"
+  },
+  {
+   "start": 2601.91,
+   "end": 2607.25,
+   "speaker": null,
+   "text": "like a ton of time. Awesome. Yeah. Well, I'm really happy that we had a chance to talk through all"
+  },
+  {
+   "start": 2607.25,
+   "end": 2613.85,
+   "speaker": null,
+   "text": "the great Llama Index things and make sure if you're not following Jerry on Twitter, find him"
+  },
+  {
+   "start": 2613.85,
+   "end": 2619.05,
+   "speaker": null,
+   "text": "there. He posts a lot of great stuff that they're working on. And of course you can find Llama"
+  },
+  {
+   "start": 2619.05,
+   "end": 2623.15,
+   "speaker": null,
+   "text": "Index. If you just search for Llama Index, there's like a great set of docs and all those things."
+  },
+  {
+   "start": 2623.15,
+   "end": 2628.23,
+   "speaker": null,
+   "text": "We'll make sure we include those links in our show notes for people to find out about that and"
+  },
+  {
+   "start": 2628.23,
+   "end": 2634.13,
+   "speaker": null,
+   "text": "get linked to their docs and their blog and all the good things. So check out Llama Index. And"
+  },
+  {
+   "start": 2634.13,
+   "end": 2636.45,
+   "speaker": null,
+   "text": "thank you so much for joining us, Jerry. It's been awesome."
+  },
+  {
+   "start": 2644.79,
+   "end": 2651.23,
+   "speaker": null,
+   "text": "Thank you for listening to Practical AI. Your next step is to subscribe now, if you haven't"
+  },
+  {
+   "start": 2651.23,
+   "end": 2656.15,
+   "speaker": null,
+   "text": "already. And if you're a longtime listener of the show, help us reach more people by sharing"
+  },
+  {
+   "start": 2656.15,
+   "end": 2661.33,
+   "speaker": null,
+   "text": "Practical AI with your friends and colleagues. Thanks once again to Fastly and Fly for partnering"
+  },
+  {
+   "start": 2661.33,
+   "end": 2666.61,
+   "speaker": null,
+   "text": "with us to bring you all Change Talk podcasts. Check out what they're up to at Fastly.com and"
+  },
+  {
+   "start": 2666.61,
+   "end": 2671.95,
+   "speaker": null,
+   "text": "Fly.io. And to our Beat Freakin' Residence Breakmaster Cylinder for continuously cranking"
+  },
+  {
+   "start": 2671.95,
+   "end": 2676.11,
+   "speaker": null,
+   "text": "out the best beats in the biz. That's all for now. We'll talk to you again next time."
+  }
+ ]
+}

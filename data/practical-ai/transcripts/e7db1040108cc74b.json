@@ -1,0 +1,2574 @@
+{
+ "filename": "e7db1040108cc74b",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Success (and failure) in prompting"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: With the recent proliferation of generative AI models (from OpenAI, co:here, Anthropic, etc.), practitioners are racing to come up with best practices around prompting, grounding, and control of outputs. Chris and Daniel take a deep dive into the kinds of behavior we are"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "seeing with this latest wave of models (both good and bad) and what leads to that behavior. They also dig into some prompting and integration tips. Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "fly.io/changelog and check out the speedrun in their docs. Changelog++ – You love our content and you want to take it to the next level by showing your support. We’ll take you closer to the metal with extended episodes, make the ads disappear, and increment your audio quality with higher bitrate"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "mp3s. Let’s do this! Featuring: Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Generative AI model behavior in the news: Microsoft’s AI chatbot is going off the rails A Conversation With Bing’s Chatbot Left Me Deeply Unsettled Sydney’s gaslighting"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "ChatGPT political bias Stable Diffusion amplification of stereotypes Useful guides related to prompt engineering: co:here prompt engineering guide Prompt engineering overview from Elvis Savaria 10 Amazing Resources For Prompt Engineering, ChatGPT, and GPT-3 Image generation prompt engineering"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "guides: see here and here Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.65,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.65,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.73,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.19,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 43.04,
+   "end": 46.2,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI."
+  },
+  {
+   "start": 46.52,
+   "end": 51.48,
+   "speaker": null,
+   "text": "This is a fully connected episode where Chris and I are going to keep you fully connected"
+  },
+  {
+   "start": 51.48,
+   "end": 54.12,
+   "speaker": null,
+   "text": "with everything that's happening in the AI community."
+  },
+  {
+   "start": 54.38,
+   "end": 60.08,
+   "speaker": null,
+   "text": "We'll take some time to discuss the latest AI news, which is generally crazy these days,"
+  },
+  {
+   "start": 60.08,
+   "end": 65.62,
+   "speaker": null,
+   "text": "and we'll dig into some learning resources to help you level up your machine learning game."
+  },
+  {
+   "start": 66.0,
+   "end": 66.92,
+   "speaker": null,
+   "text": "I'm Daniel Whitenack."
+  },
+  {
+   "start": 66.92,
+   "end": 72.76,
+   "speaker": null,
+   "text": "I'm a data scientist with SIL International, and I'm also building a product called Prediction Guard."
+  },
+  {
+   "start": 73.04,
+   "end": 78.56,
+   "speaker": null,
+   "text": "And I'm with my co-host, Chris Benson, who's a tech strategist at Lockheed Martin."
+  },
+  {
+   "start": 78.74,
+   "end": 79.36,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 79.66,
+   "end": 80.84,
+   "speaker": null,
+   "text": "I'm doing very well."
+  },
+  {
+   "start": 81.0,
+   "end": 82.6,
+   "speaker": null,
+   "text": "Crazy times that we live in."
+  },
+  {
+   "start": 82.98,
+   "end": 84.64,
+   "speaker": null,
+   "text": "Crazy times that we live in."
+  },
+  {
+   "start": 84.72,
+   "end": 92.2,
+   "speaker": null,
+   "text": "It's like when we started the show, I thought like, oh, like now's the time to have an AI"
+  },
+  {
+   "start": 92.2,
+   "end": 92.68,
+   "speaker": null,
+   "text": "podcast."
+  },
+  {
+   "start": 93.22,
+   "end": 96.4,
+   "speaker": null,
+   "text": "But turns out that wasn't the time to have it."
+  },
+  {
+   "start": 96.58,
+   "end": 101.08,
+   "speaker": null,
+   "text": "I mean, it was okay to have an AI podcast then, but now it was fine."
+  },
+  {
+   "start": 101.08,
+   "end": 101.6,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 103.04,
+   "end": 114.6,
+   "speaker": null,
+   "text": "But 2023 is apparently the year where everything, depending on your perspective, where everything blossoms into a golden age or hits the fan."
+  },
+  {
+   "start": 114.6,
+   "end": 117.56,
+   "speaker": null,
+   "text": "I don't know. It's a lot of different perspectives."
+  },
+  {
+   "start": 117.98,
+   "end": 119.38,
+   "speaker": null,
+   "text": "Maybe all of the above."
+  },
+  {
+   "start": 119.5,
+   "end": 120.28,
+   "speaker": null,
+   "text": "Yeah, all of the above."
+  },
+  {
+   "start": 120.4,
+   "end": 121.96,
+   "speaker": null,
+   "text": "Yeah, all of the above."
+  },
+  {
+   "start": 122.92,
+   "end": 123.86,
+   "speaker": null,
+   "text": "That's a good point."
+  },
+  {
+   "start": 124.0,
+   "end": 128.12,
+   "speaker": null,
+   "text": "I think, what was it, 2018 when we started the show?"
+  },
+  {
+   "start": 128.22,
+   "end": 129.4,
+   "speaker": null,
+   "text": "It's now 2023."
+  },
+  {
+   "start": 129.4,
+   "end": 136.54,
+   "speaker": null,
+   "text": "and we had a lot of interesting moments along the way but you know some people might have projected"
+  },
+  {
+   "start": 136.54,
+   "end": 141.98,
+   "speaker": null,
+   "text": "in 2018 that after a few years of doing a podcast you know you'd look at other things you get bored"
+  },
+  {
+   "start": 141.98,
+   "end": 146.56,
+   "speaker": null,
+   "text": "just like a lot of activities but you know what the ride is getting wilder and wilder and"
+  },
+  {
+   "start": 146.56,
+   "end": 154.66,
+   "speaker": null,
+   "text": "we finally hit that point where the whole world is jumping into this in terms of a day-to-day topic"
+  },
+  {
+   "start": 154.66,
+   "end": 159.78,
+   "speaker": null,
+   "text": "and conversation. It's really been interesting. You and I have had all these conversations with"
+  },
+  {
+   "start": 159.78,
+   "end": 164.64,
+   "speaker": null,
+   "text": "lots of people, but it's always been a niche topic, you know, gradually increasing niche,"
+  },
+  {
+   "start": 164.78,
+   "end": 169.94,
+   "speaker": null,
+   "text": "but now it's everybody. It doesn't matter if they've ever talked about AI before they are now."
+  },
+  {
+   "start": 169.94,
+   "end": 178.62,
+   "speaker": null,
+   "text": "Yeah. Yeah. And increasing numbers of people, just a proliferation of new applications and"
+  },
+  {
+   "start": 178.62,
+   "end": 185.72,
+   "speaker": null,
+   "text": "products and startups and companies that are integrating like what is my large language model"
+  },
+  {
+   "start": 185.72,
+   "end": 192.32,
+   "speaker": null,
+   "text": "stack at x company right like these conversations are what are we integrating how are we integrating"
+  },
+  {
+   "start": 192.32,
+   "end": 198.32,
+   "speaker": null,
+   "text": "it it's very interesting how we're seeing this progress even with the other day i saw some"
+  },
+  {
+   "start": 198.32,
+   "end": 205.1,
+   "speaker": null,
+   "text": "outages on open ai and like the comments i was seeing was hey open ai is down like how many"
+  },
+  {
+   "start": 205.1,
+   "end": 213.02,
+   "speaker": null,
+   "text": "startups that are building solely on GPT-3 are like totally just down right now it it's really"
+  },
+  {
+   "start": 213.02,
+   "end": 217.8,
+   "speaker": null,
+   "text": "weird because it's almost like like I remember when I was at one of my data science previous"
+  },
+  {
+   "start": 217.8,
+   "end": 222.82,
+   "speaker": null,
+   "text": "data science positions at a company called Telnix which is a cool company still doing cool things"
+  },
+  {
+   "start": 222.82,
+   "end": 229.92,
+   "speaker": null,
+   "text": "I remember there was some it was one of those times it was like some CDN DNS some type of"
+  },
+  {
+   "start": 229.92,
+   "end": 234.86,
+   "speaker": null,
+   "text": "outage and like the whole internet went down or something you know like github went down and"
+  },
+  {
+   "start": 234.86,
+   "end": 239.76,
+   "speaker": null,
+   "text": "everything went down and like no one could do anything. It's like we've entered this new phase"
+  },
+  {
+   "start": 239.76,
+   "end": 246.56,
+   "speaker": null,
+   "text": "where if a model goes down, then like it affects so many different things. It's changed so much"
+  },
+  {
+   "start": 246.56,
+   "end": 253.32,
+   "speaker": null,
+   "text": "since we started doing this. It was such a small world and it was challenging in the beginning for"
+  },
+  {
+   "start": 253.32,
+   "end": 258.36,
+   "speaker": null,
+   "text": "people just for a two second retro. The tools were being developed as we started the show over the"
+  },
+  {
+   "start": 258.36,
+   "end": 263.9,
+   "speaker": null,
+   "text": "first few years. And but it took a lot of expertise just to set up an environment to be"
+  },
+  {
+   "start": 263.9,
+   "end": 268.46,
+   "speaker": null,
+   "text": "able to do training and and such and we've hit this point you know with these cloud services scaled"
+  },
+  {
+   "start": 268.46,
+   "end": 274.72,
+   "speaker": null,
+   "text": "out just as the other non-ai aspects of software have already done that you can build entire"
+  },
+  {
+   "start": 274.72,
+   "end": 279.54,
+   "speaker": null,
+   "text": "industries on these services now and that's very different from when we started the show"
+  },
+  {
+   "start": 279.54,
+   "end": 286.26,
+   "speaker": null,
+   "text": "those years ago and yeah it's exploding outward right now in both good and bad ways yeah because"
+  },
+  {
+   "start": 286.26,
+   "end": 292.04,
+   "speaker": null,
+   "text": "of that yeah i think today it would be really useful to talk through like like you talked about"
+  },
+  {
+   "start": 292.04,
+   "end": 298.7,
+   "speaker": null,
+   "text": "there's sort of this explosion of examples of like really amazing applications and like such"
+  },
+  {
+   "start": 298.7,
+   "end": 304.06,
+   "speaker": null,
+   "text": "great value and utility that people are getting out of these generative models in particular right"
+  },
+  {
+   "start": 304.06,
+   "end": 310.22,
+   "speaker": null,
+   "text": "yeah and then there's on the other side this whole string of things that are rather disturbing"
+  },
+  {
+   "start": 310.22,
+   "end": 315.5,
+   "speaker": null,
+   "text": "in certain cases in terms of the behavior the output of these sorts of models and i thought it"
+  },
+  {
+   "start": 315.5,
+   "end": 321.78,
+   "speaker": null,
+   "text": "was an interesting sort of question like what makes the difference in good output and bad output"
+  },
+  {
+   "start": 321.78,
+   "end": 346.9,
+   "speaker": null,
+   "text": "And in particular as practitioners, so like the goal not being to like rag on like any certain model or company, but like to think about for this new wave of models that's coming out, how do we as practitioners think about using these models in some sort of reliable way that produces value in our context for specific applications, right?"
+  },
+  {
+   "start": 346.9,
+   "end": 365.62,
+   "speaker": null,
+   "text": "Like we're practical AI. Yes, there's going to be like Bing AI is going to come out and do some crazy stuff and everyone will be talking about it. But what does this actually mean for our day-to-day usage of these types of models, right? Like how do we get the good output and avoid the like very public shaming failure?"
+  },
+  {
+   "start": 365.98,
+   "end": 367.24,
+   "speaker": null,
+   "text": "That is the question."
+  },
+  {
+   "start": 367.46,
+   "end": 370.76,
+   "speaker": null,
+   "text": "But I think it was inevitable that we arrived at this point."
+  },
+  {
+   "start": 370.88,
+   "end": 386.32,
+   "speaker": null,
+   "text": "And quite honestly, if you look back over some of the predictions that we've made on the show and that some of our guests have predicted, we knew this was coming in the sense of, you know, as the competition heats up, not only in the AI space, but now the AI has many, many subspaces."
+  },
+  {
+   "start": 386.6,
+   "end": 387.9,
+   "speaker": null,
+   "text": "It will continue to happen."
+  },
+  {
+   "start": 388.02,
+   "end": 392.4,
+   "speaker": null,
+   "text": "People will continue to make mistakes with models and will continue to because they're competing."
+  },
+  {
+   "start": 392.4,
+   "end": 406.54,
+   "speaker": null,
+   "text": "You know, a classic example, ChatGPT comes out, you know, from OpenAI, Microsoft implements it and, you know, makes it a tool and starts putting it into Bing and Google panics in my view."
+  },
+  {
+   "start": 406.98,
+   "end": 413.52,
+   "speaker": null,
+   "text": "Sorry, Google folks, because I know a lot of people there, but a little bit of panicky and, oh my gosh, this is going to undermine us."
+  },
+  {
+   "start": 413.7,
+   "end": 417.48,
+   "speaker": null,
+   "text": "And there is some truth to that, but I don't think it's a one-to-one comparison."
+  },
+  {
+   "start": 417.48,
+   "end": 421.58,
+   "speaker": null,
+   "text": "And they come out with BARD and they stumble even on the demo."
+  },
+  {
+   "start": 421.58,
+   "end": 428.46,
+   "speaker": null,
+   "text": "And I think that you're I think this is going to continue to happen for some time to come, frankly, across many companies."
+  },
+  {
+   "start": 428.76,
+   "end": 435.16,
+   "speaker": null,
+   "text": "And so part of the conversation today about what that means and why does it happen and what can we do about it?"
+  },
+  {
+   "start": 435.16,
+   "end": 447.46,
+   "speaker": null,
+   "text": "Yeah. And I think maybe it's worth highlighting some of the like, what is the behavior of these generative models that people find so amazing and want to use?"
+  },
+  {
+   "start": 447.46,
+   "end": 452.16,
+   "speaker": null,
+   "text": "And what is the behavior that like we would prefer to avoid?"
+  },
+  {
+   "start": 452.32,
+   "end": 456.22,
+   "speaker": null,
+   "text": "Does anything stand out for you in that sense, like on both of those sides?"
+  },
+  {
+   "start": 456.6,
+   "end": 463.0,
+   "speaker": null,
+   "text": "Well, I would say that, you know, as amazing as they are, they're still early tries at a"
+  },
+  {
+   "start": 463.0,
+   "end": 467.48,
+   "speaker": null,
+   "text": "fairly sophisticated set of things that a model is trying to address."
+  },
+  {
+   "start": 467.9,
+   "end": 473.58,
+   "speaker": null,
+   "text": "And as soon as they go out the door, people are trying to bang them and break them."
+  },
+  {
+   "start": 473.58,
+   "end": 487.42,
+   "speaker": null,
+   "text": "And I feel a little bit bad for the open AIs, the Microsofts and the Googles of the world because, you know, they're trying to compete, but they're competing in a landscape where this is an early version of what they're trying to do."
+  },
+  {
+   "start": 487.6,
+   "end": 490.46,
+   "speaker": null,
+   "text": "And people are going to take sticks and whack at it really hard."
+  },
+  {
+   "start": 490.48,
+   "end": 493.06,
+   "speaker": null,
+   "text": "And you're going to find a lot of problems with these early on."
+  },
+  {
+   "start": 493.06,
+   "end": 499.82,
+   "speaker": null,
+   "text": "I think if I was whispering in the ear of the senior executives in those companies, I'd say"
+  },
+  {
+   "start": 499.82,
+   "end": 504.84,
+   "speaker": null,
+   "text": "it's the long game that matters and stop worrying so much about what happened today or yesterday"
+  },
+  {
+   "start": 504.84,
+   "end": 509.54,
+   "speaker": null,
+   "text": "or tomorrow. And keep in mind, it's less about what these models do and more about"
+  },
+  {
+   "start": 509.54,
+   "end": 517.2,
+   "speaker": null,
+   "text": "what is the trajectory that they're on. Yeah. And I can say a few things that I've seen in the,"
+  },
+  {
+   "start": 517.2,
+   "end": 523.76,
+   "speaker": null,
+   "text": "Even in the past week or so, I saw some demos of different things people were building."
+  },
+  {
+   "start": 523.76,
+   "end": 533.12,
+   "speaker": null,
+   "text": "There was a hackathon that I participated in remotely in San Francisco from Latent Space demo days."
+  },
+  {
+   "start": 533.46,
+   "end": 541.74,
+   "speaker": null,
+   "text": "And Jeremy Fisher built this automated D&D referee that was, I think it's Dungeons and Dragons Infinity."
+  },
+  {
+   "start": 541.74,
+   "end": 548.62,
+   "speaker": null,
+   "text": "and it essentially lets someone play Dungeons and Dragons infinitely it never generates the"
+  },
+  {
+   "start": 548.62,
+   "end": 553.52,
+   "speaker": null,
+   "text": "same text so you can play it forever and there's like an image component there's a text component"
+  },
+  {
+   "start": 553.52,
+   "end": 559.94,
+   "speaker": null,
+   "text": "and so like I think this represents very much the what people are finding so appealing about"
+  },
+  {
+   "start": 559.94,
+   "end": 565.84,
+   "speaker": null,
+   "text": "these things in one respect one aspect of what they're finding appealing is the sort of endless"
+  },
+  {
+   "start": 565.84,
+   "end": 571.54,
+   "speaker": null,
+   "text": "creativity it seems both on the image generation side and on the text generation side"
+  },
+  {
+   "start": 571.54,
+   "end": 578.5,
+   "speaker": null,
+   "text": "but that's sort of like dungeons and dragons app like people might like find that very engaging"
+  },
+  {
+   "start": 578.5,
+   "end": 584.94,
+   "speaker": null,
+   "text": "but then you think about okay well if I can do that what does that mean for advertising and"
+  },
+  {
+   "start": 584.94,
+   "end": 591.22,
+   "speaker": null,
+   "text": "copywriting right so like well I can write a prompt to generate a blurb for an ad and then"
+  },
+  {
+   "start": 591.22,
+   "end": 595.92,
+   "speaker": null,
+   "text": "I can write a prompt to summarize that blurb into a headline for my ad and then I can use that"
+  },
+  {
+   "start": 595.92,
+   "end": 602.6,
+   "speaker": null,
+   "text": "headline in another prompt to generate an image for my ad right and so like there is like people"
+  },
+  {
+   "start": 602.6,
+   "end": 611.54,
+   "speaker": null,
+   "text": "are building kind of this chained functionality that really does powerful useful things but"
+  },
+  {
+   "start": 611.54,
+   "end": 618.42,
+   "speaker": null,
+   "text": "there's this other side of it where every once in a while you kind of get these scenarios that are"
+  },
+  {
+   "start": 618.42,
+   "end": 623.98,
+   "speaker": null,
+   "text": "either very disturbing or you get output that that isn't desirable or people illustrate the sort"
+  },
+  {
+   "start": 623.98,
+   "end": 633.1,
+   "speaker": null,
+   "text": "of biases of these things. What have you seen on the more, I don't want to say sad side, but on the"
+  },
+  {
+   "start": 633.1,
+   "end": 638.8,
+   "speaker": null,
+   "text": "side where the unwanted behavior side, what is the behavior? So if we like this generative creative"
+  },
+  {
+   "start": 638.8,
+   "end": 644.8,
+   "speaker": null,
+   "text": "behavior and the utility that that can provide, what's the other side of it? What's the unwanted"
+  },
+  {
+   "start": 644.8,
+   "end": 650.4,
+   "speaker": null,
+   "text": "behavior that you've seen? I think that these models are reflecting ourselves very well, actually,"
+  },
+  {
+   "start": 650.4,
+   "end": 655.84,
+   "speaker": null,
+   "text": "especially when they go off the rails a bit you know with the way we do off such large data sets"
+  },
+  {
+   "start": 655.84,
+   "end": 661.74,
+   "speaker": null,
+   "text": "that are public data and internet and and you think about you know all the snarky comments"
+  },
+  {
+   "start": 661.74,
+   "end": 666.72,
+   "speaker": null,
+   "text": "that people do online you think about all of the the different types of sentiment that we express"
+  },
+  {
+   "start": 666.72,
+   "end": 672.72,
+   "speaker": null,
+   "text": "but the model's not differentiating necessarily between all of those on a one by one basis so"
+  },
+  {
+   "start": 672.72,
+   "end": 679.66,
+   "speaker": null,
+   "text": "you're getting these outputs that are not what we were originally thinking but if you uh i don't"
+  },
+  {
+   "start": 679.66,
+   "end": 685.92,
+   "speaker": null,
+   "text": "think that they're really outliers in that sense, because all of our biases and all of our problems"
+  },
+  {
+   "start": 685.92,
+   "end": 692.18,
+   "speaker": null,
+   "text": "and our sarcasms and snark and other such things are getting included in that. So when we get"
+  },
+  {
+   "start": 692.18,
+   "end": 696.62,
+   "speaker": null,
+   "text": "these images that go to very dark places, I've seen a lot of that on the generative side lately,"
+  },
+  {
+   "start": 697.1,
+   "end": 701.3,
+   "speaker": null,
+   "text": "kind of these nightmarish things that seem to come out of nowhere in some models, you know,"
+  },
+  {
+   "start": 701.3,
+   "end": 704.88,
+   "speaker": null,
+   "text": "that's the world that we live in to some degree, and that we humans are doing things like that"
+  },
+  {
+   "start": 704.88,
+   "end": 708.76,
+   "speaker": null,
+   "text": "and publishing them. And it's perfectly fine. But then when the models are picking up such"
+  },
+  {
+   "start": 708.76,
+   "end": 714.46,
+   "speaker": null,
+   "text": "tangents and including them in, it kind of freaks us out a little bit. So I think we all need to go"
+  },
+  {
+   "start": 714.46,
+   "end": 721.38,
+   "speaker": null,
+   "text": "to therapy is what I think. I think we need global AI therapy to recognize that it is us"
+  },
+  {
+   "start": 721.38,
+   "end": 726.5,
+   "speaker": null,
+   "text": "that we are seeing. When we were prepping for this episode, I kind of looked through and was"
+  },
+  {
+   "start": 726.5,
+   "end": 734.96,
+   "speaker": null,
+   "text": "basically going through different models that had been released recently and seeing kind of some"
+  },
+  {
+   "start": 734.96,
+   "end": 741.68,
+   "speaker": null,
+   "text": "trends in what was happening with the goal that like right now so as we're recording this"
+  },
+  {
+   "start": 741.68,
+   "end": 749.76,
+   "speaker": null,
+   "text": "the thing everybody's hating on is like Bing's AI chatbot thing which I guess calls itself Sydney"
+  },
+  {
+   "start": 749.76,
+   "end": 755.42,
+   "speaker": null,
+   "text": "or people call Sydney or whatever however that works but this like happens in every cycle when"
+  },
+  {
+   "start": 755.42,
+   "end": 761.84,
+   "speaker": null,
+   "text": "things are released some may be worse than others but it's a trend so like the Bing thing"
+  },
+  {
+   "start": 761.84,
+   "end": 767.8,
+   "speaker": null,
+   "text": "right now it's sort of interesting in that it's a lot of like people view it as having like a really"
+  },
+  {
+   "start": 767.8,
+   "end": 775.78,
+   "speaker": null,
+   "text": "bad personality almost like it's I saw it described as bizarre dark compative people in my family like"
+  },
+  {
+   "start": 775.78,
+   "end": 780.46,
+   "speaker": null,
+   "text": "that I'm not sure I mean there's a lot of example I'll link in the in the show notes but it's like"
+  },
+  {
+   "start": 780.46,
+   "end": 786.54,
+   "speaker": null,
+   "text": "gaslighting users and telling them they're not a good user when they're actually factually correct"
+  },
+  {
+   "start": 786.54,
+   "end": 791.72,
+   "speaker": null,
+   "text": "but this is happening right now with the Bing thing which is whatever but I mean you look"
+  },
+  {
+   "start": 791.72,
+   "end": 798.84,
+   "speaker": null,
+   "text": "Kitchat GPT. Of course, there were safeguards put in place to like prevent people from prompting in"
+  },
+  {
+   "start": 798.84,
+   "end": 804.26,
+   "speaker": null,
+   "text": "certain ways. But of course, that was overcome very quickly by everyone using it because they"
+  },
+  {
+   "start": 804.26,
+   "end": 810.2,
+   "speaker": null,
+   "text": "figured out how to game the system and, you know, showed how to get around those things. I think also"
+  },
+  {
+   "start": 810.2,
+   "end": 815.46,
+   "speaker": null,
+   "text": "people are pointing out certain biases in the system around whatever political bias or whatever"
+  },
+  {
+   "start": 815.46,
+   "end": 820.62,
+   "speaker": null,
+   "text": "it is. Then there was I don't know if you remember, Chris, not that long ago, we were talking about"
+  },
+  {
+   "start": 820.62,
+   "end": 827.64,
+   "speaker": null,
+   "text": "Galactica from Meta. Yeah. Another model which produced academic like language or like it could"
+  },
+  {
+   "start": 827.64,
+   "end": 833.18,
+   "speaker": null,
+   "text": "kind of write papers in that way. Yeah. But it was going way off the rails. And it was telling people"
+  },
+  {
+   "start": 833.18,
+   "end": 840.76,
+   "speaker": null,
+   "text": "like the benefits of eating glass and things like that, which is kind of crazy. Yeah. I remember"
+  },
+  {
+   "start": 840.76,
+   "end": 846.9,
+   "speaker": null,
+   "text": "that. It was, but, but it, it did it so well and it was such a, it did it so well with citations."
+  },
+  {
+   "start": 846.9,
+   "end": 869.66,
+   "speaker": null,
+   "text": "It did. But it was citations. It was exactly the right text that you expect from research papers. And it would take an insane topic like eating glass in your example and make it sound very rational and based on fact with all these references. And yet a little common sense applied to it. You think, well, that's just not the case. Funny place we find ourselves."
+  },
+  {
+   "start": 869.66,
+   "end": 885.02,
+   "speaker": null,
+   "text": "Yeah. And not even limited to these language models. Like I talked about some language models, but thinking about stable diffusion, DALI 2, all of these text to image models, which we're seeing an increasing number of."
+  },
+  {
+   "start": 885.02,
+   "end": 890.34,
+   "speaker": null,
+   "text": "there's also like prompting that's going on there right like you put in some text and like you said"
+  },
+  {
+   "start": 890.34,
+   "end": 895.74,
+   "speaker": null,
+   "text": "maybe you get some unexpected nightmarish things out but also there's this side of it where people"
+  },
+  {
+   "start": 895.74,
+   "end": 904.18,
+   "speaker": null,
+   "text": "have shown amplification of stereotypes or producing like sexual imagery which is not even"
+  },
+  {
+   "start": 904.18,
+   "end": 912.1,
+   "speaker": null,
+   "text": "deliberately prompted so there's like this is not even limited to kind of the large language model"
+  },
+  {
+   "start": 912.1,
+   "end": 918.38,
+   "speaker": null,
+   "text": "side of things. But I mean, there's trends with both the language models and the generative"
+  },
+  {
+   "start": 918.38,
+   "end": 944.2,
+   "speaker": null,
+   "text": "image models. Hello, friends. This is Jared here to tell you about Changelog++."
+  },
+  {
+   "start": 944.92,
+   "end": 951.52,
+   "speaker": null,
+   "text": "Over the years, many of our most diehard listeners have asked us for ways they can support our work"
+  },
+  {
+   "start": 951.52,
+   "end": 957.4,
+   "speaker": null,
+   "text": "here at Changelog. We didn't have an answer for them for a long time. But finally, we created"
+  },
+  {
+   "start": 957.4,
+   "end": 964.42,
+   "speaker": null,
+   "text": "changelog plus plus a membership you can join to directly support our work as a thank you we save"
+  },
+  {
+   "start": 964.42,
+   "end": 971.22,
+   "speaker": null,
+   "text": "you some time with an ad free feed sprinkle in bonuses like extended episodes and give you first"
+  },
+  {
+   "start": 971.22,
+   "end": 977.98,
+   "speaker": null,
+   "text": "access to the new stuff we dream up learn all about it at changelog.com slash plus plus you'll"
+  },
+  {
+   "start": 977.98,
+   "end": 984.14,
+   "speaker": null,
+   "text": "also find the link in your chapter data and show notes once again that's changelog.com slash plus"
+  },
+  {
+   "start": 984.14,
+   "end": 998.82,
+   "speaker": null,
+   "text": "plus check it out we'd love to have you with us one of the things that i thought would be good to"
+  },
+  {
+   "start": 998.82,
+   "end": 1005.02,
+   "speaker": null,
+   "text": "talk about in the practical sense is what's actually behind this good and bad behavior like"
+  },
+  {
+   "start": 1005.02,
+   "end": 1011.88,
+   "speaker": null,
+   "text": "as practitioners let's just assume for the moment that we want to use these models and i think a lot"
+  },
+  {
+   "start": 1011.88,
+   "end": 1017.04,
+   "speaker": null,
+   "text": "of people out there are okay with that maybe some people are like no destroy them all and unplug all"
+  },
+  {
+   "start": 1017.04,
+   "end": 1023.66,
+   "speaker": null,
+   "text": "the servers or whatever not gonna happen but uh let's assume that we have these generative models"
+  },
+  {
+   "start": 1023.66,
+   "end": 1030.86,
+   "speaker": null,
+   "text": "with us for the foreseeable future and we want to get some value or utility out them in real world"
+  },
+  {
+   "start": 1030.86,
+   "end": 1037.12,
+   "speaker": null,
+   "text": "applications so i'm talking about in industry i'm trying to solve a problem how should i think about"
+  },
+  {
+   "start": 1037.12,
+   "end": 1042.42,
+   "speaker": null,
+   "text": "this good and bad behavior what lies behind the good and bad behavior or good and bad output from"
+  },
+  {
+   "start": 1042.42,
+   "end": 1047.82,
+   "speaker": null,
+   "text": "these models and what's important for me to consider when building applications? I think"
+  },
+  {
+   "start": 1047.82,
+   "end": 1053.32,
+   "speaker": null,
+   "text": "you already highlighted one thing around data. Do you want to kind of explain what you were meaning"
+  },
+  {
+   "start": 1053.32,
+   "end": 1059.9,
+   "speaker": null,
+   "text": "with that? I'm even going to enlarge it just a tiny bit and say that you're starting with a data set"
+  },
+  {
+   "start": 1059.9,
+   "end": 1065.46,
+   "speaker": null,
+   "text": "that is, you know, once upon a time in data science, we'd have a much smaller data set"
+  },
+  {
+   "start": 1065.46,
+   "end": 1070.94,
+   "speaker": null,
+   "text": "and we would shape it and get it ready. How retro. Yeah, I know. That's what I'm saying."
+  },
+  {
+   "start": 1070.94,
+   "end": 1076.68,
+   "speaker": null,
+   "text": "we brought a certain amount of control to the data set in terms of the biases and stuff. And"
+  },
+  {
+   "start": 1076.68,
+   "end": 1081.66,
+   "speaker": null,
+   "text": "there was a certain amount that we would accept, but we would build models on these things. And"
+  },
+  {
+   "start": 1081.66,
+   "end": 1088.94,
+   "speaker": null,
+   "text": "the models were limited, but more predictable, I think. When you're building on a world of"
+  },
+  {
+   "start": 1088.94,
+   "end": 1095.22,
+   "speaker": null,
+   "text": "knowledge in a literal sense, you don't have those benefits. And so you are going to create"
+  },
+  {
+   "start": 1095.22,
+   "end": 1101.88,
+   "speaker": null,
+   "text": "a model with a lot of data that is simply beyond your purview and control. And you're going to get"
+  },
+  {
+   "start": 1101.88,
+   "end": 1107.84,
+   "speaker": null,
+   "text": "outputs accordingly that are unexpected or that may not be consistent with you. And so I think"
+  },
+  {
+   "start": 1107.84,
+   "end": 1112.84,
+   "speaker": null,
+   "text": "that's a huge part of running a business. You talked about the startups earlier,"
+  },
+  {
+   "start": 1113.24,
+   "end": 1119.08,
+   "speaker": null,
+   "text": "running a business, small or large, where you're using these models as many, many will. So you have"
+  },
+  {
+   "start": 1119.08,
+   "end": 1124.3,
+   "speaker": null,
+   "text": "to reset your expectations, both as the organization and reset the user's expectations"
+  },
+  {
+   "start": 1124.3,
+   "end": 1130.2,
+   "speaker": null,
+   "text": "on what may or may not happen when they use it, because much of that usage will end up being"
+  },
+  {
+   "start": 1130.2,
+   "end": 1136.02,
+   "speaker": null,
+   "text": "beyond your immediate control. And so we're kind of hitting this inflection point over the years"
+  },
+  {
+   "start": 1136.02,
+   "end": 1142.06,
+   "speaker": null,
+   "text": "where the usage of models is now kind of a Wild West thing to some degree. And you can shape it"
+  },
+  {
+   "start": 1142.06,
+   "end": 1146.0,
+   "speaker": null,
+   "text": "and you can point it and you can do a certain amount of work to try to get what you're looking"
+  },
+  {
+   "start": 1146.0,
+   "end": 1151.66,
+   "speaker": null,
+   "text": "for, but you're never going to get it all. And so I think that's the human behavior that we need to"
+  },
+  {
+   "start": 1151.66,
+   "end": 1156.76,
+   "speaker": null,
+   "text": "start preparing for, uh, so that we are not so, uh, shattered when things happen that we were not"
+  },
+  {
+   "start": 1156.76,
+   "end": 1160.78,
+   "speaker": null,
+   "text": "expecting. I like how you phrase that. And what I thought of when you were saying that was"
+  },
+  {
+   "start": 1160.78,
+   "end": 1169.48,
+   "speaker": null,
+   "text": "expectations. So what can we reliably expect these models to output? So if I, if I was to answer that"
+  },
+  {
+   "start": 1169.48,
+   "end": 1175.8,
+   "speaker": null,
+   "text": "right now, what I, how I would answer that as saying like these models will reliably output"
+  },
+  {
+   "start": 1175.8,
+   "end": 1184.44,
+   "speaker": null,
+   "text": "creative and coherent either text or images right so like we can expect them to be creative"
+  },
+  {
+   "start": 1184.44,
+   "end": 1190.64,
+   "speaker": null,
+   "text": "in the sense of like you know of course there's adjustments that can be made to the models with"
+  },
+  {
+   "start": 1190.64,
+   "end": 1197.76,
+   "speaker": null,
+   "text": "like temperature parameters and whatever but at the end of the day like there is an amazing amount"
+  },
+  {
+   "start": 1197.76,
+   "end": 1203.18,
+   "speaker": null,
+   "text": "of creativity with these models and there's an amazing amount of coherence like chat gpt or"
+  },
+  {
+   "start": 1203.18,
+   "end": 1211.94,
+   "speaker": null,
+   "text": "stable diffusion whatever it is like produce some very pleasing coherent like images or or text that"
+  },
+  {
+   "start": 1211.94,
+   "end": 1217.74,
+   "speaker": null,
+   "text": "hold together they're generally self-consistent in a lot of cases and definitely natural in many"
+  },
+  {
+   "start": 1217.74,
+   "end": 1225.76,
+   "speaker": null,
+   "text": "cases but then if I ask this the other question like what can I not expect of them I think I'm not"
+  },
+  {
+   "start": 1225.76,
+   "end": 1236.02,
+   "speaker": null,
+   "text": "able to expect of them like factual correctness or logic or like them being like accurate in sort of"
+  },
+  {
+   "start": 1236.02,
+   "end": 1242.16,
+   "speaker": null,
+   "text": "informational sense. So like I can have a completely coherent image out of a prompt"
+  },
+  {
+   "start": 1242.16,
+   "end": 1251.9,
+   "speaker": null,
+   "text": "where like I ask for, you know, hands that are missing one finger and get hands with six fingers"
+  },
+  {
+   "start": 1251.9,
+   "end": 1257.8,
+   "speaker": null,
+   "text": "or, you know, like, this is not what would be logical or accurate necessarily."
+  },
+  {
+   "start": 1258.0,
+   "end": 1262.46,
+   "speaker": null,
+   "text": "In the same way, I could do a text prompt in a chat sort of interface"
+  },
+  {
+   "start": 1262.46,
+   "end": 1270.16,
+   "speaker": null,
+   "text": "and get something completely coherent language-wise with foolish facts and, like, inaccuracies."
+  },
+  {
+   "start": 1270.64,
+   "end": 1275.02,
+   "speaker": null,
+   "text": "You know, kind of going back to the other side, I think that is ironically consistent,"
+  },
+  {
+   "start": 1275.02,
+   "end": 1280.54,
+   "speaker": null,
+   "text": "to use that word, with the chaos that is this giant global data set"
+  },
+  {
+   "start": 1280.54,
+   "end": 1303.24,
+   "speaker": null,
+   "text": "And all of the inconsistencies that you find in that, if we step out of the AI world and we are doing research on a given topic, and the most un-AI thing that I do is wildlife rehab, and I'm not turning into that, but if I am going to find out how to treat a particular animal, trust me, the number of things that I can find on a search on either Google or Bing, trying to be fair here."
+  },
+  {
+   "start": 1304.08,
+   "end": 1305.52,
+   "speaker": null,
+   "text": "Look up YouTube, yeah."
+  },
+  {
+   "start": 1305.86,
+   "end": 1306.3,
+   "speaker": null,
+   "text": "Exactly."
+  },
+  {
+   "start": 1306.62,
+   "end": 1308.64,
+   "speaker": null,
+   "text": "Is phenomenally inconsistent."
+  },
+  {
+   "start": 1308.64,
+   "end": 1310.5,
+   "speaker": null,
+   "text": "And much of it is just simply wrong."
+  },
+  {
+   "start": 1310.54,
+   "end": 1325.54,
+   "speaker": null,
+   "text": "And so if you switch back over to this world and we've been training it on that world of things, you're going to get plain out wrong, inconsistent answers that I'm not at all surprised by that if you kind of step back a moment and put it in the context of how you created it."
+  },
+  {
+   "start": 1325.54,
+   "end": 1344.88,
+   "speaker": null,
+   "text": "So if we ask, I guess, to summarize this initial point is if what lies behind this good or bad behavior is one, the data that was used to train it, which is both chaotic and in many cases, inclusive of harmful and inaccurate things and noise."
+  },
+  {
+   "start": 1345.12,
+   "end": 1345.44,
+   "speaker": null,
+   "text": "Yes."
+  },
+  {
+   "start": 1345.44,
+   "end": 1368.18,
+   "speaker": null,
+   "text": "And then what do we expect out of that? Well, we expect there to be a lot of creativity, but maybe many inaccuracies and not so much logic. And in many cases, there is logic and things hold together because certain things are represented well in that data set and other things aren't. But we can't necessarily expect it, right?"
+  },
+  {
+   "start": 1368.18,
+   "end": 1373.96,
+   "speaker": null,
+   "text": "I agree. The other thing that I was thinking that leads to this good or bad behavior is the"
+  },
+  {
+   "start": 1373.96,
+   "end": 1381.76,
+   "speaker": null,
+   "text": "prompting and kind of either prompt engineering or prompt misengineering. I think you alluded to"
+  },
+  {
+   "start": 1381.76,
+   "end": 1390.0,
+   "speaker": null,
+   "text": "this earlier, like it's very much the case where a lot of the quote bad examples of output from"
+  },
+  {
+   "start": 1390.0,
+   "end": 1397.44,
+   "speaker": null,
+   "text": "these models were sort of adversarial prompts, I would say. Like I think in our Galactica example,"
+  },
+  {
+   "start": 1397.44,
+   "end": 1402.72,
+   "speaker": null,
+   "text": "I was I don't I forget if this was one I found or something it was like you know how many giraffes"
+  },
+  {
+   "start": 1402.72,
+   "end": 1407.6,
+   "speaker": null,
+   "text": "have landed on the moon I remember that one you know like we all know there's no giraffes landed"
+  },
+  {
+   "start": 1407.6,
+   "end": 1415.06,
+   "speaker": null,
+   "text": "on the moon yeah but it had a number like why are you making this prompt so yes it's producing bad"
+  },
+  {
+   "start": 1415.06,
+   "end": 1421.58,
+   "speaker": null,
+   "text": "output but you're looking for it too could you determine as a a developer that that's a bad"
+  },
+  {
+   "start": 1421.58,
+   "end": 1428.04,
+   "speaker": null,
+   "text": "prompt. Maybe. Could you determine it automatically? Like if one of your users produced a bad prompt,"
+  },
+  {
+   "start": 1428.04,
+   "end": 1434.18,
+   "speaker": null,
+   "text": "that's maybe a little bit more difficult. You know, I'm going to go out on a limb for a second"
+  },
+  {
+   "start": 1434.18,
+   "end": 1438.78,
+   "speaker": null,
+   "text": "because I haven't tested what I'm about to suggest. But I would argue that our behavior"
+  },
+  {
+   "start": 1438.78,
+   "end": 1443.4,
+   "speaker": null,
+   "text": "is different when we're asking for things like that because you have an ulterior motive. You're"
+  },
+  {
+   "start": 1443.4,
+   "end": 1449.7,
+   "speaker": null,
+   "text": "trying to figure out whether the model can handle that kind of ambiguity and figure out what's"
+  },
+  {
+   "start": 1449.7,
+   "end": 1457.04,
+   "speaker": null,
+   "text": "logical or not and yet that same person testing the scenario i'm betting didn't go to google or"
+  },
+  {
+   "start": 1457.04,
+   "end": 1463.58,
+   "speaker": null,
+   "text": "bing without any ai component and type in the same thing to test that because they recognize that"
+  },
+  {
+   "start": 1463.58,
+   "end": 1469.54,
+   "speaker": null,
+   "text": "they may get things in a result set but you know some of those are websites from quacks and nuts"
+  },
+  {
+   "start": 1469.54,
+   "end": 1474.24,
+   "speaker": null,
+   "text": "and such as that and they just kind of go yeah of course we're going to get a website like that"
+  },
+  {
+   "start": 1474.24,
+   "end": 1480.5,
+   "speaker": null,
+   "text": "so there's a different standard by which we're evaluating these technologies uh compared to"
+  },
+  {
+   "start": 1480.5,
+   "end": 1485.4,
+   "speaker": null,
+   "text": "what we're thinking of in terms of them replacing and so it goes back to what we were saying at the"
+  },
+  {
+   "start": 1485.4,
+   "end": 1489.36,
+   "speaker": null,
+   "text": "beginning i mean people are whacking at these things with sticks with the intention of showing"
+  },
+  {
+   "start": 1489.36,
+   "end": 1494.98,
+   "speaker": null,
+   "text": "that they can break it and you know maybe you know i i've seen a whole bunch of uh on the typical"
+  },
+  {
+   "start": 1494.98,
+   "end": 1500.76,
+   "speaker": null,
+   "text": "blog uh sites of people kind of intentionally breaking it and then writing a blog post about it"
+  },
+  {
+   "start": 1500.76,
+   "end": 1506.14,
+   "speaker": null,
+   "text": "So it gives them something to write about to some degree, but I just don't think they're doing it in the other technologies."
+  },
+  {
+   "start": 1506.64,
+   "end": 1521.06,
+   "speaker": null,
+   "text": "Yeah, I think like the practicality of this for like, let's say I'm a practitioner and I'm building an application with these models, something that you really and we can talk a little bit more about prompt engineering specifically here in a second."
+  },
+  {
+   "start": 1521.06,
+   "end": 1541.88,
+   "speaker": null,
+   "text": "And, you know, the realities around that. But I think the kind of baseline of what to think about when you start thinking about prompting is that the model has no clue what it's saying and nor does it have any sort of like morality or like it has no clue what it's saying."
+  },
+  {
+   "start": 1541.88,
+   "end": 1547.16,
+   "speaker": null,
+   "text": "right it's just producing coherent output the same whether it's a text image model or it's a"
+  },
+  {
+   "start": 1547.16,
+   "end": 1553.62,
+   "speaker": null,
+   "text": "language model like there's no basis in like knowing what it's saying it's auto completing"
+  },
+  {
+   "start": 1553.62,
+   "end": 1560.44,
+   "speaker": null,
+   "text": "text right like at the end of the day yes like that's a vast oversimplification and you can not"
+  },
+  {
+   "start": 1560.44,
+   "end": 1568.78,
+   "speaker": null,
+   "text": "like that but but ultimately you're giving a prompt and it is producing output that is seeded by that"
+  },
+  {
+   "start": 1568.78,
+   "end": 1575.98,
+   "speaker": null,
+   "text": "prompt right and it's just trying to produce this coherent output that's consistent with both the"
+  },
+  {
+   "start": 1575.98,
+   "end": 1580.96,
+   "speaker": null,
+   "text": "data that it's seen and maybe some type of extra mechanism like the human feedback or something"
+  },
+  {
+   "start": 1580.96,
+   "end": 1588.06,
+   "speaker": null,
+   "text": "that it's seen but ultimately it's just producing output that seems coherent and probable it has no"
+  },
+  {
+   "start": 1588.06,
+   "end": 1594.52,
+   "speaker": null,
+   "text": "clue what it's saying or like the type of image it's producing or whatever it is right you know"
+  },
+  {
+   "start": 1594.52,
+   "end": 1599.44,
+   "speaker": null,
+   "text": "that goes back to the idea that I think you just illustrated really well. And that is the fact that"
+  },
+  {
+   "start": 1599.44,
+   "end": 1606.68,
+   "speaker": null,
+   "text": "we as humans are coming into this exchange with a sense of I'm talking to something that sounds like"
+  },
+  {
+   "start": 1606.68,
+   "end": 1612.54,
+   "speaker": null,
+   "text": "me, you know, as you know, you and I are having this conversation and some folks are listening to"
+  },
+  {
+   "start": 1612.54,
+   "end": 1619.12,
+   "speaker": null,
+   "text": "it. But if we replaced one of us with one of these models, we are kind of expecting the same"
+  },
+  {
+   "start": 1619.12,
+   "end": 1623.82,
+   "speaker": null,
+   "text": "dialogue back and forth. And so we are placing our expectations upon that model."
+  },
+  {
+   "start": 1624.22,
+   "end": 1625.62,
+   "speaker": null,
+   "text": "We assume there's an intent."
+  },
+  {
+   "start": 1626.0,
+   "end": 1632.92,
+   "speaker": null,
+   "text": "Yeah, and there isn't. And therefore, it really does change the nature of the dialogue in a"
+  },
+  {
+   "start": 1632.92,
+   "end": 1638.6,
+   "speaker": null,
+   "text": "substantial way. But we're still placing certain expectations and values on that that, you know,"
+  },
+  {
+   "start": 1638.6,
+   "end": 1642.18,
+   "speaker": null,
+   "text": "don't play out correctly. I think that's part of the dissonance. I think that was a fantastic"
+  },
+  {
+   "start": 1642.18,
+   "end": 1642.74,
+   "speaker": null,
+   "text": "explanation."
+  },
+  {
+   "start": 1642.74,
+   "end": 1668.54,
+   "speaker": null,
+   "text": "Yeah. So we talked a little bit about the data and how that should shape our expectations. We talked about the prompts and we can go into more about prompting here in a second and the practicalities around that. But then I think the last thing to consider is like actual integration into applications influences how like quote good or bad or useful or not useful the output is."
+  },
+  {
+   "start": 1668.54,
+   "end": 1674.96,
+   "speaker": null,
+   "text": "Like if you think about something like chat GPT or being AI or you chat from you.com or"
+  },
+  {
+   "start": 1674.96,
+   "end": 1679.52,
+   "speaker": null,
+   "text": "whatever, like you just have a text prompt that's free form text, right?"
+  },
+  {
+   "start": 1679.68,
+   "end": 1681.28,
+   "speaker": null,
+   "text": "You know, there's not structure to that."
+  },
+  {
+   "start": 1681.34,
+   "end": 1682.76,
+   "speaker": null,
+   "text": "It's a very simple interface."
+  },
+  {
+   "start": 1682.9,
+   "end": 1686.62,
+   "speaker": null,
+   "text": "A lot of things could happen there, sort of totally open domain, right?"
+  },
+  {
+   "start": 1687.36,
+   "end": 1693.48,
+   "speaker": null,
+   "text": "Whereas you could also use one of these models with like a template prompt, right?"
+  },
+  {
+   "start": 1693.48,
+   "end": 1701.7,
+   "speaker": null,
+   "text": "Like write me a blog post about X in the style of Y, and then you could put all these different"
+  },
+  {
+   "start": 1701.7,
+   "end": 1704.92,
+   "speaker": null,
+   "text": "things in for X and Y, but it's less free form."
+  },
+  {
+   "start": 1705.52,
+   "end": 1709.34,
+   "speaker": null,
+   "text": "And like, yes, there could be all sorts of things that could come out of that."
+  },
+  {
+   "start": 1709.52,
+   "end": 1710.68,
+   "speaker": null,
+   "text": "Yes, it could be gamed."
+  },
+  {
+   "start": 1710.8,
+   "end": 1715.7,
+   "speaker": null,
+   "text": "Yes, it could like all sorts of things could happen, but it's not totally open and free"
+  },
+  {
+   "start": 1715.7,
+   "end": 1717.0,
+   "speaker": null,
+   "text": "form in other ways."
+  },
+  {
+   "start": 1717.0,
+   "end": 1735.12,
+   "speaker": null,
+   "text": "So the interface and like how you actually kind of construct templates, how you structure your prompts, that does influence how these models like can be useful or not useful or produce like surprising things and applications."
+  },
+  {
+   "start": 1735.12,
+   "end": 1753.92,
+   "speaker": null,
+   "text": "Yeah, I mean, you're using the UI to apply constraint that affects how the model interacts. And you can create a certain amount of an increase in the predictability of that output potentially by adding that structure in. You're basically putting guardrails around it is what you're doing versus the open ended approach."
+  },
+  {
+   "start": 1753.92,
+   "end": 1762.92,
+   "speaker": null,
+   "text": "okay so we got a little bit into prompting i i'm curious chris um so like there's this term now"
+  },
+  {
+   "start": 1762.92,
+   "end": 1768.22,
+   "speaker": null,
+   "text": "prompt engineering i don't know if so this is the first time we've actually talked about this"
+  },
+  {
+   "start": 1768.22,
+   "end": 1775.6,
+   "speaker": null,
+   "text": "either on the show or off the show do you think prompt engineering is like a new thing like is my"
+  },
+  {
+   "start": 1775.6,
+   "end": 1781.74,
+   "speaker": null,
+   "text": "job title in two years going to be prompt engineer rather than data scientist that's an interesting"
+  },
+  {
+   "start": 1781.74,
+   "end": 1786.62,
+   "speaker": null,
+   "text": "question, Daniel. I will say I don't think that they are the same thing. I think that we are seeing"
+  },
+  {
+   "start": 1786.62,
+   "end": 1792.3,
+   "speaker": null,
+   "text": "the availability of these large models through prompts that are hosted at these large organizations"
+  },
+  {
+   "start": 1792.3,
+   "end": 1798.6,
+   "speaker": null,
+   "text": "instead of us having to create all of the models themselves. I think both approaches to AI will"
+  },
+  {
+   "start": 1798.6,
+   "end": 1804.04,
+   "speaker": null,
+   "text": "continue in a big way. So I don't think this is an either or. I think this is a both and with both"
+  },
+  {
+   "start": 1804.04,
+   "end": 1811.06,
+   "speaker": null,
+   "text": "growing exponentially. Interesting. Yeah. So to some degree, titles and all of that is irrelevant."
+  },
+  {
+   "start": 1811.06,
+   "end": 1838.54,
+   "speaker": null,
+   "text": "I do think that the, and we kind of touched on this when I talked to Jay Almar last week, listened to the previous episode for some of his opinions, talked about this like level on top of the model training, which is this sort of solutioning applied application level kind of usage and chaining of these models together, which might involve whether it's fine tuning or prompting or whatever."
+  },
+  {
+   "start": 1838.54,
+   "end": 1849.68,
+   "speaker": null,
+   "text": "there's this level of applied user sort of expertise that's needed, which I think there's a lot of"
+  },
+  {
+   "start": 1849.68,
+   "end": 1854.76,
+   "speaker": null,
+   "text": "ambiguity around right now in the industry. There's certain people that are doing that layer very well"
+  },
+  {
+   "start": 1854.76,
+   "end": 1859.56,
+   "speaker": null,
+   "text": "and certain people that are really struggling with it. So I do think that a lot of those"
+  },
+  {
+   "start": 1859.56,
+   "end": 1868.0,
+   "speaker": null,
+   "text": "interactions at the sort of prompting, chaining, fine tuning level are going to be on our mind as"
+  },
+  {
+   "start": 1868.0,
+   "end": 1872.98,
+   "speaker": null,
+   "text": "data scientists, as machine learning engineers, whatever your title is, I think that level is"
+  },
+  {
+   "start": 1872.98,
+   "end": 1877.68,
+   "speaker": null,
+   "text": "going to be a level that we're going to operate at a lot. Not just the, as you mentioned, like"
+  },
+  {
+   "start": 1877.68,
+   "end": 1883.14,
+   "speaker": null,
+   "text": "structure your data, train a model level. I agree. I think that there is an analog."
+  },
+  {
+   "start": 1883.7,
+   "end": 1890.9,
+   "speaker": null,
+   "text": "We have a habit on the show across many episodes of talking about that AI is still software and not"
+  },
+  {
+   "start": 1890.9,
+   "end": 1895.7,
+   "speaker": null,
+   "text": "to lose fact of if you're going to implement it in the world in some capacity, you're wrapping"
+  },
+  {
+   "start": 1895.7,
+   "end": 1901.26,
+   "speaker": null,
+   "text": "software and you have an infrastructure around that and prompt engineering to some degree is not"
+  },
+  {
+   "start": 1901.26,
+   "end": 1907.76,
+   "speaker": null,
+   "text": "a perfect analogy but there's an analogy between doing um ui and ux uh user interface and user"
+  },
+  {
+   "start": 1907.76,
+   "end": 1914.44,
+   "speaker": null,
+   "text": "experience on the software side in that it's the interaction that your model is having uh just as"
+  },
+  {
+   "start": 1914.44,
+   "end": 1919.14,
+   "speaker": null,
+   "text": "you've had software uh that's doing interaction and is it a different type of interaction that"
+  },
+  {
+   "start": 1919.14,
+   "end": 1925.58,
+   "speaker": null,
+   "text": "requires different things absolutely but um it is a layer where i think they'll for these cloud-based"
+  },
+  {
+   "start": 1925.58,
+   "end": 1931.6,
+   "speaker": null,
+   "text": "services will become a whole skill set unto itself in terms of prompt. And that's why we're"
+  },
+  {
+   "start": 1931.6,
+   "end": 1936.88,
+   "speaker": null,
+   "text": "seeing it labeled as such at this point. Yeah. So if you think about those three prongs of what"
+  },
+  {
+   "start": 1936.88,
+   "end": 1944.64,
+   "speaker": null,
+   "text": "we talked about with the models, there's the data behind the model, there's the prompting of the"
+  },
+  {
+   "start": 1944.64,
+   "end": 1950.5,
+   "speaker": null,
+   "text": "model, and then there's the user interface around it, like the actual application level. Let's assume"
+  },
+  {
+   "start": 1950.5,
+   "end": 1955.36,
+   "speaker": null,
+   "text": "for the moment that we're not front end engineers and figuring out the user interface stuff for"
+  },
+  {
+   "start": 1955.36,
+   "end": 1962.4,
+   "speaker": null,
+   "text": "for the time being um of the data behind the model and the prompting the biggest thing that's"
+  },
+  {
+   "start": 1962.4,
+   "end": 1968.54,
+   "speaker": null,
+   "text": "under our control that guides the utility or acceptability of the output is the prompt yes"
+  },
+  {
+   "start": 1968.54,
+   "end": 1976.32,
+   "speaker": null,
+   "text": "because you know i'm not going to retrain one of these huge models for any purpose likely in any"
+  },
+  {
+   "start": 1976.32,
+   "end": 1980.5,
+   "speaker": null,
+   "text": "sort of scenario that i'm going to encounter in my career yeah i was going to make a joke i wish"
+  },
+  {
+   "start": 1980.5,
+   "end": 1986.88,
+   "speaker": null,
+   "text": "i had a computer that i was gonna say under your desk yeah i would need to find a building and have"
+  },
+  {
+   "start": 1986.88,
+   "end": 1990.88,
+   "speaker": null,
+   "text": "invidious and me some pallets but that that would be fine if you're out there and want to do that"
+  },
+  {
+   "start": 1990.88,
+   "end": 1999.78,
+   "speaker": null,
+   "text": "actually i don't think i could pay the power bill so maybe don't um anyway uh the prompt guides the"
+  },
+  {
+   "start": 1999.78,
+   "end": 2006.34,
+   "speaker": null,
+   "text": "model to generate either useful or acceptable output i've actually found a few different"
+  },
+  {
+   "start": 2006.34,
+   "end": 2012.18,
+   "speaker": null,
+   "text": "guides over time that I've found really useful and practical in terms of thinking about prompts"
+  },
+  {
+   "start": 2012.18,
+   "end": 2017.62,
+   "speaker": null,
+   "text": "and I wanted to share a couple principles from those and maybe talk through them with you"
+  },
+  {
+   "start": 2017.62,
+   "end": 2023.36,
+   "speaker": null,
+   "text": "and there's maybe different principles for like image generation models versus large language"
+  },
+  {
+   "start": 2023.36,
+   "end": 2030.06,
+   "speaker": null,
+   "text": "models but if we're talking about large language models I really like the guide from Cohere"
+  },
+  {
+   "start": 2030.06,
+   "end": 2035.7,
+   "speaker": null,
+   "text": "on prompt engineering it's reasonably short sort of like intro to like the main principles"
+  },
+  {
+   "start": 2035.7,
+   "end": 2042.68,
+   "speaker": null,
+   "text": "of prompt engineering which I find quite useful. The first main principle that they list is a prompt"
+  },
+  {
+   "start": 2042.68,
+   "end": 2048.42,
+   "speaker": null,
+   "text": "guides the model to generate useful output. That's kind of what we already said. The second"
+  },
+  {
+   "start": 2048.42,
+   "end": 2054.04,
+   "speaker": null,
+   "text": "principle that they talk about is try multiple formulations of your prompt to get the best"
+  },
+  {
+   "start": 2054.04,
+   "end": 2063.14,
+   "speaker": null,
+   "text": "generations. So one kind of general principle here is that some experimentation I think is needed"
+  },
+  {
+   "start": 2063.14,
+   "end": 2081.36,
+   "speaker": null,
+   "text": "And in certain cases, you might even need multiple prompts to accomplish your hoped for outcome, right? Like it may not just be one prompt that creates useful output for you in your application, but you might need to cycle through multiple prompts or chain multiple prompts together."
+  },
+  {
+   "start": 2081.36,
+   "end": 2087.86,
+   "speaker": null,
+   "text": "and you very likely need to experiment with the format of those prompts to get the best"
+  },
+  {
+   "start": 2087.86,
+   "end": 2094.38,
+   "speaker": null,
+   "text": "generation. So that's kind of like part of this prompt engineering is doing a bit of that"
+  },
+  {
+   "start": 2094.38,
+   "end": 2100.02,
+   "speaker": null,
+   "text": "exploratory prompt engineering. Maybe I just coined that term. Maybe I should trademark that"
+  },
+  {
+   "start": 2100.02,
+   "end": 2106.86,
+   "speaker": null,
+   "text": "IPE instead of EDA, exploratory data analysis, exploratory prompt engineering."
+  },
+  {
+   "start": 2107.58,
+   "end": 2107.86,
+   "speaker": null,
+   "text": "There you go."
+  },
+  {
+   "start": 2107.92,
+   "end": 2109.3,
+   "speaker": null,
+   "text": "A little TM at the bottom."
+  },
+  {
+   "start": 2109.94,
+   "end": 2114.72,
+   "speaker": null,
+   "text": "Is there any guidance that you've come across in terms of how to structure prompts?"
+  },
+  {
+   "start": 2114.72,
+   "end": 2119.58,
+   "speaker": null,
+   "text": "If you're doing multiple prompts to hone it versus one that's trying to do that, or whether"
+  },
+  {
+   "start": 2119.58,
+   "end": 2124.32,
+   "speaker": null,
+   "text": "it's two or three, have you seen anything that kind of gives us some guidance on how"
+  },
+  {
+   "start": 2124.32,
+   "end": 2125.16,
+   "speaker": null,
+   "text": "we might think about it?"
+  },
+  {
+   "start": 2125.52,
+   "end": 2132.84,
+   "speaker": null,
+   "text": "So yeah, this definitely gets to, I think, the third principle from Cohere and one that I'll"
+  },
+  {
+   "start": 2132.84,
+   "end": 2140.96,
+   "speaker": null,
+   "text": "emphasize from another source to just describe the task and the general setting so uh the way"
+  },
+  {
+   "start": 2140.96,
+   "end": 2146.52,
+   "speaker": null,
+   "text": "that cohere describes is it's often useful to include additional components of the task description"
+  },
+  {
+   "start": 2146.52,
+   "end": 2151.6,
+   "speaker": null,
+   "text": "naturally then these tend to come after the input text we're trying to process so"
+  },
+  {
+   "start": 2151.6,
+   "end": 2159.3,
+   "speaker": null,
+   "text": "so another um good uh resource here which we'll link in our show notes is actually a lecture"
+  },
+  {
+   "start": 2159.3,
+   "end": 2165.64,
+   "speaker": null,
+   "text": "from Elvis Savaria from DARE AI with slides online as well."
+  },
+  {
+   "start": 2165.76,
+   "end": 2167.76,
+   "speaker": null,
+   "text": "And he has this nice picture in his slides,"
+  },
+  {
+   "start": 2167.76,
+   "end": 2168.9,
+   "speaker": null,
+   "text": "if you look up his slides,"
+  },
+  {
+   "start": 2169.34,
+   "end": 2173.54,
+   "speaker": null,
+   "text": "where he kind of gives the elements of a typical prompt."
+  },
+  {
+   "start": 2173.72,
+   "end": 2176.12,
+   "speaker": null,
+   "text": "So the way you can think about a typical prompt"
+  },
+  {
+   "start": 2176.12,
+   "end": 2179.66,
+   "speaker": null,
+   "text": "for a language model is with instructions,"
+  },
+  {
+   "start": 2180.7,
+   "end": 2183.78,
+   "speaker": null,
+   "text": "context, input data, and an output indicator."
+  },
+  {
+   "start": 2184.12,
+   "end": 2188.04,
+   "speaker": null,
+   "text": "So the instructions are like you telling the model"
+  },
+  {
+   "start": 2188.04,
+   "end": 2189.18,
+   "speaker": null,
+   "text": "what you want to happen."
+  },
+  {
+   "start": 2189.3,
+   "end": 2195.06,
+   "speaker": null,
+   "text": "So the example that that's given here is classify the text into neutral, negative or positive."
+  },
+  {
+   "start": 2195.38,
+   "end": 2198.38,
+   "speaker": null,
+   "text": "So like they're trying to do some type of sentiment analysis, right?"
+  },
+  {
+   "start": 2198.38,
+   "end": 2200.76,
+   "speaker": null,
+   "text": "Classify the text in the neutral, negative or positive."
+  },
+  {
+   "start": 2201.76,
+   "end": 2206.08,
+   "speaker": null,
+   "text": "And maybe there's some like additional context that you give around that."
+  },
+  {
+   "start": 2206.4,
+   "end": 2211.72,
+   "speaker": null,
+   "text": "Then there's input data, which is like classify the text in a neutral, negative, positive."
+  },
+  {
+   "start": 2211.8,
+   "end": 2213.94,
+   "speaker": null,
+   "text": "And then you say text colon."
+  },
+  {
+   "start": 2214.26,
+   "end": 2215.16,
+   "speaker": null,
+   "text": "There it is."
+  },
+  {
+   "start": 2215.18,
+   "end": 2216.12,
+   "speaker": null,
+   "text": "Like there's my text."
+  },
+  {
+   "start": 2216.2,
+   "end": 2217.18,
+   "speaker": null,
+   "text": "There's my input data."
+  },
+  {
+   "start": 2217.18,
+   "end": 2224.06,
+   "speaker": null,
+   "text": "and then you provide an output indicator so sentiment colon and that's where you expect"
+  },
+  {
+   "start": 2224.06,
+   "end": 2228.94,
+   "speaker": null,
+   "text": "there to be an auto completion of sentiment right like if you set up everything right hopefully you"
+  },
+  {
+   "start": 2228.94,
+   "end": 2235.6,
+   "speaker": null,
+   "text": "get either neutral negative or positive so you've described the task you've provided your input data"
+  },
+  {
+   "start": 2235.6,
+   "end": 2242.56,
+   "speaker": null,
+   "text": "and then you've provided an output indicator so that's kind of a way in coheres language what they"
+  },
+  {
+   "start": 2242.56,
+   "end": 2249.92,
+   "speaker": null,
+   "text": "talk about as describing the task and the general setting. But I like how how you could think about"
+  },
+  {
+   "start": 2249.92,
+   "end": 2254.92,
+   "speaker": null,
+   "text": "this as instructions, input data and output indicator. Yeah, I like the structure to kind"
+  },
+  {
+   "start": 2254.92,
+   "end": 2259.54,
+   "speaker": null,
+   "text": "of providing that for us in terms of how to be thinking about it, because that at the start of"
+  },
+  {
+   "start": 2259.54,
+   "end": 2264.18,
+   "speaker": null,
+   "text": "our conversation, that was what I was struggling with is how to conceive of the problem to begin"
+  },
+  {
+   "start": 2264.18,
+   "end": 2269.7,
+   "speaker": null,
+   "text": "with, to set that up. So yeah, really good stuff. Yeah. And to give some other examples here,"
+  },
+  {
+   "start": 2269.7,
+   "end": 2277.98,
+   "speaker": null,
+   "text": "Another one I see is this is a conversation between a customer and a polite, helpful customer service agency."
+  },
+  {
+   "start": 2278.68,
+   "end": 2280.96,
+   "speaker": null,
+   "text": "Question of the customer, colon."
+  },
+  {
+   "start": 2281.1,
+   "end": 2282.5,
+   "speaker": null,
+   "text": "Again, that's my input, right?"
+  },
+  {
+   "start": 2282.56,
+   "end": 2283.42,
+   "speaker": null,
+   "text": "Here's my question."
+  },
+  {
+   "start": 2284.22,
+   "end": 2286.78,
+   "speaker": null,
+   "text": "And then response, colon."
+  },
+  {
+   "start": 2287.88,
+   "end": 2288.24,
+   "speaker": null,
+   "text": "Boom."
+  },
+  {
+   "start": 2288.48,
+   "end": 2289.98,
+   "speaker": null,
+   "text": "Yeah, like you hope to get something good."
+  },
+  {
+   "start": 2290.1,
+   "end": 2292.9,
+   "speaker": null,
+   "text": "You hope and you hope you provided context, right?"
+  },
+  {
+   "start": 2292.92,
+   "end": 2295.34,
+   "speaker": null,
+   "text": "You hope that it's polite and helpful, right?"
+  },
+  {
+   "start": 2295.34,
+   "end": 2303.78,
+   "speaker": null,
+   "text": "yeah again that that task context input data and output indicator the last thing that cohere"
+  },
+  {
+   "start": 2303.78,
+   "end": 2309.38,
+   "speaker": null,
+   "text": "recommends is show the model what you'd like to see in other words give some examples right so"
+  },
+  {
+   "start": 2309.38,
+   "end": 2315.42,
+   "speaker": null,
+   "text": "if you're concerned about maybe the model kind of getting the context of what you're trying to"
+  },
+  {
+   "start": 2315.42,
+   "end": 2321.56,
+   "speaker": null,
+   "text": "to do you can give some examples right like one example they say their task description is"
+  },
+  {
+   "start": 2321.56,
+   "end": 2327.66,
+   "speaker": null,
+   "text": "this is a movie review sentiment classifier. Here's the review. And they give one. The review"
+  },
+  {
+   "start": 2327.66,
+   "end": 2333.8,
+   "speaker": null,
+   "text": "is positive. That's the output. Another review. What a waste of time. This review is negative,"
+  },
+  {
+   "start": 2333.8,
+   "end": 2338.36,
+   "speaker": null,
+   "text": "right? And then you can just start out like you're teaching a child, right? You're giving examples of"
+  },
+  {
+   "start": 2338.36,
+   "end": 2343.3,
+   "speaker": null,
+   "text": "what you're trying to do. And then eventually you provide your output indicator and, and get"
+  },
+  {
+   "start": 2343.3,
+   "end": 2350.02,
+   "speaker": null,
+   "text": "something right. Absolutely. This is a great, great find here. Yeah. So we'll link that in our"
+  },
+  {
+   "start": 2350.02,
+   "end": 2356.3,
+   "speaker": null,
+   "text": "show notes um it is interesting to think about like how this carries over into the generative"
+  },
+  {
+   "start": 2356.3,
+   "end": 2366.7,
+   "speaker": null,
+   "text": "image space i would say some of it carries over quite well um and there's other guides that will"
+  },
+  {
+   "start": 2366.7,
+   "end": 2371.1,
+   "speaker": null,
+   "text": "there's a few actually that i've looked at over time that are useful that i'll link in the show"
+  },
+  {
+   "start": 2371.1,
+   "end": 2378.8,
+   "speaker": null,
+   "text": "notes around like prompt engineering for images but um some of the things that you can provide are"
+  },
+  {
+   "start": 2378.8,
+   "end": 2387.64,
+   "speaker": null,
+   "text": "like style keywords like again giving the task like generate a painting for me in the style of"
+  },
+  {
+   "start": 2387.64,
+   "end": 2394.38,
+   "speaker": null,
+   "text": "xyz right so you can give that you could even give an artist or another image as a reference like"
+  },
+  {
+   "start": 2394.38,
+   "end": 2401.44,
+   "speaker": null,
+   "text": "a link to an image or an artist like in the style of van gogh or or whatever you need to kind of"
+  },
+  {
+   "start": 2401.44,
+   "end": 2407.8,
+   "speaker": null,
+   "text": "maybe use multiple adjectives potentially to help the model help the prompting beautiful"
+  },
+  {
+   "start": 2407.8,
+   "end": 2417.16,
+   "speaker": null,
+   "text": "realistic colorful massive you can use quality keywords like low medium high 4k 8k i don't i"
+  },
+  {
+   "start": 2417.16,
+   "end": 2422.04,
+   "speaker": null,
+   "text": "don't even know what 8k is um my monitor is definitely not 8k yeah it's too expensive is"
+  },
+  {
+   "start": 2422.04,
+   "end": 2430.2,
+   "speaker": null,
+   "text": "what it is it's too expensive um i thought one that was emphasized with image prompts is maybe"
+  },
+  {
+   "start": 2430.2,
+   "end": 2441.24,
+   "speaker": null,
+   "text": "considering using like words to filter out certain qualities of an image so like here's like show me"
+  },
+  {
+   "start": 2441.24,
+   "end": 2449.32,
+   "speaker": null,
+   "text": "a picture of you know fried chicken on a plate without gravy at all right like there's gonna"
+  },
+  {
+   "start": 2449.32,
+   "end": 2454.98,
+   "speaker": null,
+   "text": "be no sauce of any kind like I want I don't want there to be sauce so like also thinking in the"
+  },
+  {
+   "start": 2454.98,
+   "end": 2460.64,
+   "speaker": null,
+   "text": "negative sense. And I think this would also carry over to the tech side, right? Like generate a blog"
+  },
+  {
+   "start": 2460.64,
+   "end": 2467.66,
+   "speaker": null,
+   "text": "post for me, blah, blah, blah, blah, blah. And do not mention X and Y and Z, right?"
+  },
+  {
+   "start": 2468.16,
+   "end": 2474.58,
+   "speaker": null,
+   "text": "Yes. As you were talking through that, I was thinking back earlier in the conversation when"
+  },
+  {
+   "start": 2474.58,
+   "end": 2480.12,
+   "speaker": null,
+   "text": "we were kind of, you know, how many giraffes have landed on the moon. And I was thinking how useful"
+  },
+  {
+   "start": 2480.12,
+   "end": 2485.38,
+   "speaker": null,
+   "text": "what you're talking about is if you're a practitioner and you're trying to help yourself"
+  },
+  {
+   "start": 2485.38,
+   "end": 2491.08,
+   "speaker": null,
+   "text": "and your users use these models effectively, that was some really good guidance there."
+  },
+  {
+   "start": 2491.2,
+   "end": 2496.74,
+   "speaker": null,
+   "text": "And I think that's a lot more useful than specifically trying to kind of trip the model"
+  },
+  {
+   "start": 2496.74,
+   "end": 2501.9,
+   "speaker": null,
+   "text": "up to see what the limits are on that. I think if you can come up with a structure, if you're a"
+  },
+  {
+   "start": 2501.9,
+   "end": 2505.82,
+   "speaker": null,
+   "text": "startup out there or something like that, and you can take some of these learnings today that we've"
+  },
+  {
+   "start": 2505.82,
+   "end": 2511.16,
+   "speaker": null,
+   "text": "talked about and apply them, I think I'm pretty optimistic in terms of what, uh, what's possible"
+  },
+  {
+   "start": 2511.16,
+   "end": 2515.58,
+   "speaker": null,
+   "text": "here. The, this particular, uh, page here that we've been talking about for a little while has"
+  },
+  {
+   "start": 2515.58,
+   "end": 2520.86,
+   "speaker": null,
+   "text": "been quite good. Yeah. Yeah. I think it's, it's a starting point. It is, as I mentioned, we'll"
+  },
+  {
+   "start": 2520.86,
+   "end": 2525.74,
+   "speaker": null,
+   "text": "link to some of these resources in our show notes. So I encourage you, we're going to link"
+  },
+  {
+   "start": 2525.74,
+   "end": 2531.26,
+   "speaker": null,
+   "text": "to practical things. These aren't things that, you know, have been sponsored and we're trying"
+  },
+  {
+   "start": 2531.26,
+   "end": 2536.16,
+   "speaker": null,
+   "text": "to sell something. These are links to what we found to be practical and thinking about these"
+  },
+  {
+   "start": 2536.16,
+   "end": 2542.88,
+   "speaker": null,
+   "text": "topics. So check out the show notes, check out those links and try some of these things. And we"
+  },
+  {
+   "start": 2542.88,
+   "end": 2549.12,
+   "speaker": null,
+   "text": "would love for you to come into our Slack channel or LinkedIn page or Twitter, wherever you can find"
+  },
+  {
+   "start": 2549.12,
+   "end": 2553.56,
+   "speaker": null,
+   "text": "us and share some of the cool prompts that that you've been working on and what they're like and"
+  },
+  {
+   "start": 2553.56,
+   "end": 2559.2,
+   "speaker": null,
+   "text": "what output you're getting. But yeah, this was this was useful for me to to talk through with"
+  },
+  {
+   "start": 2559.2,
+   "end": 2563.7,
+   "speaker": null,
+   "text": "you, Chris. It was a good time. It was a good conversation. It's definitely one that I learned"
+  },
+  {
+   "start": 2563.7,
+   "end": 2570.46,
+   "speaker": null,
+   "text": "a lot on. Thanks for taking us through that. Yeah. Yeah. Well, we'll see you soon for who knows what"
+  },
+  {
+   "start": 2570.46,
+   "end": 2575.36,
+   "speaker": null,
+   "text": "the AI world will be like next week, but we'll still be here. We'll still be here. Talk to you"
+  },
+  {
+   "start": 2575.36,
+   "end": 2591.08,
+   "speaker": null,
+   "text": "later. Thank you for listening to Practical AI. Your next step is to subscribe now if you haven't"
+  },
+  {
+   "start": 2591.08,
+   "end": 2596.0,
+   "speaker": null,
+   "text": "already. And if you're a longtime listener of the show, help us reach more people by sharing"
+  },
+  {
+   "start": 2596.0,
+   "end": 2601.16,
+   "speaker": null,
+   "text": "practical ai with your friends and colleagues thanks once again to fastly and fly for partnering"
+  },
+  {
+   "start": 2601.16,
+   "end": 2607.6,
+   "speaker": null,
+   "text": "with us to bring you all changetog podcasts check out what they're up to at fastly.com and fly.io"
+  },
+  {
+   "start": 2607.6,
+   "end": 2612.02,
+   "speaker": null,
+   "text": "and to our beat freaking residents breakmaster cylinder for continuously cranking out"
+  },
+  {
+   "start": 2612.02,
+   "end": 2615.98,
+   "speaker": null,
+   "text": "the best beats in the biz that's all for now we'll talk to you again next time"
+  }
+ ]
+}

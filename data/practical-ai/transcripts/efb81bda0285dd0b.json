@@ -1,0 +1,2634 @@
+{
+ "filename": "efb81bda0285dd0b",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Causal inference"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: With all the LLM hype, it’s worth remembering that enterprise stakeholders want answers to “why” questions. Enter causal inference. Paul Hünermund has been doing research and writing on this topic for some time and joins us to introduce the topic. He also shares some"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "relevant trends and some tips for getting started with methods including double machine learning, experimentation, difference-in-difference, and more. Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "fly.io/changelog and check out the speedrun in their docs. Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today. Featuring: Paul Hünermund – Website, LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Show Notes: How Can Causal Machine Learning Improve Business Decisions? Causal Inference is More than Fitting the Data Well Causal Data Science in Practice Causal Discovery DoWhy Github The Book of Why Causal Data Science Meeting Paul’s study on causal ML adoption in industry (incl. an overview of"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "useful software packages in Table 3) Causal Data Science MOOC on Udemy Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.67,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.77,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.19,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 36.83,
+   "end": 49.82,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I'm a data scientist"
+  },
+  {
+   "start": 49.82,
+   "end": 54.88,
+   "speaker": null,
+   "text": "building a tool called PredictionGuard. And I'm joined as always by my co-host,"
+  },
+  {
+   "start": 55.04,
+   "end": 59.5,
+   "speaker": null,
+   "text": "Chris Benson, who is a tech strategist at Lockheed Martin. How are you doing, Chris?"
+  },
+  {
+   "start": 60.04,
+   "end": 64.64,
+   "speaker": null,
+   "text": "I am doing very well. I've been watching you building PredictionGuard from afar and"
+  },
+  {
+   "start": 64.64,
+   "end": 67.22,
+   "speaker": null,
+   "text": "looking forward to hearing more about it in the days ahead."
+  },
+  {
+   "start": 67.22,
+   "end": 79.34,
+   "speaker": null,
+   "text": "It's a fun one. We'll talk about it in more detail soon. And the causal reasons why I ended up doing those things that I'm doing."
+  },
+  {
+   "start": 79.68,
+   "end": 80.68,
+   "speaker": null,
+   "text": "Could that be a transition?"
+  },
+  {
+   "start": 80.96,
+   "end": 95.3,
+   "speaker": null,
+   "text": "Yes. Speaking of cause and effect and causal things, we're really privileged today to have with us Paul Hunermund, who's an assistant professor at Copenhagen Business School. Welcome, Paul."
+  },
+  {
+   "start": 95.56,
+   "end": 97.1,
+   "speaker": null,
+   "text": "Hi, Daniel. Hi, Chris."
+  },
+  {
+   "start": 97.72,
+   "end": 98.42,
+   "speaker": null,
+   "text": "Thanks for having me."
+  },
+  {
+   "start": 98.86,
+   "end": 99.54,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 99.56,
+   "end": 101.24,
+   "speaker": null,
+   "text": "It's great to have you here."
+  },
+  {
+   "start": 101.4,
+   "end": 106.06,
+   "speaker": null,
+   "text": "And I think also this is so cool because I think the topic that we're going to talk about"
+  },
+  {
+   "start": 106.06,
+   "end": 112.24,
+   "speaker": null,
+   "text": "is so very practical and important because I've tried to do, as many of our listeners"
+  },
+  {
+   "start": 112.24,
+   "end": 118.18,
+   "speaker": null,
+   "text": "know, my wife owns a business and I've tried to do a bunch of like analytics or like predictive"
+  },
+  {
+   "start": 118.18,
+   "end": 122.44,
+   "speaker": null,
+   "text": "things for her over the years, just out of either need or fun."
+  },
+  {
+   "start": 122.44,
+   "end": 132.44,
+   "speaker": null,
+   "text": "And often the question is like, why is the prediction that or what, like for a business person, like they're wanting to know what is the attribution?"
+  },
+  {
+   "start": 133.2,
+   "end": 136.24,
+   "speaker": null,
+   "text": "What is the behavior behind this thing that I'm seeing?"
+  },
+  {
+   "start": 136.38,
+   "end": 144.68,
+   "speaker": null,
+   "text": "So you're an expert in causal AI, causal machine learning, and have been doing research in this area and are very well versed in it."
+  },
+  {
+   "start": 144.68,
+   "end": 156.72,
+   "speaker": null,
+   "text": "And I'm wondering if you can, as you start out here, just like give a brief understanding to everyone about like, what do you mean when you say causal AI or causal machine learning?"
+  },
+  {
+   "start": 157.02,
+   "end": 165.44,
+   "speaker": null,
+   "text": "And how maybe is that differentiated from what people might commonly think of when they think of AI or machine learning?"
+  },
+  {
+   "start": 165.86,
+   "end": 173.66,
+   "speaker": null,
+   "text": "So, I mean, there are many names, causal AI, causal machine learning, causal inference, I think is the more traditional term."
+  },
+  {
+   "start": 173.66,
+   "end": 188.56,
+   "speaker": null,
+   "text": "But I think the basic idea is pretty intuitive for everyone who works with data is that if we look at correlations and patterns in the data, sometimes they can produce quite surprising and probably nonsense results."
+  },
+  {
+   "start": 188.56,
+   "end": 197.42,
+   "speaker": null,
+   "text": "I mean, we all know the story about ice cream sales and shark attacks that are highly correlated over the course of the year."
+  },
+  {
+   "start": 198.06,
+   "end": 205.34,
+   "speaker": null,
+   "text": "Chocolate consumption and Nobel Prize winners in the country, right, probably driven by Switzerland predominantly."
+  },
+  {
+   "start": 206.22,
+   "end": 210.76,
+   "speaker": null,
+   "text": "Storks and the babies, right, like the stock population and fertility rates are correlated."
+  },
+  {
+   "start": 211.4,
+   "end": 217.2,
+   "speaker": null,
+   "text": "With these examples, we usually use them in the classroom as sort of like a caveat, right?"
+  },
+  {
+   "start": 217.2,
+   "end": 224.08,
+   "speaker": null,
+   "text": "wait a minute a correlation is not causation people have heard this term but then causal"
+  },
+  {
+   "start": 224.08,
+   "end": 230.44,
+   "speaker": null,
+   "text": "inference and causal machine learning is really this idea of taking causality seriously and"
+  },
+  {
+   "start": 230.44,
+   "end": 237.72,
+   "speaker": null,
+   "text": "trying to build tools algorithms that allow you to draw causal inference from data to distinguish"
+  },
+  {
+   "start": 237.72,
+   "end": 244.8,
+   "speaker": null,
+   "text": "cause and effect and weed out the kind of nonsense correlations and yeah that comes with a different"
+  },
+  {
+   "start": 244.8,
+   "end": 250.16,
+   "speaker": null,
+   "text": "tool set. So, I mean, you can approach this from a purely algorithmic point of view and you would"
+  },
+  {
+   "start": 250.16,
+   "end": 256.0,
+   "speaker": null,
+   "text": "probably apply different tools than standard machine learning. It goes even deeper. There's"
+  },
+  {
+   "start": 256.0,
+   "end": 261.9,
+   "speaker": null,
+   "text": "a whole epistemological point about it. Well, if you want to do causal inference, you cannot do this"
+  },
+  {
+   "start": 261.9,
+   "end": 268.94,
+   "speaker": null,
+   "text": "in a purely model three way. You actually need background knowledge, expert domain knowledge in"
+  },
+  {
+   "start": 268.94,
+   "end": 274.06,
+   "speaker": null,
+   "text": "order to do this, in order to, for example, distinguish between possible alternative"
+  },
+  {
+   "start": 274.06,
+   "end": 280.68,
+   "speaker": null,
+   "text": "explanations. And that is a whole paradigm shift in terms of how we approach data and how we"
+  },
+  {
+   "start": 280.68,
+   "end": 286.06,
+   "speaker": null,
+   "text": "approach machine learning. Well, and then my last word on this is what's the difference to standard"
+  },
+  {
+   "start": 286.06,
+   "end": 291.74,
+   "speaker": null,
+   "text": "machine learning is that, well, standard machine learning, the bulk of it is really correlation"
+  },
+  {
+   "start": 291.74,
+   "end": 296.82,
+   "speaker": null,
+   "text": "based. I mean, all the tools that we're having, deep learning, support vector machines, and so"
+  },
+  {
+   "start": 296.82,
+   "end": 303.84,
+   "speaker": null,
+   "text": "on, those are predictive tools. Prediction means correlation, finding, detecting patterns and data."
+  },
+  {
+   "start": 304.06,
+   "end": 326.78,
+   "speaker": null,
+   "text": "And so they're not suitable for it. I mean, there's a branch of AI that is reinforcement learning. Maybe we could talk about this later that goes more in the direction of actually intervening yourself. The learner intervenes itself in the environment. So that goes in the right direction, but it's not getting there a full way. This is the main difference to standard machine learning."
+  },
+  {
+   "start": 326.78,
+   "end": 333.8,
+   "speaker": null,
+   "text": "That kind of gets to the what, I guess, of what is causal AI, causal machine learning,"
+  },
+  {
+   "start": 333.96,
+   "end": 334.7,
+   "speaker": null,
+   "text": "causal inference."
+  },
+  {
+   "start": 335.44,
+   "end": 340.46,
+   "speaker": null,
+   "text": "I guess the next question that's probably a good foundational one is the why."
+  },
+  {
+   "start": 340.86,
+   "end": 344.16,
+   "speaker": null,
+   "text": "And maybe this is even exacerbated in recent times."
+  },
+  {
+   "start": 344.24,
+   "end": 348.88,
+   "speaker": null,
+   "text": "I don't know if you've seen this with all of this sort of hype around large language models"
+  },
+  {
+   "start": 348.88,
+   "end": 355.02,
+   "speaker": null,
+   "text": "that are incredibly non-interpretable or produce things that are very factually incorrect"
+  },
+  {
+   "start": 355.02,
+   "end": 356.64,
+   "speaker": null,
+   "text": "or unexplainable."
+  },
+  {
+   "start": 356.78,
+   "end": 363.44,
+   "speaker": null,
+   "text": "but how should a data scientist working in an enterprise, let's say, like why should they care"
+  },
+  {
+   "start": 363.44,
+   "end": 371.38,
+   "speaker": null,
+   "text": "about causal inference rather than just making good predictions, let's say? Yeah, so maybe it helps"
+  },
+  {
+   "start": 371.38,
+   "end": 377.24,
+   "speaker": null,
+   "text": "if I've defined first what I mean exactly with causal inference, because there's actually a neat"
+  },
+  {
+   "start": 377.24,
+   "end": 382.56,
+   "speaker": null,
+   "text": "definition by James Woodward, which is a philosopher of science, who said that causal"
+  },
+  {
+   "start": 382.56,
+   "end": 387.92,
+   "speaker": null,
+   "text": "inference or causal machine learning is a special kind of prediction problem so in a sense it is a"
+  },
+  {
+   "start": 387.92,
+   "end": 394.64,
+   "speaker": null,
+   "text": "prediction problem but here we are predicting the likely impact of an action intervention or"
+  },
+  {
+   "start": 394.64,
+   "end": 400.96,
+   "speaker": null,
+   "text": "manipulation really this idea of I do something like I increase the chocolate consumption in a"
+  },
+  {
+   "start": 400.96,
+   "end": 407.78,
+   "speaker": null,
+   "text": "country will that produce more Nobel Prize winners right in this context I think if we approach from"
+  },
+  {
+   "start": 407.78,
+   "end": 413.08,
+   "speaker": null,
+   "text": "that perspective you immediately see the value for business because in business we are always"
+  },
+  {
+   "start": 413.08,
+   "end": 420.5,
+   "speaker": null,
+   "text": "asking these kind of questions what if we do x what if we implement this new hr policy what if"
+  },
+  {
+   "start": 420.5,
+   "end": 426.92,
+   "speaker": null,
+   "text": "we enter a new market should we invest in this product or another product so business always"
+  },
+  {
+   "start": 426.92,
+   "end": 433.6,
+   "speaker": null,
+   "text": "involves actions interventions and we want to forecast predict the likely outcomes of this"
+  },
+  {
+   "start": 433.6,
+   "end": 440.1,
+   "speaker": null,
+   "text": "that would be well what causal inference people call the interventional level then one level"
+  },
+  {
+   "start": 440.1,
+   "end": 447.52,
+   "speaker": null,
+   "text": "above that is the counterfactual level so counterfactual meaning we're reasoning about"
+  },
+  {
+   "start": 447.52,
+   "end": 454.5,
+   "speaker": null,
+   "text": "two states of the world had i not taken the aspirin this morning would my headache be be worse"
+  },
+  {
+   "start": 454.5,
+   "end": 461.24,
+   "speaker": null,
+   "text": "today still these kind of questions and they are also very relevant in sort of hindsight"
+  },
+  {
+   "start": 461.24,
+   "end": 467.46,
+   "speaker": null,
+   "text": "side retrospective like was it again HR policy that we implemented that improved employee"
+  },
+  {
+   "start": 467.46,
+   "end": 473.24,
+   "speaker": null,
+   "text": "satisfaction and so forth. So immediately relevant in all sorts of domains in the business world"
+  },
+  {
+   "start": 473.24,
+   "end": 481.3,
+   "speaker": null,
+   "text": "specifically in AI we're talking about fundamental problems in AI which is fairness, robustness,"
+  },
+  {
+   "start": 481.4,
+   "end": 487.38,
+   "speaker": null,
+   "text": "explainability and I believe that causal AI has to say something in all of these domains so there's"
+  },
+  {
+   "start": 487.38,
+   "end": 494.58,
+   "speaker": null,
+   "text": "also an immediate practical value in this. Let me ask you a question on, I want to throw another"
+  },
+  {
+   "start": 494.58,
+   "end": 500.94,
+   "speaker": null,
+   "text": "term that we haven't used yet that sometimes gets thrown in in casual causal conversations, say that"
+  },
+  {
+   "start": 500.94,
+   "end": 506.74,
+   "speaker": null,
+   "text": "10 times fast, determinism versus non-determinism, because we have a habit of applying that at a high"
+  },
+  {
+   "start": 506.74,
+   "end": 511.24,
+   "speaker": null,
+   "text": "level with AI models and say, oh, they're non-deterministic. And there's a certain"
+  },
+  {
+   "start": 511.24,
+   "end": 518.34,
+   "speaker": null,
+   "text": "expectation over the years in training AI models that are non-deterministic in terms of you do have"
+  },
+  {
+   "start": 518.34,
+   "end": 524.12,
+   "speaker": null,
+   "text": "that disconnect in terms of understanding that causality from beginning to end. Can you kind of"
+  },
+  {
+   "start": 524.12,
+   "end": 528.72,
+   "speaker": null,
+   "text": "distinguish a little bit between the two terms in the sense of if someone is just kind of getting"
+  },
+  {
+   "start": 528.72,
+   "end": 532.9,
+   "speaker": null,
+   "text": "into this, they're early in data science and they're trying to go, wait a minute, I thought AI was"
+  },
+  {
+   "start": 532.9,
+   "end": 539.46,
+   "speaker": null,
+   "text": "non-deterministic, but yet causality is explainable. How do those fit together? How do those as slices"
+  },
+  {
+   "start": 539.46,
+   "end": 543.6,
+   "speaker": null,
+   "text": "of perspective on an AI model? How do they work together where you have determinism,"
+  },
+  {
+   "start": 543.74,
+   "end": 547.64,
+   "speaker": null,
+   "text": "non-determinism, and causality or not? And what are the implications of those?"
+  },
+  {
+   "start": 548.36,
+   "end": 553.62,
+   "speaker": null,
+   "text": "When I put out the definition, I use the term likely impact. And that already hints at that"
+  },
+  {
+   "start": 553.62,
+   "end": 559.38,
+   "speaker": null,
+   "text": "also causal inference, the approaches that we have being our probabilistic framework. So"
+  },
+  {
+   "start": 559.38,
+   "end": 566.52,
+   "speaker": null,
+   "text": "there's no determinism in this. What we're interested in is still a probability or contrast"
+  },
+  {
+   "start": 566.52,
+   "end": 570.84,
+   "speaker": null,
+   "text": "of two probabilities, the probability of a certain outcome that I care about"
+  },
+  {
+   "start": 570.84,
+   "end": 574.6,
+   "speaker": null,
+   "text": "if I had taken the specific action"
+  },
+  {
+   "start": 574.6,
+   "end": 578.5,
+   "speaker": null,
+   "text": "or if I hadn't. So these are factual questions, but it's still, there's"
+  },
+  {
+   "start": 578.5,
+   "end": 582.56,
+   "speaker": null,
+   "text": "no determinism in the sense that if I implement something, it will always"
+  },
+  {
+   "start": 582.56,
+   "end": 585.92,
+   "speaker": null,
+   "text": "work or we will always have success with this product and so forth."
+  },
+  {
+   "start": 586.58,
+   "end": 590.5,
+   "speaker": null,
+   "text": "There's an interesting, I think, sort of intellectual history because the"
+  },
+  {
+   "start": 590.5,
+   "end": 594.1,
+   "speaker": null,
+   "text": "frameworks that we're having in causal inference-directed acyclic graphs"
+  },
+  {
+   "start": 594.1,
+   "end": 597.62,
+   "speaker": null,
+   "text": "developed by Judea Pearl and these kind of people."
+  },
+  {
+   "start": 597.62,
+   "end": 602.9,
+   "speaker": null,
+   "text": "They built on actually earlier work in AI like Bayesian Nets, for example,"
+  },
+  {
+   "start": 603.48,
+   "end": 607.6,
+   "speaker": null,
+   "text": "that were at that point still a purely predictive tool,"
+  },
+  {
+   "start": 607.8,
+   "end": 611.12,
+   "speaker": null,
+   "text": "but a way or tool to deal with complexity in terms of probabilities"
+  },
+  {
+   "start": 611.12,
+   "end": 613.94,
+   "speaker": null,
+   "text": "because their expert systems were too rigid."
+  },
+  {
+   "start": 614.46,
+   "end": 616.38,
+   "speaker": null,
+   "text": "We figured that out in the 70s and 80s."
+  },
+  {
+   "start": 616.6,
+   "end": 618.66,
+   "speaker": null,
+   "text": "And building on that, then people immediately,"
+  },
+  {
+   "start": 619.16,
+   "end": 620.96,
+   "speaker": null,
+   "text": "once you reason probabilistically,"
+  },
+  {
+   "start": 620.96,
+   "end": 627.28,
+   "speaker": null,
+   "text": "people made the shortcut the mental shortcut in reasoning in terms of cause and effect probably"
+  },
+  {
+   "start": 627.28,
+   "end": 633.2,
+   "speaker": null,
+   "text": "because it's so intuitive to us but the tools were actually not ready for it yet so that was"
+  },
+  {
+   "start": 633.2,
+   "end": 638.34,
+   "speaker": null,
+   "text": "the intellectual history how we move from probabilistic ai frameworks to causal inference"
+  },
+  {
+   "start": 638.34,
+   "end": 643.56,
+   "speaker": null,
+   "text": "and again i think people immediately started to think that way because causality is such a"
+  },
+  {
+   "start": 643.56,
+   "end": 649.54,
+   "speaker": null,
+   "text": "fundamental concept for human thinking right we learn it very early in our development babies"
+  },
+  {
+   "start": 649.54,
+   "end": 655.08,
+   "speaker": null,
+   "text": "can think causally there's some psychology work that we picked that up at the age of two or so"
+  },
+  {
+   "start": 655.08,
+   "end": 661.64,
+   "speaker": null,
+   "text": "pets sometimes can think causally probably so it's a very fundamental concept have you found"
+  },
+  {
+   "start": 661.64,
+   "end": 667.22,
+   "speaker": null,
+   "text": "like in practically interacting because i know you're involved sort of in the data science"
+  },
+  {
+   "start": 667.22,
+   "end": 674.28,
+   "speaker": null,
+   "text": "community as well and have helped run events and other things related to this topic have you found"
+  },
+  {
+   "start": 674.28,
+   "end": 681.32,
+   "speaker": null,
+   "text": "data scientists are sort of because I could see some data scientists were so in the mindset of"
+  },
+  {
+   "start": 681.32,
+   "end": 687.8,
+   "speaker": null,
+   "text": "like we're making a prediction we probably understand that we're thinking about correlations"
+  },
+  {
+   "start": 687.8,
+   "end": 694.12,
+   "speaker": null,
+   "text": "in many cases I think but then it's sort of scary for us to think about like well I don't know if I"
+  },
+  {
+   "start": 694.12,
+   "end": 700.66,
+   "speaker": null,
+   "text": "want to like put out uh if I tell my executive like this is the reason that something happened"
+  },
+  {
+   "start": 700.66,
+   "end": 704.22,
+   "speaker": null,
+   "text": "And like, I can see the value of it, but how confident can I be in that?"
+  },
+  {
+   "start": 704.22,
+   "end": 710.78,
+   "speaker": null,
+   "text": "And that also gets to maybe people's, I think people during COVID and other times realized"
+  },
+  {
+   "start": 710.78,
+   "end": 719.32,
+   "speaker": null,
+   "text": "maybe how rusty they were on like basic statistical and probable probabilistic type of concepts"
+  },
+  {
+   "start": 719.32,
+   "end": 724.22,
+   "speaker": null,
+   "text": "where, you know, everyone was all of a sudden thinking about medical trials and such."
+  },
+  {
+   "start": 724.7,
+   "end": 729.26,
+   "speaker": null,
+   "text": "Have you found this sort of hesitation amongst data scientists as you've interacted with"
+  },
+  {
+   "start": 729.26,
+   "end": 735.7,
+   "speaker": null,
+   "text": "them and what maybe is some steps that data scientists can take to gain confidence in initial"
+  },
+  {
+   "start": 735.7,
+   "end": 742.32,
+   "speaker": null,
+   "text": "thinking and education around this topic? Yeah, so we talked with a lot of data scientists from"
+  },
+  {
+   "start": 742.32,
+   "end": 748.18,
+   "speaker": null,
+   "text": "industry practitioners and I don't think there's hesitation. It's actually the opposite. There's"
+  },
+  {
+   "start": 748.18,
+   "end": 754.46,
+   "speaker": null,
+   "text": "lots of interest. Of course, this is sort of a new topic you need to tool up in a different area."
+  },
+  {
+   "start": 754.46,
+   "end": 764.98,
+   "speaker": null,
+   "text": "So, I mean, that's a step that you need to take, but many people are very curious and we just simply wanted to understand sort of where are we right now?"
+  },
+  {
+   "start": 765.06,
+   "end": 771.7,
+   "speaker": null,
+   "text": "And we had a hunch that this is the toolbox that we know, predictive analytics, correlational AI."
+  },
+  {
+   "start": 772.08,
+   "end": 776.6,
+   "speaker": null,
+   "text": "And then based on that, what kind of questions practically do you address?"
+  },
+  {
+   "start": 777.06,
+   "end": 780.68,
+   "speaker": null,
+   "text": "Also, maybe in the interplay with the broad organization, right?"
+  },
+  {
+   "start": 780.74,
+   "end": 783.06,
+   "speaker": null,
+   "text": "What is it that the executives want to know?"
+  },
+  {
+   "start": 783.06,
+   "end": 789.32,
+   "speaker": null,
+   "text": "what do they approach you with and is there sort of a mismatch between the methods that you're"
+  },
+  {
+   "start": 789.32,
+   "end": 793.42,
+   "speaker": null,
+   "text": "working with and the questions that are asked and in our interviews and we did some qualitative"
+  },
+  {
+   "start": 793.42,
+   "end": 800.26,
+   "speaker": null,
+   "text": "analysis on this too we could clearly see this kind of mismatch between many questions that are"
+  },
+  {
+   "start": 800.26,
+   "end": 807.3,
+   "speaker": null,
+   "text": "asked do we actually have this causal component to it because actions forecasting interventions is"
+  },
+  {
+   "start": 807.3,
+   "end": 819.04,
+   "speaker": null,
+   "text": "So the standard tools are not up to the task for this, and that creates actually this interest in approaching causal inference and looking beyond what we currently do."
+  },
+  {
+   "start": 819.18,
+   "end": 832.2,
+   "speaker": null,
+   "text": "So one interview stuck to my mind was an IT consultant that was working a lot in the data science field, and he said, like, yeah, most of the questions that our clients asked are causal questions in the end."
+  },
+  {
+   "start": 832.2,
+   "end": 838.42,
+   "speaker": null,
+   "text": "But what we do in the end with them is always some form of predictive analytics, deep learning, and so forth."
+  },
+  {
+   "start": 838.82,
+   "end": 843.04,
+   "speaker": null,
+   "text": "That always created this kind of tension in the projects that he was working in."
+  },
+  {
+   "start": 843.44,
+   "end": 845.68,
+   "speaker": null,
+   "text": "So that was very eye-opening for us."
+  },
+  {
+   "start": 850.81,
+   "end": 853.79,
+   "speaker": null,
+   "text": "It is now time for a changelog news break."
+  },
+  {
+   "start": 854.39,
+   "end": 861.65,
+   "speaker": null,
+   "text": "The team at Suno AI is helping change the game in text-to-speech realism by releasing Bark,"
+  },
+  {
+   "start": 861.65,
+   "end": 868.19,
+   "speaker": null,
+   "text": "a transformer-based text-to-audio model that can generate highly realistic multilingual speech"
+  },
+  {
+   "start": 868.19,
+   "end": 872.59,
+   "speaker": null,
+   "text": "as well as other audio, including music, background noise, and simple sound effects."
+  },
+  {
+   "start": 873.31,
+   "end": 880.09,
+   "speaker": null,
+   "text": "It can also laugh, sigh, cry, and make other non-word sounds that people make. Crazy, right?"
+  },
+  {
+   "start": 880.87,
+   "end": 885.17,
+   "speaker": null,
+   "text": "Here's an example that includes sad and sighs meta tags."
+  },
+  {
+   "start": 885.17,
+   "end": 892.71,
+   "speaker": null,
+   "text": "My friend's bakery burned down last night. Now his business is toast."
+  },
+  {
+   "start": 893.03,
+   "end": 895.31,
+   "speaker": null,
+   "text": "And here's one more with laughter."
+  },
+  {
+   "start": 895.31,
+   "end": 899.51,
+   "speaker": null,
+   "text": "I don't like PyTorch, Kubernetes, or schnitzel."
+  },
+  {
+   "start": 900.41,
+   "end": 902.19,
+   "speaker": null,
+   "text": "And xylophones flummox me."
+  },
+  {
+   "start": 903.83,
+   "end": 907.53,
+   "speaker": null,
+   "text": "You can still hear some digital artifacts and blips here and there,"
+  },
+  {
+   "start": 907.91,
+   "end": 910.57,
+   "speaker": null,
+   "text": "but we're getting closer to synthesized audio"
+  },
+  {
+   "start": 910.57,
+   "end": 913.19,
+   "speaker": null,
+   "text": "that's indistinguishable from the real thing."
+  },
+  {
+   "start": 913.91,
+   "end": 915.97,
+   "speaker": null,
+   "text": "And that's cool slash scary."
+  },
+  {
+   "start": 916.37,
+   "end": 921.59,
+   "speaker": null,
+   "text": "You just heard one of our five top stories from Monday's Changelog News."
+  },
+  {
+   "start": 921.59,
+   "end": 934.31,
+   "speaker": null,
+   "text": "Subscribe to the podcast to get all of the week's top stories and pop your email address in at changelog.com slash news to also receive our free companion email with even more developer news worth your attention."
+  },
+  {
+   "start": 934.53,
+   "end": 938.21,
+   "speaker": null,
+   "text": "Once again, that's changelog.com slash news."
+  },
+  {
+   "start": 938.21,
+   "end": 965.27,
+   "speaker": null,
+   "text": "Well, Paul, you've described really well how to think about generally this sort of causal inference, causal AI, causal machine learning, the importance of it."
+  },
+  {
+   "start": 965.27,
+   "end": 975.29,
+   "speaker": null,
+   "text": "And you mentioned that in doing causal inference, you have sort of a different tool set or maybe different algorithms that are applied."
+  },
+  {
+   "start": 975.81,
+   "end": 986.51,
+   "speaker": null,
+   "text": "I know that one thing that, of course, I've done before and know about from various data science positions is like experimentation or hypothesis testing, like A-B testing."
+  },
+  {
+   "start": 986.83,
+   "end": 988.87,
+   "speaker": null,
+   "text": "I know that only scratches the surface."
+  },
+  {
+   "start": 989.05,
+   "end": 993.31,
+   "speaker": null,
+   "text": "You were talking about, you know, direct acyclic graphs and other things."
+  },
+  {
+   "start": 993.31,
+   "end": 1006.39,
+   "speaker": null,
+   "text": "So could you give us like a broad sketch of like currently what are the like main categories of approaches within causal inference and how can we think about those?"
+  },
+  {
+   "start": 1006.39,
+   "end": 1017.25,
+   "speaker": null,
+   "text": "Like from really broad categorization, traditionally people divided the field into experimental and observational methods."
+  },
+  {
+   "start": 1017.81,
+   "end": 1021.63,
+   "speaker": null,
+   "text": "And experimental would be the A-B testing that you're talking about."
+  },
+  {
+   "start": 1021.81,
+   "end": 1028.57,
+   "speaker": null,
+   "text": "One of our interviews even called it the big hammer that tech companies swing around A-B testing."
+  },
+  {
+   "start": 1028.57,
+   "end": 1036.27,
+   "speaker": null,
+   "text": "And it's applied a lot, sometimes together with some form of multi-armed bandit reinforcement learning type of approaches."
+  },
+  {
+   "start": 1036.39,
+   "end": 1038.87,
+   "speaker": null,
+   "text": "but often just in a plain vanilla way."
+  },
+  {
+   "start": 1039.73,
+   "end": 1046.39,
+   "speaker": null,
+   "text": "And that's great because, well, experiments are easy in many domains to set up,"
+  },
+  {
+   "start": 1046.55,
+   "end": 1050.51,
+   "speaker": null,
+   "text": "easy to understand, and you don't need a lot of background knowledge for it."
+  },
+  {
+   "start": 1050.51,
+   "end": 1054.37,
+   "speaker": null,
+   "text": "You simply try out different things, such as shades of a button on a website,"
+  },
+  {
+   "start": 1054.51,
+   "end": 1055.33,
+   "speaker": null,
+   "text": "a classic example."
+  },
+  {
+   "start": 1055.97,
+   "end": 1058.43,
+   "speaker": null,
+   "text": "But in other domains, it's really not that simple"
+  },
+  {
+   "start": 1058.43,
+   "end": 1061.61,
+   "speaker": null,
+   "text": "because, well, experiments can be very costly."
+  },
+  {
+   "start": 1061.79,
+   "end": 1064.23,
+   "speaker": null,
+   "text": "They can be unethical in many questions."
+  },
+  {
+   "start": 1064.23,
+   "end": 1067.47,
+   "speaker": null,
+   "text": "I think you mentioned the COVID pandemic earlier."
+  },
+  {
+   "start": 1067.83,
+   "end": 1079.39,
+   "speaker": null,
+   "text": "That was an interesting example to observe because when we tested the vaccines, of course, we did the standard clinical trials, which is an experimental method and maybe testing if you want, right?"
+  },
+  {
+   "start": 1079.85,
+   "end": 1085.97,
+   "speaker": null,
+   "text": "That costs a lot of money, but we have these procedures for it and we need to approve drugs in that way."
+  },
+  {
+   "start": 1085.97,
+   "end": 1093.59,
+   "speaker": null,
+   "text": "But then after we rolled out the vaccines, immediately there were follow-up questions like, for example, where is the vaccine more effective?"
+  },
+  {
+   "start": 1093.59,
+   "end": 1096.63,
+   "speaker": null,
+   "text": "Is it for all the population or a younger population?"
+  },
+  {
+   "start": 1097.03,
+   "end": 1102.01,
+   "speaker": null,
+   "text": "Or in which way do we need to roll out scars, vaccines, and so forth?"
+  },
+  {
+   "start": 1102.47,
+   "end": 1106.11,
+   "speaker": null,
+   "text": "These kind of questions, they were not included in the control trial."
+  },
+  {
+   "start": 1106.27,
+   "end": 1108.09,
+   "speaker": null,
+   "text": "We didn't have experimental evidence for it."
+  },
+  {
+   "start": 1108.45,
+   "end": 1111.73,
+   "speaker": null,
+   "text": "We needed to answer this based on ex post data."
+  },
+  {
+   "start": 1111.97,
+   "end": 1117.11,
+   "speaker": null,
+   "text": "So people picking up vaccines and then seeing where they're most effective."
+  },
+  {
+   "start": 1117.77,
+   "end": 1121.95,
+   "speaker": null,
+   "text": "That was interesting to see because many of the questions that we ask in practice"
+  },
+  {
+   "start": 1121.95,
+   "end": 1126.09,
+   "speaker": null,
+   "text": "do involve this observational causal inference and with observational causal inference I mean"
+  },
+  {
+   "start": 1126.09,
+   "end": 1132.25,
+   "speaker": null,
+   "text": "we don't actively intervene ourselves but we passively observe the data and still want to get"
+  },
+  {
+   "start": 1132.25,
+   "end": 1137.25,
+   "speaker": null,
+   "text": "cause and effect out of it although we haven't designed the experiment also. So in a sense"
+  },
+  {
+   "start": 1137.25,
+   "end": 1144.17,
+   "speaker": null,
+   "text": "we're then trying to mimic a thought experiment if you want with observational data and that creates"
+  },
+  {
+   "start": 1144.17,
+   "end": 1150.61,
+   "speaker": null,
+   "text": "all sorts of problems because well those people that picked up the vaccine earlier probably are"
+  },
+  {
+   "start": 1150.61,
+   "end": 1155.29,
+   "speaker": null,
+   "text": "those that thought they have the most to gain from it, for example, so there's this sort"
+  },
+  {
+   "start": 1155.29,
+   "end": 1159.73,
+   "speaker": null,
+   "text": "of self-selection bias or confounding bias in this, and we need to address all of these"
+  },
+  {
+   "start": 1159.73,
+   "end": 1160.09,
+   "speaker": null,
+   "text": "things."
+  },
+  {
+   "start": 1160.77,
+   "end": 1165.75,
+   "speaker": null,
+   "text": "These are the two main categories, and then within those categories, we have all sorts"
+  },
+  {
+   "start": 1165.75,
+   "end": 1171.19,
+   "speaker": null,
+   "text": "of different techniques, algorithms, like experimental design is an entire course catalog"
+  },
+  {
+   "start": 1171.19,
+   "end": 1175.07,
+   "speaker": null,
+   "text": "at our university in the observational fields."
+  },
+  {
+   "start": 1175.07,
+   "end": 1191.65,
+   "speaker": null,
+   "text": "So, for example, I originally come from an econometrics background, and in econometrics or in economics, we ask a lot of causal questions, and then we have tools like regression discontinuity design, difference in differences, nearest neighbor matching, and so forth."
+  },
+  {
+   "start": 1191.65,
+   "end": 1208.89,
+   "speaker": null,
+   "text": "The new kid on the block are the computer scientists, and they catch up fast in causal inference, and they develop these techniques like directed acyclic graphs, causal reinforcement learning, so all sorts of exciting streams of literature coming up these days."
+  },
+  {
+   "start": 1208.89,
+   "end": 1213.15,
+   "speaker": null,
+   "text": "I'm really trying to absorb what you're saying. And it's very interesting. I'm kind of wondering"
+  },
+  {
+   "start": 1213.15,
+   "end": 1218.35,
+   "speaker": null,
+   "text": "if I have a problem today, like before our conversation, and I want to go through your"
+  },
+  {
+   "start": 1218.35,
+   "end": 1225.71,
+   "speaker": null,
+   "text": "typical data prep and model training and model testing to deploy. But now I've listened to you"
+  },
+  {
+   "start": 1225.71,
+   "end": 1231.81,
+   "speaker": null,
+   "text": "and I want to start implementing causal approaches into my workflow. How does my workflow"
+  },
+  {
+   "start": 1231.81,
+   "end": 1238.01,
+   "speaker": null,
+   "text": "change? What does it look like with typical tools now? And where might gaps be in the typical tool"
+  },
+  {
+   "start": 1238.01,
+   "end": 1241.37,
+   "speaker": null,
+   "text": "chain that we currently have? How do we make it practical and go do it after the show?"
+  },
+  {
+   "start": 1242.13,
+   "end": 1248.07,
+   "speaker": null,
+   "text": "Starting from the epistemological challenge is that we cannot do causal inference in a purely"
+  },
+  {
+   "start": 1248.07,
+   "end": 1254.97,
+   "speaker": null,
+   "text": "data-driven way. We cannot just optimize a target function and or look at our confusion matrix loss"
+  },
+  {
+   "start": 1254.97,
+   "end": 1261.13,
+   "speaker": null,
+   "text": "function in that sense. We need to complement this with background knowledge that, well,"
+  },
+  {
+   "start": 1261.45,
+   "end": 1266.43,
+   "speaker": null,
+   "text": "in the simple examples, right, it's not just ice cream sales and shark attacks. There's a third"
+  },
+  {
+   "start": 1266.43,
+   "end": 1271.55,
+   "speaker": null,
+   "text": "variable lurking, right, which we need to consider, which is weather, probably, or sunshine."
+  },
+  {
+   "start": 1272.11,
+   "end": 1278.59,
+   "speaker": null,
+   "text": "So this is in the simple case, but now imagine a problem that you approach for the first time,"
+  },
+  {
+   "start": 1278.69,
+   "end": 1283.33,
+   "speaker": null,
+   "text": "right, you do exploratory research, so you don't have this good theory, so we need to do something"
+  },
+  {
+   "start": 1283.33,
+   "end": 1289.03,
+   "speaker": null,
+   "text": "about this. Then a lot of the standard challenge that we are having, right, collecting good data,"
+  },
+  {
+   "start": 1289.03,
+   "end": 1296.33,
+   "speaker": null,
+   "text": "maybe designing an A-B test are the same, but this additional step of bringing in background knowledge"
+  },
+  {
+   "start": 1296.33,
+   "end": 1302.95,
+   "speaker": null,
+   "text": "And there it depends, I guess, right, like how also the data science team is structured in an organization."
+  },
+  {
+   "start": 1303.53,
+   "end": 1305.93,
+   "speaker": null,
+   "text": "Do we need to bring in outside stakeholders?"
+  },
+  {
+   "start": 1306.59,
+   "end": 1311.69,
+   "speaker": null,
+   "text": "Do we maybe need to talk with the marketing people or the logistics people, depending on the project?"
+  },
+  {
+   "start": 1311.93,
+   "end": 1317.39,
+   "speaker": null,
+   "text": "Often at the moment, data science teams are almost this kind of in-house consulting type, right?"
+  },
+  {
+   "start": 1317.51,
+   "end": 1322.79,
+   "speaker": null,
+   "text": "And there are, for example, not that many mixed teams that could bring in this background expert domain knowledge."
+  },
+  {
+   "start": 1322.79,
+   "end": 1329.85,
+   "speaker": null,
+   "text": "And practically speaking, I mean, there are all sorts of tools out there in the standard software languages."
+  },
+  {
+   "start": 1330.57,
+   "end": 1336.13,
+   "speaker": null,
+   "text": "Like, it's a little bit scattered, probably, the landscape, so you really need to know what kind of libraries are out there."
+  },
+  {
+   "start": 1336.71,
+   "end": 1343.51,
+   "speaker": null,
+   "text": "For example, in Python, the DoY package by Microsoft really became a standard industry-wide"
+  },
+  {
+   "start": 1343.51,
+   "end": 1349.25,
+   "speaker": null,
+   "text": "because they also have this kind of causal inference pipeline implemented in the package,"
+  },
+  {
+   "start": 1349.25,
+   "end": 1356.41,
+   "speaker": null,
+   "text": "which starts from sort of modeling a specific domain or phenomenon to applying the causal"
+  },
+  {
+   "start": 1356.41,
+   "end": 1361.65,
+   "speaker": null,
+   "text": "inference algorithms, getting causal effects out, and then also refuting the model or challenging"
+  },
+  {
+   "start": 1361.65,
+   "end": 1367.55,
+   "speaker": null,
+   "text": "the model. So you have this kind of step-by-step procedure that can really help you in getting"
+  },
+  {
+   "start": 1367.55,
+   "end": 1372.31,
+   "speaker": null,
+   "text": "started and getting results quickly. One of the things that you said that I wanted to ask kind"
+  },
+  {
+   "start": 1372.31,
+   "end": 1377.01,
+   "speaker": null,
+   "text": "of a clarifying question was you kind of talked about, you know, going to that kind of external"
+  },
+  {
+   "start": 1377.01,
+   "end": 1382.73,
+   "speaker": null,
+   "text": "source the extra authority if you will a lot of practitioners you know these days are kind of"
+  },
+  {
+   "start": 1382.73,
+   "end": 1387.07,
+   "speaker": null,
+   "text": "starting on their own if they're not on a big data science team like you know i i work in a big"
+  },
+  {
+   "start": 1387.07,
+   "end": 1391.79,
+   "speaker": null,
+   "text": "company and we have tons of data scientists so this probably doesn't apply to me in that capacity"
+  },
+  {
+   "start": 1391.79,
+   "end": 1396.51,
+   "speaker": null,
+   "text": "but a lot of people in startups are out there trying to kind of delve into new businesses and"
+  },
+  {
+   "start": 1396.51,
+   "end": 1403.43,
+   "speaker": null,
+   "text": "stuff and they may not have access to kind of outside the data expertise to apply do you have"
+  },
+  {
+   "start": 1403.43,
+   "end": 1408.43,
+   "speaker": null,
+   "text": "any tips or guidance on like if you're that practitioner and you're trying to solve a problem"
+  },
+  {
+   "start": 1408.43,
+   "end": 1414.77,
+   "speaker": null,
+   "text": "for which you don't have that external expertise how would you go about tackling that how would"
+  },
+  {
+   "start": 1414.77,
+   "end": 1420.13,
+   "speaker": null,
+   "text": "you go about saying it's me myself and i you know joking around and i'm gonna this is a way i can"
+  },
+  {
+   "start": 1420.13,
+   "end": 1425.89,
+   "speaker": null,
+   "text": "apply causal approaches when i don't have a lot of resources available to me first of all i would say"
+  },
+  {
+   "start": 1425.89,
+   "end": 1430.87,
+   "speaker": null,
+   "text": "you're never really alone right so i think outside of the box a little bit i mean often"
+  },
+  {
+   "start": 1430.87,
+   "end": 1450.77,
+   "speaker": null,
+   "text": "It doesn't take that much. You can just approach people and maybe talk with them for an hour and get the insights out that you need. Consulting probably the scientific literature on a certain topic can help too in sort of figuring out alternative explanations that you can then bring to the data and test to the data."
+  },
+  {
+   "start": 1450.77,
+   "end": 1456.99,
+   "speaker": null,
+   "text": "But we're also not completely helpless in the sense that everything has to come from the eye theory."
+  },
+  {
+   "start": 1456.99,
+   "end": 1458.81,
+   "speaker": null,
+   "text": "There are data-driven approaches."
+  },
+  {
+   "start": 1459.61,
+   "end": 1468.13,
+   "speaker": null,
+   "text": "So that would be the area of causal discovery that we can apply to get closer to kind of a causal model based on the relationships that we find in the data."
+  },
+  {
+   "start": 1468.25,
+   "end": 1471.49,
+   "speaker": null,
+   "text": "We know that that never gets us 100% all the way."
+  },
+  {
+   "start": 1472.07,
+   "end": 1475.61,
+   "speaker": null,
+   "text": "So we will always need to complement it with some form of background knowledge."
+  },
+  {
+   "start": 1476.13,
+   "end": 1477.37,
+   "speaker": null,
+   "text": "But it can already help."
+  },
+  {
+   "start": 1477.37,
+   "end": 1484.89,
+   "speaker": null,
+   "text": "And then I would say, I mean, talking also to practitioners, I think sort of the 80-20 rule, I think it's called, right, applies."
+  },
+  {
+   "start": 1485.05,
+   "end": 1489.57,
+   "speaker": null,
+   "text": "I mean, already getting closer to something causal is often good enough."
+  },
+  {
+   "start": 1489.71,
+   "end": 1496.25,
+   "speaker": null,
+   "text": "And we should get away from this idea that it's a zero or one, right, that either it's causal or it's not."
+  },
+  {
+   "start": 1496.43,
+   "end": 1498.45,
+   "speaker": null,
+   "text": "Often we get closer to the truth."
+  },
+  {
+   "start": 1498.45,
+   "end": 1507.03,
+   "speaker": null,
+   "text": "And if not, we can do, for example, there are whole tools on sensitivity analysis that we can challenge our assumptions and see how robust they are."
+  },
+  {
+   "start": 1507.37,
+   "end": 1509.87,
+   "speaker": null,
+   "text": "And I think in practice, this already helps tremendously."
+  },
+  {
+   "start": 1510.29,
+   "end": 1514.83,
+   "speaker": null,
+   "text": "You mentioned kind of reaching out to practitioners and the community around this."
+  },
+  {
+   "start": 1514.97,
+   "end": 1515.97,
+   "speaker": null,
+   "text": "Could you describe a little bit?"
+  },
+  {
+   "start": 1516.05,
+   "end": 1521.35,
+   "speaker": null,
+   "text": "I know, like I mentioned earlier, there are some resources that you've kind of helped"
+  },
+  {
+   "start": 1521.35,
+   "end": 1524.25,
+   "speaker": null,
+   "text": "co-found and run over time related to this."
+  },
+  {
+   "start": 1524.35,
+   "end": 1528.51,
+   "speaker": null,
+   "text": "Could you mention those so that people could find those as they're looking into the topic?"
+  },
+  {
+   "start": 1529.11,
+   "end": 1535.43,
+   "speaker": null,
+   "text": "Based on what we identified in where the field is, we actually saw the need for more exchange"
+  },
+  {
+   "start": 1535.43,
+   "end": 1537.69,
+   "speaker": null,
+   "text": "between different academic fields"
+  },
+  {
+   "start": 1537.69,
+   "end": 1541.65,
+   "speaker": null,
+   "text": "because causal inference is such a general purpose technology almost."
+  },
+  {
+   "start": 1541.85,
+   "end": 1543.73,
+   "speaker": null,
+   "text": "It's applied in various different fields."
+  },
+  {
+   "start": 1544.03,
+   "end": 1548.17,
+   "speaker": null,
+   "text": "I mentioned economics, computer science, epidemiology, health sciences,"
+  },
+  {
+   "start": 1548.75,
+   "end": 1549.97,
+   "speaker": null,
+   "text": "but then also practitioners."
+  },
+  {
+   "start": 1550.47,
+   "end": 1552.39,
+   "speaker": null,
+   "text": "So it's really like a mixed group."
+  },
+  {
+   "start": 1552.89,
+   "end": 1555.99,
+   "speaker": null,
+   "text": "So we set up the annual causal data science meeting."
+  },
+  {
+   "start": 1556.35,
+   "end": 1561.31,
+   "speaker": null,
+   "text": "We started in 2020, so had to do it online because of the COVID pandemic"
+  },
+  {
+   "start": 1561.31,
+   "end": 1564.85,
+   "speaker": null,
+   "text": "and then realized that it's really an easy way"
+  },
+  {
+   "start": 1564.85,
+   "end": 1568.65,
+   "speaker": null,
+   "text": "to get people into one, well, virtual room in this case."
+  },
+  {
+   "start": 1568.73,
+   "end": 1570.53,
+   "speaker": null,
+   "text": "And there was lots of interest from practitioners."
+  },
+  {
+   "start": 1570.85,
+   "end": 1573.51,
+   "speaker": null,
+   "text": "And we're going to have the third iteration of this this year"
+  },
+  {
+   "start": 1573.51,
+   "end": 1575.63,
+   "speaker": null,
+   "text": "in November, so still some time."
+  },
+  {
+   "start": 1576.03,
+   "end": 1578.35,
+   "speaker": null,
+   "text": "But hopefully the listeners will make a mental note."
+  },
+  {
+   "start": 1579.03,
+   "end": 1582.11,
+   "speaker": null,
+   "text": "Well, there are also good teaching tutorials out there,"
+  },
+  {
+   "start": 1582.17,
+   "end": 1586.53,
+   "speaker": null,
+   "text": "many blog posts, online courses that you can sign up to books"
+  },
+  {
+   "start": 1586.53,
+   "end": 1588.57,
+   "speaker": null,
+   "text": "like the Book of Why by Judea Pearl."
+  },
+  {
+   "start": 1588.57,
+   "end": 1594.55,
+   "speaker": null,
+   "text": "maybe not really a textbook, but really drives home the idea of why causal inference is so"
+  },
+  {
+   "start": 1594.55,
+   "end": 1601.07,
+   "speaker": null,
+   "text": "important. It has really nice historical anecdotes because Judas is really a giant in this field."
+  },
+  {
+   "start": 1601.65,
+   "end": 1606.71,
+   "speaker": null,
+   "text": "Causal Inference, the mixtape by Scott Cunningham. If you have more of an econ background, perhaps"
+  },
+  {
+   "start": 1606.71,
+   "end": 1612.61,
+   "speaker": null,
+   "text": "the effect by Nick Huntington-Klein. So these are all beginner-friendly textbooks that you can pick"
+  },
+  {
+   "start": 1612.61,
+   "end": 1619.27,
+   "speaker": null,
+   "text": "up and then trying out the different packages like do y in python for example there's the startup"
+  },
+  {
+   "start": 1619.27,
+   "end": 1625.19,
+   "speaker": null,
+   "text": "called geminos that is developing causal inference software and they're having free trial versions"
+  },
+  {
+   "start": 1625.19,
+   "end": 1631.95,
+   "speaker": null,
+   "text": "where you can start out drawing your directed acyclic graphs and see what how answers change"
+  },
+  {
+   "start": 1631.95,
+   "end": 1637.51,
+   "speaker": null,
+   "text": "if you change assumptions for example so i think that is usually the best way to learn and pick"
+  },
+  {
+   "start": 1637.51,
+   "end": 1661.5,
+   "speaker": null,
+   "text": "bizarre. Well, Paul, I'm selfishly going to present you maybe with a scenario and do some"
+  },
+  {
+   "start": 1661.5,
+   "end": 1667.26,
+   "speaker": null,
+   "text": "sort of on the fly problem solving. I figure you're you're probably good at that being a professor"
+  },
+  {
+   "start": 1667.26,
+   "end": 1673.12,
+   "speaker": null,
+   "text": "and always solving problems with students and others and colleagues. So I mentioned my wife"
+  },
+  {
+   "start": 1673.12,
+   "end": 1679.34,
+   "speaker": null,
+   "text": "runs a business. It's a candle manufacturing business. And there's actually this sort of"
+  },
+  {
+   "start": 1679.34,
+   "end": 1684.96,
+   "speaker": null,
+   "text": "why question that we've been talking about a little bit. So last year, to give context,"
+  },
+  {
+   "start": 1685.02,
+   "end": 1694.46,
+   "speaker": null,
+   "text": "I just logged into Shopify. So last year, they had 87,837 orders. Each of those orders,"
+  },
+  {
+   "start": 1694.6,
+   "end": 1700.56,
+   "speaker": null,
+   "text": "or at least most of them, when they ship them included a free sample two ounce candle. It's"
+  },
+  {
+   "start": 1700.56,
+   "end": 1706.26,
+   "speaker": null,
+   "text": "like a freebie add on. And over time, the assumption has always been, oh, people really"
+  },
+  {
+   "start": 1706.26,
+   "end": 1712.12,
+   "speaker": null,
+   "text": "like that and it's sort of like part of the package that they get it increases reorder value"
+  },
+  {
+   "start": 1712.12,
+   "end": 1718.48,
+   "speaker": null,
+   "text": "right like they see the package and they're like oh cool I got like a free candle and now I'm gonna"
+  },
+  {
+   "start": 1718.48,
+   "end": 1723.42,
+   "speaker": null,
+   "text": "I love these people forever and I'm gonna reorder right well the question has come up obviously at"
+  },
+  {
+   "start": 1723.42,
+   "end": 1732.34,
+   "speaker": null,
+   "text": "this scale of orders that's a lot of free two ounces and even just the savings of those would"
+  },
+  {
+   "start": 1732.34,
+   "end": 1740.9,
+   "speaker": null,
+   "text": "be huge. So how might you as a as a practitioner or someone thinking about this problem, both in"
+  },
+  {
+   "start": 1740.9,
+   "end": 1746.06,
+   "speaker": null,
+   "text": "terms of the experimental or the observational approaches, what might be some ways to dig into"
+  },
+  {
+   "start": 1746.06,
+   "end": 1751.94,
+   "speaker": null,
+   "text": "this? Obviously, it's very expensive to send out like get different packaging and do like a"
+  },
+  {
+   "start": 1751.94,
+   "end": 1759.58,
+   "speaker": null,
+   "text": "experiment at that scale. So it'd be nice to know without doing like a large scale shift in packaging"
+  },
+  {
+   "start": 1759.58,
+   "end": 1767.58,
+   "speaker": null,
+   "text": "and that sort of thing any tips for me in this case the big advantage is that you or your wife"
+  },
+  {
+   "start": 1767.58,
+   "end": 1774.58,
+   "speaker": null,
+   "text": "you were actually controlling this process right so you decide in which packaging to put the free"
+  },
+  {
+   "start": 1774.58,
+   "end": 1781.92,
+   "speaker": null,
+   "text": "add-on and in that sense you immediately understand the selection process or the treatment assignment"
+  },
+  {
+   "start": 1781.92,
+   "end": 1787.94,
+   "speaker": null,
+   "text": "how we would call that here and in that situation i think an experimental approach would be the way"
+  },
+  {
+   "start": 1787.94,
+   "end": 1795.4,
+   "speaker": null,
+   "text": "to go then it's um becomes more of a statistical question like how much your sample or how large"
+  },
+  {
+   "start": 1795.4,
+   "end": 1801.1,
+   "speaker": null,
+   "text": "your sample needs to be in order to draw robust conclusions right and if it's just the yes no"
+  },
+  {
+   "start": 1801.1,
+   "end": 1807.38,
+   "speaker": null,
+   "text": "questions about a free sample or not the experiment can probably be quite small that relates a little"
+  },
+  {
+   "start": 1807.38,
+   "end": 1813.28,
+   "speaker": null,
+   "text": "bit to the covid example that i discussed earlier probably you want to broaden that up and think"
+  },
+  {
+   "start": 1813.28,
+   "end": 1819.28,
+   "speaker": null,
+   "text": "about for example heterogeneous treatment effects in the sense that well is it high volume customers"
+  },
+  {
+   "start": 1819.28,
+   "end": 1826.5,
+   "speaker": null,
+   "text": "that like this free add-on most or is it more like the casual shoppers right and suddenly you have"
+  },
+  {
+   "start": 1826.5,
+   "end": 1833.02,
+   "speaker": null,
+   "text": "four groups that you're catering to because well high volume low volume and treatment and control"
+  },
+  {
+   "start": 1833.02,
+   "end": 1839.9,
+   "speaker": null,
+   "text": "these are problems that always come up in causal inference so the tools like causal random forest"
+  },
+  {
+   "start": 1839.9,
+   "end": 1847.1,
+   "speaker": null,
+   "text": "developed exactly for that problem how do you efficiently partition the population in order to"
+  },
+  {
+   "start": 1847.1,
+   "end": 1853.32,
+   "speaker": null,
+   "text": "reduce costs associated with an experiment right you want to be as cost efficient as possible but"
+  },
+  {
+   "start": 1853.32,
+   "end": 1860.88,
+   "speaker": null,
+   "text": "also still get robust conclusions out a similar problem arises then of i mentioned earlier robustness"
+  },
+  {
+   "start": 1860.88,
+   "end": 1868.92,
+   "speaker": null,
+   "text": "of findings right so transfer learning is a big topic in ai so maybe let's assume you've done this"
+  },
+  {
+   "start": 1868.92,
+   "end": 1875.94,
+   "speaker": null,
+   "text": "experiment at this point in time and you found that robust treatment effect right like so people"
+  },
+  {
+   "start": 1875.94,
+   "end": 1882.64,
+   "speaker": null,
+   "text": "react to it it increases reorder value the question is then in six months from now will"
+  },
+  {
+   "start": 1882.64,
+   "end": 1887.98,
+   "speaker": null,
+   "text": "the world have changed or will these results still be balanced right and maybe you're thinking"
+  },
+  {
+   "start": 1887.98,
+   "end": 1894.4,
+   "speaker": null,
+   "text": "about that in six months not so much has changed of the business right but for example platforms"
+  },
+  {
+   "start": 1894.4,
+   "end": 1900.16,
+   "speaker": null,
+   "text": "like booking.com right hotel bookings for them is very relevant because you have people that book"
+  },
+  {
+   "start": 1900.16,
+   "end": 1905.44,
+   "speaker": null,
+   "text": "hotels in the summer for leisure travel are very different than business travel for example so you"
+  },
+  {
+   "start": 1905.44,
+   "end": 1911.72,
+   "speaker": null,
+   "text": "have this kind of problem can you transfer causal knowledge that you've obtained to a different"
+  },
+  {
+   "start": 1911.72,
+   "end": 1917.56,
+   "speaker": null,
+   "text": "domain because that would save you on experimentation costs for example so yeah all sorts of interesting"
+  },
+  {
+   "start": 1917.56,
+   "end": 1923.7,
+   "speaker": null,
+   "text": "question in that domain but the big advantage is you you can actually run experiments here like"
+  },
+  {
+   "start": 1923.7,
+   "end": 1936.02,
+   "speaker": null,
+   "text": "In other domains, we are reliant on data where people self-select into something like, for example, the standard question in economics about, for example, the returns to college education."
+  },
+  {
+   "start": 1936.6,
+   "end": 1943.0,
+   "speaker": null,
+   "text": "There we could not randomly assign people to colleges or whether they can go to college or not."
+  },
+  {
+   "start": 1943.3,
+   "end": 1947.82,
+   "speaker": null,
+   "text": "There we have to rely on them self-selecting into a sort of treatment and control book."
+  },
+  {
+   "start": 1947.82,
+   "end": 1955.12,
+   "speaker": null,
+   "text": "And then it's always the question where we have really an apples-to-apples comparison, or is it perhaps an apples-to-oranges?"
+  },
+  {
+   "start": 1955.88,
+   "end": 1966.94,
+   "speaker": null,
+   "text": "I just wanted to say, I think you're lucky that you got Daniel's example question because coming from my industry, I would have had to ask, I don't know, hypersonic missile design or something, and I don't think we want to go there."
+  },
+  {
+   "start": 1967.26,
+   "end": 1969.54,
+   "speaker": null,
+   "text": "This is a great thing about the podcast, right?"
+  },
+  {
+   "start": 1969.6,
+   "end": 1975.8,
+   "speaker": null,
+   "text": "We get to have the expert on, and I get to selfishly ask the question that helps me in my day, day-to-day."
+  },
+  {
+   "start": 1975.8,
+   "end": 1982.92,
+   "speaker": null,
+   "text": "so excellent way of getting some free consulting in there yeah so wanted to actually take you back"
+  },
+  {
+   "start": 1982.92,
+   "end": 1988.8,
+   "speaker": null,
+   "text": "to something uh that you mentioned a little while ago we were kind of talking about the benefits of"
+  },
+  {
+   "start": 1988.8,
+   "end": 1993.28,
+   "speaker": null,
+   "text": "causal inference and uh you brought up um reinforcement learning but we were generally"
+  },
+  {
+   "start": 1993.28,
+   "end": 1999.58,
+   "speaker": null,
+   "text": "talking about kind of fairness bias robustness the impact of causal on those could you kind of go"
+  },
+  {
+   "start": 1999.58,
+   "end": 2004.54,
+   "speaker": null,
+   "text": "back to that point and kind of talk a little bit about what that means you know these are huge"
+  },
+  {
+   "start": 2004.54,
+   "end": 2009.84,
+   "speaker": null,
+   "text": "topics that are in all of the different branches of AI right now, and it's on everyone's mind,"
+  },
+  {
+   "start": 2009.9,
+   "end": 2016.28,
+   "speaker": null,
+   "text": "especially with all the advances this year. How does causal affect that worldview of doing these"
+  },
+  {
+   "start": 2016.28,
+   "end": 2020.82,
+   "speaker": null,
+   "text": "amazing things in these different branches of AI, but doing it without bias, doing it fairly,"
+  },
+  {
+   "start": 2021.3,
+   "end": 2026.8,
+   "speaker": null,
+   "text": "such as that? I'll start with fairness, because that's actually the very first example that I use"
+  },
+  {
+   "start": 2026.8,
+   "end": 2031.66,
+   "speaker": null,
+   "text": "in my own course, Causality, causal inference course here at Copenhagen Business School."
+  },
+  {
+   "start": 2031.66,
+   "end": 2039.22,
+   "speaker": null,
+   "text": "it's a case taken from google actually so a while ago i think in 2019 well already earlier the story"
+  },
+  {
+   "start": 2039.22,
+   "end": 2043.5,
+   "speaker": null,
+   "text": "goes longer but they have been accused of underpaying women in their organization right"
+  },
+  {
+   "start": 2043.5,
+   "end": 2049.74,
+   "speaker": null,
+   "text": "so there we have a classic example of like a protected attribute like gender race and so forth"
+  },
+  {
+   "start": 2049.74,
+   "end": 2056.62,
+   "speaker": null,
+   "text": "and we want to prevent bias in some form of automated or semi-automated decision making"
+  },
+  {
+   "start": 2056.62,
+   "end": 2061.34,
+   "speaker": null,
+   "text": "right and that comes up all the time i mean in loan acceptance models for example we want to"
+  },
+  {
+   "start": 2061.34,
+   "end": 2067.1,
+   "speaker": null,
+   "text": "remove bias and so forth so to make the story quick is they have been accused of underpaying"
+  },
+  {
+   "start": 2067.1,
+   "end": 2073.16,
+   "speaker": null,
+   "text": "women in their organization then they did a fairly sophisticated analysis published a white paper"
+  },
+  {
+   "start": 2073.16,
+   "end": 2079.0,
+   "speaker": null,
+   "text": "and the result was of that analysis that they found that they actually underpaying men at least"
+  },
+  {
+   "start": 2079.0,
+   "end": 2084.82,
+   "speaker": null,
+   "text": "they thought so and not only men but actually high level software engineers so high seniority"
+  },
+  {
+   "start": 2084.82,
+   "end": 2089.98,
+   "speaker": null,
+   "text": "software engineers at google and then because they're committed to fairness in their organization"
+  },
+  {
+   "start": 2089.98,
+   "end": 2095.8,
+   "speaker": null,
+   "text": "they actually raised salary levels for these high-level software engineers based on analysis."
+  },
+  {
+   "start": 2096.02,
+   "end": 2100.24,
+   "speaker": null,
+   "text": "So it also had a practical component to it or like a policy implication."
+  },
+  {
+   "start": 2100.8,
+   "end": 2104.56,
+   "speaker": null,
+   "text": "We cannot analyze this case here in detail, but if you do that analysis,"
+  },
+  {
+   "start": 2104.8,
+   "end": 2110.8,
+   "speaker": null,
+   "text": "it's very likely that they actually did a sort of fairly common causal inference mistake."
+  },
+  {
+   "start": 2110.98,
+   "end": 2114.62,
+   "speaker": null,
+   "text": "So they conditioned on some variables that are downstream of,"
+  },
+  {
+   "start": 2114.8,
+   "end": 2118.56,
+   "speaker": null,
+   "text": "so that are affected by gender, like occupation, for example, right?"
+  },
+  {
+   "start": 2118.56,
+   "end": 2137.46,
+   "speaker": null,
+   "text": "And then if you have discrimination already at that stage that, for example, women don't have it so easy to get into high-level positions for various reasons that we know of, then that will be a classic mistake and you can produce these kind of, again, nonsensical correlations in the end, like the sharks and the ice cream."
+  },
+  {
+   "start": 2137.92,
+   "end": 2142.56,
+   "speaker": null,
+   "text": "That's one example that you can actually easily transport to other kinds of questions,"
+  },
+  {
+   "start": 2142.56,
+   "end": 2144.62,
+   "speaker": null,
+   "text": "like I mentioned algorithmic bias."
+  },
+  {
+   "start": 2145.18,
+   "end": 2149.78,
+   "speaker": null,
+   "text": "And that's a causal question, because if you don't understand how variables in your model"
+  },
+  {
+   "start": 2149.78,
+   "end": 2154.64,
+   "speaker": null,
+   "text": "causally interact and relate to each other, you cannot answer this question."
+  },
+  {
+   "start": 2154.94,
+   "end": 2157.68,
+   "speaker": null,
+   "text": "You cannot decide how to correctly analyze the data."
+  },
+  {
+   "start": 2158.66,
+   "end": 2164.26,
+   "speaker": null,
+   "text": "Robustness I mentioned, so the transportability transfer learning kind of aspect of experimental"
+  },
+  {
+   "start": 2164.26,
+   "end": 2169.82,
+   "speaker": null,
+   "text": "knowledge and their causal inference techniques have been developed also dealing with selection"
+  },
+  {
+   "start": 2169.82,
+   "end": 2175.84,
+   "speaker": null,
+   "text": "bias in data so a data set that might not be a representative sample of the population that you"
+  },
+  {
+   "start": 2175.84,
+   "end": 2180.98,
+   "speaker": null,
+   "text": "care about but is measured with some form of selection bias because only happy customers"
+  },
+  {
+   "start": 2180.98,
+   "end": 2188.26,
+   "speaker": null,
+   "text": "answer your consumer survey or unhappy customers but no one in between right these questions and"
+  },
+  {
+   "start": 2188.26,
+   "end": 2194.18,
+   "speaker": null,
+   "text": "then lastly explainability i think explainability almost comes for free with causal inference i"
+  },
+  {
+   "start": 2194.18,
+   "end": 2199.08,
+   "speaker": null,
+   "text": "mean don't get me wrong causal inference is a hard task but once you solve it explainability almost"
+  },
+  {
+   "start": 2199.08,
+   "end": 2205.06,
+   "speaker": null,
+   "text": "comes for free because well I mentioned the book of wine right so causal questions are always related"
+  },
+  {
+   "start": 2205.06,
+   "end": 2212.0,
+   "speaker": null,
+   "text": "to why questions counterfactual as well right like why did my headache go away was it because"
+  },
+  {
+   "start": 2212.0,
+   "end": 2218.02,
+   "speaker": null,
+   "text": "I took the aspirin this morning I mentioned this example this is the way we reason this is the way"
+  },
+  {
+   "start": 2218.02,
+   "end": 2224.62,
+   "speaker": null,
+   "text": "we explain for example things to other humans and so there's an immediate connection to explainability"
+  },
+  {
+   "start": 2224.62,
+   "end": 2231.48,
+   "speaker": null,
+   "text": "that's a really great way to to think about this and it gets me thinking like what will be the"
+  },
+  {
+   "start": 2231.48,
+   "end": 2237.16,
+   "speaker": null,
+   "text": "impacts of these two fields as they interact more over the coming years and i'm wondering from your"
+  },
+  {
+   "start": 2237.16,
+   "end": 2242.44,
+   "speaker": null,
+   "text": "perspective because you're so plugged into the research that's going on in this area but also"
+  },
+  {
+   "start": 2242.44,
+   "end": 2248.84,
+   "speaker": null,
+   "text": "the practical side of this and how data scientists are beginning to use these techniques what as you"
+  },
+  {
+   "start": 2248.84,
+   "end": 2254.16,
+   "speaker": null,
+   "text": "look forward to the next let's say year or whatever time period you want to have there"
+  },
+  {
+   "start": 2254.16,
+   "end": 2260.34,
+   "speaker": null,
+   "text": "like what gets you excited or what trends would you like to highlight that maybe people should"
+  },
+  {
+   "start": 2260.34,
+   "end": 2265.44,
+   "speaker": null,
+   "text": "be thinking about in this field or maybe it's just things that you're excited about in terms of new"
+  },
+  {
+   "start": 2265.44,
+   "end": 2272.92,
+   "speaker": null,
+   "text": "new opportunities or new methods or whatever it might be yeah just uh attended a conference"
+  },
+  {
+   "start": 2272.92,
+   "end": 2279.16,
+   "speaker": null,
+   "text": "last week in tubing in germany the causal learning and reasoning conference and it was"
+  },
+  {
+   "start": 2279.16,
+   "end": 2284.66,
+   "speaker": null,
+   "text": "just exciting to see how many young minds they were attending the conference so it was a very"
+  },
+  {
+   "start": 2284.66,
+   "end": 2291.0,
+   "speaker": null,
+   "text": "young audience a lot of grad students and computer science specifically there and a bunch of seniors"
+  },
+  {
+   "start": 2291.0,
+   "end": 2297.56,
+   "speaker": null,
+   "text": "as well but that really showed me that this seems to be the next big thing in AI and people have"
+  },
+  {
+   "start": 2297.56,
+   "end": 2303.18,
+   "speaker": null,
+   "text": "confirmed that to us that there's more and more interest in the academic side but we also see that"
+  },
+  {
+   "start": 2303.18,
+   "end": 2312.12,
+   "speaker": null,
+   "text": "in practice in the industry. Yeah so I'm excited about well experimental design what I mentioned"
+  },
+  {
+   "start": 2312.12,
+   "end": 2319.0,
+   "speaker": null,
+   "text": "earlier right heterogeneous treatment effects for example not only being satisfied with having one"
+  },
+  {
+   "start": 2319.0,
+   "end": 2325.0,
+   "speaker": null,
+   "text": "average treatment effect or average causal effect right one number and this is what we're expecting"
+  },
+  {
+   "start": 2325.0,
+   "end": 2330.5,
+   "speaker": null,
+   "text": "but actually making this more fine-grained and opening up answering questions like is it"
+  },
+  {
+   "start": 2330.5,
+   "end": 2336.48,
+   "speaker": null,
+   "text": "all people young people that benefit more from vaccines in which way do we need to roll that out"
+  },
+  {
+   "start": 2336.48,
+   "end": 2342.74,
+   "speaker": null,
+   "text": "in the most effective way then on the observational side i think causal discovery is really promising"
+  },
+  {
+   "start": 2342.74,
+   "end": 2346.22,
+   "speaker": null,
+   "text": "and this is really the idea of how far can we go"
+  },
+  {
+   "start": 2346.22,
+   "end": 2349.42,
+   "speaker": null,
+   "text": "with just simply trying to get out causality"
+  },
+  {
+   "start": 2349.42,
+   "end": 2350.86,
+   "speaker": null,
+   "text": "from observational data."
+  },
+  {
+   "start": 2351.18,
+   "end": 2352.66,
+   "speaker": null,
+   "text": "And we will never get 100%."
+  },
+  {
+   "start": 2352.66,
+   "end": 2354.76,
+   "speaker": null,
+   "text": "I mentioned that, but how far can we go?"
+  },
+  {
+   "start": 2355.28,
+   "end": 2358.56,
+   "speaker": null,
+   "text": "So one big challenge in that area is, for example,"
+  },
+  {
+   "start": 2358.6,
+   "end": 2360.98,
+   "speaker": null,
+   "text": "to have good benchmarking data sets, right?"
+  },
+  {
+   "start": 2361.06,
+   "end": 2362.72,
+   "speaker": null,
+   "text": "In machine learning, that's usually easy."
+  },
+  {
+   "start": 2362.84,
+   "end": 2364.68,
+   "speaker": null,
+   "text": "You divide a sample up into a training"
+  },
+  {
+   "start": 2364.68,
+   "end": 2366.58,
+   "speaker": null,
+   "text": "and benchmarking data set."
+  },
+  {
+   "start": 2367.04,
+   "end": 2368.56,
+   "speaker": null,
+   "text": "With causality, that's not so easy."
+  },
+  {
+   "start": 2368.66,
+   "end": 2371.6,
+   "speaker": null,
+   "text": "You often need an experimental benchmark, for example."
+  },
+  {
+   "start": 2371.6,
+   "end": 2378.14,
+   "speaker": null,
+   "text": "A lot of work has been done in genomic research where you can knock off genes, for example, in an experimental way."
+  },
+  {
+   "start": 2378.22,
+   "end": 2379.28,
+   "speaker": null,
+   "text": "So that is really exciting."
+  },
+  {
+   "start": 2380.02,
+   "end": 2384.92,
+   "speaker": null,
+   "text": "There's new work on causal root cause analysis by Amazon, for example."
+  },
+  {
+   "start": 2385.1,
+   "end": 2390.74,
+   "speaker": null,
+   "text": "So figuring out what are the causes of actually outliers, even in an engineering system."
+  },
+  {
+   "start": 2390.88,
+   "end": 2393.56,
+   "speaker": null,
+   "text": "So you mentioned, Chris, that you're working in that area."
+  },
+  {
+   "start": 2393.76,
+   "end": 2399.98,
+   "speaker": null,
+   "text": "So I've seen, for example, companies in the defense industry thinking about this problem of root cause analysis."
+  },
+  {
+   "start": 2400.72,
+   "end": 2415.56,
+   "speaker": null,
+   "text": "Lastly, perhaps, because originally, before I came to causal inference, I was actually trained in economics, like I mentioned, but specifically innovation economics, so this idea of how do we produce knowledge as a society, how does knowledge spread across a society."
+  },
+  {
+   "start": 2415.56,
+   "end": 2422.26,
+   "speaker": null,
+   "text": "and so in causal inference there's new lines of work thinking about actually interactions between"
+  },
+  {
+   "start": 2422.26,
+   "end": 2427.86,
+   "speaker": null,
+   "text": "treatments so not just the idea that i take a pill and i get an outcome from that but it's like"
+  },
+  {
+   "start": 2427.86,
+   "end": 2434.48,
+   "speaker": null,
+   "text": "you take a pill and that reduces the viral load in our community and that's why i actually have"
+  },
+  {
+   "start": 2434.48,
+   "end": 2439.8,
+   "speaker": null,
+   "text": "a lower likelihood to get sick for example so these kind of interactions between people are"
+  },
+  {
+   "start": 2439.8,
+   "end": 2444.7,
+   "speaker": null,
+   "text": "really important i think in many domains and specifically also in the way knowledge spreads"
+  },
+  {
+   "start": 2444.7,
+   "end": 2451.52,
+   "speaker": null,
+   "text": "across networks. So that is something I'm really exciting about. Awesome. Well, I am really,"
+  },
+  {
+   "start": 2451.68,
+   "end": 2455.84,
+   "speaker": null,
+   "text": "really happy that we got to have this conversation on the podcast, because I think it highlights"
+  },
+  {
+   "start": 2455.84,
+   "end": 2462.68,
+   "speaker": null,
+   "text": "something that's a real compliment to many of the things that people are exploring around deep"
+  },
+  {
+   "start": 2462.68,
+   "end": 2467.96,
+   "speaker": null,
+   "text": "learning and large language models and other things. This is a really important piece of the"
+  },
+  {
+   "start": 2467.96,
+   "end": 2473.86,
+   "speaker": null,
+   "text": "sort of practical side of what data scientists are doing in the enterprise. So yeah, thank you"
+  },
+  {
+   "start": 2473.86,
+   "end": 2478.56,
+   "speaker": null,
+   "text": "so much and thank you for your research on the topic and also engaging the community around this"
+  },
+  {
+   "start": 2478.56,
+   "end": 2483.78,
+   "speaker": null,
+   "text": "it's really great and really happy to have had you on the podcast thank you i really enjoyed your"
+  },
+  {
+   "start": 2483.78,
+   "end": 2499.76,
+   "speaker": null,
+   "text": "conversation thank you for listening to practical ai your next step is to subscribe now if you haven't"
+  },
+  {
+   "start": 2499.76,
+   "end": 2505.16,
+   "speaker": null,
+   "text": "already and if you're a longtime listener of the show help us reach more people by sharing practical"
+  },
+  {
+   "start": 2505.16,
+   "end": 2510.26,
+   "speaker": null,
+   "text": "ai with your friends and colleagues thanks once again to fastly and fly for partnering with us"
+  },
+  {
+   "start": 2510.26,
+   "end": 2517.24,
+   "speaker": null,
+   "text": "to bring you all changelog podcasts check out what they're up to at fastly.com and fly.io and to our"
+  },
+  {
+   "start": 2517.24,
+   "end": 2521.74,
+   "speaker": null,
+   "text": "beat freaking residents breakmaster cylinder for continuously cranking out the best beats in the"
+  },
+  {
+   "start": 2521.74,
+   "end": 2524.66,
+   "speaker": null,
+   "text": "biz that's all for now we'll talk to you again next time"
+  }
+ ]
+}

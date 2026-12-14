@@ -1,0 +1,2778 @@
+{
+ "filename": "2c45407d2e2a0444",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Mamba & Jamba"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: First there was Mamba… now there is Jamba from AI21. This is a model that combines the best non-transformer goodness of Mamba with good ‘ol attention layers. This results in a highly performant and efficient model that AI21 has open sourced! We hear all about it (along"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "with a variety of other LLM things) from AI21’s co-founder Yoav. Sponsors: Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "at fly.io/changelog and check out the speedrun in their docs. Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today. Featuring: Yoav Shoham – LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes:"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Jamba - A Groundbreaking SSM - Transformer Open Model AI21 Labs Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.35,
+   "end": 8.65,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.35,
+   "end": 19.55,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.23,
+   "end": 24.93,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.61,
+   "end": 32.37,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30-plus regions on six continents,"
+  },
+  {
+   "start": 32.37,
+   "end": 35.43,
+   "speaker": null,
+   "text": "so you can launch your app near your users."
+  },
+  {
+   "start": 35.43,
+   "end": 37.83,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 38.75,
+   "end": 46.9,
+   "speaker": null,
+   "text": "Welcome to another episode of the Practical AI Podcast."
+  },
+  {
+   "start": 47.42,
+   "end": 48.98,
+   "speaker": null,
+   "text": "My name is Daniel Whitenack."
+  },
+  {
+   "start": 49.12,
+   "end": 52.02,
+   "speaker": null,
+   "text": "I am CEO and founder at Prediction Guard."
+  },
+  {
+   "start": 52.6,
+   "end": 55.16,
+   "speaker": null,
+   "text": "And I'm joined as always by my co-host, Chris Benson,"
+  },
+  {
+   "start": 55.44,
+   "end": 59.48,
+   "speaker": null,
+   "text": "who is a principal AI research engineer at Lockheed Martin."
+  },
+  {
+   "start": 59.76,
+   "end": 60.42,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 60.72,
+   "end": 62.16,
+   "speaker": null,
+   "text": "Doing great today, Daniel. How's it going?"
+  },
+  {
+   "start": 62.62,
+   "end": 63.38,
+   "speaker": null,
+   "text": "It's going great."
+  },
+  {
+   "start": 63.38,
+   "end": 71.42,
+   "speaker": null,
+   "text": "The sun is out and summer is upon us, along with lots of new AI models and excitement going"
+  },
+  {
+   "start": 71.42,
+   "end": 72.36,
+   "speaker": null,
+   "text": "on in the space."
+  },
+  {
+   "start": 72.82,
+   "end": 78.58,
+   "speaker": null,
+   "text": "And on that note, specifically as related to large language models, we're really excited"
+  },
+  {
+   "start": 78.58,
+   "end": 87.82,
+   "speaker": null,
+   "text": "to have with us today Yoav, who is the co-founder and co-CEO of AI21 and Professor Emeritus at"
+  },
+  {
+   "start": 87.82,
+   "end": 88.26,
+   "speaker": null,
+   "text": "Stanford."
+  },
+  {
+   "start": 88.8,
+   "end": 89.46,
+   "speaker": null,
+   "text": "Welcome, Yoav."
+  },
+  {
+   "start": 89.52,
+   "end": 90.0,
+   "speaker": null,
+   "text": "How are you doing?"
+  },
+  {
+   "start": 90.48,
+   "end": 91.46,
+   "speaker": null,
+   "text": "I'm doing good."
+  },
+  {
+   "start": 91.46,
+   "end": 93.3,
+   "speaker": null,
+   "text": "Really a pleasure to be with you guys."
+  },
+  {
+   "start": 93.38,
+   "end": 118.26,
+   "speaker": null,
+   "text": "Yeah, yeah. We're so excited to have you on. It's a show we've been wanting to have for some time now. I'm wondering if you could kind of give us a little bit of the background of AI21 and specifically maybe how you view AI21 as fitting into this wider landscape of LLM companies and technology."
+  },
+  {
+   "start": 118.26,
+   "end": 125.88,
+   "speaker": null,
+   "text": "So maybe a good starting point will be to say why we started the company in the first place a little over six years ago."
+  },
+  {
+   "start": 126.58,
+   "end": 135.56,
+   "speaker": null,
+   "text": "We started the company because we believe that deep learning, remember at the time, LLMs were not a thing, but deep learning was mostly applied to vision."
+  },
+  {
+   "start": 136.14,
+   "end": 139.58,
+   "speaker": null,
+   "text": "We believe that modern day AI requires deep learning."
+  },
+  {
+   "start": 139.82,
+   "end": 141.68,
+   "speaker": null,
+   "text": "It's a necessary component, but not sufficient."
+  },
+  {
+   "start": 141.68,
+   "end": 149.9,
+   "speaker": null,
+   "text": "We believe that certain aspects of intelligence, this thing we often call reasoning, will not emerge purely from the statistics."
+  },
+  {
+   "start": 150.7,
+   "end": 154.04,
+   "speaker": null,
+   "text": "And it's the sort of thing AI did back in the 80s."
+  },
+  {
+   "start": 154.38,
+   "end": 159.38,
+   "speaker": null,
+   "text": "And we believe that we left money on the table and it's time to bring the two together."
+  },
+  {
+   "start": 159.82,
+   "end": 161.0,
+   "speaker": null,
+   "text": "That's why we started the company."
+  },
+  {
+   "start": 161.88,
+   "end": 166.82,
+   "speaker": null,
+   "text": "Now, fast forward today, what does the landscape look like and where do we fit in?"
+  },
+  {
+   "start": 167.6,
+   "end": 170.32,
+   "speaker": null,
+   "text": "So although I said that large language models,"
+  },
+  {
+   "start": 170.42,
+   "end": 172.26,
+   "speaker": null,
+   "text": "so very quickly we fell into LLMs."
+  },
+  {
+   "start": 173.12,
+   "end": 176.18,
+   "speaker": null,
+   "text": "We were the heaviest users of GPT-3 when it came out."
+  },
+  {
+   "start": 176.66,
+   "end": 178.8,
+   "speaker": null,
+   "text": "We decided to roll our own."
+  },
+  {
+   "start": 179.22,
+   "end": 181.16,
+   "speaker": null,
+   "text": "And really language is where the action is"
+  },
+  {
+   "start": 181.16,
+   "end": 185.42,
+   "speaker": null,
+   "text": "because we often say that machine vision is a lens into the human eye,"
+  },
+  {
+   "start": 185.86,
+   "end": 188.58,
+   "speaker": null,
+   "text": "but language is a lens into the human mind"
+  },
+  {
+   "start": 188.58,
+   "end": 193.78,
+   "speaker": null,
+   "text": "because there's no thought as intricate and nuanced as you want"
+  },
+  {
+   "start": 193.78,
+   "end": 196.06,
+   "speaker": null,
+   "text": "that can't in some way be expressed in language."
+  },
+  {
+   "start": 196.68,
+   "end": 199.36,
+   "speaker": null,
+   "text": "Vision is an, quote-unquote, easy problem."
+  },
+  {
+   "start": 199.48,
+   "end": 204.22,
+   "speaker": null,
+   "text": "Of course, it's not easy, but there's something to understand that this is a phone."
+  },
+  {
+   "start": 204.96,
+   "end": 208.86,
+   "speaker": null,
+   "text": "I don't really care what the pixel is way on the side here."
+  },
+  {
+   "start": 209.2,
+   "end": 212.16,
+   "speaker": null,
+   "text": "Always exactly true, but it's really primarily true."
+  },
+  {
+   "start": 212.64,
+   "end": 213.58,
+   "speaker": null,
+   "text": "That's not true with language."
+  },
+  {
+   "start": 213.72,
+   "end": 215.42,
+   "speaker": null,
+   "text": "Language connections matter terribly."
+  },
+  {
+   "start": 215.52,
+   "end": 218.12,
+   "speaker": null,
+   "text": "You change a word here, the whole meaning of the sentence changes."
+  },
+  {
+   "start": 218.12,
+   "end": 223.04,
+   "speaker": null,
+   "text": "In general, you can't escape semantics when you deal with language."
+  },
+  {
+   "start": 223.84,
+   "end": 226.96,
+   "speaker": null,
+   "text": "And so it's harder, but if you crack it, that's gold."
+  },
+  {
+   "start": 227.62,
+   "end": 231.36,
+   "speaker": null,
+   "text": "If you look at the enterprise, from the beginning, we were focused on the enterprise."
+  },
+  {
+   "start": 231.94,
+   "end": 238.3,
+   "speaker": null,
+   "text": "80% of the data in the enterprise is text, mostly either not used or way underused."
+  },
+  {
+   "start": 238.7,
+   "end": 242.12,
+   "speaker": null,
+   "text": "And there's a really good opportunity there, and that's kind of been our focus."
+  },
+  {
+   "start": 242.46,
+   "end": 246.94,
+   "speaker": null,
+   "text": "So, of course, we're not the only people with large language models."
+  },
+  {
+   "start": 247.9,
+   "end": 255.98,
+   "speaker": null,
+   "text": "We are one of the handful of companies that do really large, very capable language models."
+  },
+  {
+   "start": 256.58,
+   "end": 258.34,
+   "speaker": null,
+   "text": "Our first model was called Jurassic One."
+  },
+  {
+   "start": 258.82,
+   "end": 259.98,
+   "speaker": null,
+   "text": "It was going back a few years."
+  },
+  {
+   "start": 260.1,
+   "end": 263.46,
+   "speaker": null,
+   "text": "It was not a most innovative model, but it was a good workhorse."
+  },
+  {
+   "start": 263.46,
+   "end": 268.0,
+   "speaker": null,
+   "text": "It was a GPT-like, autoregressive left-to-right model."
+  },
+  {
+   "start": 268.62,
+   "end": 271.4,
+   "speaker": null,
+   "text": "And at the time, it was slightly bigger, slightly better than GPT-3."
+  },
+  {
+   "start": 271.54,
+   "end": 273.94,
+   "speaker": null,
+   "text": "Of course, both those models are by now eclipsed."
+  },
+  {
+   "start": 273.94,
+   "end": 282.26,
+   "speaker": null,
+   "text": "We very recently released our most recent model called Jamba, which is very interesting in a number of ways."
+  },
+  {
+   "start": 283.12,
+   "end": 290.22,
+   "speaker": null,
+   "text": "And we can dig deeper, but maybe at 30,000 feet, architecturally, it's different."
+  },
+  {
+   "start": 290.38,
+   "end": 293.32,
+   "speaker": null,
+   "text": "It's not pure transformer model."
+  },
+  {
+   "start": 293.48,
+   "end": 302.34,
+   "speaker": null,
+   "text": "It really is mostly based on structured space state model, SSSM as they're called."
+  },
+  {
+   "start": 302.88,
+   "end": 305.52,
+   "speaker": null,
+   "text": "And we can speak about the advantages and disadvantages of those."
+  },
+  {
+   "start": 305.62,
+   "end": 313.44,
+   "speaker": null,
+   "text": "But basically, we took that architecture and added elements of Transformers, the attention layer, to get the both of both worlds."
+  },
+  {
+   "start": 313.44,
+   "end": 323.26,
+   "speaker": null,
+   "text": "And you get performance that is as good as any model of its size, better than most of its kind of size group, and extremely efficient."
+  },
+  {
+   "start": 323.76,
+   "end": 327.0,
+   "speaker": null,
+   "text": "We have a context length that's larger than any other model of the size."
+  },
+  {
+   "start": 327.0,
+   "end": 334.44,
+   "speaker": null,
+   "text": "like that we released the the version release has a 250k context window length although we trained it"
+  },
+  {
+   "start": 334.44,
+   "end": 343.88,
+   "speaker": null,
+   "text": "up to a million and yet it all fits onto a single 80 gigabyte gpu and so your show is titled"
+  },
+  {
+   "start": 343.88,
+   "end": 350.04,
+   "speaker": null,
+   "text": "practical ai this starts to make it practical that's great and speaking of practicalities"
+  },
+  {
+   "start": 350.04,
+   "end": 354.28,
+   "speaker": null,
+   "text": "you mentioned the focus on enterprise from the beginning you also mentioned that"
+  },
+  {
+   "start": 354.28,
+   "end": 360.68,
+   "speaker": null,
+   "text": "A lot of data in the enterprise is kind of locked up in this unstructured text."
+  },
+  {
+   "start": 360.68,
+   "end": 369.3,
+   "speaker": null,
+   "text": "I remember when I first got into data science, the focus is, oh, we're going to do big data and all of this cool analytics stuff with data warehouses."
+  },
+  {
+   "start": 369.54,
+   "end": 372.32,
+   "speaker": null,
+   "text": "And I think that's sort of waned a little bit."
+  },
+  {
+   "start": 372.44,
+   "end": 383.08,
+   "speaker": null,
+   "text": "I'm wondering if you could talk to that point, like why are enterprises, what types of value can they get out of this sort of text that's sitting around?"
+  },
+  {
+   "start": 383.08,
+   "end": 399.82,
+   "speaker": null,
+   "text": "And because I think maybe a lot of listeners, maybe they've tried, you know, these chat interfaces, whether it be chat GPT or Gemini or whatever, but maybe they're less exposed to the workloads that enterprises are doing with LLMs."
+  },
+  {
+   "start": 400.14,
+   "end": 410.06,
+   "speaker": null,
+   "text": "So could you give us a picture of how enterprises are unlocking value with that kind of 80% of text data, maybe just by way of example or at a high level?"
+  },
+  {
+   "start": 410.06,
+   "end": 429.92,
+   "speaker": null,
+   "text": "Sure. And really, the use cases are quite broad. The industries are very broad, whether it's finance or healthcare, education, or, you know, you name it. And the use cases are varied. But to pick some concrete ones, let's say you have manuals. There are companies with thousands of manuals."
+  },
+  {
+   "start": 429.92,
+   "end": 442.1,
+   "speaker": null,
+   "text": "And whether it's the end user wanting to, I recently did, I had a new sort of oven-microwave combination, and for the life of me, I couldn't find the relevant information in the manual."
+  },
+  {
+   "start": 442.44,
+   "end": 444.28,
+   "speaker": null,
+   "text": "So I searched online and so on."
+  },
+  {
+   "start": 444.44,
+   "end": 447.92,
+   "speaker": null,
+   "text": "It'd be really convenient to go and ask a question and get just the right answer."
+  },
+  {
+   "start": 448.36,
+   "end": 455.04,
+   "speaker": null,
+   "text": "But even if it's not the end user, it could be the tech support person who themselves want to get quick answers."
+  },
+  {
+   "start": 455.12,
+   "end": 455.9,
+   "speaker": null,
+   "text": "So that's an example."
+  },
+  {
+   "start": 456.3,
+   "end": 458.08,
+   "speaker": null,
+   "text": "We call this contextual answers."
+  },
+  {
+   "start": 458.08,
+   "end": 464.9,
+   "speaker": null,
+   "text": "another would be summarization rather than response to a specific query you have this 10k"
+  },
+  {
+   "start": 464.9,
+   "end": 470.92,
+   "speaker": null,
+   "text": "report that came out and you want a pithy summarization of it maybe a summarization"
+  },
+  {
+   "start": 470.92,
+   "end": 475.46,
+   "speaker": null,
+   "text": "geared towards an aspect you care about so that'd be another use case these are both"
+  },
+  {
+   "start": 475.46,
+   "end": 483.34,
+   "speaker": null,
+   "text": "wave of consuming data there's of course gen ai is a terrible name but we won't find that battle"
+  },
+  {
+   "start": 483.34,
+   "end": 484.54,
+   "speaker": null,
+   "text": "You're stuck with it."
+  },
+  {
+   "start": 485.34,
+   "end": 487.1,
+   "speaker": null,
+   "text": "Well, you know, you'll get me started."
+  },
+  {
+   "start": 487.2,
+   "end": 490.74,
+   "speaker": null,
+   "text": "I'll start complaining about Gen AI, about AGI, and so on."
+  },
+  {
+   "start": 491.74,
+   "end": 496.52,
+   "speaker": null,
+   "text": "But certainly some use cases call for producing information, not only consuming information."
+  },
+  {
+   "start": 497.1,
+   "end": 500.74,
+   "speaker": null,
+   "text": "So, for example, one of our use cases, very successful, are product descriptions."
+  },
+  {
+   "start": 500.74,
+   "end": 508.7,
+   "speaker": null,
+   "text": "You have companies, retailers and e-commerce companies who have thousands of products that come online constantly."
+  },
+  {
+   "start": 508.7,
+   "end": 520.08,
+   "speaker": null,
+   "text": "And writing a product description is labor-intensive, error-prone, expensive, time-consuming, and we're able to compress all of that dramatically."
+  },
+  {
+   "start": 520.46,
+   "end": 522.0,
+   "speaker": null,
+   "text": "So these are some use cases."
+  },
+  {
+   "start": 522.0,
+   "end": 546.94,
+   "speaker": null,
+   "text": "I'm kind of curious also, as you're looking at these opportunities in the enterprise and addressing these various use cases, as a company who is creating models and putting them out there for enterprises to use, for people who are not in the industry itself, how do you as a co-founder and CEO see your company as like, how do you say, let's go do this?"
+  },
+  {
+   "start": 546.94,
+   "end": 551.02,
+   "speaker": null,
+   "text": "We see the value in this compared to others that are making models."
+  },
+  {
+   "start": 551.26,
+   "end": 559.98,
+   "speaker": null,
+   "text": "In other words, if you say, I'm going to make a model, what is it about that motivation which makes you think you'll make a difference in that enterprise market?"
+  },
+  {
+   "start": 560.86,
+   "end": 567.02,
+   "speaker": null,
+   "text": "And you're kind of representing all companies that do so, just to shed some insight on how a founder thinks in the space."
+  },
+  {
+   "start": 567.66,
+   "end": 572.46,
+   "speaker": null,
+   "text": "I wouldn't purport to represent the entire industry, so I'll speak for ourselves."
+  },
+  {
+   "start": 572.86,
+   "end": 575.84,
+   "speaker": null,
+   "text": "Fair enough. Overshot on my asking. No worries."
+  },
+  {
+   "start": 575.84,
+   "end": 594.86,
+   "speaker": null,
+   "text": "But maybe some of it is common to others. So first of all, the baseline is a general purpose, very capable model. There's a need for that. Now, there are companies who provide services using other people's models, and that's totally legit. If you actually own the model, you can do things that you wouldn't be able to do otherwise."
+  },
+  {
+   "start": 595.56,
+   "end": 600.78,
+   "speaker": null,
+   "text": "And our emphasis, in addition to the general capability of the model,"
+  },
+  {
+   "start": 601.28,
+   "end": 605.84,
+   "speaker": null,
+   "text": "is in order to make it practical, there are two things, especially in the enterprise."
+  },
+  {
+   "start": 605.84,
+   "end": 614.84,
+   "speaker": null,
+   "text": "So if you're using a chatbot to write a homework assignment, the stakes are low."
+  },
+  {
+   "start": 615.18,
+   "end": 620.52,
+   "speaker": null,
+   "text": "A mistake doesn't carry a big penalty and probably nobody would read it anyway."
+  },
+  {
+   "start": 621.1,
+   "end": 626.3,
+   "speaker": null,
+   "text": "But if you're writing a memo to your boss or to your prized client,"
+  },
+  {
+   "start": 626.78,
+   "end": 631.86,
+   "speaker": null,
+   "text": "and if you're brilliant 95% of the time and garbage 5% of the time,"
+  },
+  {
+   "start": 632.18,
+   "end": 633.0,
+   "speaker": null,
+   "text": "you're dead in the water."
+  },
+  {
+   "start": 633.76,
+   "end": 635.62,
+   "speaker": null,
+   "text": "And so reliability is key."
+  },
+  {
+   "start": 635.62,
+   "end": 639.48,
+   "speaker": null,
+   "text": "And as we know, large language models are these amazing,"
+  },
+  {
+   "start": 639.7,
+   "end": 643.64,
+   "speaker": null,
+   "text": "creative, knowledgeable systems, but probabilistic."
+  },
+  {
+   "start": 644.24,
+   "end": 646.34,
+   "speaker": null,
+   "text": "And so you will get – I don't like – here's another term"
+  },
+  {
+   "start": 646.34,
+   "end": 648.48,
+   "speaker": null,
+   "text": "I don't like, hallucination, but you'll get stuff"
+  },
+  {
+   "start": 648.48,
+   "end": 650.58,
+   "speaker": null,
+   "text": "that either isn't grounded in fact,"
+  },
+  {
+   "start": 650.68,
+   "end": 652.94,
+   "speaker": null,
+   "text": "doesn't make logical sense, and so on."
+  },
+  {
+   "start": 653.56,
+   "end": 654.46,
+   "speaker": null,
+   "text": "And so you can't do that."
+  },
+  {
+   "start": 654.5,
+   "end": 655.56,
+   "speaker": null,
+   "text": "So you need to get high reliability."
+  },
+  {
+   "start": 655.8,
+   "end": 656.46,
+   "speaker": null,
+   "text": "That's number one."
+  },
+  {
+   "start": 656.76,
+   "end": 658.14,
+   "speaker": null,
+   "text": "I'll tell you a moment how we do that."
+  },
+  {
+   "start": 658.5,
+   "end": 661.32,
+   "speaker": null,
+   "text": "But the other thing, it needs to be efficient."
+  },
+  {
+   "start": 662.1,
+   "end": 663.58,
+   "speaker": null,
+   "text": "You know, for every customer query,"
+  },
+  {
+   "start": 664.16,
+   "end": 665.8,
+   "speaker": null,
+   "text": "you're going to pay $10 to answer it."
+  },
+  {
+   "start": 665.9,
+   "end": 668.44,
+   "speaker": null,
+   "text": "It'll take you 20 seconds to answer it."
+  },
+  {
+   "start": 668.86,
+   "end": 670.0,
+   "speaker": null,
+   "text": "That's not no good either."
+  },
+  {
+   "start": 670.54,
+   "end": 671.7,
+   "speaker": null,
+   "text": "And so you need to address that also."
+  },
+  {
+   "start": 672.36,
+   "end": 675.1,
+   "speaker": null,
+   "text": "So we have several things we're doing in this regard."
+  },
+  {
+   "start": 675.1,
+   "end": 678.06,
+   "speaker": null,
+   "text": "The first is what we call task-specific models."
+  },
+  {
+   "start": 678.06,
+   "end": 687.98,
+   "speaker": null,
+   "text": "In addition to our general purpose model, like Jamba, that came out, we provide language models that are tailored to specific use cases."
+  },
+  {
+   "start": 688.08,
+   "end": 689.7,
+   "speaker": null,
+   "text": "You can think about it as a matrix."
+  },
+  {
+   "start": 690.16,
+   "end": 692.3,
+   "speaker": null,
+   "text": "You have industries and you have use cases."
+  },
+  {
+   "start": 692.78,
+   "end": 702.9,
+   "speaker": null,
+   "text": "And it turns out that while initially some, you know, you might think that, oh, I'm going to do a healthcare LLM or a finance, that's a little bit boiling the ocean."
+  },
+  {
+   "start": 703.4,
+   "end": 704.44,
+   "speaker": null,
+   "text": "You want to be more specific."
+  },
+  {
+   "start": 704.74,
+   "end": 707.2,
+   "speaker": null,
+   "text": "And one way to be specific is to think about what I'm going to use it for."
+  },
+  {
+   "start": 707.2,
+   "end": 707.94,
+   "speaker": null,
+   "text": "These are the columns."
+  },
+  {
+   "start": 708.06,
+   "end": 723.44,
+   "speaker": null,
+   "text": "So for example, take summarization. That's a specific task. And now you can optimize your system. And I am deliberately saying system and not language models. I'll tell you in a moment why. But you can optimize that for that use case."
+  },
+  {
+   "start": 723.44,
+   "end": 728.32,
+   "speaker": null,
+   "text": "So all companies now are experimenting with multiple solutions, as they should."
+  },
+  {
+   "start": 728.92,
+   "end": 740.24,
+   "speaker": null,
+   "text": "And in this particular use case, a very large finance institution took several of their financial documents, several hundred, and tested various solutions."
+  },
+  {
+   "start": 740.7,
+   "end": 747.08,
+   "speaker": null,
+   "text": "Our task-specific model and summarization, and some of the general purpose models of, you know, other companies."
+  },
+  {
+   "start": 747.46,
+   "end": 751.44,
+   "speaker": null,
+   "text": "And ours were just hands down better in terms of the quality of the answers they got."
+  },
+  {
+   "start": 751.44,
+   "end": 760.3,
+   "speaker": null,
+   "text": "There was no hallucination, if you pardon the expression, very on point, very grounded and so on because it optimized for the task."
+  },
+  {
+   "start": 760.78,
+   "end": 771.24,
+   "speaker": null,
+   "text": "But by the way, if the system is a fraction of the size of the general purpose model, so you get the answers immediately and the cost of serving is low."
+  },
+  {
+   "start": 771.24,
+   "end": 780.98,
+   "speaker": null,
+   "text": "And this enables use cases that this latency and unit economics enable use cases that would just be unrealistic otherwise."
+  },
+  {
+   "start": 781.44,
+   "end": 789.2,
+   "speaker": null,
+   "text": "So, our task-specific models are one approach, and maybe I won't overload my answer with saying"
+  },
+  {
+   "start": 789.2,
+   "end": 791.84,
+   "speaker": null,
+   "text": "why it's not only models, but we'll get to AI systems."
+  },
+  {
+   "start": 792.44,
+   "end": 796.1,
+   "speaker": null,
+   "text": "The other is, and it's related, having models are highly efficient."
+  },
+  {
+   "start": 796.1,
+   "end": 802.52,
+   "speaker": null,
+   "text": "That goes to Jamba as an example of a model that's very capable, but not big."
+  },
+  {
+   "start": 802.86,
+   "end": 807.66,
+   "speaker": null,
+   "text": "If I were to jump ahead and, you know, let's think about 2024, what are we going to see"
+  },
+  {
+   "start": 807.66,
+   "end": 808.28,
+   "speaker": null,
+   "text": "in this space?"
+  },
+  {
+   "start": 808.86,
+   "end": 815.46,
+   "speaker": null,
+   "text": "Among other things, you'll see focus on total cost of ownership of the reality of serving"
+  },
+  {
+   "start": 815.46,
+   "end": 816.0,
+   "speaker": null,
+   "text": "these models."
+  },
+  {
+   "start": 816.54,
+   "end": 822.5,
+   "speaker": null,
+   "text": "You're going to see a focus on reliability, and you're also going to see focus on, not"
+  },
+  {
+   "start": 822.5,
+   "end": 828.64,
+   "speaker": null,
+   "text": "the term I hate, agents, but AI systems that are more elaborate than this transactional"
+  },
+  {
+   "start": 828.64,
+   "end": 830.18,
+   "speaker": null,
+   "text": "interaction with a long term."
+  },
+  {
+   "start": 830.42,
+   "end": 835.16,
+   "speaker": null,
+   "text": "Well, tokens in, you know, a few seconds, token back, thank you, on to the next one."
+  },
+  {
+   "start": 835.44,
+   "end": 836.08,
+   "speaker": null,
+   "text": "More elaborate."
+  },
+  {
+   "start": 836.22,
+   "end": 837.6,
+   "speaker": null,
+   "text": "So this is, I think, what's going to happen."
+  },
+  {
+   "start": 837.6,
+   "end": 839.46,
+   "speaker": null,
+   "text": "technologically in the industry."
+  },
+  {
+   "start": 839.74,
+   "end": 840.76,
+   "speaker": null,
+   "text": "You're also going to see,"
+  },
+  {
+   "start": 840.86,
+   "end": 841.66,
+   "speaker": null,
+   "text": "correlated with that,"
+  },
+  {
+   "start": 842.12,
+   "end": 843.54,
+   "speaker": null,
+   "text": "the industry move from"
+  },
+  {
+   "start": 843.54,
+   "end": 845.04,
+   "speaker": null,
+   "text": "what today is mass experimentation"
+  },
+  {
+   "start": 845.04,
+   "end": 847.12,
+   "speaker": null,
+   "text": "to actual deployments."
+  },
+  {
+   "start": 848.02,
+   "end": 849.82,
+   "speaker": null,
+   "text": "We're seeing signs of it now,"
+  },
+  {
+   "start": 849.88,
+   "end": 850.7,
+   "speaker": null,
+   "text": "and I think 24,"
+  },
+  {
+   "start": 850.84,
+   "end": 853.96,
+   "speaker": null,
+   "text": "you'll see this sort of phase shift there also."
+  },
+  {
+   "start": 859.34,
+   "end": 873.78,
+   "speaker": null,
+   "text": "This is a Changelog Newsbreak."
+  },
+  {
+   "start": 874.28,
+   "end": 876.06,
+   "speaker": null,
+   "text": "On April 18th,"
+  },
+  {
+   "start": 876.16,
+   "end": 878.02,
+   "speaker": null,
+   "text": "Meta released the latest version"
+  },
+  {
+   "start": 878.02,
+   "end": 884.22,
+   "speaker": null,
+   "text": "of their open-ish large language model with state-of-the-art performance. The Verge rounds"
+  },
+  {
+   "start": 884.22,
+   "end": 891.66,
+   "speaker": null,
+   "text": "it up like this, quote, Meta claims both sizes of Llama 3 beat similarly sized models like Google's"
+  },
+  {
+   "start": 891.66,
+   "end": 899.56,
+   "speaker": null,
+   "text": "Gemma and Gemini, Mistral 7b, and Anthropics Claude 3 in certain benchmarking tests. In the MMLU"
+  },
+  {
+   "start": 899.56,
+   "end": 905.28,
+   "speaker": null,
+   "text": "benchmark, which typically measures general knowledge, Llama 3 8b performed significantly"
+  },
+  {
+   "start": 905.28,
+   "end": 913.22,
+   "speaker": null,
+   "text": "better than both Gemma 7B and Mistral 7B, while Llama 3 70B slightly edged. Gemini Pro 1.5,"
+  },
+  {
+   "start": 913.56,
+   "end": 920.82,
+   "speaker": null,
+   "text": "end quote. What followed was your typical X-Bros posting N mind-blowing demos of what Llama 3 can"
+  },
+  {
+   "start": 920.82,
+   "end": 927.32,
+   "speaker": null,
+   "text": "accomplish, where N equals the number that a rival X-Bro just posted, plus one. Not very interesting,"
+  },
+  {
+   "start": 927.58,
+   "end": 933.04,
+   "speaker": null,
+   "text": "but two things that did stand out as interesting to me about this announcement. First, they didn't"
+  },
+  {
+   "start": 933.04,
+   "end": 939.08,
+   "speaker": null,
+   "text": "compare Llama 3 to GPT-4 at all. So we can only assume it still comes up short when compared to"
+  },
+  {
+   "start": 939.08,
+   "end": 944.76,
+   "speaker": null,
+   "text": "OpenAI's best. Second, they continue to call Llama open source, even though the license retains"
+  },
+  {
+   "start": 944.76,
+   "end": 950.22,
+   "speaker": null,
+   "text": "the commercial requirement of your business not being too big, which is 700 million monthly"
+  },
+  {
+   "start": 950.22,
+   "end": 955.88,
+   "speaker": null,
+   "text": "active users. So I guess Llama 3 is open for businesses of all sizes, depending on how you"
+  },
+  {
+   "start": 955.88,
+   "end": 963.34,
+   "speaker": null,
+   "text": "define all and sizes you just heard one of our five top stories from monday's changelog news"
+  },
+  {
+   "start": 963.34,
+   "end": 968.88,
+   "speaker": null,
+   "text": "subscribe to the podcast to get all of the week's top stories and pop your email address in at"
+  },
+  {
+   "start": 968.88,
+   "end": 975.06,
+   "speaker": null,
+   "text": "changelog.com slash news to also receive our free companion email with even more developer news"
+  },
+  {
+   "start": 975.06,
+   "end": 987.89,
+   "speaker": null,
+   "text": "worth your attention once again that's changelog.com slash news so you have i love that you bring in"
+  },
+  {
+   "start": 987.89,
+   "end": 993.77,
+   "speaker": null,
+   "text": "this element of thinking about AI systems, not just large language models or the model."
+  },
+  {
+   "start": 994.43,
+   "end": 999.17,
+   "speaker": null,
+   "text": "Maybe that ties a little bit into what you were just talking about, about more complicated"
+  },
+  {
+   "start": 999.17,
+   "end": 1005.61,
+   "speaker": null,
+   "text": "workloads or automations that are likely coming as part of the solutions that people are building."
+  },
+  {
+   "start": 1005.61,
+   "end": 1010.97,
+   "speaker": null,
+   "text": "But I'm wondering if you could comment on that. Where does systematic thinking and the thinking"
+  },
+  {
+   "start": 1010.97,
+   "end": 1017.63,
+   "speaker": null,
+   "text": "about architecting AI systems fit within what you're seeing people do now and what you think"
+  },
+  {
+   "start": 1017.63,
+   "end": 1023.73,
+   "speaker": null,
+   "text": "needs to happen for them to get value out of these models? So the part of the answer that I'm"
+  },
+  {
+   "start": 1023.73,
+   "end": 1029.43,
+   "speaker": null,
+   "text": "comfortable speaking about has to do with what is out there already, and the others I'll speculate"
+  },
+  {
+   "start": 1029.43,
+   "end": 1035.43,
+   "speaker": null,
+   "text": "maybe at a little more higher level. So even if you look at a task-specific model, they're really"
+  },
+  {
+   "start": 1035.43,
+   "end": 1042.67,
+   "speaker": null,
+   "text": "not models they're little systems so when you say want to do summarization and you say i care about"
+  },
+  {
+   "start": 1042.67,
+   "end": 1048.09,
+   "speaker": null,
+   "text": "these elements there's a little data processing and reasoning goes on before you call the language"
+  },
+  {
+   "start": 1048.09,
+   "end": 1054.31,
+   "speaker": null,
+   "text": "model so you feed it you don't just stick it into the context you actually do some reasoning so you"
+  },
+  {
+   "start": 1054.31,
+   "end": 1058.85,
+   "speaker": null,
+   "text": "can steer the model in the right direction and then when you get something back you don't just"
+  },
+  {
+   "start": 1058.85,
+   "end": 1064.63,
+   "speaker": null,
+   "text": "spit it out you don't sort of sample temperature zero and give the top answer you get answers and"
+  },
+  {
+   "start": 1064.63,
+   "end": 1071.59,
+   "speaker": null,
+   "text": "you evaluate them with validators, and only when you're confident that the answer is legit,"
+  },
+  {
+   "start": 1072.01,
+   "end": 1073.03,
+   "speaker": null,
+   "text": "you return it to the user."
+  },
+  {
+   "start": 1073.55,
+   "end": 1080.21,
+   "speaker": null,
+   "text": "And it may sound very expensive, but actually the operation of an LLM totally dominates"
+  },
+  {
+   "start": 1080.21,
+   "end": 1084.37,
+   "speaker": null,
+   "text": "in terms of the compute resources and time, these other elements."
+  },
+  {
+   "start": 1084.87,
+   "end": 1089.31,
+   "speaker": null,
+   "text": "And that's an example of a system around the language model, but that's a baby step."
+  },
+  {
+   "start": 1089.91,
+   "end": 1094.47,
+   "speaker": null,
+   "text": "What you're going to see is, and you're already seeing it now, but right now it's people"
+  },
+  {
+   "start": 1094.47,
+   "end": 1100.77,
+   "speaker": null,
+   "text": "touching parts of the elephant and doing it in a very ad hoc-y way, but you're going to see people"
+  },
+  {
+   "start": 1100.77,
+   "end": 1106.31,
+   "speaker": null,
+   "text": "stitching together multiple calls to a language model because a task may require multiple things."
+  },
+  {
+   "start": 1106.89,
+   "end": 1111.03,
+   "speaker": null,
+   "text": "And it's not just chaining. It can be more complicated scripts that you're running,"
+  },
+  {
+   "start": 1111.39,
+   "end": 1120.37,
+   "speaker": null,
+   "text": "but you can't just do it. It's not like writing a scripting language and running it because"
+  },
+  {
+   "start": 1120.37,
+   "end": 1126.31,
+   "speaker": null,
+   "text": "the computing elements here are different. They're expensive and they're error prone."
+  },
+  {
+   "start": 1127.07,
+   "end": 1131.37,
+   "speaker": null,
+   "text": "And if you just, for example, Cascade calls the language model, number one, it can be very"
+  },
+  {
+   "start": 1131.37,
+   "end": 1138.27,
+   "speaker": null,
+   "text": "expensive. And second, these errors compounds and you get at the end much more noise than signal."
+  },
+  {
+   "start": 1139.03,
+   "end": 1144.89,
+   "speaker": null,
+   "text": "And so you need to worry about that. You need to execute differently. And so that's an example"
+  },
+  {
+   "start": 1144.89,
+   "end": 1147.09,
+   "speaker": null,
+   "text": "of what you'll see."
+  },
+  {
+   "start": 1147.19,
+   "end": 1150.11,
+   "speaker": null,
+   "text": "And there are other aspects of these AI systems"
+  },
+  {
+   "start": 1150.11,
+   "end": 1151.57,
+   "speaker": null,
+   "text": "that you'll see come into play."
+  },
+  {
+   "start": 1152.11,
+   "end": 1154.53,
+   "speaker": null,
+   "text": "The term orchestration is often used here."
+  },
+  {
+   "start": 1154.79,
+   "end": 1156.67,
+   "speaker": null,
+   "text": "It means different things to different people,"
+  },
+  {
+   "start": 1156.91,
+   "end": 1158.69,
+   "speaker": null,
+   "text": "but very much you have these elements"
+  },
+  {
+   "start": 1158.69,
+   "end": 1162.19,
+   "speaker": null,
+   "text": "that are running either sequentially or in parallel"
+  },
+  {
+   "start": 1162.19,
+   "end": 1164.73,
+   "speaker": null,
+   "text": "or somehow you need to execute this execution,"
+  },
+  {
+   "start": 1165.23,
+   "end": 1166.79,
+   "speaker": null,
+   "text": "kind of like an operating system,"
+  },
+  {
+   "start": 1167.23,
+   "end": 1169.89,
+   "speaker": null,
+   "text": "but an operating system with AI elements."
+  },
+  {
+   "start": 1170.57,
+   "end": 1173.37,
+   "speaker": null,
+   "text": "And so we and other people use the term AIOS,"
+  },
+  {
+   "start": 1173.37,
+   "end": 1179.37,
+   "speaker": null,
+   "text": "again an overloaded term doesn't mean anything precise but that's the spirit of things i kind of"
+  },
+  {
+   "start": 1179.37,
+   "end": 1185.47,
+   "speaker": null,
+   "text": "want to get maybe to the roles that are interacting with this ai os because i think one of the things"
+  },
+  {
+   "start": 1185.47,
+   "end": 1192.65,
+   "speaker": null,
+   "text": "people are struggling with is how do i put the right talent in place to build these because"
+  },
+  {
+   "start": 1192.65,
+   "end": 1198.29,
+   "speaker": null,
+   "text": "you're talking about like programmatic operational systematic thinking which is kind of like there's"
+  },
+  {
+   "start": 1198.29,
+   "end": 1204.27,
+   "speaker": null,
+   "text": "an element of engineering there, but it's not people that are necessarily building their own"
+  },
+  {
+   "start": 1204.27,
+   "end": 1209.87,
+   "speaker": null,
+   "text": "models. They're architecting these solutions and putting the right checks, the right validations"
+  },
+  {
+   "start": 1209.87,
+   "end": 1217.75,
+   "speaker": null,
+   "text": "in place. They're creating more than chains, these workflows. And there's some engineers coming to"
+  },
+  {
+   "start": 1217.75,
+   "end": 1223.57,
+   "speaker": null,
+   "text": "the table there, but there's also domain experts who maybe are able to speak into some of how"
+  },
+  {
+   "start": 1223.57,
+   "end": 1230.51,
+   "speaker": null,
+   "text": "the models are prompted. So do you have any kind of observations from your experience with"
+  },
+  {
+   "start": 1230.51,
+   "end": 1237.75,
+   "speaker": null,
+   "text": "how people are putting together teams to architect these solutions and these systems like you've just"
+  },
+  {
+   "start": 1237.75,
+   "end": 1244.87,
+   "speaker": null,
+   "text": "described? Is it, from your perspective, still going to be a heavy kind of engineering dominated"
+  },
+  {
+   "start": 1244.87,
+   "end": 1249.97,
+   "speaker": null,
+   "text": "type of process going forward? Or are you seeing a mix? What's your observation there?"
+  },
+  {
+   "start": 1249.97,
+   "end": 1255.37,
+   "speaker": null,
+   "text": "So my answer won't be based on an observation because the systems don't exist yet."
+  },
+  {
+   "start": 1255.87,
+   "end": 1262.57,
+   "speaker": null,
+   "text": "They're baby solutions right now, but I don't think they represent what we'll see going forward."
+  },
+  {
+   "start": 1263.15,
+   "end": 1267.31,
+   "speaker": null,
+   "text": "But in answer to your question, it very much will be a mix."
+  },
+  {
+   "start": 1267.97,
+   "end": 1275.67,
+   "speaker": null,
+   "text": "There will be companies such as ours that will put in the foundational infrastructure to run these complicated flows."
+  },
+  {
+   "start": 1276.43,
+   "end": 1282.47,
+   "speaker": null,
+   "text": "These will have to be extensible systems and they'll be extensible in a variety of ways."
+  },
+  {
+   "start": 1282.59,
+   "end": 1287.81,
+   "speaker": null,
+   "text": "Some of them, absolutely, you'll be able to have programmers write actual code and insert"
+  },
+  {
+   "start": 1287.81,
+   "end": 1288.63,
+   "speaker": null,
+   "text": "the code there."
+  },
+  {
+   "start": 1288.63,
+   "end": 1295.31,
+   "speaker": null,
+   "text": "But there absolutely will be a role for low code or even no code specification of the"
+  },
+  {
+   "start": 1295.31,
+   "end": 1298.37,
+   "speaker": null,
+   "text": "flow you want on top of this framework."
+  },
+  {
+   "start": 1298.37,
+   "end": 1308.35,
+   "speaker": null,
+   "text": "There will be a data scientist that will write validations of various kinds and data pipelines for sure."
+  },
+  {
+   "start": 1308.97,
+   "end": 1324.07,
+   "speaker": null,
+   "text": "And so I think everybody from the developer to the data scientist to the business user who's somewhat savvy to the end user who just wants a system that works, everybody will have a role and interaction."
+  },
+  {
+   "start": 1324.23,
+   "end": 1325.81,
+   "speaker": null,
+   "text": "And we haven't mentioned DevOps yet."
+  },
+  {
+   "start": 1325.97,
+   "end": 1328.31,
+   "speaker": null,
+   "text": "DevOps here is going to be very important also."
+  },
+  {
+   "start": 1328.37,
+   "end": 1351.25,
+   "speaker": null,
+   "text": "As we've kind of talked around the ecosystem a little bit and what, you know, about systems themselves, can we turn a little bit and could you tell us a little bit about, as we're leading toward into Jamba, but I'd like to know a little bit about kind of where the company has been and some of the models that you have put out there leading into this one and kind of the heritage of how you've developed that."
+  },
+  {
+   "start": 1351.63,
+   "end": 1355.55,
+   "speaker": null,
+   "text": "We'd really be interested in kind of how you've pursued that since you started the company."
+  },
+  {
+   "start": 1355.55,
+   "end": 1361.85,
+   "speaker": null,
+   "text": "I can divide it into three periods in our long history of six years."
+  },
+  {
+   "start": 1362.37,
+   "end": 1364.45,
+   "speaker": null,
+   "text": "That's an eon in AI these days, you know."
+  },
+  {
+   "start": 1364.93,
+   "end": 1366.89,
+   "speaker": null,
+   "text": "I had a different color hair when we started."
+  },
+  {
+   "start": 1368.71,
+   "end": 1371.17,
+   "speaker": null,
+   "text": "As I said, we started by building Jurassic One."
+  },
+  {
+   "start": 1371.71,
+   "end": 1375.57,
+   "speaker": null,
+   "text": "We just felt like we absolutely had to build it."
+  },
+  {
+   "start": 1376.25,
+   "end": 1378.99,
+   "speaker": null,
+   "text": "And we innovated there, but in a minor way."
+  },
+  {
+   "start": 1379.33,
+   "end": 1384.35,
+   "speaker": null,
+   "text": "We had a vocabulary that was five times the size of what was common at the time."
+  },
+  {
+   "start": 1384.35,
+   "end": 1388.21,
+   "speaker": null,
+   "text": "It was rather than 50,000 tokens, we had 250,000."
+  },
+  {
+   "start": 1388.59,
+   "end": 1396.21,
+   "speaker": null,
+   "text": "It was slightly larger than GPT-3, not to make a point just because it worked out that way, 178 billion parameters, a dense model."
+  },
+  {
+   "start": 1396.69,
+   "end": 1398.19,
+   "speaker": null,
+   "text": "And that served us well."
+  },
+  {
+   "start": 1398.89,
+   "end": 1403.27,
+   "speaker": null,
+   "text": "But the next phase in our sort of – we did many things."
+  },
+  {
+   "start": 1403.37,
+   "end": 1409.73,
+   "speaker": null,
+   "text": "We had our own application called WordTune that had done very well, a reading and writing assistant using our technology."
+  },
+  {
+   "start": 1409.73,
+   "end": 1418.81,
+   "speaker": null,
+   "text": "But on the models themselves, the next thing we put out are task-specific models, which basically is not really distillation, and it's not just fine-tuning."
+  },
+  {
+   "start": 1419.37,
+   "end": 1426.31,
+   "speaker": null,
+   "text": "Like I said, it's putting a system around it, but at the end of the day, you get something compact for certain use cases, and that set is growing."
+  },
+  {
+   "start": 1426.89,
+   "end": 1429.23,
+   "speaker": null,
+   "text": "That was our second phase."
+  },
+  {
+   "start": 1429.23,
+   "end": 1443.85,
+   "speaker": null,
+   "text": "And the third phase was really seeking a way to make these models fundamentally more scalable, more efficient to serve, especially in this era of, you know, RAG kind of solutions."
+  },
+  {
+   "start": 1444.31,
+   "end": 1452.35,
+   "speaker": null,
+   "text": "So you have stuff that you want to kind of bring in at inference time to influence the output of the system."
+  },
+  {
+   "start": 1452.69,
+   "end": 1454.67,
+   "speaker": null,
+   "text": "And at some point, the system chokes."
+  },
+  {
+   "start": 1454.67,
+   "end": 1458.89,
+   "speaker": null,
+   "text": "You know, we had a context window of 4K, then 8K, then 16K."
+  },
+  {
+   "start": 1459.23,
+   "end": 1467.91,
+   "speaker": null,
+   "text": "Now, although some bigger numbers are thrown out, but most models choke at 32K, maybe 64K, that's not enough if you want to put it."
+  },
+  {
+   "start": 1468.03,
+   "end": 1478.39,
+   "speaker": null,
+   "text": "So we wanted something that, now, if you were to run it on, you know, 64 H100s, you can do a lot of things, but that's not realistic."
+  },
+  {
+   "start": 1478.57,
+   "end": 1486.13,
+   "speaker": null,
+   "text": "So the question was how to get something that's efficient, that can run effectively on a small footprint, and that's how we got to Jamba."
+  },
+  {
+   "start": 1486.13,
+   "end": 1507.71,
+   "speaker": null,
+   "text": "With Jamba, you mentioned taking some things from kind of the Mamba architecture, the sort of SSM and adding in some transformer based things for those that aren't familiar with the kind of background with those types of models, maybe the kind of non transformer models that people were exploring."
+  },
+  {
+   "start": 1508.23,
+   "end": 1513.81,
+   "speaker": null,
+   "text": "Could you give a little bit of context to that and why it was important for, I mean,"
+  },
+  {
+   "start": 1513.81,
+   "end": 1518.87,
+   "speaker": null,
+   "text": "you've already mentioned efficiency and other things, but why you felt it was kind of important"
+  },
+  {
+   "start": 1518.87,
+   "end": 1524.17,
+   "speaker": null,
+   "text": "in this generation of model to pull the trigger in a slightly different architectural direction?"
+  },
+  {
+   "start": 1524.75,
+   "end": 1524.87,
+   "speaker": null,
+   "text": "Sure."
+  },
+  {
+   "start": 1525.01,
+   "end": 1530.39,
+   "speaker": null,
+   "text": "And for this, maybe we can double click a little bit about how these systems are architected."
+  },
+  {
+   "start": 1531.05,
+   "end": 1537.05,
+   "speaker": null,
+   "text": "So at some point, the dominant architecture where the RNN, you know, these, and then"
+  },
+  {
+   "start": 1537.05,
+   "end": 1542.89,
+   "speaker": null,
+   "text": "LSTMs, as you go left to right, the system doesn't remember the distant past. What it does,"
+  },
+  {
+   "start": 1543.19,
+   "end": 1548.55,
+   "speaker": null,
+   "text": "it carries with it the state that somehow encapsulates everything that it's seen so far."
+  },
+  {
+   "start": 1548.95,
+   "end": 1556.21,
+   "speaker": null,
+   "text": "That's quite powerful. But as this past gets long, it gets harder and harder to encode and access"
+  },
+  {
+   "start": 1556.21,
+   "end": 1563.81,
+   "speaker": null,
+   "text": "that information that's been encoded. And it worked fine for vision because this in vision,"
+  },
+  {
+   "start": 1563.81,
+   "end": 1568.99,
+   "speaker": null,
+   "text": "object recognition is something very local it's an iconic iconic in the sense that what you see"
+  },
+  {
+   "start": 1568.99,
+   "end": 1574.41,
+   "speaker": null,
+   "text": "is what you get right like i said the phone this is a phone i don't care what's here so i go along"
+  },
+  {
+   "start": 1574.41,
+   "end": 1579.75,
+   "speaker": null,
+   "text": "i hit the phone so i don't need to remember but in language different and in fact if you looked at"
+  },
+  {
+   "start": 1579.75,
+   "end": 1584.47,
+   "speaker": null,
+   "text": "the benchmarks by the way another pet peeve of mine benchmarks are can be very misleading but"
+  },
+  {
+   "start": 1584.47,
+   "end": 1589.35,
+   "speaker": null,
+   "text": "that aside if you looked at the national language benchmark they kind of puttered along with not"
+  },
+  {
+   "start": 1589.35,
+   "end": 1595.35,
+   "speaker": null,
+   "text": "much progress until transformers came in and transformers again coincidentally what is it about"
+  },
+  {
+   "start": 1595.35,
+   "end": 1601.39,
+   "speaker": null,
+   "text": "six years now they changed the architecture and they had the attention mechanism that says no i"
+  },
+  {
+   "start": 1601.39,
+   "end": 1607.65,
+   "speaker": null,
+   "text": "mean as i'm going along i can relate disparate pieces of information and that allowed you to"
+  },
+  {
+   "start": 1607.65,
+   "end": 1614.25,
+   "speaker": null,
+   "text": "do things you couldn't do otherwise and that's great so the quality answers shut up you pay a price"
+  },
+  {
+   "start": 1614.25,
+   "end": 1617.81,
+   "speaker": null,
+   "text": "because the complexity is quadratic now"
+  },
+  {
+   "start": 1617.81,
+   "end": 1618.81,
+   "speaker": null,
+   "text": "in the context length."
+  },
+  {
+   "start": 1619.63,
+   "end": 1620.91,
+   "speaker": null,
+   "text": "And that kills you,"
+  },
+  {
+   "start": 1621.43,
+   "end": 1623.79,
+   "speaker": null,
+   "text": "which wasn't the case with RNNs or LSTMs."
+  },
+  {
+   "start": 1624.39,
+   "end": 1625.23,
+   "speaker": null,
+   "text": "There it's linear."
+  },
+  {
+   "start": 1625.59,
+   "end": 1627.17,
+   "speaker": null,
+   "text": "I mean, you just..."
+  },
+  {
+   "start": 1627.17,
+   "end": 1629.01,
+   "speaker": null,
+   "text": "And so the question is,"
+  },
+  {
+   "start": 1629.03,
+   "end": 1630.43,
+   "speaker": null,
+   "text": "how can you have your cake and eat it too?"
+  },
+  {
+   "start": 1630.95,
+   "end": 1633.17,
+   "speaker": null,
+   "text": "Enjoy the benefits of being to relate"
+  },
+  {
+   "start": 1633.17,
+   "end": 1635.19,
+   "speaker": null,
+   "text": "disparate kind of pieces of information"
+  },
+  {
+   "start": 1635.19,
+   "end": 1637.43,
+   "speaker": null,
+   "text": "and yet have something that's,"
+  },
+  {
+   "start": 1637.53,
+   "end": 1638.79,
+   "speaker": null,
+   "text": "if not linear, close to linear."
+  },
+  {
+   "start": 1639.39,
+   "end": 1640.47,
+   "speaker": null,
+   "text": "And so Mamba..."
+  },
+  {
+   "start": 1640.47,
+   "end": 1643.41,
+   "speaker": null,
+   "text": "So first let's say Mamba is a straight"
+  },
+  {
+   "start": 1643.41,
+   "end": 1646.01,
+   "speaker": null,
+   "text": "kind of left to right what's called SSM model"
+  },
+  {
+   "start": 1646.01,
+   "end": 1648.81,
+   "speaker": null,
+   "text": "and the structure's safe space."
+  },
+  {
+   "start": 1649.29,
+   "end": 1652.03,
+   "speaker": null,
+   "text": "But its innovation was it was a version"
+  },
+  {
+   "start": 1652.03,
+   "end": 1654.53,
+   "speaker": null,
+   "text": "that allows you to actually parallelize the training"
+  },
+  {
+   "start": 1654.53,
+   "end": 1656.21,
+   "speaker": null,
+   "text": "and much more efficient."
+  },
+  {
+   "start": 1656.61,
+   "end": 1660.51,
+   "speaker": null,
+   "text": "But it still suffered from the lower quality of answers."
+  },
+  {
+   "start": 1661.19,
+   "end": 1663.65,
+   "speaker": null,
+   "text": "And so what our guys did was say,"
+  },
+  {
+   "start": 1663.75,
+   "end": 1665.81,
+   "speaker": null,
+   "text": "okay, we'll take this as a basic building block."
+  },
+  {
+   "start": 1665.81,
+   "end": 1669.05,
+   "speaker": null,
+   "text": "And Mamba is all of, what, four months old now."
+  },
+  {
+   "start": 1669.27,
+   "end": 1670.31,
+   "speaker": null,
+   "text": "It's just Kadema recently."
+  },
+  {
+   "start": 1671.27,
+   "end": 1674.01,
+   "speaker": null,
+   "text": "But I said, that seemed like a really good idea."
+  },
+  {
+   "start": 1674.45,
+   "end": 1679.79,
+   "speaker": null,
+   "text": "But let's now take elements of the transform architecture and put it in."
+  },
+  {
+   "start": 1679.79,
+   "end": 1687.73,
+   "speaker": null,
+   "text": "So every few, in our case, it was every 8 or 16, depending on which version, layers, you put an attention mechanism."
+  },
+  {
+   "start": 1688.37,
+   "end": 1692.79,
+   "speaker": null,
+   "text": "So you take a little performance hit, but not nearly as much as if you had transformers all the way."
+  },
+  {
+   "start": 1693.45,
+   "end": 1695.95,
+   "speaker": null,
+   "text": "So that's kind of how it led to this particular architecture."
+  },
+  {
+   "start": 1696.89,
+   "end": 1702.83,
+   "speaker": null,
+   "text": "Well, Yoav, you did mention that Mamba is only a recently released architecture and"
+  },
+  {
+   "start": 1702.83,
+   "end": 1706.55,
+   "speaker": null,
+   "text": "published architecture, but you've been able to move quite quickly."
+  },
+  {
+   "start": 1706.83,
+   "end": 1710.57,
+   "speaker": null,
+   "text": "And I want to talk a little bit about Jamba and the release and all of that."
+  },
+  {
+   "start": 1710.57,
+   "end": 1713.47,
+   "speaker": null,
+   "text": "But prior to that, it might be interesting for listeners."
+  },
+  {
+   "start": 1714.17,
+   "end": 1719.69,
+   "speaker": null,
+   "text": "Most of our listeners aren't sitting in a company that is trying to be a foundation"
+  },
+  {
+   "start": 1719.69,
+   "end": 1724.27,
+   "speaker": null,
+   "text": "model builder, building these kind of more general purpose models."
+  },
+  {
+   "start": 1724.27,
+   "end": 1745.39,
+   "speaker": null,
+   "text": "I'm wondering if you could give a picture a little bit behind the scenes, whatever you think would be interesting on what does it actually take to go from, hey, this idea we want to mix kind of get the best of both worlds with Mamba and Transformers all the way to, hey, here's our blog post releasing a model."
+  },
+  {
+   "start": 1745.39,
+   "end": 1758.47,
+   "speaker": null,
+   "text": "What were some of the challenges in that kind of middle zone and what is that process like to determine, you know, from data set to exact architecture and sort of final training runs?"
+  },
+  {
+   "start": 1758.47,
+   "end": 1765.35,
+   "speaker": null,
+   "text": "So first, I'll say that I don't think that everybody needs to be building foundation models."
+  },
+  {
+   "start": 1765.97,
+   "end": 1779.19,
+   "speaker": null,
+   "text": "But as I said to somebody, if organizations are technical and wants to remain relevant, even if they're not building foundation models, they should understand how they're built."
+  },
+  {
+   "start": 1779.77,
+   "end": 1787.09,
+   "speaker": null,
+   "text": "And if they really put their mind to it and their resources, they could build one because it really gives you a visceral, deep sense of what's going on."
+  },
+  {
+   "start": 1787.09,
+   "end": 1792.27,
+   "speaker": null,
+   "text": "Now, regarding the Jamba, we actually tried to be very transparent."
+  },
+  {
+   "start": 1792.79,
+   "end": 1795.35,
+   "speaker": null,
+   "text": "So this is our first open source model."
+  },
+  {
+   "start": 1796.09,
+   "end": 1801.19,
+   "speaker": null,
+   "text": "And the reason we did it was that it is very novel."
+  },
+  {
+   "start": 1802.05,
+   "end": 1809.13,
+   "speaker": null,
+   "text": "And there's lots of more experimentation to be done here, optimization, serving the training."
+  },
+  {
+   "start": 1809.33,
+   "end": 1814.49,
+   "speaker": null,
+   "text": "These models can't be done on every type of infrastructure, serving them similarly."
+  },
+  {
+   "start": 1815.19,
+   "end": 1821.35,
+   "speaker": null,
+   "text": "And where you do serve them right now, we've had several years to optimize the serving of transformers."
+  },
+  {
+   "start": 1821.75,
+   "end": 1824.79,
+   "speaker": null,
+   "text": "We wanted to enable the community to innovate here."
+  },
+  {
+   "start": 1825.57,
+   "end": 1832.11,
+   "speaker": null,
+   "text": "And so we were quite explicit in our white paper, perhaps unusually so, relative to the industry."
+  },
+  {
+   "start": 1832.79,
+   "end": 1838.53,
+   "speaker": null,
+   "text": "So to the listeners who wanted to kind of get the nitty gritty, I really encourage them to look at the technical white paper."
+  },
+  {
+   "start": 1839.17,
+   "end": 1844.25,
+   "speaker": null,
+   "text": "But I can tell you there's been a ton of experimentation of ablations"
+  },
+  {
+   "start": 1844.25,
+   "end": 1849.71,
+   "speaker": null,
+   "text": "that our guys did, trading off lots of people use the term hyperparameters."
+  },
+  {
+   "start": 1849.71,
+   "end": 1854.11,
+   "speaker": null,
+   "text": "It hides a lot of things that are very different from one another."
+  },
+  {
+   "start": 1854.59,
+   "end": 1856.29,
+   "speaker": null,
+   "text": "But how many layers do you want?"
+  },
+  {
+   "start": 1856.57,
+   "end": 1859.63,
+   "speaker": null,
+   "text": "And, you know, how many Mamba layers, how many attentional layers,"
+  },
+  {
+   "start": 1860.09,
+   "end": 1863.09,
+   "speaker": null,
+   "text": "batch sizes, all kinds of stuff."
+  },
+  {
+   "start": 1863.79,
+   "end": 1866.29,
+   "speaker": null,
+   "text": "And what really makes a difference?"
+  },
+  {
+   "start": 1866.29,
+   "end": 1869.01,
+   "speaker": null,
+   "text": "It's hard to sometimes understand what makes a difference."
+  },
+  {
+   "start": 1869.29,
+   "end": 1873.39,
+   "speaker": null,
+   "text": "And, again, we try to share the – for example, Mamba –"
+  },
+  {
+   "start": 1873.39,
+   "end": 1878.01,
+   "speaker": null,
+   "text": "I said that Mamba's performance doesn't compete with the performance"
+  },
+  {
+   "start": 1878.01,
+   "end": 1880.39,
+   "speaker": null,
+   "text": "of comparably-sized transformer models."
+  },
+  {
+   "start": 1880.99,
+   "end": 1883.97,
+   "speaker": null,
+   "text": "But that's – when you look at the details,"
+  },
+  {
+   "start": 1884.23,
+   "end": 1886.69,
+   "speaker": null,
+   "text": "it's actually quite competitive on many of the benchmarks."
+  },
+  {
+   "start": 1887.17,
+   "end": 1890.31,
+   "speaker": null,
+   "text": "But then there are a few that it's really bad at."
+  },
+  {
+   "start": 1890.73,
+   "end": 1893.01,
+   "speaker": null,
+   "text": "And that gives you a clue of why that's the case."
+  },
+  {
+   "start": 1893.01,
+   "end": 1899.79,
+   "speaker": null,
+   "text": "It can latch on to surface formulations and syntax that the transformers manage to just"
+  },
+  {
+   "start": 1899.79,
+   "end": 1900.81,
+   "speaker": null,
+   "text": "abstract away from."
+  },
+  {
+   "start": 1901.45,
+   "end": 1904.75,
+   "speaker": null,
+   "text": "And so we describe how, you know, you make this observation, you correct for it."
+  },
+  {
+   "start": 1905.03,
+   "end": 1908.91,
+   "speaker": null,
+   "text": "There's lots of details that go into making these decisions."
+  },
+  {
+   "start": 1909.31,
+   "end": 1911.95,
+   "speaker": null,
+   "text": "And then there's also pragmatic decisions."
+  },
+  {
+   "start": 1912.07,
+   "end": 1917.81,
+   "speaker": null,
+   "text": "For example, we wanted a model that will fit on a single 80 gigabyte GPU."
+  },
+  {
+   "start": 1917.95,
+   "end": 1919.63,
+   "speaker": null,
+   "text": "That was a design decision."
+  },
+  {
+   "start": 1919.63,
+   "end": 1940.29,
+   "speaker": null,
+   "text": "And from that emanated a few things that, you know, we did put a bigger model and, you know, certain contact windows will fit there. Others won't. It's still, you know, 256K is humongous compared to the alternative, but we can also do a million and larger, but not on a single GPU."
+  },
+  {
+   "start": 1940.29,
+   "end": 1944.31,
+   "speaker": null,
+   "text": "And so those are some of the design decisions and the rationale."
+  },
+  {
+   "start": 1945.05,
+   "end": 1954.23,
+   "speaker": null,
+   "text": "Honestly, it was a process, although condensed, a process that involved hundreds of decisions that led to what we put out."
+  },
+  {
+   "start": 1954.47,
+   "end": 1957.21,
+   "speaker": null,
+   "text": "That was a really great explanation."
+  },
+  {
+   "start": 1957.47,
+   "end": 1958.69,
+   "speaker": null,
+   "text": "I appreciate that."
+  },
+  {
+   "start": 1958.69,
+   "end": 1966.31,
+   "speaker": null,
+   "text": "As you were going through it and I was thinking about the applicability for Jamba in the enterprise and kind of bringing the innovation,"
+  },
+  {
+   "start": 1967.05,
+   "end": 1973.39,
+   "speaker": null,
+   "text": "I'm curious is why, I know you had kind of alluded to the fact that Jamba early in the"
+  },
+  {
+   "start": 1973.39,
+   "end": 1975.59,
+   "speaker": null,
+   "text": "explanation was kind of the first open source model."
+  },
+  {
+   "start": 1976.17,
+   "end": 1980.39,
+   "speaker": null,
+   "text": "And so I was wondering, as you're trying to enable enterprise innovation, what was the"
+  },
+  {
+   "start": 1980.39,
+   "end": 1985.69,
+   "speaker": null,
+   "text": "change in your thought process that made you decide to go open source with Jamba versus"
+  },
+  {
+   "start": 1985.69,
+   "end": 1987.11,
+   "speaker": null,
+   "text": "the earlier models?"
+  },
+  {
+   "start": 1987.23,
+   "end": 1988.29,
+   "speaker": null,
+   "text": "What was the thinking around that?"
+  },
+  {
+   "start": 1988.37,
+   "end": 1990.65,
+   "speaker": null,
+   "text": "I was curious as you said it and wanted to wait till we got to the end."
+  },
+  {
+   "start": 1991.25,
+   "end": 1994.43,
+   "speaker": null,
+   "text": "Yeah, it really was very simple."
+  },
+  {
+   "start": 1994.93,
+   "end": 2004.37,
+   "speaker": null,
+   "text": "We felt like if we were the only ones augmenting and pushing on this model, it wouldn't advance as fast as it could."
+  },
+  {
+   "start": 2004.87,
+   "end": 2009.87,
+   "speaker": null,
+   "text": "And we saw that within days of our putting it out there, there was, I think today, I haven't tracked it,"
+  },
+  {
+   "start": 2009.95,
+   "end": 2017.83,
+   "speaker": null,
+   "text": "but when I looked about a week ago, the 30,000 downloads, and I forget how many forks, but a large number of forks, some fine."
+  },
+  {
+   "start": 2017.83,
+   "end": 2021.71,
+   "speaker": null,
+   "text": "So by the way, very important to say what we put out is a base model, not a fine-tuned model."
+  },
+  {
+   "start": 2021.71,
+   "end": 2048.07,
+   "speaker": null,
+   "text": "And we're very clear about it. And we caution people for using it for production purposes or for user facing application. And of course, we'll be coming up with our, in fact, we've announced that it's available for preview, our aligned model. But we felt like it was really important for the community to add value to this architecture. And that's why we did it."
+  },
+  {
+   "start": 2048.07,
+   "end": 2056.37,
+   "speaker": null,
+   "text": "For those that are listening a little bit later on the podcast, so it looks like Jamba at the time we're recording this was released, at least on Hugging Face."
+  },
+  {
+   "start": 2057.01,
+   "end": 2064.05,
+   "speaker": null,
+   "text": "Well, it was updated 15 days ago, and I see the blog post at the end of March, I believe."
+  },
+  {
+   "start": 2064.27,
+   "end": 2070.09,
+   "speaker": null,
+   "text": "But now on Hugging Face, there's sort of 38 models I see with Jamba in the name."
+  },
+  {
+   "start": 2070.27,
+   "end": 2076.63,
+   "speaker": null,
+   "text": "That's sort of not including those maybe that forked and just created their own special name."
+  },
+  {
+   "start": 2076.63,
+   "end": 2095.43,
+   "speaker": null,
+   "text": "So already you're seeing this kind of explosion of a model family, I guess, which is quite interesting. I'm wondering over time as a company, you mentioned kind of not being the only ones working on the model family and wanting to see it become more."
+  },
+  {
+   "start": 2095.43,
+   "end": 2101.89,
+   "speaker": null,
+   "text": "Or is that observation kind of based on what you've seen in other model families, whether it be Llama 2 or Mistral and others?"
+  },
+  {
+   "start": 2101.89,
+   "end": 2119.13,
+   "speaker": null,
+   "text": "Because when I look at a model like that that's released, I almost immediately, and I know people, you mentioned DevOps, people have automated pipelines in place to create the quantized version of this or fine tune it for that on their data set."
+  },
+  {
+   "start": 2119.13,
+   "end": 2124.11,
+   "speaker": null,
+   "text": "we had the news research. We had a discussion about news research and what they're doing in"
+  },
+  {
+   "start": 2124.11,
+   "end": 2129.63,
+   "speaker": null,
+   "text": "some of this areas as well. So what is the sort of innovation that you're hoping for"
+  },
+  {
+   "start": 2129.63,
+   "end": 2135.95,
+   "speaker": null,
+   "text": "with the kind of Jamba model family? Is it, you mentioned fine tunes or, you know,"
+  },
+  {
+   "start": 2136.01,
+   "end": 2140.47,
+   "speaker": null,
+   "text": "you're releasing the base model, there could be fine tunes, but I think also there could be much"
+  },
+  {
+   "start": 2140.47,
+   "end": 2146.85,
+   "speaker": null,
+   "text": "more than that. So what are you kind of hoping to see as people get hands-on with the model and"
+  },
+  {
+   "start": 2146.85,
+   "end": 2153.75,
+   "speaker": null,
+   "text": "try to explore various elements of how to use it? Yeah, fine-tuning is happening, will happen."
+  },
+  {
+   "start": 2154.17,
+   "end": 2161.73,
+   "speaker": null,
+   "text": "Like I said, we have our own fine-tuned or aligned model, but that's not the reason we put it out"
+  },
+  {
+   "start": 2161.73,
+   "end": 2168.63,
+   "speaker": null,
+   "text": "there. The reason we put it out there is that people can contribute to the very model so others"
+  },
+  {
+   "start": 2168.63,
+   "end": 2174.69,
+   "speaker": null,
+   "text": "can benefit from it. And I think there's at least two areas where a lot of value can be brought."
+  },
+  {
+   "start": 2174.69,
+   "end": 2176.49,
+   "speaker": null,
+   "text": "One is serving efficiency."
+  },
+  {
+   "start": 2177.01,
+   "end": 2180.49,
+   "speaker": null,
+   "text": "For example, when you consume it on Hugging Face,"
+  },
+  {
+   "start": 2181.03,
+   "end": 2183.59,
+   "speaker": null,
+   "text": "it's less efficient than we consume it on our platform"
+  },
+  {
+   "start": 2183.59,
+   "end": 2186.09,
+   "speaker": null,
+   "text": "because we have optimized the serving"
+  },
+  {
+   "start": 2186.09,
+   "end": 2187.71,
+   "speaker": null,
+   "text": "and we'll continue to optimize."
+  },
+  {
+   "start": 2188.43,
+   "end": 2190.41,
+   "speaker": null,
+   "text": "But a lot of smart people out there"
+  },
+  {
+   "start": 2190.41,
+   "end": 2193.03,
+   "speaker": null,
+   "text": "and we'd love for them to optimize it further"
+  },
+  {
+   "start": 2193.03,
+   "end": 2195.05,
+   "speaker": null,
+   "text": "and everybody will benefit, including us."
+  },
+  {
+   "start": 2195.59,
+   "end": 2196.43,
+   "speaker": null,
+   "text": "That's one thing."
+  },
+  {
+   "start": 2196.95,
+   "end": 2201.57,
+   "speaker": null,
+   "text": "The other thing is that I think we would really value it"
+  },
+  {
+   "start": 2201.57,
+   "end": 2209.83,
+   "speaker": null,
+   "text": "If this kind of model were able to be trained on multiple types of infrastructure, which"
+  },
+  {
+   "start": 2209.83,
+   "end": 2210.85,
+   "speaker": null,
+   "text": "currently isn't the case."
+  },
+  {
+   "start": 2211.75,
+   "end": 2216.41,
+   "speaker": null,
+   "text": "And so I think by putting it out there, people now, they can look at the white paper, they"
+  },
+  {
+   "start": 2216.41,
+   "end": 2221.75,
+   "speaker": null,
+   "text": "can look at the model, and they can now enable further training of such models, which will"
+  },
+  {
+   "start": 2221.75,
+   "end": 2223.45,
+   "speaker": null,
+   "text": "benefit everybody, including us."
+  },
+  {
+   "start": 2224.03,
+   "end": 2227.85,
+   "speaker": null,
+   "text": "So as we start to wind up here, fascinating discussion."
+  },
+  {
+   "start": 2228.09,
+   "end": 2230.53,
+   "speaker": null,
+   "text": "Thank you very much for taking us through all the insight."
+  },
+  {
+   "start": 2230.53,
+   "end": 2247.49,
+   "speaker": null,
+   "text": "I like to wind up asking kind of where you think things are going and if you could address it potentially at two levels, both kind of where your own organization expects to go, what kind of thinking you have over whatever horizon is on your mind."
+  },
+  {
+   "start": 2247.49,
+   "end": 2254.35,
+   "speaker": null,
+   "text": "but also give us insight into how you think the industry as a whole is progressing and how you"
+  },
+  {
+   "start": 2254.35,
+   "end": 2260.57,
+   "speaker": null,
+   "text": "expect that kind of servicing the enterprise need to evolve. And, you know, with the strategies that"
+  },
+  {
+   "start": 2260.57,
+   "end": 2264.57,
+   "speaker": null,
+   "text": "are out there, we'd love to understand how you're seeing the world in that way."
+  },
+  {
+   "start": 2264.89,
+   "end": 2272.71,
+   "speaker": null,
+   "text": "I think the key notion is reliability, trust and reliability. You need to have the same kind of"
+  },
+  {
+   "start": 2272.71,
+   "end": 2278.65,
+   "speaker": null,
+   "text": "trust in the system to be able to predict what they'll do, be able to understand what"
+  },
+  {
+   "start": 2278.65,
+   "end": 2281.65,
+   "speaker": null,
+   "text": "they did, as you do with other pieces of software."
+  },
+  {
+   "start": 2282.21,
+   "end": 2288.51,
+   "speaker": null,
+   "text": "You know, we always have errors, you know, even the Pentium had a bug, but that's an"
+  },
+  {
+   "start": 2288.51,
+   "end": 2292.19,
+   "speaker": null,
+   "text": "exception, whereas currently it's the rule for language models."
+  },
+  {
+   "start": 2292.19,
+   "end": 2294.43,
+   "speaker": null,
+   "text": "So that can't be in the enterprise."
+  },
+  {
+   "start": 2295.33,
+   "end": 2300.01,
+   "speaker": null,
+   "text": "And everything that I think about what's going to happen in the enterprise orients around"
+  },
+  {
+   "start": 2300.01,
+   "end": 2300.33,
+   "speaker": null,
+   "text": "that."
+  },
+  {
+   "start": 2300.33,
+   "end": 2305.59,
+   "speaker": null,
+   "text": "I think you'll see special purpose models like our task-specific models."
+  },
+  {
+   "start": 2306.15,
+   "end": 2311.09,
+   "speaker": null,
+   "text": "I think you'll see AI systems increasingly sophisticated and robust."
+  },
+  {
+   "start": 2311.17,
+   "end": 2314.77,
+   "speaker": null,
+   "text": "Right now, they're not robust, they're experimental, but you'll see more AI system."
+  },
+  {
+   "start": 2315.89,
+   "end": 2323.43,
+   "speaker": null,
+   "text": "And I think this may sound philosophical, so bear with me, but there's a question within"
+  },
+  {
+   "start": 2323.43,
+   "end": 2329.69,
+   "speaker": null,
+   "text": "the AI community, do these language models actually understand what they're talking about?"
+  },
+  {
+   "start": 2330.33,
+   "end": 2336.35,
+   "speaker": null,
+   "text": "They spit out this incredibly convincing stuff, very smart, something on point, and how can"
+  },
+  {
+   "start": 2336.35,
+   "end": 2337.39,
+   "speaker": null,
+   "text": "they not understand?"
+  },
+  {
+   "start": 2338.01,
+   "end": 2339.49,
+   "speaker": null,
+   "text": "And it's sometimes they're totally stupid."
+  },
+  {
+   "start": 2339.99,
+   "end": 2341.79,
+   "speaker": null,
+   "text": "And everybody, we all have favorite examples."
+  },
+  {
+   "start": 2341.79,
+   "end": 2349.05,
+   "speaker": null,
+   "text": "And I think we need to get to the point where we believe that the system actually understand"
+  },
+  {
+   "start": 2349.05,
+   "end": 2350.27,
+   "speaker": null,
+   "text": "what they're talking about."
+  },
+  {
+   "start": 2351.03,
+   "end": 2357.35,
+   "speaker": null,
+   "text": "And what understanding is, again, it sounds philosophical, and there's a philosophical"
+  },
+  {
+   "start": 2357.35,
+   "end": 2363.73,
+   "speaker": null,
+   "text": "aspect of it for sure, but it has very practical ramifications. And so when I think about the"
+  },
+  {
+   "start": 2363.73,
+   "end": 2370.31,
+   "speaker": null,
+   "text": "future, all these pragmatic things, task-specific models, AI systems, but in the background,"
+  },
+  {
+   "start": 2370.45,
+   "end": 2375.11,
+   "speaker": null,
+   "text": "this notion of understanding. These systems need to really understand. That's what I'm looking at."
+  },
+  {
+   "start": 2375.93,
+   "end": 2381.71,
+   "speaker": null,
+   "text": "Yeah, that's great. Well, I think as a part of the development towards that, certainly"
+  },
+  {
+   "start": 2381.71,
+   "end": 2388.43,
+   "speaker": null,
+   "text": "open models and innovation around these model families like we talked about, I hope is a key"
+  },
+  {
+   "start": 2388.43,
+   "end": 2395.41,
+   "speaker": null,
+   "text": "piece of that. And from a member of the community, just want to express my thanks to AI21 for being"
+  },
+  {
+   "start": 2395.41,
+   "end": 2400.63,
+   "speaker": null,
+   "text": "a leader, both in terms of the thinking and infrastructure and innovation in this area,"
+  },
+  {
+   "start": 2400.63,
+   "end": 2406.07,
+   "speaker": null,
+   "text": "but also a leader in terms of putting things out there for the community to work on as a"
+  },
+  {
+   "start": 2406.07,
+   "end": 2413.43,
+   "speaker": null,
+   "text": "community. So thank you for what you've done with Jamba and really excited to follow AI21 and where"
+  },
+  {
+   "start": 2413.43,
+   "end": 2416.75,
+   "speaker": null,
+   "text": "you're headed next. So thank you so much for joining us, Yuav. It's been a pleasure."
+  },
+  {
+   "start": 2417.13,
+   "end": 2418.59,
+   "speaker": null,
+   "text": "Thanks very much for having me."
+  },
+  {
+   "start": 2442.95,
+   "end": 2451.43,
+   "speaker": null,
+   "text": "sign up today at practicalai.fm slash community thanks again to our partners at fly.io"
+  },
+  {
+   "start": 2451.43,
+   "end": 2456.71,
+   "speaker": null,
+   "text": "to our beat freaking residents breakmaster cylinder and to you for listening we appreciate"
+  },
+  {
+   "start": 2456.71,
+   "end": 2461.39,
+   "speaker": null,
+   "text": "you spending time with us that's all for now we'll talk to you again next time"
+  }
+ ]
+}

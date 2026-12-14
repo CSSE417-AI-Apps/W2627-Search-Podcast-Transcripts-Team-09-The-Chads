@@ -1,0 +1,2046 @@
+{
+ "filename": "220910e2ad002640",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: AI is more than GenAI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: GenAI is often what people think of when someone mentions AI. However, AI is much more. In this episode, Daniel breaks down a history of developments in data science, machine learning, AI, and GenAI in this episode to give listeners a better mental model. Don’t miss this"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "one if you are wanting to understand the AI ecosystem holistically and how models, embeddings, data, prompts, etc. all fit together. Sponsors: Speakeasy – Production-ready, enterprise-resilient, best-in-class SDKs crafted in minutes. Speakeasy takes care of the entire SDK workflow to save you"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "significant time, delivering SDKs to your customers in minutes with just a few clicks! Create your first SDK for free! Featuring: Daniel Whitenack – Website, GitHub, X Show Notes: scikit-learn AutoML in Google Cloud Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 16.4,
+   "end": 18.54,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 19.02,
+   "end": 29.4,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 29.96,
+   "end": 34.76,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 35.22,
+   "end": 37.3,
+   "speaker": null,
+   "text": "Learn more at Fly.io."
+  },
+  {
+   "start": 37.96,
+   "end": 53.22,
+   "speaker": null,
+   "text": "Well, our friends over at SpeakEasy have the complete platform for API developer experience."
+  },
+  {
+   "start": 53.22,
+   "end": 60.18,
+   "speaker": null,
+   "text": "experience they can generate sdks terraform providers api testing docs and more and they"
+  },
+  {
+   "start": 60.18,
+   "end": 66.78,
+   "speaker": null,
+   "text": "just released a new version of their python sdk generation that's optimized for anyone building an"
+  },
+  {
+   "start": 66.78,
+   "end": 73.84,
+   "speaker": null,
+   "text": "ai api every python sdk comes with pydantic models for request and response objects and"
+  },
+  {
+   "start": 73.84,
+   "end": 81.84,
+   "speaker": null,
+   "text": "http x client for async and synchronous method calls and support for server sent events as well"
+  },
+  {
+   "start": 81.84,
+   "end": 87.18,
+   "speaker": null,
+   "text": "Speakeasy is everything you need to give your Python users an amazing experience"
+  },
+  {
+   "start": 87.18,
+   "end": 95.22,
+   "speaker": null,
+   "text": "integrating with your API. Learn more at speakeasy.com slash Python. Again, speakeasy.com"
+  },
+  {
+   "start": 95.22,
+   "end": 113.34,
+   "speaker": null,
+   "text": "slash Python. Welcome to another episode of Practical AI. This is Daniel Whitenack. I am"
+  },
+  {
+   "start": 113.34,
+   "end": 121.0,
+   "speaker": null,
+   "text": "the founder and CEO at Prediction Guard. And I would normally be recording with my co-host,"
+  },
+  {
+   "start": 121.0,
+   "end": 128.68,
+   "speaker": null,
+   "text": "Chris, but he has had to be out for a couple weeks. And I was thinking during this time,"
+  },
+  {
+   "start": 128.76,
+   "end": 136.16,
+   "speaker": null,
+   "text": "I've been doing a bit of teaching at different conferences, and I've kind of honed in on a set"
+  },
+  {
+   "start": 136.16,
+   "end": 142.64,
+   "speaker": null,
+   "text": "of interesting learning materials that I thought would be a great thing to share here. We have"
+  },
+  {
+   "start": 142.64,
+   "end": 148.38,
+   "speaker": null,
+   "text": "these episodes normally called Fully Connected Episodes, and these are where Chris and I keep"
+  },
+  {
+   "start": 148.38,
+   "end": 154.12,
+   "speaker": null,
+   "text": "you kind of connected to everything that's happening in the AI news and trends, but also"
+  },
+  {
+   "start": 154.12,
+   "end": 160.88,
+   "speaker": null,
+   "text": "try to provide some learning resources. And what I found as I've gone to different conferences and"
+  },
+  {
+   "start": 160.88,
+   "end": 169.86,
+   "speaker": null,
+   "text": "given workshops is that sometimes there's a bit of confusion around two things. One is that AI"
+  },
+  {
+   "start": 169.86,
+   "end": 177.94,
+   "speaker": null,
+   "text": "equals generative AI. And that's, you know, not surprising because there's so much that we hear"
+  },
+  {
+   "start": 177.94,
+   "end": 183.28,
+   "speaker": null,
+   "text": "about generative AI, even on this podcast, we've, of course, talked about it a lot, that there's"
+  },
+  {
+   "start": 183.28,
+   "end": 190.36,
+   "speaker": null,
+   "text": "this association that sort of anything AI is generative AI. But then there's another thing,"
+  },
+  {
+   "start": 190.84,
+   "end": 199.16,
+   "speaker": null,
+   "text": "another notion, which is this idea of not knowing kind of how generative AI came about,"
+  },
+  {
+   "start": 199.16,
+   "end": 205.2,
+   "speaker": null,
+   "text": "and it kind of popped out of nowhere, when in reality, there was a sort of progression towards"
+  },
+  {
+   "start": 205.2,
+   "end": 211.62,
+   "speaker": null,
+   "text": "generative AI, and it fits within a landscape of AI and machine learning and data science that has"
+  },
+  {
+   "start": 211.62,
+   "end": 217.76,
+   "speaker": null,
+   "text": "been going on for some time. So I thought it would be good in this particular fully connected"
+  },
+  {
+   "start": 217.76,
+   "end": 223.8,
+   "speaker": null,
+   "text": "episode or this episode where it's actually just me. So sorry to disappoint those out there that"
+  },
+  {
+   "start": 223.8,
+   "end": 230.36,
+   "speaker": null,
+   "text": "don't want to hear more of my voice, but it's just me today. And I'm going to go through some"
+  },
+  {
+   "start": 230.36,
+   "end": 239.26,
+   "speaker": null,
+   "text": "of this kind of distilled set of learning resources that kind of set AI within the context of a wider"
+  },
+  {
+   "start": 239.26,
+   "end": 246.0,
+   "speaker": null,
+   "text": "set of methodologies and a history of development. And then also maybe help us understand"
+  },
+  {
+   "start": 246.0,
+   "end": 253.9,
+   "speaker": null,
+   "text": "the landscape of AI methodologies beyond generative AI and how those things are still"
+  },
+  {
+   "start": 253.9,
+   "end": 259.92,
+   "speaker": null,
+   "text": "used quite a bit and might even be combined with generative AI in very interesting ways."
+  },
+  {
+   "start": 259.92,
+   "end": 269.14,
+   "speaker": null,
+   "text": "So that's what we're going to embark on today is a little bit of a tour of AI machine learning history, setting generative AI in that history."
+  },
+  {
+   "start": 269.86,
+   "end": 284.32,
+   "speaker": null,
+   "text": "And along the way, we'll talk about kind of the practical things and the knowledge that you might want to go out and research more if you're interested in any of these different kinds of techniques that are still used quite widely outside of generative AI."
+  },
+  {
+   "start": 285.12,
+   "end": 286.9,
+   "speaker": null,
+   "text": "So let's go ahead and get going."
+  },
+  {
+   "start": 286.9,
+   "end": 295.74,
+   "speaker": null,
+   "text": "there's kind of a first generation or first phase in my mind of what I think of with AI and machine"
+  },
+  {
+   "start": 295.74,
+   "end": 303.8,
+   "speaker": null,
+   "text": "learning and that's kind of 2017 and prior or a lot of times what I think of since I've only been"
+  },
+  {
+   "start": 303.8,
+   "end": 309.88,
+   "speaker": null,
+   "text": "alive for a certain period of time and been working professionally I kind of think of this"
+  },
+  {
+   "start": 309.88,
+   "end": 317.38,
+   "speaker": null,
+   "text": "is the 2010 to 2017 period that I would label kind of that data science statistical machine"
+  },
+  {
+   "start": 317.38,
+   "end": 323.46,
+   "speaker": null,
+   "text": "learning period. This is the time when I first started getting into data science when I came"
+  },
+  {
+   "start": 323.46,
+   "end": 331.26,
+   "speaker": null,
+   "text": "out of academia. And this phase of data science machine learning is really focused on kind of"
+  },
+  {
+   "start": 331.26,
+   "end": 337.34,
+   "speaker": null,
+   "text": "small scale model building and models that were sometimes neural networks and sometimes they"
+  },
+  {
+   "start": 337.34,
+   "end": 343.8,
+   "speaker": null,
+   "text": "weren't neural networks they might be gradient boosted machines or decision trees or other"
+  },
+  {
+   "start": 343.8,
+   "end": 351.8,
+   "speaker": null,
+   "text": "things like this and during this phase of data science ai machine learning development the kind"
+  },
+  {
+   "start": 351.8,
+   "end": 360.4,
+   "speaker": null,
+   "text": "of primary role of those working in this field was to curate a set of example inputs and kind of"
+  },
+  {
+   "start": 360.4,
+   "end": 366.32,
+   "speaker": null,
+   "text": "known outputs we talked about this a little bit in a previous episode when we talked about it's all"
+  },
+  {
+   "start": 366.32,
+   "end": 371.7,
+   "speaker": null,
+   "text": "about the data, but this would be training data, where we have example inputs and known outputs."
+  },
+  {
+   "start": 372.38,
+   "end": 379.98,
+   "speaker": null,
+   "text": "And then we also have a software function, which is parameterized. And what I mean by parameterized"
+  },
+  {
+   "start": 379.98,
+   "end": 385.12,
+   "speaker": null,
+   "text": "is think about what a software function does. A software function is a data transformation."
+  },
+  {
+   "start": 385.84,
+   "end": 390.52,
+   "speaker": null,
+   "text": "I have inputs to that software function, and I have outputs of that software function."
+  },
+  {
+   "start": 390.86,
+   "end": 396.18,
+   "speaker": null,
+   "text": "And if you think about some software functions, they could be parameterized, or they could have"
+  },
+  {
+   "start": 396.18,
+   "end": 404.1,
+   "speaker": null,
+   "text": "parameters so let's take the example of object recognition right that the software function"
+  },
+  {
+   "start": 404.1,
+   "end": 412.52,
+   "speaker": null,
+   "text": "that executes that data transformation of an image in and a set of labels out or maybe just a set of"
+  },
+  {
+   "start": 412.52,
+   "end": 418.46,
+   "speaker": null,
+   "text": "binary out is there a cat or is there not a cat in this image that's a data transformation from"
+  },
+  {
+   "start": 418.46,
+   "end": 424.82,
+   "speaker": null,
+   "text": "an image to a label and inside of that software function we could think about a really dumb"
+  },
+  {
+   "start": 424.82,
+   "end": 431.48,
+   "speaker": null,
+   "text": "software function that could execute this so for example think about all of the pixel values of"
+  },
+  {
+   "start": 431.48,
+   "end": 437.3,
+   "speaker": null,
+   "text": "that image i put that image in my software function i could just calculate you know the"
+  },
+  {
+   "start": 437.3,
+   "end": 444.8,
+   "speaker": null,
+   "text": "percentage of red pixels in that image and if that percentage is above a certain number greater"
+  },
+  {
+   "start": 444.8,
+   "end": 450.64,
+   "speaker": null,
+   "text": "than or equal to i could say it's a cat and if it's less than i could say not cat that's a really"
+  },
+  {
+   "start": 450.64,
+   "end": 458.96,
+   "speaker": null,
+   "text": "terrible function to do this data transformation but it would operate in software right now me as"
+  },
+  {
+   "start": 458.96,
+   "end": 466.54,
+   "speaker": null,
+   "text": "as a developer i could choose an appropriate percentage for that parameter the parameter"
+  },
+  {
+   "start": 466.54,
+   "end": 472.86,
+   "speaker": null,
+   "text": "that is the percentage of red pixels and that might be an expert knowledge that i encode into"
+  },
+  {
+   "start": 472.86,
+   "end": 479.8,
+   "speaker": null,
+   "text": "the system but i would hard code it but maybe i don't know the exact value for that parameter and"
+  },
+  {
+   "start": 479.8,
+   "end": 485.24,
+   "speaker": null,
+   "text": "so what am I to do? Well, I could, as a software engineer, as a developer engineer, I could"
+  },
+  {
+   "start": 485.24,
+   "end": 493.06,
+   "speaker": null,
+   "text": "actually execute in a separate process that's iterative and actually try all the parameters"
+  },
+  {
+   "start": 493.06,
+   "end": 498.58,
+   "speaker": null,
+   "text": "under the, you know, that are possible, all of the values for percentages that are possible."
+  },
+  {
+   "start": 499.38,
+   "end": 506.28,
+   "speaker": null,
+   "text": "And because I have a set of example inputs and example outputs, I could try that set of parameters"
+  },
+  {
+   "start": 506.28,
+   "end": 511.56,
+   "speaker": null,
+   "text": "for all of my example inputs and outputs and just choose the one that gives me the best results."
+  },
+  {
+   "start": 511.56,
+   "end": 517.38,
+   "speaker": null,
+   "text": "In other words, the most accurate results. And then I would set that as an ideal parameter,"
+  },
+  {
+   "start": 517.62,
+   "end": 523.3,
+   "speaker": null,
+   "text": "which was found or fitted or trained. And that's what's happening in a training process"
+  },
+  {
+   "start": 523.3,
+   "end": 531.28,
+   "speaker": null,
+   "text": "in this kind of 2010 to 2017 statistical machine learning, supervised learning way of going about"
+  },
+  {
+   "start": 531.28,
+   "end": 536.36,
+   "speaker": null,
+   "text": "things. Now, I'm being a little bit general here. Obviously, there's a whole variety of other"
+  },
+  {
+   "start": 536.36,
+   "end": 541.92,
+   "speaker": null,
+   "text": "methods that are maybe unsupervised methods. If you're curious about those, you could look up"
+  },
+  {
+   "start": 541.92,
+   "end": 548.16,
+   "speaker": null,
+   "text": "clustering. There's kind of semi-supervised methods and other things. You can look at those,"
+  },
+  {
+   "start": 548.16,
+   "end": 553.98,
+   "speaker": null,
+   "text": "and I'll talk about actually some of that here in a second. But generally, that's how the process"
+  },
+  {
+   "start": 553.98,
+   "end": 561.32,
+   "speaker": null,
+   "text": "would go, I would choose a function that would be parameterized. I would put in a set of example"
+  },
+  {
+   "start": 561.32,
+   "end": 568.04,
+   "speaker": null,
+   "text": "inputs and known outputs to a training function that's iterative, and I would find the ideal set"
+  },
+  {
+   "start": 568.04,
+   "end": 574.58,
+   "speaker": null,
+   "text": "of those parameters. And then once I found the ideal set of those parameters, then I can use"
+  },
+  {
+   "start": 574.58,
+   "end": 581.14,
+   "speaker": null,
+   "text": "that ideal set of parameters in my function to process new inputs, which is called inference"
+  },
+  {
+   "start": 581.14,
+   "end": 587.14,
+   "speaker": null,
+   "text": "or prediction. Now that function, if you think about what is the model in this case, the quote"
+  },
+  {
+   "start": 587.14,
+   "end": 592.58,
+   "speaker": null,
+   "text": "unquote model, the machine learning, the statistical model here, the machine learning or statistical"
+  },
+  {
+   "start": 592.58,
+   "end": 600.16,
+   "speaker": null,
+   "text": "model here would be the combination of the software function and the set of parameters that are needed"
+  },
+  {
+   "start": 600.16,
+   "end": 606.88,
+   "speaker": null,
+   "text": "to execute that software function for inference or prediction. Those together, in my mind, form"
+  },
+  {
+   "start": 606.88,
+   "end": 612.36,
+   "speaker": null,
+   "text": "the model. You need both of them. And that's why people are maybe confused about how to license"
+  },
+  {
+   "start": 612.36,
+   "end": 618.44,
+   "speaker": null,
+   "text": "models, because some people might use licenses for code. Some people might use licenses for data"
+  },
+  {
+   "start": 618.44,
+   "end": 622.12,
+   "speaker": null,
+   "text": "and other people might make up their own because they don't know which one is right."
+  },
+  {
+   "start": 622.76,
+   "end": 630.2,
+   "speaker": null,
+   "text": "So this is kind of that 2010 to 2017 era of data science machine learning. And this is still used"
+  },
+  {
+   "start": 630.2,
+   "end": 635.08,
+   "speaker": null,
+   "text": "widely. If you're curious about this, you might listen to the episode about broccoli AI,"
+  },
+  {
+   "start": 635.08,
+   "end": 643.44,
+   "speaker": null,
+   "text": "AI that's good for you. This was Bing Soon, who created this sort of model, an NLP classification"
+  },
+  {
+   "start": 643.44,
+   "end": 651.62,
+   "speaker": null,
+   "text": "model for a real use case. And this fits a variety of use cases. So time series forecasting,"
+  },
+  {
+   "start": 652.1,
+   "end": 656.06,
+   "speaker": null,
+   "text": "right, where you have a time series, and then you're trying to predict future values,"
+  },
+  {
+   "start": 656.06,
+   "end": 661.96,
+   "speaker": null,
+   "text": "or you have images, like I said, and you're trying to predict labels, or you have text input,"
+  },
+  {
+   "start": 661.96,
+   "end": 668.3,
+   "speaker": null,
+   "text": "you're trying to classify that into spam or not spam. It's a whole variety of things around"
+  },
+  {
+   "start": 668.3,
+   "end": 675.06,
+   "speaker": null,
+   "text": "classification, which is that labeling, regression, which is a prediction of a continuous value,"
+  },
+  {
+   "start": 675.32,
+   "end": 681.48,
+   "speaker": null,
+   "text": "like a score, something like that. And so there's a lot of these methods. They're still"
+  },
+  {
+   "start": 681.48,
+   "end": 687.96,
+   "speaker": null,
+   "text": "used very widely. If you want to think practically about this, most of these models, especially the"
+  },
+  {
+   "start": 687.96,
+   "end": 694.72,
+   "speaker": null,
+   "text": "smaller scale ones might not even need a gpu to train them or to execute the inference at least"
+  },
+  {
+   "start": 694.72,
+   "end": 702.36,
+   "speaker": null,
+   "text": "at many different scales but as the model grows of course it's it's harder to execute and in"
+  },
+  {
+   "start": 702.36,
+   "end": 707.38,
+   "speaker": null,
+   "text": "particular you know during this phase neural networks were trained and neural networks have"
+  },
+  {
+   "start": 707.38,
+   "end": 713.98,
+   "speaker": null,
+   "text": "been around for a while and that's just a function that has a bunch of these sub functions in it"
+  },
+  {
+   "start": 713.98,
+   "end": 719.62,
+   "speaker": null,
+   "text": "that take input, again, executing a data transformation. But the goal of this sort"
+  },
+  {
+   "start": 719.62,
+   "end": 725.9,
+   "speaker": null,
+   "text": "of neural network is to model more generally a complicated relationship from input to output"
+  },
+  {
+   "start": 725.9,
+   "end": 732.46,
+   "speaker": null,
+   "text": "without you sort of from the start, you know, using a lot of your expert information to"
+  },
+  {
+   "start": 732.46,
+   "end": 739.46,
+   "speaker": null,
+   "text": "construct the architecture of that particular function. It's more generalizable, maybe."
+  },
+  {
+   "start": 739.46,
+   "end": 767.46,
+   "speaker": null,
+   "text": "So this is this first phase. Again, keeping things practical in this phase, there is a practitioner that's oftentimes curating data, working with domain experts. They might be using an ML Ops platform like a weights and biases or maybe a larger platform like a Databricks or something like that to train models often, update them often, store them in a repository, monitor them."
+  },
+  {
+   "start": 767.46,
+   "end": 772.96,
+   "speaker": null,
+   "text": "And so there was a lot of kind of iterative model training, model monitoring, all of those"
+  },
+  {
+   "start": 772.96,
+   "end": 777.96,
+   "speaker": null,
+   "text": "things that still goes on quite a bit in an industry."
+  },
+  {
+   "start": 778.6,
+   "end": 784.28,
+   "speaker": null,
+   "text": "So that gets us to around the era of or the year 2017."
+  },
+  {
+   "start": 784.28,
+   "end": 792.78,
+   "speaker": null,
+   "text": "Now, 2017, there's some interesting things that happen, and that has to do with foundation"
+  },
+  {
+   "start": 792.78,
+   "end": 795.24,
+   "speaker": null,
+   "text": "models and transfer learning."
+  },
+  {
+   "start": 795.24,
+   "end": 803.18,
+   "speaker": null,
+   "text": "so in that first phase that I talked about most of what I was talking about was training a model"
+  },
+  {
+   "start": 803.18,
+   "end": 810.74,
+   "speaker": null,
+   "text": "from scratch in other words you have a software function with a set of parameters those parameters"
+  },
+  {
+   "start": 810.74,
+   "end": 817.22,
+   "speaker": null,
+   "text": "need to be fit you use a training process to train those and oftentimes you might start those"
+  },
+  {
+   "start": 817.22,
+   "end": 823.96,
+   "speaker": null,
+   "text": "parameters out in that training process either in a random sort of way or maybe according to a"
+  },
+  {
+   "start": 823.96,
+   "end": 828.84,
+   "speaker": null,
+   "text": "specific distribution, but ultimately you're kind of starting from scratch. You don't have a great"
+  },
+  {
+   "start": 828.84,
+   "end": 835.26,
+   "speaker": null,
+   "text": "place to start with those parameters. In this foundation model world or transfer learning,"
+  },
+  {
+   "start": 835.8,
+   "end": 842.02,
+   "speaker": null,
+   "text": "if you remember around 2017, I think Google released BERT around this time and others"
+  },
+  {
+   "start": 842.02,
+   "end": 848.6,
+   "speaker": null,
+   "text": "released other models. And I think what people found was if you're doing kind of these tasks"
+  },
+  {
+   "start": 848.6,
+   "end": 857.48,
+   "speaker": null,
+   "text": "generally with maybe text inputs or image inputs like with a YOLO model or text inputs like with a"
+  },
+  {
+   "start": 857.48,
+   "end": 866.32,
+   "speaker": null,
+   "text": "BERT-based model. A lot of these tasks were very similar one to another. So if you think about"
+  },
+  {
+   "start": 866.32,
+   "end": 875.5,
+   "speaker": null,
+   "text": "doing object recognition, maybe Google trains a model that recognizes 10 different classes in"
+  },
+  {
+   "start": 875.5,
+   "end": 883.38,
+   "speaker": null,
+   "text": "images, an airplane and a car and a dog and a cat and etc. And you maybe want to do something"
+  },
+  {
+   "start": 883.38,
+   "end": 888.12,
+   "speaker": null,
+   "text": "specific to your domain or your company. Maybe you're an agriculture company and you want to"
+  },
+  {
+   "start": 888.12,
+   "end": 894.82,
+   "speaker": null,
+   "text": "take pictures of bugs on plants and classify those to keep track of what bugs are in your field"
+  },
+  {
+   "start": 894.82,
+   "end": 902.04,
+   "speaker": null,
+   "text": "or something like that. Well, that's a very similar task to the general object recognition"
+  },
+  {
+   "start": 902.04,
+   "end": 908.96,
+   "speaker": null,
+   "text": "task that this model was already trained on. And so the key piece or one of the key"
+  },
+  {
+   "start": 908.96,
+   "end": 913.88,
+   "speaker": null,
+   "text": "shifts that we saw during this period of foundation models and transfer learning"
+  },
+  {
+   "start": 913.88,
+   "end": 923.34,
+   "speaker": null,
+   "text": "was that a large player like Google or a big tech company or a set of academics actually"
+  },
+  {
+   "start": 923.34,
+   "end": 929.86,
+   "speaker": null,
+   "text": "might train a very large scale model, meaning they might have millions of example inputs and outputs"
+  },
+  {
+   "start": 929.86,
+   "end": 936.92,
+   "speaker": null,
+   "text": "and the model or the function itself might have millions of parameters and they train on a huge"
+  },
+  {
+   "start": 936.92,
+   "end": 943.54,
+   "speaker": null,
+   "text": "amount of data that model and output an ideal set of parameters that's a really really good"
+  },
+  {
+   "start": 943.54,
+   "end": 951.38,
+   "speaker": null,
+   "text": "starting point for anyone that wants to downstream carry on the fine-tuning or carry on the training"
+  },
+  {
+   "start": 951.38,
+   "end": 958.68,
+   "speaker": null,
+   "text": "of that in a process called fine-tuning to produce their own domain specific model. Now"
+  },
+  {
+   "start": 958.68,
+   "end": 966.28,
+   "speaker": null,
+   "text": "this fine tuning process that that we've been talking about you would need very a very small"
+  },
+  {
+   "start": 966.28,
+   "end": 973.7,
+   "speaker": null,
+   "text": "scale of data to train or continue the training or fine tune that model as compared to the original"
+  },
+  {
+   "start": 973.7,
+   "end": 979.24,
+   "speaker": null,
+   "text": "data set that trained the model from scratch and if you want to kind of get some intuition about"
+  },
+  {
+   "start": 979.24,
+   "end": 985.84,
+   "speaker": null,
+   "text": "this generally if you think about the size of the model like one with millions of parameters or even"
+  },
+  {
+   "start": 985.84,
+   "end": 991.1,
+   "speaker": null,
+   "text": "tens of millions or hundreds of millions or billions of parameters you need a lot of data"
+  },
+  {
+   "start": 991.1,
+   "end": 996.62,
+   "speaker": null,
+   "text": "to fit each of those billions of parameters you can think if you have billions of parameters and"
+  },
+  {
+   "start": 996.62,
+   "end": 1002.36,
+   "speaker": null,
+   "text": "10 data points that's not very much data to train billions of parameters maybe not"
+  },
+  {
+   "start": 1002.36,
+   "end": 1009.66,
+   "speaker": null,
+   "text": "enough to train even a linear regression model you could do maybe a better job there so you need"
+  },
+  {
+   "start": 1009.66,
+   "end": 1016.78,
+   "speaker": null,
+   "text": "a lot of data to train this larger model, which could then downstream be slightly adapted or"
+  },
+  {
+   "start": 1016.78,
+   "end": 1024.06,
+   "speaker": null,
+   "text": "slightly tweaked with a smaller set of data for your domain to produce a domain-specific model or"
+  },
+  {
+   "start": 1024.06,
+   "end": 1031.68,
+   "speaker": null,
+   "text": "a model that's specific to your use case. But the mechanics of this are not dissimilar at runtime."
+  },
+  {
+   "start": 1032.52,
+   "end": 1038.88,
+   "speaker": null,
+   "text": "You still have your new inputs come in to your adapted model, even though it's now a fine-tuned"
+  },
+  {
+   "start": 1038.88,
+   "end": 1043.72,
+   "speaker": null,
+   "text": "model not a model you train from scratch and you process those new inputs through the data"
+  },
+  {
+   "start": 1043.72,
+   "end": 1051.2,
+   "speaker": null,
+   "text": "transformation the outputs there is a very maybe a significant difference here practically though"
+  },
+  {
+   "start": 1051.2,
+   "end": 1057.8,
+   "speaker": null,
+   "text": "because these models are meant to be more general and be applied to many different use cases"
+  },
+  {
+   "start": 1057.8,
+   "end": 1064.24,
+   "speaker": null,
+   "text": "now those models are much bigger the software functions are much bigger but more importantly"
+  },
+  {
+   "start": 1064.24,
+   "end": 1071.24,
+   "speaker": null,
+   "text": "the number of parameters that go into those software functions is very large, maybe even"
+  },
+  {
+   "start": 1071.24,
+   "end": 1078.32,
+   "speaker": null,
+   "text": "gigabytes large or more. So when you execute that many operations on that sort of input,"
+  },
+  {
+   "start": 1078.58,
+   "end": 1084.96,
+   "speaker": null,
+   "text": "it's a lot of matrix multiplying, it's a lot of processing and data transformation. And so this is"
+  },
+  {
+   "start": 1084.96,
+   "end": 1093.08,
+   "speaker": null,
+   "text": "where we really start to be stressed by this capacity and need for GPUs or other specialized"
+  },
+  {
+   "start": 1093.08,
+   "end": 1099.84,
+   "speaker": null,
+   "text": "processors that would help us process these very many calculations very fast because we want to"
+  },
+  {
+   "start": 1099.84,
+   "end": 1106.86,
+   "speaker": null,
+   "text": "recognize an image maybe in real time or close to real time, not waiting seconds or even minutes to"
+  },
+  {
+   "start": 1106.86,
+   "end": 1114.72,
+   "speaker": null,
+   "text": "process that image. And so practically, there's a need for a different kind of generation or set of"
+  },
+  {
+   "start": 1114.72,
+   "end": 1121.26,
+   "speaker": null,
+   "text": "hardware to run these larger models, which were kind of trained as larger models to handle a"
+  },
+  {
+   "start": 1121.26,
+   "end": 1127.86,
+   "speaker": null,
+   "text": "general set of use cases, and then followed on with transfer learning after that. And this is also"
+  },
+  {
+   "start": 1127.86,
+   "end": 1135.14,
+   "speaker": null,
+   "text": "still quite widely used. So data scientists and data analysts or machine learning engineers or"
+  },
+  {
+   "start": 1135.14,
+   "end": 1142.44,
+   "speaker": null,
+   "text": "whatever they are still use these models and still use models like this or do things like this"
+  },
+  {
+   "start": 1142.44,
+   "end": 1147.62,
+   "speaker": null,
+   "text": "and practice fine-tuning you probably have heard of, whether that's fine-tuning a large language"
+  },
+  {
+   "start": 1147.62,
+   "end": 1153.22,
+   "speaker": null,
+   "text": "model or fine-tuning a non-generative type of model, which we'll talk about here in a second,"
+  },
+  {
+   "start": 1153.74,
+   "end": 1159.24,
+   "speaker": null,
+   "text": "this process of fine-tuning is used very frequently because it requires you to maybe"
+  },
+  {
+   "start": 1159.24,
+   "end": 1166.3,
+   "speaker": null,
+   "text": "curate less specific training data. Now, I want to go maybe over a couple of asides here that are"
+  },
+  {
+   "start": 1166.3,
+   "end": 1173.02,
+   "speaker": null,
+   "text": "important to note before we hop to the latest generation of models. And those couple of asides"
+  },
+  {
+   "start": 1173.02,
+   "end": 1181.06,
+   "speaker": null,
+   "text": "I think are subtle but important for kind of the general understanding of this flow and this flow"
+  },
+  {
+   "start": 1181.06,
+   "end": 1188.76,
+   "speaker": null,
+   "text": "of thought and where things fit into the major picture here. The first of these asides is let's"
+  },
+  {
+   "start": 1188.76,
+   "end": 1196.06,
+   "speaker": null,
+   "text": "think about maybe why this foundation model or transfer learning process actually works. Well,"
+  },
+  {
+   "start": 1196.06,
+   "end": 1204.8,
+   "speaker": null,
+   "text": "as it turns out if you look at one of these models like a BERT model or one of these other models"
+  },
+  {
+   "start": 1204.8,
+   "end": 1211.36,
+   "speaker": null,
+   "text": "like an object recognition model a lot of the processing of that software function you can kind"
+  },
+  {
+   "start": 1211.36,
+   "end": 1218.4,
+   "speaker": null,
+   "text": "of think about it like a lot of the the heft of that function most all of those parameters"
+  },
+  {
+   "start": 1218.4,
+   "end": 1227.08,
+   "speaker": null,
+   "text": "and those functions and sub functions within within the model are really dedicated to what's"
+  },
+  {
+   "start": 1227.08,
+   "end": 1234.32,
+   "speaker": null,
+   "text": "called either feature representation or embedding or creating an internal representation however you"
+  },
+  {
+   "start": 1234.32,
+   "end": 1242.28,
+   "speaker": null,
+   "text": "want to put it it's about taking that data in whatever mode that's in so an image or text or"
+  },
+  {
+   "start": 1242.28,
+   "end": 1250.9,
+   "speaker": null,
+   "text": "audio maybe and taking that in and transforming that from its original format maybe a set of pixel"
+  },
+  {
+   "start": 1250.9,
+   "end": 1258.28,
+   "speaker": null,
+   "text": "values or a set of vocab indices or something like that in the case of text and actually"
+  },
+  {
+   "start": 1258.28,
+   "end": 1267.16,
+   "speaker": null,
+   "text": "translating that input into a really efficient and dense and good representation that can be used"
+  },
+  {
+   "start": 1267.16,
+   "end": 1275.52,
+   "speaker": null,
+   "text": "for the downstream task. So if you think about kind of your model function as a big pipe,"
+  },
+  {
+   "start": 1276.02,
+   "end": 1282.94,
+   "speaker": null,
+   "text": "you know, 90% or more of the flow through that pipe through that data transformation is dedicated"
+  },
+  {
+   "start": 1282.94,
+   "end": 1288.36,
+   "speaker": null,
+   "text": "to the translation of whatever that input is in whatever format, like an image or text"
+  },
+  {
+   "start": 1288.36,
+   "end": 1296.08,
+   "speaker": null,
+   "text": "into this internal representation, sometimes called features, or oftentimes called an embedding or a"
+  },
+  {
+   "start": 1296.08,
+   "end": 1304.84,
+   "speaker": null,
+   "text": "hidden representation. Then a very small amount, maybe 10% or less of that processing has to do"
+  },
+  {
+   "start": 1304.84,
+   "end": 1311.34,
+   "speaker": null,
+   "text": "with taking that representation and then performing a downstream task like machine translation or"
+  },
+  {
+   "start": 1311.34,
+   "end": 1318.5,
+   "speaker": null,
+   "text": "speech synthesis or object recognition. And so because a lot of that has to do with representing"
+  },
+  {
+   "start": 1318.5,
+   "end": 1327.02,
+   "speaker": null,
+   "text": "the input, that representation of the input for text or images or audio is then transferable"
+  },
+  {
+   "start": 1327.02,
+   "end": 1331.12,
+   "speaker": null,
+   "text": "between different text and image and audio tasks."
+  },
+  {
+   "start": 1331.12,
+   "end": 1339.12,
+   "speaker": null,
+   "text": "I could have a model like BERT that embeds or represents my text input, and then I could"
+  },
+  {
+   "start": 1339.12,
+   "end": 1347.78,
+   "speaker": null,
+   "text": "kind of bolt on various heads onto the end of that model or the end processing of that"
+  },
+  {
+   "start": 1347.78,
+   "end": 1353.86,
+   "speaker": null,
+   "text": "software function and do things, all sorts of things like machine translation or sentiment"
+  },
+  {
+   "start": 1353.86,
+   "end": 1361.46,
+   "speaker": null,
+   "text": "analysis or named entity recognition or NLI or different things. And so this is kind of one of"
+  },
+  {
+   "start": 1361.46,
+   "end": 1369.0,
+   "speaker": null,
+   "text": "the key pieces that makes this foundation model or transfer learning piece work so well. Now,"
+  },
+  {
+   "start": 1369.04,
+   "end": 1377.18,
+   "speaker": null,
+   "text": "the second aside that I would like to mention here is that one of the reasons why we were able"
+  },
+  {
+   "start": 1377.18,
+   "end": 1386.72,
+   "speaker": null,
+   "text": "to boost the model size and kind of boost the generalizability of this was because one we kind"
+  },
+  {
+   "start": 1386.72,
+   "end": 1393.56,
+   "speaker": null,
+   "text": "of were able to understand about how to make these models more generalizable as I just mentioned with"
+  },
+  {
+   "start": 1393.56,
+   "end": 1400.38,
+   "speaker": null,
+   "text": "you know this feature representation but also it requires a lot of data to train these and"
+  },
+  {
+   "start": 1400.38,
+   "end": 1407.02,
+   "speaker": null,
+   "text": "one of the things that was figured out you know quite interestingly was that you could do things"
+  },
+  {
+   "start": 1407.02,
+   "end": 1414.8,
+   "speaker": null,
+   "text": "like have a huge set of images or videos or text or pull for example scrape the whole internet"
+  },
+  {
+   "start": 1414.8,
+   "end": 1421.0,
+   "speaker": null,
+   "text": "and you could construct a task in other words you could construct your example inputs in your"
+  },
+  {
+   "start": 1421.0,
+   "end": 1428.34,
+   "speaker": null,
+   "text": "example outputs your training data in an unsupervised way from that large scrape of data"
+  },
+  {
+   "start": 1428.34,
+   "end": 1435.2,
+   "speaker": null,
+   "text": "and let me explain what i mean by that unsupervised i mean in kind of the old days 2010 to 2017"
+  },
+  {
+   "start": 1435.2,
+   "end": 1441.46,
+   "speaker": null,
+   "text": "we would hand curate, you know, this text corresponds to this output and we would manually"
+  },
+  {
+   "start": 1441.46,
+   "end": 1449.62,
+   "speaker": null,
+   "text": "create that label. But in this new kind of regime where we boosted the size of these models, we"
+  },
+  {
+   "start": 1449.62,
+   "end": 1454.32,
+   "speaker": null,
+   "text": "would actually do this in an unsupervised way. So we would scrape the whole internet worth of"
+  },
+  {
+   "start": 1454.32,
+   "end": 1462.78,
+   "speaker": null,
+   "text": "text data, for example, and then I can construct a meta task, quote unquote, or a set of example"
+  },
+  {
+   "start": 1462.78,
+   "end": 1468.8,
+   "speaker": null,
+   "text": "inputs and example outputs by just, for example, taking a sentence and removing the last word"
+  },
+  {
+   "start": 1468.8,
+   "end": 1472.06,
+   "speaker": null,
+   "text": "and then having the last word be the prediction."
+  },
+  {
+   "start": 1472.38,
+   "end": 1473.88,
+   "speaker": null,
+   "text": "And that's an autocomplete task."
+  },
+  {
+   "start": 1474.0,
+   "end": 1478.92,
+   "speaker": null,
+   "text": "Or I could take a sentence and remove a word at the beginning or mask it and have the model"
+  },
+  {
+   "start": 1478.92,
+   "end": 1480.18,
+   "speaker": null,
+   "text": "try to fill that in."
+  },
+  {
+   "start": 1480.58,
+   "end": 1482.54,
+   "speaker": null,
+   "text": "I can construct that task automatically."
+  },
+  {
+   "start": 1482.7,
+   "end": 1484.22,
+   "speaker": null,
+   "text": "I don't need to have a human do that."
+  },
+  {
+   "start": 1484.28,
+   "end": 1488.54,
+   "speaker": null,
+   "text": "I can actually do it programmatically as I scrape all of this data."
+  },
+  {
+   "start": 1488.54,
+   "end": 1514.76,
+   "speaker": null,
+   "text": "And so you might be seeing where I'm going with this, but tasks like this autocomplete were tasks that were commonly used in the training of these large foundation or base models, I think mostly with the original intent of having these be transferable to a wide variety of downstream tasks that would be executed via this fine-tuning process."
+  },
+  {
+   "start": 1514.76,
+   "end": 1532.9,
+   "speaker": null,
+   "text": "Okay, so those were the two asides about kind of these meta tasks, why those are important. And then also this idea of feature representation or embedding. And I'll kind of return to that embedding piece in a bit to kind of set that in context."
+  },
+  {
+   "start": 1532.9,
+   "end": 1542.32,
+   "speaker": null,
+   "text": "but let's get to this final stage of quote ai and this is um you know 2022 plus this most recent time"
+  },
+  {
+   "start": 1542.32,
+   "end": 1548.56,
+   "speaker": null,
+   "text": "maybe people are most familiar with and a lot of people hopped on the ai train during this time"
+  },
+  {
+   "start": 1548.56,
+   "end": 1552.84,
+   "speaker": null,
+   "text": "period and we've already talked about this a little bit but a couple things that we haven't"
+  },
+  {
+   "start": 1552.84,
+   "end": 1559.94,
+   "speaker": null,
+   "text": "maybe talked about on this podcast is in this generative ai phase people carried on kind of"
+  },
+  {
+   "start": 1559.94,
+   "end": 1566.4,
+   "speaker": null,
+   "text": "curating more and more data, increasing model size, using these meta tasks like autocomplete"
+  },
+  {
+   "start": 1566.4,
+   "end": 1574.74,
+   "speaker": null,
+   "text": "to train these generalizable large foundation or base models. And as it turns out, if you"
+  },
+  {
+   "start": 1574.74,
+   "end": 1581.32,
+   "speaker": null,
+   "text": "train a huge autocomplete model on a whole internet's worth of data, obviously the internet"
+  },
+  {
+   "start": 1581.32,
+   "end": 1588.7,
+   "speaker": null,
+   "text": "contains blog posts about coding and tweets and movie scripts and all sorts of things, right?"
+  },
+  {
+   "start": 1588.7,
+   "end": 1612.8,
+   "speaker": null,
+   "text": "And so if I then have as input to that model a blog post about practical AI is colon and ask the model to autocomplete that, the probabilities associated with that prediction of those next words would actually predict maybe a quite relevant blog post."
+  },
+  {
+   "start": 1612.8,
+   "end": 1626.94,
+   "speaker": null,
+   "text": "And so now people start to realize, well, wait a minute, because of the scale of this training and the generalizability of this model, maybe I don't even have to execute this fine tuning process."
+  },
+  {
+   "start": 1626.94,
+   "end": 1653.32,
+   "speaker": null,
+   "text": "Maybe I actually want to just create a large enough model that I can prompt or instruct and then kind of hone in the probabilities of the autocomplete to actually autocomplete what I would autocomplete maybe as a human if I followed these instructions or if I generated this blog post or if I translated this text into a different language."
+  },
+  {
+   "start": 1653.32,
+   "end": 1675.28,
+   "speaker": null,
+   "text": "And that's what people started doing. We've talked a little bit about this on the show before. We've talked about how there's one of these generative models is often starts as a pre-training, which is trained on these kind of meta tasks like autocomplete over a huge corpus of data, which is not human curated."
+  },
+  {
+   "start": 1675.28,
+   "end": 1682.14,
+   "speaker": null,
+   "text": "and then there's a period also from the model producers still not not us consumers but you know"
+  },
+  {
+   "start": 1682.14,
+   "end": 1688.64,
+   "speaker": null,
+   "text": "meta will do that pre-training and then they'll use their own curated data set which is still large"
+  },
+  {
+   "start": 1688.64,
+   "end": 1695.12,
+   "speaker": null,
+   "text": "and very expensive to create but their own kind of high quality curated data setup prompts which"
+  },
+  {
+   "start": 1695.12,
+   "end": 1701.74,
+   "speaker": null,
+   "text": "might include chat examples and tool usage and various tasks like question answering or machine"
+  },
+  {
+   "start": 1701.74,
+   "end": 1708.92,
+   "speaker": null,
+   "text": "translation, miscellaneous kind of instructions around summarization. And this fine-tuning data"
+  },
+  {
+   "start": 1708.92,
+   "end": 1717.88,
+   "speaker": null,
+   "text": "set is then used to further train the model and produce maybe an instruct model or a chat model"
+  },
+  {
+   "start": 1717.88,
+   "end": 1724.7,
+   "speaker": null,
+   "text": "or a code completion model. And then we, if we want to consume that model, could use a chat type"
+  },
+  {
+   "start": 1724.7,
+   "end": 1732.5,
+   "speaker": null,
+   "text": "prompt or a certain instruction to use the model and execute accordingly. So yeah, this is kind of"
+  },
+  {
+   "start": 1732.5,
+   "end": 1738.04,
+   "speaker": null,
+   "text": "how this latest phase of models kind of fits into the history. And now we're in a phase where"
+  },
+  {
+   "start": 1738.04,
+   "end": 1746.84,
+   "speaker": null,
+   "text": "primarily we're consumers of these models. We're not the model trainers. So practically speaking,"
+  },
+  {
+   "start": 1746.84,
+   "end": 1752.52,
+   "speaker": null,
+   "text": "if we think about this, whereas in previous generations of model usage, which again is"
+  },
+  {
+   "start": 1752.52,
+   "end": 1760.26,
+   "speaker": null,
+   "text": "still quite prevalent across industry. We might need an MLOps system to curate or to train models"
+  },
+  {
+   "start": 1760.26,
+   "end": 1766.68,
+   "speaker": null,
+   "text": "and monitor models and calculate metrics. And we might need data annotation systems to label"
+  },
+  {
+   "start": 1766.68,
+   "end": 1774.04,
+   "speaker": null,
+   "text": "outputs and all of those things. Here, the primary shift, and maybe this makes more sense now"
+  },
+  {
+   "start": 1774.04,
+   "end": 1781.52,
+   "speaker": null,
+   "text": "as you're hearing things, but the creation of optimized prompts, the curation of those prompts,"
+  },
+  {
+   "start": 1781.52,
+   "end": 1788.84,
+   "speaker": null,
+   "text": "getting domain experts to write and iterate on those prompts, evaluating LLM workflows."
+  },
+  {
+   "start": 1789.42,
+   "end": 1793.88,
+   "speaker": null,
+   "text": "These things are the things that people are thinking about a lot now that they're not the"
+  },
+  {
+   "start": 1793.88,
+   "end": 1799.24,
+   "speaker": null,
+   "text": "ones training these models, but they're sort of, quote, programming them or executing reasoning"
+  },
+  {
+   "start": 1799.24,
+   "end": 1808.84,
+   "speaker": null,
+   "text": "over them just at the inference layer. Now, I mentioned a bit ago this feature representation"
+  },
+  {
+   "start": 1808.84,
+   "end": 1811.1,
+   "speaker": null,
+   "text": "or embedding piece of the puzzle."
+  },
+  {
+   "start": 1811.32,
+   "end": 1814.5,
+   "speaker": null,
+   "text": "And we set that in the context of foundation models"
+  },
+  {
+   "start": 1814.5,
+   "end": 1816.64,
+   "speaker": null,
+   "text": "and transfer learning."
+  },
+  {
+   "start": 1816.86,
+   "end": 1820.0,
+   "speaker": null,
+   "text": "So I want to circle back to that for just a second"
+  },
+  {
+   "start": 1820.0,
+   "end": 1823.4,
+   "speaker": null,
+   "text": "as a kind of afterthought here, I guess,"
+  },
+  {
+   "start": 1824.02,
+   "end": 1827.12,
+   "speaker": null,
+   "text": "which hopefully now you have some context"
+  },
+  {
+   "start": 1827.12,
+   "end": 1828.66,
+   "speaker": null,
+   "text": "for where those come about."
+  },
+  {
+   "start": 1828.82,
+   "end": 1831.18,
+   "speaker": null,
+   "text": "But we, of course, see those popping up"
+  },
+  {
+   "start": 1831.18,
+   "end": 1834.3,
+   "speaker": null,
+   "text": "as a very important piece of generative AI workflows"
+  },
+  {
+   "start": 1834.3,
+   "end": 1837.64,
+   "speaker": null,
+   "text": "because these models, as it turns out,"
+  },
+  {
+   "start": 1837.64,
+   "end": 1844.92,
+   "speaker": null,
+   "text": "what kind of people learned and started actually on purpose training these models to do,"
+  },
+  {
+   "start": 1845.68,
+   "end": 1849.8,
+   "speaker": null,
+   "text": "they found out that these internal representations or these embeddings,"
+  },
+  {
+   "start": 1849.8,
+   "end": 1857.44,
+   "speaker": null,
+   "text": "if I take text and represent it in a very dense, efficient way for use in these downstream tasks,"
+  },
+  {
+   "start": 1858.04,
+   "end": 1865.46,
+   "speaker": null,
+   "text": "actually text embedded in that space could be used in a semantic search or retrieval fashion."
+  },
+  {
+   "start": 1865.46,
+   "end": 1884.84,
+   "speaker": null,
+   "text": "And so if I take a sentence about eating great Chicago deep dish pizza and I embed that or represent it into this set of numbers of vector and then I take another sentence about pizza and I do the same thing and I take another sentence about flying airplanes and do the same thing."
+  },
+  {
+   "start": 1884.84,
+   "end": 1893.98,
+   "speaker": null,
+   "text": "the two sentences about pizza will be closer quote unquote in that vector space in that according to"
+  },
+  {
+   "start": 1893.98,
+   "end": 1898.72,
+   "speaker": null,
+   "text": "their vectors that were calculated or their embeddings that were calculated they will be"
+  },
+  {
+   "start": 1898.72,
+   "end": 1906.2,
+   "speaker": null,
+   "text": "closer than the one about airplanes and so this now allows us to semantically search over pieces"
+  },
+  {
+   "start": 1906.2,
+   "end": 1913.14,
+   "speaker": null,
+   "text": "of text and over other things connect those things together and that has become a key piece"
+  },
+  {
+   "start": 1913.14,
+   "end": 1918.08,
+   "speaker": null,
+   "text": "as we've talked about in past episodes, to things like retrieval augmented generation,"
+  },
+  {
+   "start": 1918.08,
+   "end": 1925.0,
+   "speaker": null,
+   "text": "where we're pulling out information from knowledge bases and injecting that into models."
+  },
+  {
+   "start": 1926.04,
+   "end": 1932.38,
+   "speaker": null,
+   "text": "Now, taking a breath, hopefully all of that was interesting as we went through those different"
+  },
+  {
+   "start": 1932.38,
+   "end": 1939.2,
+   "speaker": null,
+   "text": "generations. I'd like to maybe emphasize a couple of things in your mind. So you can see"
+  },
+  {
+   "start": 1939.2,
+   "end": 1946.04,
+   "speaker": null,
+   "text": "that all of these modeling methods have their place and they're still with us so it's still"
+  },
+  {
+   "start": 1946.04,
+   "end": 1954.0,
+   "speaker": null,
+   "text": "very efficient and effective to utilize a time series modeling method to do forecasts for example"
+  },
+  {
+   "start": 1954.0,
+   "end": 1958.72,
+   "speaker": null,
+   "text": "that's in that first generation of models the statistical machine learning models"
+  },
+  {
+   "start": 1958.72,
+   "end": 1964.3,
+   "speaker": null,
+   "text": "it's still quite relevant if you're you know maybe training a new computer vision model for your"
+  },
+  {
+   "start": 1964.3,
+   "end": 1970.96,
+   "speaker": null,
+   "text": "factory and that's very specific it doesn't need to be general at all it doesn't really make sense"
+  },
+  {
+   "start": 1970.96,
+   "end": 1979.62,
+   "speaker": null,
+   "text": "in many cases to maybe utilize a huge heavyweight vision llm for example or an lvm a language vision"
+  },
+  {
+   "start": 1979.62,
+   "end": 1987.24,
+   "speaker": null,
+   "text": "model to execute at very high throughput on a machine or a manufacturing line to for a computer"
+  },
+  {
+   "start": 1987.24,
+   "end": 1993.04,
+   "speaker": null,
+   "text": "vision model that is trying to find flaws and parts as they're coming off of a manufacturing"
+  },
+  {
+   "start": 1993.04,
+   "end": 1998.1,
+   "speaker": null,
+   "text": "line. Efficiency-wise and how that model would have to be deployed, that would be a challenge"
+  },
+  {
+   "start": 1998.1,
+   "end": 2004.28,
+   "speaker": null,
+   "text": "to say the least. And so maybe you want a very specific model that is a little bit maybe smaller,"
+  },
+  {
+   "start": 2004.42,
+   "end": 2009.6,
+   "speaker": null,
+   "text": "more accessible, but you also don't need to be training a computer vision model from scratch."
+  },
+  {
+   "start": 2009.6,
+   "end": 2014.76,
+   "speaker": null,
+   "text": "Often you would start with a foundation model. And then finally, of course, we're all familiar with"
+  },
+  {
+   "start": 2014.76,
+   "end": 2020.18,
+   "speaker": null,
+   "text": "a bunch of things that people are using generative AI models for. So that's one thing that I'd want"
+  },
+  {
+   "start": 2020.18,
+   "end": 2025.16,
+   "speaker": null,
+   "text": "to emphasize is all of these types of modeling are still with us and prevalent across industry."
+  },
+  {
+   "start": 2025.5,
+   "end": 2031.46,
+   "speaker": null,
+   "text": "The second thing that I'd want to emphasize is an interesting thing that I've kind of noticed and"
+  },
+  {
+   "start": 2031.46,
+   "end": 2036.62,
+   "speaker": null,
+   "text": "even talked with someone today about, which is as you have advanced through these different"
+  },
+  {
+   "start": 2036.62,
+   "end": 2042.34,
+   "speaker": null,
+   "text": "generations of models, on the more machine learning statistical side, often you had kind"
+  },
+  {
+   "start": 2042.34,
+   "end": 2048.34,
+   "speaker": null,
+   "text": "of role-wise, you had software engineers or infrastructure engineers on one side, you had"
+  },
+  {
+   "start": 2048.34,
+   "end": 2054.22,
+   "speaker": null,
+   "text": "business people or domain experts on the other side. And you had data scientists or data analysts"
+  },
+  {
+   "start": 2054.22,
+   "end": 2059.76,
+   "speaker": null,
+   "text": "or machine learning engineers in the middle that would often translate domain-specific problems"
+  },
+  {
+   "start": 2059.76,
+   "end": 2064.18,
+   "speaker": null,
+   "text": "into models that they would train, which would be deployed by software engineers and"
+  },
+  {
+   "start": 2064.18,
+   "end": 2069.42,
+   "speaker": null,
+   "text": "infrastructure people. On the other end of the spectrum, in this generative AI world,"
+  },
+  {
+   "start": 2069.5,
+   "end": 2075.06,
+   "speaker": null,
+   "text": "often there's not this fine-tuning or training that happens. And so often domain experts or"
+  },
+  {
+   "start": 2075.06,
+   "end": 2086.36,
+   "speaker": null,
+   "text": "Business people themselves are prompting these models to accomplish chains of reasoning, and there's not a data scientist or an analyst in the middle."
+  },
+  {
+   "start": 2086.98,
+   "end": 2099.88,
+   "speaker": null,
+   "text": "And so there's kind of this shrinking of the zone between domain experts and business people and the direct infrastructure that's running those models, which is an interesting development."
+  },
+  {
+   "start": 2099.88,
+   "end": 2126.86,
+   "speaker": null,
+   "text": "I think finally, the thing that I'd like to emphasize is often in an actual business scenario, the very most intelligent or best or eventually kind of, especially if you're creating a customized, you know, proprietary or very domain specific approach to a problem or a workflow, it may involve all of these different types of models or some combination of them."
+  },
+  {
+   "start": 2126.86,
+   "end": 2141.44,
+   "speaker": null,
+   "text": "And so you can imagine a system, for example, where a user would put in a natural language query and say, hey, could you forecast out our revenue for two years into the future?"
+  },
+  {
+   "start": 2141.44,
+   "end": 2161.12,
+   "speaker": null,
+   "text": "And that may be processed by a generative model to create a tool call that calls a function that uses a statistical or machine learning model to make that forecast, which returns the answer, which is then interpreted back into natural language by the generative model."
+  },
+  {
+   "start": 2161.12,
+   "end": 2165.26,
+   "speaker": null,
+   "text": "And so these types of workflows are, I think, some of the most interesting ones."
+  },
+  {
+   "start": 2165.86,
+   "end": 2172.1,
+   "speaker": null,
+   "text": "I guess I said that was the last thing I was going to emphasize, but I've already emphasized this a lot in different shows."
+  },
+  {
+   "start": 2172.3,
+   "end": 2185.82,
+   "speaker": null,
+   "text": "But just to remind people, all of these things that we're executing are software functions and not some sort of fairy dust or sentience that comes about after you leave your laptop in the corner of a room for a while."
+  },
+  {
+   "start": 2185.82,
+   "end": 2200.18,
+   "speaker": null,
+   "text": "And so a lot of the disillusionment that's happening in the AI space is because people think doing AI or this AI transformation somehow just kind of happens once you, quote, have AI."
+  },
+  {
+   "start": 2200.18,
+   "end": 2216.8,
+   "speaker": null,
+   "text": "But the reality is that these are all software functions, parameterized software functions at different scales, most definitely, but software functions that need infrastructure to operate and are often integrated into other software systems to be made useful."
+  },
+  {
+   "start": 2216.8,
+   "end": 2234.8,
+   "speaker": null,
+   "text": "And so engineering is still quite relevant. Of course, you could argue some of these can write software now if you prompt them in a specific way, but still you sort of need to architect that system that does all of that prompting and code generation and integration and execution."
+  },
+  {
+   "start": 2234.8,
+   "end": 2237.88,
+   "speaker": null,
+   "text": "So there's a lot of interesting things related to that."
+  },
+  {
+   "start": 2238.72,
+   "end": 2246.14,
+   "speaker": null,
+   "text": "Well, it's been fun for me to kind of share this little talk or workshop material with"
+  },
+  {
+   "start": 2246.14,
+   "end": 2249.24,
+   "speaker": null,
+   "text": "you that I've been talking with people about."
+  },
+  {
+   "start": 2249.62,
+   "end": 2255.2,
+   "speaker": null,
+   "text": "There's a lot of things here, of course, that I haven't covered as part of this episode,"
+  },
+  {
+   "start": 2255.2,
+   "end": 2257.52,
+   "speaker": null,
+   "text": "but hopefully it gives you an overall sense."
+  },
+  {
+   "start": 2257.88,
+   "end": 2264.36,
+   "speaker": null,
+   "text": "I would definitely recommend people maybe on the generative AI side, if you have yet"
+  },
+  {
+   "start": 2264.36,
+   "end": 2270.24,
+   "speaker": null,
+   "text": "to kind of play around on the other side the statistical machine learning side if you're"
+  },
+  {
+   "start": 2270.24,
+   "end": 2275.26,
+   "speaker": null,
+   "text": "technical maybe you want to just go to something like a scikit learn which is a python program"
+  },
+  {
+   "start": 2275.26,
+   "end": 2280.8,
+   "speaker": null,
+   "text": "that even without gpu resources or other things will help you learn about the different types of"
+  },
+  {
+   "start": 2280.8,
+   "end": 2287.7,
+   "speaker": null,
+   "text": "modeling that is available there there's a great examples and and you can learn about that if you're"
+  },
+  {
+   "start": 2287.7,
+   "end": 2293.66,
+   "speaker": null,
+   "text": "coming from the more data science machine learning side and and you're going to generative ai of"
+  },
+  {
+   "start": 2293.66,
+   "end": 2299.36,
+   "speaker": null,
+   "text": "course, I would encourage you to learn about that and think about maybe how you can utilize the best"
+  },
+  {
+   "start": 2299.36,
+   "end": 2306.68,
+   "speaker": null,
+   "text": "parts of that alongside and with your statistical machine learning workflows. If you're non-technical"
+  },
+  {
+   "start": 2306.68,
+   "end": 2312.0,
+   "speaker": null,
+   "text": "in either of these, of course, there's plenty of ways to get hands-on with generative models. But"
+  },
+  {
+   "start": 2312.0,
+   "end": 2319.08,
+   "speaker": null,
+   "text": "on these other cases, there's still AutoML systems or systems that would allow you to do things in"
+  },
+  {
+   "start": 2319.08,
+   "end": 2324.3,
+   "speaker": null,
+   "text": "certain domains by uploading data and training models. If you just search for kind of AutoML,"
+  },
+  {
+   "start": 2324.66,
+   "end": 2331.32,
+   "speaker": null,
+   "text": "I know H2O had a thing called driverless AI for a while. And there's various systems like that"
+  },
+  {
+   "start": 2331.32,
+   "end": 2337.96,
+   "speaker": null,
+   "text": "that you can try and look at interesting results. So thank you all for bearing with me on this one."
+  },
+  {
+   "start": 2337.96,
+   "end": 2344.0,
+   "speaker": null,
+   "text": "And I'm excited to have Chris back with me for next week's episode, which you'll hear"
+  },
+  {
+   "start": 2344.0,
+   "end": 2345.64,
+   "speaker": null,
+   "text": "hopefully very soon."
+  },
+  {
+   "start": 2346.04,
+   "end": 2347.68,
+   "speaker": null,
+   "text": "Hope you all have a great week"
+  },
+  {
+   "start": 2347.68,
+   "end": 2348.98,
+   "speaker": null,
+   "text": "and thanks for joining."
+  },
+  {
+   "start": 2356.72,
+   "end": 2360.34,
+   "speaker": null,
+   "text": "All right, that is Practical AI for this week."
+  },
+  {
+   "start": 2361.14,
+   "end": 2362.18,
+   "speaker": null,
+   "text": "Subscribe now."
+  },
+  {
+   "start": 2362.36,
+   "end": 2363.24,
+   "speaker": null,
+   "text": "If you haven't already,"
+  },
+  {
+   "start": 2363.6,
+   "end": 2367.34,
+   "speaker": null,
+   "text": "head to practicalai.fm for all the ways"
+  },
+  {
+   "start": 2367.34,
+   "end": 2369.56,
+   "speaker": null,
+   "text": "and join our free Slack team"
+  },
+  {
+   "start": 2369.56,
+   "end": 2371.56,
+   "speaker": null,
+   "text": "where you can hang out with Daniel, Chris"
+  },
+  {
+   "start": 2371.56,
+   "end": 2373.76,
+   "speaker": null,
+   "text": "and the entire ChangeLog community."
+  },
+  {
+   "start": 2374.32,
+   "end": 2378.96,
+   "speaker": null,
+   "text": "Sign up today at practicalai.fm slash community."
+  },
+  {
+   "start": 2379.54,
+   "end": 2380.96,
+   "speaker": null,
+   "text": "Thanks again to our partners"
+  },
+  {
+   "start": 2380.96,
+   "end": 2386.5,
+   "speaker": null,
+   "text": "at fly.io to our beat freaking residents breakmaster cylinder and to you for listening"
+  },
+  {
+   "start": 2386.5,
+   "end": 2392.08,
+   "speaker": null,
+   "text": "we appreciate you spending time with us that's all for now we'll talk to you again next time"
+  }
+ ]
+}

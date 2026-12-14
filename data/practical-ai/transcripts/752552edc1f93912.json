@@ -1,0 +1,4026 @@
+{
+ "filename": "752552edc1f93912",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Practical workflow orchestration"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Workflow orchestration has always been a pain for data scientists, but this is exacerbated in these AI hype days by agentic workflows executing arbitrary (not pre-defined) workflows with a variety of failure modes. Adam from Prefect joins us to talk through their open"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "source Python library for orchestration and visibility into python-based pipelines. Along the way, he introduces us to things like Marvin, their AI engineering framework, and ControlFlow, their agent workflow system. Sponsors: WorkOS – A platform that gives developers a set of building blocks for"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "quickly adding enterprise-ready features to their application. Add Single Sign-On (Okta, Azure, Google, Microsoft OAuth), sync users from any SCIM directory, HRIS integration, audit trails (SIEM), free magic link sign-in. WorkOS is designed for developers and offers a single, elegant interface that"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "abstracts dozens of enterprise integrations. Learn more and get started at WorkOS.com Shopify – Sign up for a $1/month trial period at shopify.com/practicalai Notion – Notion is a place where any team can write, plan, organize, and rediscover the joy of play. It’s a workspace designed not just for"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "making progress, but getting inspired. Notion is for everyone — whether you’re a Fortune 500 company or freelance designer, starting a new startup or a student juggling classes and clubs. Featuring: Adam Azzam – LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "GitHub, X Show Notes: Prefect Marvin ControlFlow Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 4.98,
+   "end": 7.28,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 7.8,
+   "end": 17.72,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 18.08,
+   "end": 20.66,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io."
+  },
+  {
+   "start": 21.16,
+   "end": 27.92,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30 plus regions on six continents."
+  },
+  {
+   "start": 28.32,
+   "end": 30.72,
+   "speaker": null,
+   "text": "So you can launch your app near your users."
+  },
+  {
+   "start": 31.26,
+   "end": 33.22,
+   "speaker": null,
+   "text": "Learn more at Fly.io."
+  },
+  {
+   "start": 33.22,
+   "end": 44.28,
+   "speaker": null,
+   "text": "What's up, friends? I'm here with a friend of mine, a good friend of mine, Michael Greenwich, CEO and founder of WorkOS."
+  },
+  {
+   "start": 45.14,
+   "end": 56.28,
+   "speaker": null,
+   "text": "WorkOS is the all-in-one enterprise SSO and a whole lot more solution for everyone from a brand new startup to a enterprise and all the AI apps in between."
+  },
+  {
+   "start": 56.44,
+   "end": 61.7,
+   "speaker": null,
+   "text": "So, Michael, when is too early or too late to begin to think about being enterprise ready?"
+  },
+  {
+   "start": 62.18,
+   "end": 65.42,
+   "speaker": null,
+   "text": "It's not just a single point in time where people make this transition."
+  },
+  {
+   "start": 65.42,
+   "end": 67.54,
+   "speaker": null,
+   "text": "It occurs at many steps of the business."
+  },
+  {
+   "start": 67.9,
+   "end": 70.24,
+   "speaker": null,
+   "text": "Enterprise single sign-on, like SAML, auth,"
+  },
+  {
+   "start": 70.4,
+   "end": 72.56,
+   "speaker": null,
+   "text": "you usually don't need that until you have users."
+  },
+  {
+   "start": 73.06,
+   "end": 74.76,
+   "speaker": null,
+   "text": "You're not going to need that when you're getting started."
+  },
+  {
+   "start": 75.16,
+   "end": 76.52,
+   "speaker": null,
+   "text": "And we call it an enterprise feature,"
+  },
+  {
+   "start": 76.8,
+   "end": 79.16,
+   "speaker": null,
+   "text": "but I think what you'll find is there's companies,"
+  },
+  {
+   "start": 79.4,
+   "end": 81.14,
+   "speaker": null,
+   "text": "when you sell to like a 50-person company,"
+  },
+  {
+   "start": 81.3,
+   "end": 82.02,
+   "speaker": null,
+   "text": "they might want this."
+  },
+  {
+   "start": 82.36,
+   "end": 83.86,
+   "speaker": null,
+   "text": "Especially if they care about security,"
+  },
+  {
+   "start": 84.22,
+   "end": 85.68,
+   "speaker": null,
+   "text": "they might want that capability in it."
+  },
+  {
+   "start": 85.8,
+   "end": 87.96,
+   "speaker": null,
+   "text": "So it's more of like SMB features even,"
+  },
+  {
+   "start": 88.16,
+   "end": 89.38,
+   "speaker": null,
+   "text": "if they're tech forward."
+  },
+  {
+   "start": 89.76,
+   "end": 91.66,
+   "speaker": null,
+   "text": "At WorkOS, we provide a ton of other stuff"
+  },
+  {
+   "start": 91.66,
+   "end": 92.72,
+   "speaker": null,
+   "text": "that we give away for free"
+  },
+  {
+   "start": 92.72,
+   "end": 94.76,
+   "speaker": null,
+   "text": "for people earlier in their life cycle."
+  },
+  {
+   "start": 94.76,
+   "end": 99.0,
+   "speaker": null,
+   "text": "We just don't charge you for it. So that AuthKit stuff I mentioned, that identity service,"
+  },
+  {
+   "start": 99.38,
+   "end": 105.0,
+   "speaker": null,
+   "text": "we give that away for free up to a million users, one million users. And this competes"
+  },
+  {
+   "start": 105.0,
+   "end": 110.32,
+   "speaker": null,
+   "text": "with Auth0 and other platforms that have much, much lower free plans. I'm talking like 10,000,"
+  },
+  {
+   "start": 110.5,
+   "end": 115.44,
+   "speaker": null,
+   "text": "50,000, like we give you a million free because we really want to give developers the best tools"
+  },
+  {
+   "start": 115.44,
+   "end": 119.14,
+   "speaker": null,
+   "text": "and capabilities to build their products faster, you know, and to go to market much, much faster."
+  },
+  {
+   "start": 119.26,
+   "end": 124.32,
+   "speaker": null,
+   "text": "And where we charge people money for the service is on these enterprise things. If you end up"
+  },
+  {
+   "start": 124.32,
+   "end": 128.26,
+   "speaker": null,
+   "text": "being successful and grow and scale up market. That's where we monetize. And that's also when"
+  },
+  {
+   "start": 128.26,
+   "end": 132.64,
+   "speaker": null,
+   "text": "you're making money as a business. So we really like to align, you know, our incentives across"
+  },
+  {
+   "start": 132.64,
+   "end": 137.7,
+   "speaker": null,
+   "text": "that. So we have people using AuthKit that are brand new apps, just getting started companies"
+  },
+  {
+   "start": 137.7,
+   "end": 142.24,
+   "speaker": null,
+   "text": "in Y Combinator, side projects, hackathon things, you know, things that are not necessarily"
+  },
+  {
+   "start": 142.24,
+   "end": 147.42,
+   "speaker": null,
+   "text": "commercial focus, but could be someday they're kind of future-proofing their tech stack by using"
+  },
+  {
+   "start": 147.42,
+   "end": 153.0,
+   "speaker": null,
+   "text": "WorkOS. On the other side, we have companies much, much later that are really big who typically don't"
+  },
+  {
+   "start": 153.0,
+   "end": 158.18,
+   "speaker": null,
+   "text": "like us talking about them. They're logos, you know, because they're big, big customers. But they"
+  },
+  {
+   "start": 158.18,
+   "end": 162.62,
+   "speaker": null,
+   "text": "say, hey, we tried to build this stuff or we have some existing technology, but we're sort of unhappy"
+  },
+  {
+   "start": 162.62,
+   "end": 167.36,
+   "speaker": null,
+   "text": "with it. The developer that built it maybe has left. I was talking last week with a company that"
+  },
+  {
+   "start": 167.36,
+   "end": 171.76,
+   "speaker": null,
+   "text": "does over a billion in revenue each year. And their skim connection, the user provisioning,"
+  },
+  {
+   "start": 171.96,
+   "end": 175.92,
+   "speaker": null,
+   "text": "was written last summer by an intern who's no longer obviously at the company and the thing"
+  },
+  {
+   "start": 175.92,
+   "end": 179.88,
+   "speaker": null,
+   "text": "doesn't really work. And so they're looking for a solution for that. So there's a really wide"
+  },
+  {
+   "start": 179.88,
+   "end": 184.2,
+   "speaker": null,
+   "text": "spectrum. We'll serve companies that are in a, you know, their office is in a coffee shop or"
+  },
+  {
+   "start": 184.2,
+   "end": 187.52,
+   "speaker": null,
+   "text": "their living room all the way through. They have a, you know, their own building in downtown San"
+  },
+  {
+   "start": 187.52,
+   "end": 192.42,
+   "speaker": null,
+   "text": "Francisco or New York or something. And it's the same platform, same technology, same tools on both"
+  },
+  {
+   "start": 192.42,
+   "end": 196.52,
+   "speaker": null,
+   "text": "sides. The volume is obviously different. And sometimes the way we support them from a kind of"
+  },
+  {
+   "start": 196.52,
+   "end": 199.86,
+   "speaker": null,
+   "text": "customer support perspective is a little bit different. Their needs are different, but same"
+  },
+  {
+   "start": 199.86,
+   "end": 204.66,
+   "speaker": null,
+   "text": "technology, same platform, just like AWS, right? You can use AWS and pay them $10 a month. You can"
+  },
+  {
+   "start": 204.66,
+   "end": 210.42,
+   "speaker": null,
+   "text": "also pay them $10 million a month. Same product. Or more, for sure. Or more. Well, no matter where"
+  },
+  {
+   "start": 210.42,
+   "end": 216.4,
+   "speaker": null,
+   "text": "you're at on your enterprise ready journey, WorkOS has a solution for you. They're trusted by"
+  },
+  {
+   "start": 216.4,
+   "end": 223.6,
+   "speaker": null,
+   "text": "Perplexity, Copy.ai, Loom, Vercel, Indeed, and so many more. You can learn more and check them out"
+  },
+  {
+   "start": 223.6,
+   "end": 251.0,
+   "speaker": null,
+   "text": "at WorkOS.com. That's W-O-R-K-O-S.com. Again, WorkOS.com. Welcome to another episode of the"
+  },
+  {
+   "start": 251.0,
+   "end": 258.12,
+   "speaker": null,
+   "text": "Practical AI Podcast. This is Daniel Whitenack. I'm CEO at Prediction Guard, where we're building"
+  },
+  {
+   "start": 258.12,
+   "end": 265.22,
+   "speaker": null,
+   "text": "private secure gen AI. And I am joined, as always, by my co-host, Chris Benson, who is a"
+  },
+  {
+   "start": 265.22,
+   "end": 270.08,
+   "speaker": null,
+   "text": "principal AI research engineer at Lockheed Martin. How are you doing today, Chris?"
+  },
+  {
+   "start": 270.28,
+   "end": 275.2,
+   "speaker": null,
+   "text": "Doing fine, Daniel. Maybe a little bit too much coffee on my side. I'm just ready to go. I want"
+  },
+  {
+   "start": 275.2,
+   "end": 279.04,
+   "speaker": null,
+   "text": "to get into the show, man. You're fired up. I'm fired up. I'm on it."
+  },
+  {
+   "start": 279.04,
+   "end": 287.54,
+   "speaker": null,
+   "text": "Yeah, well, might you potentially need to, you know, take all of those things that you're fired up about and orchestrate them?"
+  },
+  {
+   "start": 287.7,
+   "end": 288.56,
+   "speaker": null,
+   "text": "Oh, yes."
+  },
+  {
+   "start": 288.74,
+   "end": 290.6,
+   "speaker": null,
+   "text": "Maybe into some type of workflow?"
+  },
+  {
+   "start": 290.94,
+   "end": 292.6,
+   "speaker": null,
+   "text": "Most definitely. Most definitely."
+  },
+  {
+   "start": 293.24,
+   "end": 296.46,
+   "speaker": null,
+   "text": "Well, we have a great guest for you today."
+  },
+  {
+   "start": 296.54,
+   "end": 303.26,
+   "speaker": null,
+   "text": "Then we have with us Adam Azam, who is a principal product manager at Prefect."
+  },
+  {
+   "start": 303.62,
+   "end": 304.34,
+   "speaker": null,
+   "text": "Welcome, Adam."
+  },
+  {
+   "start": 304.48,
+   "end": 305.88,
+   "speaker": null,
+   "text": "Hey, Chris. Hey, Daniel. Thanks for having me."
+  },
+  {
+   "start": 305.88,
+   "end": 323.52,
+   "speaker": null,
+   "text": "Yeah, I mentioned in the pre-show that this is the second episode we're recording in a row based on some shout outs from our friend Bing Sun Chua, who was building some awesome broccoli AI things, practical AI that's healthy for your organization."
+  },
+  {
+   "start": 323.52,
+   "end": 328.42,
+   "speaker": null,
+   "text": "And he mentioned Arjila, which we just recorded with, but also Prefect."
+  },
+  {
+   "start": 329.08,
+   "end": 341.86,
+   "speaker": null,
+   "text": "And yeah, we're just really excited to hear about such a practical thing that definitely overlaps with hopefully a podcast that's trying to make some of this stuff practical."
+  },
+  {
+   "start": 341.86,
+   "end": 357.74,
+   "speaker": null,
+   "text": "So, yeah, I'm wondering if you could tell us a little bit, maybe personally, it sounded like you kind of had a background in wrestling through some of these workflow orchestration things, you know, even before joining Prefix."
+  },
+  {
+   "start": 357.88,
+   "end": 365.98,
+   "speaker": null,
+   "text": "So how did you kind of come into thinking about these types of problems and what's needed there practically from the developer standpoint?"
+  },
+  {
+   "start": 365.98,
+   "end": 381.12,
+   "speaker": null,
+   "text": "I stumbled into workflow orchestration by accident. It was a total necessity for a previous startup that I was working on. I was working on basically a career co-pilot or like a job search co-pilot in early 2023."
+  },
+  {
+   "start": 381.12,
+   "end": 387.76,
+   "speaker": null,
+   "text": "and you know there we were using uh like medium to large language models to to basically help job"
+  },
+  {
+   "start": 387.76,
+   "end": 393.2,
+   "speaker": null,
+   "text": "seekers conduct job searches in the background and then we would let them have like conversations"
+  },
+  {
+   "start": 393.2,
+   "end": 398.86,
+   "speaker": null,
+   "text": "with jobs uh and we would also be able to explain and deduce why they were good fits for particular"
+  },
+  {
+   "start": 398.86,
+   "end": 404.94,
+   "speaker": null,
+   "text": "roles that that we matched them with and what that meant from an engineering point of view is i had"
+  },
+  {
+   "start": 404.94,
+   "end": 410.58,
+   "speaker": null,
+   "text": "to take your like routine call out to a large language model. And then now I had to do this"
+  },
+  {
+   "start": 410.58,
+   "end": 417.7,
+   "speaker": null,
+   "text": "millions of times a week. And when you do this at the scale of millions of times for different"
+  },
+  {
+   "start": 417.7,
+   "end": 423.64,
+   "speaker": null,
+   "text": "types of pipelines, whether or not it's extracting like schemas from particular applicant tracking"
+  },
+  {
+   "start": 423.64,
+   "end": 429.16,
+   "speaker": null,
+   "text": "systems or job postings, whether it's conducting a conversation with a job seeker, you just start"
+  },
+  {
+   "start": 429.16,
+   "end": 434.98,
+   "speaker": null,
+   "text": "seeing exactly how these things fail and break down at scale. And so when I went to my brain"
+  },
+  {
+   "start": 434.98,
+   "end": 440.08,
+   "speaker": null,
+   "text": "trust and was like, look, I'm having a hard time dealing with resiliency issues at scale."
+  },
+  {
+   "start": 440.6,
+   "end": 445.0,
+   "speaker": null,
+   "text": "What should I use for something like this? You know, I heard the usual player of like"
+  },
+  {
+   "start": 445.0,
+   "end": 449.64,
+   "speaker": null,
+   "text": "airflow. So I got that spun up and it felt like I had to learn a completely new language. And"
+  },
+  {
+   "start": 449.64,
+   "end": 455.2,
+   "speaker": null,
+   "text": "when I got stuck debugging a particularly nasty airflow job, I turned to a good friend of mine"
+  },
+  {
+   "start": 455.2,
+   "end": 457.9,
+   "speaker": null,
+   "text": "who was running the conversational AI team at Square."
+  },
+  {
+   "start": 458.18,
+   "end": 460.54,
+   "speaker": null,
+   "text": "And he was like, oh, cool, I'll help you debug this."
+  },
+  {
+   "start": 460.6,
+   "end": 461.8,
+   "speaker": null,
+   "text": "And then he pip installed Prefect."
+  },
+  {
+   "start": 462.34,
+   "end": 464.94,
+   "speaker": null,
+   "text": "And so we spent that entire afternoon"
+  },
+  {
+   "start": 464.94,
+   "end": 467.0,
+   "speaker": null,
+   "text": "just rewriting all my pipelines in Prefect."
+  },
+  {
+   "start": 467.82,
+   "end": 470.38,
+   "speaker": null,
+   "text": "And that's really what kind of, you know,"
+  },
+  {
+   "start": 470.38,
+   "end": 472.2,
+   "speaker": null,
+   "text": "you speak about like sort of broccoli AI."
+  },
+  {
+   "start": 472.2,
+   "end": 475.64,
+   "speaker": null,
+   "text": "That is what turned like a very well-meaning,"
+  },
+  {
+   "start": 476.02,
+   "end": 480.08,
+   "speaker": null,
+   "text": "well, say like designed consumer AI app"
+  },
+  {
+   "start": 480.08,
+   "end": 482.26,
+   "speaker": null,
+   "text": "into something that from an engineering perspective"
+  },
+  {
+   "start": 482.26,
+   "end": 483.52,
+   "speaker": null,
+   "text": "was durable and resilient."
+  },
+  {
+   "start": 483.52,
+   "end": 487.84,
+   "speaker": null,
+   "text": "I don't want to presume that everybody knows what workflow orchestration is."
+  },
+  {
+   "start": 488.22,
+   "end": 491.76,
+   "speaker": null,
+   "text": "It was a thing that I didn't really know what it was until I needed it."
+  },
+  {
+   "start": 492.08,
+   "end": 494.02,
+   "speaker": null,
+   "text": "I think we need a definition from you, actually."
+  },
+  {
+   "start": 494.36,
+   "end": 500.54,
+   "speaker": null,
+   "text": "I like to think about workflow orchestration as if you tell us what to run, where to run"
+  },
+  {
+   "start": 500.54,
+   "end": 507.68,
+   "speaker": null,
+   "text": "it, when to run it, and what to do when it fails, Prefix makes it extremely easy to"
+  },
+  {
+   "start": 507.68,
+   "end": 511.8,
+   "speaker": null,
+   "text": "author those rules on your typical script that you've got running locally."
+  },
+  {
+   "start": 511.8,
+   "end": 522.2,
+   "speaker": null,
+   "text": "So if you've got your hello world script, you've got your call out to open AI script, you've got your go scrape this web page and then go extract a bunch of data from it."
+  },
+  {
+   "start": 522.64,
+   "end": 525.76,
+   "speaker": null,
+   "text": "We give you the tools to say, great, this works locally."
+  },
+  {
+   "start": 526.04,
+   "end": 533.24,
+   "speaker": null,
+   "text": "But now if I want to run it on a massive Cates instance where I want to run on AWS or I want to run it on Azure, you can do that in a line of code."
+  },
+  {
+   "start": 533.42,
+   "end": 539.62,
+   "speaker": null,
+   "text": "If you want to run it every single, every third Thursday when there's a full moon, we make it incredibly easy to express."
+  },
+  {
+   "start": 539.62,
+   "end": 562.1,
+   "speaker": null,
+   "text": "When you want to say, if you start getting a bunch of 503 errors because the resource is down, or maybe you start getting 429 errors because LinkedIn is onto your scraping org, you're sort of scraping, let's say, pipelining off of it, you can control the custom behavior of saying, well, pause this workflow or maybe start using a different IP address."
+  },
+  {
+   "start": 562.1,
+   "end": 568.24,
+   "speaker": null,
+   "text": "So we allow you to bake in different handlings of failure and sort of native resiliency into that."
+  },
+  {
+   "start": 568.48,
+   "end": 571.9,
+   "speaker": null,
+   "text": "So retries, item potency, caching, transactions."
+  },
+  {
+   "start": 572.74,
+   "end": 577.2,
+   "speaker": null,
+   "text": "So before we dive into kind of the golden path, can you..."
+  },
+  {
+   "start": 577.2,
+   "end": 578.74,
+   "speaker": null,
+   "text": "I can see you're intrigued, Chris."
+  },
+  {
+   "start": 578.96,
+   "end": 579.96,
+   "speaker": null,
+   "text": "I am intrigued."
+  },
+  {
+   "start": 580.7,
+   "end": 585.64,
+   "speaker": null,
+   "text": "Our audience may only be listening to us, but we're all looking at each other in video and stuff."
+  },
+  {
+   "start": 585.68,
+   "end": 587.02,
+   "speaker": null,
+   "text": "And I guess I definitely have an intrigue."
+  },
+  {
+   "start": 587.06,
+   "end": 587.7,
+   "speaker": null,
+   "text": "I am intrigued."
+  },
+  {
+   "start": 587.7,
+   "end": 594.36,
+   "speaker": null,
+   "text": "so go back for just a moment and the the painful parts of workflow orchestration talk a little bit"
+  },
+  {
+   "start": 594.36,
+   "end": 600.04,
+   "speaker": null,
+   "text": "about like because i i get that the airflow sorry about the airflow folks out there airflow wasn't"
+  },
+  {
+   "start": 600.04,
+   "end": 605.44,
+   "speaker": null,
+   "text": "the right thing for you you went to prefect and it solved that but before we make that like what was"
+  },
+  {
+   "start": 605.44,
+   "end": 609.74,
+   "speaker": null,
+   "text": "the pain and i'm not trying to pick on airflow but just in general with workflow orchestration"
+  },
+  {
+   "start": 609.74,
+   "end": 614.9,
+   "speaker": null,
+   "text": "what what is it that hurts so bad for people to understand the kind of the pain you came through"
+  },
+  {
+   "start": 614.9,
+   "end": 632.0,
+   "speaker": null,
+   "text": "Yeah, so when you're at a startup, you have to do every single job. And so let me talk about pain number one. Pain number one is, I'm like a trained data scientist, I had to overnight become like a machine learning engineer and a DevOps engineer just to get stuff out into the world."
+  },
+  {
+   "start": 632.0,
+   "end": 640.5,
+   "speaker": null,
+   "text": "and the how to sanely go from something that I have working locally to something that can operate"
+  },
+  {
+   "start": 640.5,
+   "end": 647.84,
+   "speaker": null,
+   "text": "at real scale in the cloud was, you know, there are specialists who can make that work really well."
+  },
+  {
+   "start": 647.84,
+   "end": 652.82,
+   "speaker": null,
+   "text": "At the time, there weren't a lot of tools to make that intuitive and I had other things to worry"
+  },
+  {
+   "start": 652.82,
+   "end": 659.1,
+   "speaker": null,
+   "text": "about. So a workflow orchestrator with a good like ergonomic interface to infrastructure"
+  },
+  {
+   "start": 659.1,
+   "end": 665.06,
+   "speaker": null,
+   "text": "was absolutely key for me being able to do essentially the design work of the product"
+  },
+  {
+   "start": 665.06,
+   "end": 670.24,
+   "speaker": null,
+   "text": "to actually getting it live and accruing value to users. That's step one, which was like,"
+  },
+  {
+   "start": 670.24,
+   "end": 675.76,
+   "speaker": null,
+   "text": "I was a big infrastructure dummy, and this allowed me to approximate a very smart infrastructure"
+  },
+  {
+   "start": 675.76,
+   "end": 681.72,
+   "speaker": null,
+   "text": "person with a few lines of code. I would say that from the actual workflow side, infrastructure aside,"
+  },
+  {
+   "start": 682.42,
+   "end": 688.08,
+   "speaker": null,
+   "text": "is that when you're orchestrating, say, LLMs in particular, they can fail for a whole host of"
+  },
+  {
+   "start": 688.08,
+   "end": 693.64,
+   "speaker": null,
+   "text": "reasons. At the time, when you didn't really have like, good structured outputs, I'll say what that"
+  },
+  {
+   "start": 693.64,
+   "end": 701.2,
+   "speaker": null,
+   "text": "means, which was, you know, at the time, if I had 10s of 1000s of job posts that I was trying to"
+  },
+  {
+   "start": 701.2,
+   "end": 706.36,
+   "speaker": null,
+   "text": "extract information from, even though they were just one single blob of unstructured text,"
+  },
+  {
+   "start": 707.02,
+   "end": 712.22,
+   "speaker": null,
+   "text": "you know, you would say, here's the JSON blob that I expect out of this, I expect, you know,"
+  },
+  {
+   "start": 712.22,
+   "end": 718.58,
+   "speaker": null,
+   "text": "keys that tell me what the title is, what the location is, the salary. And so I would take a"
+  },
+  {
+   "start": 718.58,
+   "end": 723.82,
+   "speaker": null,
+   "text": "document and try and ask OpenAI and say, look, here's the schema that I expect out of this. Can"
+  },
+  {
+   "start": 723.82,
+   "end": 729.36,
+   "speaker": null,
+   "text": "you extract this information? And it would fail for a whole host of reasons. One, the API for OpenAI"
+  },
+  {
+   "start": 729.36,
+   "end": 734.58,
+   "speaker": null,
+   "text": "was brittle at the time. So it would fail because the resource was unavailable. And then sometimes"
+  },
+  {
+   "start": 734.58,
+   "end": 739.22,
+   "speaker": null,
+   "text": "it would fail because the information wasn't available in the actual document I was trying"
+  },
+  {
+   "start": 739.22,
+   "end": 743.82,
+   "speaker": null,
+   "text": "to extract from it. Then you would have all sorts of parsing issues where what it was returning to"
+  },
+  {
+   "start": 743.82,
+   "end": 749.86,
+   "speaker": null,
+   "text": "you wasn't valid JSON. So there was this whole host of cascading errors of either the actual"
+  },
+  {
+   "start": 749.86,
+   "end": 756.44,
+   "speaker": null,
+   "text": "resource was down, there was problems with the infrastructure I was working with, the data"
+  },
+  {
+   "start": 756.44,
+   "end": 764.92,
+   "speaker": null,
+   "text": "quality was bad, the generation from the LLM was bad, or there were like syncing issues at the end"
+  },
+  {
+   "start": 764.92,
+   "end": 769.58,
+   "speaker": null,
+   "text": "when I wanted to go put that into a data warehouse at the end of it. And so we saw so many different"
+  },
+  {
+   "start": 769.58,
+   "end": 776.0,
+   "speaker": null,
+   "text": "cascading layers of failure, that it wasn't going to come up every single time, you wanted to react"
+  },
+  {
+   "start": 776.0,
+   "end": 783.72,
+   "speaker": null,
+   "text": "to them differently. And you wanted to be able to express those contingencies in code. And when I"
+  },
+  {
+   "start": 783.72,
+   "end": 789.82,
+   "speaker": null,
+   "text": "wasn't working with a workflow orchestrator, if the machine that I was on failed over, and I was"
+  },
+  {
+   "start": 789.82,
+   "end": 796.9,
+   "speaker": null,
+   "text": "10% or like, say 90% of my way through a very expensive job, I would lose the entire state"
+  },
+  {
+   "start": 796.9,
+   "end": 801.56,
+   "speaker": null,
+   "text": "of my workflow. And I would have to start over from scratch. And when things are, you know,"
+  },
+  {
+   "start": 801.76,
+   "end": 806.62,
+   "speaker": null,
+   "text": "linearly ordered, nice and serialized, maybe that's not that big of a deal. You know, you're"
+  },
+  {
+   "start": 806.62,
+   "end": 811.52,
+   "speaker": null,
+   "text": "saving records as you process them. So you know how to restart over, you've got a cursor that you"
+  },
+  {
+   "start": 811.52,
+   "end": 817.08,
+   "speaker": null,
+   "text": "built yourself with your database. But for things that require like, first, I'm going to do these"
+  },
+  {
+   "start": 817.08,
+   "end": 821.8,
+   "speaker": null,
+   "text": "four things, and then they're going to map into these two jobs. Then I need to go do a thousand"
+  },
+  {
+   "start": 821.8,
+   "end": 826.96,
+   "speaker": null,
+   "text": "things that come from that, reduce them to two things. Keeping track of the state of where you"
+  },
+  {
+   "start": 826.96,
+   "end": 833.34,
+   "speaker": null,
+   "text": "are in that pretty, say, complex graph of dependencies, if you fail on a single node,"
+  },
+  {
+   "start": 833.5,
+   "end": 838.14,
+   "speaker": null,
+   "text": "where do you restart from? And depending on how big those jobs are, it can get really expensive"
+  },
+  {
+   "start": 838.14,
+   "end": 842.26,
+   "speaker": null,
+   "text": "if you don't treat failure as a first-class citizen. And so I would say that was the big"
+  },
+  {
+   "start": 842.26,
+   "end": 848.6,
+   "speaker": null,
+   "text": "thing, which was when I was building this, I was spending about 5% of my time writing code for the"
+  },
+  {
+   "start": 848.6,
+   "end": 854.46,
+   "speaker": null,
+   "text": "upside. Like if everything works, this is how the code should run. I had to spend 90% of my time"
+  },
+  {
+   "start": 854.46,
+   "end": 859.86,
+   "speaker": null,
+   "text": "handling failure. And since workflow orchestrators allow you to handle that failure gracefully. And"
+  },
+  {
+   "start": 859.86,
+   "end": 863.7,
+   "speaker": null,
+   "text": "as a first-class citizen, it made my life a lot easier. Does that answer your question, Chris?"
+  },
+  {
+   "start": 863.7,
+   "end": 870.34,
+   "speaker": null,
+   "text": "It does. No, it's a great answer. Yeah. Maybe just a follow-up on that. So you mentioned some"
+  },
+  {
+   "start": 870.34,
+   "end": 875.44,
+   "speaker": null,
+   "text": "of the things specifically with open AI, kind of failure modes, different things that were"
+  },
+  {
+   "start": 875.44,
+   "end": 882.92,
+   "speaker": null,
+   "text": "happening early on. I'm wondering if you could talk specifically, so workflow orchestration is"
+  },
+  {
+   "start": 882.92,
+   "end": 892.0,
+   "speaker": null,
+   "text": "a larger idea than maybe just machine learning pipelines or AI related workflows. But what is"
+  },
+  {
+   "start": 892.0,
+   "end": 898.52,
+   "speaker": null,
+   "text": "it specifically about maybe these sorts of workflows that a lot of us are trying to build"
+  },
+  {
+   "start": 898.52,
+   "end": 905.32,
+   "speaker": null,
+   "text": "now that maybe further stress some of these issues and, or maybe, you know, even providing"
+  },
+  {
+   "start": 905.32,
+   "end": 910.06,
+   "speaker": null,
+   "text": "some examples within that, within that would be helpful. Like what makes, what makes machine"
+  },
+  {
+   "start": 910.06,
+   "end": 916.38,
+   "speaker": null,
+   "text": "learning workflow orchestration or AI workflow orchestration different and the same than just"
+  },
+  {
+   "start": 916.38,
+   "end": 923.04,
+   "speaker": null,
+   "text": "sort of like general workflow orchestration? If I return back to, you know, I, I, I gave like"
+  },
+  {
+   "start": 923.04,
+   "end": 929.2,
+   "speaker": null,
+   "text": "five or six theses of things where I was encountering failure a lot. And I think that"
+  },
+  {
+   "start": 929.2,
+   "end": 935.56,
+   "speaker": null,
+   "text": "some of those things are sources of failure that many folks are familiar with. I'm calling out to"
+  },
+  {
+   "start": 935.56,
+   "end": 941.38,
+   "speaker": null,
+   "text": "an external service and the service is flaky and it's bad. That's existed forever. As long as"
+  },
+  {
+   "start": 941.38,
+   "end": 946.46,
+   "speaker": null,
+   "text": "people are building data pipelines, upstream sources being flaky, that makes sense. Hitting"
+  },
+  {
+   "start": 946.46,
+   "end": 953.02,
+   "speaker": null,
+   "text": "deterministic errors of like, I'm ingesting data, but somebody added a new field or they removed a"
+  },
+  {
+   "start": 953.02,
+   "end": 958.5,
+   "speaker": null,
+   "text": "field and I'm dependent on that. And now my pipeline's broken. Or I'm scraping something"
+  },
+  {
+   "start": 958.5,
+   "end": 964.62,
+   "speaker": null,
+   "text": "and target.com, instead of labeling the name of their product with a div whose name or ID is this,"
+  },
+  {
+   "start": 964.72,
+   "end": 969.6,
+   "speaker": null,
+   "text": "they've changed it to that. And now all of my data is corrupted because I couldn't detect that"
+  },
+  {
+   "start": 969.6,
+   "end": 975.92,
+   "speaker": null,
+   "text": "in real time. And then the last piece is the loading part where you've gotten, you've cleaned"
+  },
+  {
+   "start": 975.92,
+   "end": 980.0,
+   "speaker": null,
+   "text": "all your data. Now you want to go put it in a persistent place where you can go query or do"
+  },
+  {
+   "start": 980.0,
+   "end": 984.66,
+   "speaker": null,
+   "text": "analytics on. So that's like classical stuff, right? The extraction, calling out to an external"
+  },
+  {
+   "start": 984.66,
+   "end": 989.36,
+   "speaker": null,
+   "text": "service, the transformation that you're doing deterministically in the loading. So the ETL,"
+  },
+  {
+   "start": 989.6,
+   "end": 994.98,
+   "speaker": null,
+   "text": "like the sort of ETL business of all of that. That's like a persistent problem that exists far"
+  },
+  {
+   "start": 994.98,
+   "end": 1001.16,
+   "speaker": null,
+   "text": "before Gen AI or ML workflows. And that's sort of what's been category defined for workflow"
+  },
+  {
+   "start": 1001.16,
+   "end": 1006.0,
+   "speaker": null,
+   "text": "orchestration. That's like the single case that people usually break at an orchestrator for is"
+  },
+  {
+   "start": 1006.0,
+   "end": 1011.5,
+   "speaker": null,
+   "text": "when they're doing ETL type jobs. I would say that what's unique these days is that since"
+  },
+  {
+   "start": 1011.5,
+   "end": 1020.48,
+   "speaker": null,
+   "text": "workflows are now in LLM land are more dynamic. So you really can't plot out every single thing"
+  },
+  {
+   "start": 1020.48,
+   "end": 1024.82,
+   "speaker": null,
+   "text": "that's going to happen from the start. They are now basically we're dealing in English now,"
+  },
+  {
+   "start": 1024.82,
+   "end": 1031.92,
+   "speaker": null,
+   "text": "or you may not know the full space of their responses before, like at the beginning of a"
+  },
+  {
+   "start": 1031.92,
+   "end": 1039.32,
+   "speaker": null,
+   "text": "workflow. So I think that LLMs introduce a dynamism component that's hard to reason about"
+  },
+  {
+   "start": 1039.32,
+   "end": 1044.96,
+   "speaker": null,
+   "text": "and is kind of escaped classical workflow orchestration. I think the second piece is that"
+  },
+  {
+   "start": 1044.96,
+   "end": 1053.06,
+   "speaker": null,
+   "text": "the nature of errors here just feel totally new. So the fact that you can ask an LLM for a particular"
+  },
+  {
+   "start": 1053.06,
+   "end": 1057.52,
+   "speaker": null,
+   "text": "shape of a response, and then you can get parsing errors out on the end of it, that's a new source"
+  },
+  {
+   "start": 1057.52,
+   "end": 1062.82,
+   "speaker": null,
+   "text": "of failure that's now buttoned up with, say, with some commercial LLM providers that give you very"
+  },
+  {
+   "start": 1062.82,
+   "end": 1068.82,
+   "speaker": null,
+   "text": "structured, guaranteed outputs, so you don't see as much parsing errors. But now, you know, I like"
+  },
+  {
+   "start": 1068.82,
+   "end": 1073.74,
+   "speaker": null,
+   "text": "to joke that, like, you can lead an LLM to JSON, but you cannot make it think, where, like, you can"
+  },
+  {
+   "start": 1073.74,
+   "end": 1079.92,
+   "speaker": null,
+   "text": "say, like, look, I've got this job description, and the title is, I'm going to give you a schema"
+  },
+  {
+   "start": 1079.92,
+   "end": 1085.3,
+   "speaker": null,
+   "text": "that says the job title, the location, or whatever. And sometimes you'll say the title, it's required,"
+  },
+  {
+   "start": 1085.3,
+   "end": 1089.78,
+   "speaker": null,
+   "text": "it has to be a string. And the response you get out is, I'm sorry, but I could not find a title."
+  },
+  {
+   "start": 1090.52,
+   "end": 1095.82,
+   "speaker": null,
+   "text": "And when you're doing this at tens of thousands of jobs, now you also have to reason about,"
+  },
+  {
+   "start": 1096.48,
+   "end": 1101.6,
+   "speaker": null,
+   "text": "okay, I got now the parsing error, but the error was pushed down deeper in the stack. Now there's"
+  },
+  {
+   "start": 1101.6,
+   "end": 1105.84,
+   "speaker": null,
+   "text": "data quality errors that I have to reason about that I didn't really have to account for"
+  },
+  {
+   "start": 1105.84,
+   "end": 1110.94,
+   "speaker": null,
+   "text": "in last generation's ETL. Things were much more deterministic. We had stronger contracts about"
+  },
+  {
+   "start": 1110.94,
+   "end": 1117.36,
+   "speaker": null,
+   "text": "about what you were going to get. And then I would say the last piece is what, what makes this harder"
+  },
+  {
+   "start": 1117.36,
+   "end": 1123.68,
+   "speaker": null,
+   "text": "is that so far, and I hate to keep like throwing out random definitions. I hate being a merchant"
+  },
+  {
+   "start": 1123.68,
+   "end": 1128.26,
+   "speaker": null,
+   "text": "of complexity and like, and talking about like why things are super hard, but, but trying to at"
+  },
+  {
+   "start": 1128.26,
+   "end": 1132.34,
+   "speaker": null,
+   "text": "least motivate why this is a new source of difficulty, right? Like we've got tools to"
+  },
+  {
+   "start": 1132.34,
+   "end": 1136.64,
+   "speaker": null,
+   "text": "handle this, but why, why do we have these tools in the first place? And the last piece is around"
+  },
+  {
+   "start": 1136.64,
+   "end": 1142.7,
+   "speaker": null,
+   "text": "like agentic workflows. Now, this is a buzz term. So what do I mean when I say agentic workflows?"
+  },
+  {
+   "start": 1143.38,
+   "end": 1148.24,
+   "speaker": null,
+   "text": "Everything that I've talked about so far of like, I get a document and I want to extract stuff from"
+  },
+  {
+   "start": 1148.24,
+   "end": 1153.98,
+   "speaker": null,
+   "text": "it, or maybe I want to classify it, or I want to summarize it. These are all sort of modern takes"
+  },
+  {
+   "start": 1153.98,
+   "end": 1158.4,
+   "speaker": null,
+   "text": "on classical ML problems, right? It just, you don't have to bring as much training data."
+  },
+  {
+   "start": 1158.96,
+   "end": 1163.92,
+   "speaker": null,
+   "text": "You don't have to train a model first. You're basically throwing the weight of the compressed"
+  },
+  {
+   "start": 1163.92,
+   "end": 1169.08,
+   "speaker": null,
+   "text": "internet at every problem that you come across. But with agentic workflows, what I mean by that"
+  },
+  {
+   "start": 1169.08,
+   "end": 1176.04,
+   "speaker": null,
+   "text": "are those are things that operate in a loop, are able to call out to external tools should it choose"
+  },
+  {
+   "start": 1176.04,
+   "end": 1185.46,
+   "speaker": null,
+   "text": "to, and can create, refine, and reflect on its own plan, which means when you're orchestrating"
+  },
+  {
+   "start": 1185.46,
+   "end": 1192.08,
+   "speaker": null,
+   "text": "agentic workflows, you have to do this interplay between who's doing the orchestration. There are"
+  },
+  {
+   "start": 1192.08,
+   "end": 1197.04,
+   "speaker": null,
+   "text": "sometimes where I'm coming correct with a plan and I'm saying first extract this topic, then"
+  },
+  {
+   "start": 1197.04,
+   "end": 1203.4,
+   "speaker": null,
+   "text": "classify it, then write an email and send it off. But now I have to be able to add resiliency to a"
+  },
+  {
+   "start": 1203.4,
+   "end": 1208.82,
+   "speaker": null,
+   "text": "workflow that I'm unaware of at the beginning of it. So if it decides call out to this tool,"
+  },
+  {
+   "start": 1208.82,
+   "end": 1214.62,
+   "speaker": null,
+   "text": "call out to this API, I now need to be able to reason about resiliency for a workflow that I"
+  },
+  {
+   "start": 1214.62,
+   "end": 1219.7,
+   "speaker": null,
+   "text": "don't have any visibility to at the beginning. And so I would say that those last three pieces"
+  },
+  {
+   "start": 1219.7,
+   "end": 1227.48,
+   "speaker": null,
+   "text": "around parsing around like not knowing your your full decision space at the beginning and then how"
+  },
+  {
+   "start": 1227.48,
+   "end": 1233.78,
+   "speaker": null,
+   "text": "that feeds into now having to hand off some bits of orchestration to the llm to create its own tasks"
+  },
+  {
+   "start": 1233.78,
+   "end": 1240.34,
+   "speaker": null,
+   "text": "that you now have to execute i think that's what makes the new generation of orchestration a much"
+  },
+  {
+   "start": 1240.34,
+   "end": 1268.48,
+   "speaker": null,
+   "text": "harder and a much more interesting problem you know when we started podcasting back in 2009"
+  },
+  {
+   "start": 1268.48,
+   "end": 1271.34,
+   "speaker": null,
+   "text": "And online store is just the furthest thing from our minds."
+  },
+  {
+   "start": 1271.78,
+   "end": 1274.7,
+   "speaker": null,
+   "text": "Now we have merch.changelog.com."
+  },
+  {
+   "start": 1274.8,
+   "end": 1276.9,
+   "speaker": null,
+   "text": "And you can go there right now and order some t-shirts."
+  },
+  {
+   "start": 1277.2,
+   "end": 1278.58,
+   "speaker": null,
+   "text": "And that's all powered by Shopify."
+  },
+  {
+   "start": 1279.32,
+   "end": 1280.74,
+   "speaker": null,
+   "text": "What do we do before Shopify?"
+  },
+  {
+   "start": 1280.92,
+   "end": 1281.98,
+   "speaker": null,
+   "text": "I'll tell you, we did nothing."
+  },
+  {
+   "start": 1282.12,
+   "end": 1282.84,
+   "speaker": null,
+   "text": "We couldn't sell."
+  },
+  {
+   "start": 1283.12,
+   "end": 1286.08,
+   "speaker": null,
+   "text": "There were other ways, of course, but they were very hard, very difficult."
+  },
+  {
+   "start": 1286.58,
+   "end": 1292.38,
+   "speaker": null,
+   "text": "Shopify let us build out an entire front end, obviously, branded like Changelog is."
+  },
+  {
+   "start": 1292.6,
+   "end": 1293.5,
+   "speaker": null,
+   "text": "It's amazing."
+  },
+  {
+   "start": 1293.78,
+   "end": 1295.4,
+   "speaker": null,
+   "text": "Merch.changelog.com."
+  },
+  {
+   "start": 1295.4,
+   "end": 1299.62,
+   "speaker": null,
+   "text": "And our favorite feature is we use their API to generate a new coupon code,"
+  },
+  {
+   "start": 1299.72,
+   "end": 1303.38,
+   "speaker": null,
+   "text": "a personalized coupon code for every guest that comes on our podcast"
+  },
+  {
+   "start": 1303.38,
+   "end": 1307.08,
+   "speaker": null,
+   "text": "and they get a free t-shirt from our merch store."
+  },
+  {
+   "start": 1307.32,
+   "end": 1308.06,
+   "speaker": null,
+   "text": "And that's so cool."
+  },
+  {
+   "start": 1308.36,
+   "end": 1309.48,
+   "speaker": null,
+   "text": "They choose the shirt they want."
+  },
+  {
+   "start": 1309.82,
+   "end": 1311.0,
+   "speaker": null,
+   "text": "They use the coupon code."
+  },
+  {
+   "start": 1311.24,
+   "end": 1312.94,
+   "speaker": null,
+   "text": "It arrives free of charge to them."
+  },
+  {
+   "start": 1313.16,
+   "end": 1314.86,
+   "speaker": null,
+   "text": "And life is amazing."
+  },
+  {
+   "start": 1315.22,
+   "end": 1320.22,
+   "speaker": null,
+   "text": "But also you can go there right now to merch.changelog.com"
+  },
+  {
+   "start": 1320.22,
+   "end": 1321.66,
+   "speaker": null,
+   "text": "and buy some threads yourself."
+  },
+  {
+   "start": 1321.88,
+   "end": 1322.78,
+   "speaker": null,
+   "text": "And that's awesome as well."
+  },
+  {
+   "start": 1322.78,
+   "end": 1326.78,
+   "speaker": null,
+   "text": "So upgrade your business and get the same checkout we use with Shopify."
+  },
+  {
+   "start": 1327.32,
+   "end": 1334.88,
+   "speaker": null,
+   "text": "Sign up for your $1 per month trial period at shopify.com slash practical AI, all lowercase."
+  },
+  {
+   "start": 1335.22,
+   "end": 1338.8,
+   "speaker": null,
+   "text": "Go to shopify.com slash practical AI to upgrade."
+  },
+  {
+   "start": 1338.98,
+   "end": 1340.02,
+   "speaker": null,
+   "text": "You're selling today."
+  },
+  {
+   "start": 1340.3,
+   "end": 1344.0,
+   "speaker": null,
+   "text": "Again, shopify.com slash practical AI."
+  },
+  {
+   "start": 1348.24,
+   "end": 1369.44,
+   "speaker": null,
+   "text": "So going back, that's a great explanation there before the break."
+  },
+  {
+   "start": 1369.44,
+   "end": 1374.36,
+   "speaker": null,
+   "text": "Um, and, and earlier I was driving you back to the pain and you've kind of carried us"
+  },
+  {
+   "start": 1374.36,
+   "end": 1374.68,
+   "speaker": null,
+   "text": "forward."
+  },
+  {
+   "start": 1374.68,
+   "end": 1380.54,
+   "speaker": null,
+   "text": "So now I want to dive into kind of how you get it all fixed, uh, wondering if you can"
+  },
+  {
+   "start": 1380.54,
+   "end": 1386.36,
+   "speaker": null,
+   "text": "start introducing us to Prefect Core and talk about the open source aspect of it, how it's"
+  },
+  {
+   "start": 1386.36,
+   "end": 1388.98,
+   "speaker": null,
+   "text": "fixing, and then we'll continue from there later."
+  },
+  {
+   "start": 1388.98,
+   "end": 1392.76,
+   "speaker": null,
+   "text": "But I really love that, uh, to, you know, give me an intro to it now."
+  },
+  {
+   "start": 1393.24,
+   "end": 1398.3,
+   "speaker": null,
+   "text": "So Prefect is a open source Python library for workflow orchestration."
+  },
+  {
+   "start": 1398.3,
+   "end": 1415.08,
+   "speaker": null,
+   "text": "You can pip install Prefect today. Last month, we put out our last major version. So Prefect 3 is out into the world, and it's free to use. So what Prefect enables you to do is when we talk about like, where did all this pain come from?"
+  },
+  {
+   "start": 1415.08,
+   "end": 1422.12,
+   "speaker": null,
+   "text": "where the pain came from were classic problems like, I've got this flaky resource, but I know"
+  },
+  {
+   "start": 1422.12,
+   "end": 1428.7,
+   "speaker": null,
+   "text": "that it's alive, right? It's not like the resource isn't dead. It just, I knew that when I tried to"
+  },
+  {
+   "start": 1428.7,
+   "end": 1433.56,
+   "speaker": null,
+   "text": "access it, it was overwhelmed. So I need to try again. Prefect makes it incredibly easy to say,"
+  },
+  {
+   "start": 1433.56,
+   "end": 1438.86,
+   "speaker": null,
+   "text": "look, if you ever see this task fail, retry it. Here's how many times you can retry it."
+  },
+  {
+   "start": 1439.32,
+   "end": 1442.98,
+   "speaker": null,
+   "text": "If you want to go really deep on it in the same line of code, you can say,"
+  },
+  {
+   "start": 1442.98,
+   "end": 1447.84,
+   "speaker": null,
+   "text": "here's how long you should wait between retries if you want to be respectful of the resource."
+  },
+  {
+   "start": 1448.36,
+   "end": 1452.82,
+   "speaker": null,
+   "text": "So Prefect makes it really easy to add retries. Prefect makes it really easy to do caching."
+  },
+  {
+   "start": 1453.7,
+   "end": 1459.56,
+   "speaker": null,
+   "text": "So what I mean by that is often when you're building LLM workflows, you know, we talked about"
+  },
+  {
+   "start": 1459.56,
+   "end": 1463.4,
+   "speaker": null,
+   "text": "if you have really, really complex dependencies between different parts of your workflow,"
+  },
+  {
+   "start": 1464.0,
+   "end": 1469.42,
+   "speaker": null,
+   "text": "if something fails over and you need to run it again, well, you can either like try and pinpoint"
+  },
+  {
+   "start": 1469.42,
+   "end": 1474.76,
+   "speaker": null,
+   "text": "the exact dependencies that you have, blah, blah, blah. Or you can say, well, I've already"
+  },
+  {
+   "start": 1474.76,
+   "end": 1479.74,
+   "speaker": null,
+   "text": "successfully executed this stuff and it has all the same inputs. So I'm just going to hold on to"
+  },
+  {
+   "start": 1479.74,
+   "end": 1484.94,
+   "speaker": null,
+   "text": "a reference to what its output was. And then now I can just zoom back to where I was. So I don't"
+  },
+  {
+   "start": 1484.94,
+   "end": 1490.9,
+   "speaker": null,
+   "text": "have to sort of, you know, we keep track of the state of your workflow, but we make it really easy"
+  },
+  {
+   "start": 1490.9,
+   "end": 1497.62,
+   "speaker": null,
+   "text": "to say when you want to recompute an answer or when you want to just sort of recall it in a very"
+  },
+  {
+   "start": 1497.62,
+   "end": 1503.88,
+   "speaker": null,
+   "text": "inexpensive way. And also make it very easy to add transactional logic. What I mean by this,"
+  },
+  {
+   "start": 1504.06,
+   "end": 1508.34,
+   "speaker": null,
+   "text": "if you've used, like if you're a database nerd, you'll know what transactions are. They're just a"
+  },
+  {
+   "start": 1508.34,
+   "end": 1513.02,
+   "speaker": null,
+   "text": "way of like co-locating work with each other and then being able to control what happens if"
+  },
+  {
+   "start": 1513.02,
+   "end": 1519.42,
+   "speaker": null,
+   "text": "something fails. So maybe I want to have task one and task two, but if I see a failure in task two,"
+  },
+  {
+   "start": 1519.48,
+   "end": 1524.08,
+   "speaker": null,
+   "text": "I want to be able to express like how to undo the fact that task one already executed. So"
+  },
+  {
+   "start": 1524.08,
+   "end": 1549.82,
+   "speaker": null,
+   "text": "Prefect makes it super simple to say, if I see a failure in a group of tasks, I want to go and undo maybe some writes that I did, which is really helpful when you're trying to build applications that are like building up knowledge about a particular user, where you get to the end of something, you realize that you've made a reasoning mistake, and now you need to walk back through the previous stuff that you've committed to your, say, your knowledge graph or your vector database or what have you."
+  },
+  {
+   "start": 1549.82,
+   "end": 1565.78,
+   "speaker": null,
+   "text": "Those are like three nice features that we make it really, really easy for folks to express. We have handles for like timeouts. If you've got like a really sensitive operation and you want to put an SLA on it that say this thing can't take more than 10 seconds to run, we can fail it out."
+  },
+  {
+   "start": 1565.78,
+   "end": 1570.42,
+   "speaker": null,
+   "text": "And then we give you really good ways of custom handling those errors."
+  },
+  {
+   "start": 1571.02,
+   "end": 1578.52,
+   "speaker": null,
+   "text": "So if something fails for one reason, say, OpenAI's API is down, you can just cancel the rest of your workflow."
+  },
+  {
+   "start": 1579.24,
+   "end": 1581.64,
+   "speaker": null,
+   "text": "If it's not down, now you can reschedule it to retry it."
+  },
+  {
+   "start": 1582.08,
+   "end": 1585.58,
+   "speaker": null,
+   "text": "And I think that may happen because, I mean, everyone just kind of walked out the door a few days ago."
+  },
+  {
+   "start": 1586.96,
+   "end": 1587.6,
+   "speaker": null,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 1587.92,
+   "end": 1589.92,
+   "speaker": null,
+   "text": "Yeah, hot takes abound today."
+  },
+  {
+   "start": 1589.92,
+   "end": 1597.82,
+   "speaker": null,
+   "text": "i gotta say as somebody who built on open ai in in the early days like i'm still such a fan they're"
+  },
+  {
+   "start": 1597.82,
+   "end": 1602.84,
+   "speaker": null,
+   "text": "like wishing the best for that team for sure but yeah it's uh i think they've had a rough couple"
+  },
+  {
+   "start": 1602.84,
+   "end": 1607.98,
+   "speaker": null,
+   "text": "of months but so so i'll say that that's like classical stuff where you've got your like hello"
+  },
+  {
+   "start": 1607.98,
+   "end": 1614.12,
+   "speaker": null,
+   "text": "world python function this is not complicated it's literally like retries equals three it's timeout"
+  },
+  {
+   "start": 1614.12,
+   "end": 1619.68,
+   "speaker": null,
+   "text": "equals 50 seconds it's you slap a decorator on top of your function and then it basically gives your"
+  },
+  {
+   "start": 1619.68,
+   "end": 1624.18,
+   "speaker": null,
+   "text": "your Python code superpowers. And this is stuff that normally you would have had to write your"
+  },
+  {
+   "start": 1624.18,
+   "end": 1628.38,
+   "speaker": null,
+   "text": "whole like own framework to do. And here you can do it in a couple of lines of code. I would say"
+  },
+  {
+   "start": 1628.38,
+   "end": 1634.32,
+   "speaker": null,
+   "text": "that the other piece around Prefect, the other two core value propositions are around infrastructure."
+  },
+  {
+   "start": 1635.06,
+   "end": 1639.9,
+   "speaker": null,
+   "text": "So if you have something that's working locally, you don't have to be like a DevOps engineer to"
+  },
+  {
+   "start": 1639.9,
+   "end": 1646.66,
+   "speaker": null,
+   "text": "get it working on Kubernetes if that's your like flavor. But honestly, if you're like, look, I've"
+  },
+  {
+   "start": 1646.66,
+   "end": 1650.56,
+   "speaker": null,
+   "text": "got this thing working in this Docker container locally on my machine. I want to get it working"
+  },
+  {
+   "start": 1650.56,
+   "end": 1656.82,
+   "speaker": null,
+   "text": "on like Amazon's ECS. It's really like a one-click deploy in order to get it working somewhere else."
+  },
+  {
+   "start": 1657.12,
+   "end": 1661.88,
+   "speaker": null,
+   "text": "And the last piece is around observability. We haven't talked about it, but observability is"
+  },
+  {
+   "start": 1661.88,
+   "end": 1667.28,
+   "speaker": null,
+   "text": "really this pair that comes with orchestration where if orchestration is really the practice"
+  },
+  {
+   "start": 1667.28,
+   "end": 1672.9,
+   "speaker": null,
+   "text": "of like, crap, how do I get this stuff to actually run and how to react to it when it fails? There"
+  },
+  {
+   "start": 1672.9,
+   "end": 1676.96,
+   "speaker": null,
+   "text": "are some times when it just cascades and fails all the way down. And no matter how much you"
+  },
+  {
+   "start": 1676.96,
+   "end": 1683.66,
+   "speaker": null,
+   "text": "account for everything, everything goes wrong. And you need to be able to like, see what went wrong"
+  },
+  {
+   "start": 1683.66,
+   "end": 1688.08,
+   "speaker": null,
+   "text": "so that you can replan, right? Like, you're not going to be able to handle the entire universe's"
+  },
+  {
+   "start": 1688.08,
+   "end": 1693.02,
+   "speaker": null,
+   "text": "amount of complexity ahead of time. So when it does fail, you need to be able to learn from those"
+  },
+  {
+   "start": 1693.02,
+   "end": 1697.58,
+   "speaker": null,
+   "text": "mistakes as a human being and actually write in the logic to handle that for next time. So"
+  },
+  {
+   "start": 1697.58,
+   "end": 1703.34,
+   "speaker": null,
+   "text": "observability is really this element of this thing failed. How do I provide the breadcrumbs"
+  },
+  {
+   "start": 1703.34,
+   "end": 1708.88,
+   "speaker": null,
+   "text": "to figure out why it failed? Which data provider was the one that caused me to fail? Was it a"
+  },
+  {
+   "start": 1708.88,
+   "end": 1715.38,
+   "speaker": null,
+   "text": "parsing error? How often am I seeing that parsing error? If it's OpenAI's fault, now there's a bridge"
+  },
+  {
+   "start": 1715.38,
+   "end": 1721.9,
+   "speaker": null,
+   "text": "between observability and orchestration. If OpenAI has failed more than 80% of my requests in the"
+  },
+  {
+   "start": 1721.9,
+   "end": 1725.46,
+   "speaker": null,
+   "text": "last 10 minutes, now I'm going to switch to Anthropic and we make it easy to switch those"
+  },
+  {
+   "start": 1725.46,
+   "end": 1731.22,
+   "speaker": null,
+   "text": "two things out for each other. And so I would say that between just adding your like most native"
+  },
+  {
+   "start": 1731.22,
+   "end": 1737.94,
+   "speaker": null,
+   "text": "retry caching transactions, making it dead simple to submit to infrastructure. And then the last"
+  },
+  {
+   "start": 1737.94,
+   "end": 1742.9,
+   "speaker": null,
+   "text": "piece around really having a clear understanding of how things are working and importantly, how to"
+  },
+  {
+   "start": 1742.9,
+   "end": 1747.62,
+   "speaker": null,
+   "text": "figure out when they fail. Those are really the core, I'd say, value adds of Prefect."
+  },
+  {
+   "start": 1747.88,
+   "end": 1755.24,
+   "speaker": null,
+   "text": "Yeah. And I would definitely recommend people check out the Prefect docs. There's a quick"
+  },
+  {
+   "start": 1755.24,
+   "end": 1761.84,
+   "speaker": null,
+   "text": "start in there um i just to give people like a visual of this i see you have you know this kind"
+  },
+  {
+   "start": 1761.84,
+   "end": 1767.16,
+   "speaker": null,
+   "text": "of converting your python script into prefect workflow type of thing that's really helpful"
+  },
+  {
+   "start": 1767.16,
+   "end": 1772.1,
+   "speaker": null,
+   "text": "there's sort of these definitions of like a workflow related to getting information about"
+  },
+  {
+   "start": 1772.1,
+   "end": 1778.42,
+   "speaker": null,
+   "text": "a github repository like contributors and repo information and then you know those are in python"
+  },
+  {
+   "start": 1778.42,
+   "end": 1784.84,
+   "speaker": null,
+   "text": "functions you know like definition get contributors function and then above that you kind of put these"
+  },
+  {
+   "start": 1784.84,
+   "end": 1793.06,
+   "speaker": null,
+   "text": "decorators task and flow decorators with options to convert this into a prefect workflow so part"
+  },
+  {
+   "start": 1793.06,
+   "end": 1799.24,
+   "speaker": null,
+   "text": "of my thought on you know follow up on that just to kind of really hone in practically to give"
+  },
+  {
+   "start": 1799.24,
+   "end": 1804.84,
+   "speaker": null,
+   "text": "people a sense of what it's like to do this so let's say that I've I've converted my python code"
+  },
+  {
+   "start": 1804.84,
+   "end": 1812.6,
+   "speaker": null,
+   "text": "into some you know one or more prefect workflows I can run that in my understanding if I'm looking"
+  },
+  {
+   "start": 1812.6,
+   "end": 1817.32,
+   "speaker": null,
+   "text": "at the docs, right? I can run that just Python, my workflow. But obviously, like you said,"
+  },
+  {
+   "start": 1817.34,
+   "end": 1824.76,
+   "speaker": null,
+   "text": "there's a deployment element to this. So could you talk a little bit about, you know, I know one of"
+  },
+  {
+   "start": 1824.76,
+   "end": 1832.9,
+   "speaker": null,
+   "text": "the things that's always a struggle in my past is maybe getting something working locally. And then"
+  },
+  {
+   "start": 1832.9,
+   "end": 1838.6,
+   "speaker": null,
+   "text": "because I'm going to run it in a different environment or something like that, you know,"
+  },
+  {
+   "start": 1838.6,
+   "end": 1844.14,
+   "speaker": null,
+   "text": "then I deploy my workflow on top of other infrastructure right and it's hard to just"
+  },
+  {
+   "start": 1844.14,
+   "end": 1850.2,
+   "speaker": null,
+   "text": "connect that like local development debugging and development staging production environments so"
+  },
+  {
+   "start": 1850.2,
+   "end": 1855.1,
+   "speaker": null,
+   "text": "practically what does that look like in the prefect world in terms of going from that"
+  },
+  {
+   "start": 1855.1,
+   "end": 1863.4,
+   "speaker": null,
+   "text": "python command to run your workflow locally to you know watching things flow through your workflow"
+  },
+  {
+   "start": 1863.4,
+   "end": 1866.78,
+   "speaker": null,
+   "text": "and a nice dashboard that you have pulled up in production."
+  },
+  {
+   "start": 1867.64,
+   "end": 1870.34,
+   "speaker": null,
+   "text": "So I'll do my best to do this without a screen to share."
+  },
+  {
+   "start": 1870.86,
+   "end": 1871.62,
+   "speaker": null,
+   "text": "Yeah, it's hard."
+  },
+  {
+   "start": 1872.9,
+   "end": 1876.68,
+   "speaker": null,
+   "text": "So you had said, talk to me the experience of taking my Python code"
+  },
+  {
+   "start": 1876.68,
+   "end": 1878.36,
+   "speaker": null,
+   "text": "and converting it to a Prefect workflow."
+  },
+  {
+   "start": 1878.76,
+   "end": 1884.4,
+   "speaker": null,
+   "text": "For folks that are listening, it's as simple as from Prefect import flow"
+  },
+  {
+   "start": 1884.4,
+   "end": 1887.08,
+   "speaker": null,
+   "text": "and then at flow on top of your function."
+  },
+  {
+   "start": 1887.34,
+   "end": 1890.02,
+   "speaker": null,
+   "text": "That's all the work it takes to take a Python function"
+  },
+  {
+   "start": 1890.02,
+   "end": 1891.8,
+   "speaker": null,
+   "text": "and give it superpowers basically"
+  },
+  {
+   "start": 1891.8,
+   "end": 1899.58,
+   "speaker": null,
+   "text": "to add all the stuff that we've talked about. And that doesn't take away any sort of attributes of"
+  },
+  {
+   "start": 1899.58,
+   "end": 1906.38,
+   "speaker": null,
+   "text": "that function. If I take my Hello World or my ETL flow that runs locally, and I start adding"
+  },
+  {
+   "start": 1906.38,
+   "end": 1913.58,
+   "speaker": null,
+   "text": "prefect things on top of it, it still runs locally. And so it's not like we don't sort of"
+  },
+  {
+   "start": 1913.58,
+   "end": 1918.96,
+   "speaker": null,
+   "text": "require additional infrastructure just to have your stuff run. We detect whether or not you're"
+  },
+  {
+   "start": 1918.96,
+   "end": 1923.04,
+   "speaker": null,
+   "text": "running it locally or not. And if you're running it locally, we execute it as if it's regular"
+  },
+  {
+   "start": 1923.04,
+   "end": 1929.68,
+   "speaker": null,
+   "text": "Python functions. Now there's kind of two stories of, well, this thing is working on my machine."
+  },
+  {
+   "start": 1929.68,
+   "end": 1935.0,
+   "speaker": null,
+   "text": "How do I get it to run somewhere else? We have two ways of doing this. And I'm sorry for the vocab"
+  },
+  {
+   "start": 1935.0,
+   "end": 1941.44,
+   "speaker": null,
+   "text": "lesson, which is let's say that what's the crawl, walk, run for anybody trying to get something to"
+  },
+  {
+   "start": 1941.44,
+   "end": 1947.66,
+   "speaker": null,
+   "text": "run remotely. It's you start off on your machine and then it's like, well, I'm going to go get a"
+  },
+  {
+   "start": 1947.66,
+   "end": 1952.48,
+   "speaker": null,
+   "text": "server somewhere and I'm just, if I can close my laptop and go to bed and this thing is still"
+  },
+  {
+   "start": 1952.48,
+   "end": 1958.1,
+   "speaker": null,
+   "text": "running on my server, that is what counts for me as remote as running it remotely. Uh, that's like,"
+  },
+  {
+   "start": 1958.1,
+   "end": 1964.08,
+   "speaker": null,
+   "text": "you know, the next step in, in the hierarchy of needs. So for that, if it can run locally on your"
+  },
+  {
+   "start": 1964.08,
+   "end": 1971.66,
+   "speaker": null,
+   "text": "server, right? Like you, you go to EC2, you SSH in, you've got your console, you pull your GitHub"
+  },
+  {
+   "start": 1971.66,
+   "end": 1976.54,
+   "speaker": null,
+   "text": "repo, you pip install your requirements, right? You're still able to execute that flow on your"
+  },
+  {
+   "start": 1976.54,
+   "end": 1983.08,
+   "speaker": null,
+   "text": "machine and now if you execute that function you hit say like dot serve now in the same way that"
+  },
+  {
+   "start": 1983.08,
+   "end": 1989.38,
+   "speaker": null,
+   "text": "you would like start a fast api application it is now running you can specify a schedule that it"
+  },
+  {
+   "start": 1989.38,
+   "end": 1995.52,
+   "speaker": null,
+   "text": "runs on it exposes an http endpoint that you can call out to if you want to invoke it on demand"
+  },
+  {
+   "start": 1995.52,
+   "end": 2002.92,
+   "speaker": null,
+   "text": "and it listens to events so maybe you don't want to just run it on a schedule maybe sometimes you"
+  },
+  {
+   "start": 2002.92,
+   "end": 2007.7,
+   "speaker": null,
+   "text": "just want to be able to hit a specific endpoint to manually invoke it, maybe from your Django app"
+  },
+  {
+   "start": 2007.7,
+   "end": 2013.26,
+   "speaker": null,
+   "text": "or something like this. Or maybe you want to emit an event into the world that says, look,"
+  },
+  {
+   "start": 2013.36,
+   "end": 2020.26,
+   "speaker": null,
+   "text": "when my user signs up, when my data set is ready, I want to have this ETL flow go and operate on it"
+  },
+  {
+   "start": 2020.26,
+   "end": 2025.42,
+   "speaker": null,
+   "text": "because my data is not always ready at 6am. Sometimes it's not uploaded till 6.02. So"
+  },
+  {
+   "start": 2025.42,
+   "end": 2029.16,
+   "speaker": null,
+   "text": "sometimes you want to have things be a bit more dynamic. That's what happens in a flow.serve"
+  },
+  {
+   "start": 2029.16,
+   "end": 2034.16,
+   "speaker": null,
+   "text": "world. So where are we in the hierarchy of needs? I had it on my laptop, but it stopped running when"
+  },
+  {
+   "start": 2034.16,
+   "end": 2040.64,
+   "speaker": null,
+   "text": "I shut it. I go and I get an EC2 instance. I have it running there. Now I can shut my laptop. It's"
+  },
+  {
+   "start": 2040.64,
+   "end": 2045.46,
+   "speaker": null,
+   "text": "still running. And then now how do you do this at a massive scale? And how do you do this auto"
+  },
+  {
+   "start": 2045.46,
+   "end": 2050.58,
+   "speaker": null,
+   "text": "scaling with respect to the amount of work that you have, right? If your EC2 instance, you hit"
+  },
+  {
+   "start": 2050.58,
+   "end": 2055.64,
+   "speaker": null,
+   "text": "it at 10,000 times and all of those things, you know, every invocation requires downloading some"
+  },
+  {
+   "start": 2055.64,
+   "end": 2061.14,
+   "speaker": null,
+   "text": "data, that machine's going to fail over quick. So what happens when you want 10,000 things to spin"
+  },
+  {
+   "start": 2061.14,
+   "end": 2067.04,
+   "speaker": null,
+   "text": "up just as many machines and you want to fan out, that would look like my flow.deploy. So I'm here"
+  },
+  {
+   "start": 2067.04,
+   "end": 2073.24,
+   "speaker": null,
+   "text": "on my laptop. I've got my hello world flow. I would literally just say, if name equals main,"
+  },
+  {
+   "start": 2073.38,
+   "end": 2079.08,
+   "speaker": null,
+   "text": "right? Like I'm writing any other script, flow.deploy. And the sort of autocomplete in"
+  },
+  {
+   "start": 2079.08,
+   "end": 2083.72,
+   "speaker": null,
+   "text": "your IDE is going to tell you like, all right, what do you want to name this thing? Where do you"
+  },
+  {
+   "start": 2083.72,
+   "end": 2087.82,
+   "speaker": null,
+   "text": "want it to run? Do you want it to run on ECS, in Amazon? Do you want to run on Google Cloud"
+  },
+  {
+   "start": 2087.82,
+   "end": 2093.32,
+   "speaker": null,
+   "text": "Function? Where do you want it to run? Can you point us to, do you have this in a Docker container"
+  },
+  {
+   "start": 2093.32,
+   "end": 2098.0,
+   "speaker": null,
+   "text": "somewhere? If so, we'll just like pull it from whatever Docker registry that you have, or do"
+  },
+  {
+   "start": 2098.0,
+   "end": 2102.76,
+   "speaker": null,
+   "text": "you want to point us to a GitHub repository? And one of the nice things is when you build a tool"
+  },
+  {
+   "start": 2102.76,
+   "end": 2108.0,
+   "speaker": null,
+   "text": "like Prefect, that is treats failure as a first class citizen, you see the failure modes of tens"
+  },
+  {
+   "start": 2108.0,
+   "end": 2113.22,
+   "speaker": null,
+   "text": "of thousands of people trying to get their code to run. And so this really allows us to build"
+  },
+  {
+   "start": 2113.22,
+   "end": 2118.16,
+   "speaker": null,
+   "text": "kind of an ergonomic experience that's like, look, here's the minimal stuff that we need to know"
+  },
+  {
+   "start": 2118.16,
+   "end": 2122.18,
+   "speaker": null,
+   "text": "in order to have like a high reliability guarantee that this is going to work"
+  },
+  {
+   "start": 2122.18,
+   "end": 2126.9,
+   "speaker": null,
+   "text": "when you shut your laptop, when you submit it to a Kubernetes cluster, what have you."
+  },
+  {
+   "start": 2127.42,
+   "end": 2132.36,
+   "speaker": null,
+   "text": "So the experience is really like pretty dead simple. It is, if it's running locally on your"
+  },
+  {
+   "start": 2132.36,
+   "end": 2136.48,
+   "speaker": null,
+   "text": "machine, you can hit .serve. Now it starts a process on your machine. Or you want it somewhere"
+  },
+  {
+   "start": 2136.48,
+   "end": 2142.86,
+   "speaker": null,
+   "text": "else, it's .deploy. And we can guide you through exactly how to point it at remote infrastructure."
+  },
+  {
+   "start": 2143.22,
+   "end": 2146.48,
+   "speaker": null,
+   "text": "Does that answer your question, Daniel? I hope I'm not glossing over anything."
+  },
+  {
+   "start": 2146.94,
+   "end": 2152.42,
+   "speaker": null,
+   "text": "It does. Yeah. Yeah, that's great. I just have always felt this as a pain in my own life. So"
+  },
+  {
+   "start": 2152.42,
+   "end": 2160.26,
+   "speaker": null,
+   "text": "I often like to ask the selfish, practical questions on this podcast when I get the chance"
+  },
+  {
+   "start": 2160.26,
+   "end": 2165.5,
+   "speaker": null,
+   "text": "for them. Yeah. One thing that you had said, which I did gloss over is you had said,"
+  },
+  {
+   "start": 2165.56,
+   "end": 2169.98,
+   "speaker": null,
+   "text": "what's the experience of deploying? And then tell me about a shiny dashboard that you see"
+  },
+  {
+   "start": 2169.98,
+   "end": 2174.7,
+   "speaker": null,
+   "text": "or something like this. So once I go through all the work and I have my workflow running out in the"
+  },
+  {
+   "start": 2174.7,
+   "end": 2182.32,
+   "speaker": null,
+   "text": "world, I have this really beautiful UI that I can log into. And when I access that UI, what it"
+  },
+  {
+   "start": 2182.32,
+   "end": 2188.5,
+   "speaker": null,
+   "text": "displays for me is it basically tells me it's almost like standing on the platform above the"
+  },
+  {
+   "start": 2188.5,
+   "end": 2193.56,
+   "speaker": null,
+   "text": "factory floor, right? You can see everything that's in progress. You can see the box of widgets that"
+  },
+  {
+   "start": 2193.56,
+   "end": 2198.36,
+   "speaker": null,
+   "text": "everything has produced at the end. And you can see everything that was broken in process. And so"
+  },
+  {
+   "start": 2198.36,
+   "end": 2203.74,
+   "speaker": null,
+   "text": "if you're the type of person that treats your workflows as cattle and not as pets,"
+  },
+  {
+   "start": 2204.2,
+   "end": 2209.44,
+   "speaker": null,
+   "text": "it's very easy to see like, yeah, you had 10,000 jobs that succeeded. Here's the 10 that failed."
+  },
+  {
+   "start": 2209.86,
+   "end": 2215.22,
+   "speaker": null,
+   "text": "You can easily click in, see, okay, the 10 that failed, why did they fail? If you're on Prefect"
+  },
+  {
+   "start": 2215.22,
+   "end": 2220.96,
+   "speaker": null,
+   "text": "Cloud, which has a very generous free tier you can run a business on, we do AI summaries of the"
+  },
+  {
+   "start": 2220.96,
+   "end": 2227.24,
+   "speaker": null,
+   "text": "errors. And so we will summarize like, look, these workflows are failing for these reasons in natural"
+  },
+  {
+   "start": 2227.24,
+   "end": 2231.84,
+   "speaker": null,
+   "text": "language so that you don't have to dig through like a 10,000 line stack trace just to find out"
+  },
+  {
+   "start": 2231.84,
+   "end": 2249.41,
+   "speaker": null,
+   "text": "that you had an out of memory error. Well, there's no shortage of helpful AI tools out there,"
+  },
+  {
+   "start": 2249.41,
+   "end": 2255.37,
+   "speaker": null,
+   "text": "but using these AI tools means you got to switch back and forth, back and forth between yet one"
+  },
+  {
+   "start": 2255.37,
+   "end": 2261.39,
+   "speaker": null,
+   "text": "more tool. So instead of simplifying your workflow, it just gets more complicated, but that's not how"
+  },
+  {
+   "start": 2261.39,
+   "end": 2267.45,
+   "speaker": null,
+   "text": "it works when you're using Notion. Notion is the perfect place to organize lots of stuff, tasks,"
+  },
+  {
+   "start": 2267.45,
+   "end": 2272.63,
+   "speaker": null,
+   "text": "tracking your habits, writing beautiful docs, collaborating with your team, knowledge bases,"
+  },
+  {
+   "start": 2272.91,
+   "end": 2279.01,
+   "speaker": null,
+   "text": "and the more content you add to Notion, the more this cool thing called Notion AI can personalize"
+  },
+  {
+   "start": 2279.01,
+   "end": 2285.43,
+   "speaker": null,
+   "text": "all of the responses for you. Unlike generic chatbots, Notion AI already has the context of"
+  },
+  {
+   "start": 2285.43,
+   "end": 2292.51,
+   "speaker": null,
+   "text": "your work. Plus, it has multiple knowledge sources. It uses AI knowledge from GPT-4 and Cloud,"
+  },
+  {
+   "start": 2292.51,
+   "end": 2294.37,
+   "speaker": null,
+   "text": "and that helps you chat about any topic."
+  },
+  {
+   "start": 2294.87,
+   "end": 2295.91,
+   "speaker": null,
+   "text": "And here's the kicker."
+  },
+  {
+   "start": 2296.13,
+   "end": 2299.85,
+   "speaker": null,
+   "text": "Now in beta, Notion AI can search across Slack discussions,"
+  },
+  {
+   "start": 2300.29,
+   "end": 2302.43,
+   "speaker": null,
+   "text": "Google Docs, Sheets, Slides,"
+  },
+  {
+   "start": 2302.71,
+   "end": 2304.77,
+   "speaker": null,
+   "text": "and even more tools like GitHub and Jira."
+  },
+  {
+   "start": 2305.15,
+   "end": 2305.99,
+   "speaker": null,
+   "text": "Those are coming soon."
+  },
+  {
+   "start": 2306.41,
+   "end": 2309.83,
+   "speaker": null,
+   "text": "And unlike specialized tools or legacy suites"
+  },
+  {
+   "start": 2309.83,
+   "end": 2312.55,
+   "speaker": null,
+   "text": "that have you bouncing between different applications,"
+  },
+  {
+   "start": 2313.27,
+   "end": 2315.15,
+   "speaker": null,
+   "text": "Notion is seamlessly integrated,"
+  },
+  {
+   "start": 2315.51,
+   "end": 2317.93,
+   "speaker": null,
+   "text": "infinitely flexible, and beautifully easy to use."
+  },
+  {
+   "start": 2317.93,
+   "end": 2321.91,
+   "speaker": null,
+   "text": "So you are empowered to do your most meaningful work inside Notion."
+  },
+  {
+   "start": 2321.91,
+   "end": 2340.59,
+   "speaker": null,
+   "text": "From small teams to massive Fortune 500 companies, these teams, both small and large, use Notion to send less email, cancel more meetings, save time searching for their work, and they reduce spending on tools, which helps everyone stay on the same page."
+  },
+  {
+   "start": 2340.59,
+   "end": 2346.29,
+   "speaker": null,
+   "text": "You can try Notion for free today by going to Notion.com slash practical AI."
+  },
+  {
+   "start": 2346.81,
+   "end": 2355.57,
+   "speaker": null,
+   "text": "That's all over case, Notion.com slash practical AI to try the powerful, easy to use Notion AI today."
+  },
+  {
+   "start": 2356.07,
+   "end": 2359.11,
+   "speaker": null,
+   "text": "And of course, when you use our link, you're supporting our show."
+  },
+  {
+   "start": 2359.33,
+   "end": 2360.19,
+   "speaker": null,
+   "text": "And I know you love that."
+  },
+  {
+   "start": 2360.45,
+   "end": 2363.69,
+   "speaker": null,
+   "text": "Again, Notion.com slash practical AI."
+  },
+  {
+   "start": 2364.33,
+   "end": 2386.23,
+   "speaker": null,
+   "text": "So Adam, I want to ask you a question."
+  },
+  {
+   "start": 2386.23,
+   "end": 2388.51,
+   "speaker": null,
+   "text": "I understand that you have a friend named Marvin."
+  },
+  {
+   "start": 2389.01,
+   "end": 2391.17,
+   "speaker": null,
+   "text": "I'm wondering if you can tell me a bit about Marvin."
+  },
+  {
+   "start": 2391.61,
+   "end": 2395.19,
+   "speaker": null,
+   "text": "Yeah, so Marvin means a lot of things at Prefect."
+  },
+  {
+   "start": 2395.73,
+   "end": 2401.07,
+   "speaker": null,
+   "text": "Prefect, if folks don't know, is an homage to Ford Prefect from Hitchhiker's Guide to"
+  },
+  {
+   "start": 2401.07,
+   "end": 2408.05,
+   "speaker": null,
+   "text": "the Galaxy and the like, you know, genius alien that, well, I think Marvin's a bit more"
+  },
+  {
+   "start": 2408.05,
+   "end": 2412.35,
+   "speaker": null,
+   "text": "of the genius, but like the alien at the beginning of the book that's just like, come"
+  },
+  {
+   "start": 2412.35,
+   "end": 2415.55,
+   "speaker": null,
+   "text": "on, like, let's get out of here introduces him to the world or to the universe."
+  },
+  {
+   "start": 2415.55,
+   "end": 2419.37,
+   "speaker": null,
+   "text": "I just reread that last week, by the way, just completely randomly there."
+  },
+  {
+   "start": 2419.53,
+   "end": 2420.89,
+   "speaker": null,
+   "text": "Just, I just had to say that."
+  },
+  {
+   "start": 2421.43,
+   "end": 2421.79,
+   "speaker": null,
+   "text": "Amazing timing."
+  },
+  {
+   "start": 2422.09,
+   "end": 2422.27,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 2422.53,
+   "end": 2425.25,
+   "speaker": null,
+   "text": "For folks listening, this is not like paid actors, I promise."
+  },
+  {
+   "start": 2427.09,
+   "end": 2432.81,
+   "speaker": null,
+   "text": "And then Marvin is his like terribly depressed Android companion."
+  },
+  {
+   "start": 2433.33,
+   "end": 2437.83,
+   "speaker": null,
+   "text": "That's like, just kind of has the curse of knowledge, knows everything."
+  },
+  {
+   "start": 2439.13,
+   "end": 2440.85,
+   "speaker": null,
+   "text": "Everybody hates me."
+  },
+  {
+   "start": 2440.93,
+   "end": 2441.33,
+   "speaker": null,
+   "text": "Exactly."
+  },
+  {
+   "start": 2441.33,
+   "end": 2448.75,
+   "speaker": null,
+   "text": "And so Marvin started off as a mascot at Prefect, and we were first to ducks."
+  },
+  {
+   "start": 2448.95,
+   "end": 2456.01,
+   "speaker": null,
+   "text": "So we had Marvin the Duck, which was this lesson of like, often the fastest way to triage failure is by rubber ducking."
+  },
+  {
+   "start": 2456.11,
+   "end": 2460.95,
+   "speaker": null,
+   "text": "So we would send like ducks off to new customers to put on their desks so they could literally rubber duck with Marvin."
+  },
+  {
+   "start": 2461.39,
+   "end": 2469.89,
+   "speaker": null,
+   "text": "And then Marvin was the name of our first internal like LLM powered Slack bot, which is still alive today."
+  },
+  {
+   "start": 2469.89,
+   "end": 2476.15,
+   "speaker": null,
+   "text": "It serves a community of 30,000 data engineers that show up in our community Slack every day who have questions about Prefect."
+  },
+  {
+   "start": 2476.43,
+   "end": 2484.19,
+   "speaker": null,
+   "text": "So, you know, if somebody is trying to configure particularly complex behavior, maybe that's a blind spot in our docs."
+  },
+  {
+   "start": 2484.69,
+   "end": 2491.35,
+   "speaker": null,
+   "text": "Marvin is hooked up to all of our docs, all of our GitHub issues, everything that's ever been written about Prefect."
+  },
+  {
+   "start": 2491.51,
+   "end": 2497.67,
+   "speaker": null,
+   "text": "Marvin is hooked up to. And so in Prefect today, if you're a community user, you can show up and you can say like,"
+  },
+  {
+   "start": 2497.67,
+   "end": 2503.71,
+   "speaker": null,
+   "text": "hey, Marvin, I saw this stack trace, and I thought I'd configure this correctly. What's going on?"
+  },
+  {
+   "start": 2504.11,
+   "end": 2507.45,
+   "speaker": null,
+   "text": "And Marvin would be like, oh, well, actually, if you configure it like this,"
+  },
+  {
+   "start": 2507.87,
+   "end": 2512.81,
+   "speaker": null,
+   "text": "here, maybe you want to check out this doc or this video. And so Marvin has really created"
+  },
+  {
+   "start": 2512.81,
+   "end": 2518.51,
+   "speaker": null,
+   "text": "this personalized interface to learning prefect that docs never can be, right? Docs are always"
+  },
+  {
+   "start": 2518.51,
+   "end": 2526.47,
+   "speaker": null,
+   "text": "kind of shooting for the middle, I don't know, 80% of technical prowess, the middle 80% of use"
+  },
+  {
+   "start": 2526.47,
+   "end": 2532.81,
+   "speaker": null,
+   "text": "cases. And LLMs, just as they've done for pretty much every other product, create a human interface"
+  },
+  {
+   "start": 2532.81,
+   "end": 2538.05,
+   "speaker": null,
+   "text": "to PETA entry, right? So it's somebody can show up as they are and get a personalized interface"
+  },
+  {
+   "start": 2538.05,
+   "end": 2547.45,
+   "speaker": null,
+   "text": "to our docs. The last piece is Marvin is our opinionated LLM framework. So Marvin is an incredibly"
+  },
+  {
+   "start": 2547.45,
+   "end": 2554.51,
+   "speaker": null,
+   "text": "popular project. It's got 5,000 plus stars on GitHub. And it got started in early 2023,"
+  },
+  {
+   "start": 2554.51,
+   "end": 2558.81,
+   "speaker": null,
+   "text": "where we had just built our internal Slack bot"
+  },
+  {
+   "start": 2558.81,
+   "end": 2562.35,
+   "speaker": null,
+   "text": "and we had felt that existing options in the world"
+  },
+  {
+   "start": 2562.35,
+   "end": 2565.45,
+   "speaker": null,
+   "text": "didn't allow us to write LLM workflows"
+  },
+  {
+   "start": 2565.45,
+   "end": 2568.79,
+   "speaker": null,
+   "text": "in a way that felt particularly natural or ergonomic to us."
+  },
+  {
+   "start": 2569.31,
+   "end": 2571.93,
+   "speaker": null,
+   "text": "And as a company that more or less was like,"
+  },
+  {
+   "start": 2572.35,
+   "end": 2575.01,
+   "speaker": null,
+   "text": "look, we think that writing dynamic workflows"
+  },
+  {
+   "start": 2575.01,
+   "end": 2576.55,
+   "speaker": null,
+   "text": "and configuring infrastructure,"
+  },
+  {
+   "start": 2577.19,
+   "end": 2578.37,
+   "speaker": null,
+   "text": "those are hard problems,"
+  },
+  {
+   "start": 2578.97,
+   "end": 2581.37,
+   "speaker": null,
+   "text": "but we should take on creating"
+  },
+  {
+   "start": 2581.37,
+   "end": 2583.29,
+   "speaker": null,
+   "text": "a good ergonomic interface to them"
+  },
+  {
+   "start": 2583.29,
+   "end": 2584.81,
+   "speaker": null,
+   "text": "And so you don't have to face that complexity."
+  },
+  {
+   "start": 2585.39,
+   "end": 2591.47,
+   "speaker": null,
+   "text": "Prefect is obsessed with giving people access to sort of the complexity of the world without"
+  },
+  {
+   "start": 2591.47,
+   "end": 2592.61,
+   "speaker": null,
+   "text": "having to face it themselves."
+  },
+  {
+   "start": 2592.61,
+   "end": 2596.93,
+   "speaker": null,
+   "text": "They can opt into it whenever they want, but you shouldn't have to have like a CS degree"
+  },
+  {
+   "start": 2596.93,
+   "end": 2600.37,
+   "speaker": null,
+   "text": "just to get a script running on another machine."
+  },
+  {
+   "start": 2600.97,
+   "end": 2606.39,
+   "speaker": null,
+   "text": "And similarly, you shouldn't have to like, you know, import a thousand agents and a thousand"
+  },
+  {
+   "start": 2606.39,
+   "end": 2607.61,
+   "speaker": null,
+   "text": "different data loaders."
+  },
+  {
+   "start": 2607.61,
+   "end": 2612.97,
+   "speaker": null,
+   "text": "And you shouldn't have to learn like a new common expression language just to get LLMs"
+  },
+  {
+   "start": 2612.97,
+   "end": 2614.49,
+   "speaker": null,
+   "text": "to do the work that you want."
+  },
+  {
+   "start": 2615.09,
+   "end": 2617.81,
+   "speaker": null,
+   "text": "And so Marvin is like, you've got a Pydantic model."
+  },
+  {
+   "start": 2618.23,
+   "end": 2618.65,
+   "speaker": null,
+   "text": "Guess what?"
+  },
+  {
+   "start": 2618.83,
+   "end": 2619.95,
+   "speaker": null,
+   "text": "You decorate this thing."
+  },
+  {
+   "start": 2620.11,
+   "end": 2623.07,
+   "speaker": null,
+   "text": "And now this thing that was responsible for validation"
+  },
+  {
+   "start": 2623.07,
+   "end": 2625.73,
+   "speaker": null,
+   "text": "can now, you put a document into it,"
+  },
+  {
+   "start": 2625.79,
+   "end": 2627.41,
+   "speaker": null,
+   "text": "and now it can extract data from it."
+  },
+  {
+   "start": 2627.83,
+   "end": 2630.29,
+   "speaker": null,
+   "text": "You've got a typical Python enum."
+  },
+  {
+   "start": 2630.73,
+   "end": 2631.79,
+   "speaker": null,
+   "text": "You decorate this thing."
+  },
+  {
+   "start": 2631.79,
+   "end": 2633.21,
+   "speaker": null,
+   "text": "And now you've got a classifier."
+  },
+  {
+   "start": 2633.71,
+   "end": 2634.57,
+   "speaker": null,
+   "text": "You've got a function."
+  },
+  {
+   "start": 2634.91,
+   "end": 2636.43,
+   "speaker": null,
+   "text": "You write in a doc string that says,"
+  },
+  {
+   "start": 2636.69,
+   "end": 2638.13,
+   "speaker": null,
+   "text": "here's what this function is supposed to do."
+  },
+  {
+   "start": 2638.71,
+   "end": 2641.21,
+   "speaker": null,
+   "text": "Now you can get strongly typed outputs"
+  },
+  {
+   "start": 2641.21,
+   "end": 2644.19,
+   "speaker": null,
+   "text": "because we're just reading from the function signature,"
+  },
+  {
+   "start": 2644.37,
+   "end": 2645.25,
+   "speaker": null,
+   "text": "its return annotation."
+  },
+  {
+   "start": 2645.61,
+   "end": 2647.75,
+   "speaker": null,
+   "text": "We're basically trying to figure out"
+  },
+  {
+   "start": 2647.75,
+   "end": 2650.33,
+   "speaker": null,
+   "text": "how to make writing LLM workflows"
+  },
+  {
+   "start": 2650.33,
+   "end": 2653.33,
+   "speaker": null,
+   "text": "feel very Pythonic and very ergonomic."
+  },
+  {
+   "start": 2653.89,
+   "end": 2655.65,
+   "speaker": null,
+   "text": "And it's been a blast to build"
+  },
+  {
+   "start": 2655.65,
+   "end": 2658.13,
+   "speaker": null,
+   "text": "and it's just welcomed so many AI engineers"
+  },
+  {
+   "start": 2658.13,
+   "end": 2659.93,
+   "speaker": null,
+   "text": "into basically our ecosystem"
+  },
+  {
+   "start": 2659.93,
+   "end": 2662.83,
+   "speaker": null,
+   "text": "who saw a really sane way"
+  },
+  {
+   "start": 2662.83,
+   "end": 2665.23,
+   "speaker": null,
+   "text": "of writing Pythonic LLM workflows"
+  },
+  {
+   "start": 2665.23,
+   "end": 2667.93,
+   "speaker": null,
+   "text": "that they just didn't have in any alternatives."
+  },
+  {
+   "start": 2668.45,
+   "end": 2671.19,
+   "speaker": null,
+   "text": "And I guess if we take that maybe a small step"
+  },
+  {
+   "start": 2671.19,
+   "end": 2678.49,
+   "speaker": null,
+   "text": "beyond i know that you also have control flow yes as another piece of this stack um could you"
+  },
+  {
+   "start": 2678.49,
+   "end": 2685.15,
+   "speaker": null,
+   "text": "kind of highlight maybe the differences overlaps kind of distinction there i know it's it's really"
+  },
+  {
+   "start": 2685.15,
+   "end": 2689.89,
+   "speaker": null,
+   "text": "interesting i think what you said before in the sense that a lot of people are trying to build"
+  },
+  {
+   "start": 2689.89,
+   "end": 2698.71,
+   "speaker": null,
+   "text": "these agentic workflows and a lot of those things are very flaky and hard to debug right that's the"
+  },
+  {
+   "start": 2698.71,
+   "end": 2704.67,
+   "speaker": null,
+   "text": "main thing that i hear in the main which is often why i think people are decomposing their agentic"
+  },
+  {
+   "start": 2704.67,
+   "end": 2710.63,
+   "speaker": null,
+   "text": "workflows into maybe static kind of workflows that aren't really agents anymore but they can"
+  },
+  {
+   "start": 2710.63,
+   "end": 2715.65,
+   "speaker": null,
+   "text": "be debugged and you know they can check errors and that sort of thing so yeah i would love to"
+  },
+  {
+   "start": 2715.65,
+   "end": 2720.17,
+   "speaker": null,
+   "text": "hear about your kind of approach on the agentic side given the sense that you're treating those"
+  },
+  {
+   "start": 2720.17,
+   "end": 2726.41,
+   "speaker": null,
+   "text": "sort of failure states as first class citizens that sort of thing yeah yeah no so so i think one"
+  },
+  {
+   "start": 2726.41,
+   "end": 2730.31,
+   "speaker": null,
+   "text": "thing I want to talk about is like, what's the value of agentic workflows? I feel like a lot"
+  },
+  {
+   "start": 2730.31,
+   "end": 2737.25,
+   "speaker": null,
+   "text": "of folks just hop into it being like, cool, now I can make this thing agentic, but for what reason"
+  },
+  {
+   "start": 2737.25,
+   "end": 2743.97,
+   "speaker": null,
+   "text": "at all? So just like little context here is like, I truly believe that LLM workflows, and just to"
+  },
+  {
+   "start": 2743.97,
+   "end": 2749.03,
+   "speaker": null,
+   "text": "make sure we have the same vocab, it is like very deterministic workflows that say, first,"
+  },
+  {
+   "start": 2749.11,
+   "end": 2753.89,
+   "speaker": null,
+   "text": "I'm going to call out, I'm going to extract this data. If I see the extracted data, now I'm going"
+  },
+  {
+   "start": 2753.89,
+   "end": 2758.53,
+   "speaker": null,
+   "text": "to classify this piece. And then if that, now I'm going to, I don't know, send an email."
+  },
+  {
+   "start": 2759.01,
+   "end": 2763.97,
+   "speaker": null,
+   "text": "Those are things where the human is really writing the logic. If we were to take this workflow and"
+  },
+  {
+   "start": 2763.97,
+   "end": 2769.89,
+   "speaker": null,
+   "text": "we were to go back to like 2016 or 2017, it would look the same. But instead of calling out to an"
+  },
+  {
+   "start": 2769.89,
+   "end": 2776.73,
+   "speaker": null,
+   "text": "API, we would say, now I'm going to have like some hidden Markov model that's going to go and do my"
+  },
+  {
+   "start": 2776.73,
+   "end": 2782.31,
+   "speaker": null,
+   "text": "entity extraction. That's my step one. If I detect this entity, now go to my next thing. Now I might"
+  },
+  {
+   "start": 2782.31,
+   "end": 2787.29,
+   "speaker": null,
+   "text": "have some like interpretable logistic regression model, try and classify the output coming from"
+  },
+  {
+   "start": 2787.29,
+   "end": 2793.61,
+   "speaker": null,
+   "text": "it before. So LLM workflows are really like, how do I take traditional workflows that existed in the"
+  },
+  {
+   "start": 2793.61,
+   "end": 2799.89,
+   "speaker": null,
+   "text": "world of ML, but now instead of having to go and train models, now I can essentially wish models"
+  },
+  {
+   "start": 2799.89,
+   "end": 2805.67,
+   "speaker": null,
+   "text": "into the world through natural language. And those workflows are amazing. That's like, frankly,"
+  },
+  {
+   "start": 2805.93,
+   "end": 2811.09,
+   "speaker": null,
+   "text": "I think that they solve most business problems that you need to. That's like a very reductionist,"
+  },
+  {
+   "start": 2811.09,
+   "end": 2816.51,
+   "speaker": null,
+   "text": "like broad brush that I want to paint with. And they're incredibly easy to debug. They're"
+  },
+  {
+   "start": 2816.51,
+   "end": 2821.91,
+   "speaker": null,
+   "text": "incredibly easy to observe because the logic is something that you wrote. If your first if statement"
+  },
+  {
+   "start": 2821.91,
+   "end": 2827.47,
+   "speaker": null,
+   "text": "fails or something like this, now you're able to say like, well, I knew exactly where in my logic"
+  },
+  {
+   "start": 2827.47,
+   "end": 2833.97,
+   "speaker": null,
+   "text": "this thing failed. And so now I can go debug this tool that I called out to. Basically, it's easy"
+  },
+  {
+   "start": 2833.97,
+   "end": 2840.07,
+   "speaker": null,
+   "text": "to debug because it's not changing our mental model of how to build data pipelines. And so all of the"
+  },
+  {
+   "start": 2840.07,
+   "end": 2845.83,
+   "speaker": null,
+   "text": "tooling that we built in the last decade around like building robust evaluations, collecting data"
+  },
+  {
+   "start": 2845.83,
+   "end": 2850.27,
+   "speaker": null,
+   "text": "to try and figure out how often they're succeeding. These are tried and true. So we're able to"
+  },
+  {
+   "start": 2850.27,
+   "end": 2855.97,
+   "speaker": null,
+   "text": "basically like do our own bit of transfer learning from, you know, decades of ML research and"
+  },
+  {
+   "start": 2855.97,
+   "end": 2861.83,
+   "speaker": null,
+   "text": "evaluating ML pipelines onto LOM pipelines. Now, there was a paper that came out from Alpha"
+  },
+  {
+   "start": 2861.83,
+   "end": 2867.55,
+   "speaker": null,
+   "text": "Codium a few months ago that was basically like, look, if you want to do say like build your own"
+  },
+  {
+   "start": 2867.55,
+   "end": 2873.35,
+   "speaker": null,
+   "text": "automated software engineer, there's only so far you can get with like, say, a deterministic LLM"
+  },
+  {
+   "start": 2873.35,
+   "end": 2879.85,
+   "speaker": null,
+   "text": "workflow that's built on top of like GPT 3.5. They were able to show that, you know, even though"
+  },
+  {
+   "start": 2879.85,
+   "end": 2884.25,
+   "speaker": null,
+   "text": "it's all just kind of like function calling under a big while loop, right? They were able to show"
+  },
+  {
+   "start": 2884.25,
+   "end": 2889.65,
+   "speaker": null,
+   "text": "that if you adopt this paradigm where you start turning over some of the planning logic to the LLM"
+  },
+  {
+   "start": 2889.65,
+   "end": 2897.15,
+   "speaker": null,
+   "text": "itself, now it's able to outperform the like top of the line frontier models on specific tasks."
+  },
+  {
+   "start": 2897.55,
+   "end": 2901.77,
+   "speaker": null,
+   "text": "So for things where the decision space is very large, like what piece of code do I want"
+  },
+  {
+   "start": 2901.77,
+   "end": 2905.83,
+   "speaker": null,
+   "text": "to run next, stuff where the information space is very large, I've got a giant code base"
+  },
+  {
+   "start": 2905.83,
+   "end": 2913.01,
+   "speaker": null,
+   "text": "to reason about, agentic workflows really tend to thrive because if the decision space"
+  },
+  {
+   "start": 2913.01,
+   "end": 2917.73,
+   "speaker": null,
+   "text": "isn't known to you at the very beginning, agents are able to discover that dynamically,"
+  },
+  {
+   "start": 2918.37,
+   "end": 2923.35,
+   "speaker": null,
+   "text": "create and refine on a plan that you as a human, you would take a lot of ifs to get"
+  },
+  {
+   "start": 2923.35,
+   "end": 2924.57,
+   "speaker": null,
+   "text": "to the same style of performance."
+  },
+  {
+   "start": 2925.21,
+   "end": 2930.99,
+   "speaker": null,
+   "text": "So that difference between LLM workflows, which are basically prompt engineering, calling out,"
+  },
+  {
+   "start": 2931.17,
+   "end": 2936.01,
+   "speaker": null,
+   "text": "calling a function, single shot stuff for single shot tasks. That's what I call LLM workflows."
+  },
+  {
+   "start": 2936.21,
+   "end": 2941.85,
+   "speaker": null,
+   "text": "The stuff where you turn over behavior or orchestration logic to an LLM itself to"
+  },
+  {
+   "start": 2941.85,
+   "end": 2947.29,
+   "speaker": null,
+   "text": "decide its own plans, maybe even create its own tools, that's agentic. And that's really,"
+  },
+  {
+   "start": 2947.51,
+   "end": 2951.85,
+   "speaker": null,
+   "text": "that distinction in problem space is also how we distinguish between Marvin and control flow."
+  },
+  {
+   "start": 2951.85,
+   "end": 2956.97,
+   "speaker": null,
+   "text": "I promised I would get to control. So Marvin is really good for saying like, you want to call out"
+  },
+  {
+   "start": 2956.97,
+   "end": 2962.15,
+   "speaker": null,
+   "text": "to an LLM and extract something. We're going to make it feel the absolute most natural that you"
+  },
+  {
+   "start": 2962.15,
+   "end": 2967.07,
+   "speaker": null,
+   "text": "can. And we're going to make this so that if you know Python, you know, Marvin, if you know Python,"
+  },
+  {
+   "start": 2967.27,
+   "end": 2971.69,
+   "speaker": null,
+   "text": "you know how to extract something super easily. If you know Python, you can classify something"
+  },
+  {
+   "start": 2971.69,
+   "end": 2976.61,
+   "speaker": null,
+   "text": "super easily, summarize things super easily. So Marvin is really a prompting library. It's a way"
+  },
+  {
+   "start": 2976.61,
+   "end": 2983.01,
+   "speaker": null,
+   "text": "of creating dynamic prompts using, you know, classic Python functions or Python objects."
+  },
+  {
+   "start": 2983.39,
+   "end": 2988.53,
+   "speaker": null,
+   "text": "Control flow is really now when you start turning over the wheel to LLMs to formulate their own"
+  },
+  {
+   "start": 2988.53,
+   "end": 2995.29,
+   "speaker": null,
+   "text": "plans, this is where we can't rely on the tools of the past around observability. We can't rely"
+  },
+  {
+   "start": 2995.29,
+   "end": 3000.01,
+   "speaker": null,
+   "text": "on the tools of the past around evals. You can still build evals and say like, I put in this thing"
+  },
+  {
+   "start": 3000.01,
+   "end": 3004.43,
+   "speaker": null,
+   "text": "at the beginning, I got this thing at the end, how often did it succeed on my test set? But if you're"
+  },
+  {
+   "start": 3004.43,
+   "end": 3009.89,
+   "speaker": null,
+   "text": "trying to figure out like, how often did this thing take the specific path through reasoning"
+  },
+  {
+   "start": 3009.89,
+   "end": 3015.75,
+   "speaker": null,
+   "text": "space to get to this outcome? That's now much harder to design tests around. And it's harder"
+  },
+  {
+   "start": 3015.75,
+   "end": 3020.91,
+   "speaker": null,
+   "text": "to debug. If something fails, and you didn't write in the orchestration logic, you can't really point"
+  },
+  {
+   "start": 3020.91,
+   "end": 3026.33,
+   "speaker": null,
+   "text": "to a place and say, ah, this is where I messed up in how I designed this thing. And so control flow"
+  },
+  {
+   "start": 3026.33,
+   "end": 3033.05,
+   "speaker": null,
+   "text": "is really how do you ergonomically express agentic workflows? How do you express dependencies"
+  },
+  {
+   "start": 3033.05,
+   "end": 3039.95,
+   "speaker": null,
+   "text": "between tasks? How do you tell an LLM when it has the wheel? And then how do you explicitly tell it"
+  },
+  {
+   "start": 3039.95,
+   "end": 3045.97,
+   "speaker": null,
+   "text": "that it no longer has the wheel, and now it's going to cede back to human written logic? That"
+  },
+  {
+   "start": 3045.97,
+   "end": 3051.41,
+   "speaker": null,
+   "text": "is what we make it extremely easy for you to express in ControlFlow. And since we have a"
+  },
+  {
+   "start": 3051.41,
+   "end": 3057.49,
+   "speaker": null,
+   "text": "pretty opinionated developer experience of how to express this, we're able to give folks much better"
+  },
+  {
+   "start": 3057.49,
+   "end": 3064.75,
+   "speaker": null,
+   "text": "observability. And so this is built on Prefect3, which means that you have an orchestration"
+  },
+  {
+   "start": 3064.75,
+   "end": 3071.43,
+   "speaker": null,
+   "text": "library sitting behind every single action that an LLM takes. If something fails, you've got retries."
+  },
+  {
+   "start": 3071.65,
+   "end": 3076.05,
+   "speaker": null,
+   "text": "If something takes too long, you've got timeouts. If something fails and you don't want to go through"
+  },
+  {
+   "start": 3076.05,
+   "end": 3083.91,
+   "speaker": null,
+   "text": "all the work again, you've got caching. If your agent needs to create a sandboxed code environment"
+  },
+  {
+   "start": 3083.91,
+   "end": 3086.17,
+   "speaker": null,
+   "text": "to run untrusted code,"
+  },
+  {
+   "start": 3086.75,
+   "end": 3089.37,
+   "speaker": null,
+   "text": "it can now deploy its self-created function"
+  },
+  {
+   "start": 3089.37,
+   "end": 3090.39,
+   "speaker": null,
+   "text": "to remote infrastructure."
+  },
+  {
+   "start": 3090.95,
+   "end": 3093.57,
+   "speaker": null,
+   "text": "So it's really how do you give agents"
+  },
+  {
+   "start": 3093.57,
+   "end": 3095.67,
+   "speaker": null,
+   "text": "durability and resiliency"
+  },
+  {
+   "start": 3095.67,
+   "end": 3098.07,
+   "speaker": null,
+   "text": "because those are often the biggest reasons"
+  },
+  {
+   "start": 3098.07,
+   "end": 3098.67,
+   "speaker": null,
+   "text": "that they fail."
+  },
+  {
+   "start": 3099.09,
+   "end": 3101.23,
+   "speaker": null,
+   "text": "And so that's how we distinguish between it."
+  },
+  {
+   "start": 3101.29,
+   "end": 3102.81,
+   "speaker": null,
+   "text": "But I realize I'm monologuing a little bit."
+  },
+  {
+   "start": 3102.89,
+   "end": 3104.43,
+   "speaker": null,
+   "text": "So I'll turn it back over to you, Daniel,"
+  },
+  {
+   "start": 3104.59,
+   "end": 3106.59,
+   "speaker": null,
+   "text": "if there's some stuff that you want to double click on."
+  },
+  {
+   "start": 3106.91,
+   "end": 3107.59,
+   "speaker": null,
+   "text": "It's all good."
+  },
+  {
+   "start": 3107.71,
+   "end": 3108.73,
+   "speaker": null,
+   "text": "I'll jump in."
+  },
+  {
+   "start": 3109.17,
+   "end": 3111.47,
+   "speaker": null,
+   "text": "We've covered some ground here"
+  },
+  {
+   "start": 3111.47,
+   "end": 3113.81,
+   "speaker": null,
+   "text": "and I appreciate that very much."
+  },
+  {
+   "start": 3113.91,
+   "end": 3119.45,
+   "speaker": null,
+   "text": "you know, with Prefect Core, you know, and kind of producing the open source and that you're"
+  },
+  {
+   "start": 3119.45,
+   "end": 3123.87,
+   "speaker": null,
+   "text": "building around, you guys have, you know, the managed workflow orchestration platform that"
+  },
+  {
+   "start": 3123.87,
+   "end": 3129.47,
+   "speaker": null,
+   "text": "is Prefect Cloud. We've talked about ControlFlow. We've talked about Marvin. That's a lot. What"
+  },
+  {
+   "start": 3129.47,
+   "end": 3134.29,
+   "speaker": null,
+   "text": "are you thinking about next? As you're looking in the months and the next few years to come,"
+  },
+  {
+   "start": 3134.87,
+   "end": 3140.23,
+   "speaker": null,
+   "text": "you know, you've accomplished so much. But as you look at what you think the space is going to"
+  },
+  {
+   "start": 3140.23,
+   "end": 3146.61,
+   "speaker": null,
+   "text": "turn into because it's evolving so fast do a little bit of crystal ball gazing for us uh you"
+  },
+  {
+   "start": 3146.61,
+   "end": 3151.87,
+   "speaker": null,
+   "text": "know right or wrong uh tell us what you think the future is going to hold uh and how you'd like to"
+  },
+  {
+   "start": 3151.87,
+   "end": 3158.19,
+   "speaker": null,
+   "text": "to play into that yeah so it's a great question and it's something uh i obviously have to try to"
+  },
+  {
+   "start": 3158.19,
+   "end": 3169.07,
+   "speaker": null,
+   "text": "think a lot about um the i would say that right now there is way too much emphasis on single machine"
+  },
+  {
+   "start": 3169.07,
+   "end": 3175.61,
+   "speaker": null,
+   "text": "local LLM or agent workflows. Here's what I mean by that is like you pull up any framework in the"
+  },
+  {
+   "start": 3175.61,
+   "end": 3181.61,
+   "speaker": null,
+   "text": "world to run LLM things or to build an agentic workflow. And it's like happening in a local"
+  },
+  {
+   "start": 3181.61,
+   "end": 3187.85,
+   "speaker": null,
+   "text": "process on your machine. It spins up like an input field in your terminal. And then you have to like"
+  },
+  {
+   "start": 3187.85,
+   "end": 3192.49,
+   "speaker": null,
+   "text": "type your answer or what your favorite color is. And then it goes and writes you up like a poem"
+  },
+  {
+   "start": 3192.49,
+   "end": 3197.95,
+   "speaker": null,
+   "text": "or something like this. But businesses who are building LLM workflows or building on agents"
+  },
+  {
+   "start": 3197.95,
+   "end": 3204.39,
+   "speaker": null,
+   "text": "at the model level, we see that Frontier models are accounting for, sorry, Frontier model"
+  },
+  {
+   "start": 3204.39,
+   "end": 3211.79,
+   "speaker": null,
+   "text": "providers are accounting for a lot of the core sources of failure. So structured outputs from"
+  },
+  {
+   "start": 3211.79,
+   "end": 3217.17,
+   "speaker": null,
+   "text": "OpenAI managed to wipe out just a whole host of your like classic resiliency issues."
+  },
+  {
+   "start": 3217.79,
+   "end": 3224.65,
+   "speaker": null,
+   "text": "And the resiliency issues, I think are going to be around planning. And so the ability to add"
+  },
+  {
+   "start": 3224.65,
+   "end": 3230.75,
+   "speaker": null,
+   "text": "like item potency and transactions to LLM workflows is really what we would invest more into."
+  },
+  {
+   "start": 3230.97,
+   "end": 3236.09,
+   "speaker": null,
+   "text": "You had a plan that executed 10 things in a row. You found out at the 11th step, the plan was bad,"
+  },
+  {
+   "start": 3236.39,
+   "end": 3240.29,
+   "speaker": null,
+   "text": "but you've already done 10 things. How do you walk that all back? You would do that with"
+  },
+  {
+   "start": 3240.29,
+   "end": 3247.47,
+   "speaker": null,
+   "text": "transactions. Where I am really interested in long-term is when Daniel asked earlier, like,"
+  },
+  {
+   "start": 3247.75,
+   "end": 3253.27,
+   "speaker": null,
+   "text": "talk to me about how I as a human go from like a locally running function to something that's"
+  },
+  {
+   "start": 3253.27,
+   "end": 3259.47,
+   "speaker": null,
+   "text": "running elsewhere. I think that the me as a human part of that is going to be is to go away, right?"
+  },
+  {
+   "start": 3259.55,
+   "end": 3266.25,
+   "speaker": null,
+   "text": "And that it's often going to be an LLM in the course of solving a problem decides that it needs"
+  },
+  {
+   "start": 3266.25,
+   "end": 3271.89,
+   "speaker": null,
+   "text": "to create and massively parallelize a function to call out to. And so now you need to be able"
+  },
+  {
+   "start": 3271.89,
+   "end": 3278.99,
+   "speaker": null,
+   "text": "to give an LLM on demand, the ability to create and provision infrastructure and submit a whole"
+  },
+  {
+   "start": 3278.99,
+   "end": 3284.77,
+   "speaker": null,
+   "text": "bunch of jobs to it. And so while we've built Prefect to be something so easy a human can"
+  },
+  {
+   "start": 3284.77,
+   "end": 3290.05,
+   "speaker": null,
+   "text": "understand, that's going to play into a lot of strengths of how do we expose an API that can"
+  },
+  {
+   "start": 3290.05,
+   "end": 3294.37,
+   "speaker": null,
+   "text": "really be taken advantage by an LLM, if that's the intended audience of how to provision"
+  },
+  {
+   "start": 3294.37,
+   "end": 3302.57,
+   "speaker": null,
+   "text": "infrastructure. The third piece is at companies now, you'll have so many teams that are basically"
+  },
+  {
+   "start": 3302.57,
+   "end": 3308.27,
+   "speaker": null,
+   "text": "building LLM workflows in parallel to each other. So you'll have like the conversation team that's"
+  },
+  {
+   "start": 3308.27,
+   "end": 3313.79,
+   "speaker": null,
+   "text": "trying to build in LLMs into how it talks to customers. And then you'll have the platform"
+  },
+  {
+   "start": 3313.79,
+   "end": 3320.23,
+   "speaker": null,
+   "text": "team, which is trying to use it to give feedback on internal pull requests. You'll have teams that"
+  },
+  {
+   "start": 3320.23,
+   "end": 3327.27,
+   "speaker": null,
+   "text": "are trying to use a bit more of human in the loop for commenting on a design doc, something"
+  },
+  {
+   "start": 3327.27,
+   "end": 3334.33,
+   "speaker": null,
+   "text": "like this. But fundamentally, you have tens of thousands of parallelized executions or calls"
+  },
+  {
+   "start": 3334.33,
+   "end": 3340.45,
+   "speaker": null,
+   "text": "against LLM APIs. So how do you solve that coordination problem across the programs that"
+  },
+  {
+   "start": 3340.45,
+   "end": 3347.79,
+   "speaker": null,
+   "text": "are trying to invoke LLMs? And so really trying to figure out, if I have 10,000 agents all trying"
+  },
+  {
+   "start": 3347.79,
+   "end": 3353.05,
+   "speaker": null,
+   "text": "to access the same resource at the same time, how do you govern that in a way that doesn't"
+  },
+  {
+   "start": 3353.05,
+   "end": 3358.29,
+   "speaker": null,
+   "text": "cause them all to crash? If I have 10,000 engineers that are all trying to access the"
+  },
+  {
+   "start": 3358.29,
+   "end": 3363.49,
+   "speaker": null,
+   "text": "same LLM API, how do I make sure that they don't all consume the same token budget all at the same"
+  },
+  {
+   "start": 3363.49,
+   "end": 3370.17,
+   "speaker": null,
+   "text": "time. So that's a bit more on the practical side of like, you know, future of agents, future of LLMs"
+  },
+  {
+   "start": 3370.17,
+   "end": 3376.99,
+   "speaker": null,
+   "text": "aside, there is still a very, very interesting fundamental engineering question, which is"
+  },
+  {
+   "start": 3376.99,
+   "end": 3386.97,
+   "speaker": null,
+   "text": "how do you get tens of thousands of concurrent API calls to OpenAI or Anthropoc all behave sanely"
+  },
+  {
+   "start": 3386.97,
+   "end": 3392.57,
+   "speaker": null,
+   "text": "and not lean into a commons problem of everybody cannibalizing the same data resource? And so"
+  },
+  {
+   "start": 3392.57,
+   "end": 3396.15,
+   "speaker": null,
+   "text": "that's like the very boring thing that i like to think about it but but orchestration is one of"
+  },
+  {
+   "start": 3396.15,
+   "end": 3401.37,
+   "speaker": null,
+   "text": "these like very fun but ultimately like worst case scenario disaster planning style things"
+  },
+  {
+   "start": 3401.37,
+   "end": 3408.19,
+   "speaker": null,
+   "text": "well we we love the the boring stuff here which is actually not boring and i think a lot of a lot"
+  },
+  {
+   "start": 3408.19,
+   "end": 3413.01,
+   "speaker": null,
+   "text": "of people want to think more about because they do have the desire to put these these workflows"
+  },
+  {
+   "start": 3413.01,
+   "end": 3420.03,
+   "speaker": null,
+   "text": "into into production right yep which is yeah of course um on on your all's mind and and what"
+  },
+  {
+   "start": 3420.03,
+   "end": 3426.19,
+   "speaker": null,
+   "text": "you're digging into and yeah just really appreciate you taking time to join us adam it was a a great"
+  },
+  {
+   "start": 3426.19,
+   "end": 3431.39,
+   "speaker": null,
+   "text": "conversation and we're i would encourage people we'll include the links in the show notes but go"
+  },
+  {
+   "start": 3431.39,
+   "end": 3437.19,
+   "speaker": null,
+   "text": "check out the docs for prefect and marvin and control flow try out some of these things on your"
+  },
+  {
+   "start": 3437.19,
+   "end": 3443.97,
+   "speaker": null,
+   "text": "own like adam said you can pip install prefect and you know be off to the races so no reason not to"
+  },
+  {
+   "start": 3443.97,
+   "end": 3448.87,
+   "speaker": null,
+   "text": "try it out and um yeah thank you so much adam for for taking time and joining us my pleasure"
+  },
+  {
+   "start": 3449.09,
+   "end": 3449.71,
+   "speaker": null,
+   "text": "Thanks so much, guys."
+  },
+  {
+   "start": 3451.91,
+   "end": 3461.0,
+   "speaker": null,
+   "text": "All right, that is Practical AI for this week."
+  },
+  {
+   "start": 3461.8,
+   "end": 3462.82,
+   "speaker": null,
+   "text": "Subscribe now."
+  },
+  {
+   "start": 3463.0,
+   "end": 3468.0,
+   "speaker": null,
+   "text": "If you haven't already, head to practicalai.fm for all the ways."
+  },
+  {
+   "start": 3468.0,
+   "end": 3473.3,
+   "speaker": null,
+   "text": "And join our free Slack team where you can hang out with Daniel, Chris, and the entire"
+  },
+  {
+   "start": 3473.3,
+   "end": 3474.4,
+   "speaker": null,
+   "text": "ChangeLog community."
+  },
+  {
+   "start": 3474.96,
+   "end": 3479.62,
+   "speaker": null,
+   "text": "Sign up today at practicalai.fm slash community."
+  },
+  {
+   "start": 3479.62,
+   "end": 3485.98,
+   "speaker": null,
+   "text": "thanks again to our partners at fly.io to our beat freaking residents breakmaster cylinder"
+  },
+  {
+   "start": 3485.98,
+   "end": 3490.82,
+   "speaker": null,
+   "text": "and to you for listening we appreciate you spending time with us that's all for now"
+  },
+  {
+   "start": 3490.82,
+   "end": 3492.74,
+   "speaker": null,
+   "text": "we'll talk to you again next time"
+  }
+ ]
+}

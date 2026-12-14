@@ -1,0 +1,2790 @@
+{
+ "filename": "16a0ab4c4c760cfa",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Automated cartography using AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Your feed might be dominated by LLMs these days, but there are some amazing things happening in computer vision that you shouldn’t ignore! In this episode, we bring you one of those amazing stories from Gabriel Ortiz, who is working with the government of Cantabria in"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Spain to automate cartography and apply AI to geospatial analysis. We hear about how AI tooling fits into the GIS workflow, and Gabriel shares some of his recent work (including work that can identify individual people, invasive plant species, building and more from aerial survey data). Sponsors:"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Typesense – Lightning fast, globally distributed Search-as-a-Service that runs in memory. You literally can’t"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "get any faster! Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today. Featuring: Gabriel Ortiz – LinkedIn Daniel Whitenack – Website, GitHub, X Show Notes: Automated cartography (integration of different models: buildings, roads, vegetation)"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Detecting and tracking the expansion of forests (period 1957-2020) using both legacy and modern imagery Tracking invader species Tracking urban growth with AI Spatial behavior in beaches using AI Inference with SAM (Meta’s Segment Anything Model) over urban"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "areas/viewer.html?webmap=4af373c294e24394ae25e4acadab71cc SuperResolution on aerial or satellite imagery More of the work of Gabriel and his team can be seen here and also on his LinkedIn profile Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.8,
+   "end": 8.64,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.22,
+   "end": 18.78,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.24,
+   "end": 24.66,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.94,
+   "end": 26.76,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 26.76,
+   "end": 28.5,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.8,
+   "end": 32.06,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.44,
+   "end": 33.64,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 34.02,
+   "end": 36.04,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 42.88,
+   "end": 49.66,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I'm a data scientist and"
+  },
+  {
+   "start": 49.66,
+   "end": 58.0,
+   "speaker": null,
+   "text": "founder at PredictionGuard. And I am really excited today because my life has been filled"
+  },
+  {
+   "start": 58.0,
+   "end": 64.32,
+   "speaker": null,
+   "text": "with large language models for the past months, and I feel inundated with information about those."
+  },
+  {
+   "start": 64.68,
+   "end": 70.76,
+   "speaker": null,
+   "text": "But there's so much going on, so many amazing things happening in the AI world outside of the"
+  },
+  {
+   "start": 70.76,
+   "end": 78.28,
+   "speaker": null,
+   "text": "text modality. And today we have with us Gabriel Ortiz, who is Principal Geospatial"
+  },
+  {
+   "start": 78.28,
+   "end": 84.2,
+   "speaker": null,
+   "text": "Information Officer at the Government of Cantabria in Spain. Welcome, Gabriel. How's it going?"
+  },
+  {
+   "start": 84.64,
+   "end": 90.06,
+   "speaker": null,
+   "text": "Thank you. Thank you. Thanks for having me on and giving me the opportunity to share with you and"
+  },
+  {
+   "start": 90.06,
+   "end": 95.24,
+   "speaker": null,
+   "text": "the audience what we have been up to in the last few years regarding geospatial analysis and"
+  },
+  {
+   "start": 95.24,
+   "end": 101.0,
+   "speaker": null,
+   "text": "particularly artificial intelligence yeah and one of the things that stood out when when we"
+  },
+  {
+   "start": 101.0,
+   "end": 105.84,
+   "speaker": null,
+   "text": "started talking well first of all you're you're a listener of the show so i love it that you now"
+  },
+  {
+   "start": 105.84,
+   "end": 111.44,
+   "speaker": null,
+   "text": "get to be a guest on the show um that's so wonderful i'm glad that we have listeners who"
+  },
+  {
+   "start": 111.44,
+   "end": 118.84,
+   "speaker": null,
+   "text": "are doing amazing things as practitioners but also uh you're you're in spain which is is one of my"
+  },
+  {
+   "start": 118.84,
+   "end": 124.68,
+   "speaker": null,
+   "text": "favorite places i did my collaborators during my grad school days were in san sebastian and i"
+  },
+  {
+   "start": 124.68,
+   "end": 130.38,
+   "speaker": null,
+   "text": "spent time there and I know there's so much innovation happening in that region and in Spain"
+  },
+  {
+   "start": 130.38,
+   "end": 137.28,
+   "speaker": null,
+   "text": "in particular. What's it like to be working in AI in Spain? Well, Spain is, I think, is a great"
+  },
+  {
+   "start": 137.28,
+   "end": 144.1,
+   "speaker": null,
+   "text": "country to find professionals in all the branches of engineering and there are many things happening"
+  },
+  {
+   "start": 144.1,
+   "end": 152.9,
+   "speaker": null,
+   "text": "in the AI industry. There is a lot of good, you know, environment of startups growing and I"
+  },
+  {
+   "start": 152.9,
+   "end": 158.0,
+   "speaker": null,
+   "text": "really encourage you to engage and contract people from Spain."
+  },
+  {
+   "start": 158.5,
+   "end": 164.14,
+   "speaker": null,
+   "text": "Yeah, that's so great. And not only is there amazing work going on there, but it's one of"
+  },
+  {
+   "start": 164.14,
+   "end": 169.28,
+   "speaker": null,
+   "text": "the most beautiful places I've been. And even when you logged in, so our listeners can't see it, but"
+  },
+  {
+   "start": 169.28,
+   "end": 175.9,
+   "speaker": null,
+   "text": "I see the beautiful sunshine and trees and town behind you through your windows. So I'm a little"
+  },
+  {
+   "start": 175.9,
+   "end": 183.16,
+   "speaker": null,
+   "text": "bit jealous. You mentioned San Sebastian. I am pretty close to San Sebastian. Santander is a"
+  },
+  {
+   "start": 183.16,
+   "end": 190.62,
+   "speaker": null,
+   "text": "really, really beautiful city. Yeah. Yeah. So we mentioned that you work in geospatial. I know,"
+  },
+  {
+   "start": 190.82,
+   "end": 197.5,
+   "speaker": null,
+   "text": "so I've been on the Mapscaping podcast a few times, which has been fun. And I know that that"
+  },
+  {
+   "start": 197.5,
+   "end": 205.44,
+   "speaker": null,
+   "text": "industry is really wrestling with kind of uses of deep learning, uses of AI and understanding how"
+  },
+  {
+   "start": 205.44,
+   "end": 213.56,
+   "speaker": null,
+   "text": "to integrate that into workflows. If my understanding is right, you didn't come from a data science"
+  },
+  {
+   "start": 213.56,
+   "end": 221.0,
+   "speaker": null,
+   "text": "researcher sort of background into this topic. You came more from the geospatial side. So"
+  },
+  {
+   "start": 221.0,
+   "end": 228.58,
+   "speaker": null,
+   "text": "could you tell us a little bit about how as a geospatial practitioner, you first started"
+  },
+  {
+   "start": 228.58,
+   "end": 235.84,
+   "speaker": null,
+   "text": "kind of dipping your toes into deep learning and understanding what it meant for your industry?"
+  },
+  {
+   "start": 236.28,
+   "end": 243.88,
+   "speaker": null,
+   "text": "Sure. I have been working in the spatial industry for more than 30 years. I started working for"
+  },
+  {
+   "start": 243.88,
+   "end": 250.2,
+   "speaker": null,
+   "text": "topographic control, pathometric control of works. Then I moved on to engineering companies,"
+  },
+  {
+   "start": 250.2,
+   "end": 259.24,
+   "speaker": null,
+   "text": "designing highways and railroads dealing with environmental data and always using GIS which stands"
+  },
+  {
+   "start": 259.24,
+   "end": 265.4,
+   "speaker": null,
+   "text": "for Geographical Information System and as many of you know it's a technology that lets you operate"
+  },
+  {
+   "start": 265.4,
+   "end": 273.48,
+   "speaker": null,
+   "text": "and do analysis over a huge amount of data. Then I started to work for Government de Cantabria. I am"
+  },
+  {
+   "start": 273.48,
+   "end": 278.72,
+   "speaker": null,
+   "text": "And now in the role of principal geospatial officer, as you mentioned."
+  },
+  {
+   "start": 279.28,
+   "end": 287.6,
+   "speaker": null,
+   "text": "But literally, if you translate directly from Spanish, it would be something like chief of the service of cartography and GIS."
+  },
+  {
+   "start": 287.84,
+   "end": 301.58,
+   "speaker": null,
+   "text": "My role here is not only being in charge of the data production, but also in the development of the infrastructure for the analysis of geospatial data within our organization."
+  },
+  {
+   "start": 301.58,
+   "end": 308.22,
+   "speaker": null,
+   "text": "It means for our staff, but also for our stakeholders outside, which is something very"
+  },
+  {
+   "start": 308.22,
+   "end": 312.9,
+   "speaker": null,
+   "text": "important for us, for the citizenship, for the community and for the companies that are"
+  },
+  {
+   "start": 312.9,
+   "end": 314.34,
+   "speaker": null,
+   "text": "working with geospatial data."
+  },
+  {
+   "start": 314.96,
+   "end": 321.78,
+   "speaker": null,
+   "text": "Me and my team, we have something very ingrained in our DNA, which is the public service that"
+  },
+  {
+   "start": 321.78,
+   "end": 326.22,
+   "speaker": null,
+   "text": "we provide using AI and using another set of technologies."
+  },
+  {
+   "start": 326.4,
+   "end": 331.4,
+   "speaker": null,
+   "text": "And we every day try to do our best to fulfill with that target."
+  },
+  {
+   "start": 331.58,
+   "end": 341.78,
+   "speaker": null,
+   "text": "Yeah, it's really, really inspiring to hear kind of the motivations behind how you think about doing your work and the people you're serving, which is so great."
+  },
+  {
+   "start": 341.78,
+   "end": 351.6,
+   "speaker": null,
+   "text": "I'm wondering, just practically, you mentioned kind of GIS tooling and, you know, the processing of data in that space."
+  },
+  {
+   "start": 351.6,
+   "end": 360.72,
+   "speaker": null,
+   "text": "of course, deep learning and the AI space has its own sort of unique tooling and sometimes weird"
+  },
+  {
+   "start": 360.72,
+   "end": 368.04,
+   "speaker": null,
+   "text": "tooling. So I'm wondering, could you comment in terms of what is it like for a geospatial"
+  },
+  {
+   "start": 368.04,
+   "end": 375.12,
+   "speaker": null,
+   "text": "practitioner to start adopting deep learning techniques and all of that, which I'm assuming"
+  },
+  {
+   "start": 375.12,
+   "end": 381.46,
+   "speaker": null,
+   "text": "have a different set of tools than geospatial people have used in the past? So what is the"
+  },
+  {
+   "start": 381.46,
+   "end": 389.0,
+   "speaker": null,
+   "text": "current state of, you know, the tooling around mixing deep learning with geospatial? Is it"
+  },
+  {
+   "start": 389.0,
+   "end": 393.26,
+   "speaker": null,
+   "text": "difficult? Is it fairly segmented? Or is it more integrated at this point?"
+  },
+  {
+   "start": 393.26,
+   "end": 400.06,
+   "speaker": null,
+   "text": "Well, at first sight, it seems daunting and intimidating. But I have to say that it is not"
+  },
+  {
+   "start": 400.06,
+   "end": 406.62,
+   "speaker": null,
+   "text": "so difficult, right? Just to demystify a little bit the AI technology. As you mentioned before,"
+  },
+  {
+   "start": 406.62,
+   "end": 414.48,
+   "speaker": null,
+   "text": "I am not a researcher on AI. I am an expert in geospatial industry. And I will tell you my story,"
+  },
+  {
+   "start": 414.6,
+   "end": 421.32,
+   "speaker": null,
+   "text": "how I began. My first, you know, contact, or at least the first time that I pay attention to AI"
+  },
+  {
+   "start": 421.32,
+   "end": 427.44,
+   "speaker": null,
+   "text": "was in 2012 with AlexNet, what happened in the ImageNet challenge. At that point in time,"
+  },
+  {
+   "start": 427.56,
+   "end": 434.3,
+   "speaker": null,
+   "text": "classification of images was great, but it was not very applicable to the geospatial industry. You"
+  },
+  {
+   "start": 434.3,
+   "end": 440.06,
+   "speaker": null,
+   "text": "No, it has an application and you can leverage that, but it is not what we do every day."
+  },
+  {
+   "start": 440.68,
+   "end": 445.8,
+   "speaker": null,
+   "text": "Previous to that, I have to say that it was in 2010 or 2011, something like that."
+  },
+  {
+   "start": 445.8,
+   "end": 452.18,
+   "speaker": null,
+   "text": "I knew about the work of NVIDIA with the GPUs, the general purpose GPUs."
+  },
+  {
+   "start": 452.44,
+   "end": 456.72,
+   "speaker": null,
+   "text": "I think Bill Daly talked about this in one of your early episodes."
+  },
+  {
+   "start": 456.72,
+   "end": 459.58,
+   "speaker": null,
+   "text": "and that was very interesting for me"
+  },
+  {
+   "start": 459.58,
+   "end": 461.12,
+   "speaker": null,
+   "text": "because in the geospatial industry"
+  },
+  {
+   "start": 461.12,
+   "end": 463.48,
+   "speaker": null,
+   "text": "we often have a lot of"
+  },
+  {
+   "start": 463.48,
+   "end": 465.42,
+   "speaker": null,
+   "text": "demanding in terms of"
+  },
+  {
+   "start": 465.42,
+   "end": 467.34,
+   "speaker": null,
+   "text": "computing power. When we operate"
+  },
+  {
+   "start": 467.34,
+   "end": 469.38,
+   "speaker": null,
+   "text": "with what we call raster data"
+  },
+  {
+   "start": 469.38,
+   "end": 471.48,
+   "speaker": null,
+   "text": "which is no more than data"
+  },
+  {
+   "start": 471.48,
+   "end": 473.38,
+   "speaker": null,
+   "text": "organized in a grid"
+  },
+  {
+   "start": 473.38,
+   "end": 475.02,
+   "speaker": null,
+   "text": "topologically in a grid"
+  },
+  {
+   "start": 475.02,
+   "end": 477.4,
+   "speaker": null,
+   "text": "for instance an image is raster"
+  },
+  {
+   "start": 477.4,
+   "end": 479.4,
+   "speaker": null,
+   "text": "data but also for example"
+  },
+  {
+   "start": 479.4,
+   "end": 481.42,
+   "speaker": null,
+   "text": "a digital terrain model"
+  },
+  {
+   "start": 481.42,
+   "end": 483.28,
+   "speaker": null,
+   "text": "which is a grid where you"
+  },
+  {
+   "start": 483.28,
+   "end": 485.36,
+   "speaker": null,
+   "text": "storage in every"
+  },
+  {
+   "start": 485.36,
+   "end": 491.84,
+   "speaker": null,
+   "text": "pixel in the center of every cell the value of the altitude of the terrain over the main sea level"
+  },
+  {
+   "start": 491.84,
+   "end": 499.28,
+   "speaker": null,
+   "text": "for example and you perform calculations over that digital models for instance you know getting the"
+  },
+  {
+   "start": 499.28,
+   "end": 505.52,
+   "speaker": null,
+   "text": "watershed or the viewshed of one part of the territory and that calculations can span for"
+  },
+  {
+   "start": 505.52,
+   "end": 511.18,
+   "speaker": null,
+   "text": "several days or even weeks because in spite that the mathematics underlying running under the hood"
+  },
+  {
+   "start": 511.18,
+   "end": 515.68,
+   "speaker": null,
+   "text": "are not very complex, what happens is that you have so many pixels"
+  },
+  {
+   "start": 515.68,
+   "end": 519.48,
+   "speaker": null,
+   "text": "that it ends up being very demanding."
+  },
+  {
+   "start": 520.2,
+   "end": 525.94,
+   "speaker": null,
+   "text": "And what NVIDIA started to do on those days was to be able"
+  },
+  {
+   "start": 525.94,
+   "end": 528.38,
+   "speaker": null,
+   "text": "to parallelize a lot of calculations."
+  },
+  {
+   "start": 528.38,
+   "end": 533.14,
+   "speaker": null,
+   "text": "And instead of using four computational threads on your GPU"
+  },
+  {
+   "start": 533.14,
+   "end": 537.76,
+   "speaker": null,
+   "text": "or eight computational threads, they were able to spread"
+  },
+  {
+   "start": 537.76,
+   "end": 542.76,
+   "speaker": null,
+   "text": "all the calculations among hundreds or even thousands of computational threads."
+  },
+  {
+   "start": 543.12,
+   "end": 546.22,
+   "speaker": null,
+   "text": "That caught my eye because it was very important for me."
+  },
+  {
+   "start": 546.32,
+   "end": 549.78,
+   "speaker": null,
+   "text": "But at that point in time, I thought, you are going to need, Gabriel, you are going"
+  },
+  {
+   "start": 549.78,
+   "end": 552.76,
+   "speaker": null,
+   "text": "to need a GPU, but not for artificial intelligence."
+  },
+  {
+   "start": 552.92,
+   "end": 557.78,
+   "speaker": null,
+   "text": "I was not thinking about that, but for calculations of a different nature."
+  },
+  {
+   "start": 557.78,
+   "end": 567.06,
+   "speaker": null,
+   "text": "Then in 2015, 2016, we witnessed the blossom of a whole new generation of deep model architectures."
+  },
+  {
+   "start": 567.06,
+   "end": 588.88,
+   "speaker": null,
+   "text": "Just to mention some of those who had a big impact in computer vision, ResNet in 2015, I think it was presented in 2016. I'm not very sure. Then Unet that has been extensively used. In 2017, the Facebook Artificial Intelligence Research Group presented and proposed Mask R-CNN."
+  },
+  {
+   "start": 588.88,
+   "end": 592.78,
+   "speaker": null,
+   "text": "You know, it was an evolution of FastRCNN."
+  },
+  {
+   "start": 593.66,
+   "end": 602.88,
+   "speaker": null,
+   "text": "And in 2018, I saw for the first time a demo within the geospatial realm of our data provider,"
+  },
+  {
+   "start": 603.06,
+   "end": 604.68,
+   "speaker": null,
+   "text": "which is Esri, actually."
+  },
+  {
+   "start": 604.94,
+   "end": 608.92,
+   "speaker": null,
+   "text": "I think you also have a couple of guys from Esri in a previous episode."
+  },
+  {
+   "start": 609.6,
+   "end": 616.26,
+   "speaker": null,
+   "text": "And what they were demonstrating is how you can detect swimming pools and oil rigs automatically"
+  },
+  {
+   "start": 616.26,
+   "end": 619.22,
+   "speaker": null,
+   "text": "using a single-shot detector in those days."
+  },
+  {
+   "start": 619.78,
+   "end": 622.94,
+   "speaker": null,
+   "text": "And that was kind of an aha moment for me"
+  },
+  {
+   "start": 622.94,
+   "end": 626.62,
+   "speaker": null,
+   "text": "because I realized, well, you have to invest your time."
+  },
+  {
+   "start": 627.18,
+   "end": 629.5,
+   "speaker": null,
+   "text": "This is going to be definitely a game changer"
+  },
+  {
+   "start": 629.5,
+   "end": 632.36,
+   "speaker": null,
+   "text": "and you have to start working on this."
+  },
+  {
+   "start": 633.12,
+   "end": 634.44,
+   "speaker": null,
+   "text": "So that was the moment."
+  },
+  {
+   "start": 634.72,
+   "end": 638.66,
+   "speaker": null,
+   "text": "And from that point, you know, there are two kinds of persons."
+  },
+  {
+   "start": 638.66,
+   "end": 642.26,
+   "speaker": null,
+   "text": "I will use a metaphor to explain that."
+  },
+  {
+   "start": 642.26,
+   "end": 649.24,
+   "speaker": null,
+   "text": "When you see the results of AI, some people think it's magic and everybody likes magic, magicians, you know."
+  },
+  {
+   "start": 649.74,
+   "end": 658.98,
+   "speaker": null,
+   "text": "Some people end up falling in love with the magicians, you know, they are obsessed with the persona and the mystery and the whole stick."
+  },
+  {
+   "start": 659.54,
+   "end": 663.46,
+   "speaker": null,
+   "text": "But some other people just want how the trick is done."
+  },
+  {
+   "start": 663.46,
+   "end": 665.98,
+   "speaker": null,
+   "text": "And I think I belong to the second group."
+  },
+  {
+   "start": 665.98,
+   "end": 674.98,
+   "speaker": null,
+   "text": "So it was not only that this looks like magic, the point was how this is done."
+  },
+  {
+   "start": 675.24,
+   "end": 677.92,
+   "speaker": null,
+   "text": "And from that point, I started to work."
+  },
+  {
+   "start": 678.16,
+   "end": 684.02,
+   "speaker": null,
+   "text": "We can delve into this if you want, but it's not so difficult, as I said before."
+  },
+  {
+   "start": 684.38,
+   "end": 685.28,
+   "speaker": null,
+   "text": "Yeah, that's so great."
+  },
+  {
+   "start": 685.42,
+   "end": 692.88,
+   "speaker": null,
+   "text": "Yeah, I think I applaud you for digging in and, you know, not too early where it was only a research topic,"
+  },
+  {
+   "start": 692.88,
+   "end": 708.28,
+   "speaker": null,
+   "text": "But as it started getting into practical applications, you really took that and figured out how to apply it within your context appropriately, which I think is maybe not everybody takes that approach."
+  },
+  {
+   "start": 708.44,
+   "end": 709.8,
+   "speaker": null,
+   "text": "So I appreciate that."
+  },
+  {
+   "start": 710.22,
+   "end": 718.28,
+   "speaker": null,
+   "text": "So with the tooling that you're using, I think maybe this is useful for people that haven't done geospatial as much."
+  },
+  {
+   "start": 718.28,
+   "end": 736.58,
+   "speaker": null,
+   "text": "So I know there's major tools like ArcGIS and other ones, and then you've got sort of like Jupyter Notebooks where you, you know, train models or GPU services where you can run inference and other things."
+  },
+  {
+   "start": 736.58,
+   "end": 758.72,
+   "speaker": null,
+   "text": "Have those merged at all? So from within the tooling that you're using as a GIS professional, has some of the deep learning tooling been integrated into those tools? Or is it mostly at this point for you, I'm going to export my data from the geospatial side and then use a notebook and then import it back in or something like that?"
+  },
+  {
+   "start": 758.72,
+   "end": 761.32,
+   "speaker": null,
+   "text": "Well, that's a smart question."
+  },
+  {
+   "start": 761.68,
+   "end": 765.9,
+   "speaker": null,
+   "text": "As I said before, our software provider is Esri."
+  },
+  {
+   "start": 766.1,
+   "end": 768.58,
+   "speaker": null,
+   "text": "We work with Esri for a number of years,"
+  },
+  {
+   "start": 768.94,
+   "end": 770.98,
+   "speaker": null,
+   "text": "and they are doing an excellent job"
+  },
+  {
+   "start": 770.98,
+   "end": 774.34,
+   "speaker": null,
+   "text": "in integrating many open source frameworks"
+  },
+  {
+   "start": 774.34,
+   "end": 775.66,
+   "speaker": null,
+   "text": "into their platform."
+  },
+  {
+   "start": 776.54,
+   "end": 780.24,
+   "speaker": null,
+   "text": "And I think because we try to follow the literature,"
+  },
+  {
+   "start": 780.5,
+   "end": 782.9,
+   "speaker": null,
+   "text": "but we are constantly falling behind, you know."
+  },
+  {
+   "start": 782.96,
+   "end": 784.86,
+   "speaker": null,
+   "text": "It's extremely difficult every week."
+  },
+  {
+   "start": 784.96,
+   "end": 785.3,
+   "speaker": null,
+   "text": "Me too."
+  },
+  {
+   "start": 786.34,
+   "end": 787.62,
+   "speaker": null,
+   "text": "It's impossible."
+  },
+  {
+   "start": 787.62,
+   "end": 799.6,
+   "speaker": null,
+   "text": "And even, you know, completing the puzzle and the issue of installing all the frameworks and putting everything into work can be very complex."
+  },
+  {
+   "start": 799.8,
+   "end": 804.58,
+   "speaker": null,
+   "text": "So we have a big advantage working with the Esri technology."
+  },
+  {
+   "start": 804.82,
+   "end": 810.36,
+   "speaker": null,
+   "text": "They have a team, research and development team based in India."
+  },
+  {
+   "start": 810.36,
+   "end": 817.02,
+   "speaker": null,
+   "text": "And I think these people are doing a great job facilitating the application of that."
+  },
+  {
+   "start": 817.02,
+   "end": 827.62,
+   "speaker": null,
+   "text": "In some of your previous episodes, you have been talking about UX interfaces for using artificial intelligence, whether or not it makes a difference."
+  },
+  {
+   "start": 828.2,
+   "end": 835.54,
+   "speaker": null,
+   "text": "And it really makes because it's a way of, you know, democratizing and making accessible the technology."
+  },
+  {
+   "start": 835.74,
+   "end": 837.28,
+   "speaker": null,
+   "text": "That is one part of the story."
+  },
+  {
+   "start": 837.28,
+   "end": 849.38,
+   "speaker": null,
+   "text": "I think it has facilitated a lot our work because you not only need the frameworks, you need all the platform to move across terabytes of data."
+  },
+  {
+   "start": 849.78,
+   "end": 854.76,
+   "speaker": null,
+   "text": "Your spatial industry is highly demanding in terms of the data that you have to work."
+  },
+  {
+   "start": 855.22,
+   "end": 858.02,
+   "speaker": null,
+   "text": "And it's not only the frameworks of open source."
+  },
+  {
+   "start": 858.46,
+   "end": 864.88,
+   "speaker": null,
+   "text": "It's how you prepare the labeling, how you structure the databases, how there is a lot of more science."
+  },
+  {
+   "start": 864.88,
+   "end": 878.32,
+   "speaker": null,
+   "text": "And also, apart from that, what I did is starting to gain the main concepts related with artificial intelligence from all the great resources that are completely free on the internet."
+  },
+  {
+   "start": 878.54,
+   "end": 891.3,
+   "speaker": null,
+   "text": "You know, on YouTube, you have lessons from the MIT, from Stanford that can introduce you to the simplest concepts such as a perceptron or a bad preparation or a stochastic ready descent."
+  },
+  {
+   "start": 891.3,
+   "end": 912.64,
+   "speaker": null,
+   "text": "So I designed for myself a twofold strategy. First, trying to gain experience with getting hands-on on off-the-shelf models, but at the same time, trying to also learn about the concepts underlying, pinpointing the AI world."
+  },
+  {
+   "start": 912.64,
+   "end": 930.1,
+   "speaker": null,
+   "text": "I think that's important. Many people think that artificial intelligence is a black box. It's not a black box. It's mathematics in action. Of course, it's not linear. You cannot fully predict what is going on, but many of the things can be understood."
+  },
+  {
+   "start": 930.1,
+   "end": 938.02,
+   "speaker": null,
+   "text": "Well, I love your perspective, Gabrielle, on how you've developed a mental model of how these technologies work."
+  },
+  {
+   "start": 938.14,
+   "end": 949.0,
+   "speaker": null,
+   "text": "I think that's an encouragement to others to both explore these technologies, but also keep in mind what they are and how they should interact with them as tools."
+  },
+  {
+   "start": 949.0,
+   "end": 959.06,
+   "speaker": null,
+   "text": "But I'm so fascinated by some of the projects that you've been able to accomplish during your time using this technology."
+  },
+  {
+   "start": 959.06,
+   "end": 965.56,
+   "speaker": null,
+   "text": "and I want to start diving into those a little bit. One of the ones that you pointed me to that"
+  },
+  {
+   "start": 965.56,
+   "end": 972.96,
+   "speaker": null,
+   "text": "was really fascinating reminded me of standing on the beach in San Sebastian, although it looks"
+  },
+  {
+   "start": 972.96,
+   "end": 978.74,
+   "speaker": null,
+   "text": "like you have really maybe more nice beaches up where you're at. So tell us a little bit about"
+  },
+  {
+   "start": 978.74,
+   "end": 986.54,
+   "speaker": null,
+   "text": "how standing on beaches and counting people on beaches, why is that important? And how did you"
+  },
+  {
+   "start": 986.54,
+   "end": 993.78,
+   "speaker": null,
+   "text": "get into this project of applying deep learning in that context? Yeah, definitely. I started working"
+  },
+  {
+   "start": 993.78,
+   "end": 1000.32,
+   "speaker": null,
+   "text": "with deep learning at the end. I think it was the end of 2019 or something like that. Then came the"
+  },
+  {
+   "start": 1000.32,
+   "end": 1006.4,
+   "speaker": null,
+   "text": "pandemic. And after the pandemic, you know, with the release of restrictions, somebody here at"
+  },
+  {
+   "start": 1006.4,
+   "end": 1012.32,
+   "speaker": null,
+   "text": "Government of Cantabria said, hey, we are a little bit worried about the possibility of having"
+  },
+  {
+   "start": 1012.32,
+   "end": 1018.1,
+   "speaker": null,
+   "text": "uncontrolled crowds on the beaches, because I have to say that Cantabria is a notable"
+  },
+  {
+   "start": 1018.1,
+   "end": 1024.66,
+   "speaker": null,
+   "text": "tourist destination. We have more than 100 beaches. So you can have a big problem in terms"
+  },
+  {
+   "start": 1024.66,
+   "end": 1031.8,
+   "speaker": null,
+   "text": "of spreading of the COVID-19. And they were worried. The first thing that they asked to me is"
+  },
+  {
+   "start": 1031.8,
+   "end": 1040.22,
+   "speaker": null,
+   "text": "how can we get a calculation of how many people we have in every beach and when the tide is up"
+  },
+  {
+   "start": 1040.22,
+   "end": 1042.92,
+   "speaker": null,
+   "text": "and when the tide is down and things like that."
+  },
+  {
+   "start": 1043.48,
+   "end": 1045.86,
+   "speaker": null,
+   "text": "But it was just a simple calculation"
+  },
+  {
+   "start": 1045.86,
+   "end": 1049.94,
+   "speaker": null,
+   "text": "in terms of the surface or the area that the beach has."
+  },
+  {
+   "start": 1050.4,
+   "end": 1052.96,
+   "speaker": null,
+   "text": "And I said, I think I can go further"
+  },
+  {
+   "start": 1052.96,
+   "end": 1054.96,
+   "speaker": null,
+   "text": "and I will count the people."
+  },
+  {
+   "start": 1055.18,
+   "end": 1057.42,
+   "speaker": null,
+   "text": "And they said, what? Are you crazy?"
+  },
+  {
+   "start": 1058.52,
+   "end": 1060.24,
+   "speaker": null,
+   "text": "Yeah, I'm not drunk."
+  },
+  {
+   "start": 1060.36,
+   "end": 1061.4,
+   "speaker": null,
+   "text": "I think I can do it"
+  },
+  {
+   "start": 1061.4,
+   "end": 1066.3,
+   "speaker": null,
+   "text": "because I had some experience using single-cell detectors"
+  },
+  {
+   "start": 1066.3,
+   "end": 1068.22,
+   "speaker": null,
+   "text": "and at that point in time,"
+  },
+  {
+   "start": 1068.22,
+   "end": 1070.4,
+   "speaker": null,
+   "text": "more models than single-shot detectors."
+  },
+  {
+   "start": 1071.18,
+   "end": 1073.02,
+   "speaker": null,
+   "text": "And it's what we did."
+  },
+  {
+   "start": 1073.22,
+   "end": 1075.24,
+   "speaker": null,
+   "text": "We started counting the people"
+  },
+  {
+   "start": 1075.24,
+   "end": 1077.04,
+   "speaker": null,
+   "text": "because normally we have an archive"
+  },
+  {
+   "start": 1077.04,
+   "end": 1080.08,
+   "speaker": null,
+   "text": "of aerial surveys conducted"
+  },
+  {
+   "start": 1080.08,
+   "end": 1084.18,
+   "speaker": null,
+   "text": "always as is normal in clear skies,"
+  },
+  {
+   "start": 1084.42,
+   "end": 1087.26,
+   "speaker": null,
+   "text": "sunny days when everybody's on the beach in summer."
+  },
+  {
+   "start": 1087.26,
+   "end": 1091.96,
+   "speaker": null,
+   "text": "So we had very well the behavior of use"
+  },
+  {
+   "start": 1091.96,
+   "end": 1095.04,
+   "speaker": null,
+   "text": "of every spatial behavior of use"
+  },
+  {
+   "start": 1095.04,
+   "end": 1097.48,
+   "speaker": null,
+   "text": "of every beach all across Cantabria."
+  },
+  {
+   "start": 1097.48,
+   "end": 1107.54,
+   "speaker": null,
+   "text": "At different days, different months, no matter if it is a weekend or a labor day, we had a huge amount of data to analyze."
+  },
+  {
+   "start": 1107.54,
+   "end": 1119.28,
+   "speaker": null,
+   "text": "And we developed some deep learning models that even if you are changing the input signal, that means changing the aerial survey, it works."
+  },
+  {
+   "start": 1119.28,
+   "end": 1123.2,
+   "speaker": null,
+   "text": "we could predict the sectors of every beach,"
+  },
+  {
+   "start": 1123.32,
+   "end": 1128.52,
+   "speaker": null,
+   "text": "not only in terms of absolute figures of population in a beach,"
+  },
+  {
+   "start": 1128.82,
+   "end": 1132.52,
+   "speaker": null,
+   "text": "but which are the sectors where the people try to concentrate."
+  },
+  {
+   "start": 1133.48,
+   "end": 1137.76,
+   "speaker": null,
+   "text": "And after that, we released a small application"
+  },
+  {
+   "start": 1137.76,
+   "end": 1140.9,
+   "speaker": null,
+   "text": "that you can see in the notes of the podcast"
+  },
+  {
+   "start": 1140.9,
+   "end": 1143.98,
+   "speaker": null,
+   "text": "when you can see some maps."
+  },
+  {
+   "start": 1144.5,
+   "end": 1146.9,
+   "speaker": null,
+   "text": "And just for curious interest,"
+  },
+  {
+   "start": 1146.9,
+   "end": 1161.88,
+   "speaker": null,
+   "text": "If you want to a place, I want to go to a beach and I would stay quiet and loosey-goosey and, you know, without many disturbances, you can see what places are the most suitable for that use."
+  },
+  {
+   "start": 1162.78,
+   "end": 1167.18,
+   "speaker": null,
+   "text": "So it was a great experience, our first experience releasing something."
+  },
+  {
+   "start": 1167.68,
+   "end": 1172.26,
+   "speaker": null,
+   "text": "Yeah, that's so fascinating and it makes so much sense after you say it."
+  },
+  {
+   "start": 1172.26,
+   "end": 1177.18,
+   "speaker": null,
+   "text": "I know here I can think of so many more applications for something like this."
+  },
+  {
+   "start": 1177.34,
+   "end": 1183.22,
+   "speaker": null,
+   "text": "I know like in the in the U.S. national parks, you know, thinking about crowding and the"
+  },
+  {
+   "start": 1183.22,
+   "end": 1188.44,
+   "speaker": null,
+   "text": "impact on the natural environment or other things like that and helping plan out for"
+  },
+  {
+   "start": 1188.44,
+   "end": 1190.2,
+   "speaker": null,
+   "text": "crowds at certain points of the year."
+  },
+  {
+   "start": 1190.26,
+   "end": 1192.8,
+   "speaker": null,
+   "text": "There's there's so much practical use of this."
+  },
+  {
+   "start": 1193.02,
+   "end": 1197.76,
+   "speaker": null,
+   "text": "And this was amazing because, yeah, you took this knowledge that you had been building"
+  },
+  {
+   "start": 1197.76,
+   "end": 1204.26,
+   "speaker": null,
+   "text": "up and really applied it in the moment during COVID-19 when there was this specific need."
+  },
+  {
+   "start": 1204.42,
+   "end": 1210.82,
+   "speaker": null,
+   "text": "But then it sounds like there's continued usage past that, because even if I'm just a"
+  },
+  {
+   "start": 1210.82,
+   "end": 1215.14,
+   "speaker": null,
+   "text": "consumer, like I'm a normal citizen and I want to enjoy the beaches, this information"
+  },
+  {
+   "start": 1215.14,
+   "end": 1216.4,
+   "speaker": null,
+   "text": "is really useful to me."
+  },
+  {
+   "start": 1216.4,
+   "end": 1223.56,
+   "speaker": null,
+   "text": "I know myself, I probably would go to the quiet places of the beach and sit and listen"
+  },
+  {
+   "start": 1223.56,
+   "end": 1225.12,
+   "speaker": null,
+   "text": "to the waves."
+  },
+  {
+   "start": 1225.12,
+   "end": 1233.98,
+   "speaker": null,
+   "text": "There are much more interesting problems to try to solve than the one that I described now."
+  },
+  {
+   "start": 1234.28,
+   "end": 1242.46,
+   "speaker": null,
+   "text": "Later, we started to work trying to model certain aspects of how the territory works."
+  },
+  {
+   "start": 1243.02,
+   "end": 1250.06,
+   "speaker": null,
+   "text": "You have to understand the territory as a whole, as a living entity, where everything is related to everything."
+  },
+  {
+   "start": 1250.06,
+   "end": 1259.08,
+   "speaker": null,
+   "text": "So we started to slice every variable and try to address those variables with the help of AI."
+  },
+  {
+   "start": 1259.4,
+   "end": 1262.88,
+   "speaker": null,
+   "text": "For example, we have developed some interesting models."
+  },
+  {
+   "start": 1263.44,
+   "end": 1271.62,
+   "speaker": null,
+   "text": "We can delve into the, you know, the architectures you want used later on or whatever you have interested in."
+  },
+  {
+   "start": 1271.62,
+   "end": 1291.16,
+   "speaker": null,
+   "text": "But some interesting models for detecting and classifying vegetation, also for the evolution of urban growth, also for things like weird, like tracking cars, for example, that is like a kind of proxy of the society, how the society moves."
+  },
+  {
+   "start": 1291.16,
+   "end": 1300.5,
+   "speaker": null,
+   "text": "Because everything is on our aerial surveys, you only have to have the skills to bring back that information and convert it in something useful."
+  },
+  {
+   "start": 1301.16,
+   "end": 1308.52,
+   "speaker": null,
+   "text": "And we have been, as the years went by, we have been able to produce some more relevant results."
+  },
+  {
+   "start": 1308.8,
+   "end": 1314.94,
+   "speaker": null,
+   "text": "I will not talk about deep learning models, but about solutions for tracking the territory."
+  },
+  {
+   "start": 1314.94,
+   "end": 1318.64,
+   "speaker": null,
+   "text": "Yeah, and you've mentioned aerial surveys a couple of times."
+  },
+  {
+   "start": 1318.64,
+   "end": 1323.72,
+   "speaker": null,
+   "text": "It may be useful for those in our audience who don't work in geospatial."
+  },
+  {
+   "start": 1323.86,
+   "end": 1329.34,
+   "speaker": null,
+   "text": "They might have in their mind maps and things like Google Maps where, oh, I could go and"
+  },
+  {
+   "start": 1329.34,
+   "end": 1332.54,
+   "speaker": null,
+   "text": "I could look at a satellite image, but it's not current, right?"
+  },
+  {
+   "start": 1332.58,
+   "end": 1336.26,
+   "speaker": null,
+   "text": "It's maybe one photo that was taken some while back."
+  },
+  {
+   "start": 1336.5,
+   "end": 1341.22,
+   "speaker": null,
+   "text": "And you've talked about aerial surveys where you can actually learn, you know, both current"
+  },
+  {
+   "start": 1341.22,
+   "end": 1345.08,
+   "speaker": null,
+   "text": "information about what's going on in an area, but also historical information."
+  },
+  {
+   "start": 1345.76,
+   "end": 1353.04,
+   "speaker": null,
+   "text": "Could you just help our audience understand, like as a professional, what sort of data do you have access to?"
+  },
+  {
+   "start": 1353.2,
+   "end": 1357.46,
+   "speaker": null,
+   "text": "And how is that gathered practically and made available to you?"
+  },
+  {
+   "start": 1357.46,
+   "end": 1364.56,
+   "speaker": null,
+   "text": "Well, I have to say that everything that I have been talking about can be also executed with satellite images."
+  },
+  {
+   "start": 1365.02,
+   "end": 1370.54,
+   "speaker": null,
+   "text": "You know, there are some differences, but of course, you can do it with satellite images."
+  },
+  {
+   "start": 1370.54,
+   "end": 1382.76,
+   "speaker": null,
+   "text": "The reason that we work more with aerial surveys is because we are more focused on capturing this kind of information rather than working with satellite data."
+  },
+  {
+   "start": 1382.96,
+   "end": 1385.36,
+   "speaker": null,
+   "text": "My region, Cantabria, is not very big."
+  },
+  {
+   "start": 1385.6,
+   "end": 1394.74,
+   "speaker": null,
+   "text": "And we have in Spain a national plan that covers every three years all the country with aerial surveys."
+  },
+  {
+   "start": 1395.32,
+   "end": 1398.26,
+   "speaker": null,
+   "text": "And also we have a repository of satellite images."
+  },
+  {
+   "start": 1398.26,
+   "end": 1402.1,
+   "speaker": null,
+   "text": "So anyway, you can do both of the input signals."
+  },
+  {
+   "start": 1402.72,
+   "end": 1404.6,
+   "speaker": null,
+   "text": "The results will differ slightly."
+  },
+  {
+   "start": 1405.18,
+   "end": 1412.68,
+   "speaker": null,
+   "text": "But apart from image capture with sensor, no matter if it is airborne or satellite sensor,"
+  },
+  {
+   "start": 1413.28,
+   "end": 1416.08,
+   "speaker": null,
+   "text": "we also work with a range of technologies."
+  },
+  {
+   "start": 1416.3,
+   "end": 1418.56,
+   "speaker": null,
+   "text": "For example, LiDAR data."
+  },
+  {
+   "start": 1418.98,
+   "end": 1423.36,
+   "speaker": null,
+   "text": "I know that many of the audience have been working with LiDAR data."
+  },
+  {
+   "start": 1424.14,
+   "end": 1425.98,
+   "speaker": null,
+   "text": "LiDAR can be also airborne."
+  },
+  {
+   "start": 1425.98,
+   "end": 1432.28,
+   "speaker": null,
+   "text": "In fact, it was the origin of the technology later using from a plane, you know."
+  },
+  {
+   "start": 1432.84,
+   "end": 1437.66,
+   "speaker": null,
+   "text": "And it has been increasingly important in our domain."
+  },
+  {
+   "start": 1438.24,
+   "end": 1446.72,
+   "speaker": null,
+   "text": "We also work with, you know, system of records with traditional databases and a number of things."
+  },
+  {
+   "start": 1446.72,
+   "end": 1455.96,
+   "speaker": null,
+   "text": "If I had to say something about my job, that is extremely interesting because one day we are working with COVID data, for example."
+  },
+  {
+   "start": 1456.58,
+   "end": 1462.58,
+   "speaker": null,
+   "text": "Another day you are working with energy data, another work with environmental data."
+  },
+  {
+   "start": 1463.2,
+   "end": 1467.56,
+   "speaker": null,
+   "text": "The government of Cantabria has powers and duties in many domains."
+  },
+  {
+   "start": 1467.56,
+   "end": 1474.88,
+   "speaker": null,
+   "text": "It's kind of one of your states, if you forget the difference of area cover."
+  },
+  {
+   "start": 1475.12,
+   "end": 1482.36,
+   "speaker": null,
+   "text": "Only Texas or Florida, I think Spain is in the middle between the area of Texas and Florida."
+  },
+  {
+   "start": 1482.54,
+   "end": 1484.34,
+   "speaker": null,
+   "text": "It's something in between, but the whole country."
+  },
+  {
+   "start": 1484.34,
+   "end": 1486.64,
+   "speaker": null,
+   "text": "And my region is quite small."
+  },
+  {
+   "start": 1487.04,
+   "end": 1491.64,
+   "speaker": null,
+   "text": "But it's a very interesting place to work with because of that reason."
+  },
+  {
+   "start": 1492.04,
+   "end": 1497.38,
+   "speaker": null,
+   "text": "And the data comes from many different technologies and many different databases."
+  },
+  {
+   "start": 1498.26,
+   "end": 1505.44,
+   "speaker": null,
+   "text": "This is a changelog news break."
+  },
+  {
+   "start": 1506.38,
+   "end": 1516.46,
+   "speaker": null,
+   "text": "OpenObserve is a cloud-native observability platform built specifically for logs, metrics, traces, and analytics designed to work at petabyte scale."
+  },
+  {
+   "start": 1516.88,
+   "end": 1517.68,
+   "speaker": null,
+   "text": "Huge!"
+  },
+  {
+   "start": 1517.68,
+   "end": 1524.0,
+   "speaker": null,
+   "text": "according to its creators quote it's very simple and easy to operate as opposed to elastic search"
+  },
+  {
+   "start": 1524.0,
+   "end": 1530.4,
+   "speaker": null,
+   "text": "which requires a couple dozen knobs to understand and tune with open observe you can get up and"
+  },
+  {
+   "start": 1530.4,
+   "end": 1535.14,
+   "speaker": null,
+   "text": "running in under two minutes it's a drop-in replacement for elastic search if you're just"
+  },
+  {
+   "start": 1535.14,
+   "end": 1541.48,
+   "speaker": null,
+   "text": "ingesting data using apis and searching using kibana kibana is not supported nor required with"
+  },
+  {
+   "start": 1541.48,
+   "end": 1546.48,
+   "speaker": null,
+   "text": "open observe open observe provides its own ui which does not require separate installation"
+  },
+  {
+   "start": 1546.48,
+   "end": 1554.1,
+   "speaker": null,
+   "text": "unlike cabana end quote an interesting offering indeed here's a couple choice quotes from the"
+  },
+  {
+   "start": 1554.1,
+   "end": 1562.98,
+   "speaker": null,
+   "text": "comment section user get to the choppa says quote i just tried this three days ago as someone running"
+  },
+  {
+   "start": 1562.98,
+   "end": 1567.56,
+   "speaker": null,
+   "text": "the home lab and hadn't set up logging yet it was a great find i didn't have to learn and combine"
+  },
+  {
+   "start": 1567.56,
+   "end": 1573.52,
+   "speaker": null,
+   "text": "three plus log technologies it's just a single all-in-one monitoring server with web ui dashboards"
+  },
+  {
+   "start": 1573.52,
+   "end": 1576.1,
+   "speaker": null,
+   "text": "log filtering slash search, et cetera."
+  },
+  {
+   "start": 1576.58,
+   "end": 1578.22,
+   "speaker": null,
+   "text": "RAM usage of the Docker container"
+  },
+  {
+   "start": 1578.22,
+   "end": 1580.26,
+   "speaker": null,
+   "text": "was under 100 megabytes, end quote."
+  },
+  {
+   "start": 1582.02,
+   "end": 1584.64,
+   "speaker": null,
+   "text": "And user Surge Axe says, quote,"
+  },
+  {
+   "start": 1585.0,
+   "end": 1586.64,
+   "speaker": null,
+   "text": "interesting product, thank you for the effort."
+  },
+  {
+   "start": 1587.0,
+   "end": 1588.42,
+   "speaker": null,
+   "text": "Definitely want to give it a try."
+  },
+  {
+   "start": 1588.74,
+   "end": 1590.48,
+   "speaker": null,
+   "text": "For me though, setting up a system"
+  },
+  {
+   "start": 1590.48,
+   "end": 1592.22,
+   "speaker": null,
+   "text": "is not the primary pain point today."
+  },
+  {
+   "start": 1592.76,
+   "end": 1593.64,
+   "speaker": null,
+   "text": "For what it's worth,"
+  },
+  {
+   "start": 1593.98,
+   "end": 1595.84,
+   "speaker": null,
+   "text": "signing up for a cloud service is not hard."
+  },
+  {
+   "start": 1596.38,
+   "end": 1599.38,
+   "speaker": null,
+   "text": "The problem starts at the ingestion point, end quote."
+  },
+  {
+   "start": 1599.64,
+   "end": 1603.06,
+   "speaker": null,
+   "text": "You just heard one of our five top stories"
+  },
+  {
+   "start": 1603.06,
+   "end": 1604.78,
+   "speaker": null,
+   "text": "from Monday's Changelog News."
+  },
+  {
+   "start": 1605.18,
+   "end": 1608.3,
+   "speaker": null,
+   "text": "Subscribe to the podcast to get all of the week's top stories"
+  },
+  {
+   "start": 1608.3,
+   "end": 1611.86,
+   "speaker": null,
+   "text": "and pop your email address in at changelog.com slash news"
+  },
+  {
+   "start": 1611.86,
+   "end": 1614.32,
+   "speaker": null,
+   "text": "to also receive our free companion email"
+  },
+  {
+   "start": 1614.32,
+   "end": 1617.56,
+   "speaker": null,
+   "text": "with even more developer news worth your attention."
+  },
+  {
+   "start": 1618.0,
+   "end": 1621.42,
+   "speaker": null,
+   "text": "Once again, that's changelog.com slash news."
+  },
+  {
+   "start": 1621.98,
+   "end": 1632.8,
+   "speaker": null,
+   "text": "So Gabrielle, we talked a bit about this kind of first project"
+  },
+  {
+   "start": 1632.8,
+   "end": 1635.68,
+   "speaker": null,
+   "text": "related to population and crowding on beaches,"
+  },
+  {
+   "start": 1635.68,
+   "end": 1637.64,
+   "speaker": null,
+   "text": "but you've done so much more."
+  },
+  {
+   "start": 1637.64,
+   "end": 1648.66,
+   "speaker": null,
+   "text": "Could you highlight a few of these things in terms of other things you've been able to identify or track with deep learning from these aerial surveys?"
+  },
+  {
+   "start": 1649.32,
+   "end": 1654.9,
+   "speaker": null,
+   "text": "Yeah, we have an extensive work in the detection of vegetation."
+  },
+  {
+   "start": 1654.9,
+   "end": 1667.24,
+   "speaker": null,
+   "text": "I have to say that we have been also only using supervised learning, that branch of the deep learning, and specifically working with different model architectures."
+  },
+  {
+   "start": 1667.64,
+   "end": 1674.56,
+   "speaker": null,
+   "text": "such as, I mentioned before, UNET, you know, Mascar, CNN, and some others."
+  },
+  {
+   "start": 1674.78,
+   "end": 1678.42,
+   "speaker": null,
+   "text": "Now we are testing now some Segment Anything model,"
+  },
+  {
+   "start": 1678.56,
+   "end": 1683.5,
+   "speaker": null,
+   "text": "but we haven't done anything with zero shot learning for production."
+  },
+  {
+   "start": 1683.86,
+   "end": 1688.84,
+   "speaker": null,
+   "text": "So what I am going to tell has been achieved using model architectures"
+  },
+  {
+   "start": 1688.84,
+   "end": 1692.44,
+   "speaker": null,
+   "text": "that have been almost forgotten for the community."
+  },
+  {
+   "start": 1692.66,
+   "end": 1696.22,
+   "speaker": null,
+   "text": "You know, everybody is focused on the SOTA architectures"
+  },
+  {
+   "start": 1696.22,
+   "end": 1705.32,
+   "speaker": null,
+   "text": "And there are so much that can be extracted from the old school of artificial intelligence, quote unquote, it's not so old, right?"
+  },
+  {
+   "start": 1705.82,
+   "end": 1713.2,
+   "speaker": null,
+   "text": "Yeah, yeah. And I think actually, this is maybe a misconception of people that occasionally we try to mention this on a show,"
+  },
+  {
+   "start": 1713.28,
+   "end": 1720.42,
+   "speaker": null,
+   "text": "the majority of applications across enterprise, not just in GIS, but in manufacturing or marketing,"
+  },
+  {
+   "start": 1720.42,
+   "end": 1725.96,
+   "speaker": null,
+   "text": "even. People think of marketing with generative AI, but the majority of applications are still"
+  },
+  {
+   "start": 1725.96,
+   "end": 1731.88,
+   "speaker": null,
+   "text": "traditional, quote, traditional machine learning. You know, there's a lot of scikit-learn models"
+  },
+  {
+   "start": 1731.88,
+   "end": 1738.32,
+   "speaker": null,
+   "text": "out there still, or there's just supervised learning, you know, models out there. And yeah,"
+  },
+  {
+   "start": 1738.32,
+   "end": 1743.16,
+   "speaker": null,
+   "text": "it's awesome to see, to highlight that here, because I think it is a misconception."
+  },
+  {
+   "start": 1743.7,
+   "end": 1749.76,
+   "speaker": null,
+   "text": "Yeah, because, you know, when a paper appears, normally they do not run out the possibilities"
+  },
+  {
+   "start": 1749.76,
+   "end": 1753.86,
+   "speaker": null,
+   "text": "of the model. The professionals who are not very"
+  },
+  {
+   "start": 1753.86,
+   "end": 1756.98,
+   "speaker": null,
+   "text": "specialists in the AI domain, but have"
+  },
+  {
+   "start": 1756.98,
+   "end": 1761.22,
+   "speaker": null,
+   "text": "a lot of knowledge in a specific domain out of AI,"
+  },
+  {
+   "start": 1761.76,
+   "end": 1765.28,
+   "speaker": null,
+   "text": "in my case, we can prepare and curate"
+  },
+  {
+   "start": 1765.28,
+   "end": 1769.72,
+   "speaker": null,
+   "text": "better labels. We can understand the process that we are"
+  },
+  {
+   "start": 1769.72,
+   "end": 1773.32,
+   "speaker": null,
+   "text": "trying to model. And we have so much"
+  },
+  {
+   "start": 1773.32,
+   "end": 1777.12,
+   "speaker": null,
+   "text": "to give and to propose to the community."
+  },
+  {
+   "start": 1777.12,
+   "end": 1783.1,
+   "speaker": null,
+   "text": "And that's one of the reasons that some people have said that your models are quite good."
+  },
+  {
+   "start": 1783.24,
+   "end": 1784.54,
+   "speaker": null,
+   "text": "How have you done it?"
+  },
+  {
+   "start": 1784.7,
+   "end": 1787.48,
+   "speaker": null,
+   "text": "It's a brand new architecture."
+  },
+  {
+   "start": 1787.66,
+   "end": 1789.74,
+   "speaker": null,
+   "text": "It's something that you have created on your own."
+  },
+  {
+   "start": 1789.92,
+   "end": 1792.22,
+   "speaker": null,
+   "text": "And I always say, no, it is not."
+  },
+  {
+   "start": 1792.34,
+   "end": 1802.34,
+   "speaker": null,
+   "text": "It's just using in a smart way model architectures proposed back in 2015, 2016, but with a lot of data, very well created."
+  },
+  {
+   "start": 1802.34,
+   "end": 1808.0,
+   "speaker": null,
+   "text": "I also have to say that the computer power that we have at our disposal is quite modest."
+  },
+  {
+   "start": 1808.4,
+   "end": 1814.82,
+   "speaker": null,
+   "text": "We don't have, from that point, something, you know, big or very extensive."
+  },
+  {
+   "start": 1815.14,
+   "end": 1817.86,
+   "speaker": null,
+   "text": "And the key is how you create the data."
+  },
+  {
+   "start": 1818.42,
+   "end": 1826.84,
+   "speaker": null,
+   "text": "Yeah, and one of the things that you had mentioned prior to recording was this idea of automated cartography"
+  },
+  {
+   "start": 1826.84,
+   "end": 1832.98,
+   "speaker": null,
+   "text": "as kind of an integration of a bunch of these different models that you've been working on."
+  },
+  {
+   "start": 1832.98,
+   "end": 1839.92,
+   "speaker": null,
+   "text": "I'm wondering if you could kind of first describe what do you mean by automated cartography?"
+  },
+  {
+   "start": 1840.3,
+   "end": 1844.32,
+   "speaker": null,
+   "text": "And maybe even for people that aren't familiar, what is cartography?"
+  },
+  {
+   "start": 1844.68,
+   "end": 1852.22,
+   "speaker": null,
+   "text": "And I'm assuming modern cartography isn't like Magellan getting out his paper"
+  },
+  {
+   "start": 1852.22,
+   "end": 1856.9,
+   "speaker": null,
+   "text": "and drawing maps on parchment paper or something."
+  },
+  {
+   "start": 1857.28,
+   "end": 1860.76,
+   "speaker": null,
+   "text": "But what does cartography look like these days?"
+  },
+  {
+   "start": 1860.96,
+   "end": 1867.44,
+   "speaker": null,
+   "text": "And then what do you mean by sort of automated cartography with these sorts of models?"
+  },
+  {
+   "start": 1867.44,
+   "end": 1872.94,
+   "speaker": null,
+   "text": "Well, cartography is the art and the science of trying to model the reality"
+  },
+  {
+   "start": 1872.94,
+   "end": 1878.4,
+   "speaker": null,
+   "text": "and extract the reality and plot it in a flat surface."
+  },
+  {
+   "start": 1878.4,
+   "end": 1885.02,
+   "speaker": null,
+   "text": "It's a science that has been developing for a number of centuries, from, you know, many centuries."
+  },
+  {
+   "start": 1885.62,
+   "end": 1897.78,
+   "speaker": null,
+   "text": "And up until now, it was highly dependent on the human ability to trace and to, you know, to draw everything on the surface of the earth."
+  },
+  {
+   "start": 1898.22,
+   "end": 1905.78,
+   "speaker": null,
+   "text": "As the technology has been developed from the 90s, we started to move very rapidly into digital technologies."
+  },
+  {
+   "start": 1905.78,
+   "end": 1914.16,
+   "speaker": null,
+   "text": "And the automation of the cartography has taken place not only with the advent of AI, but several decades before."
+  },
+  {
+   "start": 1914.66,
+   "end": 1926.14,
+   "speaker": null,
+   "text": "However, this is a revolution because we have never been able to produce high such degree of quality using so few people working."
+  },
+  {
+   "start": 1926.14,
+   "end": 1935.56,
+   "speaker": null,
+   "text": "There are some similar technologies like remote sensing, which is the part of the technology in charge of analyzing."
+  },
+  {
+   "start": 1935.78,
+   "end": 1941.06,
+   "speaker": null,
+   "text": "from imagery of satellites and, you know, producing cartography also."
+  },
+  {
+   "start": 1941.52,
+   "end": 1945.28,
+   "speaker": null,
+   "text": "You know, it recalls many things of the artificial intelligence,"
+  },
+  {
+   "start": 1945.46,
+   "end": 1948.54,
+   "speaker": null,
+   "text": "but it can match the results in many other fields."
+  },
+  {
+   "start": 1949.12,
+   "end": 1950.86,
+   "speaker": null,
+   "text": "So the revolution continues."
+  },
+  {
+   "start": 1951.08,
+   "end": 1955.82,
+   "speaker": null,
+   "text": "It started, as I said before, in the 80s, 90s,"
+  },
+  {
+   "start": 1955.82,
+   "end": 1958.32,
+   "speaker": null,
+   "text": "but now it's a complete revolution."
+  },
+  {
+   "start": 1958.32,
+   "end": 1961.64,
+   "speaker": null,
+   "text": "And I think that for the first time we are able,"
+  },
+  {
+   "start": 1961.64,
+   "end": 1984.38,
+   "speaker": null,
+   "text": "We have an example that you can check it out in the description of the podcast, but where we have been able to produce a map with basic coverage where you have trees, where you have shrub, where you have no vegetation, where you have buildings or roads or railroads completely generated by AI."
+  },
+  {
+   "start": 1984.38,
+   "end": 1999.8,
+   "speaker": null,
+   "text": "Of course, it has some mistakes, but we left on purpose, those mistakes on purpose, because we wanted that the rest of the community could evaluate the capacity and the ability of the models to work alone."
+  },
+  {
+   "start": 1999.8,
+   "end": 2027.44,
+   "speaker": null,
+   "text": "This is a question that just popped into my mind as you were talking about these models, what's possible. And, you know, it's not perfect, right? No AI system is perfect. So there's going to be mistakes. I'm wondering, as someone who's been in GIS and been a practitioner for, I think you said 30 years now, I also imagine that human based processes are error prone, or at least they're slow, right?"
+  },
+  {
+   "start": 2027.44,
+   "end": 2033.58,
+   "speaker": null,
+   "text": "So by the time a human maybe processes a certain map or something, things have been updated, right?"
+  },
+  {
+   "start": 2033.82,
+   "end": 2036.56,
+   "speaker": null,
+   "text": "And it's maybe not current anymore."
+  },
+  {
+   "start": 2037.3,
+   "end": 2052.8,
+   "speaker": null,
+   "text": "What do you think about the, what are the implications for maybe cartography or GIS as we move to the future where AI systems maybe can do things more up to date, but with some mistakes."
+  },
+  {
+   "start": 2052.8,
+   "end": 2063.74,
+   "speaker": null,
+   "text": "But they're up to date and can really maybe highlight certain areas that are incomplete or something combined with human efforts to correct those mistakes."
+  },
+  {
+   "start": 2063.74,
+   "end": 2081.76,
+   "speaker": null,
+   "text": "What do you see as this balance between trying to be automated with AI-based techniques and the role that human cartographers or GIS professionals play as these systems expand to more and more places?"
+  },
+  {
+   "start": 2081.76,
+   "end": 2095.3,
+   "speaker": null,
+   "text": "Yes, it's a very interesting question because, you know, one of the big problems that we have is to maintain up to date every single database that we release into the market for our stakeholders."
+  },
+  {
+   "start": 2095.74,
+   "end": 2100.96,
+   "speaker": null,
+   "text": "That's a very big problem because it's always difficult."
+  },
+  {
+   "start": 2101.62,
+   "end": 2108.56,
+   "speaker": null,
+   "text": "And one of the main advantages of artificial intelligence is that you can have a model and you know."
+  },
+  {
+   "start": 2109.06,
+   "end": 2117.68,
+   "speaker": null,
+   "text": "It will not probably work perfectly with the next area survey because it will have some differences in terms of colors or shadows or whatever."
+  },
+  {
+   "start": 2117.68,
+   "end": 2124.78,
+   "speaker": null,
+   "text": "But you can fine-tune or maybe you can train the model from scratch again."
+  },
+  {
+   "start": 2125.3,
+   "end": 2131.58,
+   "speaker": null,
+   "text": "I start from scratch with the training, and you can update something in a reasonable time frame."
+  },
+  {
+   "start": 2131.58,
+   "end": 2140.66,
+   "speaker": null,
+   "text": "So that is one of the things that I'm most attracted by, the capacity of updating things."
+  },
+  {
+   "start": 2141.46,
+   "end": 2143.48,
+   "speaker": null,
+   "text": "And it's a game changer, as I said before."
+  },
+  {
+   "start": 2143.9,
+   "end": 2150.02,
+   "speaker": null,
+   "text": "No other artificial intelligence offers things that other technologies really don't."
+  },
+  {
+   "start": 2150.5,
+   "end": 2153.24,
+   "speaker": null,
+   "text": "Yeah, and of course there's limitations."
+  },
+  {
+   "start": 2153.24,
+   "end": 2166.86,
+   "speaker": null,
+   "text": "You know, the expectation should never be that it solves all of our issues, but it also should be that it's going to solve some of our issues or solve some of our problems, but not all of them."
+  },
+  {
+   "start": 2167.1,
+   "end": 2176.24,
+   "speaker": null,
+   "text": "From your perspective, how do you think about the current limitations of AI within GIS and cartography?"
+  },
+  {
+   "start": 2176.92,
+   "end": 2179.66,
+   "speaker": null,
+   "text": "What are some of the things on your mind with respect to that?"
+  },
+  {
+   "start": 2179.66,
+   "end": 2207.28,
+   "speaker": null,
+   "text": "Yeah, I think, of course, you have to bear in mind that we have limitations. What happens to me also happens in teams in India or in the US that I am always seeing what they are doing. I would like to point out to limitations. One is the computing power. And another thing is the limitations of CNS, which is the technology that we are using right now, convolutional neural networks, right?"
+  },
+  {
+   "start": 2207.28,
+   "end": 2211.84,
+   "speaker": null,
+   "text": "And we can talk a little bit about model architectures and things."
+  },
+  {
+   "start": 2211.98,
+   "end": 2217.42,
+   "speaker": null,
+   "text": "In terms of computing power, I think it's worth delving into the role of GPUs"
+  },
+  {
+   "start": 2217.42,
+   "end": 2223.6,
+   "speaker": null,
+   "text": "because in the geospatial realm, it's not well understood why do we need a GPU."
+  },
+  {
+   "start": 2223.6,
+   "end": 2229.46,
+   "speaker": null,
+   "text": "And it's something, I don't know if it happens in other markets,"
+  },
+  {
+   "start": 2229.8,
+   "end": 2233.64,
+   "speaker": null,
+   "text": "but in our industry, when you talk to somebody about a GPU,"
+  },
+  {
+   "start": 2233.64,
+   "end": 2241.74,
+   "speaker": null,
+   "text": "And normally my fellows and mates, I don't know, they try to say it's something related with the IT department."
+  },
+  {
+   "start": 2241.88,
+   "end": 2243.9,
+   "speaker": null,
+   "text": "I don't want to be in charge of that."
+  },
+  {
+   "start": 2243.98,
+   "end": 2245.12,
+   "speaker": null,
+   "text": "But it's not at all."
+  },
+  {
+   "start": 2245.2,
+   "end": 2249.32,
+   "speaker": null,
+   "text": "You have to be aware of what technologies do you have for calculation."
+  },
+  {
+   "start": 2249.32,
+   "end": 2250.82,
+   "speaker": null,
+   "text": "The hardware is so important."
+  },
+  {
+   "start": 2251.48,
+   "end": 2258.36,
+   "speaker": null,
+   "text": "And you have to speak the same language as a data scientist that the rest of the community speaks."
+  },
+  {
+   "start": 2258.94,
+   "end": 2261.92,
+   "speaker": null,
+   "text": "And that is very, very important to understand"
+  },
+  {
+   "start": 2261.92,
+   "end": 2265.38,
+   "speaker": null,
+   "text": "that it's not the same GPU in your laptop"
+  },
+  {
+   "start": 2265.38,
+   "end": 2272.54,
+   "speaker": null,
+   "text": "that DGX or H100 if we are talking about NVIDIA hardware."
+  },
+  {
+   "start": 2273.02,
+   "end": 2273.84,
+   "speaker": null,
+   "text": "It's not the same."
+  },
+  {
+   "start": 2274.2,
+   "end": 2277.04,
+   "speaker": null,
+   "text": "And it's everything related with the amount of data"
+  },
+  {
+   "start": 2277.04,
+   "end": 2279.22,
+   "speaker": null,
+   "text": "that you want to put into the train."
+  },
+  {
+   "start": 2279.66,
+   "end": 2281.64,
+   "speaker": null,
+   "text": "You know the quality of your training,"
+  },
+  {
+   "start": 2281.94,
+   "end": 2285.08,
+   "speaker": null,
+   "text": "the level of the convergence that you are going to get."
+  },
+  {
+   "start": 2285.2,
+   "end": 2287.48,
+   "speaker": null,
+   "text": "If you are going to stay in a local minimum"
+  },
+  {
+   "start": 2287.48,
+   "end": 2292.7,
+   "speaker": null,
+   "text": "in the convergence, or you are going to reach and source the possibility of the label that"
+  },
+  {
+   "start": 2292.7,
+   "end": 2294.3,
+   "speaker": null,
+   "text": "you are ingesting into the model."
+  },
+  {
+   "start": 2294.72,
+   "end": 2296.64,
+   "speaker": null,
+   "text": "Everything is related with the hardware."
+  },
+  {
+   "start": 2297.08,
+   "end": 2303.42,
+   "speaker": null,
+   "text": "I think that Bill Daly and Anima and Kumar, in many of their talks, always talk about the"
+  },
+  {
+   "start": 2303.42,
+   "end": 2304.38,
+   "speaker": null,
+   "text": "trinity of AI."
+  },
+  {
+   "start": 2304.76,
+   "end": 2311.88,
+   "speaker": null,
+   "text": "One of them is, you know, the data, another is the software, the algorithms that many"
+  },
+  {
+   "start": 2311.88,
+   "end": 2319.64,
+   "speaker": null,
+   "text": "of them have been with us for a while. Propagation, you know, many of those algorithms have been from"
+  },
+  {
+   "start": 2319.64,
+   "end": 2326.0,
+   "speaker": null,
+   "text": "the 80s, if not before. But the hardware is the third part. Bill Daly always says that it's the"
+  },
+  {
+   "start": 2326.0,
+   "end": 2333.78,
+   "speaker": null,
+   "text": "spike that starts this engine of creativity of AI. And I think it's true. You have to pay a lot"
+  },
+  {
+   "start": 2333.78,
+   "end": 2339.6,
+   "speaker": null,
+   "text": "of attention to computer power. And there is another limitation that is ingrained in the DNA"
+  },
+  {
+   "start": 2339.6,
+   "end": 2348.26,
+   "speaker": null,
+   "text": "of the CNNs. As far as I know from my experience, you cannot expect to perform exactly as a human"
+  },
+  {
+   "start": 2348.26,
+   "end": 2354.84,
+   "speaker": null,
+   "text": "being. And sometimes, in spite that you create very well your labels and your tips and your data,"
+  },
+  {
+   "start": 2355.32,
+   "end": 2363.98,
+   "speaker": null,
+   "text": "the model do not learn as good as you expect. But somewhere in between, you can have a reasonable"
+  },
+  {
+   "start": 2363.98,
+   "end": 2373.22,
+   "speaker": null,
+   "text": "amount of success in that. What we do to overcome is, you know, combining different model architectures"
+  },
+  {
+   "start": 2373.22,
+   "end": 2380.52,
+   "speaker": null,
+   "text": "is something very useful and widespread in the geospatial industry. For instance, we combine"
+  },
+  {
+   "start": 2380.52,
+   "end": 2385.2,
+   "speaker": null,
+   "text": "models at two different levels. From the architectural levels, it's quite common to see"
+  },
+  {
+   "start": 2385.2,
+   "end": 2392.42,
+   "speaker": null,
+   "text": "the combination of ResNet with, for example, UNIT. In ResNet, you remove the last part,"
+  },
+  {
+   "start": 2392.42,
+   "end": 2397.62,
+   "speaker": null,
+   "text": "the fully connected layers and connect the remaining part with UNED."
+  },
+  {
+   "start": 2397.62,
+   "end": 2402.7,
+   "speaker": null,
+   "text": "So you are using ResNet for feature extraction."
+  },
+  {
+   "start": 2403.42,
+   "end": 2408.52,
+   "speaker": null,
+   "text": "And then the rest of the decoder happens during the rest of the UNED architecture."
+  },
+  {
+   "start": 2409.08,
+   "end": 2411.72,
+   "speaker": null,
+   "text": "It also happens with Mars R-CNN."
+  },
+  {
+   "start": 2411.82,
+   "end": 2417.06,
+   "speaker": null,
+   "text": "We use constantly ResNet as a backbone, but then the rest of the model goes."
+  },
+  {
+   "start": 2417.06,
+   "end": 2423.2,
+   "speaker": null,
+   "text": "And there is a second point, which is combining the results or the inference."
+  },
+  {
+   "start": 2423.64,
+   "end": 2438.22,
+   "speaker": null,
+   "text": "When you have inference from two different model architectures, for example, talking about vegetation, imagine that you have one model that detects very well the big areas of vegetation, but fails in the small spots."
+  },
+  {
+   "start": 2438.22,
+   "end": 2451.54,
+   "speaker": null,
+   "text": "And you have another model that works very well for small spots, but fails detecting the big areas because the big areas creates artificial holes and mistakes."
+  },
+  {
+   "start": 2451.54,
+   "end": 2469.02,
+   "speaker": null,
+   "text": "You can combine the results of the outcomes of those model architectures with traditional GIS techniques to mesh all the results together and obtain a bigger, best quality of the layer that you want to infer."
+  },
+  {
+   "start": 2469.28,
+   "end": 2477.62,
+   "speaker": null,
+   "text": "That has worked for me, and it's one of the ways that we are trying to overcome the limitations of artificial intelligence."
+  },
+  {
+   "start": 2477.62,
+   "end": 2483.24,
+   "speaker": null,
+   "text": "That's great. Super practical. And I know that's what a lot of our listeners want to hear is some"
+  },
+  {
+   "start": 2483.24,
+   "end": 2488.84,
+   "speaker": null,
+   "text": "of the practical ways they can explore these technologies. Well, Gabrielle, it's been an"
+  },
+  {
+   "start": 2488.84,
+   "end": 2493.26,
+   "speaker": null,
+   "text": "amazing pleasure to talk to you. As we close out here, there's a million things we could talk about."
+  },
+  {
+   "start": 2493.38,
+   "end": 2498.64,
+   "speaker": null,
+   "text": "I know some we didn't get to and we'll link in the show notes. But as you look to the future,"
+  },
+  {
+   "start": 2498.64,
+   "end": 2506.54,
+   "speaker": null,
+   "text": "could you just briefly in the last minute or so, just briefly share with us what's exciting for"
+  },
+  {
+   "start": 2506.54,
+   "end": 2513.56,
+   "speaker": null,
+   "text": "you as a GIS professional looking to the future that either you want to dig into next or what"
+  },
+  {
+   "start": 2513.56,
+   "end": 2520.94,
+   "speaker": null,
+   "text": "what are you encouraged by or optimistic about as you look to the future of your own work and how AI"
+  },
+  {
+   "start": 2520.94,
+   "end": 2527.96,
+   "speaker": null,
+   "text": "influences that? Well I have to say that in my 30 years plus of working in the spatial industry"
+  },
+  {
+   "start": 2527.96,
+   "end": 2535.02,
+   "speaker": null,
+   "text": "these two last years two or so have been the most exciting part of my career because it's so"
+  },
+  {
+   "start": 2535.02,
+   "end": 2536.94,
+   "speaker": null,
+   "text": "creative. We are just"
+  },
+  {
+   "start": 2536.94,
+   "end": 2538.94,
+   "speaker": null,
+   "text": "scratching the surface of AI"
+  },
+  {
+   "start": 2538.94,
+   "end": 2541.12,
+   "speaker": null,
+   "text": "and great things are coming."
+  },
+  {
+   "start": 2541.32,
+   "end": 2542.84,
+   "speaker": null,
+   "text": "I think that"
+  },
+  {
+   "start": 2542.84,
+   "end": 2545.06,
+   "speaker": null,
+   "text": "with the advent of Zero"
+  },
+  {
+   "start": 2545.06,
+   "end": 2546.42,
+   "speaker": null,
+   "text": "Shot, we have been"
+  },
+  {
+   "start": 2546.42,
+   "end": 2548.62,
+   "speaker": null,
+   "text": "watching from the first"
+  },
+  {
+   "start": 2548.62,
+   "end": 2550.92,
+   "speaker": null,
+   "text": "week of April what can be done"
+  },
+  {
+   "start": 2550.92,
+   "end": 2552.94,
+   "speaker": null,
+   "text": "with the SAM, the segment"
+  },
+  {
+   "start": 2552.94,
+   "end": 2554.92,
+   "speaker": null,
+   "text": "anything model, and I'm"
+  },
+  {
+   "start": 2554.92,
+   "end": 2556.6,
+   "speaker": null,
+   "text": "sure that new versions"
+  },
+  {
+   "start": 2556.6,
+   "end": 2558.5,
+   "speaker": null,
+   "text": "will come of"
+  },
+  {
+   "start": 2558.5,
+   "end": 2560.24,
+   "speaker": null,
+   "text": "future versions of SAM"
+  },
+  {
+   "start": 2560.24,
+   "end": 2562.76,
+   "speaker": null,
+   "text": "when we combine that with LLMs,"
+  },
+  {
+   "start": 2562.9,
+   "end": 2564.56,
+   "speaker": null,
+   "text": "with large language models"
+  },
+  {
+   "start": 2564.56,
+   "end": 2567.86,
+   "speaker": null,
+   "text": "and we can interact with the voice and say,"
+  },
+  {
+   "start": 2568.02,
+   "end": 2570.04,
+   "speaker": null,
+   "text": "hey, draw me all the trees in the image"
+  },
+  {
+   "start": 2570.04,
+   "end": 2574.08,
+   "speaker": null,
+   "text": "or it will be much easier to use this set of technologies."
+  },
+  {
+   "start": 2574.6,
+   "end": 2576.7,
+   "speaker": null,
+   "text": "Anyway, just to finish,"
+  },
+  {
+   "start": 2577.18,
+   "end": 2579.68,
+   "speaker": null,
+   "text": "I would like to send a message to the audience"
+  },
+  {
+   "start": 2579.68,
+   "end": 2584.4,
+   "speaker": null,
+   "text": "for those who are not artificial intelligence researchers like me"
+  },
+  {
+   "start": 2584.4,
+   "end": 2588.86,
+   "speaker": null,
+   "text": "that it's possible to apply this set of technologies"
+  },
+  {
+   "start": 2588.86,
+   "end": 2593.48,
+   "speaker": null,
+   "text": "even though you are not a specialist on that specific domain."
+  },
+  {
+   "start": 2593.48,
+   "end": 2600.94,
+   "speaker": null,
+   "text": "is also to get hands-on on one of the take one of the shelf models and start playing around"
+  },
+  {
+   "start": 2600.94,
+   "end": 2608.74,
+   "speaker": null,
+   "text": "with them and i know the future will be absolutely focused on artificial intelligence"
+  },
+  {
+   "start": 2608.74,
+   "end": 2616.48,
+   "speaker": null,
+   "text": "there will be a different geography in the in the next few decades awesome yeah this is so"
+  },
+  {
+   "start": 2616.48,
+   "end": 2621.22,
+   "speaker": null,
+   "text": "inspiring thank you for your work gabriel and it was awesome to have you on the show thank you so"
+  },
+  {
+   "start": 2621.22,
+   "end": 2637.38,
+   "speaker": null,
+   "text": "much thank you thank you for listening to practical ai your next step is to subscribe now if you haven't"
+  },
+  {
+   "start": 2637.38,
+   "end": 2642.78,
+   "speaker": null,
+   "text": "already and if you're a longtime listener of the show help us reach more people by sharing practical"
+  },
+  {
+   "start": 2642.78,
+   "end": 2648.04,
+   "speaker": null,
+   "text": "ai with your friends and colleagues thanks once again to fastly and fly for partnering with us to"
+  },
+  {
+   "start": 2648.04,
+   "end": 2654.84,
+   "speaker": null,
+   "text": "bring you all change talk podcasts check out what they're up to at fastly.com and fly.io and to our"
+  },
+  {
+   "start": 2654.84,
+   "end": 2659.36,
+   "speaker": null,
+   "text": "Beat Freakin' Residence Breakmaster Cylinder for continuously cranking out the best beats in the"
+  },
+  {
+   "start": 2659.36,
+   "end": 2662.22,
+   "speaker": null,
+   "text": "biz. That's all for now. We'll talk to you again next time."
+  }
+ ]
+}

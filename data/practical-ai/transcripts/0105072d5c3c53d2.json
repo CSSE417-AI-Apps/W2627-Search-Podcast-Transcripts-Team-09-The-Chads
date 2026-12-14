@@ -1,0 +1,3084 @@
+{
+ "filename": "0105072d5c3c53d2",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: The state of open source AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: The new open source AI book from PremAI starts with “As a data scientist/ML engineer/developer with a 9 to 5 job, it’s difficult to keep track of all the innovations.” We couldn’t agree more, and we are so happy that this week’s guest Casper (among other contributors)"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "have created this resource for practitioners. During the episode, we cover the key categories to think about as you try to navigate the open source AI ecosystem, and Casper gives his thoughts on fine-tuning, vector DBs & more. Sponsors: Changelog News – A podcast+newsletter combo that’s brief,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "entertaining & always on-point. Subscribe today. Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Featuring: Casper da Costa-Luis – GitHub Chris Benson –"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: State of Open Source AI Book - 2023 Edition Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.74,
+   "end": 8.58,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.46,
+   "end": 18.72,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.2,
+   "end": 24.62,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.88,
+   "end": 26.72,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.16,
+   "end": 28.44,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.76,
+   "end": 31.96,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.38,
+   "end": 33.58,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.58,
+   "end": 36.02,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 43.33,
+   "end": 46.41,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI."
+  },
+  {
+   "start": 46.79,
+   "end": 48.27,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 48.39,
+   "end": 51.55,
+   "speaker": null,
+   "text": "I am the founder and CEO of Prediction Guard,"
+  },
+  {
+   "start": 51.77,
+   "end": 54.53,
+   "speaker": null,
+   "text": "and I'm joined as always by my co-host, Chris Benson."
+  },
+  {
+   "start": 55.01,
+   "end": 55.65,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 56.03,
+   "end": 57.39,
+   "speaker": null,
+   "text": "Doing great. How's it going today?"
+  },
+  {
+   "start": 57.87,
+   "end": 58.97,
+   "speaker": null,
+   "text": "It is going awesome."
+  },
+  {
+   "start": 59.23,
+   "end": 60.65,
+   "speaker": null,
+   "text": "It is, I don't know if you heard,"
+  },
+  {
+   "start": 60.79,
+   "end": 63.13,
+   "speaker": null,
+   "text": "but it is the advent of Gen AI."
+  },
+  {
+   "start": 63.75,
+   "end": 66.61,
+   "speaker": null,
+   "text": "That is, I'm participating in this advent"
+  },
+  {
+   "start": 66.61,
+   "end": 69.41,
+   "speaker": null,
+   "text": "of Gen AI hackathon with Intel."
+  },
+  {
+   "start": 69.41,
+   "end": 71.11,
+   "speaker": null,
+   "text": "So people are getting hands-on"
+  },
+  {
+   "start": 71.11,
+   "end": 73.15,
+   "speaker": null,
+   "text": "with a bunch of open source models"
+  },
+  {
+   "start": 73.15,
+   "end": 79.19,
+   "speaker": null,
+   "text": "and different hardware. So I've been in Slack all day, answering questions and seeing cool prompts"
+  },
+  {
+   "start": 79.19,
+   "end": 84.67,
+   "speaker": null,
+   "text": "and seeing cool output. So it's just been a ton of fun. What's the most interesting thing that's"
+  },
+  {
+   "start": 84.67,
+   "end": 88.87,
+   "speaker": null,
+   "text": "been in terms of what you've seen so far? I'm just curious before we go on. The first challenge,"
+  },
+  {
+   "start": 88.99,
+   "end": 96.15,
+   "speaker": null,
+   "text": "so we're only a day in, the first challenge was to generate a series of images that kind of go in"
+  },
+  {
+   "start": 96.15,
+   "end": 100.83,
+   "speaker": null,
+   "text": "a sequence, kind of like a comic strip that tell a narrative. But there were some really amazing"
+  },
+  {
+   "start": 100.83,
+   "end": 107.27,
+   "speaker": null,
+   "text": "ones. One's kind of a child growing up and then him having a son and the images were really"
+  },
+  {
+   "start": 107.27,
+   "end": 113.57,
+   "speaker": null,
+   "text": "compelling and the narrative was really interesting. Yeah, just very, very creative output is something"
+  },
+  {
+   "start": 113.57,
+   "end": 119.77,
+   "speaker": null,
+   "text": "that I've noticed. And today is all about chat. So we're going to see some chat bots popping up in the"
+  },
+  {
+   "start": 119.77,
+   "end": 125.55,
+   "speaker": null,
+   "text": "hackathon and really looking forward to that. Sounds like fun. Yeah. And, you know, the hackathon"
+  },
+  {
+   "start": 125.55,
+   "end": 133.53,
+   "speaker": null,
+   "text": "is all centered around these openly accessible or open source or permissively licensed generative"
+  },
+  {
+   "start": 133.53,
+   "end": 139.95,
+   "speaker": null,
+   "text": "AI models. I think it's really fitting because we have with us Casper, who is a longtime open"
+  },
+  {
+   "start": 139.95,
+   "end": 147.41,
+   "speaker": null,
+   "text": "source enthusiast, but also one of the contributors to the recently published State of Open Source"
+  },
+  {
+   "start": 147.41,
+   "end": 151.57,
+   "speaker": null,
+   "text": "AI book from Prem. So welcome, Casper. It's great to have you with us."
+  },
+  {
+   "start": 151.87,
+   "end": 153.25,
+   "speaker": null,
+   "text": "Hello. Yes. Yeah. Great to be here."
+  },
+  {
+   "start": 153.25,
+   "end": 170.87,
+   "speaker": null,
+   "text": "Yeah. Well, I mentioned you're a longtime open source enthusiast. How did you kind of get enthused about open source AI specifically? So what was your own kind of journey into open source AI, maybe kind of leading up to this book and what it's become?"
+  },
+  {
+   "start": 171.35,
+   "end": 177.35,
+   "speaker": null,
+   "text": "That's a good question. I've been around for long enough that AI didn't really exist as a thing back when I got into open source."
+  },
+  {
+   "start": 177.35,
+   "end": 196.51,
+   "speaker": null,
+   "text": "And it was honestly just purely a hobby. I never even considered it as a career. This was 15 years ago or something. And in fact, I felt ashamed and embarrassed every time I was working in open source because it felt like I should have been spending that time working on an actual career, right? It felt like it was just a toy."
+  },
+  {
+   "start": 196.51,
+   "end": 204.05,
+   "speaker": null,
+   "text": "I had a very long commute together between my home and the workplace on a train, and I was just coding away on my phone."
+  },
+  {
+   "start": 204.41,
+   "end": 210.99,
+   "speaker": null,
+   "text": "I actually installed Debian side-loaded on my Android, and yeah, that got me hooked on open source purely as a hobby."
+  },
+  {
+   "start": 211.35,
+   "end": 218.37,
+   "speaker": null,
+   "text": "And I mean, if you contribute enough, and you're happy making mistakes in public, you know, eventually it builds something that loads of people start using."
+  },
+  {
+   "start": 218.75,
+   "end": 219.89,
+   "speaker": null,
+   "text": "It spirals out of control."
+  },
+  {
+   "start": 220.29,
+   "end": 223.23,
+   "speaker": null,
+   "text": "Before you know it, it suddenly turns into a career."
+  },
+  {
+   "start": 223.23,
+   "end": 228.85,
+   "speaker": null,
+   "text": "so i probably entered into this whole space in an unconventional way i didn't intend to you know"
+  },
+  {
+   "start": 228.85,
+   "end": 234.25,
+   "speaker": null,
+   "text": "make things that would become famous but um they just wound up becoming famous which is you know"
+  },
+  {
+   "start": 234.25,
+   "end": 237.33,
+   "speaker": null,
+   "text": "quite pleasant i mean there's pros and cons because also things that become successful"
+  },
+  {
+   "start": 237.33,
+   "end": 241.47,
+   "speaker": null,
+   "text": "aren't necessarily things that you expect to become successful right you can put a lot of"
+  },
+  {
+   "start": 241.47,
+   "end": 246.83,
+   "speaker": null,
+   "text": "effort into something and the world determines it's not really of much value and so they don't"
+  },
+  {
+   "start": 246.83,
+   "end": 252.59,
+   "speaker": null,
+   "text": "use it and something you barely put much effort into could explode right so that was my sort of"
+  },
+  {
+   "start": 252.59,
+   "end": 258.15,
+   "speaker": null,
+   "text": "background um i've kind of an academic slant as well so i did a lot of machine vision type things"
+  },
+  {
+   "start": 258.15,
+   "end": 264.07,
+   "speaker": null,
+   "text": "in university didn't really want to shoe on myself into any particular one area though and"
+  },
+  {
+   "start": 264.07,
+   "end": 270.37,
+   "speaker": null,
+   "text": "and also i didn't want to do pure academia right i much prefer industry and having stakeholders and"
+  },
+  {
+   "start": 270.37,
+   "end": 273.99,
+   "speaker": null,
+   "text": "actual products that you build at the end of the day and i mean there's pros and cons definitely"
+  },
+  {
+   "start": 273.99,
+   "end": 279.75,
+   "speaker": null,
+   "text": "to both but um yeah so that's obviously how i wound up like the rest of the industrial world"
+  },
+  {
+   "start": 279.75,
+   "end": 284.71,
+   "speaker": null,
+   "text": "seemingly moving towards AI because that's a buzzword and that's what everyone wants you to"
+  },
+  {
+   "start": 284.71,
+   "end": 289.91,
+   "speaker": null,
+   "text": "work on effectively. So yeah, what started off as initially being machine vision pre-machine"
+  },
+  {
+   "start": 289.91,
+   "end": 294.77,
+   "speaker": null,
+   "text": "learning became machine learning type machine vision type stuff. And now, of course, LLMs are"
+  },
+  {
+   "start": 294.77,
+   "end": 299.89,
+   "speaker": null,
+   "text": "all the rage. So that's why we thought of doing a bit of extra research and try and consolidate"
+  },
+  {
+   "start": 299.89,
+   "end": 305.91,
+   "speaker": null,
+   "text": "all of the noise out there and various different blog posts, people effectively shouting into the"
+  },
+  {
+   "start": 305.91,
+   "end": 310.39,
+   "speaker": null,
+   "text": "ether. And we thought we might as well write a book and release some of our research in the"
+  },
+  {
+   "start": 310.39,
+   "end": 314.03,
+   "speaker": null,
+   "text": "wild, get some feedback on that before we actually start building more things."
+  },
+  {
+   "start": 314.73,
+   "end": 320.03,
+   "speaker": null,
+   "text": "Yeah, that's awesome. And you even allude to this in the sort of intro to the book,"
+  },
+  {
+   "start": 320.03,
+   "end": 327.49,
+   "speaker": null,
+   "text": "this sort of fast paced nature of the field and a lot of people feeling sort of FOMO, like how do I"
+  },
+  {
+   "start": 327.49,
+   "end": 333.89,
+   "speaker": null,
+   "text": "even categorize all of the things that are happening in open source AI? So maybe one"
+  },
+  {
+   "start": 333.89,
+   "end": 340.45,
+   "speaker": null,
+   "text": "one kind of general question about the structure of this. Chris and I have worked through some of"
+  },
+  {
+   "start": 340.45,
+   "end": 345.31,
+   "speaker": null,
+   "text": "these categories in various episodes on the podcast, but sometimes it is hard to sort of"
+  },
+  {
+   "start": 345.31,
+   "end": 351.47,
+   "speaker": null,
+   "text": "think about like, how do you categorize all the things that are happening in open source AI?"
+  },
+  {
+   "start": 351.93,
+   "end": 358.41,
+   "speaker": null,
+   "text": "Because they do go beyond just models, but they include models and a lot of things are sort of"
+  },
+  {
+   "start": 358.41,
+   "end": 364.39,
+   "speaker": null,
+   "text": "interconnected. So how did you kind of, was it organic in how the structure of this book came"
+  },
+  {
+   "start": 364.39,
+   "end": 368.89,
+   "speaker": null,
+   "text": "together? Or how did you come up with the major categories in your mind for what's going on in"
+  },
+  {
+   "start": 368.89,
+   "end": 373.89,
+   "speaker": null,
+   "text": "open source AI? And that's what I was really wondering as well. You literally said, Daniel,"
+  },
+  {
+   "start": 374.03,
+   "end": 379.97,
+   "speaker": null,
+   "text": "exactly what was in my head just now. So I just, yeah, we're in tune. Yeah, no, I mean,"
+  },
+  {
+   "start": 380.01,
+   "end": 385.07,
+   "speaker": null,
+   "text": "it is a big ask because I mean, my philosophy in general is that the universe exists as a cohesive"
+  },
+  {
+   "start": 385.07,
+   "end": 389.31,
+   "speaker": null,
+   "text": "whole and you know we split it up into different subjects like physics and chemistry and maths just"
+  },
+  {
+   "start": 389.31,
+   "end": 395.31,
+   "speaker": null,
+   "text": "as a as a way for humans to actually parse everything that exists in a small little bite"
+  },
+  {
+   "start": 395.31,
+   "end": 399.87,
+   "speaker": null,
+   "text": "size chunks but they're not really independent subjects right and the same goes with ai i mean"
+  },
+  {
+   "start": 399.87,
+   "end": 404.37,
+   "speaker": null,
+   "text": "there's so many different categories of ai so i mean the nice thing about working in the open"
+  },
+  {
+   "start": 404.37,
+   "end": 407.69,
+   "speaker": null,
+   "text": "source space is that there's lots of different people you can have conversations with get some"
+  },
+  {
+   "start": 407.69,
+   "end": 412.93,
+   "speaker": null,
+   "text": "feedback everyone kind of chipped in their own ideas about how to let's say break down a book"
+  },
+  {
+   "start": 412.93,
+   "end": 418.11,
+   "speaker": null,
+   "text": "into different chapters ultimately i think what made the most sense is that it doesn't matter too"
+  },
+  {
+   "start": 418.11,
+   "end": 424.61,
+   "speaker": null,
+   "text": "much what those chapter titles are it's more about the content within them being let's say"
+  },
+  {
+   "start": 424.61,
+   "end": 429.77,
+   "speaker": null,
+   "text": "not too repetitive and actually you know distilling the ideas that people are talking about and if you"
+  },
+  {
+   "start": 429.77,
+   "end": 435.25,
+   "speaker": null,
+   "text": "can do that really well it maybe almost doesn't matter quite how you subcategorize things but i"
+  },
+  {
+   "start": 435.25,
+   "end": 440.69,
+   "speaker": null,
+   "text": "would say uh filippo pedrazini is probably the one who came up with the actual final let's say"
+  },
+  {
+   "start": 440.69,
+   "end": 446.15,
+   "speaker": null,
+   "text": "10 chapters. But then past that in terms of actually writing those chapters, probably about"
+  },
+  {
+   "start": 446.15,
+   "end": 449.93,
+   "speaker": null,
+   "text": "a dozen people have actually worked on them, which is, again, really nice that you can do this in"
+  },
+  {
+   "start": 449.93,
+   "end": 455.81,
+   "speaker": null,
+   "text": "the open source space. No single person is really the author of this book. It seemed fairly obvious"
+  },
+  {
+   "start": 455.81,
+   "end": 460.85,
+   "speaker": null,
+   "text": "to me, based on my own particular passion and research, that licensing should definitely be"
+  },
+  {
+   "start": 460.85,
+   "end": 466.25,
+   "speaker": null,
+   "text": "a chapter. And that's something that developers often neglect because it's just outside their"
+  },
+  {
+   "start": 466.25,
+   "end": 471.01,
+   "speaker": null,
+   "text": "field of interest and expertise. And it's just a bit of red tape that maybe they have to be aware"
+  },
+  {
+   "start": 471.01,
+   "end": 475.19,
+   "speaker": null,
+   "text": "of in the back of their mind. But yeah, so I mean, I basically wrote a chapter on licenses,"
+  },
+  {
+   "start": 475.45,
+   "end": 480.29,
+   "speaker": null,
+   "text": "which I think everyone else was happy about. Nobody else wanted to do it. But sure, I mean,"
+  },
+  {
+   "start": 480.29,
+   "end": 485.29,
+   "speaker": null,
+   "text": "it was just effectively topics that we felt are big major things that there's a lot of confusing"
+  },
+  {
+   "start": 485.29,
+   "end": 489.59,
+   "speaker": null,
+   "text": "over. Maybe we ourselves were confused about it as well. So like evaluation and data sets,"
+  },
+  {
+   "start": 489.67,
+   "end": 493.85,
+   "speaker": null,
+   "text": "what's the best way to evaluate a model anyway, right? So that seemed like a big topic. Let's"
+  },
+  {
+   "start": 493.85,
+   "end": 498.71,
+   "speaker": null,
+   "text": "make that a chapter so it seemed fairly organic coming up with these titles and of course as we"
+  },
+  {
+   "start": 498.71,
+   "end": 502.77,
+   "speaker": null,
+   "text": "were writing this again it was all fully open source in the whole writing process we thought"
+  },
+  {
+   "start": 502.77,
+   "end": 507.95,
+   "speaker": null,
+   "text": "maybe we should split up a chapter so we split up models into two chapters let's say one for"
+  },
+  {
+   "start": 507.95,
+   "end": 513.61,
+   "speaker": null,
+   "text": "specifically unaligned models versus aligned models so yeah it was an iterative process"
+  },
+  {
+   "start": 513.61,
+   "end": 520.17,
+   "speaker": null,
+   "text": "yeah on that front i definitely hear the passion coming through for that sort of licensing element"
+  },
+  {
+   "start": 520.17,
+   "end": 527.41,
+   "speaker": null,
+   "text": "of that and i see that up front in the book and maybe so i'm i'm also very very much like we've"
+  },
+  {
+   "start": 527.41,
+   "end": 532.15,
+   "speaker": null,
+   "text": "mentioned on the podcast multiple times that people need to be reviewing these things especially as"
+  },
+  {
+   "start": 532.15,
+   "end": 538.51,
+   "speaker": null,
+   "text": "they see you know whatever 400 000 models on on hugging face and kind of parse through these"
+  },
+  {
+   "start": 538.51,
+   "end": 545.27,
+   "speaker": null,
+   "text": "things but could you kind of give us maybe the pitch for engineering teams or tech teams that"
+  },
+  {
+   "start": 545.27,
+   "end": 554.11,
+   "speaker": null,
+   "text": "are considering open models, but might not be aware of the kind of various flavors of openness"
+  },
+  {
+   "start": 554.11,
+   "end": 560.09,
+   "speaker": null,
+   "text": "that are occurring within kind of, quote, open source AI. Could you just give us a little bit"
+  },
+  {
+   "start": 560.09,
+   "end": 564.69,
+   "speaker": null,
+   "text": "of a sense of maybe why people should care about that? And maybe just at a high level,"
+  },
+  {
+   "start": 565.15,
+   "end": 572.39,
+   "speaker": null,
+   "text": "what are some of these kind of major flavors that you see going on in terms of openness and access?"
+  },
+  {
+   "start": 572.39,
+   "end": 590.33,
+   "speaker": null,
+   "text": "Right. Yeah. I mean, I suppose first I should have a disclaimer, which is the quiet part that nobody usually says, which is almost a counter argument. It might not matter because in practice, nobody's going to sue you if you do something illegal, unless you're fairly big and famous, right?"
+  },
+  {
+   "start": 590.33,
+   "end": 596.79,
+   "speaker": null,
+   "text": "that's just a harsh truth and it's very frustrating that you know laws and enforcement are tend to be"
+  },
+  {
+   "start": 596.79,
+   "end": 601.29,
+   "speaker": null,
+   "text": "two separate things and there is a precedent a law that you're not meant to create a law unless"
+  },
+  {
+   "start": 601.29,
+   "end": 606.07,
+   "speaker": null,
+   "text": "you know definitely you can enforce it so to a large extent a lot of these licenses out there"
+  },
+  {
+   "start": 606.07,
+   "end": 611.17,
+   "speaker": null,
+   "text": "are questionable in that regard the other thing is a lot of these licenses are not actually"
+  },
+  {
+   "start": 611.17,
+   "end": 616.61,
+   "speaker": null,
+   "text": "let's say tested in court they're not actually formally approved by you know any government or"
+  },
+  {
+   "start": 616.61,
+   "end": 622.11,
+   "speaker": null,
+   "text": "legal process. So it's not necessarily legal just to write something in a license. You should"
+  },
+  {
+   "start": 622.11,
+   "end": 627.25,
+   "speaker": null,
+   "text": "probably be aware of recent developments in the EU, for example, they've proposed the two new laws,"
+  },
+  {
+   "start": 627.35,
+   "end": 632.97,
+   "speaker": null,
+   "text": "the CRA and PLA, two new acts, I should say, that are effectively saying the no warranty clause in"
+  },
+  {
+   "start": 632.97,
+   "end": 638.17,
+   "speaker": null,
+   "text": "all of these open source licenses might be illegal if you are in any way benefiting, let's say"
+  },
+  {
+   "start": 638.17,
+   "end": 642.47,
+   "speaker": null,
+   "text": "monetarily, even if it's indirectly. So you're a company releasing open source things purely for"
+  },
+  {
+   "start": 642.47,
+   "end": 646.33,
+   "speaker": null,
+   "text": "advertising purposes, but you're not directly gaining any money from it. We're still going to"
+  },
+  {
+   "start": 646.33,
+   "end": 650.65,
+   "speaker": null,
+   "text": "ignore the no warranty clause so yeah there's interesting stuff in that space but um i would say"
+  },
+  {
+   "start": 650.65,
+   "end": 655.47,
+   "speaker": null,
+   "text": "as a developer the things that you should be aware of when it comes to model openness is that"
+  },
+  {
+   "start": 655.47,
+   "end": 661.13,
+   "speaker": null,
+   "text": "there's a difference between weights training data and output like those are the three main"
+  },
+  {
+   "start": 661.13,
+   "end": 666.77,
+   "speaker": null,
+   "text": "categories really so licenses usually make a distinction with um well it's not licenses"
+  },
+  {
+   "start": 666.77,
+   "end": 673.25,
+   "speaker": null,
+   "text": "this is more about the source so are the model weights available that's often the only thing that"
+  },
+  {
+   "start": 673.25,
+   "end": 676.23,
+   "speaker": null,
+   "text": "developers care about in the first instance because that means they can download things"
+  },
+  {
+   "start": 676.23,
+   "end": 682.09,
+   "speaker": null,
+   "text": "and just play with that right but if you actually care about explainability or in any way alignment"
+  },
+  {
+   "start": 682.09,
+   "end": 686.59,
+   "speaker": null,
+   "text": "in order to figure out how you might be able to make a model aligned or unaligned or whatever you"
+  },
+  {
+   "start": 686.59,
+   "end": 690.59,
+   "speaker": null,
+   "text": "want to do with it you probably do need to know a bit about the training data so is the training"
+  },
+  {
+   "start": 690.59,
+   "end": 695.21,
+   "speaker": null,
+   "text": "data at least described if not available and when i say described as in more than just a couple of"
+  },
+  {
+   "start": 695.21,
+   "end": 700.61,
+   "speaker": null,
+   "text": "sentences saying how the data was obtained but you know actual full references and things so a lot"
+  },
+  {
+   "start": 700.61,
+   "end": 704.49,
+   "speaker": null,
+   "text": "of models are not actually open when it comes to the training data and then of course the final"
+  },
+  {
+   "start": 704.49,
+   "end": 708.81,
+   "speaker": null,
+   "text": "things, the licensing around the outputs of the model, do you really own it? Are you allowed to"
+  },
+  {
+   "start": 708.81,
+   "end": 713.21,
+   "speaker": null,
+   "text": "use it for commercial purposes? And even if you are, it's highly dependent on the training data"
+  },
+  {
+   "start": 713.21,
+   "end": 718.89,
+   "speaker": null,
+   "text": "itself, right? Because if the training data is not permissively licensed, then technically you"
+  },
+  {
+   "start": 718.89,
+   "end": 725.47,
+   "speaker": null,
+   "text": "shouldn't really have much permission to use the output either, right? So I think even developers"
+  },
+  {
+   "start": 725.47,
+   "end": 731.21,
+   "speaker": null,
+   "text": "are kind of confused about the ethics around the permissions. So certainly legally, we're super"
+  },
+  {
+   "start": 731.21,
+   "end": 736.77,
+   "speaker": null,
+   "text": "confused as well. I have two questions for you as follow up, but they're unrelated, but I'm going to"
+  },
+  {
+   "start": 736.77,
+   "end": 741.67,
+   "speaker": null,
+   "text": "go ahead and throw both of them out. Number one, the quick one I think is, could you define what"
+  },
+  {
+   "start": 741.67,
+   "end": 746.39,
+   "speaker": null,
+   "text": "an aligned model versus an unaligned model is just to compare those two for those who haven't heard"
+  },
+  {
+   "start": 746.39,
+   "end": 752.01,
+   "speaker": null,
+   "text": "those phrases? And then I'll go ahead just as you finish that and say, and what's the reason that"
+  },
+  {
+   "start": 752.01,
+   "end": 757.81,
+   "speaker": null,
+   "text": "I noticed, you know, licenses is addressed at the very top of the book. And is that framing the way"
+  },
+  {
+   "start": 757.81,
+   "end": 761.47,
+   "speaker": null,
+   "text": "you would look at the rest of the book, or is that more just happen chance that it came there?"
+  },
+  {
+   "start": 761.79,
+   "end": 764.95,
+   "speaker": null,
+   "text": "I was just wondering how that fits into the larger story you're telling."
+  },
+  {
+   "start": 765.55,
+   "end": 770.81,
+   "speaker": null,
+   "text": "Yeah. So for those who don't know, unaligned models, it's effectively, if you train a model"
+  },
+  {
+   "start": 770.81,
+   "end": 776.47,
+   "speaker": null,
+   "text": "in a bunch of data, it is by default considered unaligned. But in the interest of safety,"
+  },
+  {
+   "start": 776.91,
+   "end": 781.63,
+   "speaker": null,
+   "text": "what most of the famous models that you've heard of do, like ChatGPT, for example,"
+  },
+  {
+   "start": 781.63,
+   "end": 787.95,
+   "speaker": null,
+   "text": "is add safeguards to ensure that the model doesn't really output sensitive topics, issues,"
+  },
+  {
+   "start": 788.11,
+   "end": 794.29,
+   "speaker": null,
+   "text": "anything illegal. It's still probably capable of outputting something quite bad, but there are"
+  },
+  {
+   "start": 794.29,
+   "end": 801.07,
+   "speaker": null,
+   "text": "safeguards. And the process of adding safeguards to a model is called aligning a model as in aligning"
+  },
+  {
+   "start": 801.07,
+   "end": 806.95,
+   "speaker": null,
+   "text": "with good ethics. I suppose that's the implicit. Gotcha. Thank you very much. And then I was just"
+  },
+  {
+   "start": 806.95,
+   "end": 811.17,
+   "speaker": null,
+   "text": "wondering, like I said, the positioning of licensing at the front, is that relevant or"
+  },
+  {
+   "start": 811.17,
+   "end": 815.87,
+   "speaker": null,
+   "text": "is that just happen, Chance? We did sort of think of an order of chapters, let's say, and licensing"
+  },
+  {
+   "start": 815.87,
+   "end": 821.17,
+   "speaker": null,
+   "text": "just seemed like a good introduction, let's say, because it's before you get into the meat and the"
+  },
+  {
+   "start": 821.17,
+   "end": 826.11,
+   "speaker": null,
+   "text": "details of actual implementations and where you can download things and where the research is"
+  },
+  {
+   "start": 826.11,
+   "end": 833.33,
+   "speaker": null,
+   "text": "going, let's say. Well, Kasper, as you were just describing the kind of framing of the book and also"
+  },
+  {
+   "start": 833.33,
+   "end": 839.41,
+   "speaker": null,
+   "text": "some of these concerns around licensing, I'm wondering if we could kind of take a little"
+  },
+  {
+   "start": 839.41,
+   "end": 845.77,
+   "speaker": null,
+   "text": "bit of a step back as well and think about like what are some of the main kind of components of"
+  },
+  {
+   "start": 845.77,
+   "end": 851.37,
+   "speaker": null,
+   "text": "the open source ai ecosystem the book kind of details all of these but what are some of like"
+  },
+  {
+   "start": 851.37,
+   "end": 859.45,
+   "speaker": null,
+   "text": "the big major components of the ai ecosystem maybe beyond models because people obviously have have"
+  },
+  {
+   "start": 859.45,
+   "end": 866.69,
+   "speaker": null,
+   "text": "maybe thought about or heard of generative ai models or llms or text-to-image models but there's"
+  },
+  {
+   "start": 866.69,
+   "end": 873.07,
+   "speaker": null,
+   "text": "a lot sort of around the periphery of those models that make AI applications work or be"
+  },
+  {
+   "start": 873.07,
+   "end": 877.71,
+   "speaker": null,
+   "text": "able to run in a company or in your application or whatever you're building."
+  },
+  {
+   "start": 877.71,
+   "end": 883.65,
+   "speaker": null,
+   "text": "So could you describe maybe a few of these things that are either orbiting around the"
+  },
+  {
+   "start": 883.65,
+   "end": 887.59,
+   "speaker": null,
+   "text": "models, if you view it that way, or part of this ecosystem of open source AI?"
+  },
+  {
+   "start": 888.49,
+   "end": 888.59,
+   "speaker": null,
+   "text": "Sure."
+  },
+  {
+   "start": 888.73,
+   "end": 895.69,
+   "speaker": null,
+   "text": "I mean, there's huge issues, I would say, regarding, let's say, performance per watt, effectively"
+  },
+  {
+   "start": 895.69,
+   "end": 901.93,
+   "speaker": null,
+   "text": "electrical watt there's a lot of development in the hardware space and uh you know we have new"
+  },
+  {
+   "start": 901.93,
+   "end": 907.45,
+   "speaker": null,
+   "text": "mac m1 and m2s which might actually mean you can fairly easily do some fine tuning and or at least"
+  },
+  {
+   "start": 907.45,
+   "end": 913.13,
+   "speaker": null,
+   "text": "inference on a humble laptop without ever needing cuda it seems like there's a lot of shifts and"
+  },
+  {
+   "start": 913.13,
+   "end": 918.81,
+   "speaker": null,
+   "text": "paradigm changes when it comes to the actual engineering implementations web gpu is a big"
+  },
+  {
+   "start": 918.81,
+   "end": 923.45,
+   "speaker": null,
+   "text": "upcoming thing which i mean it has technically been going on for a decade or more but it might"
+  },
+  {
+   "start": 923.45,
+   "end": 928.31,
+   "speaker": null,
+   "text": "actually have reached a point where possibly we can just write code once and it just works in all"
+  },
+  {
+   "start": 928.31,
+   "end": 933.81,
+   "speaker": null,
+   "text": "operating systems on your phone you know you can get an llm just working wherever but yes i mean"
+  },
+  {
+   "start": 933.81,
+   "end": 939.21,
+   "speaker": null,
+   "text": "there's effectively a lot of mlop style problems it's one thing to have a theory of how to actually"
+  },
+  {
+   "start": 939.21,
+   "end": 944.81,
+   "speaker": null,
+   "text": "create an llm but quite another thing to actually train a thing fine tune it or deploy it in a real"
+  },
+  {
+   "start": 944.81,
+   "end": 949.53,
+   "speaker": null,
+   "text": "world application so there are a lot of competing let's say software development toolkits"
+  },
+  {
+   "start": 949.53,
+   "end": 955.59,
+   "speaker": null,
+   "text": "desktop applications and I don't think anyone's really settled on one that's you know conclusively"
+  },
+  {
+   "start": 955.59,
+   "end": 960.59,
+   "speaker": null,
+   "text": "better than anything else and really based on your individual use cases you have to do an awful"
+  },
+  {
+   "start": 960.59,
+   "end": 966.97,
+   "speaker": null,
+   "text": "lot of market research just to find something that suits it to your use case. I ask this because we've"
+  },
+  {
+   "start": 966.97,
+   "end": 974.13,
+   "speaker": null,
+   "text": "had a number of discussions on the show about sort of training fine-tuning and then this sort"
+  },
+  {
+   "start": 974.13,
+   "end": 980.99,
+   "speaker": null,
+   "text": "of prompt or retrieval based methodologies. So from your perspective, as someone that's kind of"
+  },
+  {
+   "start": 980.99,
+   "end": 987.91,
+   "speaker": null,
+   "text": "taken survey of the open source AI ecosystem and is operating within it and building things,"
+  },
+  {
+   "start": 987.91,
+   "end": 996.61,
+   "speaker": null,
+   "text": "what is your kind of vision for where things are kind of headed in terms of more sort of"
+  },
+  {
+   "start": 996.61,
+   "end": 1001.65,
+   "speaker": null,
+   "text": "fine tunes getting easier and fine tunes being everywhere or kind of pre-trained models getting"
+  },
+  {
+   "start": 1001.65,
+   "end": 1008.01,
+   "speaker": null,
+   "text": "better and people just sort of implementing fancy prompting or retrieval based methods on top of"
+  },
+  {
+   "start": 1008.01,
+   "end": 1012.45,
+   "speaker": null,
+   "text": "those. Do you have any opinion on that sort of development? I know it's something that's on"
+  },
+  {
+   "start": 1012.45,
+   "end": 1017.49,
+   "speaker": null,
+   "text": "people's mind because they're maybe thinking about, oh, this is harder to fine tune, but is it worth"
+  },
+  {
+   "start": 1017.49,
+   "end": 1022.85,
+   "speaker": null,
+   "text": "it? Because I'm getting maybe not ideal results with my prompting. Yeah, no, it makes sense. I"
+  },
+  {
+   "start": 1022.85,
+   "end": 1027.87,
+   "speaker": null,
+   "text": "would say basically, if you're not doing some form of fine tuning, you're not producing anything of"
+  },
+  {
+   "start": 1027.87,
+   "end": 1033.03,
+   "speaker": null,
+   "text": "commercial value. Effectively, it's very much like hiring an intelligent human being to work"
+  },
+  {
+   "start": 1033.03,
+   "end": 1038.23,
+   "speaker": null,
+   "text": "for you without them having any particular expertise and not even knowing what your company"
+  },
+  {
+   "start": 1038.23,
+   "end": 1043.01,
+   "speaker": null,
+   "text": "does, right? That's what a pre-trained model is effectively, right? So you do need to fine-tune"
+  },
+  {
+   "start": 1043.01,
+   "end": 1048.11,
+   "speaker": null,
+   "text": "these things or add some amount of equivalent, anything else that's equivalent to fine-tuning,"
+  },
+  {
+   "start": 1048.23,
+   "end": 1053.17,
+   "speaker": null,
+   "text": "let's say. In terms of things that actually predate LLMs, I think there's a lot of stuff that is"
+  },
+  {
+   "start": 1053.17,
+   "end": 1058.11,
+   "speaker": null,
+   "text": "very useful and even maybe far more explainable that people seem to be discounting just because"
+  },
+  {
+   "start": 1058.11,
+   "end": 1064.41,
+   "speaker": null,
+   "text": "it's easy to get some result out of an LLM just by prompting it. So people view it as good enough"
+  },
+  {
+   "start": 1064.41,
+   "end": 1070.59,
+   "speaker": null,
+   "text": "and they start using it even though it's maybe not safe, right? So one thing I would really"
+  },
+  {
+   "start": 1070.59,
+   "end": 1077.17,
+   "speaker": null,
+   "text": "recommend people look at is embeddings. Just by doing a simple vector comparison in your embeddings,"
+  },
+  {
+   "start": 1077.17,
+   "end": 1082.87,
+   "speaker": null,
+   "text": "you can find related documents. You don't really need an LLM to drive that because LLM is effectively"
+  },
+  {
+   "start": 1082.87,
+   "end": 1087.47,
+   "speaker": null,
+   "text": "instead of explicitly making an embedding of your query, you know, conversing your query into"
+  },
+  {
+   "start": 1087.47,
+   "end": 1091.71,
+   "speaker": null,
+   "text": "a vector and then comparing it to other vectors in your database that correspond to, let's say,"
+  },
+  {
+   "start": 1091.81,
+   "end": 1096.63,
+   "speaker": null,
+   "text": "documents or paragraphs that you're trying to search through, your LLM is automatically doing"
+  },
+  {
+   "start": 1096.63,
+   "end": 1101.55,
+   "speaker": null,
+   "text": "that entire process. And it might make mistakes while it does that, right? It's going to paraphrase"
+  },
+  {
+   "start": 1101.55,
+   "end": 1105.27,
+   "speaker": null,
+   "text": "things, which it might get wrong because it can't even do simple, basic mathematics. It"
+  },
+  {
+   "start": 1105.27,
+   "end": 1109.89,
+   "speaker": null,
+   "text": "doesn't understand logic, right? So yeah. And whenever it comes to things like, let's say,"
+  },
+  {
+   "start": 1109.89,
+   "end": 1114.77,
+   "speaker": null,
+   "text": "medical imaging where there's a lot of interest in how can we use AI to improve this, people tend"
+  },
+  {
+   "start": 1114.77,
+   "end": 1118.77,
+   "speaker": null,
+   "text": "to get frustrated with how slow the uptake of AI is. But there's a reason for that, which is"
+  },
+  {
+   "start": 1118.77,
+   "end": 1124.05,
+   "speaker": null,
+   "text": "explainability is important, right? So the way I see things going is, yes, far more fine-tuning,"
+  },
+  {
+   "start": 1124.47,
+   "end": 1131.63,
+   "speaker": null,
+   "text": "more retrieval augmented generation type stuff, so RAC stuff, and then also probably push into"
+  },
+  {
+   "start": 1131.63,
+   "end": 1136.91,
+   "speaker": null,
+   "text": "explainability. I don't really think there's much explainability in LLMs right now in general."
+  },
+  {
+   "start": 1137.71,
+   "end": 1142.89,
+   "speaker": null,
+   "text": "Everyone's been so focused on LLMs with large vision models are kind of one of the newer"
+  },
+  {
+   "start": 1142.89,
+   "end": 1144.05,
+   "speaker": null,
+   "text": "things on the rise."
+  },
+  {
+   "start": 1144.57,
+   "end": 1148.99,
+   "speaker": null,
+   "text": "What is your take on large vision models in the future and how they start integrating"
+  },
+  {
+   "start": 1148.99,
+   "end": 1149.39,
+   "speaker": null,
+   "text": "in?"
+  },
+  {
+   "start": 1149.89,
+   "end": 1154.15,
+   "speaker": null,
+   "text": "I was just, Andrew and Guy is talking about some of them now, and I would love your take"
+  },
+  {
+   "start": 1154.15,
+   "end": 1154.47,
+   "speaker": null,
+   "text": "on it."
+  },
+  {
+   "start": 1154.85,
+   "end": 1154.99,
+   "speaker": null,
+   "text": "Sure."
+  },
+  {
+   "start": 1155.09,
+   "end": 1157.85,
+   "speaker": null,
+   "text": "I mean, we didn't quite get to covering this in the book."
+  },
+  {
+   "start": 1158.01,
+   "end": 1159.61,
+   "speaker": null,
+   "text": "I mean, that's how fast-paced things are."
+  },
+  {
+   "start": 1160.05,
+   "end": 1162.95,
+   "speaker": null,
+   "text": "So multimodal things are super interesting."
+  },
+  {
+   "start": 1162.95,
+   "end": 1168.55,
+   "speaker": null,
+   "text": "To me, my feeling is that it's effectively gluing together existing models into pipelines."
+  },
+  {
+   "start": 1168.91,
+   "end": 1172.89,
+   "speaker": null,
+   "text": "And it hasn't been historically something that I was that interested in because that's"
+  },
+  {
+   "start": 1172.89,
+   "end": 1177.27,
+   "speaker": null,
+   "text": "more an application and it's not so much something you need to research per se."
+  },
+  {
+   "start": 1177.47,
+   "end": 1181.99,
+   "speaker": null,
+   "text": "It's very similar to how the open AI people were very surprised that ChatGPC exploded"
+  },
+  {
+   "start": 1181.99,
+   "end": 1184.57,
+   "speaker": null,
+   "text": "in popularity, even though technically the technology was quite old."
+  },
+  {
+   "start": 1184.65,
+   "end": 1188.51,
+   "speaker": null,
+   "text": "It's just, you know, you lower the entry barrier a little bit and then everyone actually starts"
+  },
+  {
+   "start": 1188.51,
+   "end": 1190.07,
+   "speaker": null,
+   "text": "using it because they can, right?"
+  },
+  {
+   "start": 1190.49,
+   "end": 1192.77,
+   "speaker": null,
+   "text": "So to me, the multimodal type stuff is similar."
+  },
+  {
+   "start": 1192.77,
+   "end": 1199.01,
+   "speaker": null,
+   "text": "it could result in really innovative new companies popping up and new solutions that are actually"
+  },
+  {
+   "start": 1199.01,
+   "end": 1203.25,
+   "speaker": null,
+   "text": "usable by the general public. But in terms of the underlying technology, it doesn't seem that"
+  },
+  {
+   "start": 1203.25,
+   "end": 1210.01,
+   "speaker": null,
+   "text": "particularly novel to me. As you kind of looked at the landscape of models itself and the licensing"
+  },
+  {
+   "start": 1210.01,
+   "end": 1215.21,
+   "speaker": null,
+   "text": "of those models, the support for those models and underlying ML ops sort of infrastructure,"
+  },
+  {
+   "start": 1215.21,
+   "end": 1222.29,
+   "speaker": null,
+   "text": "the support for an underlying kind of like model optimization, you know, toolkits and that sort of"
+  },
+  {
+   "start": 1222.29,
+   "end": 1228.91,
+   "speaker": null,
+   "text": "thing, some people out there might hear all of these words like, oh, there's these Lama 2 models"
+  },
+  {
+   "start": 1228.91,
+   "end": 1236.05,
+   "speaker": null,
+   "text": "and there's now Mistral and then there's, you know, now Yi and like all of these. As you were going"
+  },
+  {
+   "start": 1236.05,
+   "end": 1243.57,
+   "speaker": null,
+   "text": "through and researching the book and also kind of doing that as an open source community, can you"
+  },
+  {
+   "start": 1243.57,
+   "end": 1249.69,
+   "speaker": null,
+   "text": "orient people at all in terms of the kind of major model families? So you already distinguished"
+  },
+  {
+   "start": 1249.69,
+   "end": 1252.19,
+   "speaker": null,
+   "text": "between sort of models and unaligned models."
+  },
+  {
+   "start": 1252.47,
+   "end": 1255.15,
+   "speaker": null,
+   "text": "Is there any kind of categories within the models"
+  },
+  {
+   "start": 1255.15,
+   "end": 1257.33,
+   "speaker": null,
+   "text": "that you looked at that you think it would be good"
+  },
+  {
+   "start": 1257.33,
+   "end": 1259.83,
+   "speaker": null,
+   "text": "for people to have in their mind in terms of,"
+  },
+  {
+   "start": 1260.27,
+   "end": 1261.69,
+   "speaker": null,
+   "text": "hey, I have this application"
+  },
+  {
+   "start": 1261.69,
+   "end": 1263.97,
+   "speaker": null,
+   "text": "or I have this idea for working on this."
+  },
+  {
+   "start": 1264.39,
+   "end": 1266.33,
+   "speaker": null,
+   "text": "I maybe want, I'm listening to Casper."
+  },
+  {
+   "start": 1266.45,
+   "end": 1268.39,
+   "speaker": null,
+   "text": "I wanna maybe fine tune a model."
+  },
+  {
+   "start": 1268.61,
+   "end": 1270.77,
+   "speaker": null,
+   "text": "I've got some cool data that I can work with."
+  },
+  {
+   "start": 1271.07,
+   "end": 1273.53,
+   "speaker": null,
+   "text": "Where might be a sort of well-supported"
+  },
+  {
+   "start": 1273.53,
+   "end": 1276.59,
+   "speaker": null,
+   "text": "or reasonable place for people to start"
+  },
+  {
+   "start": 1276.59,
+   "end": 1283.07,
+   "speaker": null,
+   "text": "in terms of, you know, open LLMs or open text image models, if you also want to mention those?"
+  },
+  {
+   "start": 1283.81,
+   "end": 1288.59,
+   "speaker": null,
+   "text": "Sure. Yeah. I mean, because there's just a new model basically being proposed every day. I mean,"
+  },
+  {
+   "start": 1288.59,
+   "end": 1293.61,
+   "speaker": null,
+   "text": "often it's a small incremental improvement over a previous model. So in terms of actually trying"
+  },
+  {
+   "start": 1293.61,
+   "end": 1298.71,
+   "speaker": null,
+   "text": "to compare them from a theoretical level without looking at their results, there isn't really much"
+  },
+  {
+   "start": 1298.71,
+   "end": 1303.85,
+   "speaker": null,
+   "text": "to talk about in terms of, you know, large model families, they might be in an extra type of layer"
+  },
+  {
+   "start": 1303.85,
+   "end": 1307.39,
+   "speaker": null,
+   "text": "that has been added to a model in order to give it a new name, let's say."
+  },
+  {
+   "start": 1307.85,
+   "end": 1309.73,
+   "speaker": null,
+   "text": "Nothing particularly stands out there."
+  },
+  {
+   "start": 1309.83,
+   "end": 1312.23,
+   "speaker": null,
+   "text": "I mean, we do have a chapter on models where we try and address"
+  },
+  {
+   "start": 1312.23,
+   "end": 1315.69,
+   "speaker": null,
+   "text": "some of the more popular models over time,"
+  },
+  {
+   "start": 1315.89,
+   "end": 1318.33,
+   "speaker": null,
+   "text": "the proprietary ones and then the open source ones."
+  },
+  {
+   "start": 1318.99,
+   "end": 1322.61,
+   "speaker": null,
+   "text": "But I would say nothing particularly stood out to me over there."
+  },
+  {
+   "start": 1322.61,
+   "end": 1327.11,
+   "speaker": null,
+   "text": "I suppose the more interesting thing in terms of actually implementing something"
+  },
+  {
+   "start": 1327.11,
+   "end": 1331.11,
+   "speaker": null,
+   "text": "for your own particular use case is starting with a base model"
+  },
+  {
+   "start": 1331.11,
+   "end": 1336.67,
+   "speaker": null,
+   "text": "that has pretty good performance on presumably other people's data that looks as close as possible"
+  },
+  {
+   "start": 1336.67,
+   "end": 1341.49,
+   "speaker": null,
+   "text": "to the data that you actually personally care about. So you don't have to wait too long when"
+  },
+  {
+   "start": 1341.49,
+   "end": 1345.49,
+   "speaker": null,
+   "text": "then fine tuning it on your own data. So for that, I think the most important thing is to"
+  },
+  {
+   "start": 1345.49,
+   "end": 1349.67,
+   "speaker": null,
+   "text": "take a look at the most up-to-date leaderboards, right? And there are quite a few different"
+  },
+  {
+   "start": 1349.67,
+   "end": 1355.71,
+   "speaker": null,
+   "text": "leaderboards out there. We do also have a chapter on that. And that was interestingly also a nightmare"
+  },
+  {
+   "start": 1355.71,
+   "end": 1360.67,
+   "speaker": null,
+   "text": "to keep up to date because the leaderboards themselves are also changing regularly. New"
+  },
+  {
+   "start": 1360.67,
+   "end": 1365.37,
+   "speaker": null,
+   "text": "leaderboards are being proposed for different things and take a look at a leaderboard pick"
+  },
+  {
+   "start": 1365.37,
+   "end": 1369.97,
+   "speaker": null,
+   "text": "the best model performing there and then start doing some fine tuning that would be my mo"
+  },
+  {
+   "start": 1369.97,
+   "end": 1378.31,
+   "speaker": null,
+   "text": "this kind of gets to one of the natural questions that might come up with a book on this topic which"
+  },
+  {
+   "start": 1378.31,
+   "end": 1385.39,
+   "speaker": null,
+   "text": "is things are evolving so quickly and you mentioned kind of the strategy with this book being to have"
+  },
+  {
+   "start": 1385.39,
+   "end": 1392.37,
+   "speaker": null,
+   "text": "the book be open source, have multiple contributors. And I'm assuming part of that is also with a goal"
+  },
+  {
+   "start": 1392.37,
+   "end": 1400.19,
+   "speaker": null,
+   "text": "for it to be updated over time and kind of be an active resource. How have you seen that start to"
+  },
+  {
+   "start": 1400.19,
+   "end": 1407.41,
+   "speaker": null,
+   "text": "work out in practice? And what is your hope for that sort of community around the book or contributors"
+  },
+  {
+   "start": 1407.41,
+   "end": 1412.51,
+   "speaker": null,
+   "text": "around the book to look like going into the future? Sure. Yeah. I mean, like for the evaluation"
+  },
+  {
+   "start": 1412.51,
+   "end": 1417.27,
+   "speaker": null,
+   "text": "and data sets thing, we already have more than a dozen leaderboards, just the names of the"
+  },
+  {
+   "start": 1417.27,
+   "end": 1420.75,
+   "speaker": null,
+   "text": "leaderboards and links to them, and then what benchmarks they actually implicitly include."
+  },
+  {
+   "start": 1421.39,
+   "end": 1425.99,
+   "speaker": null,
+   "text": "And yeah, we have comments at the bottom of each chapter, which are driven by GitHub effectively,"
+  },
+  {
+   "start": 1426.21,
+   "end": 1431.91,
+   "speaker": null,
+   "text": "powered by utterances, which is this integration tool helper. So you don't need to maintain a"
+  },
+  {
+   "start": 1431.91,
+   "end": 1436.97,
+   "speaker": null,
+   "text": "separate comments platform, let's say. It also encourages people to open issues, open pull"
+  },
+  {
+   "start": 1436.97,
+   "end": 1442.49,
+   "speaker": null,
+   "text": "requests. If we've made any mistake or something is out of date in the book, I mean, we"
+  },
+  {
+   "start": 1442.49,
+   "end": 1447.17,
+   "speaker": null,
+   "text": "definitely encourage people to fix things or complain about things, which I suppose it's also"
+  },
+  {
+   "start": 1447.17,
+   "end": 1452.65,
+   "speaker": null,
+   "text": "good from the perspective that nobody can sue you for writing something wrong because in the first"
+  },
+  {
+   "start": 1452.65,
+   "end": 1456.43,
+   "speaker": null,
+   "text": "instance, what they really should do is just correct it, right? You can't really open a cold"
+  },
+  {
+   "start": 1456.43,
+   "end": 1461.73,
+   "speaker": null,
+   "text": "case. And for that reason, I think it's also lowering the entry barrier for people to contribute"
+  },
+  {
+   "start": 1461.73,
+   "end": 1465.61,
+   "speaker": null,
+   "text": "in the first place. They don't have to worry about what they write and whether or not people will"
+  },
+  {
+   "start": 1465.61,
+   "end": 1470.03,
+   "speaker": null,
+   "text": "disagree because if they disagree, they can fix it, right? They can start a discussion. Nobody's"
+  },
+  {
+   "start": 1470.03,
+   "end": 1474.27,
+   "speaker": null,
+   "text": "going to immediately file a lawsuit. And yeah, so we've had quite a lot of interesting discussions"
+  },
+  {
+   "start": 1474.27,
+   "end": 1479.23,
+   "speaker": null,
+   "text": "already on the individual chapters. The other thing that we highlight is that as soon as you"
+  },
+  {
+   "start": 1479.23,
+   "end": 1483.29,
+   "speaker": null,
+   "text": "make a contribution to anything, your name is automatically displayed at the bottom of the"
+  },
+  {
+   "start": 1483.29,
+   "end": 1487.73,
+   "speaker": null,
+   "text": "individual chapter, as well as the list of contributors in the front. So yeah, it's a good"
+  },
+  {
+   "start": 1487.73,
+   "end": 1493.51,
+   "speaker": null,
+   "text": "way to get your name as a co-author in a way of a book. I mean, it's a 21st century book as well,"
+  },
+  {
+   "start": 1493.57,
+   "end": 1497.99,
+   "speaker": null,
+   "text": "so it lives fully online. Everything that is committed to the repository is automatically built"
+  },
+  {
+   "start": 1497.99,
+   "end": 1499.53,
+   "speaker": null,
+   "text": "and published immediately."
+  },
+  {
+   "start": 1500.61,
+   "end": 1501.95,
+   "speaker": null,
+   "text": "And before we get too much further,"
+  },
+  {
+   "start": 1502.13,
+   "end": 1503.93,
+   "speaker": null,
+   "text": "some people in the audience might be wondering,"
+  },
+  {
+   "start": 1504.19,
+   "end": 1505.71,
+   "speaker": null,
+   "text": "like I mentioned the name of the book"
+  },
+  {
+   "start": 1505.71,
+   "end": 1508.69,
+   "speaker": null,
+   "text": "and of course you can find it by Googling it, I'm sure."
+  },
+  {
+   "start": 1508.89,
+   "end": 1511.49,
+   "speaker": null,
+   "text": "But what is the best place to find the book?"
+  },
+  {
+   "start": 1511.59,
+   "end": 1513.67,
+   "speaker": null,
+   "text": "And then also as a contributor,"
+  },
+  {
+   "start": 1514.07,
+   "end": 1516.41,
+   "speaker": null,
+   "text": "you mentioned the links at the bottom of the pages,"
+  },
+  {
+   "start": 1516.53,
+   "end": 1517.83,
+   "speaker": null,
+   "text": "but I'm assuming there's a GitHub"
+  },
+  {
+   "start": 1517.83,
+   "end": 1519.63,
+   "speaker": null,
+   "text": "associated with the book."
+  },
+  {
+   "start": 1519.81,
+   "end": 1521.75,
+   "speaker": null,
+   "text": "Do you just want to mention a couple ways"
+  },
+  {
+   "start": 1521.75,
+   "end": 1522.87,
+   "speaker": null,
+   "text": "for people to find it?"
+  },
+  {
+   "start": 1522.87,
+   "end": 1524.57,
+   "speaker": null,
+   "text": "Sure, I mean, the easiest is probably"
+  },
+  {
+   "start": 1524.57,
+   "end": 1533.57,
+   "speaker": null,
+   "text": "to go to book.premai.io yeah apologies that there's an ai and an io it seems to be a thing"
+  },
+  {
+   "start": 1533.57,
+   "end": 1540.51,
+   "speaker": null,
+   "text": "but yeah so book.premai.io or i mean you can also just probably google premai and"
+  },
+  {
+   "start": 1540.51,
+   "end": 1549.31,
+   "speaker": null,
+   "text": "you can find our github which is also github slash premai dash io that's a thing all the ais"
+  },
+  {
+   "start": 1549.31,
+   "end": 1553.89,
+   "speaker": null,
+   "text": "and all the ios exactly we have quite a few repositories that i mean some of them were"
+  },
+  {
+   "start": 1553.89,
+   "end": 1559.71,
+   "speaker": null,
+   "text": "just archived right now because we're constantly running different experiments changing um the"
+  },
+  {
+   "start": 1559.71,
+   "end": 1564.61,
+   "speaker": null,
+   "text": "entire architecture of the things that we're building so effectively our strategy was to"
+  },
+  {
+   "start": 1564.61,
+   "end": 1568.33,
+   "speaker": null,
+   "text": "first do a lot of research we didn't mind publishing this for the general public to have"
+  },
+  {
+   "start": 1568.33,
+   "end": 1573.53,
+   "speaker": null,
+   "text": "a look at so we we released it in a book and um now we're working on actually reading our own book"
+  },
+  {
+   "start": 1573.53,
+   "end": 1578.73,
+   "speaker": null,
+   "text": "and uh maybe taking some of its advice and building things and we have this very much um"
+  },
+  {
+   "start": 1578.73,
+   "end": 1583.57,
+   "speaker": null,
+   "text": "fast-paced startup style let's build lots of different things try lots of different experiments"
+  },
+  {
+   "start": 1583.57,
+   "end": 1606.48,
+   "speaker": null,
+   "text": "it's fine if we throw things away. This is a changelog news break. One year after chat GPT"
+  },
+  {
+   "start": 1606.48,
+   "end": 1613.02,
+   "speaker": null,
+   "text": "brought a seismic shift in the entire landscape of AI, a group of researchers set out to test"
+  },
+  {
+   "start": 1613.02,
+   "end": 1619.3,
+   "speaker": null,
+   "text": "claims that its open source rivals had achieved parity or even better on certain tasks. In the"
+  },
+  {
+   "start": 1619.3,
+   "end": 1625.14,
+   "speaker": null,
+   "text": "linked paper, they provide an exhaustive overview of this success, surveying all tasks where an"
+  },
+  {
+   "start": 1625.14,
+   "end": 1630.96,
+   "speaker": null,
+   "text": "open-source LLM has claimed to be on par or better than ChatGPT. Their conclusion, quote,"
+  },
+  {
+   "start": 1631.16,
+   "end": 1637.34,
+   "speaker": null,
+   "text": "in this survey, we deliver a systematical review on high-performing open-source LLMs that surpass"
+  },
+  {
+   "start": 1637.34,
+   "end": 1644.2,
+   "speaker": null,
+   "text": "or catch up with ChatGPT in various task domains. In addition, we provide insights, analysis,"
+  },
+  {
+   "start": 1644.2,
+   "end": 1650.58,
+   "speaker": null,
+   "text": "and potential issues of open-source LLMs. We believe that this survey sheds light on promising"
+  },
+  {
+   "start": 1650.58,
+   "end": 1655.44,
+   "speaker": null,
+   "text": "directions of open source LLMs and will serve to inspire further research and development,"
+  },
+  {
+   "start": 1655.76,
+   "end": 1661.44,
+   "speaker": null,
+   "text": "helping to close the gap with their paying counterparts. End quote. It's becoming increasingly"
+  },
+  {
+   "start": 1661.44,
+   "end": 1667.62,
+   "speaker": null,
+   "text": "clear to me that the data models powering future AI rollouts will be commoditized and democratized"
+  },
+  {
+   "start": 1667.62,
+   "end": 1672.94,
+   "speaker": null,
+   "text": "thanks to the competitive nature and hard work of both academia and industry. What a relief."
+  },
+  {
+   "start": 1673.48,
+   "end": 1680.36,
+   "speaker": null,
+   "text": "You just heard one of our five top stories from Monday's Changelog News. Subscribe to the podcast"
+  },
+  {
+   "start": 1680.36,
+   "end": 1685.98,
+   "speaker": null,
+   "text": "to get all of the week's top stories and pop your email address in at changelog.com slash news to"
+  },
+  {
+   "start": 1685.98,
+   "end": 1692.02,
+   "speaker": null,
+   "text": "also receive our free companion email with even more developer news worth your attention. Once"
+  },
+  {
+   "start": 1692.02,
+   "end": 1702.9,
+   "speaker": null,
+   "text": "again, that's changelog.com slash news. So Casper, I want to actually do a quick follow up of"
+  },
+  {
+   "start": 1702.9,
+   "end": 1707.74,
+   "speaker": null,
+   "text": "something you were just saying as we were going into the break. And that was talking about, you"
+  },
+  {
+   "start": 1707.74,
+   "end": 1711.62,
+   "speaker": null,
+   "text": "know, now we're going to start going through the book ourselves and taking the advice. And that"
+  },
+  {
+   "start": 1711.62,
+   "end": 1717.16,
+   "speaker": null,
+   "text": "brings up kind of a business oriented question i wanted to ask about it and so you go out today"
+  },
+  {
+   "start": 1717.16,
+   "end": 1722.38,
+   "speaker": null,
+   "text": "you've listened to the podcast downloaded the book and there's so much great information in all of"
+  },
+  {
+   "start": 1722.38,
+   "end": 1727.62,
+   "speaker": null,
+   "text": "these chapters and the comparisons and the what you know the different options that each chapter"
+  },
+  {
+   "start": 1727.62,
+   "end": 1733.36,
+   "speaker": null,
+   "text": "addresses are good or bad and things like that if someone's just getting going or maybe they're"
+  },
+  {
+   "start": 1733.36,
+   "end": 1738.86,
+   "speaker": null,
+   "text": "starting a new project and they're using your book as a primary source to kind of help them"
+  },
+  {
+   "start": 1738.86,
+   "end": 1744.26,
+   "speaker": null,
+   "text": "make their initial evaluations how best to use that book because there's a lot of material in"
+  },
+  {
+   "start": 1744.26,
+   "end": 1747.82,
+   "speaker": null,
+   "text": "here in terms you know all these different categories they need to come up with their"
+  },
+  {
+   "start": 1747.82,
+   "end": 1752.86,
+   "speaker": null,
+   "text": "pipelines and you know go back to the leaderboards and select the models that they their architectures"
+  },
+  {
+   "start": 1752.86,
+   "end": 1759.16,
+   "speaker": null,
+   "text": "they're interested in doing and and all that if you were looking at this initially with a new set"
+  },
+  {
+   "start": 1759.16,
+   "end": 1764.56,
+   "speaker": null,
+   "text": "of eyes but also having the inside have been one of the authors and editors of this how would you"
+  },
+  {
+   "start": 1764.56,
+   "end": 1771.2,
+   "speaker": null,
+   "text": "recommend to somebody that they best be productive as quickly as possible and getting all their"
+  },
+  {
+   "start": 1771.2,
+   "end": 1775.66,
+   "speaker": null,
+   "text": "questions sorted? How would they go about that process? Right. I mean, that's not really a question"
+  },
+  {
+   "start": 1775.66,
+   "end": 1781.12,
+   "speaker": null,
+   "text": "I was thinking of addressing with, you know, writing a book. So I suppose what you're referring"
+  },
+  {
+   "start": 1781.12,
+   "end": 1788.18,
+   "speaker": null,
+   "text": "to is a case where someone has a particular problem that they want to solve. Sure. And an actual,"
+  },
+  {
+   "start": 1788.3,
+   "end": 1793.56,
+   "speaker": null,
+   "text": "let's say, business model or target audience. So, I mean, if there's actually something that"
+  },
+  {
+   "start": 1793.56,
+   "end": 1796.9,
+   "speaker": null,
+   "text": "you're trying to solve, the book hasn't been really written from that perspective. It's more"
+  },
+  {
+   "start": 1796.9,
+   "end": 1804.26,
+   "speaker": null,
+   "text": "for a student who kind of wants to learn about everything, right? Or a practitioner who just"
+  },
+  {
+   "start": 1804.26,
+   "end": 1808.88,
+   "speaker": null,
+   "text": "hasn't kept up to date with the latest advancements in the last year. So the intention"
+  },
+  {
+   "start": 1808.88,
+   "end": 1814.32,
+   "speaker": null,
+   "text": "is that you can skim through the entire book, really. You're not meant to necessarily know"
+  },
+  {
+   "start": 1814.32,
+   "end": 1820.54,
+   "speaker": null,
+   "text": "in advance which specific chapters might have or spur an innovation or an idea that you can"
+  },
+  {
+   "start": 1820.54,
+   "end": 1824.92,
+   "speaker": null,
+   "text": "actually implement to help you. In terms of that, I mean, what probably might be more useful is"
+  },
+  {
+   "start": 1824.92,
+   "end": 1829.76,
+   "speaker": null,
+   "text": "looking through a couple of blog posts that actually take you from, you know, zero to here's"
+  },
+  {
+   "start": 1829.76,
+   "end": 1836.94,
+   "speaker": null,
+   "text": "an example application that, for example, will download a YouTube video, automatically detects"
+  },
+  {
+   "start": 1836.94,
+   "end": 1841.28,
+   "speaker": null,
+   "text": "the speech, do some speech to text recognition type things, and then give you a prompt and you"
+  },
+  {
+   "start": 1841.28,
+   "end": 1844.82,
+   "speaker": null,
+   "text": "can type in a question and it will answer it based on that video, right? We do, in fact,"
+  },
+  {
+   "start": 1844.86,
+   "end": 1849.96,
+   "speaker": null,
+   "text": "have a few blogs giving you these kind of examples, right? And I think that would probably be more"
+  },
+  {
+   "start": 1849.96,
+   "end": 1854.18,
+   "speaker": null,
+   "text": "useful if you're actually trying to build a product to find existing write-ups of people"
+  },
+  {
+   "start": 1854.18,
+   "end": 1858.52,
+   "speaker": null,
+   "text": "who've built similar things and just follow that as a tutorial, right? The book is more just to get"
+  },
+  {
+   "start": 1858.52,
+   "end": 1863.2,
+   "speaker": null,
+   "text": "an overview of what's happened in the last year in terms of the recent cutting edge state of the"
+  },
+  {
+   "start": 1863.2,
+   "end": 1869.1,
+   "speaker": null,
+   "text": "art, right? Yeah. And I think that's a good call out. And I think one of the ways I'm viewing this"
+  },
+  {
+   "start": 1869.1,
+   "end": 1875.44,
+   "speaker": null,
+   "text": "is like, I am having a lot of those conversations as a practitioner with our clients about, you know,"
+  },
+  {
+   "start": 1875.46,
+   "end": 1879.54,
+   "speaker": null,
+   "text": "how are we going to solve this problem? And something might come up like, oh, now we're"
+  },
+  {
+   "start": 1879.54,
+   "end": 1884.62,
+   "speaker": null,
+   "text": "talking about a vector database. How does that fit into the whole ecosystem of what we're talking"
+  },
+  {
+   "start": 1884.62,
+   "end": 1889.2,
+   "speaker": null,
+   "text": "about here? And why did we start talking about this? I think that the way that you formatted"
+  },
+  {
+   "start": 1889.2,
+   "end": 1896.6,
+   "speaker": null,
+   "text": "things here and laid them out actually really helps put some of these things in context for"
+  },
+  {
+   "start": 1896.6,
+   "end": 1902.5,
+   "speaker": null,
+   "text": "people within the whole of what is open source AI, which is really helpful. So I just mentioned"
+  },
+  {
+   "start": 1902.5,
+   "end": 1908.08,
+   "speaker": null,
+   "text": "vector databases, which we have talked about quite a bit on the show and is something that,"
+  },
+  {
+   "start": 1908.08,
+   "end": 1913.24,
+   "speaker": null,
+   "text": "of course, is an important piece of a lot of workflows. But there's one thing on the list"
+  },
+  {
+   "start": 1913.24,
+   "end": 1919.46,
+   "speaker": null,
+   "text": "of chapters here that maybe we haven't talked about as much on this show, and that's desktop apps,"
+  },
+  {
+   "start": 1919.7,
+   "end": 1924.6,
+   "speaker": null,
+   "text": "which we've talked a lot about, whether it be like that orchestration or software development"
+  },
+  {
+   "start": 1924.6,
+   "end": 1928.9,
+   "speaker": null,
+   "text": "toolkit layer, like you're talking about Langchain and Llama Index and other things,"
+  },
+  {
+   "start": 1928.9,
+   "end": 1934.8,
+   "speaker": null,
+   "text": "or the models or the MLOps or the vector database. But I don't think we have talked that much about"
+  },
+  {
+   "start": 1934.8,
+   "end": 1941.76,
+   "speaker": null,
+   "text": "sort of desktop apps, quote unquote, associated with this ecosystem of open source AI. Could you"
+  },
+  {
+   "start": 1941.76,
+   "end": 1948.12,
+   "speaker": null,
+   "text": "give us a little bit of framing of that topic? Like what is meant by desktop app here and maybe"
+  },
+  {
+   "start": 1948.12,
+   "end": 1953.9,
+   "speaker": null,
+   "text": "highlighting a couple of those things that people could have in their mind as part of the ecosystem?"
+  },
+  {
+   "start": 1954.74,
+   "end": 1959.42,
+   "speaker": null,
+   "text": "Sure. I mean, I should probably quickly say about vector databases, I don't quite understand why"
+  },
+  {
+   "start": 1959.42,
+   "end": 1963.96,
+   "speaker": null,
+   "text": "there's so much of hype over it. To me, embeddings are actually the important thing. The database"
+  },
+  {
+   "start": 1963.96,
+   "end": 1965.56,
+   "speaker": null,
+   "text": "that you happen to store your embeddings in"
+  },
+  {
+   "start": 1965.56,
+   "end": 1967.7,
+   "speaker": null,
+   "text": "is almost like a minor implementation detail."
+  },
+  {
+   "start": 1967.88,
+   "end": 1970.22,
+   "speaker": null,
+   "text": "Unless you're really dealing with huge amounts of data,"
+  },
+  {
+   "start": 1970.38,
+   "end": 1972.78,
+   "speaker": null,
+   "text": "it shouldn't really matter which database you pick, right?"
+  },
+  {
+   "start": 1973.16,
+   "end": 1974.24,
+   "speaker": null,
+   "text": "Sure, valid point."
+  },
+  {
+   "start": 1974.32,
+   "end": 1975.76,
+   "speaker": null,
+   "text": "I don't know if you have a different opinion there, though."
+  },
+  {
+   "start": 1976.42,
+   "end": 1982.28,
+   "speaker": null,
+   "text": "No, I think it's not necessarily a one or the other,"
+  },
+  {
+   "start": 1982.4,
+   "end": 1985.64,
+   "speaker": null,
+   "text": "but there's use, in my opinion, there's use cases for both,"
+  },
+  {
+   "start": 1985.92,
+   "end": 1987.62,
+   "speaker": null,
+   "text": "but not everyone should assume"
+  },
+  {
+   "start": 1987.62,
+   "end": 1990.18,
+   "speaker": null,
+   "text": "that they fit in one of those use cases"
+  },
+  {
+   "start": 1990.18,
+   "end": 1992.1,
+   "speaker": null,
+   "text": "and still they figure out what's relevant"
+  },
+  {
+   "start": 1992.1,
+   "end": 1993.6,
+   "speaker": null,
+   "text": "for their own problem, so."
+  },
+  {
+   "start": 1993.96,
+   "end": 2011.8,
+   "speaker": null,
+   "text": "But yeah, in the desktop space, I think maybe there aren't that many developers who talk about it because it's almost front-end type applications as opposed to getting stuck into the details of implementing, fine-tuning, and all that stuff tends to be more back-end, let's say, in inverted commas."
+  },
+  {
+   "start": 2011.8,
+   "end": 2019.74,
+   "speaker": null,
+   "text": "So I think that might be one of the reasons why there aren't that many desktop applications being produced, because you kind of need both, both front-end and back-end."
+  },
+  {
+   "start": 2019.88,
+   "end": 2029.16,
+   "speaker": null,
+   "text": "And that maybe naturally lends itself to more the sort of resources that only a closed-source company might be willing to dedicate."
+  },
+  {
+   "start": 2029.74,
+   "end": 2033.54,
+   "speaker": null,
+   "text": "So maybe that just might be why there's not so much in the open-source space."
+  },
+  {
+   "start": 2034.06,
+   "end": 2035.5,
+   "speaker": null,
+   "text": "It just takes a lot of development effort."
+  },
+  {
+   "start": 2036.08,
+   "end": 2038.7,
+   "speaker": null,
+   "text": "But yeah, there are a few that we do mention in the book."
+  },
+  {
+   "start": 2038.7,
+   "end": 2044.94,
+   "speaker": null,
+   "text": "there's lm studio gpt for all kobold all of them are still very new because i mean the thing that"
+  },
+  {
+   "start": 2044.94,
+   "end": 2050.8,
+   "speaker": null,
+   "text": "they're effectively giving you a user interface for itself is very new so yeah i mean there are"
+  },
+  {
+   "start": 2050.8,
+   "end": 2057.08,
+   "speaker": null,
+   "text": "some common design principles that are maybe being settled on you know you do expect a prompt if"
+  },
+  {
+   "start": 2057.08,
+   "end": 2063.92,
+   "speaker": null,
+   "text": "you're dealing with language models you do expect a certain amount of configuration for images if"
+  },
+  {
+   "start": 2063.92,
+   "end": 2069.48,
+   "speaker": null,
+   "text": "you're dealing with images, like how many, what's the dimensions and some basic preprocessing"
+  },
+  {
+   "start": 2069.48,
+   "end": 2073.82,
+   "speaker": null,
+   "text": "that has nothing to do with artificial intelligence, but you might still expect to see the sort"
+  },
+  {
+   "start": 2073.82,
+   "end": 2078.18,
+   "speaker": null,
+   "text": "of thing in one place rather than having to switch between a separate image editor and"
+  },
+  {
+   "start": 2078.18,
+   "end": 2079.16,
+   "speaker": null,
+   "text": "your pipeline."
+  },
+  {
+   "start": 2079.7,
+   "end": 2086.36,
+   "speaker": null,
+   "text": "Things that I'm kind of interested in is improving the usability or the end user pleasure, let's"
+  },
+  {
+   "start": 2086.36,
+   "end": 2088.72,
+   "speaker": null,
+   "text": "say, of using these desktop apps far more so."
+  },
+  {
+   "start": 2089.2,
+   "end": 2093.4,
+   "speaker": null,
+   "text": "Can you sort of graphically connect these pipelines together, like some sort of a node"
+  },
+  {
+   "start": 2093.4,
+   "end": 2098.4,
+   "speaker": null,
+   "text": "editors so you can drag and drop models around and like drop their inputs uh connect their inputs"
+  },
+  {
+   "start": 2098.4,
+   "end": 2102.34,
+   "speaker": null,
+   "text": "and outputs to each other so that you can have a nice visual representation of of your entire"
+  },
+  {
+   "start": 2102.34,
+   "end": 2107.86,
+   "speaker": null,
+   "text": "pipeline but yeah excited to see what happens in that space to some extent i think prem itself is"
+  },
+  {
+   "start": 2107.86,
+   "end": 2114.1,
+   "speaker": null,
+   "text": "probably uh interested in developing a desktop app itself as you've gone through the process of"
+  },
+  {
+   "start": 2114.1,
+   "end": 2118.86,
+   "speaker": null,
+   "text": "putting the book together and i think one of the things that in any project that folks do is kind"
+  },
+  {
+   "start": 2118.86,
+   "end": 2123.4,
+   "speaker": null,
+   "text": "of like when to go ahead and put it out there you know you there's a point where you have to kind"
+  },
+  {
+   "start": 2123.4,
+   "end": 2129.14,
+   "speaker": null,
+   "text": "of put a pin in it and say that's this one right now but our brains never stop working obviously on"
+  },
+  {
+   "start": 2129.14,
+   "end": 2134.66,
+   "speaker": null,
+   "text": "these problems as to that effect you get the book out there uh is there anything and you have"
+  },
+  {
+   "start": 2134.66,
+   "end": 2137.96,
+   "speaker": null,
+   "text": "conversations like this one that we're having right now where we're talking about it and you're"
+  },
+  {
+   "start": 2137.96,
+   "end": 2141.62,
+   "speaker": null,
+   "text": "like well it wasn't meant for that but it was meant for this is there anything in your head that"
+  },
+  {
+   "start": 2141.62,
+   "end": 2146.0,
+   "speaker": null,
+   "text": "are you're starting to think well maybe that should have been a topic or a you know something"
+  },
+  {
+   "start": 2146.0,
+   "end": 2152.0,
+   "speaker": null,
+   "text": "we we should have put in the book maybe next time with this landscape evolving so fast where has"
+  },
+  {
+   "start": 2152.0,
+   "end": 2157.2,
+   "speaker": null,
+   "text": "your post-publishing brain been at on these collection of topics we definitely have yet"
+  },
+  {
+   "start": 2157.2,
+   "end": 2162.94,
+   "speaker": null,
+   "text": "another 10 more chapters planned um so there's definitely going to be a second edition of this"
+  },
+  {
+   "start": 2162.94,
+   "end": 2168.0,
+   "speaker": null,
+   "text": "book or maybe i should say second volume it's not even a second edition it's not correctionist"
+  },
+  {
+   "start": 2168.0,
+   "end": 2172.98,
+   "speaker": null,
+   "text": "of the current thing it's 10 whole new chapters yes literally v2 that's going to include a lot of"
+  },
+  {
+   "start": 2172.98,
+   "end": 2179.12,
+   "speaker": null,
+   "text": "interesting stuff about things that happen in the latter half of 2023 and hopefully will be"
+  },
+  {
+   "start": 2179.12,
+   "end": 2183.92,
+   "speaker": null,
+   "text": "developed in in 24 as well among the things that people are talking about i mean we already talked"
+  },
+  {
+   "start": 2183.92,
+   "end": 2189.46,
+   "speaker": null,
+   "text": "about vector databases a little bit and maybe you're like you don't see the hype there what"
+  },
+  {
+   "start": 2189.46,
+   "end": 2195.42,
+   "speaker": null,
+   "text": "are some things in the ecosystem that you're really really excited about and then some things that"
+  },
+  {
+   "start": 2195.42,
+   "end": 2200.8,
+   "speaker": null,
+   "text": "maybe like are there any is there anything else that you're like ah like people are talking about"
+  },
+  {
+   "start": 2200.8,
+   "end": 2207.42,
+   "speaker": null,
+   "text": "this a lot, but I don't really see it going anywhere. Any hot takes? I mean, I probably"
+  },
+  {
+   "start": 2207.42,
+   "end": 2212.16,
+   "speaker": null,
+   "text": "already covered some of these things, right? What I'm super interested in is fine tuning and"
+  },
+  {
+   "start": 2212.16,
+   "end": 2218.3,
+   "speaker": null,
+   "text": "lowering entry barriers further. Things that I'm not all that convinced by are pretending that AI"
+  },
+  {
+   "start": 2218.3,
+   "end": 2224.14,
+   "speaker": null,
+   "text": "is AGI. They're not the same. I'm sorry. And I don't see it. And I don't trust these models to"
+  },
+  {
+   "start": 2224.14,
+   "end": 2230.52,
+   "speaker": null,
+   "text": "be more intelligent right now than at best a well-trained secretary. They're considerably"
+  },
+  {
+   "start": 2230.52,
+   "end": 2235.74,
+   "speaker": null,
+   "text": "faster. So, you know, there are applications where being able to churn through a lot of text really"
+  },
+  {
+   "start": 2235.74,
+   "end": 2240.2,
+   "speaker": null,
+   "text": "quickly is actually a value in which case, yes, great, apply one of these things. But apart from"
+  },
+  {
+   "start": 2240.2,
+   "end": 2247.5,
+   "speaker": null,
+   "text": "that, I don't really buy the hype. Yeah, that's fair, I think. And as we kind of get closer to"
+  },
+  {
+   "start": 2247.5,
+   "end": 2255.26,
+   "speaker": null,
+   "text": "an end here. I'm wondering maybe there's some in our listener base that don't have the kind of"
+  },
+  {
+   "start": 2255.26,
+   "end": 2262.78,
+   "speaker": null,
+   "text": "history in open source that you do. And of course, there's contributions to this book that would be"
+  },
+  {
+   "start": 2262.78,
+   "end": 2268.9,
+   "speaker": null,
+   "text": "relevant, but there's also contributions within this whole ecosystem of OpenAI, whether it's in"
+  },
+  {
+   "start": 2268.9,
+   "end": 2275.66,
+   "speaker": null,
+   "text": "the toolkits or it's in the desktop apps or it's in the actual models or data sets or evaluation"
+  },
+  {
+   "start": 2275.66,
+   "end": 2283.5,
+   "speaker": null,
+   "text": "techniques themselves. For those out there that maybe are newer to open source, do you have any"
+  },
+  {
+   "start": 2283.5,
+   "end": 2290.32,
+   "speaker": null,
+   "text": "recommendations or suggestions in terms of more people getting involved in open source AI?"
+  },
+  {
+   "start": 2290.72,
+   "end": 2295.42,
+   "speaker": null,
+   "text": "Obviously, the book is a piece of that because it's open source and people could contribute to"
+  },
+  {
+   "start": 2295.42,
+   "end": 2300.98,
+   "speaker": null,
+   "text": "that. But maybe more broadly, do you have any encouragement for people out there in terms of"
+  },
+  {
+   "start": 2300.98,
+   "end": 2306.34,
+   "speaker": null,
+   "text": "ways to get started in contributing to open source AI rather than just consuming?"
+  },
+  {
+   "start": 2307.28,
+   "end": 2313.82,
+   "speaker": null,
+   "text": "Sure. Yeah. No, I would say that basically every time you consume, you are 90% of the way there to"
+  },
+  {
+   "start": 2313.82,
+   "end": 2319.88,
+   "speaker": null,
+   "text": "contributing back as well. So you have probably cloned a repository somewhere in order to run"
+  },
+  {
+   "start": 2319.88,
+   "end": 2325.36,
+   "speaker": null,
+   "text": "some code, right? You probably encountered some issues. And a lot of those issues probably are"
+  },
+  {
+   "start": 2325.36,
+   "end": 2329.38,
+   "speaker": null,
+   "text": "genuine bugs because these are fast moving things. People just write some code without necessarily"
+  },
+  {
+   "start": 2329.38,
+   "end": 2334.16,
+   "speaker": null,
+   "text": "doing full proper robust testing we don't have time to do robust testing right a lot of the time"
+  },
+  {
+   "start": 2334.16,
+   "end": 2338.88,
+   "speaker": null,
+   "text": "they just throw away experiment type things so we're in make and break mode yeah so if you find"
+  },
+  {
+   "start": 2338.88,
+   "end": 2343.72,
+   "speaker": null,
+   "text": "an issue rather than quietly fixing it yourself feel free to open a pull request and maybe you"
+  },
+  {
+   "start": 2343.72,
+   "end": 2347.78,
+   "speaker": null,
+   "text": "know you're not new but you're kind of new to this and you're scared of opening a pull request"
+  },
+  {
+   "start": 2347.78,
+   "end": 2351.8,
+   "speaker": null,
+   "text": "you're scared that it's not perfect code that you've written as well well i mean bear in mind"
+  },
+  {
+   "start": 2351.8,
+   "end": 2356.84,
+   "speaker": null,
+   "text": "that the code you fixed was even less perfect right and i can say as an open source maintainer"
+  },
+  {
+   "start": 2356.84,
+   "end": 2361.26,
+   "speaker": null,
+   "text": "i'm always super happy when people contribute anything whether it's an issue a pull request"
+  },
+  {
+   "start": 2361.26,
+   "end": 2368.08,
+   "speaker": null,
+   "text": "and i think generally people are far more happy and helpful and kind than you might expect i"
+  },
+  {
+   "start": 2368.08,
+   "end": 2373.74,
+   "speaker": null,
+   "text": "would say that when it comes to actually writing code people aren't necessarily the same trolls"
+  },
+  {
+   "start": 2373.74,
+   "end": 2378.42,
+   "speaker": null,
+   "text": "that you might find on twitter right or social media in general right these are people who have"
+  },
+  {
+   "start": 2378.42,
+   "end": 2382.36,
+   "speaker": null,
+   "text": "who have a mindset that they're thinking about what's being written and they care about the"
+  },
+  {
+   "start": 2382.36,
+   "end": 2388.1,
+   "speaker": null,
+   "text": "actual project and they don't care about fighting you on a political front, let's say. So if you"
+  },
+  {
+   "start": 2388.1,
+   "end": 2393.18,
+   "speaker": null,
+   "text": "are trying to be helpful, that counts a lot more than are you actually helpful in your own opinion"
+  },
+  {
+   "start": 2393.18,
+   "end": 2398.28,
+   "speaker": null,
+   "text": "or anyone else's opinion, right? And even if your pull request doesn't get accepted or merged in,"
+  },
+  {
+   "start": 2398.52,
+   "end": 2402.88,
+   "speaker": null,
+   "text": "you will definitely have some useful feedback. It might help you in your own expertise,"
+  },
+  {
+   "start": 2402.88,
+   "end": 2408.08,
+   "speaker": null,
+   "text": "your own growth as a student or a contributor. And I would say, you know, there are definitely"
+  },
+  {
+   "start": 2408.08,
+   "end": 2412.18,
+   "speaker": null,
+   "text": "times where you might rub somebody up the wrong way and you're not happy with an interaction."
+  },
+  {
+   "start": 2412.36,
+   "end": 2417.48,
+   "speaker": null,
+   "text": "But it's such a small percentage of the time that it's definitely worth it."
+  },
+  {
+   "start": 2418.04,
+   "end": 2423.54,
+   "speaker": null,
+   "text": "Yeah, well, I think that's a really great encouragement to end this conversation with."
+  },
+  {
+   "start": 2423.84,
+   "end": 2428.14,
+   "speaker": null,
+   "text": "And of course, Chris and I as well would encourage you to get involved."
+  },
+  {
+   "start": 2428.44,
+   "end": 2434.06,
+   "speaker": null,
+   "text": "And even if it's something small initially, get plugged into a community, start interacting"
+  },
+  {
+   "start": 2434.06,
+   "end": 2436.18,
+   "speaker": null,
+   "text": "and contribute to the ecosystem."
+  },
+  {
+   "start": 2436.18,
+   "end": 2441.9,
+   "speaker": null,
+   "text": "Because I would agree with you, Casper, it can be both useful for the projects, but"
+  },
+  {
+   "start": 2441.9,
+   "end": 2448.3,
+   "speaker": null,
+   "text": "also very rewarding and beneficial for the contributors in terms of the community and"
+  },
+  {
+   "start": 2448.3,
+   "end": 2452.7,
+   "speaker": null,
+   "text": "the things you learn and the connections that you make and all of that."
+  },
+  {
+   "start": 2452.98,
+   "end": 2455.2,
+   "speaker": null,
+   "text": "So yes, very much encourage people to get involved."
+  },
+  {
+   "start": 2455.38,
+   "end": 2461.12,
+   "speaker": null,
+   "text": "Also encourage people to check out the Open Source AI book, which we'll link in our show"
+  },
+  {
+   "start": 2461.12,
+   "end": 2461.4,
+   "speaker": null,
+   "text": "notes."
+  },
+  {
+   "start": 2461.64,
+   "end": 2464.36,
+   "speaker": null,
+   "text": "So make sure you go down and click and take a look."
+  },
+  {
+   "start": 2464.46,
+   "end": 2468.72,
+   "speaker": null,
+   "text": "It's very easy to navigate to and you'll see all the categories that we've been talking"
+  },
+  {
+   "start": 2468.72,
+   "end": 2469.8,
+   "speaker": null,
+   "text": "about through the episode."
+  },
+  {
+   "start": 2469.8,
+   "end": 2471.14,
+   "speaker": null,
+   "text": "So dig in."
+  },
+  {
+   "start": 2471.38,
+   "end": 2474.36,
+   "speaker": null,
+   "text": "And if you see things to add, definitely contribute them."
+  },
+  {
+   "start": 2474.96,
+   "end": 2476.28,
+   "speaker": null,
+   "text": "Appreciate you joining, Casper."
+  },
+  {
+   "start": 2476.56,
+   "end": 2477.0,
+   "speaker": null,
+   "text": "Yes."
+  },
+  {
+   "start": 2477.08,
+   "end": 2478.5,
+   "speaker": null,
+   "text": "And thanks for sharing the link."
+  },
+  {
+   "start": 2478.8,
+   "end": 2479.6,
+   "speaker": null,
+   "text": "You just shared it with me."
+  },
+  {
+   "start": 2479.76,
+   "end": 2486.96,
+   "speaker": null,
+   "text": "So book.premai.io slash state of open source AI with dashes."
+  },
+  {
+   "start": 2487.12,
+   "end": 2488.98,
+   "speaker": null,
+   "text": "We'll link it in the show notes as well."
+  },
+  {
+   "start": 2489.1,
+   "end": 2491.06,
+   "speaker": null,
+   "text": "So people can click easily."
+  },
+  {
+   "start": 2491.42,
+   "end": 2493.72,
+   "speaker": null,
+   "text": "But yeah, thank you so much for joining, Casper."
+  },
+  {
+   "start": 2493.76,
+   "end": 2496.04,
+   "speaker": null,
+   "text": "And also thank you for your contributions to the book."
+  },
+  {
+   "start": 2496.24,
+   "end": 2498.6,
+   "speaker": null,
+   "text": "We're really thankful that you've done this."
+  },
+  {
+   "start": 2498.6,
+   "end": 2500.94,
+   "speaker": null,
+   "text": "So sure. Yeah. Thanks for having me on."
+  },
+  {
+   "start": 2509.82,
+   "end": 2512.22,
+   "speaker": null,
+   "text": "Thank you for listening to Practical AI."
+  },
+  {
+   "start": 2512.74,
+   "end": 2516.56,
+   "speaker": null,
+   "text": "Your next step is to subscribe now, if you haven't already."
+  },
+  {
+   "start": 2516.92,
+   "end": 2518.78,
+   "speaker": null,
+   "text": "And if you're a longtime listener of the show,"
+  },
+  {
+   "start": 2519.14,
+   "end": 2523.02,
+   "speaker": null,
+   "text": "help us reach more people by sharing Practical AI with your friends and colleagues."
+  },
+  {
+   "start": 2523.48,
+   "end": 2528.4,
+   "speaker": null,
+   "text": "Thanks once again to Fastly and Fly for partnering with us to bring you all Change Talk podcasts."
+  },
+  {
+   "start": 2529.0,
+   "end": 2532.78,
+   "speaker": null,
+   "text": "Check out what they're up to at Fastly.com and Fly.io."
+  },
+  {
+   "start": 2532.78,
+   "end": 2535.6,
+   "speaker": null,
+   "text": "and to our Beat Freakin' Residence Breakmaster Cylinder"
+  },
+  {
+   "start": 2535.6,
+   "end": 2538.5,
+   "speaker": null,
+   "text": "for continuously cranking out the best beats in the biz."
+  },
+  {
+   "start": 2538.8,
+   "end": 2539.7,
+   "speaker": null,
+   "text": "That's all for now."
+  },
+  {
+   "start": 2540.0,
+   "end": 2541.1,
+   "speaker": null,
+   "text": "We'll talk to you again next time."
+  }
+ ]
+}

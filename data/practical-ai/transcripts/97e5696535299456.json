@@ -1,0 +1,3582 @@
+{
+ "filename": "97e5696535299456",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Collaboration & evaluation for LLM apps"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Small changes in prompts can create large changes in the output behavior of generative AI models. Add to that the confusion around proper evaluation of LLM applications, and you have a recipe for confusion and frustration. Raza and the Humanloop team have been diving"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "into these problems, and, in this episode, Raza helps us understand how non-technical prompt engineers can productively collaborate with technical software engineers while building AI-driven apps. Sponsors: Read Write Own – Read, Write, Own: Building the Next Era of the Internet—a new book from"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "entrepreneur and investor Chris Dixon—explores one possible solution to the internet’s authenticity problem: Blockchains. From AI that tracks its source material to generative programs that compensate—rather than cannibalize—creators. It’s a call to action for a more open, transparent, and"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "democratic internet. One that opens the black box of AI, tracks the origins we see online, and much more. Order your copy of Read, Write, Own today at readwriteown.com Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today. Fly.io – The home of"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Featuring: Raza Habib – LinkedIn,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "X Daniel Whitenack – Website, GitHub, X Show Notes: Humanloop Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.35,
+   "end": 8.65,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.35,
+   "end": 19.55,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.23,
+   "end": 24.93,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.61,
+   "end": 32.37,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30-plus regions on six continents,"
+  },
+  {
+   "start": 32.37,
+   "end": 35.43,
+   "speaker": null,
+   "text": "so you can launch your app near your users."
+  },
+  {
+   "start": 35.43,
+   "end": 37.83,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 39.31,
+   "end": 45.66,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI."
+  },
+  {
+   "start": 46.04,
+   "end": 47.46,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 47.66,
+   "end": 50.94,
+   "speaker": null,
+   "text": "I am CEO and founder at PredictionGuard"
+  },
+  {
+   "start": 50.94,
+   "end": 55.36,
+   "speaker": null,
+   "text": "and really excited today to be joined by Dr. Reza Habib,"
+  },
+  {
+   "start": 55.7,
+   "end": 58.8,
+   "speaker": null,
+   "text": "who is CEO and co-founder at Humanloop."
+  },
+  {
+   "start": 59.14,
+   "end": 59.86,
+   "speaker": null,
+   "text": "How are you doing, Reza?"
+  },
+  {
+   "start": 60.26,
+   "end": 62.52,
+   "speaker": null,
+   "text": "Hi, Daniel. It's a pleasure to be here. I'm doing very well."
+  },
+  {
+   "start": 63.4,
+   "end": 64.32,
+   "speaker": null,
+   "text": "Yeah, thanks for having me on."
+  },
+  {
+   "start": 64.72,
+   "end": 67.98,
+   "speaker": null,
+   "text": "Yeah, yeah. Super excited to talk with you."
+  },
+  {
+   "start": 67.98,
+   "end": 74.94,
+   "speaker": null,
+   "text": "I'm mainly excited to talk with you selfishly because I see the amazing things that HumanLoop"
+  },
+  {
+   "start": 74.94,
+   "end": 79.12,
+   "speaker": null,
+   "text": "is doing and the really critical problems that you're thinking about."
+  },
+  {
+   "start": 79.28,
+   "end": 85.78,
+   "speaker": null,
+   "text": "And every day of my life, it's like, how am I managing prompts and how does this next"
+  },
+  {
+   "start": 85.78,
+   "end": 91.74,
+   "speaker": null,
+   "text": "model that I'm upgrading to, how do my prompts do in that model and how am I constructing"
+  },
+  {
+   "start": 91.74,
+   "end": 99.22,
+   "speaker": null,
+   "text": "workflows around using llms which it definitely seems to be the main thrust of some of the things"
+  },
+  {
+   "start": 99.22,
+   "end": 104.52,
+   "speaker": null,
+   "text": "that you're thinking about at human loop before we get into the specifics of those things at human"
+  },
+  {
+   "start": 104.52,
+   "end": 111.22,
+   "speaker": null,
+   "text": "loop would you mind setting the context for us in terms of workflows around these llms"
+  },
+  {
+   "start": 111.22,
+   "end": 116.94,
+   "speaker": null,
+   "text": "collaboration on team like how did you start thinking about this problem and what does that"
+  },
+  {
+   "start": 116.94,
+   "end": 123.04,
+   "speaker": null,
+   "text": "mean in reality for those working in industry right now, maybe more generally than at Human"
+  },
+  {
+   "start": 123.04,
+   "end": 123.24,
+   "speaker": null,
+   "text": "Loop?"
+  },
+  {
+   "start": 123.58,
+   "end": 124.08,
+   "speaker": null,
+   "text": "Yeah, absolutely."
+  },
+  {
+   "start": 124.24,
+   "end": 128.44,
+   "speaker": null,
+   "text": "So I guess on the question of how I came to be working on this problem, it was really something"
+  },
+  {
+   "start": 128.44,
+   "end": 132.36,
+   "speaker": null,
+   "text": "that my co-founders, Peter and Jordan, I had been working on for a very long time, actually."
+  },
+  {
+   "start": 132.36,
+   "end": 136.36,
+   "speaker": null,
+   "text": "So previously, Peter and I did PhDs together around this area."
+  },
+  {
+   "start": 136.68,
+   "end": 140.46,
+   "speaker": null,
+   "text": "And then when we started the company, it was a little while after Transfer Learning had"
+  },
+  {
+   "start": 140.46,
+   "end": 142.18,
+   "speaker": null,
+   "text": "started to work at NLP for the first time."
+  },
+  {
+   "start": 142.62,
+   "end": 145.16,
+   "speaker": null,
+   "text": "And we were mostly helping companies fine-tune smaller models."
+  },
+  {
+   "start": 145.16,
+   "end": 157.66,
+   "speaker": null,
+   "text": "But then sometime midway through 2022, we became absolutely convinced that the rate of progress for these larger models was so high, it was going to start to eclipse essentially everything else in terms of performance."
+  },
+  {
+   "start": 157.66,
+   "end": 174.6,
+   "speaker": null,
+   "text": "But more importantly, in terms of usability, right, it was the first time that instead of having to like hand annotate a new data set for every new problem, there was this new way of customizing AI models, which was that you could write instructions in natural language and have a reasonable expectation that the model would then do that thing."
+  },
+  {
+   "start": 174.6,
+   "end": 179.88,
+   "speaker": null,
+   "text": "And that was unthinkable at the start of 2022, I would say, or maybe a little bit earlier."
+  },
+  {
+   "start": 180.32,
+   "end": 185.02,
+   "speaker": null,
+   "text": "And so that's really what made us want to go work on this because we realized that the"
+  },
+  {
+   "start": 185.02,
+   "end": 189.9,
+   "speaker": null,
+   "text": "potential impact of NLP was already there, but the accessibility had been expanded so"
+  },
+  {
+   "start": 189.9,
+   "end": 194.24,
+   "speaker": null,
+   "text": "far and the capabilities of the models had increased so much that there was a particular"
+  },
+  {
+   "start": 194.24,
+   "end": 195.56,
+   "speaker": null,
+   "text": "moment to go do this."
+  },
+  {
+   "start": 195.9,
+   "end": 199.0,
+   "speaker": null,
+   "text": "But at the same time, it introduces a whole bunch of new challenges, right?"
+  },
+  {
+   "start": 199.08,
+   "end": 202.84,
+   "speaker": null,
+   "text": "So I guess historically, the people who are building AI systems were machine learning"
+  },
+  {
+   "start": 202.84,
+   "end": 207.44,
+   "speaker": null,
+   "text": "experts. The way that you would do it is you would collect annotated data, you'd fine-tune a custom"
+  },
+  {
+   "start": 207.44,
+   "end": 213.46,
+   "speaker": null,
+   "text": "model. It was typically being used for one specific task at a time. There was a correct answer, so it"
+  },
+  {
+   "start": 213.46,
+   "end": 219.7,
+   "speaker": null,
+   "text": "was easy to evaluate. And with LLMs, the power also brings new challenges. So the way that you"
+  },
+  {
+   "start": 219.7,
+   "end": 223.38,
+   "speaker": null,
+   "text": "customize these models is by writing these natural language instructions, which are prompts."
+  },
+  {
+   "start": 223.94,
+   "end": 228.88,
+   "speaker": null,
+   "text": "And typically that means that the people involved don't need to be as technical. And usually we see"
+  },
+  {
+   "start": 228.88,
+   "end": 233.24,
+   "speaker": null,
+   "text": "actually that the best people to do prompt engineering tend to have domain expertise."
+  },
+  {
+   "start": 233.7,
+   "end": 237.76,
+   "speaker": null,
+   "text": "So often it's a product manager or someone else within a company who is leading the prompt"
+  },
+  {
+   "start": 237.76,
+   "end": 242.56,
+   "speaker": null,
+   "text": "engineering efforts. But you also have this new artifact lying around, which is the prompt,"
+  },
+  {
+   "start": 242.9,
+   "end": 247.68,
+   "speaker": null,
+   "text": "and it has a similar impact to code on your end application. So it needs to be versioned and"
+  },
+  {
+   "start": 247.68,
+   "end": 251.6,
+   "speaker": null,
+   "text": "managed and treated with the same level of respect and rigor that you would treat normal code."
+  },
+  {
+   "start": 251.96,
+   "end": 256.06,
+   "speaker": null,
+   "text": "But somehow you also need to have the right workflows and collaboration that lets the"
+  },
+  {
+   "start": 256.06,
+   "end": 260.8,
+   "speaker": null,
+   "text": "non-technical people work with the engineers on the product or the less technical people."
+  },
+  {
+   "start": 261.32,
+   "end": 266.0,
+   "speaker": null,
+   "text": "And then the extra challenge that comes with it as well is that it's very subjective to measure"
+  },
+  {
+   "start": 266.0,
+   "end": 270.54,
+   "speaker": null,
+   "text": "performance here. So in traditional code, we're used to running unit tests, integration tests,"
+  },
+  {
+   "start": 270.64,
+   "end": 275.72,
+   "speaker": null,
+   "text": "regression tests. We know what good looks like and how to measure it. And even in traditional"
+  },
+  {
+   "start": 275.72,
+   "end": 281.52,
+   "speaker": null,
+   "text": "machine learning, there's a ground truth data set. People calculate metrics. But once you go into"
+  },
+  {
+   "start": 281.52,
+   "end": 287.38,
+   "speaker": null,
+   "text": "generative AI, it tends to be harder to say what is the correct answer. And so when that becomes"
+  },
+  {
+   "start": 287.38,
+   "end": 291.96,
+   "speaker": null,
+   "text": "difficult, then measuring performance becomes hard. If measuring performance is hard, how do"
+  },
+  {
+   "start": 291.96,
+   "end": 295.86,
+   "speaker": null,
+   "text": "you know when you make changes, if you're going to cause regressions or, you know, all the different"
+  },
+  {
+   "start": 295.86,
+   "end": 300.56,
+   "speaker": null,
+   "text": "design choices you have in developing an app, how do you make those design choices if you don't"
+  },
+  {
+   "start": 300.56,
+   "end": 305.66,
+   "speaker": null,
+   "text": "have good metrics of performance? And so those are the problems that motivated what we've built"
+  },
+  {
+   "start": 305.66,
+   "end": 310.54,
+   "speaker": null,
+   "text": "and really human loop exists to solve both of these problems. So to help companies with the"
+  },
+  {
+   "start": 310.54,
+   "end": 314.8,
+   "speaker": null,
+   "text": "tasks of finding the best prompts, managing, versioning them, dealing with collaboration,"
+  },
+  {
+   "start": 315.16,
+   "end": 320.34,
+   "speaker": null,
+   "text": "but then also helping you do the evaluation that's needed to have confidence that the models are going"
+  },
+  {
+   "start": 320.34,
+   "end": 326.34,
+   "speaker": null,
+   "text": "to behave as you expect in production. And as related to these things, maybe you can start"
+  },
+  {
+   "start": 326.34,
+   "end": 333.44,
+   "speaker": null,
+   "text": "with one that you would like to start with and go to the others. But in terms of managing versioning"
+  },
+  {
+   "start": 333.44,
+   "end": 338.96,
+   "speaker": null,
+   "text": "prompts, evaluating the performance of these models, dealing with regressions, as you've kind"
+  },
+  {
+   "start": 338.96,
+   "end": 344.82,
+   "speaker": null,
+   "text": "of seen people try to do this across probably a lot of different clients, a lot of different"
+  },
+  {
+   "start": 344.82,
+   "end": 352.32,
+   "speaker": null,
+   "text": "industries. How are people trying to manage this in maybe some good ways and some bad ways?"
+  },
+  {
+   "start": 352.7,
+   "end": 357.34,
+   "speaker": null,
+   "text": "Yeah, I think we see a lot of companies go on a bit of a journey. So early on, you know,"
+  },
+  {
+   "start": 357.34,
+   "end": 361.84,
+   "speaker": null,
+   "text": "people are excited about generative AI and LLM. There's a lot of hype around it now. So some"
+  },
+  {
+   "start": 361.84,
+   "end": 366.6,
+   "speaker": null,
+   "text": "people in the company just go try things out. And often they'll start off using one of the large,"
+  },
+  {
+   "start": 366.6,
+   "end": 371.52,
+   "speaker": null,
+   "text": "you know publicly available models so open ai or anthropic cohere one of these they'll prototype"
+  },
+  {
+   "start": 371.52,
+   "end": 376.36,
+   "speaker": null,
+   "text": "in their own kind of playground environment that those providers have they'll eyeball a few examples"
+  },
+  {
+   "start": 376.36,
+   "end": 381.02,
+   "speaker": null,
+   "text": "maybe they'll grab a a couple of libraries that support orchestration and they'll put together a"
+  },
+  {
+   "start": 381.02,
+   "end": 386.82,
+   "speaker": null,
+   "text": "prototype and the first version is fairly easy to build it's you know it's very quick to get to like"
+  },
+  {
+   "start": 386.82,
+   "end": 392.7,
+   "speaker": null,
+   "text": "the first wow moment and then as people start moving towards production and they start iterating"
+  },
+  {
+   "start": 392.7,
+   "end": 395.36,
+   "speaker": null,
+   "text": "from that, you know, maybe 80% good enough version"
+  },
+  {
+   "start": 395.36,
+   "end": 396.82,
+   "speaker": null,
+   "text": "to something that they really trust,"
+  },
+  {
+   "start": 397.28,
+   "end": 399.0,
+   "speaker": null,
+   "text": "they start to run into these problems of like,"
+  },
+  {
+   "start": 399.06,
+   "end": 401.1,
+   "speaker": null,
+   "text": "oh, I've got like 20 different versions of this prompt"
+  },
+  {
+   "start": 401.1,
+   "end": 402.94,
+   "speaker": null,
+   "text": "and I'm storing it as a string in code."
+  },
+  {
+   "start": 403.16,
+   "end": 404.86,
+   "speaker": null,
+   "text": "And actually I want to be able to collaborate"
+  },
+  {
+   "start": 404.86,
+   "end": 406.1,
+   "speaker": null,
+   "text": "with a colleague on this."
+  },
+  {
+   "start": 406.1,
+   "end": 408.02,
+   "speaker": null,
+   "text": "And so now we're sharing things, you know,"
+  },
+  {
+   "start": 408.06,
+   "end": 410.46,
+   "speaker": null,
+   "text": "either via screen sharing or we're like both,"
+  },
+  {
+   "start": 410.58,
+   "end": 411.92,
+   "speaker": null,
+   "text": "you know, we've had some serious companies"
+  },
+  {
+   "start": 411.92,
+   "end": 414.54,
+   "speaker": null,
+   "text": "you would have heard of who are sending their model configs"
+  },
+  {
+   "start": 414.54,
+   "end": 416.32,
+   "speaker": null,
+   "text": "to each other via Microsoft Teams."
+  },
+  {
+   "start": 416.6,
+   "end": 419.22,
+   "speaker": null,
+   "text": "And obviously, you know, you wouldn't send someone"
+  },
+  {
+   "start": 419.22,
+   "end": 422.06,
+   "speaker": null,
+   "text": "an important piece of code through Slack or Teams"
+  },
+  {
+   "start": 422.06,
+   "end": 426.28,
+   "speaker": null,
+   "text": "or something like this, but because the collaboration software isn't there to bridge this technical,"
+  },
+  {
+   "start": 426.38,
+   "end": 431.1,
+   "speaker": null,
+   "text": "non-technical divide, those are the kind of problems we see. And so at this point, typically"
+  },
+  {
+   "start": 431.1,
+   "end": 435.78,
+   "speaker": null,
+   "text": "a year ago, people would start building their own solution. So more often than not, this was when"
+  },
+  {
+   "start": 435.78,
+   "end": 439.64,
+   "speaker": null,
+   "text": "people would start building in-house tools. Increasingly, because there are companies like"
+  },
+  {
+   "start": 439.64,
+   "end": 444.52,
+   "speaker": null,
+   "text": "Humanloop around, that's usually when someone books a demo with us and they say, hey, we've"
+  },
+  {
+   "start": 444.52,
+   "end": 449.64,
+   "speaker": null,
+   "text": "reached this point where actually managing these artifacts has become cumbersome. We're worried"
+  },
+  {
+   "start": 449.64,
+   "end": 451.58,
+   "speaker": null,
+   "text": "about the quality of what we're producing,"
+  },
+  {
+   "start": 452.02,
+   "end": 453.38,
+   "speaker": null,
+   "text": "do you have a solution to help?"
+  },
+  {
+   "start": 453.88,
+   "end": 455.24,
+   "speaker": null,
+   "text": "And the way that HumanLoop helps,"
+  },
+  {
+   "start": 455.3,
+   "end": 456.74,
+   "speaker": null,
+   "text": "at least on the prompt management side,"
+  },
+  {
+   "start": 456.92,
+   "end": 458.52,
+   "speaker": null,
+   "text": "is we have this interactive environment."
+  },
+  {
+   "start": 458.84,
+   "end": 461.1,
+   "speaker": null,
+   "text": "It's a little bit like those OpenAI Playgrounds"
+  },
+  {
+   "start": 461.1,
+   "end": 462.22,
+   "speaker": null,
+   "text": "or the Anthropic Playground,"
+  },
+  {
+   "start": 462.44,
+   "end": 463.78,
+   "speaker": null,
+   "text": "but a lot more fully featured"
+  },
+  {
+   "start": 463.78,
+   "end": 465.26,
+   "speaker": null,
+   "text": "and designed for actual development."
+  },
+  {
+   "start": 465.5,
+   "end": 468.32,
+   "speaker": null,
+   "text": "So it's collaborative, it has history built in,"
+  },
+  {
+   "start": 468.44,
+   "end": 470.54,
+   "speaker": null,
+   "text": "you can connect variables and data sets."
+  },
+  {
+   "start": 470.94,
+   "end": 472.76,
+   "speaker": null,
+   "text": "And so it becomes like a development environment"
+  },
+  {
+   "start": 472.76,
+   "end": 474.94,
+   "speaker": null,
+   "text": "for your sort of LLM application."
+  },
+  {
+   "start": 475.1,
+   "end": 476.32,
+   "speaker": null,
+   "text": "You can prototype the application,"
+  },
+  {
+   "start": 476.6,
+   "end": 478.68,
+   "speaker": null,
+   "text": "interact with it, try out a few things."
+  },
+  {
+   "start": 478.68,
+   "end": 485.3,
+   "speaker": null,
+   "text": "And then people progress from that development environment into production through evaluation and monitoring."
+  },
+  {
+   "start": 485.96,
+   "end": 490.04,
+   "speaker": null,
+   "text": "You mentioned this kind of in passing. I'd love to dig into it a little bit more."
+  },
+  {
+   "start": 490.16,
+   "end": 496.46,
+   "speaker": null,
+   "text": "You mentioned kind of the types of people that are coming, you know, at the table in designing these systems."
+  },
+  {
+   "start": 496.46,
+   "end": 505.9,
+   "speaker": null,
+   "text": "And oftentimes domain experts, you know, previously in working as a data scientist, it was always kind of assumed, oh, you need to talk to the domain experts."
+  },
+  {
+   "start": 505.9,
+   "end": 511.08,
+   "speaker": null,
+   "text": "but it's sort of like, at least for many years, it was like data scientists talk to the domain"
+  },
+  {
+   "start": 511.08,
+   "end": 516.12,
+   "speaker": null,
+   "text": "experts and then go off and build their thing. The domain experts were not involved in the sort"
+  },
+  {
+   "start": 516.12,
+   "end": 523.16,
+   "speaker": null,
+   "text": "of building of the system. And even then, like the data scientists were maybe building things that"
+  },
+  {
+   "start": 523.16,
+   "end": 529.46,
+   "speaker": null,
+   "text": "were kind of foreign to software engineers. And what I'm hearing you say is you kind of got like"
+  },
+  {
+   "start": 529.46,
+   "end": 535.08,
+   "speaker": null,
+   "text": "these multiple layers. You have like domain experts who might not be that technical. You've"
+  },
+  {
+   "start": 535.08,
+   "end": 541.6,
+   "speaker": null,
+   "text": "got maybe AI and data people who are using this kind of unique set of tools. Maybe even they're"
+  },
+  {
+   "start": 541.6,
+   "end": 547.0,
+   "speaker": null,
+   "text": "hosting their own models. And then you've got like product software engineering people. It seems like"
+  },
+  {
+   "start": 547.0,
+   "end": 554.24,
+   "speaker": null,
+   "text": "a much more complicated landscape of interactions. How have you seen this kind of play out in reality"
+  },
+  {
+   "start": 554.24,
+   "end": 560.32,
+   "speaker": null,
+   "text": "in terms of non-technical people and technical people both working together on something that"
+  },
+  {
+   "start": 560.32,
+   "end": 563.64,
+   "speaker": null,
+   "text": "is ultimately something implemented in code"
+  },
+  {
+   "start": 563.64,
+   "end": 564.92,
+   "speaker": null,
+   "text": "and run as an application."
+  },
+  {
+   "start": 565.72,
+   "end": 567.78,
+   "speaker": null,
+   "text": "I actually think one of the most exciting things"
+  },
+  {
+   "start": 567.78,
+   "end": 570.68,
+   "speaker": null,
+   "text": "about LLMs and the progress in AI in general"
+  },
+  {
+   "start": 570.68,
+   "end": 573.72,
+   "speaker": null,
+   "text": "is that product managers and subject matter experts"
+  },
+  {
+   "start": 573.72,
+   "end": 576.78,
+   "speaker": null,
+   "text": "can, for the first time, be very directly involved"
+  },
+  {
+   "start": 576.78,
+   "end": 578.48,
+   "speaker": null,
+   "text": "in implementing these applications."
+  },
+  {
+   "start": 579.12,
+   "end": 580.54,
+   "speaker": null,
+   "text": "So I think it's always been the case"
+  },
+  {
+   "start": 580.54,
+   "end": 582.34,
+   "speaker": null,
+   "text": "that the PM or someone like that"
+  },
+  {
+   "start": 582.34,
+   "end": 584.52,
+   "speaker": null,
+   "text": "is the person who distills the problem,"
+  },
+  {
+   "start": 584.72,
+   "end": 586.58,
+   "speaker": null,
+   "text": "speaks to the customers, produces the spec,"
+  },
+  {
+   "start": 586.58,
+   "end": 588.02,
+   "speaker": null,
+   "text": "but there's this translation step"
+  },
+  {
+   "start": 588.02,
+   "end": 590.64,
+   "speaker": null,
+   "text": "where they sort of produce that PRD document"
+  },
+  {
+   "start": 590.64,
+   "end": 592.9,
+   "speaker": null,
+   "text": "and then someone else goes off and implements it."
+  },
+  {
+   "start": 593.5,
+   "end": 595.8,
+   "speaker": null,
+   "text": "And because we're now able to program"
+  },
+  {
+   "start": 595.8,
+   "end": 598.02,
+   "speaker": null,
+   "text": "at least some of the application in natural language,"
+  },
+  {
+   "start": 598.44,
+   "end": 600.84,
+   "speaker": null,
+   "text": "actually it's accessible to those people very directly."
+  },
+  {
+   "start": 601.42,
+   "end": 602.94,
+   "speaker": null,
+   "text": "And it's worth maybe having a concrete example."
+  },
+  {
+   "start": 603.08,
+   "end": 606.74,
+   "speaker": null,
+   "text": "So like I use an AI note taker for a lot of my sales calls"
+  },
+  {
+   "start": 606.74,
+   "end": 609.56,
+   "speaker": null,
+   "text": "and it records the call and then I get a summary afterwards."
+  },
+  {
+   "start": 610.2,
+   "end": 611.86,
+   "speaker": null,
+   "text": "And the app actually allows you to choose"
+  },
+  {
+   "start": 611.86,
+   "end": 613.22,
+   "speaker": null,
+   "text": "a lot of different types of summaries."
+  },
+  {
+   "start": 613.32,
+   "end": 615.32,
+   "speaker": null,
+   "text": "So you can say, hey, I'm a salesperson."
+  },
+  {
+   "start": 615.32,
+   "end": 620.88,
+   "speaker": null,
+   "text": "I want a summary that will extract budget and authority and need and timeline versus you can"
+  },
+  {
+   "start": 620.88,
+   "end": 624.8,
+   "speaker": null,
+   "text": "say, oh, actually I had a product interview and I want a different type of summary. And if you"
+  },
+  {
+   "start": 624.8,
+   "end": 629.86,
+   "speaker": null,
+   "text": "think about developing that application, the person who has the knowledge that's needed to"
+  },
+  {
+   "start": 629.86,
+   "end": 634.58,
+   "speaker": null,
+   "text": "say what a good summary is and to write the prompt for the model is the person who has that domain"
+  },
+  {
+   "start": 634.58,
+   "end": 639.66,
+   "speaker": null,
+   "text": "expertise. It's not the software engineer, but obviously the prompt is only one piece of the"
+  },
+  {
+   "start": 639.66,
+   "end": 644.18,
+   "speaker": null,
+   "text": "application, right? If you've got a question answering system, there's usually retrieval as"
+  },
+  {
+   "start": 644.18,
+   "end": 649.48,
+   "speaker": null,
+   "text": "part of this. There may be other components. Usually the LLM is a block in a wider application."
+  },
+  {
+   "start": 649.64,
+   "end": 653.7,
+   "speaker": null,
+   "text": "So you obviously still need the software engineers around because they're implementing the bulk of"
+  },
+  {
+   "start": 653.7,
+   "end": 659.22,
+   "speaker": null,
+   "text": "the application, but the product managers can be much more directly involved. And then, you know,"
+  },
+  {
+   "start": 659.32,
+   "end": 664.98,
+   "speaker": null,
+   "text": "actually we see increasingly less involvement from machine learning or AI experts and less"
+  },
+  {
+   "start": 664.98,
+   "end": 669.02,
+   "speaker": null,
+   "text": "people are fine tuning their own models. So for the majority of product teams we're seeing,"
+  },
+  {
+   "start": 669.02,
+   "end": 675.26,
+   "speaker": null,
+   "text": "there is a an ai platform team that maybe facilitates setting things up but the bulk of"
+  },
+  {
+   "start": 675.26,
+   "end": 680.98,
+   "speaker": null,
+   "text": "the work is led by the product managers and then the engineers and one interesting example of this"
+  },
+  {
+   "start": 680.98,
+   "end": 686.02,
+   "speaker": null,
+   "text": "on the extreme end is one of our customers that's a very large ed tech company they actually do not"
+  },
+  {
+   "start": 686.02,
+   "end": 690.58,
+   "speaker": null,
+   "text": "let their engineers edit the prompts so they have a team of linguists who do prompt development"
+  },
+  {
+   "start": 690.58,
+   "end": 695.76,
+   "speaker": null,
+   "text": "the linguists finalize the prompts they're saved in a serialized format and they go to production"
+  },
+  {
+   "start": 695.76,
+   "end": 697.68,
+   "speaker": null,
+   "text": "but it's a one-way transfer."
+  },
+  {
+   "start": 698.28,
+   "end": 699.64,
+   "speaker": null,
+   "text": "So the engineers can't edit them"
+  },
+  {
+   "start": 699.64,
+   "end": 702.04,
+   "speaker": null,
+   "text": "because they're not considered able to assess"
+  },
+  {
+   "start": 702.04,
+   "end": 704.08,
+   "speaker": null,
+   "text": "the actual outputs,"
+  },
+  {
+   "start": 704.3,
+   "end": 705.52,
+   "speaker": null,
+   "text": "even though they are responsible"
+  },
+  {
+   "start": 705.52,
+   "end": 706.76,
+   "speaker": null,
+   "text": "for the rest of the application."
+  },
+  {
+   "start": 707.52,
+   "end": 709.34,
+   "speaker": null,
+   "text": "Just thinking about how teams interact"
+  },
+  {
+   "start": 709.34,
+   "end": 710.9,
+   "speaker": null,
+   "text": "and who's doing what,"
+  },
+  {
+   "start": 711.46,
+   "end": 714.1,
+   "speaker": null,
+   "text": "it seems like the problems that you've laid out"
+  },
+  {
+   "start": 714.1,
+   "end": 716.54,
+   "speaker": null,
+   "text": "are, I think, very clear and worth solving,"
+  },
+  {
+   "start": 716.72,
+   "end": 718.74,
+   "speaker": null,
+   "text": "but it's probably hard to think about,"
+  },
+  {
+   "start": 719.3,
+   "end": 722.16,
+   "speaker": null,
+   "text": "well, am I building a developer tool"
+  },
+  {
+   "start": 722.16,
+   "end": 723.7,
+   "speaker": null,
+   "text": "or am I building something"
+  },
+  {
+   "start": 723.7,
+   "end": 726.14,
+   "speaker": null,
+   "text": "that these non-technical people interact with,"
+  },
+  {
+   "start": 726.16,
+   "end": 726.96,
+   "speaker": null,
+   "text": "or is it both?"
+  },
+  {
+   "start": 727.34,
+   "end": 728.6,
+   "speaker": null,
+   "text": "How did you think about that"
+  },
+  {
+   "start": 728.6,
+   "end": 730.64,
+   "speaker": null,
+   "text": "as you kind of entered into the stages"
+  },
+  {
+   "start": 730.64,
+   "end": 733.76,
+   "speaker": null,
+   "text": "of bringing human loop into existence?"
+  },
+  {
+   "start": 734.3,
+   "end": 735.88,
+   "speaker": null,
+   "text": "I think it has to be both."
+  },
+  {
+   "start": 736.46,
+   "end": 739.1,
+   "speaker": null,
+   "text": "And the honest answer is it evolved kind of organically"
+  },
+  {
+   "start": 739.1,
+   "end": 740.8,
+   "speaker": null,
+   "text": "by going to customers,"
+  },
+  {
+   "start": 740.98,
+   "end": 742.16,
+   "speaker": null,
+   "text": "speaking to them about their problems"
+  },
+  {
+   "start": 742.16,
+   "end": 743.1,
+   "speaker": null,
+   "text": "and trying to figure out"
+  },
+  {
+   "start": 743.1,
+   "end": 745.12,
+   "speaker": null,
+   "text": "what the best version of a solution looked like."
+  },
+  {
+   "start": 745.18,
+   "end": 747.34,
+   "speaker": null,
+   "text": "So we didn't set out to build a tool"
+  },
+  {
+   "start": 747.34,
+   "end": 748.98,
+   "speaker": null,
+   "text": "that needed to do both of these things."
+  },
+  {
+   "start": 749.1,
+   "end": 750.86,
+   "speaker": null,
+   "text": "But I think the reality is,"
+  },
+  {
+   "start": 751.16,
+   "end": 752.72,
+   "speaker": null,
+   "text": "given the problems that people face,"
+  },
+  {
+   "start": 752.76,
+   "end": 753.68,
+   "speaker": null,
+   "text": "you do need both."
+  },
+  {
+   "start": 753.7,
+   "end": 757.28,
+   "speaker": null,
+   "text": "And an analogy to think about might be something like Figma, right?"
+  },
+  {
+   "start": 757.46,
+   "end": 764.14,
+   "speaker": null,
+   "text": "Like Figma is somewhere where multiple different stakeholders come together to iterate on things and to develop them and provide feedback."
+  },
+  {
+   "start": 764.38,
+   "end": 771.52,
+   "speaker": null,
+   "text": "And I think you need something analogous to that for Gen AI, although it's not an exact analogy because we also need to attach the evaluation to this."
+  },
+  {
+   "start": 771.94,
+   "end": 774.56,
+   "speaker": null,
+   "text": "So it's almost by necessity that we've had to do that."
+  },
+  {
+   "start": 774.96,
+   "end": 778.04,
+   "speaker": null,
+   "text": "But I also think that it's very exciting, right?"
+  },
+  {
+   "start": 778.04,
+   "end": 783.5,
+   "speaker": null,
+   "text": "And the reason I think it's exciting is because it is expanding who can be involved in developing these applications."
+  },
+  {
+   "start": 783.7,
+   "end": 806.03,
+   "speaker": null,
+   "text": "If you're listening, you know software is built from thousands of small technical choices,"
+  },
+  {
+   "start": 806.53,
+   "end": 811.55,
+   "speaker": null,
+   "text": "and some of these seemingly inconsequential choices can have a profound impact on the"
+  },
+  {
+   "start": 811.55,
+   "end": 816.51,
+   "speaker": null,
+   "text": "economics of internet services, who gets to participate in them, build them, and profit"
+  },
+  {
+   "start": 816.51,
+   "end": 816.93,
+   "speaker": null,
+   "text": "from them."
+  },
+  {
+   "start": 817.25,
+   "end": 822.53,
+   "speaker": null,
+   "text": "This is especially true for artificial intelligence, where the decisions we make today can determine"
+  },
+  {
+   "start": 822.53,
+   "end": 826.57,
+   "speaker": null,
+   "text": "who can have access to world-changing technologies and who can decide their future."
+  },
+  {
+   "start": 826.57,
+   "end": 839.83,
+   "speaker": null,
+   "text": "Read, Write, Own, Building the Next Era of the Internet is a new book from startup investor Chris Dixon that explores the decisions that took us from open networks governed by communities to massive social networks run by Internet giants."
+  },
+  {
+   "start": 839.83,
+   "end": 848.21,
+   "speaker": null,
+   "text": "This book, Read, Write, Own, is a call to action for building a new era of the Internet that puts people in charge."
+  },
+  {
+   "start": 848.21,
+   "end": 858.93,
+   "speaker": null,
+   "text": "From AI projects that compensate creators for their work to protocols that fund open source contributions, this is our chance to build the internet we want, not the one we inherited."
+  },
+  {
+   "start": 859.53,
+   "end": 865.75,
+   "speaker": null,
+   "text": "Order a copy of ReadWriteOwned today or go to ReadWriteOwned.com to learn more."
+  },
+  {
+   "start": 865.75,
+   "end": 894.03,
+   "speaker": null,
+   "text": "You mentioned how this environment of domain experts coming together and technical teams coming together in a collaborative environment opens up new possibilities for both collaboration and innovation."
+  },
+  {
+   "start": 894.17,
+   "end": 906.71,
+   "speaker": null,
+   "text": "I'm wondering if at this point you could kind of just lay out, we've talked about the problems, we've talked about those involved and those kind of that would use such a system or a platform to enable these kind of workflows."
+  },
+  {
+   "start": 906.71,
+   "end": 919.41,
+   "speaker": null,
+   "text": "Could you describe a little bit more what human loop is specifically in terms of both what it can do and kind of how these different personas engage with the system?"
+  },
+  {
+   "start": 919.97,
+   "end": 929.83,
+   "speaker": null,
+   "text": "Yeah, so I guess in terms of what it can do, concretely, it's firstly helping you with prompt iteration, versioning and management, and then with evaluation and monitoring."
+  },
+  {
+   "start": 929.83,
+   "end": 940.97,
+   "speaker": null,
+   "text": "And the way it does that is there's a web app and there's a web UI where people are coming in and in that UI is an interactive playground-like environment where people basically try out different prompts."
+  },
+  {
+   "start": 941.43,
+   "end": 943.39,
+   "speaker": null,
+   "text": "They can compare them side by side with different models."
+  },
+  {
+   "start": 943.55,
+   "end": 945.03,
+   "speaker": null,
+   "text": "They can try them with different inputs."
+  },
+  {
+   "start": 945.49,
+   "end": 948.61,
+   "speaker": null,
+   "text": "When they find versions that they think are good, they save them."
+  },
+  {
+   "start": 949.23,
+   "end": 954.89,
+   "speaker": null,
+   "text": "And then those can be deployed from that environment to production or even to a development or staging environment."
+  },
+  {
+   "start": 955.43,
+   "end": 956.83,
+   "speaker": null,
+   "text": "So that's the kind of development stage."
+  },
+  {
+   "start": 956.83,
+   "end": 961.51,
+   "speaker": null,
+   "text": "stage. And then once you have something that's developed, what's very typical is people then"
+  },
+  {
+   "start": 961.51,
+   "end": 966.51,
+   "speaker": null,
+   "text": "want to put in evaluation steps into place. So you can define gold standard test sets,"
+  },
+  {
+   "start": 966.95,
+   "end": 971.11,
+   "speaker": null,
+   "text": "and then you can define evaluators within human loop. And evaluators are ways of scoring"
+  },
+  {
+   "start": 971.11,
+   "end": 976.89,
+   "speaker": null,
+   "text": "the outputs of a model or a sequence of models, because oftentimes the LLM is part of a wider"
+  },
+  {
+   "start": 976.89,
+   "end": 982.75,
+   "speaker": null,
+   "text": "application. And so the way that scoring works is there's very traditional metrics that you would"
+  },
+  {
+   "start": 982.75,
+   "end": 988.15,
+   "speaker": null,
+   "text": "have in code for any machine learning system so precision recall rouge blue these kind of scores"
+  },
+  {
+   "start": 988.15,
+   "end": 992.37,
+   "speaker": null,
+   "text": "that anyone from a machine learning background would already be familiar with but what's new in"
+  },
+  {
+   "start": 992.37,
+   "end": 996.95,
+   "speaker": null,
+   "text": "the in the kind of lm space is also things that help when things are more subjective so we have"
+  },
+  {
+   "start": 996.95,
+   "end": 1003.01,
+   "speaker": null,
+   "text": "the ability to do model as judge where you might actually prompt another lm to score the output in"
+  },
+  {
+   "start": 1003.01,
+   "end": 1007.39,
+   "speaker": null,
+   "text": "some way this can be particularly useful when you're trying to measure things like hallucination"
+  },
+  {
+   "start": 1007.39,
+   "end": 1018.91,
+   "speaker": null,
+   "text": "Right. So a very common thing to do is to ask the model, you know, is the final answer contained within the retrieved context or is it possible to infer the answer from the retrieved context?"
+  },
+  {
+   "start": 1018.93,
+   "end": 1023.39,
+   "speaker": null,
+   "text": "And you can calculate those scores. And then the final way is we also support human evaluation."
+  },
+  {
+   "start": 1023.91,
+   "end": 1030.91,
+   "speaker": null,
+   "text": "So in some cases, you know, you really do want either feedback from an end user or from an internal annotator involved as well."
+  },
+  {
+   "start": 1031.49,
+   "end": 1036.33,
+   "speaker": null,
+   "text": "And so we allow you to gather that feedback either from your live production application"
+  },
+  {
+   "start": 1036.33,
+   "end": 1041.43,
+   "speaker": null,
+   "text": "and have it logged against your data, or you can queue internal annotation tasks from"
+  },
+  {
+   "start": 1041.43,
+   "end": 1041.79,
+   "speaker": null,
+   "text": "a team."
+  },
+  {
+   "start": 1042.43,
+   "end": 1045.79,
+   "speaker": null,
+   "text": "And I can maybe tell you a little bit more about sort of in-production feedback, because"
+  },
+  {
+   "start": 1045.79,
+   "end": 1047.41,
+   "speaker": null,
+   "text": "that's something that, that's actually where we started."
+  },
+  {
+   "start": 1047.77,
+   "end": 1048.61,
+   "speaker": null,
+   "text": "Yeah, yeah, go ahead."
+  },
+  {
+   "start": 1048.67,
+   "end": 1049.45,
+   "speaker": null,
+   "text": "I would love to hear more."
+  },
+  {
+   "start": 1049.45,
+   "end": 1053.95,
+   "speaker": null,
+   "text": "Yeah, so I think that because it's so subjective for a lot of the applications that people are"
+  },
+  {
+   "start": 1053.95,
+   "end": 1059.61,
+   "speaker": null,
+   "text": "building, whether it be email generation, question answering, a language learning app, there"
+  },
+  {
+   "start": 1059.61,
+   "end": 1065.21,
+   "speaker": null,
+   "text": "isn't a correct answer, quote unquote. And so people want to measure how things are actually"
+  },
+  {
+   "start": 1065.21,
+   "end": 1070.17,
+   "speaker": null,
+   "text": "performing with their end users. And so human loop makes it very easy to capture different sources"
+  },
+  {
+   "start": 1070.17,
+   "end": 1075.19,
+   "speaker": null,
+   "text": "of end user feedback. And that might be explicit feedback, things like thumbs up, thumbs down votes"
+  },
+  {
+   "start": 1075.19,
+   "end": 1081.33,
+   "speaker": null,
+   "text": "that you see in chat GPT, but it can also be more implicit signals. So how did the user behave"
+  },
+  {
+   "start": 1081.33,
+   "end": 1085.87,
+   "speaker": null,
+   "text": "after they were shown some generated content? Did they progress to the next stage of the"
+  },
+  {
+   "start": 1085.87,
+   "end": 1091.27,
+   "speaker": null,
+   "text": "application? Did they send the generated email? Did they edit the text? And all of that feedback"
+  },
+  {
+   "start": 1091.27,
+   "end": 1098.39,
+   "speaker": null,
+   "text": "data becomes useful both for debugging and also for fine-tuning the model later on. So that"
+  },
+  {
+   "start": 1098.39,
+   "end": 1103.07,
+   "speaker": null,
+   "text": "evaluation data becomes this rich resource that allows you to continuously improve your application"
+  },
+  {
+   "start": 1103.07,
+   "end": 1109.97,
+   "speaker": null,
+   "text": "over time. Yeah, that's awesome. And I know that that fits in. So maybe you could talk a little bit"
+  },
+  {
+   "start": 1109.97,
+   "end": 1114.79,
+   "speaker": null,
+   "text": "about how you're... One of the things that you mentioned earlier is you're seeing fewer people"
+  },
+  {
+   "start": 1114.79,
+   "end": 1122.87,
+   "speaker": null,
+   "text": "do fine tuning, which I see this very commonly as a, it's not an irrelevant point, but it's maybe a"
+  },
+  {
+   "start": 1122.87,
+   "end": 1128.29,
+   "speaker": null,
+   "text": "misconception where like a lot of teams come into this space and they just assume they're going to"
+  },
+  {
+   "start": 1128.29,
+   "end": 1135.09,
+   "speaker": null,
+   "text": "be fine tuning their models. And often what they end up doing is fine tuning their workflows or"
+  },
+  {
+   "start": 1135.09,
+   "end": 1140.79,
+   "speaker": null,
+   "text": "their language model chains or their retrieval, the data that they're retrieving or their prompt"
+  },
+  {
+   "start": 1140.79,
+   "end": 1145.59,
+   "speaker": null,
+   "text": "formats or that templates or that sort of thing. They're not really fine tuning. And I think there's"
+  },
+  {
+   "start": 1145.59,
+   "end": 1154.19,
+   "speaker": null,
+   "text": "this really blurred line right now for many teams that are adopting AI into their organization,"
+  },
+  {
+   "start": 1154.19,
+   "end": 1160.93,
+   "speaker": null,
+   "text": "where they'll frequently just use the term, oh, I'm training the AI to do this. And now it's better,"
+  },
+  {
+   "start": 1161.07,
+   "end": 1166.15,
+   "speaker": null,
+   "text": "right? But all they've really done is just inject some data into their prompts or something like"
+  },
+  {
+   "start": 1166.15,
+   "end": 1174.21,
+   "speaker": null,
+   "text": "that. So could you maybe help like clarify that distinction and also in reality what you're seeing"
+  },
+  {
+   "start": 1174.21,
+   "end": 1180.63,
+   "speaker": null,
+   "text": "people do with this capability of evaluation both online and offline and how that's filtering"
+  },
+  {
+   "start": 1180.63,
+   "end": 1187.55,
+   "speaker": null,
+   "text": "back into upgrades to the system or actual fine tunes of models? Yeah, so I guess you're right."
+  },
+  {
+   "start": 1187.59,
+   "end": 1191.55,
+   "speaker": null,
+   "text": "There's a lot of jargon involved and especially for people who are new to the field. The word"
+  },
+  {
+   "start": 1191.55,
+   "end": 1195.87,
+   "speaker": null,
+   "text": "fine tuning has a colloquial meaning and then it has a technical meaning in machine learning and"
+  },
+  {
+   "start": 1195.87,
+   "end": 1201.27,
+   "speaker": null,
+   "text": "the two end up being blurred. So, you know, fine tuning in a machine learning context usually means"
+  },
+  {
+   "start": 1201.27,
+   "end": 1206.29,
+   "speaker": null,
+   "text": "doing some extra training on the base model, where you're actually changing the weights of the model,"
+  },
+  {
+   "start": 1206.77,
+   "end": 1211.39,
+   "speaker": null,
+   "text": "given some sets of example pairs of inputs, outputs that you want. And then obviously,"
+  },
+  {
+   "start": 1211.39,
+   "end": 1217.01,
+   "speaker": null,
+   "text": "there's like prompt engineering and maybe context engineering, where you're changing the instructions"
+  },
+  {
+   "start": 1217.01,
+   "end": 1222.73,
+   "speaker": null,
+   "text": "to the language model, or you're changing the data that's set into the context or how the, you know,"
+  },
+  {
+   "start": 1222.73,
+   "end": 1227.65,
+   "speaker": null,
+   "text": "an agent system might be set up. And both are really important. Typically, the advice we give"
+  },
+  {
+   "start": 1227.65,
+   "end": 1233.65,
+   "speaker": null,
+   "text": "the majority of our customers and what we see play out in practice is that people should first push"
+  },
+  {
+   "start": 1233.65,
+   "end": 1239.85,
+   "speaker": null,
+   "text": "the limits of prompt engineering because it's very fast, it's easy to do, and it can have like very"
+  },
+  {
+   "start": 1239.85,
+   "end": 1245.81,
+   "speaker": null,
+   "text": "high impact, especially around changing the sort of outputs and also in helping the model have the"
+  },
+  {
+   "start": 1245.81,
+   "end": 1249.77,
+   "speaker": null,
+   "text": "right data that's needed to answer the question. So prompt engineering is kind of usually where"
+  },
+  {
+   "start": 1249.77,
+   "end": 1256.63,
+   "speaker": null,
+   "text": "most people start and sometimes where people finish as well. And fine tuning tends to be useful"
+  },
+  {
+   "start": 1256.63,
+   "end": 1261.81,
+   "speaker": null,
+   "text": "either if people are trying to improve latency or cost, or if they have like a particular tone"
+  },
+  {
+   "start": 1261.81,
+   "end": 1266.91,
+   "speaker": null,
+   "text": "of voice or output constraint that they want to enforce. So, you know, if people want their model"
+  },
+  {
+   "start": 1266.91,
+   "end": 1272.17,
+   "speaker": null,
+   "text": "to output valid JSON, then fine tuning might be a great way to achieve that. Or if they want to use"
+  },
+  {
+   "start": 1272.17,
+   "end": 1276.13,
+   "speaker": null,
+   "text": "a local private model because it needs to run on an edge device or something like this, then fine"
+  },
+  {
+   "start": 1276.13,
+   "end": 1281.31,
+   "speaker": null,
+   "text": "tuning, I think is a great candidate. And it can also let you reduce costs because oftentimes you"
+  },
+  {
+   "start": 1281.31,
+   "end": 1286.39,
+   "speaker": null,
+   "text": "can fine tune a smaller model to get similar performance. The analogy I like to use is fine"
+  },
+  {
+   "start": 1286.39,
+   "end": 1290.83,
+   "speaker": null,
+   "text": "tuning is a bit like compilation, right? You have a, you've, you've already sort of built your first"
+  },
+  {
+   "start": 1290.83,
+   "end": 1294.75,
+   "speaker": null,
+   "text": "version of the language. When you want to optimize it, you might use a compiled language and you've"
+  },
+  {
+   "start": 1294.75,
+   "end": 1299.55,
+   "speaker": null,
+   "text": "got a kind of compiled binary. I think there was a second part to your question, but just remind me"
+  },
+  {
+   "start": 1299.55,
+   "end": 1304.89,
+   "speaker": null,
+   "text": "actually, I've lost the second part. Yeah. Basically you mentioned that maybe fewer people"
+  },
+  {
+   "start": 1304.89,
+   "end": 1312.41,
+   "speaker": null,
+   "text": "are doing fine tunes, maybe you could comment on, I don't know if you have a sense of why"
+  },
+  {
+   "start": 1312.41,
+   "end": 1319.23,
+   "speaker": null,
+   "text": "that is or how you would see that sort of progressing into this year as more and more"
+  },
+  {
+   "start": 1319.23,
+   "end": 1325.03,
+   "speaker": null,
+   "text": "people adopt this technology and maybe get better tooling around the, let's not call it"
+  },
+  {
+   "start": 1325.03,
+   "end": 1331.03,
+   "speaker": null,
+   "text": "fine tuning so we don't mix all the jargon, but the iterative development of these systems."
+  },
+  {
+   "start": 1331.03,
+   "end": 1338.75,
+   "speaker": null,
+   "text": "do you see that trend continuing or how do you see that kind of going into maybe larger or wider"
+  },
+  {
+   "start": 1338.75,
+   "end": 1344.91,
+   "speaker": null,
+   "text": "adoption in 2024? Yeah. So I think that we've definitely seen less fine tuning than we thought"
+  },
+  {
+   "start": 1344.91,
+   "end": 1349.83,
+   "speaker": null,
+   "text": "we would see when we started, you know, when we launched Humanloop back, this version of Humanloop"
+  },
+  {
+   "start": 1349.83,
+   "end": 1354.37,
+   "speaker": null,
+   "text": "back in 2022. And I think that's been true of others as well. Like I've spoken to friends at"
+  },
+  {
+   "start": 1354.37,
+   "end": 1359.27,
+   "speaker": null,
+   "text": "OpenAI and OpenAI is expecting there will be more fine tuning in the future, but they've been"
+  },
+  {
+   "start": 1359.27,
+   "end": 1364.03,
+   "speaker": null,
+   "text": "surprised that there wasn't more initially. I think some of that is because prompt engineering"
+  },
+  {
+   "start": 1364.03,
+   "end": 1368.47,
+   "speaker": null,
+   "text": "has turned out to be remarkably powerful. And also because some of the changes that people"
+  },
+  {
+   "start": 1368.47,
+   "end": 1373.71,
+   "speaker": null,
+   "text": "want to do to these models are more about getting factual context into the model. So"
+  },
+  {
+   "start": 1373.71,
+   "end": 1378.65,
+   "speaker": null,
+   "text": "one of the downsides of LLMs today is they're obviously trained on the public internet. So they"
+  },
+  {
+   "start": 1378.65,
+   "end": 1382.47,
+   "speaker": null,
+   "text": "don't necessarily know private information about your company. They tend not to know information"
+  },
+  {
+   "start": 1382.47,
+   "end": 1387.95,
+   "speaker": null,
+   "text": "past the training date of the model. And one way you might have thought you could overcome that"
+  },
+  {
+   "start": 1387.95,
+   "end": 1390.73,
+   "speaker": null,
+   "text": "is I'm going to fine-tune the model on my company's data."
+  },
+  {
+   "start": 1391.17,
+   "end": 1392.91,
+   "speaker": null,
+   "text": "But I think in practice, what people are finding"
+  },
+  {
+   "start": 1392.91,
+   "end": 1396.71,
+   "speaker": null,
+   "text": "is a better solution to that is to use a hybrid system"
+  },
+  {
+   "start": 1396.71,
+   "end": 1400.25,
+   "speaker": null,
+   "text": "of search or information retrieval plus generation."
+  },
+  {
+   "start": 1400.47,
+   "end": 1402.39,
+   "speaker": null,
+   "text": "So what's come to be known as RAG"
+  },
+  {
+   "start": 1402.39,
+   "end": 1403.79,
+   "speaker": null,
+   "text": "or retrieval augmented generation"
+  },
+  {
+   "start": 1403.79,
+   "end": 1406.39,
+   "speaker": null,
+   "text": "has turned out to be a really good solution to this problem."
+  },
+  {
+   "start": 1407.19,
+   "end": 1409.79,
+   "speaker": null,
+   "text": "And so the main reasons to fine-tune now"
+  },
+  {
+   "start": 1409.79,
+   "end": 1412.41,
+   "speaker": null,
+   "text": "are more about optimizing cost and latency"
+  },
+  {
+   "start": 1412.41,
+   "end": 1414.35,
+   "speaker": null,
+   "text": "and maybe a little bit tone of voice,"
+  },
+  {
+   "start": 1414.89,
+   "end": 1417.81,
+   "speaker": null,
+   "text": "but they're not needed so much to adapt the model"
+  },
+  {
+   "start": 1417.81,
+   "end": 1419.03,
+   "speaker": null,
+   "text": "to a specific use case."
+  },
+  {
+   "start": 1419.91,
+   "end": 1422.07,
+   "speaker": null,
+   "text": "And fine-tuning is a heavier-duty operation"
+  },
+  {
+   "start": 1422.07,
+   "end": 1423.53,
+   "speaker": null,
+   "text": "because it takes longer."
+  },
+  {
+   "start": 1424.27,
+   "end": 1426.03,
+   "speaker": null,
+   "text": "You can edit a prompt very quickly"
+  },
+  {
+   "start": 1426.03,
+   "end": 1427.57,
+   "speaker": null,
+   "text": "and then see what the impact is."
+  },
+  {
+   "start": 1427.99,
+   "end": 1429.65,
+   "speaker": null,
+   "text": "Fine-tuning, you need to have the data set"
+  },
+  {
+   "start": 1429.65,
+   "end": 1430.97,
+   "speaker": null,
+   "text": "that you want to fine-tune on,"
+  },
+  {
+   "start": 1431.29,
+   "end": 1432.85,
+   "speaker": null,
+   "text": "and then you need to run a training job"
+  },
+  {
+   "start": 1432.85,
+   "end": 1434.37,
+   "speaker": null,
+   "text": "and then evaluate that job afterwards."
+  },
+  {
+   "start": 1435.01,
+   "end": 1436.59,
+   "speaker": null,
+   "text": "So there are certainly circumstances"
+  },
+  {
+   "start": 1436.59,
+   "end": 1437.75,
+   "speaker": null,
+   "text": "where it's going to make sense."
+  },
+  {
+   "start": 1438.11,
+   "end": 1439.81,
+   "speaker": null,
+   "text": "I think especially anyone who wants to use"
+  },
+  {
+   "start": 1439.81,
+   "end": 1441.05,
+   "speaker": null,
+   "text": "a private open-source model"
+  },
+  {
+   "start": 1441.05,
+   "end": 1442.57,
+   "speaker": null,
+   "text": "will likely find themselves"
+  },
+  {
+   "start": 1442.57,
+   "end": 1443.77,
+   "speaker": null,
+   "text": "wanting to do more fine-tuning."
+  },
+  {
+   "start": 1444.07,
+   "end": 1446.19,
+   "speaker": null,
+   "text": "But the quality of prompt engineering"
+  },
+  {
+   "start": 1446.19,
+   "end": 1447.77,
+   "speaker": null,
+   "text": "and the distance you can go with it,"
+  },
+  {
+   "start": 1447.81,
+   "end": 1452.49,
+   "speaker": null,
+   "text": "I think took a lot of people by surprise. And on that note, you mentioned the closed"
+  },
+  {
+   "start": 1452.49,
+   "end": 1458.67,
+   "speaker": null,
+   "text": "proprietary model ecosystem versus open models that people might host in their own environment"
+  },
+  {
+   "start": 1458.67,
+   "end": 1466.29,
+   "speaker": null,
+   "text": "and or fine tune on their own data. I know that Humanloop, like you explicitly say that you kind"
+  },
+  {
+   "start": 1466.29,
+   "end": 1471.71,
+   "speaker": null,
+   "text": "of have all of the models, you're integrating these sort of closed models and integrate with"
+  },
+  {
+   "start": 1471.71,
+   "end": 1492.69,
+   "speaker": null,
+   "text": "Open models. Why and how is that kind of decided to kind of include all of those? And in terms of the mix of what you're seeing with people's implementations, how do you see this sort of proliferation of open models impacting the workflows that you're supporting in the future?"
+  },
+  {
+   "start": 1492.69,
+   "end": 1515.87,
+   "speaker": null,
+   "text": "So the reason for supporting them, again, is largely customer pull, right? What we were finding is that many of our customers were using a mixture of models for different use cases, either because the large proprietary ones had slightly different performance tradeoffs, or because there were use cases where they cared about privacy or they cared about latency, and so they couldn't use a public model for those instances."
+  },
+  {
+   "start": 1516.69,
+   "end": 1518.67,
+   "speaker": null,
+   "text": "And so we had to support all of them."
+  },
+  {
+   "start": 1518.77,
+   "end": 1519.81,
+   "speaker": null,
+   "text": "It really was something that"
+  },
+  {
+   "start": 1519.81,
+   "end": 1522.49,
+   "speaker": null,
+   "text": "it wouldn't be a useful product to our customers"
+  },
+  {
+   "start": 1522.49,
+   "end": 1524.63,
+   "speaker": null,
+   "text": "if it could only use it for one particular model."
+  },
+  {
+   "start": 1525.31,
+   "end": 1526.73,
+   "speaker": null,
+   "text": "And the way we've got around this"
+  },
+  {
+   "start": 1526.73,
+   "end": 1528.13,
+   "speaker": null,
+   "text": "is that we try to integrate"
+  },
+  {
+   "start": 1528.13,
+   "end": 1529.59,
+   "speaker": null,
+   "text": "all of the publicly available ones,"
+  },
+  {
+   "start": 1529.65,
+   "end": 1530.99,
+   "speaker": null,
+   "text": "but we also make it easy for people"
+  },
+  {
+   "start": 1530.99,
+   "end": 1532.09,
+   "speaker": null,
+   "text": "to connect their own models"
+  },
+  {
+   "start": 1532.09,
+   "end": 1534.47,
+   "speaker": null,
+   "text": "so they don't necessarily need us."
+  },
+  {
+   "start": 1534.89,
+   "end": 1536.87,
+   "speaker": null,
+   "text": "As long as they expose the appropriate APIs,"
+  },
+  {
+   "start": 1537.01,
+   "end": 1539.23,
+   "speaker": null,
+   "text": "you can plug in any model to HumanLoop."
+  },
+  {
+   "start": 1539.23,
+   "end": 1542.63,
+   "speaker": null,
+   "text": "That would be a matter of hosting the model"
+  },
+  {
+   "start": 1542.63,
+   "end": 1545.59,
+   "speaker": null,
+   "text": "and making sure that the API contract,"
+  },
+  {
+   "start": 1545.59,
+   "end": 1549.67,
+   "speaker": null,
+   "text": "that you're expecting in terms of responses from a model server"
+  },
+  {
+   "start": 1549.67,
+   "end": 1552.99,
+   "speaker": null,
+   "text": "that maybe someone's running in their own AWS or wherever"
+  },
+  {
+   "start": 1552.99,
+   "end": 1555.49,
+   "speaker": null,
+   "text": "would fulfill that contract."
+  },
+  {
+   "start": 1555.85,
+   "end": 1557.01,
+   "speaker": null,
+   "text": "That's exactly right, yeah."
+  },
+  {
+   "start": 1557.55,
+   "end": 1560.81,
+   "speaker": null,
+   "text": "And in terms of the proliferation of open source"
+  },
+  {
+   "start": 1560.81,
+   "end": 1561.97,
+   "speaker": null,
+   "text": "and how that's going,"
+  },
+  {
+   "start": 1562.47,
+   "end": 1565.19,
+   "speaker": null,
+   "text": "I think there's still a performance gap at the moment"
+  },
+  {
+   "start": 1565.19,
+   "end": 1566.99,
+   "speaker": null,
+   "text": "between the very best closed models,"
+  },
+  {
+   "start": 1567.13,
+   "end": 1570.01,
+   "speaker": null,
+   "text": "so between a GBD-4 or some of the better models from Anthropic"
+  },
+  {
+   "start": 1570.01,
+   "end": 1573.41,
+   "speaker": null,
+   "text": "and the best open source, but it is closing, right?"
+  },
+  {
+   "start": 1573.41,
+   "end": 1577.45,
+   "speaker": null,
+   "text": "So the latest models from, say, Mistral have proved to be very good."
+  },
+  {
+   "start": 1577.57,
+   "end": 1578.83,
+   "speaker": null,
+   "text": "Llama 2 was very good."
+  },
+  {
+   "start": 1579.57,
+   "end": 1582.45,
+   "speaker": null,
+   "text": "Increasingly, you're not paying as big a performance gap,"
+  },
+  {
+   "start": 1582.53,
+   "end": 1583.51,
+   "speaker": null,
+   "text": "although there is still one."
+  },
+  {
+   "start": 1583.89,
+   "end": 1587.05,
+   "speaker": null,
+   "text": "But you need to have high volumes for it to be economically competitive"
+  },
+  {
+   "start": 1587.05,
+   "end": 1588.29,
+   "speaker": null,
+   "text": "to host your own model."
+  },
+  {
+   "start": 1588.71,
+   "end": 1592.61,
+   "speaker": null,
+   "text": "So the main reasons we see people doing it are related to data privacy."
+  },
+  {
+   "start": 1593.15,
+   "end": 1597.57,
+   "speaker": null,
+   "text": "Companies that, for whatever reason, cannot or don't want to send data"
+  },
+  {
+   "start": 1597.57,
+   "end": 1601.47,
+   "speaker": null,
+   "text": "to a third party end up using open source."
+  },
+  {
+   "start": 1601.47,
+   "end": 1608.29,
+   "speaker": null,
+   "text": "And then also anyone who's doing things on edge and who wants sort of real time or very low latency ends up using open source."
+  },
+  {
+   "start": 1636.62,
+   "end": 1643.36,
+   "speaker": null,
+   "text": "any LLM that you want. You load up your data definitions, your documentation, and any raw SQL"
+  },
+  {
+   "start": 1643.36,
+   "end": 1649.96,
+   "speaker": null,
+   "text": "queries you have laying around into VANA, and then you're off to the races. VANA boasts high accuracy"
+  },
+  {
+   "start": 1649.96,
+   "end": 1655.66,
+   "speaker": null,
+   "text": "on complex datasets, excellent security and privacy because your database contents are never"
+  },
+  {
+   "start": 1655.66,
+   "end": 1663.0,
+   "speaker": null,
+   "text": "sent to the LLM or a VectorDB. It boasts the ability to self-learn by choosing to auto-train"
+  },
+  {
+   "start": 1663.0,
+   "end": 1667.08,
+   "speaker": null,
+   "text": "on successful queries and a choose-your-own front-end approach"
+  },
+  {
+   "start": 1667.08,
+   "end": 1672.96,
+   "speaker": null,
+   "text": "with front-ends provided for Jupyter Notebook, Streamlit, Flask, and Slack."
+  },
+  {
+   "start": 1673.24,
+   "end": 1678.46,
+   "speaker": null,
+   "text": "You just heard one of our five top stories from Monday's Changelog News."
+  },
+  {
+   "start": 1678.84,
+   "end": 1681.96,
+   "speaker": null,
+   "text": "Subscribe to the podcast to get all of the week's top stories"
+  },
+  {
+   "start": 1681.96,
+   "end": 1685.54,
+   "speaker": null,
+   "text": "and pop your email address in at changelog.com slash news"
+  },
+  {
+   "start": 1685.54,
+   "end": 1691.24,
+   "speaker": null,
+   "text": "to also receive our free companion email with even more developer news worth your attention."
+  },
+  {
+   "start": 1691.24,
+   "end": 1704.17,
+   "speaker": null,
+   "text": "once again that's changelog.com slash news well reza i'd love for you to maybe describe if you can"
+  },
+  {
+   "start": 1704.17,
+   "end": 1710.03,
+   "speaker": null,
+   "text": "we've kind of talked about the problems that you're addressing we've talked about the sort of"
+  },
+  {
+   "start": 1710.03,
+   "end": 1715.33,
+   "speaker": null,
+   "text": "workflows that you're enabling the evaluation some trends that you're seeing but i'd love for"
+  },
+  {
+   "start": 1715.33,
+   "end": 1721.57,
+   "speaker": null,
+   "text": "you to describe if you can maybe for like a non-technical persona like a domain expert who's"
+  },
+  {
+   "start": 1721.57,
+   "end": 1728.13,
+   "speaker": null,
+   "text": "engaging with the human loop system and maybe for a more technical person who's integrating"
+  },
+  {
+   "start": 1728.13,
+   "end": 1736.23,
+   "speaker": null,
+   "text": "you know data sources or other things what does it look like to use the human loop system"
+  },
+  {
+   "start": 1736.23,
+   "end": 1743.23,
+   "speaker": null,
+   "text": "maybe describe the roles in in which these people are like what they're trying to do from each"
+  },
+  {
+   "start": 1743.23,
+   "end": 1747.85,
+   "speaker": null,
+   "text": "perspective because i think that might be instructive for people that are trying to"
+  },
+  {
+   "start": 1747.85,
+   "end": 1751.83,
+   "speaker": null,
+   "text": "engage domain experts and technical people in a collaboration around"
+  },
+  {
+   "start": 1751.83,
+   "end": 1755.91,
+   "speaker": null,
+   "text": "these problems. Absolutely. So maybe it might be helpful to have a kind of imagined concrete"
+  },
+  {
+   "start": 1755.91,
+   "end": 1759.87,
+   "speaker": null,
+   "text": "example. So a very common example we see is people building some"
+  },
+  {
+   "start": 1759.87,
+   "end": 1763.75,
+   "speaker": null,
+   "text": "kind of question answering system. Maybe it's for their internal customer service"
+  },
+  {
+   "start": 1763.75,
+   "end": 1767.73,
+   "speaker": null,
+   "text": "staff, or maybe they want to replace an FAQ that, sorry, I'm just going to drink a water."
+  },
+  {
+   "start": 1768.05,
+   "end": 1771.57,
+   "speaker": null,
+   "text": "Maybe they're trying to build some kind of internal question answering system to"
+  },
+  {
+   "start": 1771.57,
+   "end": 1775.91,
+   "speaker": null,
+   "text": "replace something or an FAQ or that kind of thing. So there's a set of documents"
+  },
+  {
+   "start": 1775.91,
+   "end": 1779.33,
+   "speaker": null,
+   "text": "a question is going to come in, there'll be a retrieval step, and then they want to generate"
+  },
+  {
+   "start": 1779.33,
+   "end": 1785.07,
+   "speaker": null,
+   "text": "an answer. So typically the PMs or the domain experts will be figuring out, you know, what are"
+  },
+  {
+   "start": 1785.07,
+   "end": 1789.09,
+   "speaker": null,
+   "text": "the requirements of the system? What does good look like? What do we want it to build? And the"
+  },
+  {
+   "start": 1789.09,
+   "end": 1794.17,
+   "speaker": null,
+   "text": "engineers will be building the retrieval part, orchestrating all the model calls and code,"
+  },
+  {
+   "start": 1794.75,
+   "end": 1800.31,
+   "speaker": null,
+   "text": "integrating the human loop APIs into their system. And also usually they lead on setting"
+  },
+  {
+   "start": 1800.31,
+   "end": 1805.45,
+   "speaker": null,
+   "text": "up evaluation. So maybe once it's set up, the domain experts might continue to do the evaluation"
+  },
+  {
+   "start": 1805.45,
+   "end": 1810.47,
+   "speaker": null,
+   "text": "themselves, but the engineers tend to set it up the first time. So if you're the domain expert,"
+  },
+  {
+   "start": 1810.81,
+   "end": 1814.79,
+   "speaker": null,
+   "text": "typically you would start off in our playground environment where you can just try things out."
+  },
+  {
+   "start": 1815.09,
+   "end": 1819.55,
+   "speaker": null,
+   "text": "So the engineers might connect a database to human loop for you. So maybe they'll store the"
+  },
+  {
+   "start": 1819.55,
+   "end": 1824.47,
+   "speaker": null,
+   "text": "data in a vector database and connect that to human loop. And then once you're in that environment,"
+  },
+  {
+   "start": 1824.47,
+   "end": 1829.29,
+   "speaker": null,
+   "text": "you could try different prompts to the models. You could try them to GPT-4, to Cohere, to an"
+  },
+  {
+   "start": 1829.29,
+   "end": 1834.45,
+   "speaker": null,
+   "text": "open source model, see what impact that has, see if you're getting answers that you like, right?"
+  },
+  {
+   "start": 1834.45,
+   "end": 1838.61,
+   "speaker": null,
+   "text": "Oftentimes early on, it's not in the right tone of voice or the retrieval system is not"
+  },
+  {
+   "start": 1838.61,
+   "end": 1839.29,
+   "speaker": null,
+   "text": "quite right."
+  },
+  {
+   "start": 1839.67,
+   "end": 1841.77,
+   "speaker": null,
+   "text": "And so the model, it's not giving factually correct answers."
+  },
+  {
+   "start": 1841.91,
+   "end": 1845.75,
+   "speaker": null,
+   "text": "So it takes a certain amount of iteration to get to the point where even when you eyeball"
+  },
+  {
+   "start": 1845.75,
+   "end": 1847.33,
+   "speaker": null,
+   "text": "it, it's looking appropriate."
+  },
+  {
+   "start": 1847.71,
+   "end": 1851.99,
+   "speaker": null,
+   "text": "And usually at that point, people then move to doing a little bit more of a rigorous evaluation."
+  },
+  {
+   "start": 1852.39,
+   "end": 1857.45,
+   "speaker": null,
+   "text": "So they might generate either automatically or internally a set of test cases, and they'll"
+  },
+  {
+   "start": 1857.45,
+   "end": 1861.55,
+   "speaker": null,
+   "text": "also come up with a set of evaluation criteria that matter to them in their context."
+  },
+  {
+   "start": 1861.89,
+   "end": 1866.55,
+   "speaker": null,
+   "text": "They'll set up that evaluation, run it, and then usually at that point, they might deploy"
+  },
+  {
+   "start": 1866.55,
+   "end": 1867.29,
+   "speaker": null,
+   "text": "to production."
+  },
+  {
+   "start": 1867.85,
+   "end": 1871.05,
+   "speaker": null,
+   "text": "So that's the point at which things would end up with real users."
+  },
+  {
+   "start": 1871.25,
+   "end": 1872.51,
+   "speaker": null,
+   "text": "They started gathering user feedback."
+  },
+  {
+   "start": 1873.19,
+   "end": 1877.53,
+   "speaker": null,
+   "text": "And usually the situation is not finished at that point because people then look at"
+  },
+  {
+   "start": 1877.53,
+   "end": 1881.91,
+   "speaker": null,
+   "text": "the production logs or they look at the real usage data and they will filter based on the"
+  },
+  {
+   "start": 1881.91,
+   "end": 1882.83,
+   "speaker": null,
+   "text": "evaluation criteria."
+  },
+  {
+   "start": 1883.07,
+   "end": 1886.25,
+   "speaker": null,
+   "text": "And they might say, hey, show me the ones that didn't result in a good outcome."
+  },
+  {
+   "start": 1886.65,
+   "end": 1890.15,
+   "speaker": null,
+   "text": "And then they'll try and debug them in some way, maybe make a change to a prompt, rerun"
+  },
+  {
+   "start": 1890.15,
+   "end": 1891.49,
+   "speaker": null,
+   "text": "the evaluation and submit it."
+  },
+  {
+   "start": 1891.55,
+   "end": 1911.65,
+   "speaker": null,
+   "text": "And so the engineers are doing the orchestration of the code. They're typically making the model calls. They'll add logging calls to human loop. So the way that works, there's a couple of ways of doing the integration, but you can imagine every time you call the model, you're effectively also logging back to human loop, what the inputs and outputs were, as well as any user feedback data."
+  },
+  {
+   "start": 1911.65,
+   "end": 1919.09,
+   "speaker": null,
+   "text": "And then the domain experts are typically looking at the data, analyzing it, debugging, making decisions about how to improve things."
+  },
+  {
+   "start": 1919.27,
+   "end": 1923.01,
+   "speaker": null,
+   "text": "And they're able to actually take some of those actions themselves in the UI."
+  },
+  {
+   "start": 1923.01,
+   "end": 1935.59,
+   "speaker": null,
+   "text": "Yeah. And so if I just kind of abstract that a bit to maybe give people a frame of thinking, it sounds like there's kind of this framework set up where there's data sources."
+  },
+  {
+   "start": 1935.59,
+   "end": 1943.41,
+   "speaker": null,
+   "text": "there's maybe logging calls within an application a version of an application there's if you're"
+  },
+  {
+   "start": 1943.41,
+   "end": 1950.65,
+   "speaker": null,
+   "text": "using a hosted model or if you're using a proprietary api you you decide that and so"
+  },
+  {
+   "start": 1950.65,
+   "end": 1956.83,
+   "speaker": null,
+   "text": "it's kind of set up and then there's maybe an evaluation or prototyping phase let's call it"
+  },
+  {
+   "start": 1956.83,
+   "end": 1961.91,
+   "speaker": null,
+   "text": "where the domain experts try their prompting eventually they find prompts that they think"
+  },
+  {
+   "start": 1961.91,
+   "end": 1967.83,
+   "speaker": null,
+   "text": "will work well for these various steps in a workflow or something like that those are pushed"
+  },
+  {
+   "start": 1967.83,
+   "end": 1975.37,
+   "speaker": null,
+   "text": "as you said i think one way into the actual code or application such that the domain experts are"
+  },
+  {
+   "start": 1975.37,
+   "end": 1982.01,
+   "speaker": null,
+   "text": "are in charge of the prompting to some degree and as you're logging feedback into the system"
+  },
+  {
+   "start": 1982.01,
+   "end": 1987.21,
+   "speaker": null,
+   "text": "the domain experts are able to iterate on their prompts which hopefully then improve the system"
+  },
+  {
+   "start": 1987.21,
+   "end": 1990.99,
+   "speaker": null,
+   "text": "and those are then pushed back into the production system"
+  },
+  {
+   "start": 1990.99,
+   "end": 1993.23,
+   "speaker": null,
+   "text": "maybe after an evaluation or something."
+  },
+  {
+   "start": 1993.33,
+   "end": 1995.27,
+   "speaker": null,
+   "text": "Is that a fair representation?"
+  },
+  {
+   "start": 1995.89,
+   "end": 1996.97,
+   "speaker": null,
+   "text": "Yeah, I think that's a great representation."
+  },
+  {
+   "start": 1997.23,
+   "end": 1998.71,
+   "speaker": null,
+   "text": "Thanks for articulating it so clearly."
+  },
+  {
+   "start": 1999.21,
+   "end": 2001.99,
+   "speaker": null,
+   "text": "And the kinds of things that the evaluation becomes useful for"
+  },
+  {
+   "start": 2001.99,
+   "end": 2003.87,
+   "speaker": null,
+   "text": "is avoiding regression, say, right?"
+  },
+  {
+   "start": 2003.97,
+   "end": 2006.51,
+   "speaker": null,
+   "text": "So people might notice one type of problem,"
+  },
+  {
+   "start": 2006.77,
+   "end": 2008.25,
+   "speaker": null,
+   "text": "they go in and they change a prompt"
+  },
+  {
+   "start": 2008.25,
+   "end": 2009.71,
+   "speaker": null,
+   "text": "or they change the retrieval system"
+  },
+  {
+   "start": 2009.71,
+   "end": 2011.17,
+   "speaker": null,
+   "text": "and they want to make sure they don't break"
+  },
+  {
+   "start": 2011.17,
+   "end": 2012.21,
+   "speaker": null,
+   "text": "what was already working."
+  },
+  {
+   "start": 2012.67,
+   "end": 2015.59,
+   "speaker": null,
+   "text": "And so having good evaluation in place helps with that."
+  },
+  {
+   "start": 2015.59,
+   "end": 2033.03,
+   "speaker": null,
+   "text": "And then maybe it's also worth, because I think we didn't sort of do this at the beginning, just thinking about like, what are the components of these LLM applications? So I think you're exactly right. We sort of think of the blocks of, you know, LLM app being composed of a base model. So that might be a private fine tune model or one of these large public ones."
+  },
+  {
+   "start": 2033.03,
+   "end": 2037.37,
+   "speaker": null,
+   "text": "a prompt template, which is usually an instruction to the model that might have"
+  },
+  {
+   "start": 2037.37,
+   "end": 2045.11,
+   "speaker": null,
+   "text": "gaps in it for retrieved data or context, a data collection strategy. And then that whole thing of"
+  },
+  {
+   "start": 2045.11,
+   "end": 2051.33,
+   "speaker": null,
+   "text": "data collection, prompt template, and model might be chained together in a loop or might be repeated"
+  },
+  {
+   "start": 2051.33,
+   "end": 2057.83,
+   "speaker": null,
+   "text": "one after another. And there's an extra complexity, which is the models might also be allowed to call"
+  },
+  {
+   "start": 2057.83,
+   "end": 2063.97,
+   "speaker": null,
+   "text": "tools or APIs. But I think those pieces to get taken together more or less comprehensively cover"
+  },
+  {
+   "start": 2063.97,
+   "end": 2070.17,
+   "speaker": null,
+   "text": "things. So tools, data retrieval, prompt template, and base model are the main components. But then"
+  },
+  {
+   "start": 2070.17,
+   "end": 2075.39,
+   "speaker": null,
+   "text": "within each of those, you have a lot of design choices and freedom. And so you have a combinatorially"
+  },
+  {
+   "start": 2075.39,
+   "end": 2078.89,
+   "speaker": null,
+   "text": "large number of decisions to get right when building one of these applications."
+  },
+  {
+   "start": 2079.73,
+   "end": 2085.77,
+   "speaker": null,
+   "text": "One of the things that you mentioned is this evaluation phase of what goes on as helping"
+  },
+  {
+   "start": 2085.77,
+   "end": 2092.55,
+   "speaker": null,
+   "text": "prevent regressions because in sort of testing behaviorably the output of the models, you might"
+  },
+  {
+   "start": 2092.55,
+   "end": 2098.47,
+   "speaker": null,
+   "text": "make one change on a small set of examples that looks like it's improving things, but has sort"
+  },
+  {
+   "start": 2098.47,
+   "end": 2104.97,
+   "speaker": null,
+   "text": "of different behavior across a wide range of examples. I'm wondering also, I could imagine two"
+  },
+  {
+   "start": 2104.97,
+   "end": 2110.17,
+   "speaker": null,
+   "text": "scenarios, you know, models are being released all the time, whether it's upgrading from this"
+  },
+  {
+   "start": 2110.17,
+   "end": 2116.51,
+   "speaker": null,
+   "text": "version of a gpt model to the next version or this mistral fine-tuned to this one over here i'm"
+  },
+  {
+   "start": 2116.51,
+   "end": 2121.91,
+   "speaker": null,
+   "text": "thinking even you know in the past few days we've been we've been using uh the neural chat model from"
+  },
+  {
+   "start": 2121.91,
+   "end": 2128.49,
+   "speaker": null,
+   "text": "intel a good bit and there's a version of that that neural magic release that's a sparsified"
+  },
+  {
+   "start": 2128.49,
+   "end": 2134.27,
+   "speaker": null,
+   "text": "version of that where they pruned out some of the weights and and the layers to make it more"
+  },
+  {
+   "start": 2134.27,
+   "end": 2139.55,
+   "speaker": null,
+   "text": "efficient and to run on better or not better hardware but more commodity hardware that's"
+  },
+  {
+   "start": 2139.55,
+   "end": 2144.85,
+   "speaker": null,
+   "text": "more widely available. And so one of the questions that we were discussing is, well, we could flip"
+  },
+  {
+   "start": 2144.85,
+   "end": 2151.93,
+   "speaker": null,
+   "text": "the version of this model to the sparse one, but we have to decide on how to evaluate that over the"
+  },
+  {
+   "start": 2151.93,
+   "end": 2157.49,
+   "speaker": null,
+   "text": "use cases that we care about because you could look at the output for like a few test prompts, right?"
+  },
+  {
+   "start": 2157.49,
+   "end": 2165.49,
+   "speaker": null,
+   "text": "And it might look similar or good or even better, but on a wider scale might be quite different in"
+  },
+  {
+   "start": 2165.49,
+   "end": 2170.71,
+   "speaker": null,
+   "text": "ways that you don't expect. So I could see that the evaluation also being used for that. But I"
+  },
+  {
+   "start": 2170.71,
+   "end": 2176.29,
+   "speaker": null,
+   "text": "could also see where if you're upgrading to a new model, it could just throw everything up in the"
+  },
+  {
+   "start": 2176.29,
+   "end": 2182.63,
+   "speaker": null,
+   "text": "air in terms of like, oh, this is an entirely different prompt format, right? Or this is a"
+  },
+  {
+   "start": 2182.63,
+   "end": 2190.07,
+   "speaker": null,
+   "text": "whole new behavior from this new model that is distinct from an old model. So how are you seeing"
+  },
+  {
+   "start": 2190.07,
+   "end": 2195.45,
+   "speaker": null,
+   "text": "people navigate that landscape of model upgrades? I think you should just view it as a, you know,"
+  },
+  {
+   "start": 2195.49,
+   "end": 2199.63,
+   "speaker": null,
+   "text": "change as you would to any other part of the system. And hopefully the desired behavior of"
+  },
+  {
+   "start": 2199.63,
+   "end": 2204.57,
+   "speaker": null,
+   "text": "the model is not changing. So even if the model is changed, you know, you still want to run your"
+  },
+  {
+   "start": 2204.57,
+   "end": 2209.21,
+   "speaker": null,
+   "text": "regression test and say, okay, are we meeting a minimum threshold that we had on these gold"
+  },
+  {
+   "start": 2209.21,
+   "end": 2214.25,
+   "speaker": null,
+   "text": "standard test set before? In general, I think evaluation, we see it happening at sort of three"
+  },
+  {
+   "start": 2214.25,
+   "end": 2219.85,
+   "speaker": null,
+   "text": "different stages during development. There's during this interactive stage very early on,"
+  },
+  {
+   "start": 2219.87,
+   "end": 2224.11,
+   "speaker": null,
+   "text": "when you're prototyping, you want fast feedback, you're just looking to get a sense of, you know,"
+  },
+  {
+   "start": 2224.11,
+   "end": 2228.67,
+   "speaker": null,
+   "text": "is this even working appropriately, at that stage, you know, eyeballing examples and looking"
+  },
+  {
+   "start": 2228.67,
+   "end": 2233.63,
+   "speaker": null,
+   "text": "at things side by side in a very interactive way can be helpful. And the interactive testing can"
+  },
+  {
+   "start": 2233.63,
+   "end": 2238.49,
+   "speaker": null,
+   "text": "also be helpful for adversarial testing. So, you know, a fixed test set doesn't tell you what will"
+  },
+  {
+   "start": 2238.49,
+   "end": 2243.45,
+   "speaker": null,
+   "text": "happen when a user who actually wants to break the system comes in. So a concrete example of"
+  },
+  {
+   "start": 2243.45,
+   "end": 2249.61,
+   "speaker": null,
+   "text": "this, you know, one of our customers has children as their end users, and they want to make sure"
+  },
+  {
+   "start": 2249.61,
+   "end": 2253.99,
+   "speaker": null,
+   "text": "that things are age appropriate. So they have guardrails in place. But when they come to test"
+  },
+  {
+   "start": 2253.99,
+   "end": 2261.59,
+   "speaker": null,
+   "text": "the system. They don't want to just test it against an input that's benign. They want to see"
+  },
+  {
+   "start": 2261.59,
+   "end": 2266.65,
+   "speaker": null,
+   "text": "if we try, if we really red team this, can we break it? And their interactive testing can be"
+  },
+  {
+   "start": 2266.65,
+   "end": 2272.23,
+   "speaker": null,
+   "text": "very helpful. And then the next place where you want testing in place is this regression testing"
+  },
+  {
+   "start": 2272.23,
+   "end": 2275.91,
+   "speaker": null,
+   "text": "where you have a fixed set of evaluators on a test set, and you want to know when I make a"
+  },
+  {
+   "start": 2275.91,
+   "end": 2280.25,
+   "speaker": null,
+   "text": "change, does it get worse? And the final place we see people using it is actually for monitoring."
+  },
+  {
+   "start": 2280.25,
+   "end": 2285.43,
+   "speaker": null,
+   "text": "So, okay, I'm in production now. There's new data flowing through. I may not have the ground truth"
+  },
+  {
+   "start": 2285.43,
+   "end": 2290.73,
+   "speaker": null,
+   "text": "answer, but I can still set up different forms of evaluator. And I want to be alerted if the"
+  },
+  {
+   "start": 2290.73,
+   "end": 2295.87,
+   "speaker": null,
+   "text": "performance drops below some threshold. So one of the things that I've been thinking about"
+  },
+  {
+   "start": 2295.87,
+   "end": 2300.61,
+   "speaker": null,
+   "text": "throughout our conversation here, and that's, I think, highlighted by what you just mentioned in"
+  },
+  {
+   "start": 2300.61,
+   "end": 2307.57,
+   "speaker": null,
+   "text": "sort of the upgrades to one's workflow and the various levels at which such a platform can"
+  },
+  {
+   "start": 2307.57,
+   "end": 2316.17,
+   "speaker": null,
+   "text": "benefit teams and it made me think of you know used to i have a background in in physics and"
+  },
+  {
+   "start": 2316.17,
+   "end": 2321.43,
+   "speaker": null,
+   "text": "there were plenty of physics teams or collaborators that we worked with you know we were writing code"
+  },
+  {
+   "start": 2321.43,
+   "end": 2329.13,
+   "speaker": null,
+   "text": "and not doing great sort of version control practices and not everyone was using github and"
+  },
+  {
+   "start": 2329.13,
+   "end": 2335.31,
+   "speaker": null,
+   "text": "there was sort of collaboration challenges associated with that which are obviously"
+  },
+  {
+   "start": 2335.31,
+   "end": 2341.79,
+   "speaker": null,
+   "text": "solved by great code collaboration systems that are of various forms that have been developed over"
+  },
+  {
+   "start": 2341.79,
+   "end": 2348.09,
+   "speaker": null,
+   "text": "time. And I think there's probably a parallel here with some of the collaboration systems that are"
+  },
+  {
+   "start": 2348.09,
+   "end": 2355.47,
+   "speaker": null,
+   "text": "being built around both playgrounds and prompts and evaluation. I'm wondering if there's any"
+  },
+  {
+   "start": 2355.47,
+   "end": 2362.15,
+   "speaker": null,
+   "text": "examples from clients that you've worked with, or maybe it's just interesting use cases of"
+  },
+  {
+   "start": 2362.15,
+   "end": 2368.77,
+   "speaker": null,
+   "text": "surprising things they've been able to do when going from sort of doing things ad hoc and maybe"
+  },
+  {
+   "start": 2368.77,
+   "end": 2374.53,
+   "speaker": null,
+   "text": "versioning prompts in spreadsheets or whatever it might be to actually being able to work in"
+  },
+  {
+   "start": 2374.53,
+   "end": 2381.61,
+   "speaker": null,
+   "text": "a more seamless way between domain experts and technical staff. Are there any clients or use"
+  },
+  {
+   "start": 2381.61,
+   "end": 2386.77,
+   "speaker": null,
+   "text": "cases or surprising stories that come to mind? It's a good question. I'm kind of thinking through"
+  },
+  {
+   "start": 2386.77,
+   "end": 2392.35,
+   "speaker": null,
+   "text": "them to see, you know, what the more interesting examples might be. I think that fundamentally,"
+  },
+  {
+   "start": 2392.35,
+   "end": 2397.65,
+   "speaker": null,
+   "text": "it's not necessarily enabling completely new behavior, right? But it's making the old behavior"
+  },
+  {
+   "start": 2397.65,
+   "end": 2404.61,
+   "speaker": null,
+   "text": "significantly faster and less error prone. So, you know, certainly fewer mistakes and less time"
+  },
+  {
+   "start": 2404.61,
+   "end": 2410.07,
+   "speaker": null,
+   "text": "spent, you know, one, okay. So surprising example, publicly listed company. And they told me that"
+  },
+  {
+   "start": 2410.07,
+   "end": 2416.07,
+   "speaker": null,
+   "text": "one of the issues they were having is because they were sharing these prompt configs in teams,"
+  },
+  {
+   "start": 2416.07,
+   "end": 2421.73,
+   "speaker": null,
+   "text": "they were having differences in behavior based on white space being copied so the you know someone"
+  },
+  {
+   "start": 2421.73,
+   "end": 2425.57,
+   "speaker": null,
+   "text": "was like playing around with the opening eye playground they'd copy paste it into teams"
+  },
+  {
+   "start": 2425.57,
+   "end": 2431.17,
+   "speaker": null,
+   "text": "that person would copy paste from teams into code and there was small white space differences and"
+  },
+  {
+   "start": 2431.17,
+   "end": 2435.67,
+   "speaker": null,
+   "text": "you wouldn't think it should expect affect the models but it actually did and so they would then"
+  },
+  {
+   "start": 2435.67,
+   "end": 2440.35,
+   "speaker": null,
+   "text": "get performance differences they couldn't explain and actually it just turned out that you know you"
+  },
+  {
+   "start": 2440.35,
+   "end": 2446.83,
+   "speaker": null,
+   "text": "shouldn't be sharing your code via Zoom, right? So I guess that's one surprising example. I think"
+  },
+  {
+   "start": 2446.83,
+   "end": 2453.09,
+   "speaker": null,
+   "text": "another thing as well is the complexity of apps that people are now beginning to be able to build."
+  },
+  {
+   "start": 2453.69,
+   "end": 2459.99,
+   "speaker": null,
+   "text": "So increasingly, I think people are building simple agents, right? I think more complex agents"
+  },
+  {
+   "start": 2459.99,
+   "end": 2464.33,
+   "speaker": null,
+   "text": "are still not super reliable, but a trend that we've been hearing a lot about from our customers"
+  },
+  {
+   "start": 2464.33,
+   "end": 2470.83,
+   "speaker": null,
+   "text": "recently is people trying to build assistants that can use their existing software. So, you know,"
+  },
+  {
+   "start": 2470.83,
+   "end": 2477.15,
+   "speaker": null,
+   "text": "an example of this is, you know, Ironclad is a company that's added a lot of LLM-based features"
+  },
+  {
+   "start": 2477.15,
+   "end": 2481.97,
+   "speaker": null,
+   "text": "to their product. And they actually are able to automate a lot of workflows that were previously"
+  },
+  {
+   "start": 2481.97,
+   "end": 2488.99,
+   "speaker": null,
+   "text": "being done by humans because the models can use the APIs that exist within the Ironclad software."
+  },
+  {
+   "start": 2489.17,
+   "end": 2493.19,
+   "speaker": null,
+   "text": "So they're actually, you know, able to leverage their existing infrastructure. But to get that"
+  },
+  {
+   "start": 2493.19,
+   "end": 2497.55,
+   "speaker": null,
+   "text": "to work. They had to innovate quite a lot in tooling. And in fact, this isn't the plug for"
+  },
+  {
+   "start": 2497.55,
+   "end": 2503.25,
+   "speaker": null,
+   "text": "Humanloop. Ironclad, in this case, built a system called Rivet, which is their own open source"
+  },
+  {
+   "start": 2503.25,
+   "end": 2508.71,
+   "speaker": null,
+   "text": "prompt engineering and iteration framework. But I think it's a good example of, in order to"
+  },
+  {
+   "start": 2508.71,
+   "end": 2513.43,
+   "speaker": null,
+   "text": "achieve the complexity of that use case, this happened to be before tools like Humanloop were"
+  },
+  {
+   "start": 2513.43,
+   "end": 2517.85,
+   "speaker": null,
+   "text": "around, they had to build something themselves. And it's quite sophisticated tooling. I actually"
+  },
+  {
+   "start": 2517.85,
+   "end": 2521.49,
+   "speaker": null,
+   "text": "think Rivet's great. So people should check that out as well. It's an open source library. Anyone"
+  },
+  {
+   "start": 2521.49,
+   "end": 2526.33,
+   "speaker": null,
+   "text": "can go and get the tool. So yeah, I think the surprising things are like how error prone things"
+  },
+  {
+   "start": 2526.33,
+   "end": 2531.43,
+   "speaker": null,
+   "text": "are without good tooling and the crazy ways in which people are solving problems. Another example"
+  },
+  {
+   "start": 2531.43,
+   "end": 2535.71,
+   "speaker": null,
+   "text": "of a mistake that we saw someone do is two different people triggered exactly the same"
+  },
+  {
+   "start": 2535.71,
+   "end": 2541.39,
+   "speaker": null,
+   "text": "annotation job. So they had annotation and spreadsheets and they both outsourced the same"
+  },
+  {
+   "start": 2541.39,
+   "end": 2546.95,
+   "speaker": null,
+   "text": "job to different annotation teams, which is obviously an expensive mistake to make. So very"
+  },
+  {
+   "start": 2546.95,
+   "end": 2552.47,
+   "speaker": null,
+   "text": "error prone. And then I think also just like impossible to scale to more complex agentic use"
+  },
+  {
+   "start": 2552.47,
+   "end": 2560.13,
+   "speaker": null,
+   "text": "cases. Well, you already kind of alluded to some trends that you're seeing moving forward. As we"
+  },
+  {
+   "start": 2560.13,
+   "end": 2566.37,
+   "speaker": null,
+   "text": "kind of draw to a close here, I'd love to know from someone who's seeing a lot of different use"
+  },
+  {
+   "start": 2566.37,
+   "end": 2574.07,
+   "speaker": null,
+   "text": "cases being enabled through human loop and your platform, what's exciting for you as you move into"
+  },
+  {
+   "start": 2574.07,
+   "end": 2581.53,
+   "speaker": null,
+   "text": "this next year in terms of maybe it's things that are happening in AI more broadly or things that"
+  },
+  {
+   "start": 2581.53,
+   "end": 2587.73,
+   "speaker": null,
+   "text": "are being enabled by human loop or things that are on your roadmap that you can't wait for them to"
+  },
+  {
+   "start": 2587.73,
+   "end": 2594.65,
+   "speaker": null,
+   "text": "go live. As you're lying in bed at night and getting excited for the next day of AI stuff,"
+  },
+  {
+   "start": 2594.77,
+   "end": 2600.25,
+   "speaker": null,
+   "text": "what's on your mind? So AI more broadly, I just feel the rate of progressive capabilities is"
+  },
+  {
+   "start": 2600.25,
+   "end": 2606.35,
+   "speaker": null,
+   "text": "both exciting and scary right it's extremely fast multimodal models better generative models models"
+  },
+  {
+   "start": 2606.35,
+   "end": 2611.01,
+   "speaker": null,
+   "text": "with increased reasoning i think the range of possible applications is expanding very quickly"
+  },
+  {
+   "start": 2611.01,
+   "end": 2617.43,
+   "speaker": null,
+   "text": "as the capabilities of the models expand i think people have been excited about agent use cases for"
+  },
+  {
+   "start": 2617.43,
+   "end": 2622.07,
+   "speaker": null,
+   "text": "a while right systems that can act on their own and and go off and achieve something for you"
+  },
+  {
+   "start": 2622.07,
+   "end": 2627.19,
+   "speaker": null,
+   "text": "but in practice we've not seen that many people succeed in production with those there are a"
+  },
+  {
+   "start": 2627.19,
+   "end": 2631.57,
+   "speaker": null,
+   "text": "couple of examples ironclad being a good one but it feels like we're still at the very beginning"
+  },
+  {
+   "start": 2631.57,
+   "end": 2637.27,
+   "speaker": null,
+   "text": "of that and i think i'm excited about seeing more people get to success with that i'd say that the"
+  },
+  {
+   "start": 2637.27,
+   "end": 2643.23,
+   "speaker": null,
+   "text": "the most common you know successful applications we've seen today are mostly either retrieval"
+  },
+  {
+   "start": 2643.23,
+   "end": 2648.75,
+   "speaker": null,
+   "text": "augmented applications or more simple you know lm applications but increasingly i'm excited about"
+  },
+  {
+   "start": 2648.75,
+   "end": 2653.29,
+   "speaker": null,
+   "text": "seeing agents in production and also multimodal models in production in terms of things that i'm"
+  },
+  {
+   "start": 2653.29,
+   "end": 2658.85,
+   "speaker": null,
+   "text": "particularly excited about from human loop is i think us becoming a proactive rather than a"
+  },
+  {
+   "start": 2658.85,
+   "end": 2664.41,
+   "speaker": null,
+   "text": "passive platform so today the product managers and the engineers drive the changes on human loop"
+  },
+  {
+   "start": 2664.41,
+   "end": 2669.15,
+   "speaker": null,
+   "text": "but i think that's something that we're going to hopefully release later this year is actually"
+  },
+  {
+   "start": 2669.15,
+   "end": 2673.77,
+   "speaker": null,
+   "text": "the system you know human loop itself can start proactively suggesting improvements to your"
+  },
+  {
+   "start": 2673.77,
+   "end": 2678.71,
+   "speaker": null,
+   "text": "application because we have the evaluation data because we have all the prompts we can start"
+  },
+  {
+   "start": 2678.71,
+   "end": 2682.27,
+   "speaker": null,
+   "text": "saying things to you like, hey, we have a new prompt for this application."
+  },
+  {
+   "start": 2682.73,
+   "end": 2684.23,
+   "speaker": null,
+   "text": "It's a lot shorter than the one you have."
+  },
+  {
+   "start": 2684.31,
+   "end": 2685.79,
+   "speaker": null,
+   "text": "It scores similarly on eval data."
+  },
+  {
+   "start": 2686.21,
+   "end": 2688.81,
+   "speaker": null,
+   "text": "If you upgrade, we think we can cut your costs by 40%."
+  },
+  {
+   "start": 2688.81,
+   "end": 2691.77,
+   "speaker": null,
+   "text": "And allowing people to then accept that change."
+  },
+  {
+   "start": 2691.77,
+   "end": 2696.45,
+   "speaker": null,
+   "text": "And so going from a system that is observing to a system that's actually intervening."
+  },
+  {
+   "start": 2696.99,
+   "end": 2697.41,
+   "speaker": null,
+   "text": "That's awesome."
+  },
+  {
+   "start": 2697.67,
+   "end": 2702.95,
+   "speaker": null,
+   "text": "Yeah, well, I definitely look forward to seeing how that rolls out and really appreciate the"
+  },
+  {
+   "start": 2702.95,
+   "end": 2708.39,
+   "speaker": null,
+   "text": "work that you and the team at Human Loop are doing to help us upgrade our workflows"
+  },
+  {
+   "start": 2708.39,
+   "end": 2711.91,
+   "speaker": null,
+   "text": "and enable these sort of more complicated use cases."
+  },
+  {
+   "start": 2712.19,
+   "end": 2713.99,
+   "speaker": null,
+   "text": "So thank you so much for taking time"
+  },
+  {
+   "start": 2713.99,
+   "end": 2715.59,
+   "speaker": null,
+   "text": "out of that work to join us."
+  },
+  {
+   "start": 2715.81,
+   "end": 2716.89,
+   "speaker": null,
+   "text": "It's been a pleasure."
+  },
+  {
+   "start": 2717.27,
+   "end": 2718.59,
+   "speaker": null,
+   "text": "I really enjoyed the conversation."
+  },
+  {
+   "start": 2719.07,
+   "end": 2719.99,
+   "speaker": null,
+   "text": "Thanks so much for having me, Daniel."
+  },
+  {
+   "start": 2727.31,
+   "end": 2730.95,
+   "speaker": null,
+   "text": "All right, that is Practical AI for this week."
+  },
+  {
+   "start": 2731.69,
+   "end": 2732.81,
+   "speaker": null,
+   "text": "Subscribe now."
+  },
+  {
+   "start": 2732.97,
+   "end": 2733.85,
+   "speaker": null,
+   "text": "If you haven't already,"
+  },
+  {
+   "start": 2733.85,
+   "end": 2737.95,
+   "speaker": null,
+   "text": "head to practicalai.fm for all the ways"
+  },
+  {
+   "start": 2737.95,
+   "end": 2740.17,
+   "speaker": null,
+   "text": "and join our free Slack team"
+  },
+  {
+   "start": 2740.17,
+   "end": 2742.17,
+   "speaker": null,
+   "text": "where you can hang out with Daniel, Chris,"
+  },
+  {
+   "start": 2742.31,
+   "end": 2744.35,
+   "speaker": null,
+   "text": "and the entire Changelog community."
+  },
+  {
+   "start": 2744.35,
+   "end": 2752.73,
+   "speaker": null,
+   "text": "sign up today at practicalai.fm slash community thanks again to our partners at fly.io"
+  },
+  {
+   "start": 2752.73,
+   "end": 2758.03,
+   "speaker": null,
+   "text": "to our beat freaking residents breakmaster cylinder and to you for listening we appreciate"
+  },
+  {
+   "start": 2758.03,
+   "end": 2762.73,
+   "speaker": null,
+   "text": "you spending time with us that's all for now we'll talk to you again next time"
+  }
+ ]
+}

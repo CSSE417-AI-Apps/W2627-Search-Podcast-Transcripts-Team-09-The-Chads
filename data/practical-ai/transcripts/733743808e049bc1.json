@@ -1,0 +1,2916 @@
+{
+ "filename": "733743808e049bc1",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Accidentally building SOTA AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Lately.AI has been working for years on content generation systems that capture your unique “voice” and are tailored to your unique audience. At first, they didn’t know that they were going to build an AI system, but now they have a state-of-the-art generative platform"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "that provides much more than “prompting” out of thin air. Lately.AI’s CEO Kate explain their journey, her perspective on generative AI in marketing, and much more in this episode! Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "required. Learn more at fly.io/changelog and check out the speedrun in their docs. Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today. Featuring: Kate Bradley Chernis – LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack –"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Website, GitHub, X Show Notes: Lately.AI Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.67,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.77,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.19,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 36.05,
+   "end": 49.04,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I'm a data scientist"
+  },
+  {
+   "start": 49.04,
+   "end": 55.1,
+   "speaker": null,
+   "text": "and founder at PredictionGuard, and I'm joined as always by my co-host, Chris Benson, who is a"
+  },
+  {
+   "start": 55.1,
+   "end": 61.16,
+   "speaker": null,
+   "text": "tech strategist at Lockheed Martin. How are you doing, Chris? I'm doing fine. It's another exciting"
+  },
+  {
+   "start": 61.16,
+   "end": 70.88,
+   "speaker": null,
+   "text": "day in the AI world in 2023, probably the most exciting year in AI ever. Yes, and our episode"
+  },
+  {
+   "start": 70.88,
+   "end": 76.36,
+   "speaker": null,
+   "text": "today is very timely. It's not Lately, although we are going to talk about Lately."
+  },
+  {
+   "start": 76.68,
+   "end": 79.46,
+   "speaker": null,
+   "text": "Oh, God. You actually said that."
+  },
+  {
+   "start": 81.08,
+   "end": 84.4,
+   "speaker": null,
+   "text": "That's the best one yet, honestly. I've heard a lot of them."
+  },
+  {
+   "start": 84.4,
+   "end": 91.6,
+   "speaker": null,
+   "text": "Okay, good. Well, we have with us Kate Bradley-Chernis, who's CEO at Lately.ai. How are you doing, Kate?"
+  },
+  {
+   "start": 92.14,
+   "end": 96.98,
+   "speaker": null,
+   "text": "I am now tickled, so well done. I'm impressed with you. We can be friends."
+  },
+  {
+   "start": 96.98,
+   "end": 106.5,
+   "speaker": null,
+   "text": "Okay, great. I'm very happy about that because, yeah, you've done some amazing things. You're doing some amazing things lately and can't wait to hear more about them."
+  },
+  {
+   "start": 106.5,
+   "end": 123.18,
+   "speaker": null,
+   "text": "Before we jump into more specifics about what you're working in specifically, I'm curious because you have had experience for a number of years working in this sort of generative AI space and especially on social media and content generation."
+  },
+  {
+   "start": 123.18,
+   "end": 129.62,
+   "speaker": null,
+   "text": "And I'm wondering what your feeling is about kind of this general moment that we're in with"
+  },
+  {
+   "start": 129.62,
+   "end": 134.76,
+   "speaker": null,
+   "text": "AI and like how it's shaping, has it reshaped some of your thinking around AI?"
+  },
+  {
+   "start": 134.76,
+   "end": 141.04,
+   "speaker": null,
+   "text": "Has it proven things true that you've always thought about AI or what's on your mind right"
+  },
+  {
+   "start": 141.04,
+   "end": 141.3,
+   "speaker": null,
+   "text": "now?"
+  },
+  {
+   "start": 141.92,
+   "end": 146.82,
+   "speaker": null,
+   "text": "Yeah, I mean, it's so funny because we actually didn't even know that we had built AI back"
+  },
+  {
+   "start": 146.82,
+   "end": 148.5,
+   "speaker": null,
+   "text": "when we had started building it."
+  },
+  {
+   "start": 148.5,
+   "end": 153.92,
+   "speaker": null,
+   "text": "a mentor had to kind of give us the clue. And then they got us a grant with IBM Watson. This"
+  },
+  {
+   "start": 153.92,
+   "end": 160.14,
+   "speaker": null,
+   "text": "is in 2018. So, you know, my perspective on it has certainly changed over the years in so many ways."
+  },
+  {
+   "start": 160.26,
+   "end": 166.1,
+   "speaker": null,
+   "text": "I mean, it was so hard for us to explain what we did for so long. And suddenly everybody thinks"
+  },
+  {
+   "start": 166.1,
+   "end": 170.64,
+   "speaker": null,
+   "text": "they know what we do now. So they're coming to us with this like whole different perspective that"
+  },
+  {
+   "start": 170.64,
+   "end": 175.8,
+   "speaker": null,
+   "text": "we still have to educate. But what's exciting to me is there's been, there's three waves we've"
+  },
+  {
+   "start": 175.8,
+   "end": 179.84,
+   "speaker": null,
+   "text": "seen already happen. And there's another one that I believe is about to happen. The first one is"
+  },
+  {
+   "start": 179.84,
+   "end": 184.3,
+   "speaker": null,
+   "text": "like, holy shit, AI, everybody, right? Wow. You know, this is amazing. Everyone just had a freak"
+  },
+  {
+   "start": 184.3,
+   "end": 190.4,
+   "speaker": null,
+   "text": "out. And then the second wave has been all around the legalities, a pullback, you know, copyright"
+  },
+  {
+   "start": 190.4,
+   "end": 195.26,
+   "speaker": null,
+   "text": "issues. You know, what are those kind of court liabilities that are going to be up and coming?"
+  },
+  {
+   "start": 195.8,
+   "end": 201.14,
+   "speaker": null,
+   "text": "And then the third wave is around the voicings, right? Like, OK, well, now that everybody has"
+  },
+  {
+   "start": 201.14,
+   "end": 207.88,
+   "speaker": null,
+   "text": "cliff notes, essentially, like how do you make it your own? And then the fourth wave is, and it's"
+  },
+  {
+   "start": 207.88,
+   "end": 213.18,
+   "speaker": null,
+   "text": "already here, really, we're seeing employees, again, employee job descriptions, the need for"
+  },
+  {
+   "start": 213.18,
+   "end": 220.6,
+   "speaker": null,
+   "text": "prompt experience and expertise. So, and lately, by the way, has been ahead of the curve on all of"
+  },
+  {
+   "start": 220.6,
+   "end": 225.58,
+   "speaker": null,
+   "text": "these, like since the beginning, we were nine years old at this point. So it's funny and weird to be"
+  },
+  {
+   "start": 225.58,
+   "end": 231.08,
+   "speaker": null,
+   "text": "in the position of spending years trying to communicate to people what we were doing,"
+  },
+  {
+   "start": 231.28,
+   "end": 236.2,
+   "speaker": null,
+   "text": "why it mattered, what the value was, and then suddenly be riding at the top of this wave where"
+  },
+  {
+   "start": 236.2,
+   "end": 240.06,
+   "speaker": null,
+   "text": "we've already built the future, right? And now everybody's just cottoning onto it."
+  },
+  {
+   "start": 241.66,
+   "end": 246.72,
+   "speaker": null,
+   "text": "And you mentioned like having, so I'm reminded of Primer. I don't know if you've ever seen"
+  },
+  {
+   "start": 246.72,
+   "end": 251.74,
+   "speaker": null,
+   "text": "that movie where they like build a time machine in their garage. I don't think they're like totally"
+  },
+  {
+   "start": 251.74,
+   "end": 256.98,
+   "speaker": null,
+   "text": "intending to do what they're intending to do so you build ai without realizing what you were doing"
+  },
+  {
+   "start": 256.98,
+   "end": 263.24,
+   "speaker": null,
+   "text": "so what was your original intention or like where was your motivations when you stepped into doing"
+  },
+  {
+   "start": 263.24,
+   "end": 269.86,
+   "speaker": null,
+   "text": "what eventually turned into what is lately.ai well some of it is very boring but i'll start"
+  },
+  {
+   "start": 269.86,
+   "end": 278.32,
+   "speaker": null,
+   "text": "with the exciting part which is that um so i used to be a rock and roll dj nice my last gig was"
+  },
+  {
+   "start": 278.32,
+   "end": 285.6,
+   "speaker": null,
+   "text": "broadcasting to 20 million listeners a day for XM Satellite Radio. And my uber power is turning"
+  },
+  {
+   "start": 285.6,
+   "end": 293.12,
+   "speaker": null,
+   "text": "listeners into fans or customers into evangelists, right? And I would leave stations and then I'll"
+  },
+  {
+   "start": 293.12,
+   "end": 297.4,
+   "speaker": null,
+   "text": "never forget my program director calling me six months later and saying, hey, the Arbitron book"
+  },
+  {
+   "start": 297.4,
+   "end": 302.92,
+   "speaker": null,
+   "text": "came out and you were number one. How did that happen? Because it was shocking. I was in a"
+  },
+  {
+   "start": 302.92,
+   "end": 308.96,
+   "speaker": null,
+   "text": "format called AAA. We're always like 20 or 21. Rock and pop are number one. And evenings, you know,"
+  },
+  {
+   "start": 308.98,
+   "end": 314.92,
+   "speaker": null,
+   "text": "it was like totally unheard of. And I said, I threw your playlist out the window, which was the"
+  },
+  {
+   "start": 314.92,
+   "end": 320.62,
+   "speaker": null,
+   "text": "truth. But I also was the production director. So I was in charge of all the sound in between the"
+  },
+  {
+   "start": 320.62,
+   "end": 326.22,
+   "speaker": null,
+   "text": "songs. And so it was like the me show for, you know, four hours a night. And I started thinking"
+  },
+  {
+   "start": 326.22,
+   "end": 331.48,
+   "speaker": null,
+   "text": "about I had written thousands of commercials. I was a fiction writing major. I really was excited"
+  },
+  {
+   "start": 331.48,
+   "end": 334.26,
+   "speaker": null,
+   "text": "about the theater of the mind. I'm going to vomit on you guys here a little bit."
+  },
+  {
+   "start": 334.36,
+   "end": 336.42,
+   "speaker": null,
+   "text": "This is the place to do it. Vomit away."
+  },
+  {
+   "start": 336.66,
+   "end": 342.5,
+   "speaker": null,
+   "text": "Okay. You're doing a great job going with me. So the theater of the mind is when your"
+  },
+  {
+   "start": 342.5,
+   "end": 348.4,
+   "speaker": null,
+   "text": "imagination has to play a role in the act of the storytelling, right? So when you are reading,"
+  },
+  {
+   "start": 348.4,
+   "end": 352.56,
+   "speaker": null,
+   "text": "it happens. When you are listening, it happens. When you're watching, it doesn't happen because"
+  },
+  {
+   "start": 352.56,
+   "end": 355.24,
+   "speaker": null,
+   "text": "all the pieces are there in front of you. So there's nothing for you to fill in the blanks,"
+  },
+  {
+   "start": 355.26,
+   "end": 360.94,
+   "speaker": null,
+   "text": "right? So that parallel was really interesting to me. And one of the things I read that book,"
+  },
+  {
+   "start": 360.94,
+   "end": 366.64,
+   "speaker": null,
+   "text": "this is your brain on music, where it dissects the neuroscience of music listening. So when your"
+  },
+  {
+   "start": 366.64,
+   "end": 371.58,
+   "speaker": null,
+   "text": "brain, Chris, listens to a new song, it must instantly access every other song you've ever"
+  },
+  {
+   "start": 371.58,
+   "end": 375.64,
+   "speaker": null,
+   "text": "heard before in that moment. All right. And so what it's trying to do is just to find familiar"
+  },
+  {
+   "start": 375.64,
+   "end": 379.94,
+   "speaker": null,
+   "text": "touch points. So it knows where to index that new song in the library of the memory of your brain."
+  },
+  {
+   "start": 380.2,
+   "end": 385.48,
+   "speaker": null,
+   "text": "And it's tugging on nostalgia and obviously memory and emotion, all the things that build trust."
+  },
+  {
+   "start": 385.48,
+   "end": 390.74,
+   "speaker": null,
+   "text": "Trust is why we buy. Now, similarly, Daniel, if you're writing me an email or a Slack message"
+  },
+  {
+   "start": 390.74,
+   "end": 396.32,
+   "speaker": null,
+   "text": "or a text message, I'm going to hear your voice in my head and your voice has that same idea,"
+  },
+  {
+   "start": 396.42,
+   "end": 401.32,
+   "speaker": null,
+   "text": "right? Like there's this sound component to it. So if you're doing a great job, you're going to"
+  },
+  {
+   "start": 401.32,
+   "end": 405.6,
+   "speaker": null,
+   "text": "try to figure out how to write in a way that's tugging on nostalgia and memory and emotion and"
+  },
+  {
+   "start": 405.6,
+   "end": 411.44,
+   "speaker": null,
+   "text": "trust. So I took these ideas out of radio and there's another story for when we're having a"
+  },
+  {
+   "start": 411.44,
+   "end": 417.42,
+   "speaker": null,
+   "text": "beer in the middle here, but suddenly I had a marketing agency and my first client was a little"
+  },
+  {
+   "start": 417.42,
+   "end": 422.46,
+   "speaker": null,
+   "text": "company, you know, called Walmart. This is the boring part. So I built Walmart one hell of a"
+  },
+  {
+   "start": 422.46,
+   "end": 427.7,
+   "speaker": null,
+   "text": "spreadsheet system that took these ideas and translated them into writing. And I got them"
+  },
+  {
+   "start": 427.7,
+   "end": 434.88,
+   "speaker": null,
+   "text": "130% ROI year over year for three years. When we built Lately, Lately was designed to replicate"
+  },
+  {
+   "start": 434.88,
+   "end": 440.18,
+   "speaker": null,
+   "text": "the spreadsheet system I had built for Walmart. And at that time, the industry where we're in was"
+  },
+  {
+   "start": 440.18,
+   "end": 445.7,
+   "speaker": null,
+   "text": "called marketing resource management. How exciting. Yeah. I mean, really like the name of our company"
+  },
+  {
+   "start": 445.7,
+   "end": 450.52,
+   "speaker": null,
+   "text": "was cloud MRM. And so we were building an organizational system for marketing is what it"
+  },
+  {
+   "start": 450.52,
+   "end": 456.36,
+   "speaker": null,
+   "text": "was, right? That's like about as boring as you can get. I love that. I spent a decade in the"
+  },
+  {
+   "start": 456.36,
+   "end": 460.8,
+   "speaker": null,
+   "text": "marketing industry. I'm so with you on this. I left it. Oh, really? So, you know, spreadsheet"
+  },
+  {
+   "start": 460.8,
+   "end": 468.2,
+   "speaker": null,
+   "text": "hell, you were there. A waving hi. So almost wrapping up this very long story. So we had"
+  },
+  {
+   "start": 468.2,
+   "end": 472.46,
+   "speaker": null,
+   "text": "built marketing resource management. We had built a feature for every spreadsheet that I had built"
+  },
+  {
+   "start": 472.46,
+   "end": 477.08,
+   "speaker": null,
+   "text": "Walmart. And there's this one feature that everybody was using more than the rest. And"
+  },
+  {
+   "start": 477.08,
+   "end": 482.78,
+   "speaker": null,
+   "text": "the idea was you pasted in a URL of a blog, you clicked a button, and we would instantly atomize"
+  },
+  {
+   "start": 482.78,
+   "end": 490.72,
+   "speaker": null,
+   "text": "it into dozens of social posts, right? That was the foray of the AI we had built. Now we do much"
+  },
+  {
+   "start": 490.72,
+   "end": 495.48,
+   "speaker": null,
+   "text": "more, which we can talk about later. But that's how we got at least to the beginning of the nine"
+  },
+  {
+   "start": 495.48,
+   "end": 502.36,
+   "speaker": null,
+   "text": "year trip. It's super interesting that you say that because I think maybe people kind of think"
+  },
+  {
+   "start": 502.36,
+   "end": 509.46,
+   "speaker": null,
+   "text": "that like they can easily reuse content on all of these different platforms and over time as I've"
+  },
+  {
+   "start": 509.46,
+   "end": 515.74,
+   "speaker": null,
+   "text": "found out mostly through failing if I'm if I'm honest like the same content that you produce"
+  },
+  {
+   "start": 515.74,
+   "end": 522.0,
+   "speaker": null,
+   "text": "like for your blog like it's not a trivial task to just take that and like create a really compelling"
+  },
+  {
+   "start": 522.0,
+   "end": 527.38,
+   "speaker": null,
+   "text": "LinkedIn post or a really compelling tweet or like what it just doesn't work the same way and"
+  },
+  {
+   "start": 527.38,
+   "end": 532.26,
+   "speaker": null,
+   "text": "also like of course the algorithms are all changing all the time and that sort of thing so"
+  },
+  {
+   "start": 532.26,
+   "end": 538.98,
+   "speaker": null,
+   "text": "is that part of part of the education that or do you feel that maybe marketers probably feel this"
+  },
+  {
+   "start": 538.98,
+   "end": 545.86,
+   "speaker": null,
+   "text": "pain most and that's who you're talking to so like your audience are they mostly wondering like"
+  },
+  {
+   "start": 545.86,
+   "end": 551.08,
+   "speaker": null,
+   "text": "how does a computer do this for us because they know the problem and they see it as a really tough"
+  },
+  {
+   "start": 551.08,
+   "end": 557.34,
+   "speaker": null,
+   "text": "problem or are they mostly like oh you know I I could do this if I really sat down and wanted to"
+  },
+  {
+   "start": 557.34,
+   "end": 562.08,
+   "speaker": null,
+   "text": "do it, but you know, why, so why do I need a computer? Which direction kind of do you find"
+  },
+  {
+   "start": 562.08,
+   "end": 566.76,
+   "speaker": null,
+   "text": "people in most of the time? Yeah, there's so many good thoughts in there. So the first one is like,"
+  },
+  {
+   "start": 567.18,
+   "end": 572.18,
+   "speaker": null,
+   "text": "it's like math, right? There's a reason you go to school and you learn algebra because when you're"
+  },
+  {
+   "start": 572.18,
+   "end": 577.18,
+   "speaker": null,
+   "text": "using a calculator, you need to be able to know if you've pressed the wrong button because sometimes"
+  },
+  {
+   "start": 577.18,
+   "end": 581.3,
+   "speaker": null,
+   "text": "you do and you get the wrong answers. You need to have the background in your mind so that you can"
+  },
+  {
+   "start": 581.3,
+   "end": 587.56,
+   "speaker": null,
+   "text": "use the technology to do the hard work for you. Right. Um, so, so similar with us, we found that,"
+  },
+  {
+   "start": 587.56,
+   "end": 592.86,
+   "speaker": null,
+   "text": "you know, if you're a complete idiot, I can't change that. Right. You have to have some."
+  },
+  {
+   "start": 593.62,
+   "end": 596.16,
+   "speaker": null,
+   "text": "Unfortunately, that AI does not exist yet."
+  },
+  {
+   "start": 598.12,
+   "end": 602.16,
+   "speaker": null,
+   "text": "Right. Right. True AI does not exist yet. Magic doesn't exist. I hate to burst a bubble there."
+  },
+  {
+   "start": 602.44,
+   "end": 607.74,
+   "speaker": null,
+   "text": "Um, cause you know, I'm a huge Harry Potter fan. In fact, I saw a car at the target the other day"
+  },
+  {
+   "start": 607.74,
+   "end": 611.76,
+   "speaker": null,
+   "text": "And his, I assume it was a man, but the license was Avada Kedavra."
+  },
+  {
+   "start": 612.86,
+   "end": 616.6,
+   "speaker": null,
+   "text": "It's like literally telling everybody to go F themselves like all day, all the time."
+  },
+  {
+   "start": 616.7,
+   "end": 617.94,
+   "speaker": null,
+   "text": "This guy, you know, wow."
+  },
+  {
+   "start": 619.18,
+   "end": 620.26,
+   "speaker": null,
+   "text": "I know it was pretty bold."
+  },
+  {
+   "start": 620.5,
+   "end": 624.0,
+   "speaker": null,
+   "text": "So with Lately, let me, let me explain what we do and then answer your question."
+  },
+  {
+   "start": 624.2,
+   "end": 631.36,
+   "speaker": null,
+   "text": "So Lately is able to learn your unique voice, Daniel or Chris, or the unique voice of your"
+  },
+  {
+   "start": 631.36,
+   "end": 631.8,
+   "speaker": null,
+   "text": "brand."
+  },
+  {
+   "start": 631.8,
+   "end": 638.02,
+   "speaker": null,
+   "text": "And you can customize that voice by region, say, for example, or any kind of subset."
+  },
+  {
+   "start": 638.36,
+   "end": 653.76,
+   "speaker": null,
+   "text": "It also is able to tell you exactly what words, ideas, phrases, even the sentence structures that make up the highest possible performing social media messages for you, specifically customized for your target audience on any specific channel."
+  },
+  {
+   "start": 654.14,
+   "end": 658.02,
+   "speaker": null,
+   "text": "Now, we're able to build that model in about a couple of seconds for you."
+  },
+  {
+   "start": 658.02,
+   "end": 662.08,
+   "speaker": null,
+   "text": "And then once you have the model, you have to train it and you train it with long form"
+  },
+  {
+   "start": 662.08,
+   "end": 662.5,
+   "speaker": null,
+   "text": "content."
+  },
+  {
+   "start": 663.06,
+   "end": 665.1,
+   "speaker": null,
+   "text": "So we just mentioned a URL of a blog."
+  },
+  {
+   "start": 665.42,
+   "end": 669.74,
+   "speaker": null,
+   "text": "So it could be any kind of text like a newsletter or anything from a Word document."
+  },
+  {
+   "start": 670.24,
+   "end": 672.6,
+   "speaker": null,
+   "text": "It could also be any kind of audio like a podcast."
+  },
+  {
+   "start": 673.46,
+   "end": 674.9,
+   "speaker": null,
+   "text": "It can also be any kind of video."
+  },
+  {
+   "start": 675.24,
+   "end": 680.42,
+   "speaker": null,
+   "text": "So an interview with a CEO, it could be a webinar, a Zoom call, whatever you want."
+  },
+  {
+   "start": 680.72,
+   "end": 687.46,
+   "speaker": null,
+   "text": "In the case of audio and video, we will also give you dozens of audio soundbites and miniature"
+  },
+  {
+   "start": 687.46,
+   "end": 694.18,
+   "speaker": null,
+   "text": "video clips that go with the text version of the social post. And then we teach you, and you can do"
+  },
+  {
+   "start": 694.18,
+   "end": 701.34,
+   "speaker": null,
+   "text": "this automatically, how to drip feed that content over time because the long tail has payoffs that"
+  },
+  {
+   "start": 701.34,
+   "end": 705.8,
+   "speaker": null,
+   "text": "are exponential as opposed to, you know, the one-off. So we're also working with marketers"
+  },
+  {
+   "start": 705.8,
+   "end": 712.42,
+   "speaker": null,
+   "text": "to educate them, as you were asking about, on post-mo versus promo, right? So promo is great,"
+  },
+  {
+   "start": 712.48,
+   "end": 717.44,
+   "speaker": null,
+   "text": "but it's really hard to get butts in seats live. But the after the fact is much easier and you"
+  },
+  {
+   "start": 717.44,
+   "end": 721.94,
+   "speaker": null,
+   "text": "You get exponential eyeballs, you know, and it becomes pretty much everything is evergreen"
+  },
+  {
+   "start": 721.94,
+   "end": 722.9,
+   "speaker": null,
+   "text": "content nowadays."
+  },
+  {
+   "start": 723.22,
+   "end": 726.24,
+   "speaker": null,
+   "text": "And if you think about that, which I'm sure you guys already have, like before you went"
+  },
+  {
+   "start": 726.24,
+   "end": 730.4,
+   "speaker": null,
+   "text": "into this interview, yes, it's timely, but generative AI is going to be around for a"
+  },
+  {
+   "start": 730.4,
+   "end": 731.7,
+   "speaker": null,
+   "text": "long time here, right?"
+  },
+  {
+   "start": 731.7,
+   "end": 737.8,
+   "speaker": null,
+   "text": "And these ideas, once they're living online, the SEO will be, you know, over the roof,"
+  },
+  {
+   "start": 737.9,
+   "end": 739.08,
+   "speaker": null,
+   "text": "over the moon, so to speak."
+  },
+  {
+   "start": 739.22,
+   "end": 741.2,
+   "speaker": null,
+   "text": "So the who was your question."
+  },
+  {
+   "start": 741.54,
+   "end": 744.98,
+   "speaker": null,
+   "text": "At first, we thought our target person was me, small agencies."
+  },
+  {
+   "start": 744.98,
+   "end": 749.34,
+   "speaker": null,
+   "text": "Like, you know, I was charging Walmart 140 grand to do four months of work."
+  },
+  {
+   "start": 749.52,
+   "end": 754.46,
+   "speaker": null,
+   "text": "And the idea was, let's give you 140 bucks and you're one person."
+  },
+  {
+   "start": 754.7,
+   "end": 756.9,
+   "speaker": null,
+   "text": "You know, so we were trying to service SMBs."
+  },
+  {
+   "start": 757.0,
+   "end": 761.04,
+   "speaker": null,
+   "text": "But the mistake we made was we had built this massive, robust platform that was very much"
+  },
+  {
+   "start": 761.04,
+   "end": 761.98,
+   "speaker": null,
+   "text": "an enterprise platform."
+  },
+  {
+   "start": 762.46,
+   "end": 763.62,
+   "speaker": null,
+   "text": "You know, we didn't know that yet."
+  },
+  {
+   "start": 764.1,
+   "end": 766.54,
+   "speaker": null,
+   "text": "And again, we met another kind of mentor."
+  },
+  {
+   "start": 767.06,
+   "end": 772.14,
+   "speaker": null,
+   "text": "We were working with SAP and they were like, hey, we think you don't understand the power"
+  },
+  {
+   "start": 772.14,
+   "end": 772.82,
+   "speaker": null,
+   "text": "of what you built here."
+  },
+  {
+   "start": 772.88,
+   "end": 773.98,
+   "speaker": null,
+   "text": "Let us help you out."
+  },
+  {
+   "start": 773.98,
+   "end": 776.06,
+   "speaker": null,
+   "text": "and I'll pause the story there."
+  },
+  {
+   "start": 776.16,
+   "end": 778.92,
+   "speaker": null,
+   "text": "There's more, but does that answer your question?"
+  },
+  {
+   "start": 779.06,
+   "end": 779.36,
+   "speaker": null,
+   "text": "Yes."
+  },
+  {
+   "start": 779.94,
+   "end": 780.84,
+   "speaker": null,
+   "text": "It was a good story."
+  },
+  {
+   "start": 781.0,
+   "end": 782.08,
+   "speaker": null,
+   "text": "I was all in it."
+  },
+  {
+   "start": 782.16,
+   "end": 783.78,
+   "speaker": null,
+   "text": "You like cut it off right there in the middle."
+  },
+  {
+   "start": 783.9,
+   "end": 785.02,
+   "speaker": null,
+   "text": "I was like, what's she doing?"
+  },
+  {
+   "start": 785.52,
+   "end": 787.26,
+   "speaker": null,
+   "text": "Well, we'll get the rest."
+  },
+  {
+   "start": 787.42,
+   "end": 789.88,
+   "speaker": null,
+   "text": "I mean, like the, you know, it's funny"
+  },
+  {
+   "start": 789.88,
+   "end": 792.52,
+   "speaker": null,
+   "text": "because trends change, markets change, obviously."
+  },
+  {
+   "start": 792.52,
+   "end": 795.16,
+   "speaker": null,
+   "text": "And you want to be, you don't want to be, you know,"
+  },
+  {
+   "start": 795.2,
+   "end": 797.04,
+   "speaker": null,
+   "text": "loosey-goosey, but you also want to be flexible"
+  },
+  {
+   "start": 797.04,
+   "end": 798.62,
+   "speaker": null,
+   "text": "and you want to be able to foresee those things"
+  },
+  {
+   "start": 798.62,
+   "end": 800.74,
+   "speaker": null,
+   "text": "and then turn on the dime when you need to."
+  },
+  {
+   "start": 801.34,
+   "end": 802.82,
+   "speaker": null,
+   "text": "And with us, because we had built"
+  },
+  {
+   "start": 802.82,
+   "end": 807.26,
+   "speaker": null,
+   "text": "marketing resource management, that window of sexiness was pretty small. Actually, there was a"
+  },
+  {
+   "start": 807.26,
+   "end": 811.58,
+   "speaker": null,
+   "text": "company called Percolate that was dominating the enterprise space. And here we are, this little"
+  },
+  {
+   "start": 811.58,
+   "end": 816.42,
+   "speaker": null,
+   "text": "company trying to be the SMB version of something that no SMB could really understand, honestly."
+  },
+  {
+   "start": 817.08,
+   "end": 823.2,
+   "speaker": null,
+   "text": "And we were trying to sell to marketers, specifically like CMOs. And we discovered after a lot of pain,"
+  },
+  {
+   "start": 823.2,
+   "end": 829.9,
+   "speaker": null,
+   "text": "actually, that they were very much threatened by being replaced, you know, which is kind of"
+  },
+  {
+   "start": 829.9,
+   "end": 836.26,
+   "speaker": null,
+   "text": "reasonable. And so we had to learn to reposition the product. We learned to automate it and create"
+  },
+  {
+   "start": 836.26,
+   "end": 842.02,
+   "speaker": null,
+   "text": "self-service. We learned to pitch to CROs. We built in a feature lately where you can actually"
+  },
+  {
+   "start": 842.02,
+   "end": 848.14,
+   "speaker": null,
+   "text": "syndicate the content. One button can push out months worth of social posts across every employee's"
+  },
+  {
+   "start": 848.14,
+   "end": 852.48,
+   "speaker": null,
+   "text": "channel that they have connected that you can imagine, right? So you can like literally do all"
+  },
+  {
+   "start": 852.48,
+   "end": 858.76,
+   "speaker": null,
+   "text": "the influencer marketing for your entire business in like an hour. So you mentioned voice quite a"
+  },
+  {
+   "start": 858.76,
+   "end": 866.26,
+   "speaker": null,
+   "text": "few times which is definitely a loaded term within like the ai space so right there's one"
+  },
+  {
+   "start": 866.26,
+   "end": 872.3,
+   "speaker": null,
+   "text": "part of voice which is like we've had josh meyer from koki on the show talking about like voice"
+  },
+  {
+   "start": 872.3,
+   "end": 878.22,
+   "speaker": null,
+   "text": "cloning and like you know style transfer of voices or using your voice and in another language that"
+  },
+  {
+   "start": 878.22,
+   "end": 884.74,
+   "speaker": null,
+   "text": "sort of thing so certainly there's that element of that is relevant to content right but i if i'm"
+  },
+  {
+   "start": 884.74,
+   "end": 889.5,
+   "speaker": null,
+   "text": "understanding right from a very non-marketing person's perspective what you're referring to"
+  },
+  {
+   "start": 889.5,
+   "end": 896.88,
+   "speaker": null,
+   "text": "as voice is somewhat inclusive of that but is much more could you kind of help those maybe without"
+  },
+  {
+   "start": 896.88,
+   "end": 901.98,
+   "speaker": null,
+   "text": "as much of a marketing background understand what what do you mean when you say voice and what do"
+  },
+  {
+   "start": 901.98,
+   "end": 908.56,
+   "speaker": null,
+   "text": "you mean when like an AI system learns your voice what is learnt I guess in in that process"
+  },
+  {
+   "start": 908.56,
+   "end": 930.24,
+   "speaker": null,
+   "text": "I like it. So because we're able to surface you literally a word cloud of the words that make up the messaging that gets you the highest engagement, the most clicks and likes and comments and shares, we can see how you write and we can see how when you're writing well, what's the DNA that makes up those messages."
+  },
+  {
+   "start": 930.24,
+   "end": 937.22,
+   "speaker": null,
+   "text": "and we can learn how you write for your brand or for yourself. Like even when I write social"
+  },
+  {
+   "start": 937.22,
+   "end": 942.44,
+   "speaker": null,
+   "text": "posts on LinkedIn, I get 86,000 views because I'm really good at writing and I use a very specific"
+  },
+  {
+   "start": 942.44,
+   "end": 949.54,
+   "speaker": null,
+   "text": "quote voice style of writing. For example, in real life, I swear like a sailor, I'm just"
+  },
+  {
+   "start": 949.54,
+   "end": 958.54,
+   "speaker": null,
+   "text": "so foul. And online, I try to do that less. So I'll make up hyperbole like holy hot pickled"
+  },
+  {
+   "start": 958.54,
+   "end": 965.8,
+   "speaker": null,
+   "text": "jalapeno peppers, for example. Now, when Lately is trying to write in my voice, it will insert"
+  },
+  {
+   "start": 965.8,
+   "end": 971.58,
+   "speaker": null,
+   "text": "things like that because it knows me well enough to do that. So part of me kind of coming into this"
+  },
+  {
+   "start": 971.58,
+   "end": 977.28,
+   "speaker": null,
+   "text": "conversation, like I see so many of these people that are making posts that are very formulaic,"
+  },
+  {
+   "start": 977.28,
+   "end": 982.56,
+   "speaker": null,
+   "text": "right? Like, I don't know how many times a day on Twitter, I see some tweet that says,"
+  },
+  {
+   "start": 982.56,
+   "end": 991.5,
+   "speaker": null,
+   "text": "what a week in AI here's seven things that you shouldn't miss tweet thread and like oh my gosh"
+  },
+  {
+   "start": 991.5,
+   "end": 996.88,
+   "speaker": null,
+   "text": "how do I like I should be able to get through these but they're not using lately.ai I can tell"
+  },
+  {
+   "start": 996.88,
+   "end": 1005.16,
+   "speaker": null,
+   "text": "you right they are not yeah could you speak a little bit towards like generative content and"
+  },
+  {
+   "start": 1005.16,
+   "end": 1014.24,
+   "speaker": null,
+   "text": "how that could be or maybe is in certain cases formulaic and how this sort of approach can go"
+  },
+  {
+   "start": 1014.24,
+   "end": 1020.9,
+   "speaker": null,
+   "text": "beyond that to maybe be more creative, certainly more personalized. I think you're talking kind of"
+  },
+  {
+   "start": 1020.9,
+   "end": 1027.2,
+   "speaker": null,
+   "text": "about this personalized voice. I assume we're not just talking about like generate the listicle"
+  },
+  {
+   "start": 1027.2,
+   "end": 1033.28,
+   "speaker": null,
+   "text": "for or the tweet thread for Twitter type of thing, right? Yeah. So what's interesting about"
+  },
+  {
+   "start": 1033.28,
+   "end": 1038.86,
+   "speaker": null,
+   "text": "your point is, I mean, this is why humans are always relevant because you quickly can see that"
+  },
+  {
+   "start": 1038.86,
+   "end": 1043.82,
+   "speaker": null,
+   "text": "there is a formula there and it begins to wash over you. It's not tantalizing anymore. And the"
+  },
+  {
+   "start": 1043.82,
+   "end": 1047.64,
+   "speaker": null,
+   "text": "instinct that you have is not the instinct of the people who are still publishing those. They're"
+  },
+  {
+   "start": 1047.64,
+   "end": 1052.54,
+   "speaker": null,
+   "text": "still sticking with the old thing because they haven't taken a moment to research really, but"
+  },
+  {
+   "start": 1052.54,
+   "end": 1057.18,
+   "speaker": null,
+   "text": "even just use their instincts of like, what's working, you know, you have to experiment. You"
+  },
+  {
+   "start": 1057.18,
+   "end": 1064.02,
+   "speaker": null,
+   "text": "have to. It's the same way in radio. Like, I mean, I spoke to a black room of no one for 12 years."
+  },
+  {
+   "start": 1064.9,
+   "end": 1065.6,
+   "speaker": null,
+   "text": "I know how you feel."
+  },
+  {
+   "start": 1065.8,
+   "end": 1071.06,
+   "speaker": null,
+   "text": "Yeah, you know how I feel, right? And what they advise you, what my mentors advised me"
+  },
+  {
+   "start": 1071.06,
+   "end": 1075.74,
+   "speaker": null,
+   "text": "back then was you imagine the listener in your mind, whoever it is, right? Imagine who the"
+  },
+  {
+   "start": 1075.74,
+   "end": 1083.58,
+   "speaker": null,
+   "text": "audience is. Now, online, I generally just try to entertain myself, you know? And so let me back"
+  },
+  {
+   "start": 1083.58,
+   "end": 1088.2,
+   "speaker": null,
+   "text": "up so that was sort of one thing is like humans are relevant and we'll we'll get into that a little"
+  },
+  {
+   "start": 1088.2,
+   "end": 1092.56,
+   "speaker": null,
+   "text": "more why and they will remain relevant always in sales and marketing that will never go away"
+  },
+  {
+   "start": 1092.56,
+   "end": 1097.08,
+   "speaker": null,
+   "text": "um here I'll tell you why real quick when we were talking about the theater of the mind"
+  },
+  {
+   "start": 1097.08,
+   "end": 1103.08,
+   "speaker": null,
+   "text": "what happens there if you are a good author or you're good on the microphone you're actually"
+  },
+  {
+   "start": 1103.08,
+   "end": 1108.8,
+   "speaker": null,
+   "text": "letting someone in so I'm going to make you Daniel feel as though you're part of this story"
+  },
+  {
+   "start": 1108.8,
+   "end": 1112.5,
+   "speaker": null,
+   "text": "now I've written it this way so that you have to fill in I know you have to fill in the blank I"
+  },
+  {
+   "start": 1112.5,
+   "end": 1117.92,
+   "speaker": null,
+   "text": "have to allow for a third character. That is you. That's your imagination, your brain. And that's"
+  },
+  {
+   "start": 1117.92,
+   "end": 1121.56,
+   "speaker": null,
+   "text": "why when you read a really great book, it's so powerful. And then you see the movie and you're"
+  },
+  {
+   "start": 1121.56,
+   "end": 1126.4,
+   "speaker": null,
+   "text": "so pissed off, right? They're taking that ownership away from you. So it's the difference between a"
+  },
+  {
+   "start": 1126.4,
+   "end": 1132.16,
+   "speaker": null,
+   "text": "one-way street and a two-way street. And this is how you build fans. That mysterious thing is the"
+  },
+  {
+   "start": 1132.16,
+   "end": 1137.32,
+   "speaker": null,
+   "text": "human element in marketing. Marketing is often unexplainable. It is. Like people are always"
+  },
+  {
+   "start": 1137.32,
+   "end": 1142.4,
+   "speaker": null,
+   "text": "trying to science it to death and you cannot. This is what makes it magical, you know, which is"
+  },
+  {
+   "start": 1142.4,
+   "end": 1146.76,
+   "speaker": null,
+   "text": "why human training is something we actually worked into our algorithm from the beginning."
+  },
+  {
+   "start": 1147.46,
+   "end": 1152.78,
+   "speaker": null,
+   "text": "That was a fascinating point there is that kind of that unknowable aspect a little bit of"
+  },
+  {
+   "start": 1152.78,
+   "end": 1158.32,
+   "speaker": null,
+   "text": "what tickles a psyche and that evolves and people get used to the thing that was the past thing a"
+  },
+  {
+   "start": 1158.32,
+   "end": 1163.42,
+   "speaker": null,
+   "text": "moment ago and whatever you're doing now will change in another moment, you know, as we accommodate"
+  },
+  {
+   "start": 1163.42,
+   "end": 1169.64,
+   "speaker": null,
+   "text": "that in our brains and start ignoring it. And so, you know, you've spent these years working on"
+  },
+  {
+   "start": 1169.64,
+   "end": 1175.44,
+   "speaker": null,
+   "text": "your algorithms to try to hone in on that and, you know, using your method and try to get to"
+  },
+  {
+   "start": 1175.44,
+   "end": 1182.24,
+   "speaker": null,
+   "text": "voice of what the messaging is in the different mediums. So now in the last year, all this"
+  },
+  {
+   "start": 1182.24,
+   "end": 1187.66,
+   "speaker": null,
+   "text": "technology change has been thrown at you and your company, generative AI and large language models"
+  },
+  {
+   "start": 1187.66,
+   "end": 1193.84,
+   "speaker": null,
+   "text": "and all this, all this stuff, all these cool tools. How has that changed how you're approaching the"
+  },
+  {
+   "start": 1193.84,
+   "end": 1201.12,
+   "speaker": null,
+   "text": "problem of kind of finding that magical nugget of voice in there because you have a whole new set of"
+  },
+  {
+   "start": 1201.12,
+   "end": 1207.58,
+   "speaker": null,
+   "text": "tools available to you now that you're presumably integrating in to all this stuff that has to"
+  },
+  {
+   "start": 1207.58,
+   "end": 1212.16,
+   "speaker": null,
+   "text": "like have turned your world upside down a little bit just because of the vast amount of capability"
+  },
+  {
+   "start": 1212.16,
+   "end": 1218.28,
+   "speaker": null,
+   "text": "you now have in addition to what you had before a couple of things number one there's more than"
+  },
+  {
+   "start": 1218.28,
+   "end": 1223.74,
+   "speaker": null,
+   "text": "one kind of generative ai now the world is really only familiar with one which is chat gpt we were"
+  },
+  {
+   "start": 1223.74,
+   "end": 1229.94,
+   "speaker": null,
+   "text": "in the closed beta four years ago of ChatGPT2. So we're OGs with them. But I built an engine"
+  },
+  {
+   "start": 1229.94,
+   "end": 1235.34,
+   "speaker": null,
+   "text": "that's mine. It's proprietarily mine. So we like to think of lately as a fully loaded ice cream"
+  },
+  {
+   "start": 1235.34,
+   "end": 1239.6,
+   "speaker": null,
+   "text": "sundae. There's a banana and hot fudge and a bunch of different flavors of ice cream and whipped"
+  },
+  {
+   "start": 1239.6,
+   "end": 1245.88,
+   "speaker": null,
+   "text": "cream. And I made this sundae all myself. On the top, there's a couple of tiny, tiny chocolate"
+  },
+  {
+   "start": 1245.88,
+   "end": 1251.1,
+   "speaker": null,
+   "text": "sprinkles. I like chocolate. They could be rainbow. And that's IBM Watson and Google Pegasus and"
+  },
+  {
+   "start": 1251.1,
+   "end": 1257.34,
+   "speaker": null,
+   "text": "MeaningCloud and ChatGPT. Now around the data sets, what's been exciting is, you know, there's"
+  },
+  {
+   "start": 1257.34,
+   "end": 1265.08,
+   "speaker": null,
+   "text": "this huge wave of, oh my God, public data, copyright infringement, you know, all that. And we only use"
+  },
+  {
+   "start": 1265.08,
+   "end": 1269.42,
+   "speaker": null,
+   "text": "a private data set at lately, your data, and we don't share it. And so we've been getting green"
+  },
+  {
+   "start": 1269.42,
+   "end": 1275.72,
+   "speaker": null,
+   "text": "lit by legal. And so that kind of explosion of information is obviously really helping us a lot"
+  },
+  {
+   "start": 1275.72,
+   "end": 1281.2,
+   "speaker": null,
+   "text": "because a lot of companies are now banning generative AI company-wide because people"
+  },
+  {
+   "start": 1281.2,
+   "end": 1286.04,
+   "speaker": null,
+   "text": "are cheating at work and they're worried about data being put out into the Google's public"
+  },
+  {
+   "start": 1286.04,
+   "end": 1291.5,
+   "speaker": null,
+   "text": "database, for example. But the other thing too is, so generative AI, as we all know it,"
+  },
+  {
+   "start": 1291.84,
+   "end": 1297.44,
+   "speaker": null,
+   "text": "not me, but the world, is type in a few things, get a big long thing out, right? That's the deal."
+  },
+  {
+   "start": 1297.96,
+   "end": 1303.96,
+   "speaker": null,
+   "text": "Lately works the opposite way. You have to give us a very long thing first, like a video or a blog"
+  },
+  {
+   "start": 1303.96,
+   "end": 1310.08,
+   "speaker": null,
+   "text": "or audio file. And then we're going to take that unique model we built from you and clip it up"
+  },
+  {
+   "start": 1310.08,
+   "end": 1316.2,
+   "speaker": null,
+   "text": "into dozens and dozens of very small social posts. And the way we're able to capture your"
+  },
+  {
+   "start": 1316.2,
+   "end": 1322.04,
+   "speaker": null,
+   "text": "voice, which ChatGPT can't do because they don't have, and we're not competitors with them in any"
+  },
+  {
+   "start": 1322.04,
+   "end": 1327.12,
+   "speaker": null,
+   "text": "way, but they don't have a data loop. But I do. You connect your social channels to lately. I can read"
+  },
+  {
+   "start": 1327.12,
+   "end": 1332.12,
+   "speaker": null,
+   "text": "your analytics. I can see what's performing best. And I'm learning all day long, every day long,"
+  },
+  {
+   "start": 1332.12,
+   "end": 1336.42,
+   "speaker": null,
+   "text": "whether you're publishing through lately or something else. And then every change you make"
+  },
+  {
+   "start": 1336.42,
+   "end": 1341.42,
+   "speaker": null,
+   "text": "to anything you publish, if you edit it, if you add a picture, if you delete it, if you don't"
+  },
+  {
+   "start": 1341.42,
+   "end": 1347.64,
+   "speaker": null,
+   "text": "publish it, I'm learning, right? So it's a tight loop. The other thing here is, you know,"
+  },
+  {
+   "start": 1347.64,
+   "end": 1353.42,
+   "speaker": null,
+   "text": "now that there's been this explosion of words, the problem still remains. How do you cut through the"
+  },
+  {
+   "start": 1353.42,
+   "end": 1358.76,
+   "speaker": null,
+   "text": "noise? This is the problem always of all social marketing and all sales enablement, you know,"
+  },
+  {
+   "start": 1358.76,
+   "end": 1365.16,
+   "speaker": null,
+   "text": "whatever. Guess what the answer is? It's the same answer. Be more human, right? Be more human. So"
+  },
+  {
+   "start": 1365.16,
+   "end": 1372.34,
+   "speaker": null,
+   "text": "when you build that into your algorithm, so I'll give you an example. We worked with Philips"
+  },
+  {
+   "start": 1372.34,
+   "end": 1379.14,
+   "speaker": null,
+   "text": "Electric, which is they've rebranded to Signify. And we got them on average, 124% more engagement"
+  },
+  {
+   "start": 1379.14,
+   "end": 1386.26,
+   "speaker": null,
+   "text": "on LinkedIn. We saved them 84% of their time. And I think it was 82% of their budget. And it's not"
+  },
+  {
+   "start": 1386.26,
+   "end": 1391.6,
+   "speaker": null,
+   "text": "just on creating content, but it's on creating content that works, right? This is the thing."
+  },
+  {
+   "start": 1392.28,
+   "end": 1396.68,
+   "speaker": null,
+   "text": "Now you can ask generative AI to create social media posts for you, but they'll have no way to"
+  },
+  {
+   "start": 1396.68,
+   "end": 1402.16,
+   "speaker": null,
+   "text": "know if it's the right ones to create because there's no information to check that data."
+  },
+  {
+   "start": 1402.46,
+   "end": 1406.34,
+   "speaker": null,
+   "text": "Let me follow up on something you said there. I'm going to ask the dumbest question you've ever"
+  },
+  {
+   "start": 1406.34,
+   "end": 1412.48,
+   "speaker": null,
+   "text": "heard. You just said, be more human. What does that mean when you say that? So when you're saying"
+  },
+  {
+   "start": 1412.48,
+   "end": 1419.16,
+   "speaker": null,
+   "text": "that's the thing to do. I hear you. And I think I know what that means, but I probably don't,"
+  },
+  {
+   "start": 1419.2,
+   "end": 1424.16,
+   "speaker": null,
+   "text": "because I think it means something very specific to you in the context. Can you share that a little"
+  },
+  {
+   "start": 1424.16,
+   "end": 1428.68,
+   "speaker": null,
+   "text": "bit, what that means to you? Yeah. Thanks for asking. No one has ever asked that. They really"
+  },
+  {
+   "start": 1428.68,
+   "end": 1435.8,
+   "speaker": null,
+   "text": "should, right? I'm very good at dumb questions. I excel at them. No, no, no, not dumb. Very smart"
+  },
+  {
+   "start": 1435.8,
+   "end": 1443.2,
+   "speaker": null,
+   "text": "question. So the, it's using that instinct, right? The, because you can't science everything to"
+  },
+  {
+   "start": 1443.2,
+   "end": 1449.02,
+   "speaker": null,
+   "text": "death, it's predictive and it's a little bit indescribable. So you have to know whether that"
+  },
+  {
+   "start": 1449.02,
+   "end": 1453.1,
+   "speaker": null,
+   "text": "joke is going to land, right? Like a comedian, that's the deal. Sometimes the atmosphere is"
+  },
+  {
+   "start": 1453.1,
+   "end": 1458.4,
+   "speaker": null,
+   "text": "ready and sometimes not yet ready. You can make a joke about that just yet, right? That ability to"
+  },
+  {
+   "start": 1458.4,
+   "end": 1464.04,
+   "speaker": null,
+   "text": "read the room, which is again, something I did in the dark for years is a, I don't think that can"
+  },
+  {
+   "start": 1464.04,
+   "end": 1470.96,
+   "speaker": null,
+   "text": "be taught, to be honest to you. However, it does come from making mistakes, right? So the more"
+  },
+  {
+   "start": 1470.96,
+   "end": 1478.98,
+   "speaker": null,
+   "text": "mistakes you make, the more you learn from them. Being human on social can be, it's funny, you see"
+  },
+  {
+   "start": 1478.98,
+   "end": 1484.16,
+   "speaker": null,
+   "text": "people experimenting on LinkedIn a lot right now doing like more personal things. I do incredibly"
+  },
+  {
+   "start": 1484.16,
+   "end": 1488.88,
+   "speaker": null,
+   "text": "personal things on LinkedIn and people are like, what? You do. Yes. They're usually having to do"
+  },
+  {
+   "start": 1488.88,
+   "end": 1495.76,
+   "speaker": null,
+   "text": "with animals. So yes. Great. Is it working? You're getting engagement from it? You know,"
+  },
+  {
+   "start": 1495.84,
+   "end": 1501.66,
+   "speaker": null,
+   "text": "the truth is I'm not measuring it. But it definitely is different from what everyone"
+  },
+  {
+   "start": 1501.66,
+   "end": 1506.04,
+   "speaker": null,
+   "text": "else is doing because I'm just for anyone out there because people hit me. I'm really bored"
+  },
+  {
+   "start": 1506.04,
+   "end": 1510.86,
+   "speaker": null,
+   "text": "with everyone self-promoting on LinkedIn all the time. And so like when people hit me up with those"
+  },
+  {
+   "start": 1510.86,
+   "end": 1516.46,
+   "speaker": null,
+   "text": "messages or they're in my feed, I just turn off everything. So yes. There you go. Yeah. So you're"
+  },
+  {
+   "start": 1516.46,
+   "end": 1521.52,
+   "speaker": null,
+   "text": "experimenting anything that's not the usual may capture my interest if it's the same old stuff"
+  },
+  {
+   "start": 1521.52,
+   "end": 1528.04,
+   "speaker": null,
+   "text": "i'm asleep as my eyes glaze over your your post so i love that and that's a key thing to think"
+  },
+  {
+   "start": 1528.04,
+   "end": 1533.7,
+   "speaker": null,
+   "text": "about so say if i want to promote something that i'm doing sometimes i'm lazy of course but there's"
+  },
+  {
+   "start": 1533.7,
+   "end": 1538.48,
+   "speaker": null,
+   "text": "only two objectives on social media click and share that's it right so if you back into it"
+  },
+  {
+   "start": 1538.48,
+   "end": 1542.58,
+   "speaker": null,
+   "text": "knowing that that's the deal i need to write copy that's either shareable or clickable it's very"
+  },
+  {
+   "start": 1542.58,
+   "end": 1546.22,
+   "speaker": null,
+   "text": "hard to get to the clickable point because that's a lot of trust you're asking from people"
+  },
+  {
+   "start": 1546.22,
+   "end": 1551.7,
+   "speaker": null,
+   "text": "on time and all that. But sharing is easy because sharing is all about the ego. And if I give you"
+  },
+  {
+   "start": 1551.7,
+   "end": 1556.48,
+   "speaker": null,
+   "text": "content that's worth sharing, you look good, right? Kind of like if someone in college brings"
+  },
+  {
+   "start": 1556.48,
+   "end": 1561.12,
+   "speaker": null,
+   "text": "you the latest record from whoever, and then you play it for a friend, now you're the tastemaker."
+  },
+  {
+   "start": 1561.52,
+   "end": 1566.7,
+   "speaker": null,
+   "text": "Same idea. So shareable content, like Gary V has created it. You can just spread joy"
+  },
+  {
+   "start": 1566.7,
+   "end": 1573.88,
+   "speaker": null,
+   "text": "with positive messaging. I find that any content that includes God does really well. Certainly"
+  },
+  {
+   "start": 1573.88,
+   "end": 1579.68,
+   "speaker": null,
+   "text": "negative stuff. Like I've posted, you know, in tears getting a no from an investor. I mean,"
+  },
+  {
+   "start": 1579.7,
+   "end": 1583.2,
+   "speaker": null,
+   "text": "I was experimenting with all these things. I'm doing it on purpose. You know, I'm trying these"
+  },
+  {
+   "start": 1583.2,
+   "end": 1589.04,
+   "speaker": null,
+   "text": "things out. I often will do things like I'll say if there's an interview coming up with Chris"
+  },
+  {
+   "start": 1589.04,
+   "end": 1596.38,
+   "speaker": null,
+   "text": "Daniel and moi, like I'll refer to myself as moi because I like Miss Piggy and like you might not"
+  },
+  {
+   "start": 1596.38,
+   "end": 1601.02,
+   "speaker": null,
+   "text": "know that about me, but I didn't, but I have a raccoon named Miss Piggy for real. So there you"
+  },
+  {
+   "start": 1601.02,
+   "end": 1605.16,
+   "speaker": null,
+   "text": "go, right? And it's not an obvious reference, but I'm looking for those nostalgic touch points"
+  },
+  {
+   "start": 1605.16,
+   "end": 1609.72,
+   "speaker": null,
+   "text": "we thought about before, right? This is the, and this backs up a little more to one of the questions"
+  },
+  {
+   "start": 1609.72,
+   "end": 1614.7,
+   "speaker": null,
+   "text": "that I didn't answer Daniel earlier, is that lately when it's lifting out, it's trying to"
+  },
+  {
+   "start": 1614.7,
+   "end": 1620.46,
+   "speaker": null,
+   "text": "lift out teasers that will get you just enough interested to click without giving you the full"
+  },
+  {
+   "start": 1620.46,
+   "end": 1625.14,
+   "speaker": null,
+   "text": "kitchen sink, right? Or it's trying to give you a shareable, like those same things. That's what's"
+  },
+  {
+   "start": 1625.14,
+   "end": 1629.22,
+   "speaker": null,
+   "text": "behind the AI's brain, what it's thinking of. So it's the same idea. And let me give you some"
+  },
+  {
+   "start": 1629.22,
+   "end": 1633.8,
+   "speaker": null,
+   "text": "proof in the pudding just around this idea, whether you're using it lately or not to do it."
+  },
+  {
+   "start": 1634.16,
+   "end": 1640.1,
+   "speaker": null,
+   "text": "So at Lately, as you guys know, we dog food our own product. So I'm going to ask you for the file"
+  },
+  {
+   "start": 1640.1,
+   "end": 1644.3,
+   "speaker": null,
+   "text": "of the show. We're going to run it through our own AI. Our AI model is going to run through,"
+  },
+  {
+   "start": 1644.76,
+   "end": 1650.38,
+   "speaker": null,
+   "text": "lift out all the quotes that you, Daniel, or Chris, or me say that match up with my model"
+  },
+  {
+   "start": 1650.38,
+   "end": 1654.26,
+   "speaker": null,
+   "text": "and my target audience. It's going to attach the video clips. It's probably going to give me"
+  },
+  {
+   "start": 1654.26,
+   "end": 1661.02,
+   "speaker": null,
+   "text": "40 or so. My social media manager will run through them and make sure that Lately isn't off the rails"
+  },
+  {
+   "start": 1661.02,
+   "end": 1665.94,
+   "speaker": null,
+   "text": "and kind of help it out if it needs to be helped out by making the edits, you know. And then we"
+  },
+  {
+   "start": 1665.94,
+   "end": 1670.9,
+   "speaker": null,
+   "text": "will publish those posts not only on our brand channels, but all of our employee channels as"
+  },
+  {
+   "start": 1670.9,
+   "end": 1676.66,
+   "speaker": null,
+   "text": "well, because the more the merrier, right? We're all in this together. Now, we do this and nothing"
+  },
+  {
+   "start": 1676.66,
+   "end": 1681.76,
+   "speaker": null,
+   "text": "else for marketing. This is all we do. I'm on a podcast once a week. Sometimes I write a guest"
+  },
+  {
+   "start": 1681.76,
+   "end": 1689.4,
+   "speaker": null,
+   "text": "blog or host a webinar or something and we have a 98 sales conversion wow that's crazy because"
+  },
+  {
+   "start": 1689.4,
+   "end": 1695.72,
+   "speaker": null,
+   "text": "that's how good the ai is learn it knows what you guys will share or click right my audience"
+  },
+  {
+   "start": 1695.72,
+   "end": 1708.38,
+   "speaker": null,
+   "text": "i'm jared and this is a changelog news break device script is microsoft's new typescript"
+  },
+  {
+   "start": 1708.38,
+   "end": 1714.18,
+   "speaker": null,
+   "text": "programming environment for microcontrollers it's designed for low power low flash low memory"
+  },
+  {
+   "start": 1714.18,
+   "end": 1719.8,
+   "speaker": null,
+   "text": "embedded projects, and has all of the familiar syntax and tooling of TypeScript, including the"
+  },
+  {
+   "start": 1719.8,
+   "end": 1724.84,
+   "speaker": null,
+   "text": "NPM ecosystem for distributing packages. This project has a lot of devs excited."
+  },
+  {
+   "start": 1726.04,
+   "end": 1732.38,
+   "speaker": null,
+   "text": "Jonathan Barry says, quote, dope. TypeScript for hardware. Always glad to see these attempts at"
+  },
+  {
+   "start": 1732.38,
+   "end": 1736.6,
+   "speaker": null,
+   "text": "bringing web technologies to embedded systems and see what sticks. Even when they don't,"
+  },
+  {
+   "start": 1736.6,
+   "end": 1743.52,
+   "speaker": null,
+   "text": "they inspire innovation. Zach Silviera says, quote, this is so much better than"
+  },
+  {
+   "start": 1743.52,
+   "end": 1751.72,
+   "speaker": null,
+   "text": "micro python and andrea guiamarchi says quote this is the first esperino competitor and i think"
+  },
+  {
+   "start": 1751.72,
+   "end": 1758.38,
+   "speaker": null,
+   "text": "it's gonna be huge you just heard one of our five top stories from monday's changelog news"
+  },
+  {
+   "start": 1758.38,
+   "end": 1763.52,
+   "speaker": null,
+   "text": "subscribe to the podcast to get all of the week's top stories and pop your email address in"
+  },
+  {
+   "start": 1763.52,
+   "end": 1769.56,
+   "speaker": null,
+   "text": "at changelog.com slash news to also receive our free companion email with even more developer"
+  },
+  {
+   "start": 1769.56,
+   "end": 1771.08,
+   "speaker": null,
+   "text": "For news, worth your attention."
+  },
+  {
+   "start": 1771.6,
+   "end": 1774.96,
+   "speaker": null,
+   "text": "Once again, that's changelog.com slash news."
+  },
+  {
+   "start": 1775.5,
+   "end": 1784.37,
+   "speaker": null,
+   "text": "You had said before we recorded, silence is sometimes the best practice."
+  },
+  {
+   "start": 1785.03,
+   "end": 1791.45,
+   "speaker": null,
+   "text": "And one of the things that my radio mentor, Steve Zinn, taught me was to leave silence on the air as a tactic."
+  },
+  {
+   "start": 1792.43,
+   "end": 1793.61,
+   "speaker": null,
+   "text": "This is that mistake."
+  },
+  {
+   "start": 1793.75,
+   "end": 1794.91,
+   "speaker": null,
+   "text": "This is that humanness."
+  },
+  {
+   "start": 1795.51,
+   "end": 1797.17,
+   "speaker": null,
+   "text": "And so what happens when there's silence?"
+  },
+  {
+   "start": 1798.19,
+   "end": 1799.87,
+   "speaker": null,
+   "text": "Thinking, anticipation."
+  },
+  {
+   "start": 1800.43,
+   "end": 1801.99,
+   "speaker": null,
+   "text": "Thinking, anticipation."
+  },
+  {
+   "start": 1802.43,
+   "end": 1802.83,
+   "speaker": null,
+   "text": "That's right."
+  },
+  {
+   "start": 1802.83,
+   "end": 1808.87,
+   "speaker": null,
+   "text": "People turn up the radio is what they do also, you know, and thinking about how we're"
+  },
+  {
+   "start": 1808.87,
+   "end": 1812.73,
+   "speaker": null,
+   "text": "writing and you've seen this tactic on LinkedIn as well as like people like leaving different"
+  },
+  {
+   "start": 1812.73,
+   "end": 1815.83,
+   "speaker": null,
+   "text": "space, you know, putting in enter, enter, enter, whatever."
+  },
+  {
+   "start": 1816.43,
+   "end": 1820.67,
+   "speaker": null,
+   "text": "There's something about then it goes to your point, Chris, of doing the unexpected, you"
+  },
+  {
+   "start": 1820.67,
+   "end": 1827.07,
+   "speaker": null,
+   "text": "know, what I learned about making fans, which are more valuable than just listeners or"
+  },
+  {
+   "start": 1827.07,
+   "end": 1828.73,
+   "speaker": null,
+   "text": "customers versus evangelists."
+  },
+  {
+   "start": 1828.93,
+   "end": 1831.25,
+   "speaker": null,
+   "text": "And by the way, let me put the proof in the pudding there."
+  },
+  {
+   "start": 1831.25,
+   "end": 1836.43,
+   "speaker": null,
+   "text": "not a day has passed in four years where someone hasn't spontaneously written on social media about"
+  },
+  {
+   "start": 1836.43,
+   "end": 1842.91,
+   "speaker": null,
+   "text": "lately. Not one day. You don't want to be the megaphone. You want to be the magnet. And when"
+  },
+  {
+   "start": 1842.91,
+   "end": 1849.17,
+   "speaker": null,
+   "text": "you are the magnet, in order to truly be that kind of magnet, you let other people be the light. You"
+  },
+  {
+   "start": 1849.17,
+   "end": 1852.45,
+   "speaker": null,
+   "text": "show them how to be the megaphone. You show them how you put them on the pedestal. Can you define"
+  },
+  {
+   "start": 1852.45,
+   "end": 1856.35,
+   "speaker": null,
+   "text": "a little bit about what those are? When you talk about the megaphone versus the magnet and the"
+  },
+  {
+   "start": 1856.35,
+   "end": 1861.55,
+   "speaker": null,
+   "text": "light in there. Can you kind of clarify what that means? Yeah. Like I'm obviously an A personality,"
+  },
+  {
+   "start": 1861.55,
+   "end": 1865.63,
+   "speaker": null,
+   "text": "so I could walk into a room and dominate that room in a second. I can get on the stage and like"
+  },
+  {
+   "start": 1865.63,
+   "end": 1870.97,
+   "speaker": null,
+   "text": "be, Hey, look at me. Hey, look at me. I could do that. Or I can lift you up and make you feel like"
+  },
+  {
+   "start": 1870.97,
+   "end": 1876.01,
+   "speaker": null,
+   "text": "everybody wants to listen to you. Everybody wants to talk to you, right? When you are able to do"
+  },
+  {
+   "start": 1876.01,
+   "end": 1880.93,
+   "speaker": null,
+   "text": "that, people walk away and they remember that you made them feel this way. It's like, I was listening"
+  },
+  {
+   "start": 1880.93,
+   "end": 1886.85,
+   "speaker": null,
+   "text": "the smart list the other day and Will was saying how a few years ago they were at an SNL like"
+  },
+  {
+   "start": 1886.85,
+   "end": 1893.57,
+   "speaker": null,
+   "text": "after party and Steven Spielberg who we did not know just walked over to him and said hey Will"
+  },
+  {
+   "start": 1893.57,
+   "end": 1898.61,
+   "speaker": null,
+   "text": "I'm Steven Spielberg I just saw your director's cut of XYZ and I wanted to tell you it was really"
+  },
+  {
+   "start": 1898.61,
+   "end": 1903.53,
+   "speaker": null,
+   "text": "impressive and then he walked away now holy right like that's how you do it this is the god"
+  },
+  {
+   "start": 1903.53,
+   "end": 1909.21,
+   "speaker": null,
+   "text": "first of all the best thing he did was he introduced himself right he didn't assume that everybody knew"
+  },
+  {
+   "start": 1909.21,
+   "end": 1914.67,
+   "speaker": null,
+   "text": "he was Steven Spielberg. I mean, that's pretty mega for a mega star like that. Also, he left"
+  },
+  {
+   "start": 1914.67,
+   "end": 1918.17,
+   "speaker": null,
+   "text": "before the guys had a moment to be like, oh my God, we love you, blah, blah, blah. Like he was"
+  },
+  {
+   "start": 1918.17,
+   "end": 1923.27,
+   "speaker": null,
+   "text": "just in and out. It was just that drop of, you know, pixie dust kind of thing. So the way you"
+  },
+  {
+   "start": 1923.27,
+   "end": 1928.09,
+   "speaker": null,
+   "text": "can do that on social is really easy. Here, I'll give you a tip. Thank you is the best. We call it"
+  },
+  {
+   "start": 1928.09,
+   "end": 1934.89,
+   "speaker": null,
+   "text": "thank you marketing. The more you thank somebody, the more they it's like husbands, you know, like"
+  },
+  {
+   "start": 1934.89,
+   "end": 1941.83,
+   "speaker": null,
+   "text": "the more work in the yard David does, the better I tell him how great it looks, right? Because I"
+  },
+  {
+   "start": 1941.83,
+   "end": 1949.01,
+   "speaker": null,
+   "text": "want him to do it more, you know? And thank you can come in the form of thank you. That's one of"
+  },
+  {
+   "start": 1949.01,
+   "end": 1954.21,
+   "speaker": null,
+   "text": "our biggest hashtags that lately is hashtag all caps thank you, because it's people reshare"
+  },
+  {
+   "start": 1954.21,
+   "end": 1958.21,
+   "speaker": null,
+   "text": "that content. Like, so with you guys, when I'm going to get your content, I'm going to drive"
+  },
+  {
+   "start": 1958.21,
+   "end": 1963.07,
+   "speaker": null,
+   "text": "all the traffic back to you, where this full version, this is the ultimate in thank you, right?"
+  },
+  {
+   "start": 1963.07,
+   "end": 1971.59,
+   "speaker": null,
+   "text": "And I'm going to tag you and I'm going to drip feed it out probably slowly over the time so that like every time you see it, you're inspired to reshare it."
+  },
+  {
+   "start": 1971.65,
+   "end": 1974.19,
+   "speaker": null,
+   "text": "You're not like overwhelmed by my overtagging you, for example."
+  },
+  {
+   "start": 1974.51,
+   "end": 1979.29,
+   "speaker": null,
+   "text": "But also I don't need to drive the traffic back to me because I'm not looking for that."
+  },
+  {
+   "start": 1979.51,
+   "end": 1981.13,
+   "speaker": null,
+   "text": "I'm looking for the reach."
+  },
+  {
+   "start": 1981.29,
+   "end": 1982.19,
+   "speaker": null,
+   "text": "I'm looking for the shares."
+  },
+  {
+   "start": 1982.65,
+   "end": 1984.39,
+   "speaker": null,
+   "text": "We ride on word of mouth at Lately."
+  },
+  {
+   "start": 1984.75,
+   "end": 1986.31,
+   "speaker": null,
+   "text": "Like that's what we ride on."
+  },
+  {
+   "start": 1986.61,
+   "end": 1988.99,
+   "speaker": null,
+   "text": "I have a left field question for you."
+  },
+  {
+   "start": 1989.13,
+   "end": 1990.95,
+   "speaker": null,
+   "text": "And it's a selfish question."
+  },
+  {
+   "start": 1991.45,
+   "end": 1991.79,
+   "speaker": null,
+   "text": "Great."
+  },
+  {
+   "start": 1991.79,
+   "end": 1996.03,
+   "speaker": null,
+   "text": "and it may be a very simple answer of no there's no difference but just in case there is"
+  },
+  {
+   "start": 1996.03,
+   "end": 2002.11,
+   "speaker": null,
+   "text": "is there any difference in how you would approach from like a non-profit standpoint versus a for"
+  },
+  {
+   "start": 2002.11,
+   "end": 2007.45,
+   "speaker": null,
+   "text": "profit commercial standpoint because you're you're trying to get to a different type of outcome you"
+  },
+  {
+   "start": 2007.45,
+   "end": 2013.07,
+   "speaker": null,
+   "text": "know versus selling a product or service versus that and as uh in my i have a day job but i also"
+  },
+  {
+   "start": 2013.07,
+   "end": 2020.59,
+   "speaker": null,
+   "text": "have an unpaid uh job in a non-profit and so i'm i'm very curious if there's any difference in that"
+  },
+  {
+   "start": 2020.59,
+   "end": 2021.91,
+   "speaker": null,
+   "text": "or if it's all the same thing?"
+  },
+  {
+   "start": 2022.27,
+   "end": 2023.07,
+   "speaker": null,
+   "text": "It depends."
+  },
+  {
+   "start": 2023.27,
+   "end": 2025.45,
+   "speaker": null,
+   "text": "I mean, because I've worked for a lot of nonprofits as well,"
+  },
+  {
+   "start": 2025.51,
+   "end": 2027.43,
+   "speaker": null,
+   "text": "including United Way Worldwide"
+  },
+  {
+   "start": 2027.43,
+   "end": 2028.49,
+   "speaker": null,
+   "text": "and National Disability Institute"
+  },
+  {
+   "start": 2028.49,
+   "end": 2029.43,
+   "speaker": null,
+   "text": "and the Walmart Foundation."
+  },
+  {
+   "start": 2030.05,
+   "end": 2032.35,
+   "speaker": null,
+   "text": "So like I said, there's only two objectives on social"
+  },
+  {
+   "start": 2032.35,
+   "end": 2033.83,
+   "speaker": null,
+   "text": "and this doesn't matter if you're a nonprofit"
+  },
+  {
+   "start": 2033.83,
+   "end": 2034.87,
+   "speaker": null,
+   "text": "or for-profit or government,"
+  },
+  {
+   "start": 2034.99,
+   "end": 2036.55,
+   "speaker": null,
+   "text": "it's click or share, like that's it."
+  },
+  {
+   "start": 2036.93,
+   "end": 2039.03,
+   "speaker": null,
+   "text": "Where you click to or what you're sharing,"
+  },
+  {
+   "start": 2039.25,
+   "end": 2040.07,
+   "speaker": null,
+   "text": "you know, that depends."
+  },
+  {
+   "start": 2040.49,
+   "end": 2042.07,
+   "speaker": null,
+   "text": "Ice Bucket Challenge, hello, right?"
+  },
+  {
+   "start": 2042.11,
+   "end": 2044.19,
+   "speaker": null,
+   "text": "Everybody, there's like, how human was that?"
+  },
+  {
+   "start": 2045.19,
+   "end": 2046.39,
+   "speaker": null,
+   "text": "You know, they did a great job,"
+  },
+  {
+   "start": 2046.45,
+   "end": 2048.07,
+   "speaker": null,
+   "text": "but they raised money at the same time."
+  },
+  {
+   "start": 2048.47,
+   "end": 2049.73,
+   "speaker": null,
+   "text": "Now, you and I both know"
+  },
+  {
+   "start": 2049.73,
+   "end": 2055.01,
+   "speaker": null,
+   "text": "that they have a grant to spend this money. And oftentimes for a nonprofit, while sale isn't the"
+  },
+  {
+   "start": 2055.01,
+   "end": 2060.65,
+   "speaker": null,
+   "text": "objective, a lot of times it's just make some noise, to be honest with you, because the people"
+  },
+  {
+   "start": 2060.65,
+   "end": 2066.91,
+   "speaker": null,
+   "text": "giving them the grant want to see that visibility online, you know, a little more. But everyone has"
+  },
+  {
+   "start": 2066.91,
+   "end": 2069.95,
+   "speaker": null,
+   "text": "an objective. It's just a matter of breaking it down. Like when I was working with the Walmart"
+  },
+  {
+   "start": 2069.95,
+   "end": 2076.97,
+   "speaker": null,
+   "text": "project, it was fueled by the nonprofit foundation. And this was so boring. I mean, I had a great time,"
+  },
+  {
+   "start": 2076.97,
+   "end": 2085.83,
+   "speaker": null,
+   "text": "But it was there was the IRS, Walmart, National Disability Institute, Bank of America and AT&T and United Way Worldwide."
+  },
+  {
+   "start": 2086.27,
+   "end": 2088.23,
+   "speaker": null,
+   "text": "And they were working together."
+  },
+  {
+   "start": 2088.77,
+   "end": 2093.15,
+   "speaker": null,
+   "text": "There was a free tax prep website that United Way Worldwide had built in tandem with Walmart."
+  },
+  {
+   "start": 2093.33,
+   "end": 2095.83,
+   "speaker": null,
+   "text": "It was the first free tax prep online available."
+  },
+  {
+   "start": 2096.33,
+   "end": 2102.37,
+   "speaker": null,
+   "text": "And we were trying to help lift the poor out of poverty through income tax credits and financial education."
+  },
+  {
+   "start": 2102.37,
+   "end": 2123.63,
+   "speaker": null,
+   "text": "These people maybe make $20,000 a year. So a $2,000 EITC credit is actually life changing, right? Now, that's the boring part here. And there's acronyms galore. But we got the project with my method, 130% ROI year over year for three years. And their ROI was taxes filed, right? That was their objective."
+  },
+  {
+   "start": 2123.63,
+   "end": 2147.13,
+   "speaker": null,
+   "text": "So we still want people to click and share. But once they click, you know, start to file the taxes. So that was the whole. And by the way, one of the things we learned was how to take a national message. And this is what I was working on them with. One of the many things and to localize it. And the localization came through local hashtags. Right. The cities, the college campuses, wherever we were, you know."
+  },
+  {
+   "start": 2147.13,
+   "end": 2174.05,
+   "speaker": null,
+   "text": "I get this feeling inside sometimes that we're starting to generate so much content using automated methods, using AI. And despite all of that, having a voice or personalization, I'm wondering a lot of the creative things that I see online, I don't think they're generated by AI yet."
+  },
+  {
+   "start": 2174.05,
+   "end": 2181.59,
+   "speaker": null,
+   "text": "So how do you see like going into the future as we see more generative AI content driving"
+  },
+  {
+   "start": 2181.59,
+   "end": 2188.79,
+   "speaker": null,
+   "text": "social posts, how do you see things shifting in terms of like the creative trends that"
+  },
+  {
+   "start": 2188.79,
+   "end": 2194.01,
+   "speaker": null,
+   "text": "that we'll see online and maybe the opportunities within marketing?"
+  },
+  {
+   "start": 2194.19,
+   "end": 2198.93,
+   "speaker": null,
+   "text": "Like how do those opportunities change and how would someone balance like, oh, I could"
+  },
+  {
+   "start": 2198.93,
+   "end": 2205.15,
+   "speaker": null,
+   "text": "do this at scale with AI versus, hey, I want to do something completely new that no one's done yet"
+  },
+  {
+   "start": 2205.15,
+   "end": 2210.31,
+   "speaker": null,
+   "text": "that might, you know, break some trends or something like that. How do you see that balance"
+  },
+  {
+   "start": 2210.31,
+   "end": 2215.87,
+   "speaker": null,
+   "text": "going forward? And do you have any recommendations for people out there that are maybe in the midst"
+  },
+  {
+   "start": 2215.87,
+   "end": 2223.53,
+   "speaker": null,
+   "text": "of trying to generate content with AI, whether that be, you know, text or audio, video, whatever?"
+  },
+  {
+   "start": 2224.41,
+   "end": 2227.73,
+   "speaker": null,
+   "text": "Yeah, I mean, I think my first advice would be just calm down, everybody."
+  },
+  {
+   "start": 2228.93,
+   "end": 2233.63,
+   "speaker": null,
+   "text": "Hold on. So think about humans. We're the only mammals that when we come out of the womb,"
+  },
+  {
+   "start": 2233.73,
+   "end": 2238.11,
+   "speaker": null,
+   "text": "we're completely helpless. We can't feed ourselves, can't defend ourselves, can't stand up,"
+  },
+  {
+   "start": 2238.47,
+   "end": 2243.31,
+   "speaker": null,
+   "text": "can't even hold our heads up, you know, nothing. If AI was a human, it would be about three months"
+  },
+  {
+   "start": 2243.31,
+   "end": 2248.59,
+   "speaker": null,
+   "text": "old. So I think that's just one important thing to remember is that the human guidance is required,"
+  },
+  {
+   "start": 2248.59,
+   "end": 2256.41,
+   "speaker": null,
+   "text": "you know. Certainly, as we talked about at the top, was the prompting expertise is going to be"
+  },
+  {
+   "start": 2256.41,
+   "end": 2260.29,
+   "speaker": null,
+   "text": "something that people are looking for as well because in order to get the robot to do what you"
+  },
+  {
+   "start": 2260.29,
+   "end": 2264.85,
+   "speaker": null,
+   "text": "want it has to be asked just the exact right questions you know what are those questions"
+  },
+  {
+   "start": 2264.85,
+   "end": 2270.21,
+   "speaker": null,
+   "text": "with technology as you guys already know I mean technology happens it'll continue to happen and"
+  },
+  {
+   "start": 2270.21,
+   "end": 2275.61,
+   "speaker": null,
+   "text": "it'll continue to improve lives and replace jobs and jobs will evolve and we're in the same boat"
+  },
+  {
+   "start": 2275.61,
+   "end": 2281.21,
+   "speaker": null,
+   "text": "here this strategy piece is where humans are still really absolutely necessary I mean you know"
+  },
+  {
+   "start": 2281.21,
+   "end": 2282.91,
+   "speaker": null,
+   "text": "So AI is not sentient."
+  },
+  {
+   "start": 2283.61,
+   "end": 2290.47,
+   "speaker": null,
+   "text": "Like, unfortunately, Hollywood really has given us a grave misunderstanding of what the definition means."
+  },
+  {
+   "start": 2290.47,
+   "end": 2301.79,
+   "speaker": null,
+   "text": "I think it was maybe maybe it was Paul Roetzer from Marketing AI Institute, but they said AI still lacks emotional intelligence, which is also true, you know."
+  },
+  {
+   "start": 2302.21,
+   "end": 2308.25,
+   "speaker": null,
+   "text": "And then another quote, I don't know who said this, but it's if you're not using AI, you're going to be falling behind."
+  },
+  {
+   "start": 2308.25,
+   "end": 2312.69,
+   "speaker": null,
+   "text": "but the people who are using AI in tandem with the work they're doing,"
+  },
+  {
+   "start": 2312.83,
+   "end": 2314.81,
+   "speaker": null,
+   "text": "just like that calculator we talked about before, right?"
+  },
+  {
+   "start": 2315.15,
+   "end": 2317.01,
+   "speaker": null,
+   "text": "They're the ones that are going to be getting ahead of the game."
+  },
+  {
+   "start": 2317.09,
+   "end": 2321.13,
+   "speaker": null,
+   "text": "So you have to figure out a way to obviously embrace it."
+  },
+  {
+   "start": 2321.19,
+   "end": 2323.63,
+   "speaker": null,
+   "text": "And I think it's so funny that companies are banning generative AI"
+  },
+  {
+   "start": 2323.63,
+   "end": 2328.45,
+   "speaker": null,
+   "text": "because remember when like, remember when everybody banned Facebook, right?"
+  },
+  {
+   "start": 2328.53,
+   "end": 2331.35,
+   "speaker": null,
+   "text": "Or I think there's still government agencies that can't use Google Docs."
+  },
+  {
+   "start": 2331.35,
+   "end": 2332.57,
+   "speaker": null,
+   "text": "And you're like, are you kidding me?"
+  },
+  {
+   "start": 2332.61,
+   "end": 2333.67,
+   "speaker": null,
+   "text": "Like get with the program."
+  },
+  {
+   "start": 2333.67,
+   "end": 2346.87,
+   "speaker": null,
+   "text": "I think that's a really good way to set a good foundation as we kind of draw close to here for people to remember that. And we probably need to be reminded about that every week these days."
+  },
+  {
+   "start": 2346.87,
+   "end": 2354.79,
+   "speaker": null,
+   "text": "Yeah. As we close out here, maybe just take a moment and share what are you excited by"
+  },
+  {
+   "start": 2354.79,
+   "end": 2362.09,
+   "speaker": null,
+   "text": "specifically as you look forward over the coming months in terms of either new things that will be"
+  },
+  {
+   "start": 2362.09,
+   "end": 2367.81,
+   "speaker": null,
+   "text": "possible or where things are headed with lately, that sort of thing. Take an opportunity to kind of"
+  },
+  {
+   "start": 2367.81,
+   "end": 2373.77,
+   "speaker": null,
+   "text": "share some of those things that you're excited about. Thank you. I'm excited to close the"
+  },
+  {
+   "start": 2373.77,
+   "end": 2378.53,
+   "speaker": null,
+   "text": "fundraising round that I'm in the middle of doing. I hope so. Yeah, that's awesome. Congratulations."
+  },
+  {
+   "start": 2379.01,
+   "end": 2384.19,
+   "speaker": null,
+   "text": "Yeah, yeah, yeah. So if anyone's interested, feel free to reach out to me, kate at lately.ai."
+  },
+  {
+   "start": 2384.87,
+   "end": 2389.53,
+   "speaker": null,
+   "text": "You know, that will be, that'll help us kind of continue the plans we have. The voice learning that"
+  },
+  {
+   "start": 2389.53,
+   "end": 2394.45,
+   "speaker": null,
+   "text": "we talked about earlier is something that we are focused on at the company on singing our teeth into"
+  },
+  {
+   "start": 2394.45,
+   "end": 2400.45,
+   "speaker": null,
+   "text": "this year. And figuring out other ways, like, this is so boring, but you know, if lately spits"
+  },
+  {
+   "start": 2400.45,
+   "end": 2406.29,
+   "speaker": null,
+   "text": "out a piece of content that starts with and, like, how can we start recognizing those non sequiturs"
+  },
+  {
+   "start": 2406.29,
+   "end": 2411.85,
+   "speaker": null,
+   "text": "that happen and we can remove them, you know, for you before you even get to it? Or once we have the"
+  },
+  {
+   "start": 2411.85,
+   "end": 2416.51,
+   "speaker": null,
+   "text": "transcripts in the background, instead of you having to control F and clean the ums out, like,"
+  },
+  {
+   "start": 2416.57,
+   "end": 2421.87,
+   "speaker": null,
+   "text": "how can we do this stuff more automatically? Because obviously, it's harder to train video"
+  },
+  {
+   "start": 2421.87,
+   "end": 2425.53,
+   "speaker": null,
+   "text": "and audio than it is text, because with text, you work on it for so long. So it's coming to me"
+  },
+  {
+   "start": 2425.53,
+   "end": 2432.67,
+   "speaker": null,
+   "text": "pretty much ready we're also working on sentiment so the ability to push a button and say make this"
+  },
+  {
+   "start": 2432.67,
+   "end": 2439.69,
+   "speaker": null,
+   "text": "post funny or make this post I don't know stern that kind of idea the biggest request we get from"
+  },
+  {
+   "start": 2439.69,
+   "end": 2445.31,
+   "speaker": null,
+   "text": "our customers is how to take lately and apply it to paid ads so that's a big one we're working on"
+  },
+  {
+   "start": 2445.31,
+   "end": 2451.53,
+   "speaker": null,
+   "text": "cool well keep up the good work this is awesome thank you thank you so much for taking time to"
+  },
+  {
+   "start": 2451.53,
+   "end": 2458.51,
+   "speaker": null,
+   "text": "join us. I'm very excited to dig into this topic a little bit more. And yeah, we'll look forward to"
+  },
+  {
+   "start": 2458.51,
+   "end": 2464.67,
+   "speaker": null,
+   "text": "seeing all of the tags that I'll get over your drip campaign in the coming weeks. So great"
+  },
+  {
+   "start": 2464.67,
+   "end": 2477.9,
+   "speaker": null,
+   "text": "conversation today. Thanks. Love you guys. We'll talk soon. All right. Thank you for listening to"
+  },
+  {
+   "start": 2477.9,
+   "end": 2484.52,
+   "speaker": null,
+   "text": "Practical AI. Your next step is to subscribe now if you haven't already. And if you're a long time"
+  },
+  {
+   "start": 2484.52,
+   "end": 2489.14,
+   "speaker": null,
+   "text": "listener of the show, help us reach more people by sharing Practical AI with your friends and"
+  },
+  {
+   "start": 2489.14,
+   "end": 2493.94,
+   "speaker": null,
+   "text": "colleagues. Thanks once again to Fastly and Fly for partnering with us to bring you all"
+  },
+  {
+   "start": 2493.94,
+   "end": 2500.4,
+   "speaker": null,
+   "text": "Changedog podcasts. Check out what they're up to at fastly.com and fly.io. And to our beat"
+  },
+  {
+   "start": 2500.4,
+   "end": 2504.74,
+   "speaker": null,
+   "text": "freaking residents, Breakmaster Cylinder, for continuously cranking out the best beats in the"
+  },
+  {
+   "start": 2504.74,
+   "end": 2507.62,
+   "speaker": null,
+   "text": "biz. That's all for now. We'll talk to you again next time."
+  }
+ ]
+}

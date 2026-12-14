@@ -1,0 +1,2178 @@
+{
+ "filename": "959f3f6455c1df77",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Creating instruction tuned models"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: At the recent ODSC East conference, Daniel got a chance to sit down with Erin Mikail Staples to discuss the process of gathering human feedback and creating an instruction tuned Large Language Models (LLM). They also chatted about the importance of open data and"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "practical tooling for data annotation and fine-tuning. Do you want to create your own custom generative AI models? This is the episode for you! Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to their"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "and check out the speedrun in their docs. Typesense – Lightning fast, globally distributed Search-as-a-Service that runs in memory. You literally can’t get any faster! Featuring: Erin Mikail Staples – Mastodon, X Daniel Whitenack – Website, GitHub, X Show Notes: Label Studio Slides from Erin’s"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "recent PyData talk on RLHF Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.67,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.73,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.19,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 42.94,
+   "end": 44.52,
+   "speaker": null,
+   "text": "Hello, this is Daniel Whitenack."
+  },
+  {
+   "start": 44.52,
+   "end": 49.28,
+   "speaker": null,
+   "text": "I am here on site at ODSC East in Boston,"
+  },
+  {
+   "start": 49.28,
+   "end": 51.04,
+   "speaker": null,
+   "text": "the Open Data Science Conference."
+  },
+  {
+   "start": 51.04,
+   "end": 52.98,
+   "speaker": null,
+   "text": "And I am super excited because I get"
+  },
+  {
+   "start": 52.98,
+   "end": 57.76,
+   "speaker": null,
+   "text": "to sit down with Erin McHale Staples, who's a developer"
+  },
+  {
+   "start": 57.76,
+   "end": 60.4,
+   "speaker": null,
+   "text": "community advocate at Label Studio."
+  },
+  {
+   "start": 60.4,
+   "end": 63.32,
+   "speaker": null,
+   "text": "And yeah, what do you think of the conference so far, Erin?"
+  },
+  {
+   "start": 63.32,
+   "end": 65.92,
+   "speaker": null,
+   "text": "It's been, first off, super fan of kind of what"
+  },
+  {
+   "start": 65.92,
+   "end": 68.28,
+   "speaker": null,
+   "text": "you've been doing and a lot of anybody who's creating stuff"
+  },
+  {
+   "start": 68.28,
+   "end": 70.26,
+   "speaker": null,
+   "text": "out there in this space, especially"
+  },
+  {
+   "start": 70.26,
+   "end": 75.08,
+   "speaker": null,
+   "text": "with the current, like, zeitgeist and explosion of interest in AI and machine learning."
+  },
+  {
+   "start": 75.1,
+   "end": 75.72,
+   "speaker": null,
+   "text": "It's a little crazy."
+  },
+  {
+   "start": 75.96,
+   "end": 76.62,
+   "speaker": null,
+   "text": "It's a little wild."
+  },
+  {
+   "start": 76.96,
+   "end": 77.76,
+   "speaker": null,
+   "text": "It's a little wild."
+  },
+  {
+   "start": 77.94,
+   "end": 82.08,
+   "speaker": null,
+   "text": "I, you know, I would be lying if I'm not, wouldn't be saying I'm newer to the field myself,"
+  },
+  {
+   "start": 82.08,
+   "end": 84.68,
+   "speaker": null,
+   "text": "but it's been something I've been very fascinated about."
+  },
+  {
+   "start": 85.16,
+   "end": 89.76,
+   "speaker": null,
+   "text": "But all that being said, this conference is really cool to see just the breadth of, first"
+  },
+  {
+   "start": 89.76,
+   "end": 90.48,
+   "speaker": null,
+   "text": "off, people here."
+  },
+  {
+   "start": 90.56,
+   "end": 95.38,
+   "speaker": null,
+   "text": "There are people who are very new to the industry, people who came to just learn more for their"
+  },
+  {
+   "start": 95.38,
+   "end": 99.1,
+   "speaker": null,
+   "text": "first time, but there are people who had been practicing for years and years, and this is"
+  },
+  {
+   "start": 99.1,
+   "end": 105.36,
+   "speaker": null,
+   "text": "third or fourth time at ODSC. And I'm also really interested about the number of people concerned"
+  },
+  {
+   "start": 105.36,
+   "end": 112.72,
+   "speaker": null,
+   "text": "about data integrity here. Yeah. Lots of like interpretability, integrity, reliability type"
+  },
+  {
+   "start": 112.72,
+   "end": 117.5,
+   "speaker": null,
+   "text": "talks. Yeah. Lots of reliability. The other one is like also on missing data and like, how do we"
+  },
+  {
+   "start": 117.5,
+   "end": 122.16,
+   "speaker": null,
+   "text": "approach these problems, especially with the rise of foundational models and generative AI? Like"
+  },
+  {
+   "start": 122.16,
+   "end": 126.58,
+   "speaker": null,
+   "text": "how does that impact it for the long, which is crucial conversations I think to have."
+  },
+  {
+   "start": 126.58,
+   "end": 141.46,
+   "speaker": null,
+   "text": "Yeah, definitely. And what sorts of different players in the space are you seeing at this conference, both in terms of like open source or like different kind of targets like ML ops platforms, that sort of thing?"
+  },
+  {
+   "start": 141.52,
+   "end": 142.6,
+   "speaker": null,
+   "text": "How do you see that developing?"
+  },
+  {
+   "start": 143.44,
+   "end": 152.4,
+   "speaker": null,
+   "text": "First off, I'm I'm personally a huge fan of open source. It's not only how I learned to code in the first place, but just a big believer in the ecosystem."
+  },
+  {
+   "start": 152.4,
+   "end": 154.14,
+   "speaker": null,
+   "text": "I'm a huge believer in open data."
+  },
+  {
+   "start": 154.58,
+   "end": 156.16,
+   "speaker": null,
+   "text": "I'm a participant in open data week."
+  },
+  {
+   "start": 156.24,
+   "end": 157.66,
+   "speaker": null,
+   "text": "So I think all of these things are like..."
+  },
+  {
+   "start": 157.66,
+   "end": 159.7,
+   "speaker": null,
+   "text": "And you're wearing a Pi Lady shirt, which is awesome."
+  },
+  {
+   "start": 159.86,
+   "end": 161.34,
+   "speaker": null,
+   "text": "Yeah, I'm a member of Pi Ladies."
+  },
+  {
+   "start": 162.42,
+   "end": 164.6,
+   "speaker": null,
+   "text": "So again, super important, I think,"
+  },
+  {
+   "start": 164.68,
+   "end": 165.9,
+   "speaker": null,
+   "text": "to have all these things in the ecosystem."
+  },
+  {
+   "start": 166.12,
+   "end": 168.22,
+   "speaker": null,
+   "text": "But one of the things I think that stands out"
+  },
+  {
+   "start": 168.22,
+   "end": 170.54,
+   "speaker": null,
+   "text": "is there's so many new innovations"
+  },
+  {
+   "start": 170.54,
+   "end": 173.12,
+   "speaker": null,
+   "text": "that if you're starting a tech stack from ground zero,"
+  },
+  {
+   "start": 173.3,
+   "end": 176.46,
+   "speaker": null,
+   "text": "it's really fun to see all the different players in the game."
+  },
+  {
+   "start": 176.82,
+   "end": 179.24,
+   "speaker": null,
+   "text": "So selfishly, working at Label Studio,"
+  },
+  {
+   "start": 179.44,
+   "end": 182.26,
+   "speaker": null,
+   "text": "one of the best things about being in the space right now"
+  },
+  {
+   "start": 182.26,
+   "end": 186.04,
+   "speaker": null,
+   "text": "is we're a cool platform because we can integrate with so many different data types"
+  },
+  {
+   "start": 186.04,
+   "end": 191.84,
+   "speaker": null,
+   "text": "that it means that I always get to play with almost every other tool or workshop or players"
+  },
+  {
+   "start": 191.84,
+   "end": 193.94,
+   "speaker": null,
+   "text": "in the ecosystem, which is selfishly fun."
+  },
+  {
+   "start": 194.12,
+   "end": 197.34,
+   "speaker": null,
+   "text": "It means I get to have more things to integrate with or build."
+  },
+  {
+   "start": 198.76,
+   "end": 202.12,
+   "speaker": null,
+   "text": "As always, we're huge fans of what the Pachyderm team is always doing."
+  },
+  {
+   "start": 202.92,
+   "end": 204.24,
+   "speaker": null,
+   "text": "Work very closely with them."
+  },
+  {
+   "start": 204.36,
+   "end": 205.14,
+   "speaker": null,
+   "text": "We work very closely."
+  },
+  {
+   "start": 205.7,
+   "end": 208.32,
+   "speaker": null,
+   "text": "We've got a lot of friends and fans, the DVC crew."
+  },
+  {
+   "start": 208.74,
+   "end": 213.36,
+   "speaker": null,
+   "text": "They're not here at this conference round, but did get to work with them at PyCon, which"
+  },
+  {
+   "start": 213.36,
+   "end": 215.62,
+   "speaker": null,
+   "text": "was really amazing to see kind of the work that they're coming out with."
+  },
+  {
+   "start": 216.26,
+   "end": 218.68,
+   "speaker": null,
+   "text": "The Condor crew is always fun to see around."
+  },
+  {
+   "start": 219.1,
+   "end": 219.88,
+   "speaker": null,
+   "text": "So that's always exciting."
+  },
+  {
+   "start": 220.72,
+   "end": 220.86,
+   "speaker": null,
+   "text": "Cool."
+  },
+  {
+   "start": 221.1,
+   "end": 221.3,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 221.42,
+   "end": 221.64,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 221.64,
+   "end": 223.72,
+   "speaker": null,
+   "text": "There's so many awesome things going on."
+  },
+  {
+   "start": 223.82,
+   "end": 228.7,
+   "speaker": null,
+   "text": "And I've seen like maybe like three or four open source packages that I like, I don't"
+  },
+  {
+   "start": 228.7,
+   "end": 230.48,
+   "speaker": null,
+   "text": "know if I've been ignoring or I haven't heard about."
+  },
+  {
+   "start": 230.48,
+   "end": 233.7,
+   "speaker": null,
+   "text": "So that's like one of the fun things about coming to these things."
+  },
+  {
+   "start": 234.06,
+   "end": 237.42,
+   "speaker": null,
+   "text": "I know also you gave a recent talk at PyData Berlin."
+  },
+  {
+   "start": 238.32,
+   "end": 243.68,
+   "speaker": null,
+   "text": "about reinforcement learning from human feedback, I believe was the topic. Could you tell us a little"
+  },
+  {
+   "start": 243.68,
+   "end": 252.28,
+   "speaker": null,
+   "text": "bit about the general pitch or angle on that talk, which is definitely a key topic these days with"
+  },
+  {
+   "start": 252.28,
+   "end": 256.94,
+   "speaker": null,
+   "text": "all the instruction tune models that are coming out and all of that. So what was your kind of"
+  },
+  {
+   "start": 256.94,
+   "end": 261.26,
+   "speaker": null,
+   "text": "angle in terms of what you're thinking about there? Yeah. So I think one of the cool things"
+  },
+  {
+   "start": 261.26,
+   "end": 265.94,
+   "speaker": null,
+   "text": "is it was a talk that Nikolai and I gave. And Nikolai is the CTO and one of the co-founders"
+  },
+  {
+   "start": 265.94,
+   "end": 273.16,
+   "speaker": null,
+   "text": "of Label Studio. And what we did at Berlin is we really made sure to expand on this idea that"
+  },
+  {
+   "start": 273.16,
+   "end": 277.74,
+   "speaker": null,
+   "text": "like, yes, these generative models, these larger models are kind of becoming the norm. I think we"
+  },
+  {
+   "start": 277.74,
+   "end": 282.54,
+   "speaker": null,
+   "text": "met yesterday, I was talking to someone who was like, I got interested in AI because I made a"
+  },
+  {
+   "start": 282.54,
+   "end": 287.24,
+   "speaker": null,
+   "text": "thousand things with Mid Journey. I'm like, cool. And I'm very fascinated by, and I'm a believer,"
+  },
+  {
+   "start": 287.36,
+   "end": 291.66,
+   "speaker": null,
+   "text": "like, I don't care how you got into it, but just the curiosity to show up to a conference and learn"
+  },
+  {
+   "start": 291.66,
+   "end": 296.78,
+   "speaker": null,
+   "text": "more is very fascinating. But explaining to someone how it works and then also explaining"
+  },
+  {
+   "start": 296.78,
+   "end": 301.38,
+   "speaker": null,
+   "text": "the best practices behind it is really important. Personally, I have a journalism background. I have"
+  },
+  {
+   "start": 301.38,
+   "end": 306.0,
+   "speaker": null,
+   "text": "a liberal arts background. And I think it's really important that we incorporate the humanities in"
+  },
+  {
+   "start": 306.0,
+   "end": 312.02,
+   "speaker": null,
+   "text": "technology for the long run. And so when it comes to reinforcement learning, all of these large"
+  },
+  {
+   "start": 312.02,
+   "end": 316.82,
+   "speaker": null,
+   "text": "generative models, they can all be made just a little bit better with the human signal that we"
+  },
+  {
+   "start": 316.82,
+   "end": 322.2,
+   "speaker": null,
+   "text": "can provide. And we can say a lot of things like, you know, get into prompt engineering, which is"
+  },
+  {
+   "start": 322.2,
+   "end": 327.12,
+   "speaker": null,
+   "text": "another whole other topic, but it will never be as good as like, if you can retrain your own data"
+  },
+  {
+   "start": 327.12,
+   "end": 332.82,
+   "speaker": null,
+   "text": "set with subject matter experts or to a specific use case or condition that you're trying to output"
+  },
+  {
+   "start": 332.82,
+   "end": 338.14,
+   "speaker": null,
+   "text": "that data towards. Yeah. And I think one of the things that's been on my mind recently is like"
+  },
+  {
+   "start": 338.14,
+   "end": 342.56,
+   "speaker": null,
+   "text": "this topic, reinforcement learning from human feedback, especially with what's gone on with"
+  },
+  {
+   "start": 342.56,
+   "end": 349.06,
+   "speaker": null,
+   "text": "chat GPT and all, sometimes it feels like out of reach for like day-to-day data scientists. Like"
+  },
+  {
+   "start": 349.06,
+   "end": 354.62,
+   "speaker": null,
+   "text": "how do I, like I could leverage this model, but what is the tooling around reinforcement learning"
+  },
+  {
+   "start": 354.62,
+   "end": 360.96,
+   "speaker": null,
+   "text": "from human feedback? Like how could I use that framework or use tooling around that to like"
+  },
+  {
+   "start": 360.96,
+   "end": 367.52,
+   "speaker": null,
+   "text": "impact my own models or my own life? Like how could I connect my domain experts input and their"
+  },
+  {
+   "start": 367.52,
+   "end": 371.9,
+   "speaker": null,
+   "text": "preferences into a system that I'm designing? Do you have any thoughts there? Yeah. So one of"
+  },
+  {
+   "start": 371.9,
+   "end": 375.74,
+   "speaker": null,
+   "text": "the examples i love to point to is actually bloomberg did this and they probably did this"
+  },
+  {
+   "start": 375.74,
+   "end": 381.18,
+   "speaker": null,
+   "text": "early april now um and they took the financial data that they had and bloomberg from all the way"
+  },
+  {
+   "start": 381.18,
+   "end": 384.52,
+   "speaker": null,
+   "text": "back from like you know many of us know about it bloomberg from bloomberg news but that was actually"
+  },
+  {
+   "start": 384.52,
+   "end": 389.94,
+   "speaker": null,
+   "text": "the financial terminal that was used for stock trading but they have these i mean mass amounts"
+  },
+  {
+   "start": 389.94,
+   "end": 395.9,
+   "speaker": null,
+   "text": "of financial data and how do they stack on top of it like how do they get and access that data"
+  },
+  {
+   "start": 395.9,
+   "end": 401.82,
+   "speaker": null,
+   "text": "even faster and kind of train it to the best use case that we have like currently our larger models"
+  },
+  {
+   "start": 401.82,
+   "end": 406.0,
+   "speaker": null,
+   "text": "can't do that. They're not experts in financial data. They're not combing just financial data,"
+  },
+  {
+   "start": 406.0,
+   "end": 411.44,
+   "speaker": null,
+   "text": "but what Bloomberg did is they took and they retrained and they built the things. I probably"
+  },
+  {
+   "start": 411.44,
+   "end": 415.28,
+   "speaker": null,
+   "text": "fangirled over, sorry, if you're on the Bloomberg team and I fangirled over you at PyCon because I"
+  },
+  {
+   "start": 415.28,
+   "end": 419.6,
+   "speaker": null,
+   "text": "definitely was, I was like, I was like, this is the coolest thing ever. I use this as an example."
+  },
+  {
+   "start": 419.72,
+   "end": 423.6,
+   "speaker": null,
+   "text": "Also, I like learn machine learning off of your repo. Okay. Thanks. Bye. But we do have a model."
+  },
+  {
+   "start": 423.6,
+   "end": 428.2,
+   "speaker": null,
+   "text": "If you want to learn and see our reinforcement learning in action, there is an open source repo."
+  },
+  {
+   "start": 428.2,
+   "end": 434.72,
+   "speaker": null,
+   "text": "So it is built by myself, Nikolai, and Jimmy Whitaker, who we have as a data scientist in"
+  },
+  {
+   "start": 434.72,
+   "end": 439.36,
+   "speaker": null,
+   "text": "residence at Label Studio and Hartex, but also is at Pachyderm as well."
+  },
+  {
+   "start": 439.86,
+   "end": 440.88,
+   "speaker": null,
+   "text": "But all of that is built."
+  },
+  {
+   "start": 440.98,
+   "end": 441.38,
+   "speaker": null,
+   "text": "It's open."
+  },
+  {
+   "start": 441.48,
+   "end": 442.16,
+   "speaker": null,
+   "text": "You can play around with it."
+  },
+  {
+   "start": 442.22,
+   "end": 443.94,
+   "speaker": null,
+   "text": "It's based off of GPT-2 right now."
+  },
+  {
+   "start": 443.94,
+   "end": 446.6,
+   "speaker": null,
+   "text": "So you can go have some fun and get your hands dirty."
+  },
+  {
+   "start": 446.96,
+   "end": 449.58,
+   "speaker": null,
+   "text": "And it's all runnable within a Google CoLab notebook."
+  },
+  {
+   "start": 450.0,
+   "end": 450.8,
+   "speaker": null,
+   "text": "That's awesome."
+  },
+  {
+   "start": 451.0,
+   "end": 451.18,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 451.4,
+   "end": 452.68,
+   "speaker": null,
+   "text": "What is..."
+  },
+  {
+   "start": 452.68,
+   "end": 456.48,
+   "speaker": null,
+   "text": "So you mentioned it being run in a Google CoLab notebook, which I think is awesome."
+  },
+  {
+   "start": 456.48,
+   "end": 461.1,
+   "speaker": null,
+   "text": "And using also a bit of a smaller model to start with."
+  },
+  {
+   "start": 461.24,
+   "end": 471.32,
+   "speaker": null,
+   "text": "And we've seen a lot of kind of directions towards smaller open models that are accessible to data scientists with like LAMA and other things like that."
+  },
+  {
+   "start": 471.82,
+   "end": 483.48,
+   "speaker": null,
+   "text": "How do you see that trajectory going and how will that impact sort of like day-to-day practitioners in terms of what they're able to do with this sort of technology?"
+  },
+  {
+   "start": 484.08,
+   "end": 485.18,
+   "speaker": null,
+   "text": "I think the biggest thing,"
+  },
+  {
+   "start": 485.26,
+   "end": 487.06,
+   "speaker": null,
+   "text": "and I'm actually going to zoom out to answer this,"
+  },
+  {
+   "start": 487.22,
+   "end": 489.52,
+   "speaker": null,
+   "text": "is the biggest thing we need to think about is context."
+  },
+  {
+   "start": 489.64,
+   "end": 491.9,
+   "speaker": null,
+   "text": "Like, what are you using model to solve"
+  },
+  {
+   "start": 491.9,
+   "end": 493.46,
+   "speaker": null,
+   "text": "or AI to solve or ML to solve?"
+  },
+  {
+   "start": 493.52,
+   "end": 494.4,
+   "speaker": null,
+   "text": "And the more that I've been diving"
+  },
+  {
+   "start": 494.4,
+   "end": 496.1,
+   "speaker": null,
+   "text": "into these conferences and the ecosystem,"
+  },
+  {
+   "start": 496.7,
+   "end": 497.56,
+   "speaker": null,
+   "text": "especially at a conference"
+  },
+  {
+   "start": 497.56,
+   "end": 498.62,
+   "speaker": null,
+   "text": "where it's a blended conference,"
+  },
+  {
+   "start": 498.62,
+   "end": 500.06,
+   "speaker": null,
+   "text": "where you have folks that are not necessarily"
+  },
+  {
+   "start": 500.06,
+   "end": 501.6,
+   "speaker": null,
+   "text": "deep in the field or ML practitioner"
+  },
+  {
+   "start": 501.6,
+   "end": 503.04,
+   "speaker": null,
+   "text": "or they're like new to ML,"
+  },
+  {
+   "start": 503.54,
+   "end": 504.26,
+   "speaker": null,
+   "text": "it is so easy."
+  },
+  {
+   "start": 504.34,
+   "end": 505.76,
+   "speaker": null,
+   "text": "And there's a meme I always point to"
+  },
+  {
+   "start": 505.76,
+   "end": 507.38,
+   "speaker": null,
+   "text": "that it's like, oh, it's, you know,"
+  },
+  {
+   "start": 507.44,
+   "end": 508.68,
+   "speaker": null,
+   "text": "we're an AI back so-and-so."
+  },
+  {
+   "start": 508.76,
+   "end": 510.72,
+   "speaker": null,
+   "text": "And it's like, JK, we're just an AI."
+  },
+  {
+   "start": 510.98,
+   "end": 512.74,
+   "speaker": null,
+   "text": "We're just, you know, calling the API"
+  },
+  {
+   "start": 512.74,
+   "end": 514.44,
+   "speaker": null,
+   "text": "and put a nice, pretty shiny front end on it,"
+  },
+  {
+   "start": 514.46,
+   "end": 516.64,
+   "speaker": null,
+   "text": "which is no shade to anybody"
+  },
+  {
+   "start": 516.64,
+   "end": 520.76,
+   "speaker": null,
+   "text": "who is putting a front end on a GPT API."
+  },
+  {
+   "start": 521.56,
+   "end": 523.0,
+   "speaker": null,
+   "text": "Like, there's no shade at all to that."
+  },
+  {
+   "start": 523.56,
+   "end": 525.06,
+   "speaker": null,
+   "text": "But it's like, think about"
+  },
+  {
+   "start": 525.06,
+   "end": 526.84,
+   "speaker": null,
+   "text": "what you need a model for in the first place"
+  },
+  {
+   "start": 526.84,
+   "end": 528.52,
+   "speaker": null,
+   "text": "or what you want to use machine learning."
+  },
+  {
+   "start": 528.64,
+   "end": 530.14,
+   "speaker": null,
+   "text": "Like, that context is so important."
+  },
+  {
+   "start": 531.04,
+   "end": 532.32,
+   "speaker": null,
+   "text": "I'm currently playing around"
+  },
+  {
+   "start": 532.32,
+   "end": 533.82,
+   "speaker": null,
+   "text": "with a naked and afraid data set"
+  },
+  {
+   "start": 533.82,
+   "end": 535.14,
+   "speaker": null,
+   "text": "just to, like, play around."
+  },
+  {
+   "start": 535.24,
+   "end": 536.56,
+   "speaker": null,
+   "text": "There's an open source data set out there"
+  },
+  {
+   "start": 536.56,
+   "end": 537.02,
+   "speaker": null,
+   "text": "that is a..."
+  },
+  {
+   "start": 537.02,
+   "end": 537.88,
+   "speaker": null,
+   "text": "That's awesome."
+  },
+  {
+   "start": 538.26,
+   "end": 538.88,
+   "speaker": null,
+   "text": "Like, videos?"
+  },
+  {
+   "start": 539.18,
+   "end": 542.42,
+   "speaker": null,
+   "text": "Like, no, it's context from the TV show"
+  },
+  {
+   "start": 542.42,
+   "end": 547.7,
+   "speaker": null,
+   "text": "of how many days they survived oh so literally yeah like uh statistics about like and features"
+  },
+  {
+   "start": 547.7,
+   "end": 554.72,
+   "speaker": null,
+   "text": "of the different survival situations yeah it's like it's like country their name gender and then"
+  },
+  {
+   "start": 554.72,
+   "end": 562.56,
+   "speaker": null,
+   "text": "how many days they made it yeah and like climate yeah based on that like yeah that's so intriguing"
+  },
+  {
+   "start": 562.56,
+   "end": 568.78,
+   "speaker": null,
+   "text": "i watch i watch a lot so confession i watch also uh the alone show which is like another survival"
+  },
+  {
+   "start": 568.78,
+   "end": 575.62,
+   "speaker": null,
+   "text": "show this is like i'm a reality tv terrible junkie i that is how i do stress is reality tv but so i"
+  },
+  {
+   "start": 575.62,
+   "end": 581.7,
+   "speaker": null,
+   "text": "always wonder i have this conversation with my wife around like could i do it and maybe with a"
+  },
+  {
+   "start": 581.7,
+   "end": 587.64,
+   "speaker": null,
+   "text": "model trained off of off of your survival data set i could like say i'm from here and this is my"
+  },
+  {
+   "start": 587.64,
+   "end": 592.62,
+   "speaker": null,
+   "text": "background could i survive i don't know and i can't take credit for the original data set um it"
+  },
+  {
+   "start": 592.62,
+   "end": 597.24,
+   "speaker": null,
+   "text": "is someone who i have made friends with in my reality tv subreddit so if you need to know"
+  },
+  {
+   "start": 597.24,
+   "end": 602.46,
+   "speaker": null,
+   "text": "I spend my time. But he runs the SQL database. It is actually very good. He's very awesome"
+  },
+  {
+   "start": 602.46,
+   "end": 605.84,
+   "speaker": null,
+   "text": "updating it. It's available on Reddit. I can share it with you and you can post it in the links."
+  },
+  {
+   "start": 606.54,
+   "end": 610.56,
+   "speaker": null,
+   "text": "But I'm just kind of playing around with the data set for fun. But in this context,"
+  },
+  {
+   "start": 610.66,
+   "end": 614.8,
+   "speaker": null,
+   "text": "like I'm playing around building demos and just having some fun, teaching myself some new skills."
+  },
+  {
+   "start": 615.12,
+   "end": 619.18,
+   "speaker": null,
+   "text": "I don't need a large foundational model for that. And I think going back to like your original"
+  },
+  {
+   "start": 619.18,
+   "end": 622.54,
+   "speaker": null,
+   "text": "question of like, well, all these models are getting smaller, more accessible. We can run"
+  },
+  {
+   "start": 622.54,
+   "end": 627.68,
+   "speaker": null,
+   "text": "it in a notebook, we don't need the high powered computer models, everything single times. And if"
+  },
+  {
+   "start": 627.68,
+   "end": 632.22,
+   "speaker": null,
+   "text": "we stop and think about the context of the problem that we're trying to solve, it can give us a lot"
+  },
+  {
+   "start": 632.22,
+   "end": 636.66,
+   "speaker": null,
+   "text": "of answers and it can save us time, energy, and computing power. And I think that's why I get"
+  },
+  {
+   "start": 636.66,
+   "end": 640.28,
+   "speaker": null,
+   "text": "really excited about being on the data labeling side. Again, I have a background in humanities."
+  },
+  {
+   "start": 640.6,
+   "end": 644.48,
+   "speaker": null,
+   "text": "I'm a self-taught programmer, but I think I want, I don't want to be like, we need more people like"
+  },
+  {
+   "start": 644.48,
+   "end": 647.82,
+   "speaker": null,
+   "text": "me in data science, but we need more of the humanities in data science because we're missing"
+  },
+  {
+   "start": 647.82,
+   "end": 654.0,
+   "speaker": null,
+   "text": "the context. Yeah, we recently had a guest on the show that was talking about like the intersection"
+  },
+  {
+   "start": 654.0,
+   "end": 661.36,
+   "speaker": null,
+   "text": "of art history and computer science and how computer scientists who are analyzing and doing"
+  },
+  {
+   "start": 661.36,
+   "end": 667.82,
+   "speaker": null,
+   "text": "computer vision could actually learn a lot from like what we know about like art and like how"
+  },
+  {
+   "start": 667.82,
+   "end": 673.86,
+   "speaker": null,
+   "text": "scenes are composed or how art has changed over time and how the features that they're actually"
+  },
+  {
+   "start": 673.86,
+   "end": 678.22,
+   "speaker": null,
+   "text": "engineering are connected to some of those things so yeah i think that there's a lot of different"
+  },
+  {
+   "start": 678.22,
+   "end": 684.34,
+   "speaker": null,
+   "text": "areas where this could apply and domain experts are so important and i assume that with all of"
+  },
+  {
+   "start": 684.34,
+   "end": 689.38,
+   "speaker": null,
+   "text": "this like reinforcement from human uh reinforcement learning from human feedback i always mess it up"
+  },
+  {
+   "start": 689.38,
+   "end": 696.08,
+   "speaker": null,
+   "text": "um i've been it's okay i've been doing the same thing it's like r l h f i get it yeah especially"
+  },
+  {
+   "start": 696.08,
+   "end": 701.32,
+   "speaker": null,
+   "text": "since you're from the label studio side do you have any could you give like a general picture"
+  },
+  {
+   "start": 701.32,
+   "end": 708.3,
+   "speaker": null,
+   "text": "or workflow for people of like, hey, I maybe want to take one of these models, GPT-2,"
+  },
+  {
+   "start": 708.8,
+   "end": 715.44,
+   "speaker": null,
+   "text": "LAMA, MPT now, whatever the one is, but I also want to gather some domain expert feedback"
+  },
+  {
+   "start": 715.44,
+   "end": 723.16,
+   "speaker": null,
+   "text": "and eventually get to some type of instruction or fine-tuned model off of that. Could you just give"
+  },
+  {
+   "start": 723.16,
+   "end": 730.52,
+   "speaker": null,
+   "text": "a general picture for what that looks in today's world? Yeah. I feel like this is better when you"
+  },
+  {
+   "start": 730.52,
+   "end": 734.64,
+   "speaker": null,
+   "text": "have a whiteboard and a diagram and some arrows. Oh, for sure. Yes. It's hard. I'll do a quick"
+  },
+  {
+   "start": 734.64,
+   "end": 739.74,
+   "speaker": null,
+   "text": "walkthrough. So first off you'll create a sort of prompt. So typically these models work with a"
+  },
+  {
+   "start": 739.74,
+   "end": 744.1,
+   "speaker": null,
+   "text": "prompt and then you're given a large language model and then you start to train it. Usually"
+  },
+  {
+   "start": 744.1,
+   "end": 749.36,
+   "speaker": null,
+   "text": "what happens when you're training these models is you get a set of two outputs. And so in this"
+  },
+  {
+   "start": 749.36,
+   "end": 754.68,
+   "speaker": null,
+   "text": "case we can use, um, what is a possums because we're possum fans at label studio. I feel like"
+  },
+  {
+   "start": 754.68,
+   "end": 760.76,
+   "speaker": null,
+   "text": "that's natural um and you can be like an opossum is a marsupial creature or an opossum is a great"
+  },
+  {
+   "start": 760.76,
+   "end": 766.16,
+   "speaker": null,
+   "text": "character for memes technically both of those are correct but depending on context and this is where"
+  },
+  {
+   "start": 766.16,
+   "end": 771.66,
+   "speaker": null,
+   "text": "that human signal side comes in one answer is more correct than the other so if we were training"
+  },
+  {
+   "start": 771.66,
+   "end": 777.92,
+   "speaker": null,
+   "text": "let's say a opossum meme bot thing or a meme bot generator let's go that direction we'll have some"
+  },
+  {
+   "start": 777.92,
+   "end": 783.28,
+   "speaker": null,
+   "text": "fun with it we would take the latter answer of this a possum is a great animal to make memes"
+  },
+  {
+   "start": 783.28,
+   "end": 788.2,
+   "speaker": null,
+   "text": "and that would be the better answer if we were going for what type of animal are we doing like"
+  },
+  {
+   "start": 788.2,
+   "end": 792.68,
+   "speaker": null,
+   "text": "maybe a biology assignment homework probably would pick the marsupial one but the skis gives"
+  },
+  {
+   "start": 792.68,
+   "end": 797.34,
+   "speaker": null,
+   "text": "insight of like the details that you give your annotation team can really directly influence"
+  },
+  {
+   "start": 797.34,
+   "end": 803.42,
+   "speaker": null,
+   "text": "the model that's the labeling side when we move this on all of this is put through kind of this"
+  },
+  {
+   "start": 803.42,
+   "end": 807.24,
+   "speaker": null,
+   "text": "result from human feedback your answers are ranked i did a binary situation so just two"
+  },
+  {
+   "start": 807.24,
+   "end": 812.2,
+   "speaker": null,
+   "text": "options, but you can have a multitude of options that you put in. It is all weighted. It is then"
+  },
+  {
+   "start": 812.2,
+   "end": 817.32,
+   "speaker": null,
+   "text": "looped back around, this is when you wish they had the whiteboard, to a reward or a preference model."
+  },
+  {
+   "start": 817.94,
+   "end": 821.94,
+   "speaker": null,
+   "text": "And this reward or the preference model kind of tells you like, hey, I probably want to go for"
+  },
+  {
+   "start": 821.94,
+   "end": 829.44,
+   "speaker": null,
+   "text": "answers that look like this. Now, computers don't speak memes or marsupial or biology textbooks,"
+  },
+  {
+   "start": 829.44,
+   "end": 834.76,
+   "speaker": null,
+   "text": "but they do know patterns and trends, which is like what they pick up on. So based on that context"
+  },
+  {
+   "start": 834.76,
+   "end": 839.52,
+   "speaker": null,
+   "text": "clues that we give them, this preference model will start to preference those type of answers."
+  },
+  {
+   "start": 840.34,
+   "end": 845.26,
+   "speaker": null,
+   "text": "Now, it's really important that these reward preference models also hold in place kind of"
+  },
+  {
+   "start": 845.26,
+   "end": 850.2,
+   "speaker": null,
+   "text": "the original things that we had that it knows, like how is language structured or other things"
+  },
+  {
+   "start": 850.2,
+   "end": 854.12,
+   "speaker": null,
+   "text": "from our original model that we enjoyed, like we like, like language is always structured like"
+  },
+  {
+   "start": 854.12,
+   "end": 858.7,
+   "speaker": null,
+   "text": "this. Here's a proper noun. We like to capitalize the first letter of the sentences, things that"
+  },
+  {
+   "start": 858.7,
+   "end": 862.9,
+   "speaker": null,
+   "text": "are important, but like we kind of overthink sometimes when talking about generative language"
+  },
+  {
+   "start": 862.9,
+   "end": 868.46,
+   "speaker": null,
+   "text": "models at least after that we want to make sure that we're not just gaming a system models are"
+  },
+  {
+   "start": 868.46,
+   "end": 872.68,
+   "speaker": null,
+   "text": "again I don't think models are sentient they're kind of just like math numbers or they're just"
+  },
+  {
+   "start": 872.68,
+   "end": 876.46,
+   "speaker": null,
+   "text": "trying to game a system they're playing like I always compare it to like you're trying to like"
+  },
+  {
+   "start": 876.46,
+   "end": 882.02,
+   "speaker": null,
+   "text": "it's moneyball essentially I'm a baseball fan here so it's moneyball you're you're statsing out the"
+  },
+  {
+   "start": 882.02,
+   "end": 886.38,
+   "speaker": null,
+   "text": "system and they in order so that they're just not giving you what you want to hear every time"
+  },
+  {
+   "start": 886.38,
+   "end": 891.6,
+   "speaker": null,
+   "text": "you'll have to calculate an error rule in there so put an error metric or an update rule and it"
+  },
+  {
+   "start": 891.6,
+   "end": 896.04,
+   "speaker": null,
+   "text": "basically says all right we're gonna almost like dunk you down a little bit so you're not too"
+  },
+  {
+   "start": 896.04,
+   "end": 900.9,
+   "speaker": null,
+   "text": "perfect and that'll prevent unwanted model drift then once you've done that a few times you'll"
+  },
+  {
+   "start": 900.9,
+   "end": 905.8,
+   "speaker": null,
+   "text": "combine that with a copy of your original model that you had again you're kind of doing that"
+  },
+  {
+   "start": 905.8,
+   "end": 911.16,
+   "speaker": null,
+   "text": "checks and balances making sure it doesn't run away after that you will have a tuned language"
+  },
+  {
+   "start": 911.16,
+   "end": 916.0,
+   "speaker": null,
+   "text": "model and then rinse wash repeat until you've got that model right where you want it set it off to"
+  },
+  {
+   "start": 916.0,
+   "end": 921.14,
+   "speaker": null,
+   "text": "production and then talk to your friends that the other parts of your ml ops ecosystem yes and it'll"
+  },
+  {
+   "start": 921.14,
+   "end": 927.3,
+   "speaker": null,
+   "text": "come in handy. Awesome. Yeah. And I hope that we can link some of your slides from that talk in"
+  },
+  {
+   "start": 927.3,
+   "end": 933.88,
+   "speaker": null,
+   "text": "our show notes. They're awesome, including emojis and the full deal, which helps. So make sure and"
+  },
+  {
+   "start": 933.88,
+   "end": 938.1,
+   "speaker": null,
+   "text": "check out the show notes. The link to the slides will be in there so you can take a look at these"
+  },
+  {
+   "start": 938.1,
+   "end": 943.3,
+   "speaker": null,
+   "text": "figures while you're listening to the show. One follow-up question on this, we're talking about"
+  },
+  {
+   "start": 943.3,
+   "end": 949.22,
+   "speaker": null,
+   "text": "gathering this feedback data. People can think about, okay, in the context of my company or where"
+  },
+  {
+   "start": 949.22,
+   "end": 954.32,
+   "speaker": null,
+   "text": "I'm working, I'm going to gather some of this data, you know, tune a model. But what is your"
+  },
+  {
+   "start": 954.32,
+   "end": 960.16,
+   "speaker": null,
+   "text": "perspective on sort of like the open data ecosystem? And like, what would you encourage"
+  },
+  {
+   "start": 960.16,
+   "end": 966.66,
+   "speaker": null,
+   "text": "people to think about in terms of like, data that they could make openly available to help others"
+  },
+  {
+   "start": 966.66,
+   "end": 972.16,
+   "speaker": null,
+   "text": "who are also trying to do this or the other way around, like people that are searching for maybe"
+  },
+  {
+   "start": 972.16,
+   "end": 978.22,
+   "speaker": null,
+   "text": "a place to start? What is the sort of open data ecosystem look like right now? And how important"
+  },
+  {
+   "start": 978.22,
+   "end": 983.2,
+   "speaker": null,
+   "text": "is that as this sort of field advances? Yeah. First off, this is, you've got me on my other"
+  },
+  {
+   "start": 983.2,
+   "end": 987.82,
+   "speaker": null,
+   "text": "favorite soapbox of the moment. And this goes back to my days when I was a journalism student"
+  },
+  {
+   "start": 987.82,
+   "end": 994.28,
+   "speaker": null,
+   "text": "working in journalism. But open data is one of my favorite topics to geek out on. Basically,"
+  },
+  {
+   "start": 994.28,
+   "end": 998.16,
+   "speaker": null,
+   "text": "it was something that really came actually as part of the Obama administration. He actually"
+  },
+  {
+   "start": 998.16,
+   "end": 1003.54,
+   "speaker": null,
+   "text": "established federal funding for a lot of our public and civic data as a part of government"
+  },
+  {
+   "start": 1003.54,
+   "end": 1008.36,
+   "speaker": null,
+   "text": "accountability and transparency. So there was actual federal grants that went out to make a"
+  },
+  {
+   "start": 1008.36,
+   "end": 1012.56,
+   "speaker": null,
+   "text": "lot of our civic data public. So there's a really cool example. I believe it's the city of"
+  },
+  {
+   "start": 1012.56,
+   "end": 1017.98,
+   "speaker": null,
+   "text": "Philadelphia that actually built a SimCity-like game off of their public data. It's so cool. It"
+  },
+  {
+   "start": 1017.98,
+   "end": 1022.44,
+   "speaker": null,
+   "text": "was like a grant given. Super fascinating. I'll link it to you and give it, it'll be in the"
+  },
+  {
+   "start": 1022.44,
+   "end": 1028.0,
+   "speaker": null,
+   "text": "plethora of show notes on all of that. But open data is just open, freely accessible, freely"
+  },
+  {
+   "start": 1028.0,
+   "end": 1033.28,
+   "speaker": null,
+   "text": "use data that is made available to the public. Love open data. I'm a participant in open data"
+  },
+  {
+   "start": 1033.28,
+   "end": 1038.12,
+   "speaker": null,
+   "text": "week, but when it's, it's been federally funded, it's not always the best thing to be federally"
+  },
+  {
+   "start": 1038.12,
+   "end": 1041.9,
+   "speaker": null,
+   "text": "funded. And like, we all know how government grants go. And if you aren't aware how government grants"
+  },
+  {
+   "start": 1041.9,
+   "end": 1046.44,
+   "speaker": null,
+   "text": "go, they're very niche specific and they run out and they're not always maintained. And it's not"
+  },
+  {
+   "start": 1046.44,
+   "end": 1051.18,
+   "speaker": null,
+   "text": "always the cool, sexy job that we have. So they're always not the best maintained or context"
+  },
+  {
+   "start": 1051.18,
+   "end": 1056.14,
+   "speaker": null,
+   "text": "applicants. Um, what a lot of these early machine learning models did and what a lot of machine"
+  },
+  {
+   "start": 1056.14,
+   "end": 1060.24,
+   "speaker": null,
+   "text": "learning models is these open data sets have given opportunities for people like myself"
+  },
+  {
+   "start": 1060.24,
+   "end": 1066.58,
+   "speaker": null,
+   "text": "to even learn how to do data science. I learned Python in open data week. I remember going back"
+  },
+  {
+   "start": 1066.58,
+   "end": 1071.76,
+   "speaker": null,
+   "text": "and like, let's get the traffic data in New York city. And it's like basic, you know, using curl"
+  },
+  {
+   "start": 1071.76,
+   "end": 1077.38,
+   "speaker": null,
+   "text": "and like getting things started for the first time. Can you query an API? Like they're not the"
+  },
+  {
+   "start": 1077.38,
+   "end": 1081.8,
+   "speaker": null,
+   "text": "most organized data sets out there. They're not the most clean. Sometimes you get some really"
+  },
+  {
+   "start": 1081.8,
+   "end": 1086.6,
+   "speaker": null,
+   "text": "messy garbage data. You know, the 2020 census is actually a great example. I was speaking to"
+  },
+  {
+   "start": 1086.6,
+   "end": 1090.58,
+   "speaker": null,
+   "text": "someone yesterday at the conference about this. The 2020 census was the first time that we were"
+  },
+  {
+   "start": 1090.58,
+   "end": 1095.3,
+   "speaker": null,
+   "text": "able to do it digitally. Well, she gave the example of like, you know, hey, I started the"
+  },
+  {
+   "start": 1095.3,
+   "end": 1099.96,
+   "speaker": null,
+   "text": "census on my phone. Oh no, the pot boiled over. Oops, I accidentally counted myself twice in the"
+  },
+  {
+   "start": 1099.96,
+   "end": 1105.38,
+   "speaker": null,
+   "text": "census. Or I didn't fill out my address. Or now I've got two people or a person who lives at this"
+  },
+  {
+   "start": 1105.38,
+   "end": 1111.6,
+   "speaker": null,
+   "text": "address or a typo. Crap. Now that's a very messy data set. So open data can be a problem. Let's go"
+  },
+  {
+   "start": 1111.6,
+   "end": 1117.02,
+   "speaker": null,
+   "text": "to like the practical application of this if you are working in open data or you are interested in"
+  },
+  {
+   "start": 1117.02,
+   "end": 1121.3,
+   "speaker": null,
+   "text": "getting more involved in open data um one of my favorite sources is like if you're publishing a"
+  },
+  {
+   "start": 1121.3,
+   "end": 1126.14,
+   "speaker": null,
+   "text": "story making tutorials making content put your data out there and put how you processed it and"
+  },
+  {
+   "start": 1126.14,
+   "end": 1129.92,
+   "speaker": null,
+   "text": "it's not just like one thing to put like your data out there but also how you processed it um"
+  },
+  {
+   "start": 1129.92,
+   "end": 1134.26,
+   "speaker": null,
+   "text": "in journalism you have this phrase how you frame the story is how the story or is how that you tell"
+  },
+  {
+   "start": 1134.26,
+   "end": 1141.28,
+   "speaker": null,
+   "text": "the story um leaving out details context or even how you came across the source can influence how"
+  },
+  {
+   "start": 1141.28,
+   "end": 1146.56,
+   "speaker": null,
+   "text": "the story comes across. Yeah, for sure. And that's, we see it especially evident in data-driven"
+  },
+  {
+   "start": 1146.56,
+   "end": 1151.32,
+   "speaker": null,
+   "text": "journalism and solutions journalism, which is interesting. And like, it's also can be really"
+  },
+  {
+   "start": 1151.32,
+   "end": 1155.98,
+   "speaker": null,
+   "text": "damaging to trust and reputation. But I think ML runs the same risk right now. If we're not"
+  },
+  {
+   "start": 1155.98,
+   "end": 1161.94,
+   "speaker": null,
+   "text": "transparent of here's how I prepared the data set, here's how I trained an annotator, or here's"
+  },
+  {
+   "start": 1161.94,
+   "end": 1166.38,
+   "speaker": null,
+   "text": "the tools that I used, or here's how I obtained the data in the first place. Yeah. And like you"
+  },
+  {
+   "start": 1166.38,
+   "end": 1173.4,
+   "speaker": null,
+   "text": "were saying that certain things like how you give instructions to a data annotator or how you set up"
+  },
+  {
+   "start": 1173.4,
+   "end": 1177.86,
+   "speaker": null,
+   "text": "your prompt that has such an influence on the downstream performance of these things but it's"
+  },
+  {
+   "start": 1177.86,
+   "end": 1183.22,
+   "speaker": null,
+   "text": "very frequently I've definitely found like the instructions you give data annotators is something"
+  },
+  {
+   "start": 1183.22,
+   "end": 1189.7,
+   "speaker": null,
+   "text": "very often left out of the story of how people tell like what they did right it's like oh we"
+  },
+  {
+   "start": 1189.7,
+   "end": 1195.84,
+   "speaker": null,
+   "text": "gathered this data with these labels okay well I can imagine like my own instead of instructions"
+  },
+  {
+   "start": 1195.84,
+   "end": 1200.88,
+   "speaker": null,
+   "text": "for getting those labels, but it could result in a totally different thing that's happening,"
+  },
+  {
+   "start": 1201.48,
+   "end": 1205.38,
+   "speaker": null,
+   "text": "like all sorts of biases and other things that go into that."
+  },
+  {
+   "start": 1205.72,
+   "end": 1208.08,
+   "speaker": null,
+   "text": "I mean, well, I have a perfect case example of this."
+  },
+  {
+   "start": 1208.56,
+   "end": 1212.6,
+   "speaker": null,
+   "text": "In January, we met many of the team members at Hartex and Label Studio met up."
+  },
+  {
+   "start": 1213.24,
+   "end": 1219.06,
+   "speaker": null,
+   "text": "Basically, we got our entire customer success and sales team and the community side of things"
+  },
+  {
+   "start": 1219.06,
+   "end": 1222.38,
+   "speaker": null,
+   "text": "and a bunch of our support engineers to all sit together."
+  },
+  {
+   "start": 1222.52,
+   "end": 1224.64,
+   "speaker": null,
+   "text": "And we had a data labeling competition for fun at the end."
+  },
+  {
+   "start": 1224.64,
+   "end": 1229.0,
+   "speaker": null,
+   "text": "and i had just finished like how did you get started with data labeling and like best practices"
+  },
+  {
+   "start": 1229.0,
+   "end": 1233.72,
+   "speaker": null,
+   "text": "and i was like easy like i'm gonna kick all of your butts like i was totally going in like hot"
+  },
+  {
+   "start": 1233.72,
+   "end": 1240.26,
+   "speaker": null,
+   "text": "shit and everything and like thinking well i sped through i was like whatever next great done and i"
+  },
+  {
+   "start": 1240.26,
+   "end": 1244.18,
+   "speaker": null,
+   "text": "like sped through because i was like speed was a metric but also accuracy well i sped through this"
+  },
+  {
+   "start": 1244.18,
+   "end": 1248.16,
+   "speaker": null,
+   "text": "thing because i was like whatever i'm gonna ace this i know the keyboard shortcuts like my set"
+  },
+  {
+   "start": 1248.16,
+   "end": 1253.28,
+   "speaker": null,
+   "text": "my systems are set up i had the lowest accuracy score everybody my data was all i was like you"
+  },
+  {
+   "start": 1253.28,
+   "end": 1258.12,
+   "speaker": null,
+   "text": "failed Aaron it was like I was like man I'm gonna go embarrass myself right now after all that crap"
+  },
+  {
+   "start": 1258.12,
+   "end": 1264.94,
+   "speaker": null,
+   "text": "I just talked yeah yeah I think um that's that's the other thing like I don't know if you have"
+  },
+  {
+   "start": 1264.94,
+   "end": 1270.64,
+   "speaker": null,
+   "text": "any encouragement here but like data scientists out there who have not like actively participated"
+  },
+  {
+   "start": 1270.64,
+   "end": 1276.16,
+   "speaker": null,
+   "text": "in like the data labeling process I think yeah that's like such a learning experience because"
+  },
+  {
+   "start": 1276.16,
+   "end": 1280.9,
+   "speaker": null,
+   "text": "like it gives you perspective even if in the future like you're not part of one of those"
+  },
+  {
+   "start": 1280.9,
+   "end": 1286.62,
+   "speaker": null,
+   "text": "processes, it gives you good questions to ask. If like, oh, someone gives you this data set that"
+  },
+  {
+   "start": 1286.62,
+   "end": 1291.58,
+   "speaker": null,
+   "text": "was labeled, you should probably ask a few follow-up questions about like, how did that go?"
+  },
+  {
+   "start": 1291.76,
+   "end": 1296.42,
+   "speaker": null,
+   "text": "What did you do there? Well, in academic research, you actually have to disclose things like, did you"
+  },
+  {
+   "start": 1296.42,
+   "end": 1300.2,
+   "speaker": null,
+   "text": "pay your annotators? Or how did you prepare the annotators when you're doing research? Because that"
+  },
+  {
+   "start": 1300.2,
+   "end": 1306.02,
+   "speaker": null,
+   "text": "can put so much of a bias on a model that is built off of that data. And that academic, like, you"
+  },
+  {
+   "start": 1306.02,
+   "end": 1309.88,
+   "speaker": null,
+   "text": "can't get peer-reviewed studies done without disclosing that information. It's part of data"
+  },
+  {
+   "start": 1309.88,
+   "end": 1314.9,
+   "speaker": null,
+   "text": "ethics now and one of the biggest things and we don't talk about it enough is how do you pay your"
+  },
+  {
+   "start": 1314.9,
+   "end": 1319.7,
+   "speaker": null,
+   "text": "annotators or do you outsource your annotators which isn't saying that's a bad thing to do but"
+  },
+  {
+   "start": 1319.7,
+   "end": 1323.64,
+   "speaker": null,
+   "text": "again we have to remember that so many of these models and I see it like I think a lot of it"
+  },
+  {
+   "start": 1323.64,
+   "end": 1328.28,
+   "speaker": null,
+   "text": "times it actually is probably I'm gonna guess here I don't know but I would be even wondering"
+  },
+  {
+   "start": 1328.28,
+   "end": 1333.14,
+   "speaker": null,
+   "text": "if these smaller models that are generated because they're generated at home or people"
+  },
+  {
+   "start": 1333.14,
+   "end": 1338.36,
+   "speaker": null,
+   "text": "dorking around on their computer they might even have more bias because we're not trading an"
+  },
+  {
+   "start": 1338.36,
+   "end": 1342.48,
+   "speaker": null,
+   "text": "annotator like i know when i'm goofing around with my naked and afraid data set i'm not annotating"
+  },
+  {
+   "start": 1342.48,
+   "end": 1348.26,
+   "speaker": null,
+   "text": "like i'm playing some 30 second goofing around stuff and watching youtube videos just seeing"
+  },
+  {
+   "start": 1348.26,
+   "end": 1354.34,
+   "speaker": null,
+   "text": "what's out there i'm not doing the work which is a problem yeah i guess kind of bringing things"
+  },
+  {
+   "start": 1354.34,
+   "end": 1360.12,
+   "speaker": null,
+   "text": "full circle a little bit like we started talking about like some of these like players and mo ops"
+  },
+  {
+   "start": 1360.12,
+   "end": 1366.96,
+   "speaker": null,
+   "text": "and sort of the ops around this process we talked about human feedback reinforcement learning we"
+  },
+  {
+   "start": 1366.96,
+   "end": 1373.66,
+   "speaker": null,
+   "text": "talked about open data what excites you about like the the trends that we're seeing and what"
+  },
+  {
+   "start": 1373.66,
+   "end": 1380.06,
+   "speaker": null,
+   "text": "impact they could have on on our industry moving forward maybe that's related to like people that"
+  },
+  {
+   "start": 1380.06,
+   "end": 1385.0,
+   "speaker": null,
+   "text": "weren't able to like participate in this process before the tooling's better so they can or maybe"
+  },
+  {
+   "start": 1385.0,
+   "end": 1389.32,
+   "speaker": null,
+   "text": "it's something totally different like around like tasks or other things that you see like in the"
+  },
+  {
+   "start": 1389.32,
+   "end": 1394.0,
+   "speaker": null,
+   "text": "future like what what are you you personally excited about like looking forward as you bring"
+  },
+  {
+   "start": 1394.0,
+   "end": 1397.9,
+   "speaker": null,
+   "text": "this stuff together? First off, I've been really impressed with like what the Hugging Face team is"
+  },
+  {
+   "start": 1397.9,
+   "end": 1401.88,
+   "speaker": null,
+   "text": "doing. I noticed the Hugging Face shirt. Um, the Hugging Face spaces have been amazing. We do have"
+  },
+  {
+   "start": 1401.88,
+   "end": 1406.2,
+   "speaker": null,
+   "text": "a label studio, a Hugging Face space, but the ability to get up and going in the browser has"
+  },
+  {
+   "start": 1406.2,
+   "end": 1411.46,
+   "speaker": null,
+   "text": "been super awesome. And, um, there is a talk I went to at PyData Berlin that's running stream"
+  },
+  {
+   "start": 1411.46,
+   "end": 1415.76,
+   "speaker": null,
+   "text": "lights. They're running entirely Python based models right in the browser and tools. I think"
+  },
+  {
+   "start": 1415.76,
+   "end": 1420.46,
+   "speaker": null,
+   "text": "there's a, it's binders. I believe is another tool that's doing another, again, very similar to"
+  },
+  {
+   "start": 1420.46,
+   "end": 1426.2,
+   "speaker": null,
+   "text": "notebook processing all in the browser makes it more accessible than ever before. And it's just"
+  },
+  {
+   "start": 1426.2,
+   "end": 1431.56,
+   "speaker": null,
+   "text": "really exciting, especially as like, I love that we have more people interested in this industry,"
+  },
+  {
+   "start": 1431.56,
+   "end": 1438.26,
+   "speaker": null,
+   "text": "but it's also not only the interest, but the tools to do it correctly and ethically. And again,"
+  },
+  {
+   "start": 1438.26,
+   "end": 1442.9,
+   "speaker": null,
+   "text": "jumping on my soapbox here, this is why the open data is so important. So putting when we can,"
+  },
+  {
+   "start": 1442.98,
+   "end": 1447.52,
+   "speaker": null,
+   "text": "putting our sources, our references, building in the public, building an open source and making"
+  },
+  {
+   "start": 1447.52,
+   "end": 1452.98,
+   "speaker": null,
+   "text": "kind of a almost, I don't want to say a paper trail, but like a show your work sort of process"
+  },
+  {
+   "start": 1452.98,
+   "end": 1459.3,
+   "speaker": null,
+   "text": "is really important for the future. Yeah. Awesome. That's great. And, um, as we kind of, uh, close"
+  },
+  {
+   "start": 1459.3,
+   "end": 1464.48,
+   "speaker": null,
+   "text": "out here, where can people find you online? And also tell us a little bit about your own podcast,"
+  },
+  {
+   "start": 1464.48,
+   "end": 1472.54,
+   "speaker": null,
+   "text": "which sounds awesome and like includes pickles. Yeah. Um, so I am available online at Aaron"
+  },
+  {
+   "start": 1472.54,
+   "end": 1478.22,
+   "speaker": null,
+   "text": "McHale on all the platforms, um, or Aaron dot bio has a link to everything that I'm at. You can"
+  },
+  {
+   "start": 1478.22,
+   "end": 1485.92,
+   "speaker": null,
+   "text": "also chase me down at label studio. So it's label studio, but the last.io is like a things, um,"
+  },
+  {
+   "start": 1485.96,
+   "end": 1489.66,
+   "speaker": null,
+   "text": "join the community, come hang out with me there. We have an open coming upcoming town hall and"
+  },
+  {
+   "start": 1489.66,
+   "end": 1495.66,
+   "speaker": null,
+   "text": "getting into more workshops. Um, so very excited about that. I also run the dev relish podcast."
+  },
+  {
+   "start": 1495.66,
+   "end": 1500.04,
+   "speaker": null,
+   "text": "So it's everything about DevRel and ish."
+  },
+  {
+   "start": 1500.46,
+   "end": 1503.04,
+   "speaker": null,
+   "text": "Also, you know, naturally, some people made sourdough bread."
+  },
+  {
+   "start": 1503.18,
+   "end": 1504.22,
+   "speaker": null,
+   "text": "I got into fermentation."
+  },
+  {
+   "start": 1504.9,
+   "end": 1509.66,
+   "speaker": null,
+   "text": "We got a fun pickle fact and cool pickle logos because you got to relish the developer moments."
+  },
+  {
+   "start": 1510.6,
+   "end": 1511.8,
+   "speaker": null,
+   "text": "Well, I open source."
+  },
+  {
+   "start": 1512.28,
+   "end": 1516.56,
+   "speaker": null,
+   "text": "Yeah, I this was definitely not a sour experience."
+  },
+  {
+   "start": 1516.78,
+   "end": 1518.2,
+   "speaker": null,
+   "text": "I've relished it very much."
+  },
+  {
+   "start": 1518.44,
+   "end": 1520.52,
+   "speaker": null,
+   "text": "Thank you so much for joining, Aaron."
+  },
+  {
+   "start": 1520.6,
+   "end": 1525.52,
+   "speaker": null,
+   "text": "It's been a great pleasure to talk to you and looking forward to following up with all the cool community."
+  },
+  {
+   "start": 1525.52,
+   "end": 1530.92,
+   "speaker": null,
+   "text": "stuff you got going on again people check out the show notes and uh thank you so much thank you so"
+  },
+  {
+   "start": 1530.92,
+   "end": 1546.46,
+   "speaker": null,
+   "text": "much this was a quite a big deal that we had going on here good one good one thank you for listening"
+  },
+  {
+   "start": 1546.46,
+   "end": 1553.3,
+   "speaker": null,
+   "text": "to practical ai your next step is to subscribe now if you haven't already and if you're a long"
+  },
+  {
+   "start": 1553.3,
+   "end": 1557.92,
+   "speaker": null,
+   "text": "time listener of the show help us reach more people by sharing practical ai with your friends"
+  },
+  {
+   "start": 1557.92,
+   "end": 1563.12,
+   "speaker": null,
+   "text": "and colleagues thanks once again to fastly and fly for partnering with us to bring you all change"
+  },
+  {
+   "start": 1563.12,
+   "end": 1569.58,
+   "speaker": null,
+   "text": "talk podcasts check out what they're up to at fastly.com and fly.io and to our beat freaking"
+  },
+  {
+   "start": 1569.58,
+   "end": 1574.68,
+   "speaker": null,
+   "text": "residents breakmaster cylinder for continuously cranking out the best beats in the biz that's all"
+  },
+  {
+   "start": 1574.68,
+   "end": 1576.58,
+   "speaker": null,
+   "text": "for now we'll talk to you again next time"
+  }
+ ]
+}
