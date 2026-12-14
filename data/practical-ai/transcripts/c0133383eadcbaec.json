@@ -1,0 +1,2688 @@
+{
+ "filename": "c0133383eadcbaec",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Tool calling and agents"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: It seems like everyone is uses the term “agent” differently these days. In this episode, Chris and Daniel dig into the details of tool calling and its connection to agents. They help clarify how LLMs can “talk to” and “interact with” other systems like databases, APIs,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "web apps, etc. Along the way they share related learning resources. Notion – Notion is a place where any team can write, plan, organize, and rediscover the joy of play. It’s a workspace designed not just for making progress, but getting inspired. Notion is for everyone — whether you’re a Fortune 500"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "company or freelance designer, starting a new startup or a student juggling classes and clubs. Featuring: Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: smolagents Hugging Face agents course Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 3.63,
+   "end": 11.45,
+   "speaker": null,
+   "text": "Welcome to Practical AI, the podcast that makes artificial intelligence practical, productive, and accessible to all."
+  },
+  {
+   "start": 11.85,
+   "end": 14.49,
+   "speaker": null,
+   "text": "If you like this show, you will love The Changelog."
+  },
+  {
+   "start": 14.67,
+   "end": 21.37,
+   "speaker": null,
+   "text": "It's news on Mondays, deep technical interviews on Wednesdays, and on Fridays, an awesome talk show for your weekend enjoyment."
+  },
+  {
+   "start": 21.85,
+   "end": 25.83,
+   "speaker": null,
+   "text": "Find us by searching for The Changelog wherever you get your podcasts."
+  },
+  {
+   "start": 26.03,
+   "end": 28.33,
+   "speaker": null,
+   "text": "Thanks to our partners at Fly.io."
+  },
+  {
+   "start": 28.71,
+   "end": 31.09,
+   "speaker": null,
+   "text": "Launch your AI apps in five minutes or less."
+  },
+  {
+   "start": 31.39,
+   "end": 33.33,
+   "speaker": null,
+   "text": "Learn how at Fly.io."
+  },
+  {
+   "start": 33.63,
+   "end": 57.52,
+   "speaker": null,
+   "text": "Welcome to another fully connected episode of the Practical AI podcast. In these fully connected episodes, Chris and I keep you updated with everything that's happening in the AI world."
+  },
+  {
+   "start": 57.52,
+   "end": 67.02,
+   "speaker": null,
+   "text": "If we can, there's a lot. And we try to give you some learning resources to level up your machine learning and AI game."
+  },
+  {
+   "start": 67.02,
+   "end": 73.06,
+   "speaker": null,
+   "text": "I'm Daniel Whitenack. I'm CEO at Prediction Guard, and I'm joined as always by my co-host,"
+  },
+  {
+   "start": 73.22,
+   "end": 78.1,
+   "speaker": null,
+   "text": "Chris Benson, who is a principal AI research engineer at Lockheed Martin. How are you doing,"
+  },
+  {
+   "start": 78.16,
+   "end": 82.04,
+   "speaker": null,
+   "text": "Chris? I'm doing great. I just don't know what we're going to talk about because just nothing"
+  },
+  {
+   "start": 82.04,
+   "end": 86.8,
+   "speaker": null,
+   "text": "ever happens in AI. There's nothing happening. There's never anything going on. Elon has done"
+  },
+  {
+   "start": 86.8,
+   "end": 95.12,
+   "speaker": null,
+   "text": "nothing. Ignore it. Oh my gosh. Elon is throwing spitwads at people again. He's, let's say,"
+  },
+  {
+   "start": 95.12,
+   "end": 99.84,
+   "speaker": null,
+   "text": "You know, he's been suing OpenAI and now he's put his bid out, you know, in the last few"
+  },
+  {
+   "start": 99.84,
+   "end": 102.2,
+   "speaker": null,
+   "text": "days for OpenAI."
+  },
+  {
+   "start": 102.78,
+   "end": 105.06,
+   "speaker": null,
+   "text": "That's where you are."
+  },
+  {
+   "start": 105.06,
+   "end": 110.66,
+   "speaker": null,
+   "text": "We are, the article that I saw was, we are not for sale, ChatGPT boss says."
+  },
+  {
+   "start": 111.66,
+   "end": 112.9,
+   "speaker": null,
+   "text": "I know."
+  },
+  {
+   "start": 113.1,
+   "end": 113.9,
+   "speaker": null,
+   "text": "Good old Sam."
+  },
+  {
+   "start": 114.08,
+   "end": 118.32,
+   "speaker": null,
+   "text": "Sam said, we're not for sale because, you know, the two of them really love each other."
+  },
+  {
+   "start": 118.38,
+   "end": 119.24,
+   "speaker": null,
+   "text": "Oh, yeah, definitely."
+  },
+  {
+   "start": 119.58,
+   "end": 124.02,
+   "speaker": null,
+   "text": "Elon Musk and Sam Altman, they are best friends."
+  },
+  {
+   "start": 124.42,
+   "end": 125.08,
+   "speaker": null,
+   "text": "Best friends."
+  },
+  {
+   "start": 125.12,
+   "end": 129.6,
+   "speaker": null,
+   "text": "that's how we'll report it here that's how we're reporting here because we always look for the"
+  },
+  {
+   "start": 129.6,
+   "end": 137.32,
+   "speaker": null,
+   "text": "the upside in the ai world here yeah i who knows the motivations behind behind billionaires it's a"
+  },
+  {
+   "start": 137.32,
+   "end": 144.04,
+   "speaker": null,
+   "text": "it's an interesting thing to watch it certainly spices up conversations in the work day and is a"
+  },
+  {
+   "start": 144.04,
+   "end": 150.96,
+   "speaker": null,
+   "text": "is a nice point of discussion with friends you know so yeah that's about that's about how i'm"
+  },
+  {
+   "start": 150.96,
+   "end": 157.2,
+   "speaker": null,
+   "text": "taking it the yes the that's that i would agree with that it's uh the the spats between billionaires"
+  },
+  {
+   "start": 157.2,
+   "end": 164.42,
+   "speaker": null,
+   "text": "uh just doesn't quite make it to my i not being a billionaire myself it doesn't quite make it onto"
+  },
+  {
+   "start": 164.42,
+   "end": 173.06,
+   "speaker": null,
+   "text": "my list of concerns yeah what do you think is kind of the trajectory with players like open ai you"
+  },
+  {
+   "start": 173.06,
+   "end": 181.52,
+   "speaker": null,
+   "text": "know there is someone someone was uh well the other thing that happened in the u.s was this this"
+  },
+  {
+   "start": 181.52,
+   "end": 185.58,
+   "speaker": null,
+   "text": "fits into maybe the other thing i was going to ask as well although i got sidetracked in my mind"
+  },
+  {
+   "start": 185.58,
+   "end": 191.14,
+   "speaker": null,
+   "text": "because i remember that there was a super bowl and there was a super bowl commercial that open ai"
+  },
+  {
+   "start": 191.14,
+   "end": 196.92,
+   "speaker": null,
+   "text": "had which well you know it was a it was a cool commercial i think i didn't know what it was going"
+  },
+  {
+   "start": 196.92,
+   "end": 203.52,
+   "speaker": null,
+   "text": "to be at first because it's just the artistic dots around you know forming scenes and then i"
+  },
+  {
+   "start": 203.52,
+   "end": 212.36,
+   "speaker": null,
+   "text": "think i gradually realized that this is those little dots on the open ai chat gpt app uh that"
+  },
+  {
+   "start": 212.36,
+   "end": 220.88,
+   "speaker": null,
+   "text": "you know expand and cool ad um and someone someone commented to me they spent like 14 million dollars"
+  },
+  {
+   "start": 220.88,
+   "end": 226.82,
+   "speaker": null,
+   "text": "or whatever a super bowl ad costs i don't i forget how much it was but i was like that's"
+  },
+  {
+   "start": 226.82,
+   "end": 234.88,
+   "speaker": null,
+   "text": "that's really nothing compared to what open AI is, is losing generally on hosting models and"
+  },
+  {
+   "start": 234.88,
+   "end": 241.96,
+   "speaker": null,
+   "text": "infrastructure. So yeah, that's what circles back to my other question, which was, yeah,"
+  },
+  {
+   "start": 241.96,
+   "end": 247.96,
+   "speaker": null,
+   "text": "what, what are your, what are your thoughts on, uh, I mean, if Elon doesn't buy open AI, what's,"
+  },
+  {
+   "start": 248.12,
+   "end": 253.12,
+   "speaker": null,
+   "text": "what's the future? I honestly don't know. Uh, I, and I gotta, I gotta be honest with you. I'm not"
+  },
+  {
+   "start": 253.12,
+   "end": 259.06,
+   "speaker": null,
+   "text": "sure that i care a whole lot i was thinking about that uh as we were leading into this is that"
+  },
+  {
+   "start": 259.06,
+   "end": 265.58,
+   "speaker": null,
+   "text": "you know i mean there's not a protagonist here from my standpoint there's not a side there's"
+  },
+  {
+   "start": 265.58,
+   "end": 273.52,
+   "speaker": null,
+   "text": "not a side that i'm for or against so much um you know you have elon with all the you know the the"
+  },
+  {
+   "start": 273.52,
+   "end": 280.32,
+   "speaker": null,
+   "text": "the adventure around elon musk and i say that word kind of tongue in cheek and then open ai and"
+  },
+  {
+   "start": 280.32,
+   "end": 286.06,
+   "speaker": null,
+   "text": "you know you know there is a kernel of truth to what elon says when he talks about it being you"
+  },
+  {
+   "start": 286.06,
+   "end": 291.36,
+   "speaker": null,
+   "text": "know going from being the non-profit with the grand vision that it started out with in the early"
+  },
+  {
+   "start": 291.36,
+   "end": 297.74,
+   "speaker": null,
+   "text": "days and then it has increasingly gone commercial uh and become for profit you know so it's another"
+  },
+  {
+   "start": 297.74,
+   "end": 304.62,
+   "speaker": null,
+   "text": "big uh it's another big giant ai company you know like the others and stuff it's i'm watching it"
+  },
+  {
+   "start": 304.62,
+   "end": 310.96,
+   "speaker": null,
+   "text": "with half an eye uh like everybody else in the world but uh not sure i just don't don't know and"
+  },
+  {
+   "start": 310.96,
+   "end": 316.34,
+   "speaker": null,
+   "text": "i'm not terribly sure i care yeah yeah is there somebody out there in our audience that is that"
+  },
+  {
+   "start": 316.34,
+   "end": 322.24,
+   "speaker": null,
+   "text": "is deeply concerned about this i i would love to i would love to hear somebody who is not elon or sam"
+  },
+  {
+   "start": 322.24,
+   "end": 330.48,
+   "speaker": null,
+   "text": "altman tell me why this is a big deal yeah maybe we'll leave it at that it's a it's a good point i"
+  },
+  {
+   "start": 330.48,
+   "end": 341.6,
+   "speaker": null,
+   "text": "I am interested in, you know, some of the dynamics like OpenAI released their deep research product."
+  },
+  {
+   "start": 341.6,
+   "end": 360.16,
+   "speaker": null,
+   "text": "So if you kind of look at the trajectory of what they're releasing, what they're doing, there's this deep research product, which is really geared towards this, you know, multi-step online information research type of task."
+  },
+  {
+   "start": 360.16,
+   "end": 376.46,
+   "speaker": null,
+   "text": "So, you know, going and looking at various, you know, trends across various sites with various data, reasoning, certain information, consolidating that, you know, contributing to some sort of research project."
+  },
+  {
+   "start": 376.46,
+   "end": 382.76,
+   "speaker": null,
+   "text": "And I find it interesting that, you know, OpenAI introduced this."
+  },
+  {
+   "start": 383.26,
+   "end": 389.9,
+   "speaker": null,
+   "text": "One of the dynamics I love watching is OpenAI releases the application level products."
+  },
+  {
+   "start": 390.08,
+   "end": 391.12,
+   "speaker": null,
+   "text": "So like deep research."
+  },
+  {
+   "start": 391.98,
+   "end": 396.26,
+   "speaker": null,
+   "text": "And then so I see the blog post by Hugging Face."
+  },
+  {
+   "start": 396.4,
+   "end": 398.42,
+   "speaker": null,
+   "text": "It was like the day after."
+  },
+  {
+   "start": 398.88,
+   "end": 401.72,
+   "speaker": null,
+   "text": "So they say yesterday OpenAI released deep research."
+  },
+  {
+   "start": 401.72,
+   "end": 408.26,
+   "speaker": null,
+   "text": "So this is a blog post that I'll link in the show notes from Hugging Face."
+  },
+  {
+   "start": 408.5,
+   "end": 423.32,
+   "speaker": null,
+   "text": "And basically, they just decided to make sure that they could reproduce the functionality with open source code, maybe some recently released models like DeepSeq models or others in 24 hours."
+  },
+  {
+   "start": 423.56,
+   "end": 426.58,
+   "speaker": null,
+   "text": "And then they wrote the blog post and released it."
+  },
+  {
+   "start": 426.58,
+   "end": 431.54,
+   "speaker": null,
+   "text": "I don't know how long of a 24 hours it was, but you see that dynamic happening."
+  },
+  {
+   "start": 431.72,
+   "end": 437.32,
+   "speaker": null,
+   "text": "So you see that with deep research and then you have, you know, the open deep research"
+  },
+  {
+   "start": 437.32,
+   "end": 437.86,
+   "speaker": null,
+   "text": "thing."
+  },
+  {
+   "start": 438.08,
+   "end": 445.3,
+   "speaker": null,
+   "text": "You see kind of the operator stuff where it's operating your screen, your browser window."
+  },
+  {
+   "start": 446.1,
+   "end": 450.02,
+   "speaker": null,
+   "text": "Now, earlier today, I was running Hugging Face Small Agents."
+  },
+  {
+   "start": 450.02,
+   "end": 454.8,
+   "speaker": null,
+   "text": "They have a web agent, which is essentially that it spins up a browser window."
+  },
+  {
+   "start": 455.08,
+   "end": 457.56,
+   "speaker": null,
+   "text": "It does certain tasks for you in the browser window."
+  },
+  {
+   "start": 457.56,
+   "end": 481.36,
+   "speaker": null,
+   "text": "You can type a prompt like, hey, find the most recent episode of Practical AI, summarize the topic, and then find seven other articles of a related topic, list them out in markdown format, and output that."
+  },
+  {
+   "start": 481.36,
+   "end": 486.24,
+   "speaker": null,
+   "text": "Something like that where it requires this sort of agent operating over the internet."
+  },
+  {
+   "start": 486.86,
+   "end": 488.6,
+   "speaker": null,
+   "text": "Super slick, super fun."
+  },
+  {
+   "start": 488.72,
+   "end": 494.06,
+   "speaker": null,
+   "text": "I would definitely recommend people, if they want to try that sort of thing, try the small"
+  },
+  {
+   "start": 494.06,
+   "end": 495.18,
+   "speaker": null,
+   "text": "agent's web agent."
+  },
+  {
+   "start": 495.64,
+   "end": 500.74,
+   "speaker": null,
+   "text": "But yeah, you see this kind of trend where at the application level, some of this is"
+  },
+  {
+   "start": 500.74,
+   "end": 507.62,
+   "speaker": null,
+   "text": "just, you know, it seems like you can't develop a moat generally there."
+  },
+  {
+   "start": 507.62,
+   "end": 522.32,
+   "speaker": null,
+   "text": "Now, you might be able to develop a kind of moat as a company in a specific domain or a vertical or with certain knowledge or proprietary data, right? But it's very hard at that kind of general application level, I would say."
+  },
+  {
+   "start": 522.32,
+   "end": 538.28,
+   "speaker": null,
+   "text": "I think, you know, I keep wondering as, you know, OpenAI had had a substantial lead and it was taking quite a period of time for a while for open source options and application, you know, level things to come about."
+  },
+  {
+   "start": 538.48,
+   "end": 544.82,
+   "speaker": null,
+   "text": "And we're and we've seen that the, you know, that time interval shrink tremendously here."
+  },
+  {
+   "start": 544.82,
+   "end": 568.16,
+   "speaker": null,
+   "text": "So, you know, and ironically, at the same time that Elon makes his $97 billion effort to buy OpenAI, but you can't help but wonder a little bit about what the future business model looks like, you know, to your point there about, you know, if it takes so, you never have time to create a moat, you know, if you're one of the main players."
+  },
+  {
+   "start": 568.16,
+   "end": 580.76,
+   "speaker": null,
+   "text": "Now, there's certainly business models for other players to come in their industry, as you just mentioned, and create capability because that's their thing and it's not something that the big boys are going to go after."
+  },
+  {
+   "start": 581.46,
+   "end": 597.02,
+   "speaker": null,
+   "text": "But as we've seen this interval between the commercial players and open source shrink to almost nothing, what do you think that means for the business models going forward for the Googles and the open AIs and the anthropics of the world?"
+  },
+  {
+   "start": 597.02,
+   "end": 626.16,
+   "speaker": null,
+   "text": "I mean, I think part of it is maybe this sort of integration in the kind of enterprise stack. And what I mean by that is the kind of bundle effect that you get from something like offerings from Microsoft. So, you know, absolutely no one in the world wants to use Teams because it's absolutely terrible. And I will go on record as saying that. Sorry for those that work on it."
+  },
+  {
+   "start": 626.16,
+   "end": 627.8,
+   "speaker": null,
+   "text": "I have to use it. I have no choice."
+  },
+  {
+   "start": 627.98,
+   "end": 632.22,
+   "speaker": null,
+   "text": "I guess, you know, you have a podcast, you have an opinion, but that's my opinion."
+  },
+  {
+   "start": 632.22,
+   "end": 646.04,
+   "speaker": null,
+   "text": "But, you know, I'm also not going to pay hundreds of thousands of dollars to Slack if I can just flip on Teams in, you know, in my Microsoft tenant and they already have all my data and all this stuff."
+  },
+  {
+   "start": 646.04,
+   "end": 660.24,
+   "speaker": null,
+   "text": "So the fact that they're tying in, you know, co-pilot and those licenses around co-pilot in an ecosystem that's already so embedded in the enterprise world, there is a very strong bundle effect there."
+  },
+  {
+   "start": 660.86,
+   "end": 670.9,
+   "speaker": null,
+   "text": "And yeah, it's very real. Right. And it doesn't mean that it's necessarily the best solution, but it is it is a solution depending on what you're looking for."
+  },
+  {
+   "start": 670.9,
+   "end": 677.52,
+   "speaker": null,
+   "text": "right at that kind of generic co-pilot level in a case where you have you need kind of single"
+  },
+  {
+   "start": 677.52,
+   "end": 685.8,
+   "speaker": null,
+   "text": "tenant meaning in theory the terms and service are my data is not being used in in certain ways"
+  },
+  {
+   "start": 685.8,
+   "end": 693.66,
+   "speaker": null,
+   "text": "that kind of gets that generic case but again like the real business value that a company has the way"
+  },
+  {
+   "start": 693.66,
+   "end": 699.06,
+   "speaker": null,
+   "text": "I see it is you've kind of got these generic cases where someone random is going to want to find a"
+  },
+  {
+   "start": 699.06,
+   "end": 705.78,
+   "speaker": null,
+   "text": "word document or paste in an email then you've got like the core business value right so a pharma"
+  },
+  {
+   "start": 705.78,
+   "end": 711.0,
+   "speaker": null,
+   "text": "company that has their most sensitive tiers of data that are the you know lifeblood of their"
+  },
+  {
+   "start": 711.0,
+   "end": 719.66,
+   "speaker": null,
+   "text": "company or a health care company or a finance company that has certain classifications or"
+  },
+  {
+   "start": 719.66,
+   "end": 725.08,
+   "speaker": null,
+   "text": "regulatory burdens around certain tiers of data it's a whole nother thing to think about integration"
+  },
+  {
+   "start": 725.08,
+   "end": 732.64,
+   "speaker": null,
+   "text": "of those tiers of data into a generic system like that, because they're a generic co-pilot"
+  },
+  {
+   "start": 732.64,
+   "end": 736.56,
+   "speaker": null,
+   "text": "system for those less sensitive tiers of data."
+  },
+  {
+   "start": 736.98,
+   "end": 741.64,
+   "speaker": null,
+   "text": "There's still something that needs to be solved at those other layers, which is where I think"
+  },
+  {
+   "start": 741.64,
+   "end": 749.56,
+   "speaker": null,
+   "text": "vertical AI players, but also tooling and infrastructure players can still make a lot"
+  },
+  {
+   "start": 749.56,
+   "end": 750.16,
+   "speaker": null,
+   "text": "of progress."
+  },
+  {
+   "start": 750.16,
+   "end": 776.58,
+   "speaker": null,
+   "text": "Do you think that the bundling that you're describing that's occurring between the vertical capabilities where they're producing these and open AI doing deep research or Google integrating Gemini into the Google suite, which they've been doing and trying to drive a premium from users for that, is that bundling going to be critical to them going forward?"
+  },
+  {
+   "start": 776.58,
+   "end": 792.36,
+   "speaker": null,
+   "text": "Or do you think that the open AIs of the world and, you know, and we've seen this historically with Google, maybe not in an AI context always, but driving into specialties where they, you know, they open up a new vertical underneath the umbrella and stuff."
+  },
+  {
+   "start": 792.44,
+   "end": 801.2,
+   "speaker": null,
+   "text": "Do you, you know, is open AI going to have to do that to survive since it's going to have open source chomping in its heels coming down the general path?"
+  },
+  {
+   "start": 801.86,
+   "end": 802.66,
+   "speaker": null,
+   "text": "Yeah, I don't know."
+  },
+  {
+   "start": 802.66,
+   "end": 805.32,
+   "speaker": null,
+   "text": "Oh, it could be by vertical."
+  },
+  {
+   "start": 805.72,
+   "end": 812.48,
+   "speaker": null,
+   "text": "It could be, I mean, you look at Palantir, for example, stock price soaring."
+  },
+  {
+   "start": 813.3,
+   "end": 819.36,
+   "speaker": null,
+   "text": "Most regular people aren't using a Palantir co-pilot in their day-to-day."
+  },
+  {
+   "start": 819.36,
+   "end": 828.5,
+   "speaker": null,
+   "text": "But they have that a certain market, particularly around DOD or defense or other areas."
+  },
+  {
+   "start": 828.5,
+   "end": 836.42,
+   "speaker": null,
+   "text": "they have really put a lot into serving that well with the less generic, but still fairly generic"
+  },
+  {
+   "start": 836.42,
+   "end": 843.98,
+   "speaker": null,
+   "text": "across different use cases set of functionalities. And that has served them well, at least from an"
+  },
+  {
+   "start": 843.98,
+   "end": 850.5,
+   "speaker": null,
+   "text": "outsider's perspective, if I'm looking at that. So it may be a specialization in terms of tools"
+  },
+  {
+   "start": 850.5,
+   "end": 857.46,
+   "speaker": null,
+   "text": "or vertical. It might also just be a segment of the market that you choose to focus on and is"
+  },
+  {
+   "start": 857.46,
+   "end": 863.56,
+   "speaker": null,
+   "text": "kind of the bread and butter. It's interesting because you've got all of these really end users"
+  },
+  {
+   "start": 863.56,
+   "end": 869.56,
+   "speaker": null,
+   "text": "direct to consumer traffic on open AI and these things now where a lot of what we had talked"
+  },
+  {
+   "start": 869.56,
+   "end": 874.68,
+   "speaker": null,
+   "text": "about before with data science and AI and machine learning was really enterprise focus, not direct"
+  },
+  {
+   "start": 874.68,
+   "end": 882.14,
+   "speaker": null,
+   "text": "to consumer. So allow me to throw one other layer onto this conversation as we circle back around to"
+  },
+  {
+   "start": 882.14,
+   "end": 888.4,
+   "speaker": null,
+   "text": "AGI ideas with, you know, kind of having artificial generalized intelligence being"
+  },
+  {
+   "start": 888.4,
+   "end": 895.22,
+   "speaker": null,
+   "text": "bantered about Sam Altman, uh, was, uh, just saying that, uh, he was expecting GPT five"
+  },
+  {
+   "start": 895.22,
+   "end": 901.76,
+   "speaker": null,
+   "text": "to be smarter than he was. And so as we look at that, you know, I think GPT three is smarter"
+  },
+  {
+   "start": 901.76,
+   "end": 910.62,
+   "speaker": null,
+   "text": "than I am. Me too. I agree with you, but, but with that, you know, with us, with that,"
+  },
+  {
+   "start": 910.62,
+   "end": 918.14,
+   "speaker": null,
+   "text": "the AGI chase continuing at this point. And we've heard with DeepSeek and all these others going in"
+  },
+  {
+   "start": 918.14,
+   "end": 923.94,
+   "speaker": null,
+   "text": "and talking about business models and bundling and such and exploring new verticals. How do you"
+  },
+  {
+   "start": 923.94,
+   "end": 930.66,
+   "speaker": null,
+   "text": "think that the AGI race fits into that? Yeah, maybe that's the piece that in my mind isn't"
+  },
+  {
+   "start": 930.66,
+   "end": 935.3,
+   "speaker": null,
+   "text": "really entering into my mind much in the same way that you don't think about Elon so much,"
+  },
+  {
+   "start": 935.3,
+   "end": 941.08,
+   "speaker": null,
+   "text": "which is probably good. Yeah, I think it's an interesting question and there's implications."
+  },
+  {
+   "start": 941.84,
+   "end": 947.52,
+   "speaker": null,
+   "text": "The questions that come into my mind at a more general level, which is what you could talk about"
+  },
+  {
+   "start": 947.52,
+   "end": 952.9,
+   "speaker": null,
+   "text": "it as AGI or not, I don't know. But the questions that come into my mind are more the downstream"
+  },
+  {
+   "start": 952.9,
+   "end": 959.96,
+   "speaker": null,
+   "text": "effects of some of these things. Are we building systems that enhance human agency rather than"
+  },
+  {
+   "start": 959.96,
+   "end": 967.82,
+   "speaker": null,
+   "text": "replace it? Are we building systems that allow us to trust more in human institutions or fear and"
+  },
+  {
+   "start": 967.82,
+   "end": 974.62,
+   "speaker": null,
+   "text": "distrust them more? Are we, you know, are we building systems that actually drive us more"
+  },
+  {
+   "start": 974.62,
+   "end": 981.86,
+   "speaker": null,
+   "text": "into isolation as individuals or into community together? I think those are, those are interesting"
+  },
+  {
+   "start": 981.86,
+   "end": 988.14,
+   "speaker": null,
+   "text": "kind of directions that, that are on my mind as I think about the more general side of this."
+  },
+  {
+   "start": 993.67,
+   "end": 999.77,
+   "speaker": null,
+   "text": "Well, there's no shortage of AI tools out there, but I'm loving Notion and I'm loving Notion AI."
+  },
+  {
+   "start": 1000.25,
+   "end": 1002.11,
+   "speaker": null,
+   "text": "I use Notion every day."
+  },
+  {
+   "start": 1002.49,
+   "end": 1003.27,
+   "speaker": null,
+   "text": "I love Notion."
+  },
+  {
+   "start": 1003.73,
+   "end": 1007.27,
+   "speaker": null,
+   "text": "It helps me organize so much for myself and for others."
+  },
+  {
+   "start": 1007.27,
+   "end": 1019.37,
+   "speaker": null,
+   "text": "I can make my own operating systems, my own, you know, processes and flows and things like that to just make it easy to do checklists, flows, etc."
+  },
+  {
+   "start": 1019.37,
+   "end": 1025.33,
+   "speaker": null,
+   "text": "that are very complex and share those with my team and others externally from our organization."
+  },
+  {
+   "start": 1026.11,
+   "end": 1031.29,
+   "speaker": null,
+   "text": "And Notion AI on top of it is just, wow, it's so cool. I can search all of my stuff in Notion,"
+  },
+  {
+   "start": 1031.65,
+   "end": 1038.03,
+   "speaker": null,
+   "text": "all of my docs, all of my things, all of my workflows, my projects, my workspaces. It's"
+  },
+  {
+   "start": 1038.03,
+   "end": 1043.11,
+   "speaker": null,
+   "text": "really astounding what they've done with Notion AI. And if you're new to Notion, Notion is your"
+  },
+  {
+   "start": 1043.11,
+   "end": 1049.83,
+   "speaker": null,
+   "text": "one place to connect your teams your tools your knowledge so that you're all empowered to do your"
+  },
+  {
+   "start": 1049.83,
+   "end": 1057.51,
+   "speaker": null,
+   "text": "most meaningful work and unlike other specialized tools or legacy suites that have you bouncing from"
+  },
+  {
+   "start": 1057.51,
+   "end": 1064.95,
+   "speaker": null,
+   "text": "six different apps notion seamlessly integrates it's infinitely flexible and it's also very"
+  },
+  {
+   "start": 1064.95,
+   "end": 1072.13,
+   "speaker": null,
+   "text": "beautiful and easy to use mobile desktop web shareable it's just all there and the fully"
+  },
+  {
+   "start": 1072.13,
+   "end": 1080.55,
+   "speaker": null,
+   "text": "integrated notion ai helps me and will help you to work faster write better think bigger and do"
+  },
+  {
+   "start": 1080.55,
+   "end": 1085.79,
+   "speaker": null,
+   "text": "tasks that normally take you hours to do it minutes or even seconds you can save time by"
+  },
+  {
+   "start": 1085.79,
+   "end": 1090.93,
+   "speaker": null,
+   "text": "writing faster by letting notion ai handle that first draft and give you some ideas to"
+  },
+  {
+   "start": 1090.93,
+   "end": 1096.71,
+   "speaker": null,
+   "text": "jumpstart a brainstorm or to turn your messy notes i know my notes are sometimes messy"
+  },
+  {
+   "start": 1096.71,
+   "end": 1101.71,
+   "speaker": null,
+   "text": "into something polished you can even automate tedious tasks like summarizing meeting notes"
+  },
+  {
+   "start": 1101.71,
+   "end": 1104.23,
+   "speaker": null,
+   "text": "or finding your next steps to do."
+  },
+  {
+   "start": 1104.79,
+   "end": 1106.99,
+   "speaker": null,
+   "text": "Notion AI does all this and more,"
+  },
+  {
+   "start": 1107.25,
+   "end": 1110.31,
+   "speaker": null,
+   "text": "and it frees you up to do the deep work you want to do."
+  },
+  {
+   "start": 1110.53,
+   "end": 1111.41,
+   "speaker": null,
+   "text": "The work that really matters,"
+  },
+  {
+   "start": 1111.49,
+   "end": 1114.93,
+   "speaker": null,
+   "text": "the work that is really profitable for you and your company."
+  },
+  {
+   "start": 1115.51,
+   "end": 1119.65,
+   "speaker": null,
+   "text": "And of course, Notion is used by over half of Fortune 500 companies"
+  },
+  {
+   "start": 1119.65,
+   "end": 1121.95,
+   "speaker": null,
+   "text": "and teams that use Notion send less email,"
+  },
+  {
+   "start": 1122.07,
+   "end": 1123.45,
+   "speaker": null,
+   "text": "they cancel more meetings,"
+  },
+  {
+   "start": 1123.55,
+   "end": 1125.37,
+   "speaker": null,
+   "text": "they save time searching for their work"
+  },
+  {
+   "start": 1125.37,
+   "end": 1127.69,
+   "speaker": null,
+   "text": "and reduce spending on tools,"
+  },
+  {
+   "start": 1127.79,
+   "end": 1130.27,
+   "speaker": null,
+   "text": "which kind of helps everyone be on the same page."
+  },
+  {
+   "start": 1130.65,
+   "end": 1131.63,
+   "speaker": null,
+   "text": "Try Notion today for free."
+  },
+  {
+   "start": 1131.71,
+   "end": 1143.33,
+   "speaker": null,
+   "text": "When you go to Notion.com slash practical AI, that's all lowercase letters, Notion.com slash practical AI to try the powerful, easy to use Notion AI today."
+  },
+  {
+   "start": 1143.71,
+   "end": 1146.05,
+   "speaker": null,
+   "text": "And when you use our link, of course, you are supporting this show."
+  },
+  {
+   "start": 1146.33,
+   "end": 1147.03,
+   "speaker": null,
+   "text": "And we love that."
+  },
+  {
+   "start": 1147.35,
+   "end": 1150.07,
+   "speaker": null,
+   "text": "Notion.com slash practical AI."
+  },
+  {
+   "start": 1150.51,
+   "end": 1160.05,
+   "speaker": null,
+   "text": "Well, Chris, we talked a little bit about tools and agents."
+  },
+  {
+   "start": 1160.63,
+   "end": 1164.85,
+   "speaker": null,
+   "text": "Well, agents generally, the web agents, the deep research things."
+  },
+  {
+   "start": 1165.39,
+   "end": 1172.49,
+   "speaker": null,
+   "text": "And we've kind of talked about tool calling and the connection to agents at certain points on"
+  },
+  {
+   "start": 1172.49,
+   "end": 1182.15,
+   "speaker": null,
+   "text": "the show. But I don't think we've really dug into the detail in a way that maybe will make"
+  },
+  {
+   "start": 1182.15,
+   "end": 1189.31,
+   "speaker": null,
+   "text": "things clear for people. I still see a lot of confusion around this. Even in my day-to-day as"
+  },
+  {
+   "start": 1189.31,
+   "end": 1196.79,
+   "speaker": null,
+   "text": "I'm talking to customers, the question of, well, how do I make an LLM talk to this system,"
+  },
+  {
+   "start": 1197.19,
+   "end": 1205.57,
+   "speaker": null,
+   "text": "right? Or how do I, you know, that deep research tool, how do I make an LLM go and do a thing,"
+  },
+  {
+   "start": 1205.87,
+   "end": 1212.09,
+   "speaker": null,
+   "text": "right? That's often how the question comes. And what I think I realize when I'm hearing those"
+  },
+  {
+   "start": 1212.09,
+   "end": 1220.41,
+   "speaker": null,
+   "text": "questions is there's kind of a fundamental misunderstanding of what the LLM does and how"
+  },
+  {
+   "start": 1220.41,
+   "end": 1228.63,
+   "speaker": null,
+   "text": "it's tied into a framework, which you might call tool calling. You might call agentic that the names"
+  },
+  {
+   "start": 1228.63,
+   "end": 1233.81,
+   "speaker": null,
+   "text": "kind of get mushed around a lot these days, unfortunately. They do. I was thinking that"
+  },
+  {
+   "start": 1233.81,
+   "end": 1238.85,
+   "speaker": null,
+   "text": "as you were saying all that, and then you got, that's literally, it was in my head in terms of"
+  },
+  {
+   "start": 1238.85,
+   "end": 1243.61,
+   "speaker": null,
+   "text": "the misuse of different names of these technologies and what's doing what."
+  },
+  {
+   "start": 1243.95,
+   "end": 1245.51,
+   "speaker": null,
+   "text": "Yeah, yeah, exactly."
+  },
+  {
+   "start": 1245.85,
+   "end": 1251.55,
+   "speaker": null,
+   "text": "So in my mind, so this is, I'm feeling very opinionated today."
+  },
+  {
+   "start": 1251.73,
+   "end": 1252.39,
+   "speaker": null,
+   "text": "I don't know why."
+  },
+  {
+   "start": 1252.39,
+   "end": 1253.57,
+   "speaker": null,
+   "text": "Go for it. Excellent."
+  },
+  {
+   "start": 1253.57,
+   "end": 1260.53,
+   "speaker": null,
+   "text": "In my mind, how I kind of draw the lines here, there's, you know, of course, models,"
+  },
+  {
+   "start": 1260.71,
+   "end": 1266.57,
+   "speaker": null,
+   "text": "large language models, they predict probable text, they generate, they generate text or"
+  },
+  {
+   "start": 1266.57,
+   "end": 1271.97,
+   "speaker": null,
+   "text": "images or whatever you want them to generate then there's other systems kind of over on the other"
+  },
+  {
+   "start": 1271.97,
+   "end": 1280.61,
+   "speaker": null,
+   "text": "side so you could think of you know your email or your bank account or an external system like an"
+  },
+  {
+   "start": 1280.61,
+   "end": 1286.61,
+   "speaker": null,
+   "text": "Airbnb where I might want to make a reservation or my company's database right which contains"
+  },
+  {
+   "start": 1286.61,
+   "end": 1294.31,
+   "speaker": null,
+   "text": "transactional data or another system that I use like HubSpot or all of these types of things"
+  },
+  {
+   "start": 1294.31,
+   "end": 1303.71,
+   "speaker": null,
+   "text": "There's all of these other things. And to ask a question, well, how could an LLM go and create a"
+  },
+  {
+   "start": 1303.71,
+   "end": 1312.29,
+   "speaker": null,
+   "text": "new deal for me in HubSpot? It just hurts me when you phrase it like that. It causes pain in my head."
+  },
+  {
+   "start": 1312.91,
+   "end": 1319.35,
+   "speaker": null,
+   "text": "But that's how people phrase it, to be clear. These questions are the questions that come up"
+  },
+  {
+   "start": 1319.35,
+   "end": 1327.25,
+   "speaker": null,
+   "text": "every day. So the question is often phrased, how do I make the LLM create a new deal for me"
+  },
+  {
+   "start": 1327.25,
+   "end": 1336.01,
+   "speaker": null,
+   "text": "in HubSpot? So right in that phrasing, to your point, I don't know, what makes you cringe about"
+  },
+  {
+   "start": 1336.01,
+   "end": 1343.07,
+   "speaker": null,
+   "text": "that? It's just that's a fingernails on the chalkboard kind of moment for me. To answer"
+  },
+  {
+   "start": 1343.07,
+   "end": 1349.01,
+   "speaker": null,
+   "text": "that question, in the six and a half years that we've been doing the show, and we have evolved"
+  },
+  {
+   "start": 1349.01,
+   "end": 1354.01,
+   "speaker": null,
+   "text": "through a number of technologies, you know, that at each point in time where the hot thing"
+  },
+  {
+   "start": 1354.01,
+   "end": 1359.43,
+   "speaker": null,
+   "text": "and inevitably people focus in on just that for a while. But right now we're at a point where"
+  },
+  {
+   "start": 1359.43,
+   "end": 1366.31,
+   "speaker": null,
+   "text": "generative and LLM the last few years have been the hot thing. And we forget that they don't"
+  },
+  {
+   "start": 1366.31,
+   "end": 1371.87,
+   "speaker": null,
+   "text": "necessarily do everything out there. It's not, you know, people will say LLM. In fact, they only do"
+  },
+  {
+   "start": 1371.87,
+   "end": 1378.17,
+   "speaker": null,
+   "text": "one thing. That's exactly right. And not only that, but, but there might be an AI architecture"
+  },
+  {
+   "start": 1378.17,
+   "end": 1381.19,
+   "speaker": null,
+   "text": "that could do the thing that they want to talk about,"
+  },
+  {
+   "start": 1381.31,
+   "end": 1383.51,
+   "speaker": null,
+   "text": "but it's not necessarily the thing that they're talking about"
+  },
+  {
+   "start": 1383.51,
+   "end": 1384.37,
+   "speaker": null,
+   "text": "and they're mislabeling."
+  },
+  {
+   "start": 1384.39,
+   "end": 1385.17,
+   "speaker": null,
+   "text": "It's not the model."
+  },
+  {
+   "start": 1385.33,
+   "end": 1386.19,
+   "speaker": null,
+   "text": "It's not the model."
+  },
+  {
+   "start": 1386.61,
+   "end": 1389.27,
+   "speaker": null,
+   "text": "And so that's the fingers on the chalkboard."
+  },
+  {
+   "start": 1390.73,
+   "end": 1392.69,
+   "speaker": null,
+   "text": "We've kind of talked about this over the last year,"
+  },
+  {
+   "start": 1392.77,
+   "end": 1395.35,
+   "speaker": null,
+   "text": "the tunnel vision of the generative AI era,"
+  },
+  {
+   "start": 1395.97,
+   "end": 1398.73,
+   "speaker": null,
+   "text": "in terms of everyone focusing on that."
+  },
+  {
+   "start": 1398.89,
+   "end": 1402.53,
+   "speaker": null,
+   "text": "But it's to the point that there are other technologies in the mix"
+  },
+  {
+   "start": 1402.53,
+   "end": 1405.41,
+   "speaker": null,
+   "text": "and there is a technology that will do the thing they want to do."
+  },
+  {
+   "start": 1405.41,
+   "end": 1407.63,
+   "speaker": null,
+   "text": "They're just not picking the right one"
+  },
+  {
+   "start": 1407.63,
+   "end": 1414.47,
+   "speaker": null,
+   "text": "in the way that they're verbalizing it so yeah yeah so let's let's maybe break this down into"
+  },
+  {
+   "start": 1414.47,
+   "end": 1419.65,
+   "speaker": null,
+   "text": "components so so let's say there's the lm you know we'll just talk about text now certainly"
+  },
+  {
+   "start": 1419.65,
+   "end": 1425.53,
+   "speaker": null,
+   "text": "there's multimodal and all that stuff but just think about text there's the lm which all it does"
+  },
+  {
+   "start": 1425.53,
+   "end": 1433.15,
+   "speaker": null,
+   "text": "is complete probable text so i could you know ask it to auto complete i could ask it to write"
+  },
+  {
+   "start": 1433.15,
+   "end": 1438.89,
+   "speaker": null,
+   "text": "something for me. I could ask it to generate something for me. That's what it does. Then"
+  },
+  {
+   "start": 1438.89,
+   "end": 1444.09,
+   "speaker": null,
+   "text": "there's the system. Let's say we'll take the HubSpot example since I use that. HubSpot,"
+  },
+  {
+   "start": 1444.19,
+   "end": 1451.29,
+   "speaker": null,
+   "text": "for those that aren't familiar, it's a popular CRM solution for those that maybe don't want to"
+  },
+  {
+   "start": 1451.29,
+   "end": 1459.77,
+   "speaker": null,
+   "text": "mess with Salesforce and all of that world. So HubSpot, I can create a deal associated with maybe"
+  },
+  {
+   "start": 1459.77,
+   "end": 1466.05,
+   "speaker": null,
+   "text": "sales lead I have, right? That is its own software system that's hosted by HubSpot, right?"
+  },
+  {
+   "start": 1466.77,
+   "end": 1473.99,
+   "speaker": null,
+   "text": "And I actually, I don't know this, but I assume HubSpot has an API, a REST API, meaning you"
+  },
+  {
+   "start": 1473.99,
+   "end": 1480.25,
+   "speaker": null,
+   "text": "could programmatically interact with HubSpot. This is how apps on HubSpot work, right? An app on"
+  },
+  {
+   "start": 1480.25,
+   "end": 1487.79,
+   "speaker": null,
+   "text": "HubSpot is regular good old-fashioned code that maybe allows you to add these fields to these"
+  },
+  {
+   "start": 1487.79,
+   "end": 1493.27,
+   "speaker": null,
+   "text": "records or retrieve this data or report on this data. That's just good old-fashioned code. It uses"
+  },
+  {
+   "start": 1493.27,
+   "end": 1499.43,
+   "speaker": null,
+   "text": "the API. So this is a separate system. And so there's really no connection between, there can"
+  },
+  {
+   "start": 1499.43,
+   "end": 1505.89,
+   "speaker": null,
+   "text": "be no connection directly between the LLM, which generates text, and this other system out there"
+  },
+  {
+   "start": 1505.89,
+   "end": 1511.85,
+   "speaker": null,
+   "text": "that's a CRM that does certain things. There's no connection between the two. Except in the middle"
+  },
+  {
+   "start": 1511.85,
+   "end": 1520.95,
+   "speaker": null,
+   "text": "of that there can be this process which i would generally say i would categorize as tool calling"
+  },
+  {
+   "start": 1520.95,
+   "end": 1528.79,
+   "speaker": null,
+   "text": "generally or function calling which let's say that you wrote a good old-fashioned software"
+  },
+  {
+   "start": 1528.79,
+   "end": 1537.45,
+   "speaker": null,
+   "text": "function that creates a deal in hubspot via the rest api of hubspot right that has nothing to do"
+  },
+  {
+   "start": 1537.45,
+   "end": 1543.03,
+   "speaker": null,
+   "text": "with AI. It's just a software function where you tell me the email of the person, the name,"
+  },
+  {
+   "start": 1543.13,
+   "end": 1548.63,
+   "speaker": null,
+   "text": "the company. I'm going to go in and create the deal in HubSpot via the API. So there's a function."
+  },
+  {
+   "start": 1549.01,
+   "end": 1556.07,
+   "speaker": null,
+   "text": "You give me these arguments. I'm going to create the deal in HubSpot. Okay. Still no connection to"
+  },
+  {
+   "start": 1556.07,
+   "end": 1566.57,
+   "speaker": null,
+   "text": "the LLM. But if I then ask the LLM to say, hey, I have this customer information, email name,"
+  },
+  {
+   "start": 1566.57,
+   "end": 1574.49,
+   "speaker": null,
+   "text": "etc generate the arguments for me to call this function which takes these specific arguments"
+  },
+  {
+   "start": 1574.49,
+   "end": 1581.01,
+   "speaker": null,
+   "text": "then the llm could generate the necessary arguments to call that function and if you"
+  },
+  {
+   "start": 1581.01,
+   "end": 1586.29,
+   "speaker": null,
+   "text": "create a link between the function and the output of the llm so the llm is still not"
+  },
+  {
+   "start": 1586.29,
+   "end": 1592.51,
+   "speaker": null,
+   "text": "really doing anything other than generating text but in your code you literally take the output of"
+  },
+  {
+   "start": 1592.51,
+   "end": 1600.01,
+   "speaker": null,
+   "text": "the LLM and you put it into the input of that function now you could put something on the front"
+  },
+  {
+   "start": 1600.01,
+   "end": 1607.77,
+   "speaker": null,
+   "text": "end into the LLM and have the result be a flow of data out of the LLM into the function and then"
+  },
+  {
+   "start": 1607.77,
+   "end": 1614.53,
+   "speaker": null,
+   "text": "into the HubSpot API so that's sort of how this tool calling function calling thing works which"
+  },
+  {
+   "start": 1614.53,
+   "end": 1620.59,
+   "speaker": null,
+   "text": "which makes perfect sense and that's standard software development you know that's the only"
+  },
+  {
+   "start": 1620.59,
+   "end": 1625.27,
+   "speaker": null,
+   "text": "thing that is different there is the fact that the the function parameters that you're using"
+  },
+  {
+   "start": 1625.27,
+   "end": 1630.43,
+   "speaker": null,
+   "text": "have been generated by the llm which is a generative model perfect that's what it does"
+  },
+  {
+   "start": 1630.43,
+   "end": 1637.21,
+   "speaker": null,
+   "text": "and and there are some special things related to this in the sense that you know uh if you look"
+  },
+  {
+   "start": 1637.21,
+   "end": 1644.13,
+   "speaker": null,
+   "text": "back in time at llms first we had kind of really good autocomplete models because that was a meta"
+  },
+  {
+   "start": 1644.13,
+   "end": 1649.63,
+   "speaker": null,
+   "text": "task for people you know training language models then people figured out oh i kind of want"
+  },
+  {
+   "start": 1649.63,
+   "end": 1655.93,
+   "speaker": null,
+   "text": "to use these as general instruction following models, right? And so they develop specific"
+  },
+  {
+   "start": 1655.93,
+   "end": 1664.57,
+   "speaker": null,
+   "text": "prompt formats and prompt data sets to fine tune LLMs for specifically instruction following,"
+  },
+  {
+   "start": 1664.91,
+   "end": 1671.25,
+   "speaker": null,
+   "text": "right? So here's your system message. Here's the message I'm providing you. Give me the assistant"
+  },
+  {
+   "start": 1671.25,
+   "end": 1677.41,
+   "speaker": null,
+   "text": "response. And they trained it on a bunch of general instruction following things. Well,"
+  },
+  {
+   "start": 1677.41,
+   "end": 1682.75,
+   "speaker": null,
+   "text": "they've done the same thing now because they've realized, oh, a lot of people want to do this tool"
+  },
+  {
+   "start": 1682.75,
+   "end": 1689.41,
+   "speaker": null,
+   "text": "or function calling mechanism. So certain people, including OpenAI in a closed sense,"
+  },
+  {
+   "start": 1689.53,
+   "end": 1695.27,
+   "speaker": null,
+   "text": "but others in an open sense like Noose Research, who we had on the show, they have a data set called"
+  },
+  {
+   "start": 1695.27,
+   "end": 1703.51,
+   "speaker": null,
+   "text": "Hermes. This includes a set of prompts that are related to function calling specifically. So"
+  },
+  {
+   "start": 1703.51,
+   "end": 1709.53,
+   "speaker": null,
+   "text": "they've given a huge number of examples of function calling prompts to a model that they"
+  },
+  {
+   "start": 1709.53,
+   "end": 1717.39,
+   "speaker": null,
+   "text": "would train like a Llama model. And now you have Hermes, Llama 3.170b. It's been fine-tuned to"
+  },
+  {
+   "start": 1717.39,
+   "end": 1724.17,
+   "speaker": null,
+   "text": "follow that Hermes style prompt format for function calling, which means it kind of has"
+  },
+  {
+   "start": 1724.17,
+   "end": 1729.67,
+   "speaker": null,
+   "text": "an advantage if you like, or certain models that have been trained with these examples have an"
+  },
+  {
+   "start": 1729.67,
+   "end": 1735.97,
+   "speaker": null,
+   "text": "advantage specifically for that function calling task right so there is an ai element in the sense"
+  },
+  {
+   "start": 1735.97,
+   "end": 1740.35,
+   "speaker": null,
+   "text": "that some models are better at this than others because of the way that they've been trained"
+  },
+  {
+   "start": 1740.35,
+   "end": 1746.23,
+   "speaker": null,
+   "text": "and there's certain prompt formats that are special and you'll get better performance if"
+  },
+  {
+   "start": 1746.23,
+   "end": 1754.39,
+   "speaker": null,
+   "text": "you use those prompt formats or if you use a model server like vllm that supports or has the inbuilt"
+  },
+  {
+   "start": 1754.39,
+   "end": 1760.17,
+   "speaker": null,
+   "text": "translation to those prompt formats, et cetera. So there is an AI element of it,"
+  },
+  {
+   "start": 1760.17,
+   "end": 1766.37,
+   "speaker": null,
+   "text": "but it's only in the sense that you're preparing the model for this type of use case rather than"
+  },
+  {
+   "start": 1766.37,
+   "end": 1771.11,
+   "speaker": null,
+   "text": "connecting. There's some inbuilt connection of the model to something external."
+  },
+  {
+   "start": 1771.93,
+   "end": 1779.27,
+   "speaker": null,
+   "text": "So I'm curious, can you tie in the tool calling into what might be considered a full"
+  },
+  {
+   "start": 1779.27,
+   "end": 1786.37,
+   "speaker": null,
+   "text": "you know agentic implementation what's what's the leap there if any yeah interesting question"
+  },
+  {
+   "start": 1786.37,
+   "end": 1796.19,
+   "speaker": null,
+   "text": "because people use the term agent very loosely so some people would say what i just described"
+  },
+  {
+   "start": 1796.19,
+   "end": 1801.39,
+   "speaker": null,
+   "text": "even just that chain of processing so i put something in the front end of the lm"
+  },
+  {
+   "start": 1801.39,
+   "end": 1809.77,
+   "speaker": null,
+   "text": "deal is created in HubSpot, that might be considered an agent, my HubSpot deal creation"
+  },
+  {
+   "start": 1809.77,
+   "end": 1818.57,
+   "speaker": null,
+   "text": "agent. I would say that's really just a tool calling example of how to use an LLM. In my mind,"
+  },
+  {
+   "start": 1818.57,
+   "end": 1827.71,
+   "speaker": null,
+   "text": "what separates out the agentic side of things is where you have some sort of orchestration"
+  },
+  {
+   "start": 1827.71,
+   "end": 1836.67,
+   "speaker": null,
+   "text": "performed by the LLM. So what I mean by that is you have a set of tools. So let's say I have"
+  },
+  {
+   "start": 1836.67,
+   "end": 1846.61,
+   "speaker": null,
+   "text": "access to Airbnb's API and Kayak's API and United Airlines API or like whatever other travel"
+  },
+  {
+   "start": 1846.61,
+   "end": 1855.35,
+   "speaker": null,
+   "text": "things I need to do, maybe my Gmail for various things. And I say, hey, I need to book a car"
+  },
+  {
+   "start": 1855.35,
+   "end": 1862.87,
+   "speaker": null,
+   "text": "next week for my trip to wherever, right? That input could then be processed through the LLM,"
+  },
+  {
+   "start": 1862.87,
+   "end": 1869.55,
+   "speaker": null,
+   "text": "not to call a single tool, but first as an objective to determine what tools to call"
+  },
+  {
+   "start": 1869.55,
+   "end": 1876.43,
+   "speaker": null,
+   "text": "and in what sequence with what dependencies. Try to do a first step of that and then re-evaluate"
+  },
+  {
+   "start": 1876.43,
+   "end": 1881.35,
+   "speaker": null,
+   "text": "and then do the next step until you reach the objective, right? So first, in order to book my"
+  },
+  {
+   "start": 1881.35,
+   "end": 1886.69,
+   "speaker": null,
+   "text": "thing, I need to know when my flight is. So I go to my Gmail and I look for the confirmation, right?"
+  },
+  {
+   "start": 1887.27,
+   "end": 1894.53,
+   "speaker": null,
+   "text": "Or, you know, second, I use that date in the Kayak API to look for choices. And then I evaluate"
+  },
+  {
+   "start": 1894.53,
+   "end": 1899.81,
+   "speaker": null,
+   "text": "those choices and then I use it to book the reservation. So there's a series of steps that"
+  },
+  {
+   "start": 1899.81,
+   "end": 1905.89,
+   "speaker": null,
+   "text": "might call different tools or systems. You know, it could be data sources, unstructured or structured"
+  },
+  {
+   "start": 1905.89,
+   "end": 1913.15,
+   "speaker": null,
+   "text": "data sources like a database or a rag system and so that thing that i talked about like that hubspot"
+  },
+  {
+   "start": 1913.15,
+   "end": 1920.95,
+   "speaker": null,
+   "text": "deal creation tool might be one of those tools in an agentic system where an agent could choose to"
+  },
+  {
+   "start": 1920.95,
+   "end": 1925.29,
+   "speaker": null,
+   "text": "use it at certain points and i'm being i'm anthropomorphizing here it's not choosing"
+  },
+  {
+   "start": 1925.29,
+   "end": 1931.03,
+   "speaker": null,
+   "text": "anything right but it's useful to talk about it sometimes in that way so forgive me it's choosing"
+  },
+  {
+   "start": 1931.03,
+   "end": 1936.17,
+   "speaker": null,
+   "text": "to use that tool in one case and maybe other tools and other sequences in other cases."
+  },
+  {
+   "start": 1936.73,
+   "end": 1941.83,
+   "speaker": null,
+   "text": "In my mind, that's what really distinguishes the agentic side from just the tool calling"
+  },
+  {
+   "start": 1941.83,
+   "end": 1942.21,
+   "speaker": null,
+   "text": "side."
+  },
+  {
+   "start": 1958.08,
+   "end": 1961.58,
+   "speaker": null,
+   "text": "Well, Chris, it's fun to talk about some of the agents thing."
+  },
+  {
+   "start": 1961.58,
+   "end": 1967.18,
+   "speaker": null,
+   "text": "Normally, we wait till the end of the episode to share some learning resources."
+  },
+  {
+   "start": 1967.44,
+   "end": 1973.54,
+   "speaker": null,
+   "text": "But since we've been talking about tool calling and agents, I just wanted to mention this"
+  },
+  {
+   "start": 1973.54,
+   "end": 1975.52,
+   "speaker": null,
+   "text": "new course by Hugging Face."
+  },
+  {
+   "start": 1975.52,
+   "end": 1987.22,
+   "speaker": null,
+   "text": "So they now have an agents course, which I think was just released and is coming out live on YouTube, if I understand correctly."
+  },
+  {
+   "start": 1988.22,
+   "end": 2001.22,
+   "speaker": null,
+   "text": "And so in the course, they talk about studying AI agents in theory, design and practice, using established libraries like small agents, link chain, llama index, sharing your agents, evaluating your agents."
+  },
+  {
+   "start": 2001.22,
+   "end": 2005.32,
+   "speaker": null,
+   "text": "And then at the end, you earn a nice certificate."
+  },
+  {
+   "start": 2005.7,
+   "end": 2010.46,
+   "speaker": null,
+   "text": "So plug for the Hugging Face Agents course."
+  },
+  {
+   "start": 2010.46,
+   "end": 2015.2,
+   "speaker": null,
+   "text": "If those of you out there are intrigued by some of the tool calling and agent stuff, it"
+  },
+  {
+   "start": 2015.2,
+   "end": 2016.12,
+   "speaker": null,
+   "text": "seems like a good one."
+  },
+  {
+   "start": 2016.66,
+   "end": 2021.42,
+   "speaker": null,
+   "text": "Yeah, as we record this, yeah, they're actually doing it in about an hour and 20 minutes from"
+  },
+  {
+   "start": 2021.42,
+   "end": 2022.92,
+   "speaker": null,
+   "text": "right now as we record the show."
+  },
+  {
+   "start": 2023.08,
+   "end": 2024.82,
+   "speaker": null,
+   "text": "It'll be passed by the time you're listening."
+  },
+  {
+   "start": 2024.92,
+   "end": 2026.16,
+   "speaker": null,
+   "text": "If you're listening, you missed it."
+  },
+  {
+   "start": 2026.36,
+   "end": 2027.04,
+   "speaker": null,
+   "text": "You missed it."
+  },
+  {
+   "start": 2027.12,
+   "end": 2028.86,
+   "speaker": null,
+   "text": "Sorry, you're going to have to do the replay."
+  },
+  {
+   "start": 2029.58,
+   "end": 2030.88,
+   "speaker": null,
+   "text": "Yeah, but you can do the replay."
+  },
+  {
+   "start": 2031.22,
+   "end": 2051.7,
+   "speaker": null,
+   "text": "Yeah. Yeah. And it's interesting. You know, one of the packages there that they mentioned is called small agents, which is is really great. I love using that that package. It's a lot of fun. And, you know, I've even used it in a in a couple of really interesting internal internal use cases at prediction guard."
+  },
+  {
+   "start": 2051.7,
+   "end": 2059.56,
+   "speaker": null,
+   "text": "so so do me a favor here and depending on uh if so long as there's no secret sauce moments there"
+  },
+  {
+   "start": 2059.56,
+   "end": 2064.3,
+   "speaker": null,
+   "text": "for prediction guard can you can you plant a couple of seeds on things that you've done"
+  },
+  {
+   "start": 2064.3,
+   "end": 2070.32,
+   "speaker": null,
+   "text": "you know that people could explore in terms of what you found useful and i hey i did this thing"
+  },
+  {
+   "start": 2070.32,
+   "end": 2074.92,
+   "speaker": null,
+   "text": "and just kind of let people get a sense of how you're looking at it and what things they might"
+  },
+  {
+   "start": 2074.92,
+   "end": 2080.94,
+   "speaker": null,
+   "text": "be able to do so that they can ideate on their own yeah yeah definitely so um i'll i'll speak"
+  },
+  {
+   "start": 2080.94,
+   "end": 2087.16,
+   "speaker": null,
+   "text": "somewhat generically here so I don't reveal certain things but you know customer things but"
+  },
+  {
+   "start": 2087.16,
+   "end": 2093.56,
+   "speaker": null,
+   "text": "one of the cases that we actually experience fairly often with customers is they want to build"
+  },
+  {
+   "start": 2093.56,
+   "end": 2101.44,
+   "speaker": null,
+   "text": "you know maybe it's they want to build a chat bot that has access to some or has access to"
+  },
+  {
+   "start": 2101.44,
+   "end": 2107.9,
+   "speaker": null,
+   "text": "some special knowledge or can access special knowledge in one way so on the one hand if you"
+  },
+  {
+   "start": 2107.9,
+   "end": 2116.04,
+   "speaker": null,
+   "text": "have a bunch of unstructured text, right? That's a typical case where you would use a RAG workflow"
+  },
+  {
+   "start": 2116.04,
+   "end": 2121.62,
+   "speaker": null,
+   "text": "and you would put that into a vector database. You can retrieve it on the fly. That's a RAG"
+  },
+  {
+   "start": 2121.62,
+   "end": 2128.8,
+   "speaker": null,
+   "text": "chatbot. On the other side, there are text to SQL methods, for example, or, you know,"
+  },
+  {
+   "start": 2129.16,
+   "end": 2133.54,
+   "speaker": null,
+   "text": "API calling methods that could allow you to interact with your database, right? So there's"
+  },
+  {
+   "start": 2133.54,
+   "end": 2139.64,
+   "speaker": null,
+   "text": "those methods sometimes though you have a source of data and there's been a couple times for us"
+  },
+  {
+   "start": 2139.64,
+   "end": 2146.22,
+   "speaker": null,
+   "text": "where it's maybe a a web app that doesn't have a really convenient api but has a really complicated"
+  },
+  {
+   "start": 2146.22,
+   "end": 2152.54,
+   "speaker": null,
+   "text": "and annoying user interface and the company has this web app that has a bunch of knowledge in it"
+  },
+  {
+   "start": 2152.54,
+   "end": 2159.04,
+   "speaker": null,
+   "text": "right but there's really no good way to extract all of that content from the web app it has an"
+  },
+  {
+   "start": 2159.04,
+   "end": 2166.32,
+   "speaker": null,
+   "text": "annoying interface so no one wants to use it right and so something like the small agents web agent"
+  },
+  {
+   "start": 2166.32,
+   "end": 2173.1,
+   "speaker": null,
+   "text": "like a system like that and what the web agent does is it's it executes a series of tool calls"
+  },
+  {
+   "start": 2173.1,
+   "end": 2178.74,
+   "speaker": null,
+   "text": "that leverage helium under the hood which is a package that allows you to automate interactions"
+  },
+  {
+   "start": 2178.74,
+   "end": 2184.06,
+   "speaker": null,
+   "text": "with a browser and so if it's a web app it can basically spin up the application in the"
+  },
+  {
+   "start": 2184.06,
+   "end": 2189.42,
+   "speaker": null,
+   "text": "in the browser and then interact with certain elements like search for a certain thing or find"
+  },
+  {
+   "start": 2189.42,
+   "end": 2197.16,
+   "speaker": null,
+   "text": "a certain component or an object summarize that output and output it from the from the web agent"
+  },
+  {
+   "start": 2197.16,
+   "end": 2203.52,
+   "speaker": null,
+   "text": "so one of the interesting cases where we're thinking about that is is these cases where"
+  },
+  {
+   "start": 2203.52,
+   "end": 2212.16,
+   "speaker": null,
+   "text": "a company has invested a lot of money in some system or application that's maybe a legacy system"
+  },
+  {
+   "start": 2212.16,
+   "end": 2214.34,
+   "speaker": null,
+   "text": "that they have to keep on using, right?"
+  },
+  {
+   "start": 2214.94,
+   "end": 2217.94,
+   "speaker": null,
+   "text": "But no one really wants to engage with it"
+  },
+  {
+   "start": 2217.94,
+   "end": 2219.14,
+   "speaker": null,
+   "text": "because the UI sucks,"
+  },
+  {
+   "start": 2219.42,
+   "end": 2221.96,
+   "speaker": null,
+   "text": "but it also doesn't have a really nice API"
+  },
+  {
+   "start": 2221.96,
+   "end": 2223.94,
+   "speaker": null,
+   "text": "or way to access the data in there."
+  },
+  {
+   "start": 2224.12,
+   "end": 2228.56,
+   "speaker": null,
+   "text": "So actually using an agent as a kind of extra user"
+  },
+  {
+   "start": 2228.56,
+   "end": 2231.3,
+   "speaker": null,
+   "text": "that you can control programmatically"
+  },
+  {
+   "start": 2231.3,
+   "end": 2232.86,
+   "speaker": null,
+   "text": "to interact with the application"
+  },
+  {
+   "start": 2232.86,
+   "end": 2235.72,
+   "speaker": null,
+   "text": "is really an intriguing kind of prospect"
+  },
+  {
+   "start": 2235.72,
+   "end": 2237.12,
+   "speaker": null,
+   "text": "to tie in that knowledge"
+  },
+  {
+   "start": 2237.12,
+   "end": 2239.42,
+   "speaker": null,
+   "text": "and extract things from the app."
+  },
+  {
+   "start": 2239.42,
+   "end": 2248.34,
+   "speaker": null,
+   "text": "The other one that I think comes up a lot for us because we work in a lot of regulated security privacy conscious context."
+  },
+  {
+   "start": 2248.6,
+   "end": 2257.38,
+   "speaker": null,
+   "text": "That's kind of what we do as Prediction Guard and deploying secure infrastructure for AI in people's companies."
+  },
+  {
+   "start": 2258.26,
+   "end": 2266.54,
+   "speaker": null,
+   "text": "Often people will want to, once they now have a private secure system, tie in their transactional databases to their queries."
+  },
+  {
+   "start": 2266.54,
+   "end": 2276.96,
+   "speaker": null,
+   "text": "Right. And that's often a text to SQL type of operation where you're querying a database, you're generating a SQL query that can be error prone."
+  },
+  {
+   "start": 2276.96,
+   "end": 2287.04,
+   "speaker": null,
+   "text": "Right. Like you can generate. SQL queries that don't execute or potentially problematic SQL queries or ones that are very computationally expensive."
+  },
+  {
+   "start": 2287.04,
+   "end": 2300.12,
+   "speaker": null,
+   "text": "And so you can tie in other elements, agentic elements into that where you kind of try to answer the question iteratively with different SQL queries until you reach an objective having the agent."
+  },
+  {
+   "start": 2300.5,
+   "end": 2303.72,
+   "speaker": null,
+   "text": "This is kind of an agentic way to go about the text to SQL."
+  },
+  {
+   "start": 2304.32,
+   "end": 2311.54,
+   "speaker": null,
+   "text": "Or you could tie in other tools like SQL query optimizers and that sort of thing to help in that process as well."
+  },
+  {
+   "start": 2311.54,
+   "end": 2316.86,
+   "speaker": null,
+   "text": "So more on the enterprise kind of business side, those are a couple of things that have"
+  },
+  {
+   "start": 2316.86,
+   "end": 2317.62,
+   "speaker": null,
+   "text": "come up for us."
+  },
+  {
+   "start": 2318.16,
+   "end": 2319.2,
+   "speaker": null,
+   "text": "No, that sounds interesting."
+  },
+  {
+   "start": 2320.5,
+   "end": 2325.38,
+   "speaker": null,
+   "text": "I'm just kind of curious what you're thinking is, how does this change the human side of"
+  },
+  {
+   "start": 2325.38,
+   "end": 2330.62,
+   "speaker": null,
+   "text": "the workflow as you've seen, you know, and recognizing these are some small use cases"
+  },
+  {
+   "start": 2330.62,
+   "end": 2336.32,
+   "speaker": null,
+   "text": "and everything, but, you know, this is the beginning of the agentic wave as we go forward."
+  },
+  {
+   "start": 2336.52,
+   "end": 2340.44,
+   "speaker": null,
+   "text": "And I guess, especially prompted with the kinds of things that we're seeing in the news"
+  },
+  {
+   "start": 2340.44,
+   "end": 2348.78,
+   "speaker": null,
+   "text": "these days about evaluation of government departments and just that general notion of"
+  },
+  {
+   "start": 2348.78,
+   "end": 2355.24,
+   "speaker": null,
+   "text": "reassessment for better or for worse. How do you think that that's going to be taken into"
+  },
+  {
+   "start": 2355.24,
+   "end": 2361.74,
+   "speaker": null,
+   "text": "commercial spaces in terms of deploying these agents? Will it change jobs significantly,"
+  },
+  {
+   "start": 2361.74,
+   "end": 2365.54,
+   "speaker": null,
+   "text": "do you think? Or do you think it will just be adding in without that? I'm kind of curious"
+  },
+  {
+   "start": 2365.54,
+   "end": 2371.84,
+   "speaker": null,
+   "text": "what your lay of the landscape is. Yeah, I mean, I think there will be a shifting of jobs. I think"
+  },
+  {
+   "start": 2371.84,
+   "end": 2376.76,
+   "speaker": null,
+   "text": "some of the things that we've talked about specifically in those examples are actually"
+  },
+  {
+   "start": 2376.76,
+   "end": 2384.32,
+   "speaker": null,
+   "text": "good examples of expanded human agency, because a lot of times people don't do certain tasks or"
+  },
+  {
+   "start": 2384.32,
+   "end": 2390.28,
+   "speaker": null,
+   "text": "can't do certain tasks that they would like to do as a part of their job because of limitations of,"
+  },
+  {
+   "start": 2390.28,
+   "end": 2397.08,
+   "speaker": null,
+   "text": "you know really complicated uis or that this you know doing this and then this and then that will"
+  },
+  {
+   "start": 2397.08,
+   "end": 2402.58,
+   "speaker": null,
+   "text": "take me a ton of time and i've got to jump to this meeting right and so i think there's a lot"
+  },
+  {
+   "start": 2402.58,
+   "end": 2408.52,
+   "speaker": null,
+   "text": "of those things where that is expanded human agency of that and so it's amplifying the effect"
+  },
+  {
+   "start": 2408.52,
+   "end": 2414.12,
+   "speaker": null,
+   "text": "of that worker and helping them feel like they have superpowers because they really didn't want"
+  },
+  {
+   "start": 2414.12,
+   "end": 2421.24,
+   "speaker": null,
+   "text": "to log into that application and use it one more time right yeah so i think there's an element of"
+  },
+  {
+   "start": 2421.24,
+   "end": 2427.1,
+   "speaker": null,
+   "text": "that now you could make the argument well maybe they've hired three people under them because of"
+  },
+  {
+   "start": 2427.1,
+   "end": 2437.2,
+   "speaker": null,
+   "text": "those inefficiencies to do some of those tasks which in some ways is a shame because if if they're"
+  },
+  {
+   "start": 2437.2,
+   "end": 2446.84,
+   "speaker": null,
+   "text": "really just grunts, you know, cranking through extraction of data from horrible API or horrible"
+  },
+  {
+   "start": 2446.84,
+   "end": 2453.2,
+   "speaker": null,
+   "text": "user interfaces. Like you could, I mean, maybe there's people that enjoy that all day. I think"
+  },
+  {
+   "start": 2453.2,
+   "end": 2460.58,
+   "speaker": null,
+   "text": "generally that's not a very dignified sort of way to go about it. Now I'm realizing that I'm kind of"
+  },
+  {
+   "start": 2460.58,
+   "end": 2466.24,
+   "speaker": null,
+   "text": "making generalities here and there's the reality of people's work. Not everyone kind of gets to do"
+  },
+  {
+   "start": 2466.24,
+   "end": 2473.42,
+   "speaker": null,
+   "text": "the work that they might desire to do or would give them most dignity. So I want to recognize"
+  },
+  {
+   "start": 2473.42,
+   "end": 2480.2,
+   "speaker": null,
+   "text": "that. And I think there will be a negative impact for portions, but I'm hopeful that there's also"
+  },
+  {
+   "start": 2480.2,
+   "end": 2486.28,
+   "speaker": null,
+   "text": "this positive impact. And even for people that are maybe in less skilled professions, if there's"
+  },
+  {
+   "start": 2486.28,
+   "end": 2495.28,
+   "speaker": null,
+   "text": "more of a natural language way to access skilled knowledge and kind of these amplifying effects of"
+  },
+  {
+   "start": 2495.28,
+   "end": 2501.64,
+   "speaker": null,
+   "text": "AI, it could hopefully open up opportunity, new types of opportunities, um, within the market as"
+  },
+  {
+   "start": 2501.64,
+   "end": 2508.54,
+   "speaker": null,
+   "text": "well. So I would hope so. I mean, I think that's certainly, I think I suspect that we'll see all"
+  },
+  {
+   "start": 2508.54,
+   "end": 2514.42,
+   "speaker": null,
+   "text": "just as we do in life and every other aspect, we will see people enhancing human agency on that"
+  },
+  {
+   "start": 2514.42,
+   "end": 2519.72,
+   "speaker": null,
+   "text": "kind of to the use cases that you're talking about. And we'll probably see people with, uh, that,"
+  },
+  {
+   "start": 2519.8,
+   "end": 2524.0,
+   "speaker": null,
+   "text": "you know, that would, that would rather take alternative paths to that as well. I think it"
+  },
+  {
+   "start": 2524.0,
+   "end": 2530.86,
+   "speaker": null,
+   "text": "will be a mixture of the whole thing so yeah yeah as we kind of close out here and i guess we're"
+  },
+  {
+   "start": 2530.86,
+   "end": 2537.74,
+   "speaker": null,
+   "text": "talking already about about new trends and other things um one thing i wanted to note is uh deloitte"
+  },
+  {
+   "start": 2537.74,
+   "end": 2544.64,
+   "speaker": null,
+   "text": "just put out there in january they put out the state of gen ai in the enterprise quarter four"
+  },
+  {
+   "start": 2544.64,
+   "end": 2551.48,
+   "speaker": null,
+   "text": "report um which i've been going through for so for those maybe business leaders or managers or"
+  },
+  {
+   "start": 2551.48,
+   "end": 2557.02,
+   "speaker": null,
+   "text": "other people that are wanting to get a sense of some of the things that are being tracked across"
+  },
+  {
+   "start": 2557.02,
+   "end": 2563.98,
+   "speaker": null,
+   "text": "different industries in the enterprise. There's a great report there. I see, for example,"
+  },
+  {
+   "start": 2564.06,
+   "end": 2569.78,
+   "speaker": null,
+   "text": "they are tracking barriers to developing and deploying Gen AI, worries about complying"
+  },
+  {
+   "start": 2569.78,
+   "end": 2576.98,
+   "speaker": null,
+   "text": "with regulations, difficulty managing risks. They're tracking certain use cases, volume of experiments"
+  },
+  {
+   "start": 2576.98,
+   "end": 2585.02,
+   "speaker": null,
+   "text": "some POCs or proof of concepts, benefit sought versus benefit achieved, which is an interesting"
+  },
+  {
+   "start": 2585.02,
+   "end": 2593.74,
+   "speaker": null,
+   "text": "one. And also Gen AI initiatives, where they're most active within certain job functions,"
+  },
+  {
+   "start": 2594.14,
+   "end": 2598.8,
+   "speaker": null,
+   "text": "all of these sorts of things and many more. So if you're interested in those sorts of"
+  },
+  {
+   "start": 2598.8,
+   "end": 2604.88,
+   "speaker": null,
+   "text": "insights, which I do think are interesting to track, then that's a great learning resource"
+  },
+  {
+   "start": 2604.88,
+   "end": 2606.22,
+   "speaker": null,
+   "text": "that we'll link in the show notes"
+  },
+  {
+   "start": 2606.22,
+   "end": 2609.16,
+   "speaker": null,
+   "text": "and hopefully people can find and peruse"
+  },
+  {
+   "start": 2609.16,
+   "end": 2610.22,
+   "speaker": null,
+   "text": "if they're interested."
+  },
+  {
+   "start": 2610.9,
+   "end": 2611.18,
+   "speaker": null,
+   "text": "Definitely."
+  },
+  {
+   "start": 2611.48,
+   "end": 2611.6,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 2612.12,
+   "end": 2615.5,
+   "speaker": null,
+   "text": "Well, Chris, it's been a great time."
+  },
+  {
+   "start": 2616.04,
+   "end": 2621.32,
+   "speaker": null,
+   "text": "I felt like I functioned well in my tooling"
+  },
+  {
+   "start": 2621.32,
+   "end": 2624.02,
+   "speaker": null,
+   "text": "as a podcast agent."
+  },
+  {
+   "start": 2625.4,
+   "end": 2626.16,
+   "speaker": null,
+   "text": "You did good."
+  },
+  {
+   "start": 2626.46,
+   "end": 2628.06,
+   "speaker": null,
+   "text": "You did so good that who knows,"
+  },
+  {
+   "start": 2628.14,
+   "end": 2630.88,
+   "speaker": null,
+   "text": "Elon Musk may be coming after Prediction Guard"
+  },
+  {
+   "start": 2630.88,
+   "end": 2631.92,
+   "speaker": null,
+   "text": "any day now."
+  },
+  {
+   "start": 2632.26,
+   "end": 2633.98,
+   "speaker": null,
+   "text": "Yeah, or maybe what I'm saying"
+  },
+  {
+   "start": 2633.98,
+   "end": 2636.08,
+   "speaker": null,
+   "text": "is just being generated by Notebook LM."
+  },
+  {
+   "start": 2637.02,
+   "end": 2638.08,
+   "speaker": null,
+   "text": "That could be too."
+  },
+  {
+   "start": 2638.08,
+   "end": 2638.28,
+   "speaker": null,
+   "text": "That's true too."
+  },
+  {
+   "start": 2638.74,
+   "end": 2638.98,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 2639.42,
+   "end": 2639.9,
+   "speaker": null,
+   "text": "Okay."
+  },
+  {
+   "start": 2640.16,
+   "end": 2642.02,
+   "speaker": null,
+   "text": "Well, good conversation today."
+  },
+  {
+   "start": 2642.58,
+   "end": 2642.94,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 2643.02,
+   "end": 2643.26,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 2643.36,
+   "end": 2644.06,
+   "speaker": null,
+   "text": "Thanks, Chris."
+  },
+  {
+   "start": 2644.3,
+   "end": 2645.08,
+   "speaker": null,
+   "text": "Have a good one."
+  },
+  {
+   "start": 2645.3,
+   "end": 2645.7,
+   "speaker": null,
+   "text": "You too."
+  },
+  {
+   "start": 2646.18,
+   "end": 2653.84,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 2654.06,
+   "end": 2655.94,
+   "speaker": null,
+   "text": "That is our show for this week."
+  },
+  {
+   "start": 2655.94,
+   "end": 2659.16,
+   "speaker": null,
+   "text": "If you haven't checked out our ChangeLog newsletter,"
+  },
+  {
+   "start": 2659.46,
+   "end": 2662.26,
+   "speaker": null,
+   "text": "head to changelog.com slash news."
+  },
+  {
+   "start": 2662.62,
+   "end": 2664.72,
+   "speaker": null,
+   "text": "There you'll find 29 reasons."
+  },
+  {
+   "start": 2664.94,
+   "end": 2668.3,
+   "speaker": null,
+   "text": "Yes, 29 reasons why you should subscribe."
+  },
+  {
+   "start": 2668.7,
+   "end": 2670.28,
+   "speaker": null,
+   "text": "I'll tell you reason number 17,"
+  },
+  {
+   "start": 2670.28,
+   "end": 2675.64,
+   "speaker": null,
+   "text": "you might actually start looking forward to mondays sounds like somebody's got a case of the"
+  },
+  {
+   "start": 2675.64,
+   "end": 2682.48,
+   "speaker": null,
+   "text": "mondays 28 more reasons are waiting for you at changelog.com slash news thanks again to our"
+  },
+  {
+   "start": 2682.48,
+   "end": 2688.36,
+   "speaker": null,
+   "text": "partners at fly.io to break master cylinder for the beats and to you for listening that is all for"
+  },
+  {
+   "start": 2688.36,
+   "end": 2690.34,
+   "speaker": null,
+   "text": "now but we'll talk to you again next time"
+  }
+ ]
+}

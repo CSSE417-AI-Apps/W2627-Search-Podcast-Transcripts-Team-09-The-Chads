@@ -1,0 +1,4038 @@
+{
+ "filename": "b65195c6ed167a4f",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Towards high-quality (maybe synthetic) datasets"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: As Argilla puts it: “Data quality is what makes or breaks AI.” However, what exactly does this mean and how can AI team probably collaborate with domain experts towards improved data quality? David Berenstein & Ben Burtenshaw, who are building Argilla & Distilabel at"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Hugging Face, join us to dig into these topics along with synthetic data generation & AI-generated labeling / feedback. Sponsors: Fly.io – The home of Changelog.com — Deploy your apps close to your users — global Anycast load-balancing, zero-configuration private networking, hardware isolation, and"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "instant WireGuard VPN connections. Push-button deployments that scale to thousands of instances. Check out the speedrun to get started in minutes. WorkOS – A platform that gives developers a set of building blocks for quickly adding enterprise-ready features to their application. Add Single Sign-On"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "(Okta, Azure, Google, Microsoft OAuth), sync users from any SCIM directory, HRIS integration, audit trails (SIEM), free magic link sign-in. WorkOS is designed for developers and offers a single, elegant interface that abstracts dozens of enterprise integrations. Learn more and get started at"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "WorkOS.com Eight Sleep – Take your sleep and recovery to the next level. Go to eightsleep.com/PRACTICALAI and use the code PRACTICALAI to get $350 off your very own Pod 4 Ultra. You can try it for free for 30 days - but we’re confident you will not want to return it. Once you experience AI-optimized"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "sleep, you’ll wonder how you ever slept without it. Currently shipping to: United States, Canada, United Kingdom, Europe, and Australia. Featuring: Ben Burtenshaw – GitHub, LinkedIn, X David Berenstein – GitHub, LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "GitHub, X Show Notes: Argilla Distilabel Synthetic Data Generator UI Hugging Face and Argilla meetups Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.38,
+   "end": 8.66,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.34,
+   "end": 19.56,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.22,
+   "end": 24.92,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.62,
+   "end": 32.36,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30-plus regions on six continents,"
+  },
+  {
+   "start": 32.36,
+   "end": 35.42,
+   "speaker": null,
+   "text": "so you can launch your app near your users."
+  },
+  {
+   "start": 35.42,
+   "end": 37.82,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 38.64,
+   "end": 48.62,
+   "speaker": null,
+   "text": "Okay, friends, I'm here with Annie Sexton over at Fly."
+  },
+  {
+   "start": 48.78,
+   "end": 51.38,
+   "speaker": null,
+   "text": "Annie, you know we use Fly here at ChangeLaw."
+  },
+  {
+   "start": 51.38,
+   "end": 52.4,
+   "speaker": null,
+   "text": "We love Fly."
+  },
+  {
+   "start": 52.74,
+   "end": 55.26,
+   "speaker": null,
+   "text": "It is such an awesome platform, and we love building on it."
+  },
+  {
+   "start": 55.3,
+   "end": 60.56,
+   "speaker": null,
+   "text": "But for those who don't know much about Fly, what's special about building on Fly?"
+  },
+  {
+   "start": 60.8,
+   "end": 65.62,
+   "speaker": null,
+   "text": "Fly gives you a lot of flexibility, like a lot of flexibility on multiple fronts."
+  },
+  {
+   "start": 65.62,
+   "end": 76.64,
+   "speaker": null,
+   "text": "And on top of that, you get, so I've talked a lot about the networking, and that's obviously one thing, but there's various data stores that we partner with that are really easy to use."
+  },
+  {
+   "start": 77.14,
+   "end": 80.58,
+   "speaker": null,
+   "text": "Actually, one of my favorite partners is Tigris."
+  },
+  {
+   "start": 80.78,
+   "end": 84.34,
+   "speaker": null,
+   "text": "I can't say enough good things about them when it comes to object storage."
+  },
+  {
+   "start": 84.54,
+   "end": 88.68,
+   "speaker": null,
+   "text": "I've never in my life thought I would have so many opinions about object storage, but I do now."
+  },
+  {
+   "start": 88.68,
+   "end": 96.8,
+   "speaker": null,
+   "text": "Tigris is a partner of Fly, and it's S3 compatible object storage that basically seems like it's a CDN, but is not."
+  },
+  {
+   "start": 96.88,
+   "end": 102.3,
+   "speaker": null,
+   "text": "It's basically object storage that's globally distributed without needing to actually set up a CDN at all."
+  },
+  {
+   "start": 102.42,
+   "end": 105.18,
+   "speaker": null,
+   "text": "It's like automatically distributed around the world."
+  },
+  {
+   "start": 105.52,
+   "end": 108.84,
+   "speaker": null,
+   "text": "And it's also incredibly easy to use and set up."
+  },
+  {
+   "start": 109.0,
+   "end": 111.22,
+   "speaker": null,
+   "text": "Like creating a bucket is literally one command."
+  },
+  {
+   "start": 111.22,
+   "end": 119.88,
+   "speaker": null,
+   "text": "So it's partners like that that I think are this sort of extra icing on top of Fly that really makes it sort of the platform that has everything that you need."
+  },
+  {
+   "start": 120.3,
+   "end": 127.3,
+   "speaker": null,
+   "text": "So we use Tigris here at Changelog. Are they built on top of Fly? Is this one of those examples of being able to build on Fly?"
+  },
+  {
+   "start": 127.72,
+   "end": 132.94,
+   "speaker": null,
+   "text": "Yeah, so Tigris is built on top of Fly's infrastructure, and that's what allows it to be globally distributed."
+  },
+  {
+   "start": 132.94,
+   "end": 141.8,
+   "speaker": null,
+   "text": "I do have a video on this, but basically the way it works is whenever, like, let's say a user uploads an asset to a particular bucket."
+  },
+  {
+   "start": 141.94,
+   "end": 145.86,
+   "speaker": null,
+   "text": "Well, that gets uploaded directly to the region closest to the user."
+  },
+  {
+   "start": 145.96,
+   "end": 149.94,
+   "speaker": null,
+   "text": "Whereas with a CDN, there's sort of like a centralized place where assets need to get copied to."
+  },
+  {
+   "start": 150.04,
+   "end": 153.82,
+   "speaker": null,
+   "text": "And then eventually they get sort of trickled out to all of the different global locations."
+  },
+  {
+   "start": 153.94,
+   "end": 158.12,
+   "speaker": null,
+   "text": "Whereas with Tigris, the moment you upload something, it's available in that region instantly."
+  },
+  {
+   "start": 158.32,
+   "end": 162.08,
+   "speaker": null,
+   "text": "And then it's eventually cached in all the other regions as well as it's requested."
+  },
+  {
+   "start": 162.08,
+   "end": 167.04,
+   "speaker": null,
+   "text": "it. In fact, with Tigris, you don't even have to select which regions things are stored in. You just"
+  },
+  {
+   "start": 167.04,
+   "end": 172.8,
+   "speaker": null,
+   "text": "get these regions for free. And then on top of that, it is so much easier to work with. I feel"
+  },
+  {
+   "start": 172.8,
+   "end": 178.6,
+   "speaker": null,
+   "text": "like the way they manage permissions, the way they handle bucket creation, making things public or"
+  },
+  {
+   "start": 178.6,
+   "end": 184.6,
+   "speaker": null,
+   "text": "private is just so much simpler than other solutions. And the good news is that you don't"
+  },
+  {
+   "start": 184.6,
+   "end": 188.76,
+   "speaker": null,
+   "text": "actually need to change your code if you're already using S3. It's S3 compatible. So like whatever"
+  },
+  {
+   "start": 188.76,
+   "end": 192.76,
+   "speaker": null,
+   "text": "SDK you're using is probably just fine. And all you got to do is update the credentials. So"
+  },
+  {
+   "start": 192.76,
+   "end": 199.08,
+   "speaker": null,
+   "text": "it's super easy. Very cool. Thanks, Annie. So Fly has everything you need. Over 3 million"
+  },
+  {
+   "start": 199.08,
+   "end": 204.64,
+   "speaker": null,
+   "text": "applications, including ours here at Changelog Multiple Applications, have launched on Fly,"
+  },
+  {
+   "start": 205.1,
+   "end": 210.92,
+   "speaker": null,
+   "text": "boosted by global anycast, low balancing, zero configuration, private networking, hardware"
+  },
+  {
+   "start": 210.92,
+   "end": 216.58,
+   "speaker": null,
+   "text": "isolation, instant wire guard VPN connections, push button deployments that scale to thousands"
+  },
+  {
+   "start": 216.58,
+   "end": 223.14,
+   "speaker": null,
+   "text": "of instances, it's all there for you right now. Deploy your app in five minutes. Go to fly.io."
+  },
+  {
+   "start": 223.52,
+   "end": 241.49,
+   "speaker": null,
+   "text": "Again, fly.io. Welcome to another episode of the Practical AI Podcast. This is Daniel Whitenack. I"
+  },
+  {
+   "start": 241.49,
+   "end": 247.79,
+   "speaker": null,
+   "text": "am CEO at Prediction Guard, where we're building a private Securigen AI platform. And I'm joined,"
+  },
+  {
+   "start": 247.95,
+   "end": 253.83,
+   "speaker": null,
+   "text": "as always, by Chris Benson, who is a principal AI research engineer at Lockheed Martin. How"
+  },
+  {
+   "start": 253.83,
+   "end": 261.73,
+   "speaker": null,
+   "text": "you doing, Chris? Great today, Daniel. How are you? It's a beautiful fall day and a good"
+  },
+  {
+   "start": 261.73,
+   "end": 268.47,
+   "speaker": null,
+   "text": "day to take a walk around the block and think about interesting AI things and clear your"
+  },
+  {
+   "start": 268.47,
+   "end": 274.45,
+   "speaker": null,
+   "text": "mind before getting back into some data collaboration, which is what we're going to talk about today."
+  },
+  {
+   "start": 274.59,
+   "end": 281.09,
+   "speaker": null,
+   "text": "Chris, I don't know if you remember our conversation. It was just me on that one, but with Bing"
+  },
+  {
+   "start": 281.09,
+   "end": 287.87,
+   "speaker": null,
+   "text": "Sun Chua, who talked about broccoli AI, the type of AI that's healthy for organizations."
+  },
+  {
+   "start": 288.71,
+   "end": 295.37,
+   "speaker": null,
+   "text": "And in that episode, he made a call out to Argila, which was a big part of his solution"
+  },
+  {
+   "start": 295.37,
+   "end": 298.87,
+   "speaker": null,
+   "text": "that he was developing in a particular vertical."
+  },
+  {
+   "start": 299.49,
+   "end": 304.95,
+   "speaker": null,
+   "text": "I'm really happy today that we have with us Ben Bertenshaw, who is a machine learning"
+  },
+  {
+   "start": 304.95,
+   "end": 312.65,
+   "speaker": null,
+   "text": "engineer at Argila and also David Berenstein, who is a developer advocate engineer working"
+  },
+  {
+   "start": 312.65,
+   "end": 315.83,
+   "speaker": null,
+   "text": "on building Argila and is still a label at Hugging Face."
+  },
+  {
+   "start": 316.27,
+   "end": 317.11,
+   "speaker": null,
+   "text": "Welcome, David and Ben."
+  },
+  {
+   "start": 317.57,
+   "end": 317.93,
+   "speaker": null,
+   "text": "Thank you."
+  },
+  {
+   "start": 318.25,
+   "end": 319.11,
+   "speaker": null,
+   "text": "Great to be here."
+  },
+  {
+   "start": 319.31,
+   "end": 319.53,
+   "speaker": null,
+   "text": "Hi."
+  },
+  {
+   "start": 320.25,
+   "end": 320.97,
+   "speaker": null,
+   "text": "Thanks for having us."
+  },
+  {
+   "start": 321.29,
+   "end": 321.43,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 321.49,
+   "end": 328.09,
+   "speaker": null,
+   "text": "So like I was saying, I think for some time, maybe if you're coming from a data science"
+  },
+  {
+   "start": 328.09,
+   "end": 336.25,
+   "speaker": null,
+   "text": "perspective, there's been tooling maybe around data that manages, you know, training data sets"
+  },
+  {
+   "start": 336.25,
+   "end": 342.77,
+   "speaker": null,
+   "text": "or evaluation sets or maybe MLOps tooling and this sort of thing. And part of that has to do with"
+  },
+  {
+   "start": 342.77,
+   "end": 349.35,
+   "speaker": null,
+   "text": "preparation and curation of data sets. But I found interesting, I mentioned the previous conversation"
+  },
+  {
+   "start": 349.35,
+   "end": 357.05,
+   "speaker": null,
+   "text": "with Bing Soon, he talked a lot about collaborating with his sort of subject matter experts in his"
+  },
+  {
+   "start": 357.05,
+   "end": 362.31,
+   "speaker": null,
+   "text": "company around the data sets he was creating for for text classification and that's where"
+  },
+  {
+   "start": 362.31,
+   "end": 368.27,
+   "speaker": null,
+   "text": "argila came up so i'm wondering if maybe one of you could talk a little bit at a at a higher level"
+  },
+  {
+   "start": 368.27,
+   "end": 375.17,
+   "speaker": null,
+   "text": "when when you're talking about data collaboration in the context of the current kind of ai"
+  },
+  {
+   "start": 375.17,
+   "end": 381.31,
+   "speaker": null,
+   "text": "environment what what does that mean generally and how would you maybe distinguish that from"
+  },
+  {
+   "start": 381.31,
+   "end": 383.95,
+   "speaker": null,
+   "text": "previous generations of tooling"
+  },
+  {
+   "start": 383.95,
+   "end": 386.17,
+   "speaker": null,
+   "text": "in maybe similar or different ways?"
+  },
+  {
+   "start": 386.87,
+   "end": 387.99,
+   "speaker": null,
+   "text": "So data collaboration,"
+  },
+  {
+   "start": 388.15,
+   "end": 389.39,
+   "speaker": null,
+   "text": "at least from our point of view,"
+  },
+  {
+   "start": 389.49,
+   "end": 390.53,
+   "speaker": null,
+   "text": "is kind of the collaboration"
+  },
+  {
+   "start": 390.53,
+   "end": 392.77,
+   "speaker": null,
+   "text": "between both the domain level experts"
+  },
+  {
+   "start": 392.77,
+   "end": 395.27,
+   "speaker": null,
+   "text": "that really have high domain knowledge,"
+  },
+  {
+   "start": 395.41,
+   "end": 396.85,
+   "speaker": null,
+   "text": "actually know what they're talking about"
+  },
+  {
+   "start": 396.85,
+   "end": 398.43,
+   "speaker": null,
+   "text": "in terms of the data,"
+  },
+  {
+   "start": 398.59,
+   "end": 400.03,
+   "speaker": null,
+   "text": "the inputs and the outputs"
+  },
+  {
+   "start": 400.03,
+   "end": 401.55,
+   "speaker": null,
+   "text": "that the models are supposed to give"
+  },
+  {
+   "start": 401.55,
+   "end": 403.03,
+   "speaker": null,
+   "text": "within their domain."
+  },
+  {
+   "start": 403.03,
+   "end": 404.95,
+   "speaker": null,
+   "text": "And then you have the data scientists"
+  },
+  {
+   "start": 404.95,
+   "end": 406.07,
+   "speaker": null,
+   "text": "or the AI engineers"
+  },
+  {
+   "start": 406.07,
+   "end": 407.33,
+   "speaker": null,
+   "text": "and this side of the coin"
+  },
+  {
+   "start": 407.33,
+   "end": 408.25,
+   "speaker": null,
+   "text": "that are more technical."
+  },
+  {
+   "start": 408.49,
+   "end": 410.31,
+   "speaker": null,
+   "text": "They know from a technical point of view"
+  },
+  {
+   "start": 410.31,
+   "end": 412.65,
+   "speaker": null,
+   "text": "what the models expect and what the models should output."
+  },
+  {
+   "start": 413.23,
+   "end": 417.31,
+   "speaker": null,
+   "text": "And then the collaboration between them is now even higher"
+  },
+  {
+   "start": 417.31,
+   "end": 421.07,
+   "speaker": null,
+   "text": "because nowadays you can actually prompt LLMs with natural language"
+  },
+  {
+   "start": 421.07,
+   "end": 424.97,
+   "speaker": null,
+   "text": "and you actually need to ensure that both the models actually perform well"
+  },
+  {
+   "start": 424.97,
+   "end": 427.23,
+   "speaker": null,
+   "text": "and also the prompts and these kind of things."
+  },
+  {
+   "start": 427.55,
+   "end": 430.17,
+   "speaker": null,
+   "text": "So the collaboration is even more important nowadays."
+  },
+  {
+   "start": 430.81,
+   "end": 433.89,
+   "speaker": null,
+   "text": "And that's also still the case for TextCAD models"
+  },
+  {
+   "start": 433.89,
+   "end": 437.15,
+   "speaker": null,
+   "text": "and these kind of things which we also support within our job."
+  },
+  {
+   "start": 437.15,
+   "end": 444.83,
+   "speaker": null,
+   "text": "I guess maybe in the context of, let's say there's a new team that's exploring the adoption"
+  },
+  {
+   "start": 444.83,
+   "end": 449.91,
+   "speaker": null,
+   "text": "of AI technology, maybe for the first time, maybe they're not coming from that data science"
+  },
+  {
+   "start": 449.91,
+   "end": 455.69,
+   "speaker": null,
+   "text": "background, the sort of heavy ML ops stuff, but maybe they've been excited by this latest"
+  },
+  {
+   "start": 455.69,
+   "end": 457.49,
+   "speaker": null,
+   "text": "wave of AI technologies."
+  },
+  {
+   "start": 458.17,
+   "end": 463.93,
+   "speaker": null,
+   "text": "How would you go about helping them understand how their own data, the data that they would"
+  },
+  {
+   "start": 463.93,
+   "end": 469.87,
+   "speaker": null,
+   "text": "curate the data that they would that they would maybe collaborate on is relevant to and where"
+  },
+  {
+   "start": 469.87,
+   "end": 476.61,
+   "speaker": null,
+   "text": "that fits into the the certain workflow so yeah imagine someone may be familiar with what you can"
+  },
+  {
+   "start": 476.61,
+   "end": 484.75,
+   "speaker": null,
+   "text": "do with uh chat gpt or pasting in certain documents or other things and now they're kind of wrestling"
+  },
+  {
+   "start": 484.75,
+   "end": 490.61,
+   "speaker": null,
+   "text": "through how to set up their own domain specific ai workflows in their organization what would you"
+  },
+  {
+   "start": 490.61,
+   "end": 495.85,
+   "speaker": null,
+   "text": "kind of describe about how their own domain data and how collaborating around that fits into"
+  },
+  {
+   "start": 495.85,
+   "end": 502.71,
+   "speaker": null,
+   "text": "common AI workflows? Yeah. So something that I like to think about a lot around this subject is"
+  },
+  {
+   "start": 502.71,
+   "end": 509.19,
+   "speaker": null,
+   "text": "machine learning textbooks. And they often talk about modeling a problem as well as building a"
+  },
+  {
+   "start": 509.19,
+   "end": 515.13,
+   "speaker": null,
+   "text": "model, right? There's a famous mama and matter cycle. And in that, when you model a problem,"
+  },
+  {
+   "start": 515.13,
+   "end": 521.37,
+   "speaker": null,
+   "text": "you're basically trying to explain and define the problem. So I have articles, and I need to know"
+  },
+  {
+   "start": 521.37,
+   "end": 528.33,
+   "speaker": null,
+   "text": "whether they are a positive or negative rating. And I'm describing that problem. And then I'm"
+  },
+  {
+   "start": 528.33,
+   "end": 533.11,
+   "speaker": null,
+   "text": "going to need to describe that problem to a domain expert or an annotator through guidelines."
+  },
+  {
+   "start": 534.17,
+   "end": 539.05,
+   "speaker": null,
+   "text": "And when I can describe that problem in such a way that the annotator or the domain expert"
+  },
+  {
+   "start": 539.05,
+   "end": 544.03,
+   "speaker": null,
+   "text": "answers that question clearly enough, then I know that that's a modeled and clear problem."
+  },
+  {
+   "start": 544.03,
+   "end": 546.91,
+   "speaker": null,
+   "text": "And it's something that I could then take on to build a model around."
+  },
+  {
+   "start": 548.29,
+   "end": 550.05,
+   "speaker": null,
+   "text": "In simple terms, it makes sense."
+  },
+  {
+   "start": 550.99,
+   "end": 556.53,
+   "speaker": null,
+   "text": "And so I think when you're going into a new space like Generous of AI, and you're trying"
+  },
+  {
+   "start": 556.53,
+   "end": 561.41,
+   "speaker": null,
+   "text": "to understand your business context around these tools, you can start off by modeling"
+  },
+  {
+   "start": 561.41,
+   "end": 565.89,
+   "speaker": null,
+   "text": "the problem in simple terms, by looking at the data and saying, OK, does this label make"
+  },
+  {
+   "start": 565.89,
+   "end": 566.93,
+   "speaker": null,
+   "text": "sense to this article?"
+  },
+  {
+   "start": 567.23,
+   "end": 572.35,
+   "speaker": null,
+   "text": "If I sort all these articles down by these labels or by this ranking, are these the kinds"
+  },
+  {
+   "start": 572.35,
+   "end": 573.37,
+   "speaker": null,
+   "text": "of things I'm expecting?"
+  },
+  {
+   "start": 574.03,
+   "end": 578.97,
+   "speaker": null,
+   "text": "starting off at quite low numbers, right? Like single articles and kind of building up to tens"
+  },
+  {
+   "start": 578.97,
+   "end": 584.91,
+   "speaker": null,
+   "text": "and hundreds. And as you do that, you begin to understand and also iterate on the problem and"
+  },
+  {
+   "start": 584.91,
+   "end": 589.21,
+   "speaker": null,
+   "text": "kind of change it and adapt it as you go. And once you've got up to a reasonable scale of the"
+  },
+  {
+   "start": 589.21,
+   "end": 593.13,
+   "speaker": null,
+   "text": "problem, you can then say, all right, this is something that a machine learning model could"
+  },
+  {
+   "start": 593.13,
+   "end": 601.65,
+   "speaker": null,
+   "text": "learn. I guess on that front, maybe one of the big confusions that I've seen floating around"
+  },
+  {
+   "start": 601.65,
+   "end": 610.59,
+   "speaker": null,
+   "text": "these days is the kind of data that's relevant to some of these workflows so it might be easy for"
+  },
+  {
+   "start": 610.59,
+   "end": 617.21,
+   "speaker": null,
+   "text": "people to think about a labeled data set for a text classification problem right like here's"
+  },
+  {
+   "start": 617.21,
+   "end": 622.35,
+   "speaker": null,
+   "text": "this text coming in i'm going to label it spam or not spam or in some categories but i think"
+  },
+  {
+   "start": 622.35,
+   "end": 630.45,
+   "speaker": null,
+   "text": "sometimes a sentiment that i've got very often is hey our company has this big file store right of"
+  },
+  {
+   "start": 630.45,
+   "end": 638.95,
+   "speaker": null,
+   "text": "of documents and somehow i'm going to you know fine-tune quote-unquote a generative model with"
+  },
+  {
+   "start": 638.95,
+   "end": 645.43,
+   "speaker": null,
+   "text": "this just this blob of documents and then it will perform better for me and there's two elements of"
+  },
+  {
+   "start": 645.43,
+   "end": 652.41,
+   "speaker": null,
+   "text": "that that are kind of mushy one is like well to what end for what task right what are you trying"
+  },
+  {
+   "start": 652.41,
+   "end": 658.59,
+   "speaker": null,
+   "text": "to do and then also how you curate that data then really matters is is this a sentiment that you all"
+  },
+  {
+   "start": 658.59,
+   "end": 665.29,
+   "speaker": null,
+   "text": "are seeing or how for this latest wave of models like how would you describe if a company has a"
+  },
+  {
+   "start": 665.29,
+   "end": 671.75,
+   "speaker": null,
+   "text": "bunch of of documents and they're in this situation they're like hey we know we have data and we know"
+  },
+  {
+   "start": 671.75,
+   "end": 677.15,
+   "speaker": null,
+   "text": "that these models can get better and maybe we could even create our own private model with"
+  },
+  {
+   "start": 677.15,
+   "end": 683.37,
+   "speaker": null,
+   "text": "our own domain of data what would you walk them through to explain where to start with that process"
+  },
+  {
+   "start": 683.37,
+   "end": 685.47,
+   "speaker": null,
+   "text": "and how to start curating their data,"
+  },
+  {
+   "start": 685.57,
+   "end": 688.79,
+   "speaker": null,
+   "text": "maybe in a less general way, but towards some end?"
+  },
+  {
+   "start": 689.33,
+   "end": 691.05,
+   "speaker": null,
+   "text": "I think in these scenarios,"
+  },
+  {
+   "start": 691.19,
+   "end": 694.89,
+   "speaker": null,
+   "text": "it's always good to first establish a baseline or a benchmark"
+  },
+  {
+   "start": 694.89,
+   "end": 698.41,
+   "speaker": null,
+   "text": "because what we often see is that people come to us"
+  },
+  {
+   "start": 698.41,
+   "end": 700.43,
+   "speaker": null,
+   "text": "or come to the open source space."
+  },
+  {
+   "start": 700.53,
+   "end": 703.07,
+   "speaker": null,
+   "text": "They say, okay, we really want to fine-tune a model."
+  },
+  {
+   "start": 703.21,
+   "end": 706.13,
+   "speaker": null,
+   "text": "We really want to do a super extensive RAC pipeline"
+  },
+  {
+   "start": 706.13,
+   "end": 708.21,
+   "speaker": null,
+   "text": "with all of the bells and whistles included"
+  },
+  {
+   "start": 708.21,
+   "end": 710.93,
+   "speaker": null,
+   "text": "and then start working on these documents."
+  },
+  {
+   "start": 711.47,
+   "end": 715.61,
+   "speaker": null,
+   "text": "But what we often see is that they don't even have a bench line to actually start with."
+  },
+  {
+   "start": 716.03,
+   "end": 717.69,
+   "speaker": null,
+   "text": "So that's normally what we recommend."
+  },
+  {
+   "start": 717.69,
+   "end": 725.11,
+   "speaker": null,
+   "text": "Also, whenever you work with a RAC pipeline, ensure that all of the documents that you index are actually properly indexed, properly chunked."
+  },
+  {
+   "start": 725.25,
+   "end": 737.09,
+   "speaker": null,
+   "text": "Whenever you actually execute a pipeline and you would store these retrieved documents or based on the question and the queries in RGLR or any other data annotation tool,"
+  },
+  {
+   "start": 737.09,
+   "end": 744.15,
+   "speaker": null,
+   "text": "You can actually have a look at the documents, see if they make sense, see if the retrieval makes sense, but also if the generated output makes sense."
+  },
+  {
+   "start": 744.57,
+   "end": 750.81,
+   "speaker": null,
+   "text": "And then whenever you have that baseline set up, from there, actually start iterating and kind of making additions to your pipeline."
+  },
+  {
+   "start": 750.95,
+   "end": 755.47,
+   "speaker": null,
+   "text": "Shall I add re-ranking potentially to the retrieval if the retrieval isn't functioning properly?"
+  },
+  {
+   "start": 755.89,
+   "end": 758.31,
+   "speaker": null,
+   "text": "Shall I add a fine-tuned version of the model?"
+  },
+  {
+   "start": 758.45,
+   "end": 764.57,
+   "speaker": null,
+   "text": "Should I switch from the latest Lama model of 3 billion to 7 billion or these kind of things?"
+  },
+  {
+   "start": 764.57,
+   "end": 772.91,
+   "speaker": null,
+   "text": "And then from there on, you can actually consider maybe either fine-tuning a model if that's actually needed or fine-tuning one of the retrievers or these kind of things."
+  },
+  {
+   "start": 773.53,
+   "end": 780.89,
+   "speaker": null,
+   "text": "As you're saying that, as you're speaking from this kind of profound expertise you have, and I think a lot of folks really have trouble just getting started."
+  },
+  {
+   "start": 781.23,
+   "end": 791.31,
+   "speaker": null,
+   "text": "And you asked some great questions there, but I think some of those are really tough for someone who's just getting into it, like which way to go and some of the selections that you would go with that."
+  },
+  {
+   "start": 791.31,
+   "end": 797.31,
+   "speaker": null,
+   "text": "could you talk a little bit about kind of go back over the same thing but um kind of make up a little"
+  },
+  {
+   "start": 797.31,
+   "end": 801.91,
+   "speaker": null,
+   "text": "workflow you know that's kind of hands-on on just like you might see this and this is how i would"
+  },
+  {
+   "start": 801.91,
+   "end": 807.07,
+   "speaker": null,
+   "text": "decide that just for a moment just so people can kind of grasp kind of the thought process you're"
+  },
+  {
+   "start": 807.07,
+   "end": 811.79,
+   "speaker": null,
+   "text": "going because you kind of described a process but uh if you could be a little bit more descriptive"
+  },
+  {
+   "start": 811.79,
+   "end": 817.05,
+   "speaker": null,
+   "text": "about that um i think when i talk to people once they get going they kind of go to the next step"
+  },
+  {
+   "start": 817.05,
+   "end": 818.43,
+   "speaker": null,
+   "text": "and go to the next step and go to the next step."
+  },
+  {
+   "start": 818.51,
+   "end": 821.89,
+   "speaker": null,
+   "text": "But the first four or five big question marks"
+  },
+  {
+   "start": 821.89,
+   "end": 823.39,
+   "speaker": null,
+   "text": "at the beginning, they don't know which one to handle."
+  },
+  {
+   "start": 824.09,
+   "end": 826.97,
+   "speaker": null,
+   "text": "I can add some practical steps onto that"
+  },
+  {
+   "start": 826.97,
+   "end": 828.41,
+   "speaker": null,
+   "text": "that I've worked with in the past."
+  },
+  {
+   "start": 828.59,
+   "end": 829.85,
+   "speaker": null,
+   "text": "That'd be fantastic."
+  },
+  {
+   "start": 830.39,
+   "end": 832.53,
+   "speaker": null,
+   "text": "Yeah, so one thing that you can do"
+  },
+  {
+   "start": 832.53,
+   "end": 833.99,
+   "speaker": null,
+   "text": "that is really straightforward"
+  },
+  {
+   "start": 833.99,
+   "end": 836.81,
+   "speaker": null,
+   "text": "is actually to write down a list"
+  },
+  {
+   "start": 836.81,
+   "end": 838.29,
+   "speaker": null,
+   "text": "of the kinds of questions"
+  },
+  {
+   "start": 838.29,
+   "end": 841.35,
+   "speaker": null,
+   "text": "that you're expecting your system to answer."
+  },
+  {
+   "start": 842.11,
+   "end": 843.19,
+   "speaker": null,
+   "text": "And you can get that list"
+  },
+  {
+   "start": 843.19,
+   "end": 844.53,
+   "speaker": null,
+   "text": "by speaking to domain experts,"
+  },
+  {
+   "start": 844.53,
+   "end": 845.85,
+   "speaker": null,
+   "text": "or if you are a domain expert,"
+  },
+  {
+   "start": 845.85,
+   "end": 851.03,
+   "speaker": null,
+   "text": "you can write it yourself right and it doesn't need to be an extensive exhaustive list it can"
+  },
+  {
+   "start": 851.03,
+   "end": 856.75,
+   "speaker": null,
+   "text": "be quite a small starting set you can then take those questions away and start to look at documents"
+  },
+  {
+   "start": 856.75,
+   "end": 862.59,
+   "speaker": null,
+   "text": "or pools and sections of documents from this lake that you potentially have and associate those"
+  },
+  {
+   "start": 862.59,
+   "end": 870.25,
+   "speaker": null,
+   "text": "documents with those questions and then start to look if a model can answer those questions with"
+  },
+  {
+   "start": 870.25,
+   "end": 877.41,
+   "speaker": null,
+   "text": "those documents in fact by not even building anything by starting to use say chat tpt or"
+  },
+  {
+   "start": 877.41,
+   "end": 882.95,
+   "speaker": null,
+   "text": "hugging chat or any of these kind of interfaces and just seeing this very very low simple benchmark"
+  },
+  {
+   "start": 882.95,
+   "end": 889.89,
+   "speaker": null,
+   "text": "see is that feasible whilst at the same time starting to ask yourself can i as a domain"
+  },
+  {
+   "start": 889.89,
+   "end": 894.61,
+   "speaker": null,
+   "text": "expert answer this and that's kind of where argilla comes in at the very first step so you"
+  },
+  {
+   "start": 894.61,
+   "end": 899.75,
+   "speaker": null,
+   "text": "start to put these documents in front of people with those questions and you start to search"
+  },
+  {
+   "start": 899.75,
+   "end": 906.03,
+   "speaker": null,
+   "text": "through those documents and say to people can you answer this question or here's an answer from a"
+  },
+  {
+   "start": 906.03,
+   "end": 913.19,
+   "speaker": null,
+   "text": "model to this question in a very small setting and you start to get basic early signals of quality"
+  },
+  {
+   "start": 913.19,
+   "end": 920.37,
+   "speaker": null,
+   "text": "and from there you would start to introduce proper retrieval so you would scale up your"
+  },
+  {
+   "start": 920.37,
+   "end": 925.69,
+   "speaker": null,
+   "text": "doc you would take all of your documents say you had 100 documents associated with your 10 questions"
+  },
+  {
+   "start": 925.69,
+   "end": 931.85,
+   "speaker": null,
+   "text": "you put all those 100 documents in an index and iterate over your 10 questions and see okay are"
+  },
+  {
+   "start": 931.85,
+   "end": 936.05,
+   "speaker": null,
+   "text": "the right documents aligning with the right questions here then you start to scale up your"
+  },
+  {
+   "start": 936.05,
+   "end": 940.41,
+   "speaker": null,
+   "text": "documents and make it more and more of a real world situation you would start to scale up your"
+  },
+  {
+   "start": 940.41,
+   "end": 946.71,
+   "speaker": null,
+   "text": "questions you could do both of these synthetically and then if you still started to see positive"
+  },
+  {
+   "start": 946.71,
+   "end": 952.89,
+   "speaker": null,
+   "text": "signals you could start to scale and if you start to see negative signals I'm no longer getting the"
+  },
+  {
+   "start": 952.89,
+   "end": 957.83,
+   "speaker": null,
+   "text": "right documents associated with the right questions i personally would always start from"
+  },
+  {
+   "start": 957.83,
+   "end": 965.13,
+   "speaker": null,
+   "text": "the simplest levers in a rag setup and what i mean there is that you have a number of different"
+  },
+  {
+   "start": 965.13,
+   "end": 970.31,
+   "speaker": null,
+   "text": "things that you can optimize so you have retrieval you can optimize it semantically"
+  },
+  {
+   "start": 970.31,
+   "end": 977.79,
+   "speaker": null,
+   "text": "or you can optimize it in a rule-based retrieval you can optimize the generative model you can"
+  },
+  {
+   "start": 977.79,
+   "end": 984.65,
+   "speaker": null,
+   "text": "optimize the prompt and the simplest mover movers the simplest levers are the rule-based retrieval"
+  },
+  {
+   "start": 984.65,
+   "end": 990.07,
+   "speaker": null,
+   "text": "the word search and then the semantic search so i would first of all add like a hybrid search"
+  },
+  {
+   "start": 990.07,
+   "end": 994.59,
+   "speaker": null,
+   "text": "what happens if i make sure that there's an exact match in that document for the word in my query"
+  },
+  {
+   "start": 994.59,
+   "end": 1000.97,
+   "speaker": null,
+   "text": "does that improve or um improve my results and then i would just move through that process"
+  },
+  {
+   "start": 1000.97,
+   "end": 1020.18,
+   "speaker": null,
+   "text": "what's up friends i'm here with a friend of mine a good friend of mine michael greenwich ceo and"
+  },
+  {
+   "start": 1020.18,
+   "end": 1027.12,
+   "speaker": null,
+   "text": "founder of WorkOS. WorkOS is the all-in-one enterprise SSO and a whole lot more solution"
+  },
+  {
+   "start": 1027.12,
+   "end": 1033.74,
+   "speaker": null,
+   "text": "for everyone from a brand new startup to a enterprise and all the AI apps in between."
+  },
+  {
+   "start": 1034.22,
+   "end": 1039.1,
+   "speaker": null,
+   "text": "So Michael, when is too early or too late to begin to think about being enterprise ready?"
+  },
+  {
+   "start": 1039.56,
+   "end": 1044.44,
+   "speaker": null,
+   "text": "It's not just a single point in time where people make this transition. It occurs at many steps of"
+  },
+  {
+   "start": 1044.44,
+   "end": 1049.56,
+   "speaker": null,
+   "text": "the business. Enterprise single sign-on like SAML auth, you usually don't need that until you have"
+  },
+  {
+   "start": 1049.56,
+   "end": 1053.52,
+   "speaker": null,
+   "text": "users. You're not going to need that when you're getting started. And we call it an enterprise"
+  },
+  {
+   "start": 1053.52,
+   "end": 1058.16,
+   "speaker": null,
+   "text": "feature. But I think what you'll find is there's companies when you sell to like a 50 person"
+  },
+  {
+   "start": 1058.16,
+   "end": 1061.26,
+   "speaker": null,
+   "text": "company, they might want this. They actually, especially if they care about security,"
+  },
+  {
+   "start": 1061.26,
+   "end": 1066.44,
+   "speaker": null,
+   "text": "they might want that capability in it. So it's more of like SMB features even if they're tech"
+  },
+  {
+   "start": 1066.44,
+   "end": 1070.66,
+   "speaker": null,
+   "text": "forward. At WorkOS, we provide a ton of other stuff that we give away for free for people"
+  },
+  {
+   "start": 1070.66,
+   "end": 1075.24,
+   "speaker": null,
+   "text": "earlier in their life cycle. We just don't charge you for it. So that AuthKit stuff I mentioned,"
+  },
+  {
+   "start": 1075.24,
+   "end": 1082.0,
+   "speaker": null,
+   "text": "that identity service we give that away for free up to a million users one million users and this"
+  },
+  {
+   "start": 1082.0,
+   "end": 1087.0,
+   "speaker": null,
+   "text": "competes with auth zero and other platforms that have much much lower free plans i'm talking like"
+  },
+  {
+   "start": 1087.0,
+   "end": 1092.48,
+   "speaker": null,
+   "text": "10 000 50 000 like we give you a million free because we really want to give developers the best"
+  },
+  {
+   "start": 1092.48,
+   "end": 1096.18,
+   "speaker": null,
+   "text": "tools and capabilities to build their products faster you know and to go to market much much"
+  },
+  {
+   "start": 1096.18,
+   "end": 1101.62,
+   "speaker": null,
+   "text": "faster and where we charge people money for the service is on these enterprise things if you end"
+  },
+  {
+   "start": 1101.62,
+   "end": 1105.64,
+   "speaker": null,
+   "text": "at being successful and grow and scale up market. That's where we monetize. And that's also when"
+  },
+  {
+   "start": 1105.64,
+   "end": 1110.04,
+   "speaker": null,
+   "text": "you're making money as a business. So we really like to align, you know, our incentives across"
+  },
+  {
+   "start": 1110.04,
+   "end": 1115.1,
+   "speaker": null,
+   "text": "that. So we have people using AuthKit that are brand new apps, just getting started companies"
+  },
+  {
+   "start": 1115.1,
+   "end": 1119.62,
+   "speaker": null,
+   "text": "in Y Combinator, side projects, hackathon things, you know, things that are not necessarily"
+  },
+  {
+   "start": 1119.62,
+   "end": 1124.82,
+   "speaker": null,
+   "text": "commercial focus, but could be someday they're kind of future proofing their tech stack by using"
+  },
+  {
+   "start": 1124.82,
+   "end": 1130.14,
+   "speaker": null,
+   "text": "WorkOS. On the other side, we have companies much, much later that are really big who typically"
+  },
+  {
+   "start": 1130.14,
+   "end": 1134.88,
+   "speaker": null,
+   "text": "don't like us talking about them. They're logos, you know, because they're big, big customers."
+  },
+  {
+   "start": 1135.4,
+   "end": 1138.74,
+   "speaker": null,
+   "text": "But they say, hey, we tried to build this stuff or we have some existing technology,"
+  },
+  {
+   "start": 1138.74,
+   "end": 1142.4,
+   "speaker": null,
+   "text": "but we're sort of unhappy with it. The developer that built it maybe has left."
+  },
+  {
+   "start": 1142.86,
+   "end": 1146.64,
+   "speaker": null,
+   "text": "I was talking last week with a company that does over a billion in revenue each year."
+  },
+  {
+   "start": 1146.98,
+   "end": 1151.52,
+   "speaker": null,
+   "text": "And their skim connection, the user provisioning, was written last summer by an intern who's no"
+  },
+  {
+   "start": 1151.52,
+   "end": 1154.8,
+   "speaker": null,
+   "text": "longer obviously at the company and the thing doesn't really work. And so they're looking"
+  },
+  {
+   "start": 1154.8,
+   "end": 1159.32,
+   "speaker": null,
+   "text": "for a solution for that. So there's a really wide spectrum. We'll serve companies that are in a,"
+  },
+  {
+   "start": 1159.32,
+   "end": 1162.66,
+   "speaker": null,
+   "text": "You know, their office is in a coffee shop or their living room all the way through."
+  },
+  {
+   "start": 1162.74,
+   "end": 1166.38,
+   "speaker": null,
+   "text": "They have a, you know, their own building in downtown San Francisco or New York or something."
+  },
+  {
+   "start": 1166.68,
+   "end": 1170.08,
+   "speaker": null,
+   "text": "And it's the same platform, same technology, same tools on both sides."
+  },
+  {
+   "start": 1170.08,
+   "end": 1171.48,
+   "speaker": null,
+   "text": "The volume is obviously different."
+  },
+  {
+   "start": 1171.78,
+   "end": 1175.6,
+   "speaker": null,
+   "text": "And sometimes the way we support them from a kind of customer support perspective is a little bit different."
+  },
+  {
+   "start": 1175.92,
+   "end": 1179.94,
+   "speaker": null,
+   "text": "Their needs are different, but same technology, same platform, just like AWS, right?"
+  },
+  {
+   "start": 1179.98,
+   "end": 1181.82,
+   "speaker": null,
+   "text": "You can use AWS and pay them $10 a month."
+  },
+  {
+   "start": 1181.9,
+   "end": 1183.96,
+   "speaker": null,
+   "text": "You can also pay them $10 million a month."
+  },
+  {
+   "start": 1184.38,
+   "end": 1184.78,
+   "speaker": null,
+   "text": "Same product."
+  },
+  {
+   "start": 1184.96,
+   "end": 1185.82,
+   "speaker": null,
+   "text": "Or more, for sure."
+  },
+  {
+   "start": 1185.86,
+   "end": 1186.2,
+   "speaker": null,
+   "text": "Or more."
+  },
+  {
+   "start": 1186.2,
+   "end": 1192.98,
+   "speaker": null,
+   "text": "Well, no matter where you're at on your enterprise ready journey, WorkOS has a solution for you."
+  },
+  {
+   "start": 1193.32,
+   "end": 1199.06,
+   "speaker": null,
+   "text": "They're Trusted by Perplexity, Copy.ai, Loom, Vercel, Indeed, and so many more."
+  },
+  {
+   "start": 1199.48,
+   "end": 1203.08,
+   "speaker": null,
+   "text": "You can learn more and check them out at WorkOS.com."
+  },
+  {
+   "start": 1203.14,
+   "end": 1206.28,
+   "speaker": null,
+   "text": "That's W-O-R-K-O-S.com."
+  },
+  {
+   "start": 1206.56,
+   "end": 1209.1,
+   "speaker": null,
+   "text": "Again, WorkOS.com."
+  },
+  {
+   "start": 1212.25,
+   "end": 1228.16,
+   "speaker": null,
+   "text": "I'm guessing that you all, you know, the fact that you're supporting all of these use cases"
+  },
+  {
+   "start": 1228.16,
+   "end": 1235.66,
+   "speaker": null,
+   "text": "on top of argila on the data side makes me think um like you say there's so many things to optimize"
+  },
+  {
+   "start": 1235.66,
+   "end": 1243.54,
+   "speaker": null,
+   "text": "in terms of that rag process but there's also so many ai workflows that are being uh thought of"
+  },
+  {
+   "start": 1243.54,
+   "end": 1249.38,
+   "speaker": null,
+   "text": "whether that be you know code generation or assistance or um you know content generation"
+  },
+  {
+   "start": 1249.38,
+   "end": 1254.2,
+   "speaker": null,
+   "text": "information extraction but then you kind of go beyond that yeah david you mentioned text"
+  },
+  {
+   "start": 1254.2,
+   "end": 1260.52,
+   "speaker": null,
+   "text": "classification and of course there's image use cases so i'm wondering uh from you all do the"
+  },
+  {
+   "start": 1260.52,
+   "end": 1266.04,
+   "speaker": null,
+   "text": "at this point you know one of the things chris and i have talked about on the show a bit is you know"
+  },
+  {
+   "start": 1266.04,
+   "end": 1271.66,
+   "speaker": null,
+   "text": "we're still big proponents and you know believe that in enterprises a lot of times there is a lot"
+  },
+  {
+   "start": 1271.66,
+   "end": 1278.84,
+   "speaker": null,
+   "text": "of mixing of you know rule-based systems and more uh kind of traditional i guess if you want"
+  },
+  {
+   "start": 1278.84,
+   "end": 1283.42,
+   "speaker": null,
+   "text": "to think about it that way machine learning and smaller models and then bringing in these larger"
+  },
+  {
+   "start": 1283.42,
+   "end": 1291.34,
+   "speaker": null,
+   "text": "gen ai models as kind of orchestrators or inner you know query layer things and that's a story we've"
+  },
+  {
+   "start": 1291.34,
+   "end": 1295.82,
+   "speaker": null,
+   "text": "been kind of telling but i think it's interesting that we have both of you here in the sense that"
+  },
+  {
+   "start": 1295.82,
+   "end": 1300.78,
+   "speaker": null,
+   "text": "like you really i'm sure there's certain things that you don't or can't track about what you're"
+  },
+  {
+   "start": 1300.78,
+   "end": 1307.56,
+   "speaker": null,
+   "text": "doing but just even anecdotally out of the the users that you're supporting on on argila what"
+  },
+  {
+   "start": 1307.56,
+   "end": 1327.52,
+   "speaker": null,
+   "text": "What have you seen in terms of what is the mix between those using Argila for this sort of maybe what people would consider traditional data science type of models like text classification or image classification type of things and these maybe newer workflows like RAG and other things?"
+  },
+  {
+   "start": 1327.52,
+   "end": 1332.96,
+   "speaker": null,
+   "text": "How do you see that balance and do you see people using both or one or the other?"
+  },
+  {
+   "start": 1333.38,
+   "end": 1334.84,
+   "speaker": null,
+   "text": "Yeah, any insights there?"
+  },
+  {
+   "start": 1334.84,
+   "end": 1342.8,
+   "speaker": null,
+   "text": "I think we recently had this company from Germany, Elamind, over at one of our meetups that we host."
+  },
+  {
+   "start": 1343.28,
+   "end": 1349.46,
+   "speaker": null,
+   "text": "And they had an interesting use case where they collaborated with this healthcare insurance platform in Germany."
+  },
+  {
+   "start": 1350.06,
+   "end": 1357.88,
+   "speaker": null,
+   "text": "And one of the things that you see with large language models is that these large language models can't really produce German language properly."
+  },
+  {
+   "start": 1358.32,
+   "end": 1361.0,
+   "speaker": null,
+   "text": "They're mostly trained on English text."
+  },
+  {
+   "start": 1361.48,
+   "end": 1363.62,
+   "speaker": null,
+   "text": "And that was also one of their issues."
+  },
+  {
+   "start": 1363.62,
+   "end": 1377.92,
+   "speaker": null,
+   "text": "And what they did was actually a huge classification and generation pipeline, combining a lot of these techniques where they would initially get an email in that they would classify to a certain category."
+  },
+  {
+   "start": 1378.16,
+   "end": 1384.18,
+   "speaker": null,
+   "text": "Then based on the category, they would kind of define what kind of email template, what kind of prompt template they would use."
+  },
+  {
+   "start": 1384.18,
+   "end": 1393.42,
+   "speaker": null,
+   "text": "Then based on the prompt template, they would kind of start generating and composing one of these response emails that you would expect for like a customer query request."
+  },
+  {
+   "start": 1393.62,
+   "end": 1398.9,
+   "speaker": null,
+   "text": "coming in for the healthcare insurance companies and then in order to actually ensure that the"
+  },
+  {
+   "start": 1398.9,
+   "end": 1404.5,
+   "speaker": null,
+   "text": "formatting and phrasing and the german language was applied properly they would then based on"
+  },
+  {
+   "start": 1404.5,
+   "end": 1410.34,
+   "speaker": null,
+   "text": "that prompt regenerate the email once more so prompt an llm to kind of improve the quality of"
+  },
+  {
+   "start": 1410.34,
+   "end": 1415.62,
+   "speaker": null,
+   "text": "the initial proposed output and then after all of these different steps of classification"
+  },
+  {
+   "start": 1415.62,
+   "end": 1422.5,
+   "speaker": null,
+   "text": "of retrieval augmented generation of an initial uh like generation and a regeneration they would"
+  },
+  {
+   "start": 1422.5,
+   "end": 1428.86,
+   "speaker": null,
+   "text": "would then end up with their eventual output so what we see is that all of these techniques are"
+  },
+  {
+   "start": 1428.86,
+   "end": 1434.9,
+   "speaker": null,
+   "text": "normally combined and also a thing that that yeah we are strong believers in is that whenever there"
+  },
+  {
+   "start": 1434.9,
+   "end": 1440.6,
+   "speaker": null,
+   "text": "is a small smaller model or an easier approach applicable why not go for that instead of using"
+  },
+  {
+   "start": 1440.6,
+   "end": 1446.28,
+   "speaker": null,
+   "text": "one of these super big large language models so if you can just classify is this relevant or is"
+  },
+  {
+   "start": 1446.28,
+   "end": 1451.68,
+   "speaker": null,
+   "text": "this not relevant and based on that actually decide what to do that makes a lot of sense"
+  },
+  {
+   "start": 1451.68,
+   "end": 1476.14,
+   "speaker": null,
+   "text": "And also one of the interesting things that I've seen one of these open source platforms, Haystack, out there using is also this query classification pipeline where they would classify incoming queries as either a key terminology search, a question query, or actually a phrase for an LLM to actually start prompting an LLM."
+  },
+  {
+   "start": 1476.14,
+   "end": 1480.32,
+   "speaker": null,
+   "text": "And based on that, actually redirect all of their queries to the correct model."
+  },
+  {
+   "start": 1480.32,
+   "end": 1483.48,
+   "speaker": null,
+   "text": "And that's also an interesting approach that we've seen."
+  },
+  {
+   "start": 1484.16,
+   "end": 1485.04,
+   "speaker": null,
+   "text": "Quick follow-up on that."
+  },
+  {
+   "start": 1485.28,
+   "end": 1489.48,
+   "speaker": null,
+   "text": "And it's just something I wanted to draw out because we've drawn it out across some other"
+  },
+  {
+   "start": 1489.48,
+   "end": 1490.48,
+   "speaker": null,
+   "text": "episodes a bit."
+  },
+  {
+   "start": 1490.7,
+   "end": 1494.66,
+   "speaker": null,
+   "text": "You were just making a recommendation, kind of go for the smaller model versus the larger"
+  },
+  {
+   "start": 1494.66,
+   "end": 1495.12,
+   "speaker": null,
+   "text": "model."
+  },
+  {
+   "start": 1495.74,
+   "end": 1499.3,
+   "speaker": null,
+   "text": "Could you, for people trying to follow and, you know, there's, you know, the divergent"
+  },
+  {
+   "start": 1499.3,
+   "end": 1504.32,
+   "speaker": null,
+   "text": "mindsets, could you take just a second and say why you would advocate for that?"
+  },
+  {
+   "start": 1504.42,
+   "end": 1508.1,
+   "speaker": null,
+   "text": "What the benefit, what the virtue is in the context of everything else?"
+  },
+  {
+   "start": 1508.1,
+   "end": 1514.8,
+   "speaker": null,
+   "text": "I would say smaller models are generally hostable by yourself, so it's more private."
+  },
+  {
+   "start": 1515.5,
+   "end": 1518.04,
+   "speaker": null,
+   "text": "Smaller models, they are more cost-efficient."
+  },
+  {
+   "start": 1519.12,
+   "end": 1522.74,
+   "speaker": null,
+   "text": "Smaller models can also be fine-tuned easier to your specific use case."
+  },
+  {
+   "start": 1523.14,
+   "end": 1529.14,
+   "speaker": null,
+   "text": "So even what we see a lot of people coming to us about is actually fine-tuning LLMs."
+  },
+  {
+   "start": 1529.58,
+   "end": 1534.36,
+   "speaker": null,
+   "text": "But even the big companies out there with huge amounts of money and resources"
+  },
+  {
+   "start": 1534.36,
+   "end": 1537.74,
+   "speaker": null,
+   "text": "and dedicated research teams still have difficulties"
+  },
+  {
+   "start": 1537.74,
+   "end": 1539.74,
+   "speaker": null,
+   "text": "on fine-tuning LLMs."
+  },
+  {
+   "start": 1540.26,
+   "end": 1542.64,
+   "speaker": null,
+   "text": "So whenever you, instead of within your retrieval"
+  },
+  {
+   "start": 1542.64,
+   "end": 1546.64,
+   "speaker": null,
+   "text": "augmented generation pipeline, fine-tune the LLM"
+  },
+  {
+   "start": 1546.64,
+   "end": 1548.96,
+   "speaker": null,
+   "text": "for the generation part, you can actually choose"
+  },
+  {
+   "start": 1548.96,
+   "end": 1551.28,
+   "speaker": null,
+   "text": "to fine-tune one of these retrieval models"
+  },
+  {
+   "start": 1551.28,
+   "end": 1554.52,
+   "speaker": null,
+   "text": "that you can actually fine-tune on consumer-grade hardware."
+  },
+  {
+   "start": 1554.8,
+   "end": 1556.36,
+   "speaker": null,
+   "text": "You can actually fine-tune it very easily"
+  },
+  {
+   "start": 1556.36,
+   "end": 1559.88,
+   "speaker": null,
+   "text": "on any arbitrary data scientist developer device."
+  },
+  {
+   "start": 1560.62,
+   "end": 1563.48,
+   "speaker": null,
+   "text": "And then instead of having to deploy anything"
+  },
+  {
+   "start": 1563.48,
+   "end": 1566.48,
+   "speaker": null,
+   "text": "on one of the cloud providers, you can start with that."
+  },
+  {
+   "start": 1567.02,
+   "end": 1570.4,
+   "speaker": null,
+   "text": "And in a similar reasoning for a RAC pipeline,"
+  },
+  {
+   "start": 1570.8,
+   "end": 1573.38,
+   "speaker": null,
+   "text": "whenever you provide an LLM with garbage"
+  },
+  {
+   "start": 1573.38,
+   "end": 1576.14,
+   "speaker": null,
+   "text": "within such a retrieved augmented generation pipeline,"
+  },
+  {
+   "start": 1576.48,
+   "end": 1580.14,
+   "speaker": null,
+   "text": "you actually also ensure that there's less relevant content"
+  },
+  {
+   "start": 1580.14,
+   "end": 1583.78,
+   "speaker": null,
+   "text": "and the output of the LLM is also going to be worse."
+  },
+  {
+   "start": 1584.2,
+   "end": 1588.74,
+   "speaker": null,
+   "text": "Yeah, I've seen a lot of cases where I think it was Travis Fisher"
+  },
+  {
+   "start": 1588.74,
+   "end": 1589.8,
+   "speaker": null,
+   "text": "who was on the show."
+  },
+  {
+   "start": 1590.04,
+   "end": 1593.42,
+   "speaker": null,
+   "text": "He advocated for this hierarchy of how you should approach these problems."
+  },
+  {
+   "start": 1593.48,
+   "end": 1598.06,
+   "speaker": null,
+   "text": "and there's like you know maybe seven things on his hierarchy that you should try before"
+  },
+  {
+   "start": 1598.06,
+   "end": 1604.22,
+   "speaker": null,
+   "text": "fine-tuning and I think in a lot of cases I've seen people maybe jump to that they're like oh"
+  },
+  {
+   "start": 1604.22,
+   "end": 1610.5,
+   "speaker": null,
+   "text": "I forget which one of you said this but you know this naive rag approach didn't get me quite there"
+  },
+  {
+   "start": 1610.5,
+   "end": 1615.72,
+   "speaker": null,
+   "text": "so now I need to fine-tune when in reality there's sort of a huge number of things in between"
+  },
+  {
+   "start": 1615.72,
+   "end": 1621.26,
+   "speaker": null,
+   "text": "those two places and you might end up just getting a worse performing model depending on"
+  },
+  {
+   "start": 1621.26,
+   "end": 1628.92,
+   "speaker": null,
+   "text": "how you go about the fine-tune. One of the things, David, you kind of walked through the example of"
+  },
+  {
+   "start": 1628.92,
+   "end": 1634.38,
+   "speaker": null,
+   "text": "the specific company that had these workflows that involved a variety of different operations,"
+  },
+  {
+   "start": 1634.38,
+   "end": 1641.7,
+   "speaker": null,
+   "text": "which I assume to Ben, you mentioning earlier, starting with a test set and that sort of thing"
+  },
+  {
+   "start": 1641.7,
+   "end": 1647.16,
+   "speaker": null,
+   "text": "and how to think about the tasks. I'm wondering if you can specifically now talk just a little bit"
+  },
+  {
+   "start": 1647.16,
+   "end": 1653.28,
+   "speaker": null,
+   "text": "about Argila. Specifically, people might be familiar generally with data annotation."
+  },
+  {
+   "start": 1654.02,
+   "end": 1660.82,
+   "speaker": null,
+   "text": "They might be familiar maybe even with how to upload some data to, quote, fine-tune some of"
+  },
+  {
+   "start": 1660.82,
+   "end": 1667.96,
+   "speaker": null,
+   "text": "these models in an API sense, or maybe even in a more advanced way with QLaura or something like"
+  },
+  {
+   "start": 1667.96,
+   "end": 1675.24,
+   "speaker": null,
+   "text": "that. But could you take a minute and just talk through Argila's approach to data annotation and"
+  },
+  {
+   "start": 1675.24,
+   "end": 1680.88,
+   "speaker": null,
+   "text": "data collaboration and like it's kind of hard on a podcast because we don't have a visual to show"
+  },
+  {
+   "start": 1680.88,
+   "end": 1686.16,
+   "speaker": null,
+   "text": "for people but as best you can you know help people to imagine you know if i'm using argilla"
+  },
+  {
+   "start": 1686.16,
+   "end": 1692.82,
+   "speaker": null,
+   "text": "to to do data collaboration what does that look like in terms of what i would set up and what"
+  },
+  {
+   "start": 1692.82,
+   "end": 1698.92,
+   "speaker": null,
+   "text": "who's involved what actions are they doing that sort of thing argilla there's two sides to it"
+  },
+  {
+   "start": 1698.92,
+   "end": 1705.2,
+   "speaker": null,
+   "text": "right? So there's a Python SDK, which is intended for the AI machine learning engineer."
+  },
+  {
+   "start": 1705.58,
+   "end": 1712.62,
+   "speaker": null,
+   "text": "And there's a UI, which is intended for your domain expert. In reality, the engineers often"
+  },
+  {
+   "start": 1712.62,
+   "end": 1717.78,
+   "speaker": null,
+   "text": "also use the UI and you kind of iterate on that as you would, because it gives you a representation"
+  },
+  {
+   "start": 1717.78,
+   "end": 1723.7,
+   "speaker": null,
+   "text": "of your task. But there's these two sides. The UI is kind of lightweight. It can be deployed in a"
+  },
+  {
+   "start": 1723.7,
+   "end": 1730.66,
+   "speaker": null,
+   "text": "Docker container or on Hugging Face Spaces, it's really easy to spin up. And the SDK is really"
+  },
+  {
+   "start": 1730.66,
+   "end": 1737.74,
+   "speaker": null,
+   "text": "about describing a feedback task and describing the kind of information that you want. So you use"
+  },
+  {
+   "start": 1737.74,
+   "end": 1745.26,
+   "speaker": null,
+   "text": "Python classes to construct your data set settings. You'll say, okay, my fields are a piece of text,"
+  },
+  {
+   "start": 1745.88,
+   "end": 1752.92,
+   "speaker": null,
+   "text": "a chat, or an image. And the questions are a text question. So like some kind of feedback,"
+  },
+  {
+   "start": 1752.92,
+   "end": 1758.68,
+   "speaker": null,
+   "text": "a comment for example a label question so positive or negative labels for example"
+  },
+  {
+   "start": 1759.64,
+   "end": 1767.0,
+   "speaker": null,
+   "text": "a rating let's say between one and five or a ranking so um example one is better than example"
+  },
+  {
+   "start": 1767.0,
+   "end": 1775.8,
+   "speaker": null,
+   "text": "two and you can rank a set of examples and with that definition of a feedback task you can create"
+  },
+  {
+   "start": 1775.8,
+   "end": 1782.6,
+   "speaker": null,
+   "text": "that on your server in your ui and then you can push what we call records your samples into that"
+  },
+  {
+   "start": 1782.6,
+   "end": 1788.9,
+   "speaker": null,
+   "text": "data set and then they'll be shown within the UI and your annotator can see all of the questions"
+  },
+  {
+   "start": 1788.9,
+   "end": 1793.96,
+   "speaker": null,
+   "text": "they'll have nice descriptions that were defined in the SDK they can tweak and kind of change those"
+  },
+  {
+   "start": 1793.96,
+   "end": 1798.84,
+   "speaker": null,
+   "text": "as well if you need in the UI because that's a little bit easier you can distribute the task"
+  },
+  {
+   "start": 1798.84,
+   "end": 1804.64,
+   "speaker": null,
+   "text": "between a team so you can say okay this record will be accepted once we have at least two"
+  },
+  {
+   "start": 1804.64,
+   "end": 1810.12,
+   "speaker": null,
+   "text": "reviews of it you can say that some questions are required and some aren't and they can skip"
+  },
+  {
+   "start": 1810.12,
+   "end": 1816.12,
+   "speaker": null,
+   "text": "through some of the questions the ui has a loads of keyboard shortcuts like with numbers and arrows"
+  },
+  {
+   "start": 1816.12,
+   "end": 1820.16,
+   "speaker": null,
+   "text": "and returns so you can move through it like really fast it's kind of optimized for that"
+  },
+  {
+   "start": 1820.16,
+   "end": 1826.76,
+   "speaker": null,
+   "text": "and different sort of screen sizes one thing we're starting to see is that as llms get really good at"
+  },
+  {
+   "start": 1826.76,
+   "end": 1832.86,
+   "speaker": null,
+   "text": "quite long documents some of the stuff that they're dealing with is like a multi-page document or a"
+  },
+  {
+   "start": 1832.86,
+   "end": 1839.36,
+   "speaker": null,
+   "text": "really detailed image and then a chat conversation and then we want like a comment and a ranking"
+  },
+  {
+   "start": 1839.36,
+   "end": 1844.84,
+   "speaker": null,
+   "text": "question so it's just like a lot of information in the screen so the ui kind of scales a bit like"
+  },
+  {
+   "start": 1844.84,
+   "end": 1850.32,
+   "speaker": null,
+   "text": "an ide like so you can drag it around to give yourself enough width to see all this stuff and"
+  },
+  {
+   "start": 1850.32,
+   "end": 1854.08,
+   "speaker": null,
+   "text": "then you can move through it in a reasonably efficient way with the keyboard shortcuts and"
+  },
+  {
+   "start": 1854.08,
+   "end": 1861.12,
+   "speaker": null,
+   "text": "stuff interesting and what do you see as kind of the the backgrounds of the roles of people that"
+  },
+  {
+   "start": 1861.12,
+   "end": 1868.42,
+   "speaker": null,
+   "text": "are using this tool because one of the interesting things from my perspective especially with this"
+  },
+  {
+   "start": 1868.42,
+   "end": 1875.6,
+   "speaker": null,
+   "text": "kind of latest wave is there there's maybe less data scientists kind of ai people that that their"
+  },
+  {
+   "start": 1875.6,
+   "end": 1881.78,
+   "speaker": null,
+   "text": "background and more software engineers and and just you know non-technical domain experts so"
+  },
+  {
+   "start": 1881.78,
+   "end": 1887.64,
+   "speaker": null,
+   "text": "how do you kind of think about the roles within that and what are you seeing in terms of who's"
+  },
+  {
+   "start": 1887.64,
+   "end": 1894.7,
+   "speaker": null,
+   "text": "using the system for us i think it's yeah the from from the sdk python side it's really still"
+  },
+  {
+   "start": 1894.7,
+   "end": 1901.0,
+   "speaker": null,
+   "text": "developers and then from the ui side it's like anyone in in the team that needs to have some"
+  },
+  {
+   "start": 1901.0,
+   "end": 1907.18,
+   "speaker": null,
+   "text": "data labeled with domain knowledge often these are also going to be like the ai experts and the"
+  },
+  {
+   "start": 1907.18,
+   "end": 1912.82,
+   "speaker": null,
+   "text": "one of the cool things is that whenever an ai expert actually sets up a data set besides these"
+  },
+  {
+   "start": 1912.82,
+   "end": 1917.84,
+   "speaker": null,
+   "text": "fields and questions they can actually come up with some interesting features that they can add"
+  },
+  {
+   "start": 1917.84,
+   "end": 1923.96,
+   "speaker": null,
+   "text": "on top of the data set they are also able to add like semantic search like attach records or"
+  },
+  {
+   "start": 1923.96,
+   "end": 1929.12,
+   "speaker": null,
+   "text": "semantic representation of the records to one of the records, which actually enables the users"
+  },
+  {
+   "start": 1929.12,
+   "end": 1935.38,
+   "speaker": null,
+   "text": "within the UI to label way more efficiently. So for example, if someone sees a very representative"
+  },
+  {
+   "start": 1935.38,
+   "end": 1941.22,
+   "speaker": null,
+   "text": "example of something that's bad within their dataset, they can do a semantic search, find the"
+  },
+  {
+   "start": 1941.22,
+   "end": 1946.68,
+   "speaker": null,
+   "text": "most similar documents, and then continue with the labeling on top of that. Besides that, you can"
+  },
+  {
+   "start": 1946.68,
+   "end": 1952.28,
+   "speaker": null,
+   "text": "also, for example, filter based on model certainties. So let's say that your model is very uncertain"
+  },
+  {
+   "start": 1952.28,
+   "end": 1958.04,
+   "speaker": null,
+   "text": "about an initial prediction that you have within your ui and it's really interesting for the domain"
+  },
+  {
+   "start": 1958.04,
+   "end": 1964.04,
+   "speaker": null,
+   "text": "expert or for the data scientist to to go and and have a look at that specific uh record or at this"
+  },
+  {
+   "start": 1964.04,
+   "end": 1969.64,
+   "speaker": null,
+   "text": "like range of uncertainties and then based on that the labeling or like the the data curation"
+  },
+  {
+   "start": 1969.64,
+   "end": 1975.0,
+   "speaker": null,
+   "text": "or whatever you would like to call it becomes way more engaging and way way more interesting"
+  },
+  {
+   "start": 1975.0,
+   "end": 1979.88,
+   "speaker": null,
+   "text": "and on top of that another thing that we are uh starting to explore is actually using this"
+  },
+  {
+   "start": 1979.88,
+   "end": 1985.88,
+   "speaker": null,
+   "text": "ai feedback and synthetic data within argilla as well and that's actually one of the other products"
+  },
+  {
+   "start": 1985.88,
+   "end": 1992.12,
+   "speaker": null,
+   "text": "that we're working on and it's called this c label so nowadays what you can do with llms is also"
+  },
+  {
+   "start": 1992.12,
+   "end": 1999.24,
+   "speaker": null,
+   "text": "actually use llms to evaluate like questions for example to evaluate whether something is label a b"
+  },
+  {
+   "start": 1999.24,
+   "end": 2006.2,
+   "speaker": null,
+   "text": "or c or whether something is a good or a bad response and you see all kinds of like tools"
+  },
+  {
+   "start": 2006.2,
+   "end": 2010.6,
+   "speaker": null,
+   "text": "open source tools out there and that's also a thing that we are looking at for integrating with"
+  },
+  {
+   "start": 2010.6,
+   "end": 2017.16,
+   "speaker": null,
+   "text": "the ui where instead of doing this more from a data science sdk perspective um users without"
+  },
+  {
+   "start": 2017.16,
+   "end": 2022.52,
+   "speaker": null,
+   "text": "any technical knowledge would actually be able to tweak these guidelines that ben highlighted earlier"
+  },
+  {
+   "start": 2022.52,
+   "end": 2028.44,
+   "speaker": null,
+   "text": "and then say okay maybe instead of taking this into account you should focus a bit more on like the"
+  },
+  {
+   "start": 2028.44,
+   "end": 2033.48,
+   "speaker": null,
+   "text": "the harm that potentially is within within your data or the risks that are within your data and"
+  },
+  {
+   "start": 2033.48,
+   "end": 2037.86,
+   "speaker": null,
+   "text": "And then you would be able to prompt an LLAM once again to kind of label your data."
+  },
+  {
+   "start": 2038.08,
+   "end": 2041.6,
+   "speaker": null,
+   "text": "And then you wouldn't directly need the Python SDK anymore."
+  },
+  {
+   "start": 2041.88,
+   "end": 2046.12,
+   "speaker": null,
+   "text": "I was thinking about, as you were describing that, I work at a large organization."
+  },
+  {
+   "start": 2046.12,
+   "end": 2053.76,
+   "speaker": null,
+   "text": "And we certainly have a lot of domain experts in the organization I work at that are either non-technical or semi-technical."
+  },
+  {
+   "start": 2054.36,
+   "end": 2060.82,
+   "speaker": null,
+   "text": "And as users, they will sometimes find it intimidating, you know, kind of getting into all this as they're starting a project."
+  },
+  {
+   "start": 2060.82,
+   "end": 2069.44,
+   "speaker": null,
+   "text": "Could you talk a little bit about what it's like for a non-technical person to sit down with Argeela and start to work in a productive way?"
+  },
+  {
+   "start": 2069.64,
+   "end": 2071.84,
+   "speaker": null,
+   "text": "What is that experience like for them?"
+  },
+  {
+   "start": 2072.18,
+   "end": 2075.22,
+   "speaker": null,
+   "text": "Because it's one thing like the technical people kind of just know."
+  },
+  {
+   "start": 2075.32,
+   "end": 2076.1,
+   "speaker": null,
+   "text": "They dive into it."
+  },
+  {
+   "start": 2076.14,
+   "end": 2076.94,
+   "speaker": null,
+   "text": "They're going to use the SDK."
+  },
+  {
+   "start": 2077.2,
+   "end": 2077.82,
+   "speaker": null,
+   "text": "They've used other SDKs."
+  },
+  {
+   "start": 2078.92,
+   "end": 2082.58,
+   "speaker": null,
+   "text": "But there can be a bit of hand-holding for people who are not used to that."
+  },
+  {
+   "start": 2082.58,
+   "end": 2094.34,
+   "speaker": null,
+   "text": "Could you describe the user experience for that non-technical subject matter expert coming in and what labeling is like and just kind of paint a picture of words on what their experience might be like?"
+  },
+  {
+   "start": 2095.1,
+   "end": 2106.36,
+   "speaker": null,
+   "text": "Yeah, I mean, one thing I guess I'd start off by saying is that Argyla is kind of the latest iteration of a problem that has existed for a long time in machine learning and data science, right?"
+  },
+  {
+   "start": 2106.36,
+   "end": 2112.54,
+   "speaker": null,
+   "text": "about collecting feedback from domain experts and it's kind of gone through spreadsheets and"
+  },
+  {
+   "start": 2112.54,
+   "end": 2120.36,
+   "speaker": null,
+   "text": "various other tools that were substandard and really bad user experiences where domain experts"
+  },
+  {
+   "start": 2120.36,
+   "end": 2126.14,
+   "speaker": null,
+   "text": "were asked for information that information was extracted and then models have been trained"
+  },
+  {
+   "start": 2126.14,
+   "end": 2132.96,
+   "speaker": null,
+   "text": "really poorly on that information so as a field we kind of know that it's something that we have"
+  },
+  {
+   "start": 2132.96,
+   "end": 2137.52,
+   "speaker": null,
+   "text": "take really seriously and and that's kind of what argilla is built on top of right that's part of our"
+  },
+  {
+   "start": 2137.52,
+   "end": 2144.64,
+   "speaker": null,
+   "text": "dna as a product it's like optimizing the feedback process as a user experience problem"
+  },
+  {
+   "start": 2145.36,
+   "end": 2151.76,
+   "speaker": null,
+   "text": "and so when the user sits down to use argilla the intention is that all of the information"
+  },
+  {
+   "start": 2151.76,
+   "end": 2157.52,
+   "speaker": null,
+   "text": "should be right there in front of them inside their single like record view so what that means"
+  },
+  {
+   "start": 2157.52,
+   "end": 2164.56,
+   "speaker": null,
+   "text": "is they've got a set of guidelines that are edited in markdown they can contain images links to"
+  },
+  {
+   "start": 2164.56,
+   "end": 2168.96,
+   "speaker": null,
+   "text": "various pages or other external documents if they need and they can just kind of scroll through that"
+  },
+  {
+   "start": 2168.96,
+   "end": 2174.5,
+   "speaker": null,
+   "text": "it's always there it's always available they've then also got like basic metrics so they'll know"
+  },
+  {
+   "start": 2174.5,
+   "end": 2179.92,
+   "speaker": null,
+   "text": "how many records they've got left how many they've labeled they can view their kind of team status and"
+  },
+  {
+   "start": 2179.92,
+   "end": 2185.32,
+   "speaker": null,
+   "text": "see what's going on and then on the left they have their fields which they can scroll through"
+  },
+  {
+   "start": 2185.32,
+   "end": 2190.62,
+   "speaker": null,
+   "text": "and on the right they'll have a set of questions as I said they can move through these in keyboard"
+  },
+  {
+   "start": 2190.62,
+   "end": 2196.82,
+   "speaker": null,
+   "text": "shortcuts and they can switch the view so that they can scroll kind of infinitely or they can"
+  },
+  {
+   "start": 2196.82,
+   "end": 2201.54,
+   "speaker": null,
+   "text": "move into a kind of page swiping which yeah if you're looking at really small records for like"
+  },
+  {
+   "start": 2201.54,
+   "end": 2207.32,
+   "speaker": null,
+   "text": "a couple of lines and you're just assigning a symbol label to you can do that in bulk so as"
+  },
+  {
+   "start": 2207.32,
+   "end": 2212.36,
+   "speaker": null,
+   "text": "we said you could use a semantic search give me all the records that are similar to this one and"
+  },
+  {
+   "start": 2212.36,
+   "end": 2217.46,
+   "speaker": null,
+   "text": "I'll bulk label those. Or you could search for terms inside those records and you can bulk label"
+  },
+  {
+   "start": 2217.46,
+   "end": 2223.76,
+   "speaker": null,
+   "text": "those. And then once you're finished, you'll know about it. And one of the interesting things that"
+  },
+  {
+   "start": 2223.76,
+   "end": 2230.2,
+   "speaker": null,
+   "text": "I've done personally quite often is sit together with the domain experts and their AI engineers"
+  },
+  {
+   "start": 2230.2,
+   "end": 2236.84,
+   "speaker": null,
+   "text": "to kind of walk them through how to configure RGLI most usefully for both of them. And then"
+  },
+  {
+   "start": 2236.84,
+   "end": 2241.98,
+   "speaker": null,
+   "text": "the domain experts come with a lot of things to the table, like I want to see this specific"
+  },
+  {
+   "start": 2241.98,
+   "end": 2246.82,
+   "speaker": null,
+   "text": "representation? What if we could do this? What if we could do that? Then the AI engineers think"
+  },
+  {
+   "start": 2246.82,
+   "end": 2252.02,
+   "speaker": null,
+   "text": "about the data side of things. Is this possible from our point of view, from our side? And then"
+  },
+  {
+   "start": 2252.02,
+   "end": 2258.56,
+   "speaker": null,
+   "text": "me as a mediator, so to say, can I make the most out of the Arcata configuration? And that's also"
+  },
+  {
+   "start": 2258.56,
+   "end": 2263.9,
+   "speaker": null,
+   "text": "how we see this collaboration process going, where domain experts really work together also"
+  },
+  {
+   "start": 2263.9,
+   "end": 2268.14,
+   "speaker": null,
+   "text": "with AI engineers, because AI engineers or machine learning engineers actually know what's"
+  },
+  {
+   "start": 2268.14,
+   "end": 2273.82,
+   "speaker": null,
+   "text": "possible from the data what it means to to get high quality data for fine-tuning a model because"
+  },
+  {
+   "start": 2273.82,
+   "end": 2279.22,
+   "speaker": null,
+   "text": "whenever a domain engineer comes up with something that's useful for them in terms of labeling"
+  },
+  {
+   "start": 2279.22,
+   "end": 2284.0,
+   "speaker": null,
+   "text": "doesn't mean necessarily that it's actually proper data that's going to come out of there"
+  },
+  {
+   "start": 2284.0,
+   "end": 2289.78,
+   "speaker": null,
+   "text": "in terms of fine-tuning a model and that's also a part of i guess the collaboration that we're"
+  },
+  {
+   "start": 2289.78,
+   "end": 2308.44,
+   "speaker": null,
+   "text": "talking about what's up friends i've got something exciting to share with you today"
+  },
+  {
+   "start": 2308.44,
+   "end": 2312.84,
+   "speaker": null,
+   "text": "A sleep technology that's pushing the boundaries of what's possible in our bedrooms."
+  },
+  {
+   "start": 2313.26,
+   "end": 2318.04,
+   "speaker": null,
+   "text": "Let me introduce you to Eight Sleep and their cutting edge Pod 4 Ultra."
+  },
+  {
+   "start": 2318.6,
+   "end": 2320.38,
+   "speaker": null,
+   "text": "I haven't gotten mine yet, but it's on its way."
+  },
+  {
+   "start": 2320.72,
+   "end": 2322.18,
+   "speaker": null,
+   "text": "I'm literally counting the days."
+  },
+  {
+   "start": 2322.66,
+   "end": 2325.18,
+   "speaker": null,
+   "text": "So what exactly is the Pod 4 Ultra?"
+  },
+  {
+   "start": 2325.68,
+   "end": 2330.5,
+   "speaker": null,
+   "text": "Imagine a high-tech mattress cover that you can easily add to any bed."
+  },
+  {
+   "start": 2330.66,
+   "end": 2332.24,
+   "speaker": null,
+   "text": "But this isn't just any cover."
+  },
+  {
+   "start": 2332.54,
+   "end": 2336.04,
+   "speaker": null,
+   "text": "It is packed with sensors, heating, and cooling elements."
+  },
+  {
+   "start": 2336.04,
+   "end": 2339.34,
+   "speaker": null,
+   "text": "and it's all controlled by sophisticated AI algorithms."
+  },
+  {
+   "start": 2339.86,
+   "end": 2342.8,
+   "speaker": null,
+   "text": "It's like having a sleep lab, a smart thermostat,"
+  },
+  {
+   "start": 2343.22,
+   "end": 2346.94,
+   "speaker": null,
+   "text": "and a personal sleep coach all rolled into a single device."
+  },
+  {
+   "start": 2346.94,
+   "end": 2352.44,
+   "speaker": null,
+   "text": "It uses a network of sensors to track a wide array of biometrics while you sleep,"
+  },
+  {
+   "start": 2352.62,
+   "end": 2357.08,
+   "speaker": null,
+   "text": "sleep stages, heart rate variability, respiratory rate, temperature, and more."
+  },
+  {
+   "start": 2357.54,
+   "end": 2361.78,
+   "speaker": null,
+   "text": "It uses precision temperature control to regulate your body's sleep cycles."
+  },
+  {
+   "start": 2362.26,
+   "end": 2365.38,
+   "speaker": null,
+   "text": "It can cool you down to a chilly 55 degrees Fahrenheit"
+  },
+  {
+   "start": 2365.38,
+   "end": 2370.04,
+   "speaker": null,
+   "text": "or warm you up to a good, nice solar temperature of 110 Fahrenheit."
+  },
+  {
+   "start": 2370.34,
+   "end": 2374.04,
+   "speaker": null,
+   "text": "And it does this separately for each side of the bed."
+  },
+  {
+   "start": 2374.04,
+   "end": 2378.14,
+   "speaker": null,
+   "text": "This means you and your partner can have your own ideal sleep temperatures."
+  },
+  {
+   "start": 2378.92,
+   "end": 2382.18,
+   "speaker": null,
+   "text": "But the really cool part is that the pod uses AI"
+  },
+  {
+   "start": 2382.18,
+   "end": 2387.2,
+   "speaker": null,
+   "text": "and it uses machine learning to learn your sleep patterns over time."
+  },
+  {
+   "start": 2387.2,
+   "end": 2390.48,
+   "speaker": null,
+   "text": "And it uses this data to automatically adjust"
+  },
+  {
+   "start": 2390.48,
+   "end": 2392.08,
+   "speaker": null,
+   "text": "the temperature of your bed throughout the night"
+  },
+  {
+   "start": 2392.08,
+   "end": 2393.72,
+   "speaker": null,
+   "text": "according to your body's preferences."
+  },
+  {
+   "start": 2393.72,
+   "end": 2399.22,
+   "speaker": null,
+   "text": "instead of just giving you some stats it understands them and it does something about it"
+  },
+  {
+   "start": 2399.22,
+   "end": 2404.96,
+   "speaker": null,
+   "text": "your bed literally gets smarter as you sleep over time and all this functionality is accessible"
+  },
+  {
+   "start": 2404.96,
+   "end": 2410.76,
+   "speaker": null,
+   "text": "through a comprehensive mobile app you get sleep analytics trends over time and you even get a"
+  },
+  {
+   "start": 2410.76,
+   "end": 2416.54,
+   "speaker": null,
+   "text": "daily sleep fitness score now i don't have mine yet it is on its way thanks to our friends over"
+  },
+  {
+   "start": 2416.54,
+   "end": 2421.6,
+   "speaker": null,
+   "text": "eight sleep and i'm literally counting the days i get it because i love this stuff but if you're"
+  },
+  {
+   "start": 2421.6,
+   "end": 2426.54,
+   "speaker": null,
+   "text": "ready to take your sleep and your recovery to the next level head over to eightsleep.com"
+  },
+  {
+   "start": 2426.54,
+   "end": 2434.26,
+   "speaker": null,
+   "text": "slash practical ai and use our code practical ai to get 350 bucks off your very own pod 4 ultra"
+  },
+  {
+   "start": 2434.26,
+   "end": 2440.08,
+   "speaker": null,
+   "text": "and you can try it free for 30 days i don't think you want to send it back but you can if you want"
+  },
+  {
+   "start": 2440.08,
+   "end": 2446.52,
+   "speaker": null,
+   "text": "to they're currently shipping to the u.s canada united kingdom europe and australia again"
+  },
+  {
+   "start": 2446.52,
+   "end": 2473.34,
+   "speaker": null,
+   "text": "8sleep.com slash practical AI. I want to maybe double click on something that David, you just"
+  },
+  {
+   "start": 2473.34,
+   "end": 2479.54,
+   "speaker": null,
+   "text": "said and sort of passing, which I think is quite significant. And I don't know if some people might"
+  },
+  {
+   "start": 2479.54,
+   "end": 2484.28,
+   "speaker": null,
+   "text": "have caught it. But when you were talking about the still label, you also talked about AI feedback."
+  },
+  {
+   "start": 2484.4,
+   "end": 2490.02,
+   "speaker": null,
+   "text": "So AI feedback and synthetic data. So I'd love to get into those topics a little bit. Maybe first"
+  },
+  {
+   "start": 2490.02,
+   "end": 2496.94,
+   "speaker": null,
+   "text": "coming from the AI feedback side I think this is super interesting because um you know Ben you"
+  },
+  {
+   "start": 2496.94,
+   "end": 2502.66,
+   "speaker": null,
+   "text": "talked about how this is a kind of more general problem that people have been have been looking at"
+  },
+  {
+   "start": 2502.66,
+   "end": 2507.82,
+   "speaker": null,
+   "text": "in various ways from various perspectives for a long time in terms of this data collaboration"
+  },
+  {
+   "start": 2507.82,
+   "end": 2514.72,
+   "speaker": null,
+   "text": "labeling piece but there is this kind of very interesting element now where we have the ability"
+  },
+  {
+   "start": 2514.72,
+   "end": 2522.94,
+   "speaker": null,
+   "text": "to utilize these very powerful, maybe general purpose instruction following type of models to"
+  },
+  {
+   "start": 2522.94,
+   "end": 2533.1,
+   "speaker": null,
+   "text": "actually act as labelers within the system or at least generate drafts of labels or feedback or"
+  },
+  {
+   "start": 2533.1,
+   "end": 2540.56,
+   "speaker": null,
+   "text": "even preferences and scores and all of those sorts of things. So I'm wondering if one of you could"
+  },
+  {
+   "start": 2540.56,
+   "end": 2547.66,
+   "speaker": null,
+   "text": "speak to that. Some people might find this kind of strange that we're kind of giving feedback to"
+  },
+  {
+   "start": 2547.66,
+   "end": 2554.98,
+   "speaker": null,
+   "text": "AI systems with AI systems, which seems circular. And maybe like, why would that work? Or just sort"
+  },
+  {
+   "start": 2554.98,
+   "end": 2559.5,
+   "speaker": null,
+   "text": "of maybe that's kind of produces some weird feelings for people. But I think it is a"
+  },
+  {
+   "start": 2559.5,
+   "end": 2565.72,
+   "speaker": null,
+   "text": "significant thing that is happening. And so, yeah, either of you would want to kind of dive into"
+  },
+  {
+   "start": 2565.72,
+   "end": 2570.62,
+   "speaker": null,
+   "text": "that? What does it specifically mean in AI feedback? How are you seeing that being used"
+  },
+  {
+   "start": 2570.62,
+   "end": 2577.38,
+   "speaker": null,
+   "text": "most productively? So when we create a data set, either manually or with AI feedback or AI"
+  },
+  {
+   "start": 2577.38,
+   "end": 2582.34,
+   "speaker": null,
+   "text": "generation, we have all the information there to understand the problem. We have a set of"
+  },
+  {
+   "start": 2582.34,
+   "end": 2586.68,
+   "speaker": null,
+   "text": "guidelines, we have a set of labels, definitions of those labels, we have documents and definitions"
+  },
+  {
+   "start": 2586.68,
+   "end": 2591.6,
+   "speaker": null,
+   "text": "of those documents. We give those to a manual annotator, or we'll go out and collect those"
+  },
+  {
+   "start": 2591.6,
+   "end": 2595.84,
+   "speaker": null,
+   "text": "documents and would give those documents the manual annotator. And we're trying to describe"
+  },
+  {
+   "start": 2595.84,
+   "end": 2600.5,
+   "speaker": null,
+   "text": "that problem so that the person understands it to create the data. We can essentially take all of"
+  },
+  {
+   "start": 2600.5,
+   "end": 2606.26,
+   "speaker": null,
+   "text": "the same resources and give those to an LLM and get the LLM to perform the same steps. So there's"
+  },
+  {
+   "start": 2606.26,
+   "end": 2612.9,
+   "speaker": null,
+   "text": "two parts to that. There's a generative part where the LLM can generate documents. So let's say"
+  },
+  {
+   "start": 2612.9,
+   "end": 2620.02,
+   "speaker": null,
+   "text": "we've got 100 documents in our data set, but we want 10,000. We can say, generate a document like"
+  },
+  {
+   "start": 2620.02,
+   "end": 2628.16,
+   "speaker": null,
+   "text": "this one but and add variation on top of that and we can uh iterate fan out our data set our"
+  },
+  {
+   "start": 2628.16,
+   "end": 2635.44,
+   "speaker": null,
+   "text": "documents from 100 to 10 000 we could then take those same documents or a pool of documents from"
+  },
+  {
+   "start": 2635.44,
+   "end": 2641.38,
+   "speaker": null,
+   "text": "elsewhere and we could get feedback on that so that could be qualitative feedback tell me which of"
+  },
+  {
+   "start": 2641.38,
+   "end": 2646.76,
+   "speaker": null,
+   "text": "these documents are relevant to this task tell me which of these documents are of a high quality"
+  },
+  {
+   "start": 2646.76,
+   "end": 2653.88,
+   "speaker": null,
+   "text": "are concise are detailed these kind of attributes so we could filter down our large data set or our"
+  },
+  {
+   "start": 2653.88,
+   "end": 2660.22,
+   "speaker": null,
+   "text": "generated data set to the best documents we could also add labels so we could say um tell me which"
+  },
+  {
+   "start": 2660.22,
+   "end": 2666.66,
+   "speaker": null,
+   "text": "of these documents relates to my business use case or not these kind of things apply topics to these"
+  },
+  {
+   "start": 2666.66,
+   "end": 2671.88,
+   "speaker": null,
+   "text": "documents and then we can in doing so create a classification data set right from those labels"
+  },
+  {
+   "start": 2671.88,
+   "end": 2680.02,
+   "speaker": null,
+   "text": "or we could in one example take a set of documents and use a generative model to generate questions or"
+  },
+  {
+   "start": 2680.02,
+   "end": 2686.88,
+   "speaker": null,
+   "text": "queries about those documents and we could use that to create a q a data set or a retrieval data"
+  },
+  {
+   "start": 2686.88,
+   "end": 2691.52,
+   "speaker": null,
+   "text": "set where we generate search queries based on documents when you're doing that and you're"
+  },
+  {
+   "start": 2691.52,
+   "end": 2697.6,
+   "speaker": null,
+   "text": "generating the data sets uh with another you know model how much do you have to worry about"
+  },
+  {
+   "start": 2697.6,
+   "end": 2701.46,
+   "speaker": null,
+   "text": "hallucination playing into that it sounds like you have a good process for kind of trying to"
+  },
+  {
+   "start": 2701.46,
+   "end": 2708.02,
+   "speaker": null,
+   "text": "catch it uh there but uh is that a small issue is that a larger issue any any guidance on that"
+  },
+  {
+   "start": 2708.02,
+   "end": 2716.44,
+   "speaker": null,
+   "text": "that's one of the main issues definitely like it is probably the main issue and so really it's about"
+  },
+  {
+   "start": 2716.44,
+   "end": 2722.12,
+   "speaker": null,
+   "text": "both sides of that process that i described that generating side and that evaluating side so you"
+  },
+  {
+   "start": 2722.12,
+   "end": 2727.9,
+   "speaker": null,
+   "text": "get the large language models to do as much as possible to expose hallucination by evaluating"
+  },
+  {
+   "start": 2727.9,
+   "end": 2735.4,
+   "speaker": null,
+   "text": "themselves and typically you're getting larger models to evaluate so that they're a more performant"
+  },
+  {
+   "start": 2735.4,
+   "end": 2740.84,
+   "speaker": null,
+   "text": "model and they should hallucinate less the task of identifying hallucinations is not the same as"
+  },
+  {
+   "start": 2740.84,
+   "end": 2746.1,
+   "speaker": null,
+   "text": "generating a document so typically llms are better at identifying hallucinations and nonsense"
+  },
+  {
+   "start": 2746.1,
+   "end": 2752.86,
+   "speaker": null,
+   "text": "if you give them the context then they are not generating it and so you combine that within a"
+  },
+  {
+   "start": 2752.86,
+   "end": 2759.36,
+   "speaker": null,
+   "text": "pipeline and then you would take that to a domain expert in a tool like argilla and so that's really"
+  },
+  {
+   "start": 2759.36,
+   "end": 2766.14,
+   "speaker": null,
+   "text": "why we have these two tools right distal label and argilla because kind of without argilla distal"
+  },
+  {
+   "start": 2766.14,
+   "end": 2772.26,
+   "speaker": null,
+   "text": "label would suffer from a lot of those problems right yeah and i i guess that brings us to the"
+  },
+  {
+   "start": 2772.26,
+   "end": 2778.14,
+   "speaker": null,
+   "text": "the second tool the distal label which i i know has some to do with this synthetic data piece as"
+  },
+  {
+   "start": 2778.14,
+   "end": 2784.0,
+   "speaker": null,
+   "text": "well and i'm i'm really intrigued to hear about this because i also see you know some of what you"
+  },
+  {
+   "start": 2784.0,
+   "end": 2788.82,
+   "speaker": null,
+   "text": "have on the on the documentation about you know what are people building with distill label"
+  },
+  {
+   "start": 2788.82,
+   "end": 2797.06,
+   "speaker": null,
+   "text": "um i do note you know a couple of data sets like the open hermes data set the intel orca dpo data"
+  },
+  {
+   "start": 2797.06,
+   "end": 2804.32,
+   "speaker": null,
+   "text": "set these are data sets that have been part of the the lineage of models that i've found very"
+  },
+  {
+   "start": 2804.32,
+   "end": 2811.38,
+   "speaker": null,
+   "text": "very useful so first off thanks for for building tooling that's created really useful models in"
+  },
+  {
+   "start": 2811.38,
+   "end": 2817.06,
+   "speaker": null,
+   "text": "in my own life but um beyond that uh yeah david do you want to go into a little bit about what"
+  },
+  {
+   "start": 2817.06,
+   "end": 2821.98,
+   "speaker": null,
+   "text": "distill label is and maybe even tie into some of those things and how it's proven to be a"
+  },
+  {
+   "start": 2821.98,
+   "end": 2830.26,
+   "speaker": null,
+   "text": "a useful piece of the um the process and creating some of those models i think yeah the idea of"
+  },
+  {
+   "start": 2830.26,
+   "end": 2834.5,
+   "speaker": null,
+   "text": "DC Label kind of started to have a year ago, more or less,"
+  },
+  {
+   "start": 2834.56,
+   "end": 2835.64,
+   "speaker": null,
+   "text": "or maybe a year ago,"
+  },
+  {
+   "start": 2835.7,
+   "end": 2840.0,
+   "speaker": null,
+   "text": "where we saw these initial new models coming out,"
+  },
+  {
+   "start": 2840.16,
+   "end": 2843.12,
+   "speaker": null,
+   "text": "like Alpaca and Dolly from Databricks,"
+  },
+  {
+   "start": 2843.52,
+   "end": 2844.52,
+   "speaker": null,
+   "text": "Alpaca from Stanford,"
+  },
+  {
+   "start": 2845.26,
+   "end": 2850.48,
+   "speaker": null,
+   "text": "where there were datasets being generated"
+  },
+  {
+   "start": 2850.48,
+   "end": 2852.72,
+   "speaker": null,
+   "text": "with OpenAI frontier models"
+  },
+  {
+   "start": 2852.72,
+   "end": 2855.12,
+   "speaker": null,
+   "text": "being evaluated with OpenAI frontier models"
+  },
+  {
+   "start": 2855.12,
+   "end": 2856.96,
+   "speaker": null,
+   "text": "and then published and actually used"
+  },
+  {
+   "start": 2856.96,
+   "end": 2859.26,
+   "speaker": null,
+   "text": "for fine-tuning one of these models."
+  },
+  {
+   "start": 2859.26,
+   "end": 2863.58,
+   "speaker": null,
+   "text": "So apparently there were research groups or companies kind of investing time in this."
+  },
+  {
+   "start": 2863.96,
+   "end": 2867.3,
+   "speaker": null,
+   "text": "But what we also saw is when we would kind of upload these data sets into Agila,"
+  },
+  {
+   "start": 2867.44,
+   "end": 2871.1,
+   "speaker": null,
+   "text": "actually start looking at the data that there were a lot of flaws within there."
+  },
+  {
+   "start": 2871.6,
+   "end": 2876.1,
+   "speaker": null,
+   "text": "And then whenever Ultrafeedback, which is one of these specific papers"
+  },
+  {
+   "start": 2876.1,
+   "end": 2880.24,
+   "speaker": null,
+   "text": "that really started to scale this synthetic data and AI feedback concept, came out,"
+  },
+  {
+   "start": 2880.5,
+   "end": 2885.06,
+   "speaker": null,
+   "text": "we thought, okay, maybe it's worth to look into a package"
+  },
+  {
+   "start": 2885.06,
+   "end": 2888.86,
+   "speaker": null,
+   "text": "that can actually help us facilitate creating data sets"
+  },
+  {
+   "start": 2888.86,
+   "end": 2891.78,
+   "speaker": null,
+   "text": "that we can then eventually fine-tune within Argilla."
+  },
+  {
+   "start": 2892.22,
+   "end": 2893.94,
+   "speaker": null,
+   "text": "And that's when we started to work"
+  },
+  {
+   "start": 2893.94,
+   "end": 2895.96,
+   "speaker": null,
+   "text": "on the initial version of this label."
+  },
+  {
+   "start": 2895.96,
+   "end": 2899.2,
+   "speaker": null,
+   "text": "So it's kind of like application framework,"
+  },
+  {
+   "start": 2899.38,
+   "end": 2902.5,
+   "speaker": null,
+   "text": "like Lama Index or LengChain, if you're familiar with those,"
+  },
+  {
+   "start": 2902.86,
+   "end": 2907.04,
+   "speaker": null,
+   "text": "but then specifically focused on synthetic data generation"
+  },
+  {
+   "start": 2907.04,
+   "end": 2908.06,
+   "speaker": null,
+   "text": "and AI feedback."
+  },
+  {
+   "start": 2908.7,
+   "end": 2912.02,
+   "speaker": null,
+   "text": "So what we try to do is organize everything"
+  },
+  {
+   "start": 2912.02,
+   "end": 2913.84,
+   "speaker": null,
+   "text": "into this pipelining structure"
+  },
+  {
+   "start": 2913.84,
+   "end": 2915.62,
+   "speaker": null,
+   "text": "where you have either steps"
+  },
+  {
+   "start": 2915.62,
+   "end": 2918.3,
+   "speaker": null,
+   "text": "that are about basic data operations"
+  },
+  {
+   "start": 2918.3,
+   "end": 2924.92,
+   "speaker": null,
+   "text": "tasks that are about prompt templates or prompting and prompt templates you can think about either"
+  },
+  {
+   "start": 2924.92,
+   "end": 2929.66,
+   "speaker": null,
+   "text": "providing feedback maybe rewriting some initial input that you provide to that prompt template"
+  },
+  {
+   "start": 2929.66,
+   "end": 2934.56,
+   "speaker": null,
+   "text": "or maybe like ranking or like generating from from scratch or these kind of things"
+  },
+  {
+   "start": 2934.56,
+   "end": 2941.52,
+   "speaker": null,
+   "text": "and then these tasks are actually executed by llms and these are then all like fit together"
+  },
+  {
+   "start": 2941.52,
+   "end": 2944.04,
+   "speaker": null,
+   "text": "within a pipelining structure."
+  },
+  {
+   "start": 2944.74,
+   "end": 2949.28,
+   "speaker": null,
+   "text": "The thing for these tasks is that nowadays we actually look at"
+  },
+  {
+   "start": 2949.28,
+   "end": 2951.64,
+   "speaker": null,
+   "text": "all of the most recent research implementations"
+  },
+  {
+   "start": 2951.64,
+   "end": 2953.34,
+   "speaker": null,
+   "text": "or most recent research papers,"
+  },
+  {
+   "start": 2953.66,
+   "end": 2956.52,
+   "speaker": null,
+   "text": "and we try to implement them whenever they come out"
+  },
+  {
+   "start": 2956.52,
+   "end": 2959.74,
+   "speaker": null,
+   "text": "and are actually relevant for synthetic data generation."
+  },
+  {
+   "start": 2959.74,
+   "end": 2964.06,
+   "speaker": null,
+   "text": "So you really go from that kind of finicky prompt engineering,"
+  },
+  {
+   "start": 2964.2,
+   "end": 2967.92,
+   "speaker": null,
+   "text": "so to say, to well-evaluated prompts that we've implemented."
+  },
+  {
+   "start": 2968.76,
+   "end": 2971.3,
+   "speaker": null,
+   "text": "And the nice thing about our pipeline instructor"
+  },
+  {
+   "start": 2971.3,
+   "end": 2974.42,
+   "speaker": null,
+   "text": "is also that we run everything asynchronously."
+  },
+  {
+   "start": 2974.66,
+   "end": 2978.6,
+   "speaker": null,
+   "text": "So there's multiple LLM executions being done at once,"
+  },
+  {
+   "start": 2978.64,
+   "end": 2980.38,
+   "speaker": null,
+   "text": "which will really speed up your pipeline."
+  },
+  {
+   "start": 2980.94,
+   "end": 2984.2,
+   "speaker": null,
+   "text": "And on top of that, we also cache all of the intermediary results."
+  },
+  {
+   "start": 2984.2,
+   "end": 2989.0,
+   "speaker": null,
+   "text": "So as you can imagine, calling the OpenAI API can be quite costly."
+  },
+  {
+   "start": 2989.52,
+   "end": 2994.38,
+   "speaker": null,
+   "text": "And whenever you run a pipeline, a lot of things can go wrong."
+  },
+  {
+   "start": 2994.78,
+   "end": 2997.62,
+   "speaker": null,
+   "text": "But whenever you actually rerun our pipelines within the C-label,"
+  },
+  {
+   "start": 2997.92,
+   "end": 3000.08,
+   "speaker": null,
+   "text": "you actually have these cache results already there."
+  },
+  {
+   "start": 3000.2,
+   "end": 3003.5,
+   "speaker": null,
+   "text": "So you would avoid kind of incurring additional costs"
+  },
+  {
+   "start": 3003.5,
+   "end": 3005.34,
+   "speaker": null,
+   "text": "whenever something within the pipeline breaks."
+  },
+  {
+   "start": 3006.12,
+   "end": 3007.08,
+   "speaker": null,
+   "text": "Yeah, that's awesome."
+  },
+  {
+   "start": 3007.26,
+   "end": 3009.48,
+   "speaker": null,
+   "text": "And I know that one element of this"
+  },
+  {
+   "start": 3009.48,
+   "end": 3013.22,
+   "speaker": null,
+   "text": "is the kind of creation of synthetic data"
+  },
+  {
+   "start": 3013.22,
+   "end": 3015.68,
+   "speaker": null,
+   "text": "for further fine-tuning LLMs"
+  },
+  {
+   "start": 3015.68,
+   "end": 3018.38,
+   "speaker": null,
+   "text": "to increase performance"
+  },
+  {
+   "start": 3018.38,
+   "end": 3021.68,
+   "speaker": null,
+   "text": "or maybe to some sort of alignment goal"
+  },
+  {
+   "start": 3021.68,
+   "end": 3022.6,
+   "speaker": null,
+   "text": "or something like that."
+  },
+  {
+   "start": 3022.6,
+   "end": 3027.68,
+   "speaker": null,
+   "text": "But also I know from working with a lot of healthcare"
+  },
+  {
+   "start": 3027.68,
+   "end": 3037.04,
+   "speaker": null,
+   "text": "companies manufacturers others that are more security privacy conscious in my day job part of"
+  },
+  {
+   "start": 3037.04,
+   "end": 3045.7,
+   "speaker": null,
+   "text": "the pitch around synthetic data is is maybe also creating data sets that might not kind of poison"
+  },
+  {
+   "start": 3045.7,
+   "end": 3051.92,
+   "speaker": null,
+   "text": "llms with a bunch of your own sort of private information that could be sort of exposed as"
+  },
+  {
+   "start": 3051.92,
+   "end": 3057.22,
+   "speaker": null,
+   "text": "part of an answer that someone prompts the model in some way and this data is you know embedded in"
+  },
+  {
+   "start": 3057.22,
+   "end": 3062.58,
+   "speaker": null,
+   "text": "the in the data set and and all of that so yeah i would definitely encourage people to check out"
+  },
+  {
+   "start": 3062.58,
+   "end": 3068.66,
+   "speaker": null,
+   "text": "the still label and you said it's been around for half a year so how have you have you seen the kind"
+  },
+  {
+   "start": 3068.66,
+   "end": 3076.04,
+   "speaker": null,
+   "text": "of usage and adoption so far the usage and adoption has been quite quite good in terms of the number"
+  },
+  {
+   "start": 3076.04,
+   "end": 3082.36,
+   "speaker": null,
+   "text": "of data sets that have been released so you you mentioned the the intel orca dpo data set which"
+  },
+  {
+   "start": 3082.36,
+   "end": 3089.52,
+   "speaker": null,
+   "text": "was an example use case of how we were initially using it, where we had this original data"
+  },
+  {
+   "start": 3089.52,
+   "end": 3094.78,
+   "speaker": null,
+   "text": "set that had been labeled by Intel employees with preferences of what would be like the"
+  },
+  {
+   "start": 3094.78,
+   "end": 3096.98,
+   "speaker": null,
+   "text": "preferred response to a given prompt."
+  },
+  {
+   "start": 3097.34,
+   "end": 3103.82,
+   "speaker": null,
+   "text": "And we actually used this label to kind of clean that based on prompting LLMs ourselves"
+  },
+  {
+   "start": 3103.82,
+   "end": 3110.28,
+   "speaker": null,
+   "text": "to reevaluate these chosen rejected pairs within the original data set, filtering out all"
+  },
+  {
+   "start": 3110.28,
+   "end": 3111.1,
+   "speaker": null,
+   "text": "of the ambiguity."
+  },
+  {
+   "start": 3111.1,
+   "end": 3116.18,
+   "speaker": null,
+   "text": "So sometimes the LLM wouldn't align with the original chosen rejected pair."
+  },
+  {
+   "start": 3116.76,
+   "end": 3120.56,
+   "speaker": null,
+   "text": "And based on that, we were actually able to scale down the data set by 50%,"
+  },
+  {
+   "start": 3120.56,
+   "end": 3125.76,
+   "speaker": null,
+   "text": "leading to less training time and also leading to a higher performing model."
+  },
+  {
+   "start": 3126.22,
+   "end": 3130.84,
+   "speaker": null,
+   "text": "And that was one of the really famous examples that kind of inspired some people"
+  },
+  {
+   "start": 3130.84,
+   "end": 3134.48,
+   "speaker": null,
+   "text": "within the open source community to actually start looking at this label,"
+  },
+  {
+   "start": 3134.64,
+   "end": 3137.0,
+   "speaker": null,
+   "text": "to start using this label to generate data sets."
+  },
+  {
+   "start": 3137.0,
+   "end": 3145.66,
+   "speaker": null,
+   "text": "There's some hugging face teams that actually have been generating millions and millions of rows of synthetic data using this label."
+  },
+  {
+   "start": 3146.12,
+   "end": 3150.16,
+   "speaker": null,
+   "text": "And that's pretty cool to see that people are actually using it at scale."
+  },
+  {
+   "start": 3151.02,
+   "end": 3155.0,
+   "speaker": null,
+   "text": "And besides that, there's also these smaller companies, so to say,"
+  },
+  {
+   "start": 3155.0,
+   "end": 3168.22,
+   "speaker": null,
+   "text": "But like LMI, the German consultancy, the German startup that I mentioned before, using it to also rewrite and re-synthesize emails within like actual production use cases."
+  },
+  {
+   "start": 3168.92,
+   "end": 3169.98,
+   "speaker": null,
+   "text": "That's really fascinating."
+  },
+  {
+   "start": 3170.2,
+   "end": 3174.16,
+   "speaker": null,
+   "text": "You guys are pushing the state of the art in a big way."
+  },
+  {
+   "start": 3174.5,
+   "end": 3180.88,
+   "speaker": null,
+   "text": "With the work that you've done in Distalable and Argila, where do you think things are going?"
+  },
+  {
+   "start": 3180.88,
+   "end": 3199.76,
+   "speaker": null,
+   "text": "Like when you're kind of end of whatever your task is of the day and you're kind of just letting your mind wander and thinking about the future, where do each of y'all go in terms of what you think is going to happen, what you're excited about, what you're hoping will happen, what you might be working on in a few months or maybe a year or two?"
+  },
+  {
+   "start": 3200.0,
+   "end": 3200.58,
+   "speaker": null,
+   "text": "What are your thoughts?"
+  },
+  {
+   "start": 3201.3,
+   "end": 3204.64,
+   "speaker": null,
+   "text": "I suppose for me, it's about two main things."
+  },
+  {
+   "start": 3204.64,
+   "end": 3206.86,
+   "speaker": null,
+   "text": "And the first would be modalities."
+  },
+  {
+   "start": 3206.86,
+   "end": 3215.92,
+   "speaker": null,
+   "text": "so moving out of text and into image and audio and video and also kind of ux environments so that"
+  },
+  {
+   "start": 3215.92,
+   "end": 3221.32,
+   "speaker": null,
+   "text": "maybe inaugural but also in distal label that we can generate synthetic data sets in different"
+  },
+  {
+   "start": 3221.32,
+   "end": 3226.98,
+   "speaker": null,
+   "text": "modalities and that we can review those and that's a yeah necessity and something that we're already"
+  },
+  {
+   "start": 3226.98,
+   "end": 3231.3,
+   "speaker": null,
+   "text": "working on and we've already got features around but we've got kind of more coming and then the"
+  },
+  {
+   "start": 3231.3,
+   "end": 3236.14,
+   "speaker": null,
+   "text": "second one which i suppose is a bit more far-fetched and that that's a bit more about"
+  },
+  {
+   "start": 3236.14,
+   "end": 3242.3,
+   "speaker": null,
+   "text": "kind of tightening the loop between the various part various applications so between distalable"
+  },
+  {
+   "start": 3242.3,
+   "end": 3247.02,
+   "speaker": null,
+   "text": "argilla and the application that you're building so that you can deal with feedback as it's coming"
+  },
+  {
+   "start": 3247.02,
+   "end": 3251.7,
+   "speaker": null,
+   "text": "from your domain expert that's using your application and potentially argilla at the same"
+  },
+  {
+   "start": 3251.7,
+   "end": 3256.92,
+   "speaker": null,
+   "text": "time so we can kind of synthesize on top of that to evaluate that feedback that we're getting and"
+  },
+  {
+   "start": 3256.92,
+   "end": 3262.64,
+   "speaker": null,
+   "text": "generate based on that feedback so we can add that into our giller and then we can respond to that"
+  },
+  {
+   "start": 3262.64,
+   "end": 3267.92,
+   "speaker": null,
+   "text": "synthetic generation that synthetic data and then we can use that to train our model"
+  },
+  {
+   "start": 3267.92,
+   "end": 3274.6,
+   "speaker": null,
+   "text": "this kind of tight loop between yeah the end user the application and our feedback yeah and for for"
+  },
+  {
+   "start": 3274.6,
+   "end": 3280.36,
+   "speaker": null,
+   "text": "me kind of aligns with what you mentioned before man like the multi-modality smaller more efficient"
+  },
+  {
+   "start": 3280.36,
+   "end": 3285.56,
+   "speaker": null,
+   "text": "models things that can actually run on a device i've been playing around with this app this morning"
+  },
+  {
+   "start": 3285.56,
+   "end": 3288.76,
+   "speaker": null,
+   "text": "that you can actually load local LLM into,"
+  },
+  {
+   "start": 3288.76,
+   "end": 3293.16,
+   "speaker": null,
+   "text": "like a smaller QN or Lama model from Meta."
+  },
+  {
+   "start": 3293.62,
+   "end": 3295.8,
+   "speaker": null,
+   "text": "And it actually runs on an iPhone 13,"
+  },
+  {
+   "start": 3295.94,
+   "end": 3296.74,
+   "speaker": null,
+   "text": "which is really cool."
+  },
+  {
+   "start": 3296.86,
+   "end": 3297.22,
+   "speaker": null,
+   "text": "It's private."
+  },
+  {
+   "start": 3297.42,
+   "end": 3298.52,
+   "speaker": null,
+   "text": "It runs quite quickly."
+  },
+  {
+   "start": 3299.08,
+   "end": 3301.34,
+   "speaker": null,
+   "text": "And the thing that I've been wanting to play around with"
+  },
+  {
+   "start": 3301.34,
+   "end": 3303.14,
+   "speaker": null,
+   "text": "is these speech-to-speech models"
+  },
+  {
+   "start": 3303.14,
+   "end": 3305.54,
+   "speaker": null,
+   "text": "where you can actually have real-time speech-to-speech."
+  },
+  {
+   "start": 3305.88,
+   "end": 3308.06,
+   "speaker": null,
+   "text": "I'm currently learning Spanish at the moment."
+  },
+  {
+   "start": 3308.42,
+   "end": 3310.44,
+   "speaker": null,
+   "text": "And one of the difficult things there"
+  },
+  {
+   "start": 3310.44,
+   "end": 3313.2,
+   "speaker": null,
+   "text": "is not being secure enough"
+  },
+  {
+   "start": 3313.2,
+   "end": 3318.16,
+   "speaker": null,
+   "text": "to actually talk to to people out on the streets and and these kind of things so whenever you would"
+  },
+  {
+   "start": 3318.16,
+   "end": 3323.44,
+   "speaker": null,
+   "text": "be able to kind of practice that at home privately on your device kind of talk some spanish into an"
+  },
+  {
+   "start": 3323.44,
+   "end": 3329.28,
+   "speaker": null,
+   "text": "lm get some spanish back maybe some corrections in english these kind of scenarios are super cool"
+  },
+  {
+   "start": 3329.28,
+   "end": 3337.12,
+   "speaker": null,
+   "text": "for me whenever they would be able to come through yeah this is muy bueno and um yeah i've been been"
+  },
+  {
+   "start": 3337.12,
+   "end": 3342.96,
+   "speaker": null,
+   "text": "really really excited to to talk to you both and would love to have you both back on the show sometime"
+  },
+  {
+   "start": 3342.96,
+   "end": 3349.5,
+   "speaker": null,
+   "text": "to update on those things thank you for what you all are doing both in in terms of tooling and um"
+  },
+  {
+   "start": 3349.5,
+   "end": 3355.16,
+   "speaker": null,
+   "text": "you know uh our gln hugging face more broadly in terms of of how you're driving things uh forward"
+  },
+  {
+   "start": 3355.16,
+   "end": 3360.28,
+   "speaker": null,
+   "text": "in the community and especially the the open source side so thank you both thank you for"
+  },
+  {
+   "start": 3360.28,
+   "end": 3367.02,
+   "speaker": null,
+   "text": "taking time to to talk with us and um hope to talk again soon yeah thank you and thanks for having us"
+  },
+  {
+   "start": 3367.02,
+   "end": 3367.64,
+   "speaker": null,
+   "text": "Thank you."
+  },
+  {
+   "start": 3368.08,
+   "end": 3378.93,
+   "speaker": null,
+   "text": "All right, that is Practical AI for this week."
+  },
+  {
+   "start": 3379.73,
+   "end": 3380.79,
+   "speaker": null,
+   "text": "Subscribe now."
+  },
+  {
+   "start": 3380.93,
+   "end": 3385.93,
+   "speaker": null,
+   "text": "If you haven't already, head to practicalai.fm for all the ways."
+  },
+  {
+   "start": 3385.93,
+   "end": 3391.25,
+   "speaker": null,
+   "text": "And join our free Slack team where you can hang out with Daniel, Chris, and the entire"
+  },
+  {
+   "start": 3391.25,
+   "end": 3392.33,
+   "speaker": null,
+   "text": "ChangeLog community."
+  },
+  {
+   "start": 3392.89,
+   "end": 3397.55,
+   "speaker": null,
+   "text": "Sign up today at practicalai.fm slash community."
+  },
+  {
+   "start": 3398.15,
+   "end": 3403.45,
+   "speaker": null,
+   "text": "Thanks again to our partners at fly.io, to our Beat Freakin' Residence, Breakmaster"
+  },
+  {
+   "start": 3403.45,
+   "end": 3407.21,
+   "speaker": null,
+   "text": "Cylinder. And to you for listening. We appreciate you spending time with us."
+  },
+  {
+   "start": 3407.55,
+   "end": 3410.65,
+   "speaker": null,
+   "text": "That's all for now. We'll talk to you again next time."
+  }
+ ]
+}

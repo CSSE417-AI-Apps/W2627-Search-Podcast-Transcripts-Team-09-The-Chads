@@ -1,0 +1,2754 @@
+{
+ "filename": "259ca12fcd47798a",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: The new AI app stack"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Recently a16z released a diagram showing the “Emerging Architectures for LLM Applications.” In this episode, we expand on things covered in that diagram to a more general mental model for the new AI app stack. We cover a variety of things from model “middleware” for"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "caching and control to app orchestration. Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Typesense – Lightning fast, globally distributed Search-as-a-"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Service that runs in memory. You literally can’t get any faster! Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today. Featuring: Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Emerging Architectures"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "for LLM Applications Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.67,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.73,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.19,
+   "end": 32.01,
+   "speaker": null,
+   "text": "And to our friends at Fly, deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.01,
+   "end": 36.07,
+   "speaker": null,
+   "text": "No ops required. Learn more at fly.io."
+  },
+  {
+   "start": 36.07,
+   "end": 50.29,
+   "speaker": null,
+   "text": "Welcome to another fully connected episode of Practical AI. In these episodes, Chris and I keep"
+  },
+  {
+   "start": 50.29,
+   "end": 55.07,
+   "speaker": null,
+   "text": "you fully connected with everything that's happening in the AI community. We'll cover"
+  },
+  {
+   "start": 55.07,
+   "end": 60.69,
+   "speaker": null,
+   "text": "some of the latest news and we'll cover some learning resources that'll help you level up"
+  },
+  {
+   "start": 60.69,
+   "end": 65.97,
+   "speaker": null,
+   "text": "your machine learning game. I'm Daniel Whitenack. I'm the founder of Prediction Guard and I'm joined"
+  },
+  {
+   "start": 65.97,
+   "end": 71.85,
+   "speaker": null,
+   "text": "as always by my co-host, Chris Benson, who is a tech strategist at Lockheed Martin. How are you"
+  },
+  {
+   "start": 71.85,
+   "end": 77.99,
+   "speaker": null,
+   "text": "doing, Chris? I'm doing very well today, Daniel. How are you? I'm doing great. I am uncharacteristically"
+  },
+  {
+   "start": 77.99,
+   "end": 85.87,
+   "speaker": null,
+   "text": "joining this episode from the lobby of Hampton Inn in Nashville, Tennessee. So if our listeners"
+  },
+  {
+   "start": 85.87,
+   "end": 91.59,
+   "speaker": null,
+   "text": "hear any background noise, they know what that is. You have a built-in audience right there."
+  },
+  {
+   "start": 91.59,
+   "end": 99.95,
+   "speaker": null,
+   "text": "A built-in audience. The people in this lobby are unexpectedly learning about AI today, which"
+  },
+  {
+   "start": 99.95,
+   "end": 106.83,
+   "speaker": null,
+   "text": "i'm happy to happy to do yeah out here visiting a customer on site and um yeah it's nice to"
+  },
+  {
+   "start": 106.83,
+   "end": 112.69,
+   "speaker": null,
+   "text": "sit back and take a break from that and talk about all the cool stuff going on excellent well"
+  },
+  {
+   "start": 112.69,
+   "end": 119.65,
+   "speaker": null,
+   "text": "i'll tell you what you know we have had so many questions and uh about kind of sorting out all"
+  },
+  {
+   "start": 119.65,
+   "end": 124.59,
+   "speaker": null,
+   "text": "the things that have happened the last few months and over the last year um and we've done a couple"
+  },
+  {
+   "start": 124.59,
+   "end": 130.87,
+   "speaker": null,
+   "text": "of episodes were trying to kind of clear out like generative AI, what's in it, what LLMs are,"
+  },
+  {
+   "start": 130.97,
+   "end": 135.77,
+   "speaker": null,
+   "text": "how they relate and stuff like that. What do you think about taking a little bit of a deep dive"
+  },
+  {
+   "start": 135.77,
+   "end": 140.97,
+   "speaker": null,
+   "text": "into large language models and kind of all the things that make them up? Because there's a lot"
+  },
+  {
+   "start": 140.97,
+   "end": 148.43,
+   "speaker": null,
+   "text": "of lingo being hurled about these days. Yeah, yeah. I think maybe even outside of LLMs,"
+  },
+  {
+   "start": 148.43,
+   "end": 155.51,
+   "speaker": null,
+   "text": "there's this perception that the model whether it be for image generation or video generation or"
+  },
+  {
+   "start": 155.51,
+   "end": 163.83,
+   "speaker": null,
+   "text": "language generation that the model is the application so when you are creating value"
+  },
+  {
+   "start": 163.83,
+   "end": 171.17,
+   "speaker": null,
+   "text": "the sort of model whether that be you know llama 2 or stable diffusion excel or whatever that somehow"
+  },
+  {
+   "start": 171.17,
+   "end": 178.41,
+   "speaker": null,
+   "text": "the model is is the application like it's providing the functionality that your users want and"
+  },
+  {
+   "start": 178.41,
+   "end": 184.37,
+   "speaker": null,
+   "text": "that's basically a falsehood, I would say. And there's this whole ecosystem of tooling"
+  },
+  {
+   "start": 184.37,
+   "end": 191.21,
+   "speaker": null,
+   "text": "that's developing around this. And one of the things that I sent you recently, which I think"
+  },
+  {
+   "start": 191.21,
+   "end": 198.33,
+   "speaker": null,
+   "text": "does a good job at illustrating some of the various things that are part of this new ecosystem or this"
+  },
+  {
+   "start": 198.33,
+   "end": 206.29,
+   "speaker": null,
+   "text": "new generative AI app stack, was created by Andresen Horwitz. They created a figure that's"
+  },
+  {
+   "start": 206.29,
+   "end": 212.61,
+   "speaker": null,
+   "text": "emerging LLM app stack. We'll link it in our show notes. I think it goes, though, maybe more"
+  },
+  {
+   "start": 212.61,
+   "end": 218.99,
+   "speaker": null,
+   "text": "generally than LLMs, but that provides maybe a nice framework to talk through some of these"
+  },
+  {
+   "start": 218.99,
+   "end": 226.33,
+   "speaker": null,
+   "text": "things. Now, of course, they're providing their own look at this stack, especially because they're"
+  },
+  {
+   "start": 226.33,
+   "end": 231.57,
+   "speaker": null,
+   "text": "invested in many of the companies that they highlight on the stack. But I think regardless"
+  },
+  {
+   "start": 231.57,
+   "end": 236.87,
+   "speaker": null,
+   "text": "of that, they're trying to help people understand how some of these things fit together. Have you"
+  },
+  {
+   "start": 236.87,
+   "end": 241.71,
+   "speaker": null,
+   "text": "seen this picture? I have. And I appreciated it when you pointed it out a while back there."
+  },
+  {
+   "start": 242.05,
+   "end": 246.45,
+   "speaker": null,
+   "text": "It definitely is an interesting, I haven't seen anything quite like it in terms of putting it"
+  },
+  {
+   "start": 246.45,
+   "end": 251.45,
+   "speaker": null,
+   "text": "together. And some things they seem to dive into more than others in the chart. It will be"
+  },
+  {
+   "start": 251.45,
+   "end": 257.69,
+   "speaker": null,
+   "text": "interesting to see how we parse it going forward here. Yeah. And maybe we could just take some of"
+  },
+  {
+   "start": 257.69,
+   "end": 265.51,
+   "speaker": null,
+   "text": "these categories and talk them through in terms of the terminology that's used and how they fit"
+  },
+  {
+   "start": 265.51,
+   "end": 272.67,
+   "speaker": null,
+   "text": "into the overall ecosystem. So we can take an easy example here, which is one of the things"
+  },
+  {
+   "start": 272.67,
+   "end": 280.47,
+   "speaker": null,
+   "text": "that they call out, which is playground. Now, I think this is probably the place where many people"
+  },
+  {
+   "start": 280.47,
+   "end": 288.33,
+   "speaker": null,
+   "text": "start their generative ai journey let's say um so they either go to i think within the playground"
+  },
+  {
+   "start": 288.33,
+   "end": 294.51,
+   "speaker": null,
+   "text": "category there would be like chat gpt might might fit in that category where you're prompting a"
+  },
+  {
+   "start": 294.51,
+   "end": 300.55,
+   "speaker": null,
+   "text": "model it's interactive it's a ui like you can put stuff in you can put in a prompt and get an output"
+  },
+  {
+   "start": 300.55,
+   "end": 305.61,
+   "speaker": null,
+   "text": "right now chat gpt is maybe a little bit more than that because there's a chat thread and all"
+  },
+  {
+   "start": 305.61,
+   "end": 312.71,
+   "speaker": null,
+   "text": "of that. But there's other playgrounds as well. So you could think of spaces on Hugging Face that"
+  },
+  {
+   "start": 312.71,
+   "end": 320.77,
+   "speaker": null,
+   "text": "allow you to use stable diffusion or allow you to use other types of models. There's other"
+  },
+  {
+   "start": 320.77,
+   "end": 328.03,
+   "speaker": null,
+   "text": "proprietary kind of playgrounds that are either part of a product or are their own products. So"
+  },
+  {
+   "start": 328.03,
+   "end": 333.03,
+   "speaker": null,
+   "text": "OpenAI has their own playground within their platform. You can log in and try out your prompts."
+  },
+  {
+   "start": 333.03,
+   "end": 339.57,
+   "speaker": null,
+   "text": "there's nat.dev which is a cool one that kind of allows you to compare one model to the other"
+  },
+  {
+   "start": 339.57,
+   "end": 345.61,
+   "speaker": null,
+   "text": "there's other products like i would say something like quip drop which is a tool that lets you use"
+  },
+  {
+   "start": 345.61,
+   "end": 351.89,
+   "speaker": null,
+   "text": "stable diffusion and you can just go there there's you can try out prompts for free you can"
+  },
+  {
+   "start": 351.89,
+   "end": 357.39,
+   "speaker": null,
+   "text": "pay up if you need to use it more so there's a limit to that but there's a lot of these playgrounds"
+  },
+  {
+   "start": 357.39,
+   "end": 363.25,
+   "speaker": null,
+   "text": "floating around and that's often where people start things. It's funny, the playground itself"
+  },
+  {
+   "start": 363.25,
+   "end": 368.77,
+   "speaker": null,
+   "text": "as a category has a lot of subcategories, I think, to it because, you know, you've already"
+  },
+  {
+   "start": 368.77,
+   "end": 372.89,
+   "speaker": null,
+   "text": "kind of called out kind of the diversity of what you've, you know, in the cloud providers,"
+  },
+  {
+   "start": 372.89,
+   "end": 377.35,
+   "speaker": null,
+   "text": "for instance, all the big cloud providers have their own playground areas. Yeah. NVIDIA has a"
+  },
+  {
+   "start": 377.35,
+   "end": 383.19,
+   "speaker": null,
+   "text": "playground area. I think it's almost becoming a ubiquitous notion. And of course, all those"
+  },
+  {
+   "start": 383.19,
+   "end": 388.57,
+   "speaker": null,
+   "text": "playground areas for the commercial entities are focused on their products and services definitely"
+  },
+  {
+   "start": 388.57,
+   "end": 395.17,
+   "speaker": null,
+   "text": "but trying to you know trying to bring some cool factor to it so yeah it's almost like a demo or"
+  },
+  {
+   "start": 395.17,
+   "end": 401.99,
+   "speaker": null,
+   "text": "experimentation interface so if we define this playground category it's usually but not always"
+  },
+  {
+   "start": 401.99,
+   "end": 409.41,
+   "speaker": null,
+   "text": "a browser-based playground or a browser-based interface where you can try to prompt a model"
+  },
+  {
+   "start": 409.41,
+   "end": 411.33,
+   "speaker": null,
+   "text": "and see what the output is like."
+  },
+  {
+   "start": 411.39,
+   "end": 413.39,
+   "speaker": null,
+   "text": "I think that would kind of generally be true."
+  },
+  {
+   "start": 413.85,
+   "end": 415.85,
+   "speaker": null,
+   "text": "Maybe there's some caveats to certain ones"
+  },
+  {
+   "start": 415.85,
+   "end": 418.83,
+   "speaker": null,
+   "text": "like MidJourney, for example, is a Discord bot"
+  },
+  {
+   "start": 418.83,
+   "end": 421.57,
+   "speaker": null,
+   "text": "or there's still a Discord bot that you could use."
+  },
+  {
+   "start": 421.67,
+   "end": 423.15,
+   "speaker": null,
+   "text": "Maybe that fits into the playground."
+  },
+  {
+   "start": 423.83,
+   "end": 426.33,
+   "speaker": null,
+   "text": "But generally these are interactive"
+  },
+  {
+   "start": 426.33,
+   "end": 429.35,
+   "speaker": null,
+   "text": "and useful for experimentation,"
+  },
+  {
+   "start": 429.35,
+   "end": 435.49,
+   "speaker": null,
+   "text": "but not necessarily useful to like build an application."
+  },
+  {
+   "start": 435.99,
+   "end": 436.87,
+   "speaker": null,
+   "text": "Yeah, I agree."
+  },
+  {
+   "start": 436.87,
+   "end": 445.11,
+   "speaker": null,
+   "text": "And another thing to note about it from a characteristic standpoint is not only is it really, it's not made for you to go build your own thing."
+  },
+  {
+   "start": 445.19,
+   "end": 451.49,
+   "speaker": null,
+   "text": "It's made for you to try kind of the stuff of whatever organization is doing, but they do do it."
+  },
+  {
+   "start": 451.61,
+   "end": 453.13,
+   "speaker": null,
+   "text": "They provide the resources."
+  },
+  {
+   "start": 453.39,
+   "end": 457.05,
+   "speaker": null,
+   "text": "So by being in a browser, you don't have to have a GPU on your laptop."
+  },
+  {
+   "start": 457.27,
+   "end": 458.47,
+   "speaker": null,
+   "text": "You don't have to have resources."
+  },
+  {
+   "start": 458.71,
+   "end": 458.83,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 458.91,
+   "end": 462.21,
+   "speaker": null,
+   "text": "You don't have to have all the things through various means."
+  },
+  {
+   "start": 462.21,
+   "end": 466.61,
+   "speaker": null,
+   "text": "they set up all that for you on the back end, whether it be just calling a service or whether"
+  },
+  {
+   "start": 466.61,
+   "end": 472.35,
+   "speaker": null,
+   "text": "it be creating a temporary environment through virtualization. But it is a good way to either"
+  },
+  {
+   "start": 472.35,
+   "end": 477.75,
+   "speaker": null,
+   "text": "to test out a new product line or to or to just get your toes wet a little bit. If you want to try"
+  },
+  {
+   "start": 477.75,
+   "end": 482.37,
+   "speaker": null,
+   "text": "some stuff out, maybe you've been listening to the Practical A podcast for a little while and you"
+  },
+  {
+   "start": 482.37,
+   "end": 488.13,
+   "speaker": null,
+   "text": "want to a particular topic grabs you. That would be a good place to go. Yeah. And I think within that"
+  },
+  {
+   "start": 488.13,
+   "end": 495.63,
+   "speaker": null,
+   "text": "same vein you could transition to talk about this other category which is not unique to the"
+  },
+  {
+   "start": 495.63,
+   "end": 502.29,
+   "speaker": null,
+   "text": "generative ai app stack let's call it but it's still part of the stack which they have called"
+  },
+  {
+   "start": 502.29,
+   "end": 510.29,
+   "speaker": null,
+   "text": "out app hosting so that's like very generic right so in here would fit things like verse cell or i"
+  },
+  {
+   "start": 510.29,
+   "end": 515.53,
+   "speaker": null,
+   "text": "would say you know generally like the cloud providers right and the various ways that you"
+  },
+  {
+   "start": 515.53,
+   "end": 521.83,
+   "speaker": null,
+   "text": "can host things whether that be in amazon with ecs or app runner or whatever that is or in even"
+  },
+  {
+   "start": 521.83,
+   "end": 526.83,
+   "speaker": null,
+   "text": "your own infrastructure your own on-prem infrastructure if you host things now there are"
+  },
+  {
+   "start": 526.83,
+   "end": 535.05,
+   "speaker": null,
+   "text": "i would say a number of hosting providers that are kind of cool and trendy and people that are"
+  },
+  {
+   "start": 535.05,
+   "end": 540.73,
+   "speaker": null,
+   "text": "building new ai apps they seem to gravitate towards like let's say versell and a lot of"
+  },
+  {
+   "start": 540.73,
+   "end": 546.99,
+   "speaker": null,
+   "text": "front-end developers that use Vercel which I think it's an amazing platform so cool that hasn't"
+  },
+  {
+   "start": 546.99,
+   "end": 554.43,
+   "speaker": null,
+   "text": "traditionally been like a data science-y hosting way of doing things but it represents I think this"
+  },
+  {
+   "start": 554.43,
+   "end": 561.73,
+   "speaker": null,
+   "text": "new wave of application developers that are developing applications integrating AI and you"
+  },
+  {
+   "start": 561.73,
+   "end": 569.73,
+   "speaker": null,
+   "text": "see some of those now kind of coming into or being exposed in this kind of wider app stack which is"
+  },
+  {
+   "start": 569.73,
+   "end": 575.13,
+   "speaker": null,
+   "text": "a good thing because we've talked for a long time, even as we opened this conversation up saying the"
+  },
+  {
+   "start": 575.13,
+   "end": 581.07,
+   "speaker": null,
+   "text": "model is not the app, you know, you have to wrap the model with some goodness to get the value"
+  },
+  {
+   "start": 581.07,
+   "end": 587.45,
+   "speaker": null,
+   "text": "out of it, to be productive with it. And so I personally like the fact that we're seeing the"
+  },
+  {
+   "start": 587.45,
+   "end": 591.89,
+   "speaker": null,
+   "text": "model hosting and the app hosting are starting to merge because I think that's more manageable"
+  },
+  {
+   "start": 591.89,
+   "end": 597.77,
+   "speaker": null,
+   "text": "over time. It's less being in its own special category and it's more about, okay, every app in"
+  },
+  {
+   "start": 597.77,
+   "end": 602.97,
+   "speaker": null,
+   "text": "the future is going to have models in it. And so we're accommodating that notion. So I like seeing"
+  },
+  {
+   "start": 602.97,
+   "end": 608.15,
+   "speaker": null,
+   "text": "it go there. I've been waiting for that for a while. Yeah. And to really clarify and define"
+  },
+  {
+   "start": 608.15,
+   "end": 614.61,
+   "speaker": null,
+   "text": "things, you could kind of think about like the playground that we talked about as an app that has"
+  },
+  {
+   "start": 614.61,
+   "end": 619.59,
+   "speaker": null,
+   "text": "been developed by these different people that illustrates some LLM functionality, but it's"
+  },
+  {
+   "start": 619.59,
+   "end": 624.77,
+   "speaker": null,
+   "text": "usually not the app that you're going to build. You're going to build another app that is exposed"
+  },
+  {
+   "start": 624.77,
+   "end": 629.99,
+   "speaker": null,
+   "text": "to your users that uses the functionality and you'll need to host that either in ways that people"
+  },
+  {
+   "start": 629.99,
+   "end": 635.45,
+   "speaker": null,
+   "text": "have been hosting things for a long time or new interesting patterns that are popping up like"
+  },
+  {
+   "start": 635.45,
+   "end": 641.45,
+   "speaker": null,
+   "text": "things that modal is doing or maybe things that front-end developers really like to use like for"
+  },
+  {
+   "start": 641.45,
+   "end": 647.83,
+   "speaker": null,
+   "text": "cell and and other things but there's still that app hosting side now where i think things get"
+  },
+  {
+   "start": 647.83,
+   "end": 653.91,
+   "speaker": null,
+   "text": "interesting is you have the playground you have the app hosting but regardless of both of those"
+  },
+  {
+   "start": 653.91,
+   "end": 659.63,
+   "speaker": null,
+   "text": "what happens under the hood. And this is, I think, where things get quite interesting and where"
+  },
+  {
+   "start": 659.63,
+   "end": 666.39,
+   "speaker": null,
+   "text": "there's a lot of differences in the kind of emerging generative AI stack compared to the"
+  },
+  {
+   "start": 666.39,
+   "end": 673.35,
+   "speaker": null,
+   "text": "maybe more traditional non-AI stack. In the middle of the diagram that we're talking about,"
+  },
+  {
+   "start": 673.39,
+   "end": 680.53,
+   "speaker": null,
+   "text": "this emerging LLM app stack diagram, which I think also is, again, more general, is this"
+  },
+  {
+   "start": 680.53,
+   "end": 688.73,
+   "speaker": null,
+   "text": "layer of orchestration so i don't know about you chris but i am old enough i guess you don't have"
+  },
+  {
+   "start": 688.73,
+   "end": 695.29,
+   "speaker": null,
+   "text": "to be that old i don't think to um when someone says orchestration i think of like kubernetes"
+  },
+  {
+   "start": 695.29,
+   "end": 701.89,
+   "speaker": null,
+   "text": "or like container orchestration yeah maybe that's my own bias coming from working in a few"
+  },
+  {
+   "start": 701.89,
+   "end": 709.83,
+   "speaker": null,
+   "text": "microservices oriented startups and that sort of thing but this is distinctly not the orchestration"
+  },
+  {
+   "start": 709.83,
+   "end": 715.89,
+   "speaker": null,
+   "text": "that's being called out here in the in the generative ai app stack there's a level of"
+  },
+  {
+   "start": 715.89,
+   "end": 722.69,
+   "speaker": null,
+   "text": "orchestration which in some of my workshops i've been kind of referring to as almost like a"
+  },
+  {
+   "start": 722.69,
+   "end": 729.01,
+   "speaker": null,
+   "text": "convenience layer think about like when you're interacting with a model let's give a really"
+  },
+  {
+   "start": 729.01,
+   "end": 735.87,
+   "speaker": null,
+   "text": "concrete example let's say i want to do question and answer with an llm i need to somehow get a"
+  },
+  {
+   "start": 735.87,
+   "end": 742.99,
+   "speaker": null,
+   "text": "context for answering the question i need to insert the question in that context into a prompt"
+  },
+  {
+   "start": 742.99,
+   "end": 748.73,
+   "speaker": null,
+   "text": "and then i need to send that prompt to a model i need to get the result back and maybe do some"
+  },
+  {
+   "start": 748.73,
+   "end": 755.65,
+   "speaker": null,
+   "text": "like cleanup on it like i i have some stop tokens or i want it you know to end at a certain"
+  },
+  {
+   "start": 755.65,
+   "end": 762.47,
+   "speaker": null,
+   "text": "punctuation mark or whatever that is that's all convenience what i would consider sort of this"
+  },
+  {
+   "start": 762.47,
+   "end": 771.99,
+   "speaker": null,
+   "text": "convenience and what they're calling orchestration around the call to the model and so this orchestration"
+  },
+  {
+   "start": 771.99,
+   "end": 781.09,
+   "speaker": null,
+   "text": "layer i think has to do with prompt templates generating prompts chains of prompts agents"
+  },
+  {
+   "start": 781.09,
+   "end": 789.47,
+   "speaker": null,
+   "text": "plugging in data sources like plugins these are all things that kind of circle around your ai"
+  },
+  {
+   "start": 789.47,
+   "end": 795.93,
+   "speaker": null,
+   "text": "calls, but aren't the AI model. Yeah. I mean, it's the software around it, you know,"
+  },
+  {
+   "start": 795.93,
+   "end": 801.21,
+   "speaker": null,
+   "text": "just to simplify a little bit. Yeah. And maybe tooling. Yeah. Orchestration tooling. Yeah."
+  },
+  {
+   "start": 801.37,
+   "end": 806.21,
+   "speaker": null,
+   "text": "Yeah. It's the stuff you have to wrap the model with to make it usable in a productive sense."
+  },
+  {
+   "start": 806.21,
+   "end": 810.99,
+   "speaker": null,
+   "text": "And from the moment that I saw that word, that was almost the very first thing that grabbed me."
+  },
+  {
+   "start": 811.33,
+   "end": 814.59,
+   "speaker": null,
+   "text": "You know, those, you know, little psychological quirk where you kind of notice the thing that"
+  },
+  {
+   "start": 814.59,
+   "end": 819.33,
+   "speaker": null,
+   "text": "sticks out. Yeah. That's the thing that stuck out was they, it's a big bucket that they're"
+  },
+  {
+   "start": 819.33,
+   "end": 824.93,
+   "speaker": null,
+   "text": "calling orchestration, which is a loaded word that can mean a lot of different things depending on"
+  },
+  {
+   "start": 824.93,
+   "end": 830.57,
+   "speaker": null,
+   "text": "what it is you're trying to do. And the examples that they list in that category are all somewhat"
+  },
+  {
+   "start": 830.57,
+   "end": 836.47,
+   "speaker": null,
+   "text": "diverse as well. I think that was the first point where I thought, well, it's a chart with the creator"
+  },
+  {
+   "start": 836.47,
+   "end": 842.91,
+   "speaker": null,
+   "text": "has a bias there. What are some of the ways, I'm just curious, when we think about this kind of"
+  },
+  {
+   "start": 842.91,
+   "end": 848.51,
+   "speaker": null,
+   "text": "orchestration, as they say, wrapping around and providing the convenience, any ways that you would"
+  },
+  {
+   "start": 848.51,
+   "end": 853.23,
+   "speaker": null,
+   "text": "break that up, like how you think about it. You mentioned convenience and stuff, but they go from"
+  },
+  {
+   "start": 853.23,
+   "end": 859.45,
+   "speaker": null,
+   "text": "something like Python as a programming language to Langchain to ChatGPT, all three very distinct"
+  },
+  {
+   "start": 859.45,
+   "end": 865.73,
+   "speaker": null,
+   "text": "kinds of entities. Yeah, I think that you're kind of seeing a number of things happen here."
+  },
+  {
+   "start": 865.85,
+   "end": 872.55,
+   "speaker": null,
+   "text": "The first one that they call out is Python slash DIY. So you're seeing a lot of roll your own"
+  },
+  {
+   "start": 872.55,
+   "end": 880.03,
+   "speaker": null,
+   "text": "kind of convenience functionality built up around llms but i do think one of the big players here"
+  },
+  {
+   "start": 880.03,
+   "end": 885.25,
+   "speaker": null,
+   "text": "would be like lang chain and and what they're doing because if you look again at those kind"
+  },
+  {
+   "start": 885.25,
+   "end": 891.97,
+   "speaker": null,
+   "text": "of layers of what's available there you have maybe categories that i would call out if we just"
+  },
+  {
+   "start": 891.97,
+   "end": 896.97,
+   "speaker": null,
+   "text": "take lang chain as an example categories that i would call out of this sort of orchestration"
+  },
+  {
+   "start": 896.97,
+   "end": 904.41,
+   "speaker": null,
+   "text": "functionality would be templating so this would be like prompt templates for example or templating"
+  },
+  {
+   "start": 904.41,
+   "end": 913.01,
+   "speaker": null,
+   "text": "in terms of chains so manually setting up a chain of things that can be called in one call there's"
+  },
+  {
+   "start": 913.01,
+   "end": 921.87,
+   "speaker": null,
+   "text": "also an automation component of it maybe the or this is a way that orchestration kind of fits with"
+  },
+  {
+   "start": 921.87,
+   "end": 928.39,
+   "speaker": null,
+   "text": "the older way the orchestration term is used in like devops and other things where some of it"
+  },
+  {
+   "start": 928.39,
+   "end": 935.39,
+   "speaker": null,
+   "text": "could be automation related to with things like agents or something like that where you have an"
+  },
+  {
+   "start": 935.39,
+   "end": 941.97,
+   "speaker": null,
+   "text": "agent that automates certain functionality it's not the llm itself but it's really automations"
+  },
+  {
+   "start": 941.97,
+   "end": 950.01,
+   "speaker": null,
+   "text": "around calling the llms or the other generative ai models to generate a an image or what have you"
+  },
+  {
+   "start": 950.01,
+   "end": 969.79,
+   "speaker": null,
+   "text": "They also kind of have some separate call outs, you know, for APIs and plugins. And then they have, which we can hit in a moment, they kind of have a collection of the maintenance items, you know, the things to keep the lights on, if you will, logging and caching and, and things like that. How do you look at that breakdown the way they have it?"
+  },
+  {
+   "start": 969.79,
+   "end": 992.75,
+   "speaker": null,
+   "text": "Yeah. So I think this is where they kind of have the orchestration piece in the middle there as connecting a couple different things. One of those would be what I would consider, I think, more on the data or resource side. And then one is more on the model side. So I think we could split it into those two major categories."
+  },
+  {
+   "start": 992.75,
+   "end": 997.51,
+   "speaker": null,
+   "text": "So what are you orchestrating when you're orchestrating something with LangChain or similar?"
+  },
+  {
+   "start": 998.23,
+   "end": 1002.01,
+   "speaker": null,
+   "text": "Well, you're orchestrating connections to resources."
+  },
+  {
+   "start": 1002.55,
+   "end": 1007.37,
+   "speaker": null,
+   "text": "I'll use the term resources because it might not be data per se."
+  },
+  {
+   "start": 1007.67,
+   "end": 1016.07,
+   "speaker": null,
+   "text": "It might be like you say, like an API or another platform like Zapier or Wolfram Alpha, something like that."
+  },
+  {
+   "start": 1016.07,
+   "end": 1019.03,
+   "speaker": null,
+   "text": "The other side of that is the model side."
+  },
+  {
+   "start": 1019.03,
+   "end": 1026.31,
+   "speaker": null,
+   "text": "both the model hosting and some really useful tooling around that but let's start on the"
+  },
+  {
+   "start": 1026.31,
+   "end": 1030.69,
+   "speaker": null,
+   "text": "resource side so as you mentioned you might orchestrate things like one of the things that"
+  },
+  {
+   "start": 1030.69,
+   "end": 1038.09,
+   "speaker": null,
+   "text": "i've found both really fun to do and useful is to orchestrate calls into like a google search"
+  },
+  {
+   "start": 1038.09,
+   "end": 1045.09,
+   "speaker": null,
+   "text": "so if i want to pull in some context on the fly then i might do want to do a google search that's"
+  },
+  {
+   "start": 1045.09,
+   "end": 1053.13,
+   "speaker": null,
+   "text": "a call to an API. So that's a resource or a plugin that might be conveniently integrated"
+  },
+  {
+   "start": 1053.13,
+   "end": 1060.01,
+   "speaker": null,
+   "text": "into your orchestration layer, either via something like Langchain or via your own DIY code."
+  },
+  {
+   "start": 1060.65,
+   "end": 1068.81,
+   "speaker": null,
+   "text": "Another side of this would be the actual data and the data pipelines, which are your own data"
+  },
+  {
+   "start": 1068.81,
+   "end": 1074.09,
+   "speaker": null,
+   "text": "or data that you've gathered or is relevant to your problem. So again, if we're thinking about"
+  },
+  {
+   "start": 1074.09,
+   "end": 1080.31,
+   "speaker": null,
+   "text": "this sort of set of resources that could be orchestrated into your app maybe you have a set"
+  },
+  {
+   "start": 1080.31,
+   "end": 1087.37,
+   "speaker": null,
+   "text": "of documentation that you want to generate answers to questions out of or maybe you have a bunch of"
+  },
+  {
+   "start": 1087.37,
+   "end": 1094.31,
+   "speaker": null,
+   "text": "images that you want to use to fine-tune stable diffusion or something like that having data and"
+  },
+  {
+   "start": 1094.31,
+   "end": 1101.33,
+   "speaker": null,
+   "text": "integrating it into models isn't new and so the things that are called out in this particular"
+  },
+  {
+   "start": 1101.33,
+   "end": 1108.21,
+   "speaker": null,
+   "text": "image like data pipelines those are also not new and are part of this app stack if you're"
+  },
+  {
+   "start": 1108.21,
+   "end": 1116.69,
+   "speaker": null,
+   "text": "integrating your own data so things like databricks or airflow or pachyderm or tools to"
+  },
+  {
+   "start": 1116.69,
+   "end": 1125.25,
+   "speaker": null,
+   "text": "parse data so pdf parsers or unstructured data parsers or image parsers or image resizing or"
+  },
+  {
+   "start": 1125.25,
+   "end": 1130.71,
+   "speaker": null,
+   "text": "all of that sort of stuff still fits into the data pipelining piece and so you've either got"
+  },
+  {
+   "start": 1130.71,
+   "end": 1137.29,
+   "speaker": null,
+   "text": "your data coming from APIs, which might be a resource that you're orchestrating, or you've"
+  },
+  {
+   "start": 1137.29,
+   "end": 1144.73,
+   "speaker": null,
+   "text": "got your data coming from your data sources, which might be traditional data sources of any type"
+  },
+  {
+   "start": 1144.73,
+   "end": 1156.81,
+   "speaker": null,
+   "text": "from databases to unstructured data. This is a changelog news break. It's official."
+  },
+  {
+   "start": 1157.57,
+   "end": 1164.75,
+   "speaker": null,
+   "text": "Advancements in computer vision have rendered CAPTCHAs obsolete as new research shows AI bots"
+  },
+  {
+   "start": 1164.75,
+   "end": 1171.65,
+   "speaker": null,
+   "text": "are 15% more accurate than humans at picking which images have a bridge or a sign or a bicycle"
+  },
+  {
+   "start": 1171.65,
+   "end": 1177.39,
+   "speaker": null,
+   "text": "or whatever in them. The researchers recruited 1,400 participants to test websites that use"
+  },
+  {
+   "start": 1177.39,
+   "end": 1183.55,
+   "speaker": null,
+   "text": "capture puzzles, which account for 120 of the world's 200 most popular websites. The bot's"
+  },
+  {
+   "start": 1183.55,
+   "end": 1191.31,
+   "speaker": null,
+   "text": "accuracy ranges from 85 to 100%, with the majority above 96%. Meanwhile, we mere mortals check in"
+  },
+  {
+   "start": 1191.31,
+   "end": 1193.97,
+   "speaker": null,
+   "text": "at a pathetic 50 to 85% accuracy"
+  },
+  {
+   "start": 1193.97,
+   "end": 1196.63,
+   "speaker": null,
+   "text": "and we answer slower than the robots"
+  },
+  {
+   "start": 1196.63,
+   "end": 1197.99,
+   "speaker": null,
+   "text": "to add insult to injury."
+  },
+  {
+   "start": 1198.91,
+   "end": 1200.89,
+   "speaker": null,
+   "text": "I've surmised this for months now"
+  },
+  {
+   "start": 1200.89,
+   "end": 1202.79,
+   "speaker": null,
+   "text": "as we've been unable to ward off"
+  },
+  {
+   "start": 1202.79,
+   "end": 1205.15,
+   "speaker": null,
+   "text": "spam account creations on changelog.com"
+  },
+  {
+   "start": 1205.15,
+   "end": 1207.77,
+   "speaker": null,
+   "text": "no matter which shiny new CAPTCHA service we tried."
+  },
+  {
+   "start": 1208.39,
+   "end": 1210.69,
+   "speaker": null,
+   "text": "There are other efforts in the works"
+  },
+  {
+   "start": 1210.69,
+   "end": 1212.75,
+   "speaker": null,
+   "text": "besides CAPTCHA in order to differentiate"
+  },
+  {
+   "start": 1212.75,
+   "end": 1214.15,
+   "speaker": null,
+   "text": "between robots and humans,"
+  },
+  {
+   "start": 1214.53,
+   "end": 1216.71,
+   "speaker": null,
+   "text": "but so far, the robots are winning."
+  },
+  {
+   "start": 1217.09,
+   "end": 1220.51,
+   "speaker": null,
+   "text": "You just heard one of our five top stories"
+  },
+  {
+   "start": 1220.51,
+   "end": 1222.29,
+   "speaker": null,
+   "text": "from Monday's Changelog News."
+  },
+  {
+   "start": 1222.29,
+   "end": 1225.77,
+   "speaker": null,
+   "text": "Subscribe to the podcast to get all of the week's top stories"
+  },
+  {
+   "start": 1225.77,
+   "end": 1229.35,
+   "speaker": null,
+   "text": "and pop your email address in at changelog.com slash news"
+  },
+  {
+   "start": 1229.35,
+   "end": 1231.77,
+   "speaker": null,
+   "text": "to also receive our free companion email"
+  },
+  {
+   "start": 1231.77,
+   "end": 1235.05,
+   "speaker": null,
+   "text": "with even more developer news worth your attention."
+  },
+  {
+   "start": 1235.21,
+   "end": 1238.93,
+   "speaker": null,
+   "text": "Once again, that's changelog.com slash news."
+  },
+  {
+   "start": 1239.39,
+   "end": 1248.45,
+   "speaker": null,
+   "text": "Well, Chris, part of the data piece or the resource piece"
+  },
+  {
+   "start": 1248.45,
+   "end": 1256.49,
+   "speaker": null,
+   "text": "that is kind of unique within this new generative AI app stack"
+  },
+  {
+   "start": 1256.49,
+   "end": 1260.17,
+   "speaker": null,
+   "text": "is the embedding and the vector database piece."
+  },
+  {
+   "start": 1260.17,
+   "end": 1265.11,
+   "speaker": null,
+   "text": "And I have to say, I've just got to recommend that our listeners,"
+  },
+  {
+   "start": 1265.43,
+   "end": 1270.91,
+   "speaker": null,
+   "text": "if they haven't, listen to our very recent episode about vector databases"
+  },
+  {
+   "start": 1270.91,
+   "end": 1277.05,
+   "speaker": null,
+   "text": "because that episode goes into way more depth in terms of what a vector database is"
+  },
+  {
+   "start": 1277.05,
+   "end": 1278.67,
+   "speaker": null,
+   "text": "and why people are using it."
+  },
+  {
+   "start": 1278.75,
+   "end": 1280.25,
+   "speaker": null,
+   "text": "But just for a quick recap,"
+  },
+  {
+   "start": 1280.85,
+   "end": 1283.45,
+   "speaker": null,
+   "text": "part of what you might want to do"
+  },
+  {
+   "start": 1283.45,
+   "end": 1285.15,
+   "speaker": null,
+   "text": "with generative AI models"
+  },
+  {
+   "start": 1285.15,
+   "end": 1288.51,
+   "speaker": null,
+   "text": "is find relevant data"
+  },
+  {
+   "start": 1288.51,
+   "end": 1290.89,
+   "speaker": null,
+   "text": "that's relevant to a user query"
+  },
+  {
+   "start": 1290.89,
+   "end": 1293.35,
+   "speaker": null,
+   "text": "and somehow orchestrate that"
+  },
+  {
+   "start": 1293.35,
+   "end": 1295.13,
+   "speaker": null,
+   "text": "into your LLM calls,"
+  },
+  {
+   "start": 1295.23,
+   "end": 1297.39,
+   "speaker": null,
+   "text": "either for chat or question answering"
+  },
+  {
+   "start": 1297.39,
+   "end": 1300.01,
+   "speaker": null,
+   "text": "or maybe even into image generation"
+  },
+  {
+   "start": 1300.01,
+   "end": 1301.07,
+   "speaker": null,
+   "text": "or video generation."
+  },
+  {
+   "start": 1301.33,
+   "end": 1304.93,
+   "speaker": null,
+   "text": "In order to find relevant data,"
+  },
+  {
+   "start": 1305.37,
+   "end": 1306.47,
+   "speaker": null,
+   "text": "what people have found"
+  },
+  {
+   "start": 1306.47,
+   "end": 1308.95,
+   "speaker": null,
+   "text": "is that they would like to do a vector"
+  },
+  {
+   "start": 1308.95,
+   "end": 1311.63,
+   "speaker": null,
+   "text": "or an embedding search on their own data"
+  },
+  {
+   "start": 1311.63,
+   "end": 1312.95,
+   "speaker": null,
+   "text": "to find relevant data."
+  },
+  {
+   "start": 1313.17,
+   "end": 1315.93,
+   "speaker": null,
+   "text": "And again, you can find out much more about that"
+  },
+  {
+   "start": 1315.93,
+   "end": 1317.47,
+   "speaker": null,
+   "text": "in our previous episode,"
+  },
+  {
+   "start": 1317.47,
+   "end": 1319.69,
+   "speaker": null,
+   "text": "but that's called out in this app stack"
+  },
+  {
+   "start": 1319.69,
+   "end": 1322.03,
+   "speaker": null,
+   "text": "as probably something unique that's developing,"
+  },
+  {
+   "start": 1322.27,
+   "end": 1325.91,
+   "speaker": null,
+   "text": "which is not just having data pipelines and databases,"
+  },
+  {
+   "start": 1325.91,
+   "end": 1331.11,
+   "speaker": null,
+   "text": "but having data flow through an embedding model"
+  },
+  {
+   "start": 1331.11,
+   "end": 1334.33,
+   "speaker": null,
+   "text": "and into a vector database"
+  },
+  {
+   "start": 1334.33,
+   "end": 1336.85,
+   "speaker": null,
+   "text": "where you're performing semantic searches."
+  },
+  {
+   "start": 1337.35,
+   "end": 1338.35,
+   "speaker": null,
+   "text": "I mean, at the end of the day,"
+  },
+  {
+   "start": 1338.43,
+   "end": 1339.93,
+   "speaker": null,
+   "text": "it's a database that's very,"
+  },
+  {
+   "start": 1340.47,
+   "end": 1342.81,
+   "speaker": null,
+   "text": "it works well for the kind of operation"
+  },
+  {
+   "start": 1342.81,
+   "end": 1343.71,
+   "speaker": null,
+   "text": "that we're doing here."
+  },
+  {
+   "start": 1343.89,
+   "end": 1345.67,
+   "speaker": null,
+   "text": "Whereas some of the traditional things"
+  },
+  {
+   "start": 1345.67,
+   "end": 1347.47,
+   "speaker": null,
+   "text": "that we had been working on for years before,"
+  },
+  {
+   "start": 1347.97,
+   "end": 1349.43,
+   "speaker": null,
+   "text": "there's kind of a context shifting"
+  },
+  {
+   "start": 1349.43,
+   "end": 1350.99,
+   "speaker": null,
+   "text": "in terms of how you're handling data,"
+  },
+  {
+   "start": 1351.11,
+   "end": 1352.97,
+   "speaker": null,
+   "text": "what data is, how it's organized."
+  },
+  {
+   "start": 1353.57,
+   "end": 1355.23,
+   "speaker": null,
+   "text": "So this makes a lot more sense."
+  },
+  {
+   "start": 1355.65,
+   "end": 1358.31,
+   "speaker": null,
+   "text": "Yeah, and it should call out here too,"
+  },
+  {
+   "start": 1358.55,
+   "end": 1360.33,
+   "speaker": null,
+   "text": "part of the stack here,"
+  },
+  {
+   "start": 1360.33,
+   "end": 1362.49,
+   "speaker": null,
+   "text": "and I'm glad that they called it out in this way"
+  },
+  {
+   "start": 1362.49,
+   "end": 1369.19,
+   "speaker": null,
+   "text": "in the schematic that we're looking at is the embedding model so a lot of people are talking"
+  },
+  {
+   "start": 1369.19,
+   "end": 1376.89,
+   "speaker": null,
+   "text": "about these vector databases but in order to store a vector in a vector database there is a very"
+  },
+  {
+   "start": 1376.89,
+   "end": 1383.19,
+   "speaker": null,
+   "text": "relevant component to this stack which is the actual model that you're using to create embeddings"
+  },
+  {
+   "start": 1383.19,
+   "end": 1392.09,
+   "speaker": null,
+   "text": "and not all are created equal so think about if you are working on an image problem right you may"
+  },
+  {
+   "start": 1392.09,
+   "end": 1400.33,
+   "speaker": null,
+   "text": "use a pre-trained feature extractor type model from hugging face to extract vectors that your"
+  },
+  {
+   "start": 1400.33,
+   "end": 1407.03,
+   "speaker": null,
+   "text": "images so put an image and get a vector out but if you're working with both image and text for"
+  },
+  {
+   "start": 1407.03,
+   "end": 1413.19,
+   "speaker": null,
+   "text": "example maybe you're going to use something like clip or one of those a related model that's able"
+  },
+  {
+   "start": 1413.19,
+   "end": 1420.73,
+   "speaker": null,
+   "text": "to embed both images and text in a similar semantic space but if you're only using text"
+  },
+  {
+   "start": 1420.73,
+   "end": 1430.35,
+   "speaker": null,
+   "text": "There's a whole bunch of, of course, choices, and all of those don't perform equally for different types of tasks as well."
+  },
+  {
+   "start": 1430.49,
+   "end": 1440.67,
+   "speaker": null,
+   "text": "If you search on Hugging Face or just do a Google search for a Hugging Face embeddings leaderboard, there's actually a separate leaderboard."
+  },
+  {
+   "start": 1440.87,
+   "end": 1447.31,
+   "speaker": null,
+   "text": "So Hugging Face has a leaderboard for open models and how those score in various metrics."
+  },
+  {
+   "start": 1447.31,
+   "end": 1452.49,
+   "speaker": null,
+   "text": "They also have a leaderboard for embeddings, and you can click through the different tasks."
+  },
+  {
+   "start": 1452.57,
+   "end": 1456.95,
+   "speaker": null,
+   "text": "Let's say you're doing retrieval tasks, like we're talking about here from a vector database."
+  },
+  {
+   "start": 1456.95,
+   "end": 1467.27,
+   "speaker": null,
+   "text": "You can see which embeddings perform the best according to a variety of benchmarks in retrieval or in summarization or other things."
+  },
+  {
+   "start": 1468.07,
+   "end": 1474.33,
+   "speaker": null,
+   "text": "Do you use that a lot when you're putting models and storing them into vector databases and figuring out the embeddings?"
+  },
+  {
+   "start": 1474.33,
+   "end": 1477.09,
+   "speaker": null,
+   "text": "Do you tend to go and see what is going on?"
+  },
+  {
+   "start": 1477.09,
+   "end": 1479.97,
+   "speaker": null,
+   "text": "Because right now there's so much happening in that space."
+  },
+  {
+   "start": 1480.07,
+   "end": 1482.01,
+   "speaker": null,
+   "text": "Does that make for a good guidepost for you?"
+  },
+  {
+   "start": 1482.41,
+   "end": 1483.01,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 1483.15,
+   "end": 1490.43,
+   "speaker": null,
+   "text": "And I think what is also useful is looking at those performance metrics, but also at"
+  },
+  {
+   "start": 1490.43,
+   "end": 1494.13,
+   "speaker": null,
+   "text": "least on the Hugging Face leaderboard and some other leaderboards."
+  },
+  {
+   "start": 1494.13,
+   "end": 1500.07,
+   "speaker": null,
+   "text": "So if you're working with text, one of the major tools for creating these embeddings"
+  },
+  {
+   "start": 1500.07,
+   "end": 1502.93,
+   "speaker": null,
+   "text": "in a really useful way is called sentence transformers."
+  },
+  {
+   "start": 1502.93,
+   "end": 1510.19,
+   "speaker": null,
+   "text": "and they have their own table where they have measured and benchmark various embeddings that"
+  },
+  {
+   "start": 1510.19,
+   "end": 1516.77,
+   "speaker": null,
+   "text": "can be integrated in sentence transformers that's useful but it's also useful to look at the columns"
+  },
+  {
+   "start": 1516.77,
+   "end": 1520.73,
+   "speaker": null,
+   "text": "whether you're looking in the hugging face leaderboard or the sentence transformers or"
+  },
+  {
+   "start": 1520.73,
+   "end": 1527.65,
+   "speaker": null,
+   "text": "wherever you're looking at the size of the embedding and the speed of the embedding because"
+  },
+  {
+   "start": 1527.65,
+   "end": 1531.93,
+   "speaker": null,
+   "text": "it was called out when we had our vector database discussion but only in passing"
+  },
+  {
+   "start": 1531.93,
+   "end": 1540.63,
+   "speaker": null,
+   "text": "let's say you want to embed you know 200 000 pdfs so i just ran across this use case with some of"
+  },
+  {
+   "start": 1540.63,
+   "end": 1547.87,
+   "speaker": null,
+   "text": "the work that we're doing and it can take a really really really really long time depending on how"
+  },
+  {
+   "start": 1547.87,
+   "end": 1553.83,
+   "speaker": null,
+   "text": "you implement it to both parse and embed a significant number of pdfs the same would be"
+  },
+  {
+   "start": 1553.83,
+   "end": 1560.63,
+   "speaker": null,
+   "text": "true for documents or other text or other types of data even and so when you're looking at that"
+  },
+  {
+   "start": 1560.63,
+   "end": 1576.09,
+   "speaker": null,
+   "text": "There's two implications here. One is how fast am I able to generate these embeddings? Do I have to use a GPU or can I use a CPU? Because there's going to be a different speed on GPUs versus CPUs. And how big are the embeddings?"
+  },
+  {
+   "start": 1576.09,
+   "end": 1594.21,
+   "speaker": null,
+   "text": "This is another kind of interesting piece, which is if I have got embeddings that are thousand or more in dimension, that's going to take up a lot more room in my database and on disk than embeddings that are 256 or something like that."
+  },
+  {
+   "start": 1594.21,
+   "end": 1602.13,
+   "speaker": null,
+   "text": "So there's also storage and moving around data implications to how you choose this embedding space."
+  },
+  {
+   "start": 1602.23,
+   "end": 1612.51,
+   "speaker": null,
+   "text": "So there's a lot of, I think, practical things that maybe people skip over here when they're just doing a prototype with Langchain and some vector database."
+  },
+  {
+   "start": 1612.51,
+   "end": 1613.45,
+   "speaker": null,
+   "text": "It's easy."
+  },
+  {
+   "start": 1613.85,
+   "end": 1618.97,
+   "speaker": null,
+   "text": "But then as soon as you try to put all your data in, it gets much harder."
+  },
+  {
+   "start": 1619.67,
+   "end": 1622.15,
+   "speaker": null,
+   "text": "You raised a question in my mind, and I'm going to throw it out."
+  },
+  {
+   "start": 1622.15,
+   "end": 1627.15,
+   "speaker": null,
+   "text": "You may or may not be familiar with what the answer would be, but when you're looking at"
+  },
+  {
+   "start": 1627.15,
+   "end": 1631.07,
+   "speaker": null,
+   "text": "vector databases and you're looking at all this, you know, the diversity in embedding"
+  },
+  {
+   "start": 1631.07,
+   "end": 1637.55,
+   "speaker": null,
+   "text": "possibilities here and the fact that that has kind of physical layer consequences, you"
+  },
+  {
+   "start": 1637.55,
+   "end": 1643.75,
+   "speaker": null,
+   "text": "know, in terms of storage and stuff like that, are we seeing that in vector or other database"
+  },
+  {
+   "start": 1643.75,
+   "end": 1649.83,
+   "speaker": null,
+   "text": "arenas where they're trying to accommodate this new approach to capturing data in terms of"
+  },
+  {
+   "start": 1649.83,
+   "end": 1654.53,
+   "speaker": null,
+   "text": "having embeddings the way of vector you know with the rise of vector databases it seems that there"
+  },
+  {
+   "start": 1654.53,
+   "end": 1660.55,
+   "speaker": null,
+   "text": "would be a whole lot of kind of vendor related research on how you do that because to your point"
+  },
+  {
+   "start": 1660.55,
+   "end": 1667.31,
+   "speaker": null,
+   "text": "a moment ago you're talking about data it's such a volume that poor architecture in terms of what's"
+  },
+  {
+   "start": 1667.31,
+   "end": 1672.73,
+   "speaker": null,
+   "text": "under the hood could have some pretty big consequences there yeah i think that's definitely"
+  },
+  {
+   "start": 1672.73,
+   "end": 1679.31,
+   "speaker": null,
+   "text": "true and there was a point that was made in one of our last episodes that the vendors for these"
+  },
+  {
+   "start": 1679.31,
+   "end": 1686.03,
+   "speaker": null,
+   "text": "things are having different priorities that don't always align. So some are optimizing for how much"
+  },
+  {
+   "start": 1686.03,
+   "end": 1693.05,
+   "speaker": null,
+   "text": "data, how quickly you can get a large amount of data in, but maybe they're not as optimized for"
+  },
+  {
+   "start": 1693.05,
+   "end": 1699.65,
+   "speaker": null,
+   "text": "the query speed. Some are optimizing for query speed, but it might be really slow to get data in."
+  },
+  {
+   "start": 1700.33,
+   "end": 1708.55,
+   "speaker": null,
+   "text": "And so that's one piece of it. I think another piece of it is how large of an embedding do you"
+  },
+  {
+   "start": 1708.55,
+   "end": 1715.03,
+   "speaker": null,
+   "text": "need and how complicated is your retrieval problem, right? I would recommend that people"
+  },
+  {
+   "start": 1715.03,
+   "end": 1721.25,
+   "speaker": null,
+   "text": "do some testing around this because let's say you have 100,000 documents that are very,"
+  },
+  {
+   "start": 1721.35,
+   "end": 1728.39,
+   "speaker": null,
+   "text": "very similar one to another or 100,000 images that are very, very similar to one another and"
+  },
+  {
+   "start": 1728.39,
+   "end": 1735.05,
+   "speaker": null,
+   "text": "the retrieval problem is actually semantically very difficult. You might need a larger embedding"
+  },
+  {
+   "start": 1735.05,
+   "end": 1741.69,
+   "speaker": null,
+   "text": "and more kind of power, even like optimization around the query, like re-ranking and other"
+  },
+  {
+   "start": 1741.69,
+   "end": 1748.53,
+   "speaker": null,
+   "text": "things to get the data that you need. Whereas if you have, you know, 100,000 images and they're"
+  },
+  {
+   "start": 1748.53,
+   "end": 1755.41,
+   "speaker": null,
+   "text": "all fairly different, well, maybe you don't need to go to some of those links. So yeah, I think that"
+  },
+  {
+   "start": 1755.41,
+   "end": 1762.33,
+   "speaker": null,
+   "text": "that's also part of this problem. And people are still feeling out the best practices around some"
+  },
+  {
+   "start": 1762.33,
+   "end": 1769.45,
+   "speaker": null,
+   "text": "of this, partially because it's this kind of new part of the AI stack and partially because"
+  },
+  {
+   "start": 1769.45,
+   "end": 1775.05,
+   "speaker": null,
+   "text": "things are constantly updating as well. So if you use this embedding today, there's a better"
+  },
+  {
+   "start": 1775.05,
+   "end": 1780.29,
+   "speaker": null,
+   "text": "one tomorrow and vector databases are updating all the time. So it's also just a very dynamic"
+  },
+  {
+   "start": 1780.29,
+   "end": 1786.21,
+   "speaker": null,
+   "text": "time here. As we look at the chart here, and there's kind of the three that we referred to"
+  },
+  {
+   "start": 1786.21,
+   "end": 1793.23,
+   "speaker": null,
+   "text": "earlier that are that are kind of together and those are llm cache logging slash llm ops and"
+  },
+  {
+   "start": 1793.23,
+   "end": 1798.49,
+   "speaker": null,
+   "text": "validation first of all could you kind of describe what's encompassed in each of those"
+  },
+  {
+   "start": 1798.49,
+   "end": 1804.29,
+   "speaker": null,
+   "text": "and also kind of why are they fit together why are we seeing those lumped in one category here"
+  },
+  {
+   "start": 1804.29,
+   "end": 1810.33,
+   "speaker": null,
+   "text": "one super category yeah so if you think about what we've talked about so far there's this new"
+  },
+  {
+   "start": 1810.33,
+   "end": 1815.83,
+   "speaker": null,
+   "text": "generative ai stack whether you're doing images or language or whatever there's an application"
+  },
+  {
+   "start": 1815.83,
+   "end": 1821.67,
+   "speaker": null,
+   "text": "side which might just be the playground or it might be your own application there's a data and"
+  },
+  {
+   "start": 1821.67,
+   "end": 1828.03,
+   "speaker": null,
+   "text": "resources side which is what we've talked about with integrating apis and data sources and then"
+  },
+  {
+   "start": 1828.03,
+   "end": 1834.25,
+   "speaker": null,
+   "text": "there's like a third arm here which is the model side and all of those are kind of connected through"
+  },
+  {
+   "start": 1834.25,
+   "end": 1838.99,
+   "speaker": null,
+   "text": "the orchestration layer the automation layer the convenience layer whatever you want to end up"
+  },
+  {
+   "start": 1838.99,
+   "end": 1847.43,
+   "speaker": null,
+   "text": "calling that so on now we're kind of going to this third arm of the model side and we can come back to"
+  },
+  {
+   "start": 1847.43,
+   "end": 1852.23,
+   "speaker": null,
+   "text": "it here in a second but one side of this is just hosting the models and having an api around them"
+  },
+  {
+   "start": 1852.23,
+   "end": 1859.25,
+   "speaker": null,
+   "text": "which we can come back to but between the model and your orchestration layer almost as maybe we"
+  },
+  {
+   "start": 1859.25,
+   "end": 1867.11,
+   "speaker": null,
+   "text": "could call it like model middleware i'll just go ahead coin that i just coined it on maybe people"
+  },
+  {
+   "start": 1867.11,
+   "end": 1872.49,
+   "speaker": null,
+   "text": "are already referring to it that way and i didn't coin it but model middleware sits kind of either"
+  },
+  {
+   "start": 1872.49,
+   "end": 1879.43,
+   "speaker": null,
+   "text": "wrapping around or in between your orchestration layer and your model hosting and these are the"
+  },
+  {
+   "start": 1879.43,
+   "end": 1884.59,
+   "speaker": null,
+   "text": "things that you're referring to around caching logging validation probably the one that people"
+  },
+  {
+   "start": 1884.59,
+   "end": 1892.83,
+   "speaker": null,
+   "text": "are most familiar with if they are familiar with one of these would be the logging layer which is"
+  },
+  {
+   "start": 1892.83,
+   "end": 1900.51,
+   "speaker": null,
+   "text": "again something that is kind of a devopsy infrastructure term but here we might think of"
+  },
+  {
+   "start": 1900.51,
+   "end": 1908.71,
+   "speaker": null,
+   "text": "very specific type of logging like model logging which might be more natively supported in things"
+  },
+  {
+   "start": 1908.71,
+   "end": 1916.89,
+   "speaker": null,
+   "text": "like weights and biases or clear ml or these other kind of ml ops type of solutions where"
+  },
+  {
+   "start": 1916.89,
+   "end": 1925.81,
+   "speaker": null,
+   "text": "you're logging requests that are coming in prompts that are being provided response time gpu usage"
+  },
+  {
+   "start": 1925.81,
+   "end": 1933.77,
+   "speaker": null,
+   "text": "all the kind of model related things and you want to put those into you know graphs and other things"
+  },
+  {
+   "start": 1933.77,
+   "end": 1943.41,
+   "speaker": null,
+   "text": "so there may be specific kinds of logging so how quickly on average is my model responding what is"
+  },
+  {
+   "start": 1943.41,
+   "end": 1950.71,
+   "speaker": null,
+   "text": "the latency between making a prompt or a request and getting a response how much gpu usage is my"
+  },
+  {
+   "start": 1950.71,
+   "end": 1957.29,
+   "speaker": null,
+   "text": "model using and do i need more replicas of that model these sorts of things can be really helpful"
+  },
+  {
+   "start": 1957.29,
+   "end": 1963.21,
+   "speaker": null,
+   "text": "as you're putting things into production so that's a a first of these middleware layers"
+  },
+  {
+   "start": 1963.21,
+   "end": 1986.62,
+   "speaker": null,
+   "text": "so chris um the other middleware layers i would say that have been called out at least in what"
+  },
+  {
+   "start": 1986.62,
+   "end": 1992.54,
+   "speaker": null,
+   "text": "we're looking at is our validation and caching so i'll talk about caching then we can talk about"
+  },
+  {
+   "start": 1992.54,
+   "end": 2000.16,
+   "speaker": null,
+   "text": "validation a little bit which is close to my heart but caching uh let's say that again this already"
+  },
+  {
+   "start": 2000.16,
+   "end": 2005.68,
+   "speaker": null,
+   "text": "happens in a lot of different applications so think about like a general api application"
+  },
+  {
+   "start": 2005.68,
+   "end": 2011.9,
+   "speaker": null,
+   "text": "if someone makes a request for data in your database and you retrieve that data and then"
+  },
+  {
+   "start": 2011.9,
+   "end": 2019.26,
+   "speaker": null,
+   "text": "the next user asks for the same data in your database, the proper and smart thing to do"
+  },
+  {
+   "start": 2019.26,
+   "end": 2025.46,
+   "speaker": null,
+   "text": "would not be to do two retrievals, right, but to cache that data in the application layer"
+  },
+  {
+   "start": 2025.46,
+   "end": 2029.88,
+   "speaker": null,
+   "text": "in memory so that you can respond very quickly and reduce the number of times that you're"
+  },
+  {
+   "start": 2029.88,
+   "end": 2032.28,
+   "speaker": null,
+   "text": "reaching out to your database and things like that."
+  },
+  {
+   "start": 2032.28,
+   "end": 2037.96,
+   "speaker": null,
+   "text": "I notice in this chart that some of the examples that they put for caching, such as Redis and"
+  },
+  {
+   "start": 2037.96,
+   "end": 2045.06,
+   "speaker": null,
+   "text": "SQLite and such are very typical and long-term players in the app dev world. So does that beg"
+  },
+  {
+   "start": 2045.06,
+   "end": 2051.26,
+   "speaker": null,
+   "text": "the question, or at least for me, begging the question that when you're caching, you're really"
+  },
+  {
+   "start": 2051.26,
+   "end": 2056.34,
+   "speaker": null,
+   "text": "talking about for the input, here's an output, whether it goes to a model or not. Is it really"
+  },
+  {
+   "start": 2056.34,
+   "end": 2061.98,
+   "speaker": null,
+   "text": "just application data that you're caching at that point? So it's caching in that sense, but I think"
+  },
+  {
+   "start": 2061.98,
+   "end": 2069.28,
+   "speaker": null,
+   "text": "there's maybe implications to it that go beyond kind of normal caching. So if you, you know,"
+  },
+  {
+   "start": 2069.34,
+   "end": 2076.26,
+   "speaker": null,
+   "text": "running AI models is expensive most of the time because you have to run them on some type of"
+  },
+  {
+   "start": 2076.26,
+   "end": 2084.02,
+   "speaker": null,
+   "text": "specialized hardware, right? If I've got a model running on two A100s, right, I would rather not"
+  },
+  {
+   "start": 2084.02,
+   "end": 2091.54,
+   "speaker": null,
+   "text": "have four replicas of that model. I would rather just have one if I can, because I don't want to"
+  },
+  {
+   "start": 2091.54,
+   "end": 2098.48,
+   "speaker": null,
+   "text": "pay for all those gpus so part of it is really related to cost and performance so it's also"
+  },
+  {
+   "start": 2098.48,
+   "end": 2106.2,
+   "speaker": null,
+   "text": "for a large model this is mainly for large models i would say you've got a lot of cost"
+  },
+  {
+   "start": 2106.2,
+   "end": 2113.36,
+   "speaker": null,
+   "text": "either because you're running that model on really specialized hardware or because like if i'm calling"
+  },
+  {
+   "start": 2113.36,
+   "end": 2122.14,
+   "speaker": null,
+   "text": "out to GPT-4, it's really expensive to do a lot of requests to GPT-4, right? So in order to deal"
+  },
+  {
+   "start": 2122.14,
+   "end": 2127.86,
+   "speaker": null,
+   "text": "with that, if you have a prompt input, you can cache that prompt. And if users are asking the"
+  },
+  {
+   "start": 2127.86,
+   "end": 2134.34,
+   "speaker": null,
+   "text": "same question, I would rather just send them back the same response from GPT-4 or my large"
+  },
+  {
+   "start": 2134.34,
+   "end": 2141.4,
+   "speaker": null,
+   "text": "Llama 2 70 billion model or whatever it is, I'm going to respond to them the same way based on"
+  },
+  {
+   "start": 2141.4,
+   "end": 2149.54,
+   "speaker": null,
+   "text": "the same or a similar input the other implication to this which in my mind it sort of fits into"
+  },
+  {
+   "start": 2149.54,
+   "end": 2156.84,
+   "speaker": null,
+   "text": "caching but maybe not in the traditional sense so I normally think of caching as like oh I'm"
+  },
+  {
+   "start": 2156.84,
+   "end": 2163.64,
+   "speaker": null,
+   "text": "going to cache things in memory or locally at the application layer but if you're caching prompts"
+  },
+  {
+   "start": 2163.64,
+   "end": 2172.46,
+   "speaker": null,
+   "text": "and responses, there's a real opportunity to leverage that data to build your own sort of"
+  },
+  {
+   "start": 2172.46,
+   "end": 2181.14,
+   "speaker": null,
+   "text": "competitive moat with your specific generative AI application. So for example, like you've got a"
+  },
+  {
+   "start": 2181.14,
+   "end": 2186.64,
+   "speaker": null,
+   "text": "user base, they're prompting all of these sorts of things. All of a sudden, if you're saving all"
+  },
+  {
+   "start": 2186.64,
+   "end": 2191.94,
+   "speaker": null,
+   "text": "of that data and the responses that you're giving, you're essentially starting to form your own"
+  },
+  {
+   "start": 2191.94,
+   "end": 2199.46,
+   "speaker": null,
+   "text": "domain specific data set that you could kind of leverage in a very competitive way and in kind of"
+  },
+  {
+   "start": 2199.46,
+   "end": 2206.06,
+   "speaker": null,
+   "text": "two senses one is right now if you're using a really expensive model to make those responses"
+  },
+  {
+   "start": 2206.06,
+   "end": 2213.54,
+   "speaker": null,
+   "text": "maybe you start saving those responses from the really expensive model and you can use that data"
+  },
+  {
+   "start": 2213.54,
+   "end": 2219.52,
+   "speaker": null,
+   "text": "to fine-tune a smaller model that might be more performant and cost-effective in the long term so"
+  },
+  {
+   "start": 2219.52,
+   "end": 2225.34,
+   "speaker": null,
+   "text": "it's operational kind of play the other way is if you're gathering that over time and you actually"
+  },
+  {
+   "start": 2225.34,
+   "end": 2232.74,
+   "speaker": null,
+   "text": "have the resources to human label that or give your own human preferences on that or certain"
+  },
+  {
+   "start": 2232.74,
+   "end": 2240.8,
+   "speaker": null,
+   "text": "annotations on that that now is your own kind of advantage in fine-tuning either one of these"
+  },
+  {
+   "start": 2240.8,
+   "end": 2247.94,
+   "speaker": null,
+   "text": "generative models or your own internal model for the domain that you're working in so it's caching"
+  },
+  {
+   "start": 2247.94,
+   "end": 2254.6,
+   "speaker": null,
+   "text": "but that's almost like a feedback or data curation side of things as well."
+  },
+  {
+   "start": 2255.3,
+   "end": 2259.92,
+   "speaker": null,
+   "text": "So you mentioned earlier that validation was close to your heart."
+  },
+  {
+   "start": 2260.12,
+   "end": 2265.44,
+   "speaker": null,
+   "text": "Yeah. So as our users know, I think part of the tooling that I'm building with PredictionGuard"
+  },
+  {
+   "start": 2265.44,
+   "end": 2271.92,
+   "speaker": null,
+   "text": "would fit into this category. It would actually span, I think, more categories. It kind of spanned"
+  },
+  {
+   "start": 2271.92,
+   "end": 2277.36,
+   "speaker": null,
+   "text": "between validation and orchestration and model hosting. So there's kind of a little bit of"
+  },
+  {
+   "start": 2277.36,
+   "end": 2284.8,
+   "speaker": null,
+   "text": "overlap there. But this validation layer really has to do with the fact that generative AI models"
+  },
+  {
+   "start": 2284.8,
+   "end": 2290.72,
+   "speaker": null,
+   "text": "across the board, I think people would say, there's a lot of concerns around reliability,"
+  },
+  {
+   "start": 2291.48,
+   "end": 2299.52,
+   "speaker": null,
+   "text": "privacy, security, compliance, what have you. And so there's a rising number of tools that are"
+  },
+  {
+   "start": 2299.52,
+   "end": 2305.88,
+   "speaker": null,
+   "text": "addressing some or all of those issues. So whether it be putting controls on the output of your LLM,"
+  },
+  {
+   "start": 2305.88,
+   "end": 2322.62,
+   "speaker": null,
+   "text": "Again, think about this like a middleware layer. My LLM produces something harmful as output or my generative AI model generates an image that is not fit for my users. I want to somehow catch that and correct it if I can."
+  },
+  {
+   "start": 2322.62,
+   "end": 2339.3,
+   "speaker": null,
+   "text": "Right. Or I want to put certain things into my model, but I want to make sure that I'm not putting in either private or sensitive data or I want to structure the output of my model in a certain way into certain structures or types like JSON or integer float."
+  },
+  {
+   "start": 2339.3,
+   "end": 2347.1,
+   "speaker": null,
+   "text": "all of these sorts of things kind of I personally would break this apart probably into maybe like"
+  },
+  {
+   "start": 2347.1,
+   "end": 2354.28,
+   "speaker": null,
+   "text": "validation type and structure and then like security related things because there's a lot"
+  },
+  {
+   "start": 2354.28,
+   "end": 2360.16,
+   "speaker": null,
+   "text": "here there's validation which is like is my output what I want it to be there's security"
+  },
+  {
+   "start": 2360.16,
+   "end": 2368.06,
+   "speaker": null,
+   "text": "related things which is am I okay with putting the current request into my model and or sending"
+  },
+  {
+   "start": 2368.06,
+   "end": 2374.9,
+   "speaker": null,
+   "text": "the output back to my users and then there's type and structuring things so with images like is the"
+  },
+  {
+   "start": 2374.9,
+   "end": 2381.62,
+   "speaker": null,
+   "text": "image upscaled appropriately for my use case or with text if i'm putting in something and wanting"
+  },
+  {
+   "start": 2381.62,
+   "end": 2388.9,
+   "speaker": null,
+   "text": "json back is it actually valid json that's more of a structure type checking type of thing so"
+  },
+  {
+   "start": 2388.9,
+   "end": 2394.42,
+   "speaker": null,
+   "text": "there's a lot in this category and i think you can you're probably getting the fact that i'm"
+  },
+  {
+   "start": 2394.42,
+   "end": 2400.42,
+   "speaker": null,
+   "text": "thinking a lot about this and and there's a lot here but um yeah other things fitting into this"
+  },
+  {
+   "start": 2400.42,
+   "end": 2407.66,
+   "speaker": null,
+   "text": "category would i think cool one called rebuff which is doing kind of checking for prompt injections"
+  },
+  {
+   "start": 2407.66,
+   "end": 2414.58,
+   "speaker": null,
+   "text": "for example that's like part of that security side of things there's things um like prediction guard"
+  },
+  {
+   "start": 2414.58,
+   "end": 2423.0,
+   "speaker": null,
+   "text": "and guardrails guidance outlines now that do type and structure type of things there is also i would"
+  },
+  {
+   "start": 2423.0,
+   "end": 2429.22,
+   "speaker": null,
+   "text": "say a layer of this which a lot of people are implementing in the kind of roll your own python"
+  },
+  {
+   "start": 2429.22,
+   "end": 2436.1,
+   "speaker": null,
+   "text": "diy way as well which in prediction guard we implement some of these but also people are"
+  },
+  {
+   "start": 2436.1,
+   "end": 2442.4,
+   "speaker": null,
+   "text": "implementing them in their own systems like self-consistency sampling like calling a model"
+  },
+  {
+   "start": 2442.4,
+   "end": 2448.64,
+   "speaker": null,
+   "text": "multiple times and either using the out choosing between the output or merging the output in some"
+  },
+  {
+   "start": 2448.64,
+   "end": 2454.1,
+   "speaker": null,
+   "text": "interesting way or things like that, those sort of consistency stuff. I think a lot of people are"
+  },
+  {
+   "start": 2454.1,
+   "end": 2459.58,
+   "speaker": null,
+   "text": "rolling their own too. What do you think as we start winding up here, what do you think are some"
+  },
+  {
+   "start": 2459.58,
+   "end": 2466.42,
+   "speaker": null,
+   "text": "of the takeaways from this chart, you know, or what brings top of mind things that people as"
+  },
+  {
+   "start": 2466.42,
+   "end": 2471.64,
+   "speaker": null,
+   "text": "they look at it might benefit from? How would you see it in the large? Yeah, it's a good question."
+  },
+  {
+   "start": 2471.64,
+   "end": 2482.46,
+   "speaker": null,
+   "text": "And I think one major takeaway, one thing to keep in mind is the model is only a small part of the whole app stack here."
+  },
+  {
+   "start": 2482.46,
+   "end": 2497.04,
+   "speaker": null,
+   "text": "In a similar way to like used to when a thing existed called data science, we would say training a model is only a very small part of the kind of end to end data science lifecycle of a project."
+  },
+  {
+   "start": 2497.44,
+   "end": 2499.28,
+   "speaker": null,
+   "text": "There's a lot of other things involved."
+  },
+  {
+   "start": 2499.28,
+   "end": 2526.62,
+   "speaker": null,
+   "text": "And I think here, you know, you can make a similar conclusion that the tendency is to think of the model as the application, but there's really a lot more involved. And there's our friends over at latent space would say this is really where AI engineering comes into play. This space of AI engineering is seems to be developing into a real thing, whether you call it that word or not, it is part of what this is."
+  },
+  {
+   "start": 2526.62,
+   "end": 2528.08,
+   "speaker": null,
+   "text": "So that's one takeaway."
+  },
+  {
+   "start": 2528.08,
+   "end": 2536.42,
+   "speaker": null,
+   "text": "I think the other takeaway is maybe just kind of forming this mental model around these three"
+  },
+  {
+   "start": 2536.42,
+   "end": 2539.14,
+   "speaker": null,
+   "text": "spokes of the stack."
+  },
+  {
+   "start": 2539.26,
+   "end": 2544.44,
+   "speaker": null,
+   "text": "So you've got your app and app hosting, you've got your data and your resources, and you've"
+  },
+  {
+   "start": 2544.44,
+   "end": 2550.46,
+   "speaker": null,
+   "text": "got your model and your model middleware and all that kind of middle hub would be some sort"
+  },
+  {
+   "start": 2550.46,
+   "end": 2557.0,
+   "speaker": null,
+   "text": "of orchestration that you're performing either in a DIY way or with things like link chain to"
+  },
+  {
+   "start": 2557.0,
+   "end": 2562.58,
+   "speaker": null,
+   "text": "connect all of those pieces together. So you're probably hoarse by now because we've pulled so"
+  },
+  {
+   "start": 2562.58,
+   "end": 2568.9,
+   "speaker": null,
+   "text": "much information out of you. This was a really, really good dive. You know, it's one particular"
+  },
+  {
+   "start": 2568.9,
+   "end": 2575.5,
+   "speaker": null,
+   "text": "publisher's way of looking at it, but we've never really dived into all the components of the"
+  },
+  {
+   "start": 2575.5,
+   "end": 2580.54,
+   "speaker": null,
+   "text": "infrastructure of a stack with this kind of, and I think most people haven't had a chance to see it"
+  },
+  {
+   "start": 2580.54,
+   "end": 2586.9,
+   "speaker": null,
+   "text": "yet because so much of this has really arisen in recent months. Thanks for kind of wearing half of"
+  },
+  {
+   "start": 2586.9,
+   "end": 2592.7,
+   "speaker": null,
+   "text": "a guest hat along the way here and taking us through this on this fully connected episode."
+  },
+  {
+   "start": 2593.3,
+   "end": 2599.14,
+   "speaker": null,
+   "text": "Yeah. And I think in terms of learning about these things, I think people can check out our"
+  },
+  {
+   "start": 2599.14,
+   "end": 2606.28,
+   "speaker": null,
+   "text": "show notes. We'll have a link to the diagram that we've been discussing here. I would say learning"
+  },
+  {
+   "start": 2606.28,
+   "end": 2611.4,
+   "speaker": null,
+   "text": "wise, this helps you organize your thought process, but to really get an intuition around"
+  },
+  {
+   "start": 2611.4,
+   "end": 2617.38,
+   "speaker": null,
+   "text": "these things, you can look at various examples in this diagram and go to their docs and try out"
+  },
+  {
+   "start": 2617.38,
+   "end": 2623.22,
+   "speaker": null,
+   "text": "some of that. There's a variety of kind of end-to-end examples as well that are pretty"
+  },
+  {
+   "start": 2623.22,
+   "end": 2627.86,
+   "speaker": null,
+   "text": "typical these days. Like in language, if you're doing kind of a chat over your docs thing,"
+  },
+  {
+   "start": 2627.86,
+   "end": 2632.34,
+   "speaker": null,
+   "text": "that involves a model and a data layer and an application layer."
+  },
+  {
+   "start": 2632.34,
+   "end": 2636.42,
+   "speaker": null,
+   "text": "So just building one of these example apps, I think,"
+  },
+  {
+   "start": 2636.5,
+   "end": 2641.06,
+   "speaker": null,
+   "text": "could give people the kind of learning and that sort of thing that they need."
+  },
+  {
+   "start": 2641.68,
+   "end": 2643.06,
+   "speaker": null,
+   "text": "But yeah, it's been fun."
+  },
+  {
+   "start": 2643.32,
+   "end": 2646.18,
+   "speaker": null,
+   "text": "It's always helpful to talk these things out loud with you, Chris."
+  },
+  {
+   "start": 2646.22,
+   "end": 2648.02,
+   "speaker": null,
+   "text": "I find it very useful."
+  },
+  {
+   "start": 2648.34,
+   "end": 2649.96,
+   "speaker": null,
+   "text": "Well, I learn a lot every time we do this."
+  },
+  {
+   "start": 2650.0,
+   "end": 2650.82,
+   "speaker": null,
+   "text": "So thanks a lot, man."
+  },
+  {
+   "start": 2651.16,
+   "end": 2651.76,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 2651.84,
+   "end": 2653.16,
+   "speaker": null,
+   "text": "We'll see you next week."
+  },
+  {
+   "start": 2653.26,
+   "end": 2653.98,
+   "speaker": null,
+   "text": "See you next week."
+  },
+  {
+   "start": 2662.62,
+   "end": 2665.0,
+   "speaker": null,
+   "text": "Thank you for listening to Practical AI."
+  },
+  {
+   "start": 2665.0,
+   "end": 2671.3,
+   "speaker": null,
+   "text": "your next step is to subscribe now if you haven't already and if you're a longtime listener of the"
+  },
+  {
+   "start": 2671.3,
+   "end": 2676.94,
+   "speaker": null,
+   "text": "show help us reach more people by sharing practical ai with your friends and colleagues thanks once"
+  },
+  {
+   "start": 2676.94,
+   "end": 2682.16,
+   "speaker": null,
+   "text": "again to fastly and fly for partnering with us to bring you all changelog podcasts check out what"
+  },
+  {
+   "start": 2682.16,
+   "end": 2688.64,
+   "speaker": null,
+   "text": "they're up to at fastly.com and fly.io and to our beat freaking residents breakmaster cylinder for"
+  },
+  {
+   "start": 2688.64,
+   "end": 2693.54,
+   "speaker": null,
+   "text": "continuously cranking out the best beats in the biz that's all for now we'll talk to you again next"
+  },
+  {
+   "start": 2693.54,
+   "end": 2693.84,
+   "speaker": null,
+   "text": "time."
+  }
+ ]
+}

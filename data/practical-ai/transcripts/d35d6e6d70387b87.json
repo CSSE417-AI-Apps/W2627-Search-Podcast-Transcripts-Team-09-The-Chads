@@ -1,0 +1,3300 @@
+{
+ "filename": "d35d6e6d70387b87",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: GPU dev environments that just work"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Creating and sharing reproducible development environments for AI experiments and production systems is a huge pain. You have all sorts of weird dependencies, and then you have to deal with GPUs and NVIDIA drivers on top of all that! brev.dev is attempting to mitigate"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "this pain and create delightful GPU dev environments. Now that sounds practical! Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io –"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Featuring: Nader"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Khalil – X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: brev.dev DISCOUNT for our listeners 🔥: Use coupon code “practical-ai-2023” for 5 hours of free GPU compute! brev.dev doesn’t offer credits often, so the credit redemption button is hidden by"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "default. Go to this link to expose the button. Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 0.0,
+   "end": 5.44,
+   "speaker": null,
+   "text": "there's a lot of optimizations around the GPU spend. So the way that it's being backed up for"
+  },
+  {
+   "start": 5.44,
+   "end": 9.82,
+   "speaker": null,
+   "text": "the volume, we're doing like intelligent backups, I guess, where we can back up just the amount of"
+  },
+  {
+   "start": 9.82,
+   "end": 13.3,
+   "speaker": null,
+   "text": "volume that's actually being used. So you're not paying for unused volumes, even when your"
+  },
+  {
+   "start": 13.3,
+   "end": 17.46,
+   "speaker": null,
+   "text": "instance is off. There's auto stop, making sure that your instances aren't costing you a lot"
+  },
+  {
+   "start": 17.46,
+   "end": 22.9,
+   "speaker": null,
+   "text": "when you're not using them. You can use brev scale, which lets you deallocate the GPU or get"
+  },
+  {
+   "start": 22.9,
+   "end": 26.96,
+   "speaker": null,
+   "text": "a more powerful instance if you need it. So flexible compute needs without having to reset"
+  },
+  {
+   "start": 26.96,
+   "end": 31.2,
+   "speaker": null,
+   "text": "up or install anything. And there's the obvious benefit of not running a container locally if"
+  },
+  {
+   "start": 31.2,
+   "end": 46.9,
+   "speaker": null,
+   "text": "you're on a Mac that kind of like casually eats up like 20 gigs of RAM. Welcome to Practical AI,"
+  },
+  {
+   "start": 47.32,
+   "end": 52.58,
+   "speaker": null,
+   "text": "a weekly podcast making artificial intelligence practical, productive, and accessible to everyone."
+  },
+  {
+   "start": 52.98,
+   "end": 58.94,
+   "speaker": null,
+   "text": "Subscribe now if you haven't already. Head to practicalai.fm for all the ways. Special thanks"
+  },
+  {
+   "start": 58.94,
+   "end": 64.24,
+   "speaker": null,
+   "text": "to our partners at Fastly for delivering our shows super fast to wherever you listen. Check"
+  },
+  {
+   "start": 64.24,
+   "end": 71.48,
+   "speaker": null,
+   "text": "them out at FASI.com and to our friends at Fly.io. We deploy our app servers close to our users and"
+  },
+  {
+   "start": 71.48,
+   "end": 84.54,
+   "speaker": null,
+   "text": "you can too. Learn more at Fly.io. Welcome to another episode of Practical AI. This is Daniel"
+  },
+  {
+   "start": 84.54,
+   "end": 90.7,
+   "speaker": null,
+   "text": "Whitenack. I'm a data scientist at SIL International and I'm joined as always by my co-host Chris"
+  },
+  {
+   "start": 90.7,
+   "end": 96.38,
+   "speaker": null,
+   "text": "Benson who is a tech strategist at Lockheed Martin. How are you doing Chris? Doing good."
+  },
+  {
+   "start": 96.38,
+   "end": 102.54,
+   "speaker": null,
+   "text": "having a good 2023. And this is going to be the best year for artificial intelligence ever."
+  },
+  {
+   "start": 103.26,
+   "end": 110.3,
+   "speaker": null,
+   "text": "Yeah, well, I mean, it must be. Yeah, we finally did our chat GPT episode. And that was really"
+  },
+  {
+   "start": 110.3,
+   "end": 114.22,
+   "speaker": null,
+   "text": "cool. Because I don't know if you saw Chris is the first episode where we had, I think,"
+  },
+  {
+   "start": 114.26,
+   "end": 120.32,
+   "speaker": null,
+   "text": "like over 10,000 downloads in the first week. So thank you to our listeners. That's awesome to see"
+  },
+  {
+   "start": 120.32,
+   "end": 126.46,
+   "speaker": null,
+   "text": "that. We're glad that was useful. And we're going to keep the good content rolling right along"
+  },
+  {
+   "start": 126.46,
+   "end": 132.24,
+   "speaker": null,
+   "text": "because this week we've got something super practical, which I think everyone deals with"
+  },
+  {
+   "start": 132.24,
+   "end": 138.86,
+   "speaker": null,
+   "text": "what we'll talk about today. But we're privileged today to have with us Nader Khalil, who's the"
+  },
+  {
+   "start": 138.86,
+   "end": 146.08,
+   "speaker": null,
+   "text": "co-founder and CEO at brev.dev. Welcome. Hey, thank you. Thanks for having me. Yeah. So I alluded"
+  },
+  {
+   "start": 146.08,
+   "end": 154.64,
+   "speaker": null,
+   "text": "to like a problem that we all face which is environment management and uh like i'm developing"
+  },
+  {
+   "start": 154.64,
+   "end": 160.98,
+   "speaker": null,
+   "text": "on this environment i need to have these dependencies or i use this environment now i"
+  },
+  {
+   "start": 160.98,
+   "end": 166.86,
+   "speaker": null,
+   "text": "need a gpu or chris is on my team and he needs to replicate my environment all of these sorts of"
+  },
+  {
+   "start": 166.86,
+   "end": 173.82,
+   "speaker": null,
+   "text": "things whatever you know category you put those in so how how i guess in terms of you know you're"
+  },
+  {
+   "start": 173.82,
+   "end": 179.04,
+   "speaker": null,
+   "text": "digging into this problem now, but how did you get there? What started you along this path of"
+  },
+  {
+   "start": 179.04,
+   "end": 183.84,
+   "speaker": null,
+   "text": "really thinking deeply about dev environments? Man, we've had quite a twist and turn of a journey"
+  },
+  {
+   "start": 183.84,
+   "end": 188.38,
+   "speaker": null,
+   "text": "to get here. And yeah, I mean, the ultimate goal is just monotonous machine problems getting in the"
+  },
+  {
+   "start": 188.38,
+   "end": 193.34,
+   "speaker": null,
+   "text": "way of creative development. And that's, it's funny, when I went to UC Santa Barbara, I studied"
+  },
+  {
+   "start": 193.34,
+   "end": 198.22,
+   "speaker": null,
+   "text": "electrical engineering and computer science. And when I moved to SF to work, I was actually"
+  },
+  {
+   "start": 198.22,
+   "end": 203.1,
+   "speaker": null,
+   "text": "building cloud dev environments at Workday. And I did that for two years. And in December 2018,"
+  },
+  {
+   "start": 203.84,
+   "end": 208.16,
+   "speaker": null,
+   "text": "actually just before that, I was getting a beer with a bar owner and he was telling me how he had"
+  },
+  {
+   "start": 208.16,
+   "end": 212.62,
+   "speaker": null,
+   "text": "a thousand clicks on his Google ads, but his bar was empty other than me. And he shows me that his"
+  },
+  {
+   "start": 212.62,
+   "end": 216.48,
+   "speaker": null,
+   "text": "metrics on his Google ads, he goes, make it make sense. And I realized he had a really good point."
+  },
+  {
+   "start": 216.72,
+   "end": 220.7,
+   "speaker": null,
+   "text": "Digital ads work really well for digital businesses because if someone clicks on an ad, that's an"
+  },
+  {
+   "start": 220.7,
+   "end": 224.66,
+   "speaker": null,
+   "text": "Amazon ad, you've entered Amazon storefront. There's nothing like that for the physical"
+  },
+  {
+   "start": 224.66,
+   "end": 230.02,
+   "speaker": null,
+   "text": "businesses like his and so he's just using a really bad medium so my co-founder and i uh kind"
+  },
+  {
+   "start": 230.02,
+   "end": 234.74,
+   "speaker": null,
+   "text": "of like same co-founder with brev uh we pretty much realized there was like a way for us to backdoor"
+  },
+  {
+   "start": 234.74,
+   "end": 239.6,
+   "speaker": null,
+   "text": "the uber app and so we put tablets and ubers and lifts and we let local businesses advertise on"
+  },
+  {
+   "start": 239.6,
+   "end": 244.3,
+   "speaker": null,
+   "text": "them and if you tapped our screen we would reroute your uber to that location yeah that's"
+  },
+  {
+   "start": 244.3,
+   "end": 249.02,
+   "speaker": null,
+   "text": "legit yeah yeah um you go out with friends for drinks you see buy one get one free margaritas"
+  },
+  {
+   "start": 249.02,
+   "end": 254.26,
+   "speaker": null,
+   "text": "you tap the screen and we take you there you get a free drink our owner knows his ad work the driver"
+  },
+  {
+   "start": 254.26,
+   "end": 258.76,
+   "speaker": null,
+   "text": "got a tip, everyone won. And so that was really exciting. I ended up, that's what I quit my job"
+  },
+  {
+   "start": 258.76,
+   "end": 262.18,
+   "speaker": null,
+   "text": "to go do. We did that for like two years, completely bootstrapped. We like ran out of"
+  },
+  {
+   "start": 262.18,
+   "end": 267.44,
+   "speaker": null,
+   "text": "money. I poured my 401k into it. Um, we got into YC for that. We got to like a quarter mil ARR"
+  },
+  {
+   "start": 267.44,
+   "end": 272.66,
+   "speaker": null,
+   "text": "and essentially demo day was March, 2020, which was right when the shelter in place happened in SF."
+  },
+  {
+   "start": 272.78,
+   "end": 277.84,
+   "speaker": null,
+   "text": "And so we got to see our 400 cars go to seven overnight, right. Actually the week of demo day."
+  },
+  {
+   "start": 277.94,
+   "end": 283.82,
+   "speaker": null,
+   "text": "So, um, we didn't raise a dime obviously, but Oh, I feel bad for laughing, but I can't help it."
+  },
+  {
+   "start": 284.26,
+   "end": 289.96,
+   "speaker": null,
+   "text": "Yeah. Have you seen that gif on the internet of the raccoon with like cotton candy? And it's just"
+  },
+  {
+   "start": 289.96,
+   "end": 296.9,
+   "speaker": null,
+   "text": "like, where did it go? Um, that was like very much like March, 2020 for us. But, uh, it was funny"
+  },
+  {
+   "start": 296.9,
+   "end": 301.0,
+   "speaker": null,
+   "text": "because with a physical business, you have a physical fleet, right? We have physical operations."
+  },
+  {
+   "start": 301.0,
+   "end": 305.24,
+   "speaker": null,
+   "text": "You imagine like physical hurdles being the hardest part of that. And in January, 2020,"
+  },
+  {
+   "start": 305.24,
+   "end": 310.84,
+   "speaker": null,
+   "text": "we're starting YC. We're like, we got to like 15 KMRR, things are working and we need to just"
+  },
+  {
+   "start": 310.84,
+   "end": 316.14,
+   "speaker": null,
+   "text": "three, four X the fleet. And, uh, that was like really hard for us. We found out from one of our"
+  },
+  {
+   "start": 316.14,
+   "end": 320.72,
+   "speaker": null,
+   "text": "drivers that, uh, Uber and Lyft have these parking lots, half a mile from SFO airport where drivers"
+  },
+  {
+   "start": 320.72,
+   "end": 326.22,
+   "speaker": null,
+   "text": "go wait for these really valuable airport rides. So I go to the parking lot and Uber security"
+  },
+  {
+   "start": 326.22,
+   "end": 330.4,
+   "speaker": null,
+   "text": "kicks me out right away. They're like, I'm not a driver. So I'm like, okay, well I'm at least"
+  },
+  {
+   "start": 330.4,
+   "end": 333.98,
+   "speaker": null,
+   "text": "sir. So I went to a gas station. I bought cigarettes. I light one up and just walk back"
+  },
+  {
+   "start": 333.98,
+   "end": 338.4,
+   "speaker": null,
+   "text": "on the lot. Cause now I look like a driver taking a smoke break. And I got right past Uber security."
+  },
+  {
+   "start": 338.4,
+   "end": 343.74,
+   "speaker": null,
+   "text": "I'm on this lot to like 4 a.m. talking to every driver. We Forex our fleet that night. So like"
+  },
+  {
+   "start": 343.74,
+   "end": 347.96,
+   "speaker": null,
+   "text": "there was never a physical hurdle that got in our way. But once we got those drivers live,"
+  },
+  {
+   "start": 348.26,
+   "end": 353.54,
+   "speaker": null,
+   "text": "everything else went to we had like our advertiser dashboards really slow, like all these"
+  },
+  {
+   "start": 353.54,
+   "end": 358.3,
+   "speaker": null,
+   "text": "random problems. One of them was like the ads when they flipped on our tablets would just disappear"
+  },
+  {
+   "start": 358.3,
+   "end": 362.34,
+   "speaker": null,
+   "text": "and flash white. And if that happened at night, it's jarring. And so riders would turn off the"
+  },
+  {
+   "start": 362.34,
+   "end": 367.54,
+   "speaker": null,
+   "text": "screen and you lose revenue for the night. And so it was really funny having like really weird"
+  },
+  {
+   "start": 367.54,
+   "end": 372.72,
+   "speaker": null,
+   "text": "physical problems but like we can sneak past uber security and solve those but like no when we have"
+  },
+  {
+   "start": 372.72,
+   "end": 376.22,
+   "speaker": null,
+   "text": "to like sit at our computers and fix something it's like our dev environment slowing us down"
+  },
+  {
+   "start": 376.22,
+   "end": 381.04,
+   "speaker": null,
+   "text": "and so it was almost like instantly when my co-founder and i like when essentially the"
+  },
+  {
+   "start": 381.04,
+   "end": 386.6,
+   "speaker": null,
+   "text": "pandemic killed that business my co-founder and i look at each other and those 20 days of january"
+  },
+  {
+   "start": 386.6,
+   "end": 389.46,
+   "speaker": null,
+   "text": "where we were trying to deal with our dev environment issues we couldn't replicate these"
+  },
+  {
+   "start": 389.46,
+   "end": 393.28,
+   "speaker": null,
+   "text": "issues locally just so many weird bizarre issues we're just like shooting in the dark"
+  },
+  {
+   "start": 393.28,
+   "end": 397.38,
+   "speaker": null,
+   "text": "um that was the only time with that business i had like a pit feeling in my stomach like we"
+  },
+  {
+   "start": 397.38,
+   "end": 402.54,
+   "speaker": null,
+   "text": "forgotten assignment or something and so we used immediately how do we solve our previous problems"
+  },
+  {
+   "start": 402.54,
+   "end": 408.2,
+   "speaker": null,
+   "text": "and so we spent like a year and a half in pivot land with a good north star we built a very heavy"
+  },
+  {
+   "start": 408.2,
+   "end": 412.4,
+   "speaker": null,
+   "text": "abstraction i guess it was kind of like what replit is now at the time replit didn't have"
+  },
+  {
+   "start": 412.4,
+   "end": 417.8,
+   "speaker": null,
+   "text": "databases so you couldn't really build applications in it so we had this we essentially said hey if"
+  },
+  {
+   "start": 417.8,
+   "end": 422.18,
+   "speaker": null,
+   "text": "we force our dev environment opinions on you you can't have problems we didn't already know about"
+  },
+  {
+   "start": 422.18,
+   "end": 426.0,
+   "speaker": null,
+   "text": "because we force your decisions and so you wouldn't have problems it'd be a really smooth"
+  },
+  {
+   "start": 426.0,
+   "end": 430.28,
+   "speaker": null,
+   "text": "experience as long as you did everything that we supported and so you get cron jobs out of the box"
+  },
+  {
+   "start": 430.28,
+   "end": 434.06,
+   "speaker": null,
+   "text": "and toolio was already hooked up and a database was already there but you have to use our version"
+  },
+  {
+   "start": 434.06,
+   "end": 439.38,
+   "speaker": null,
+   "text": "of python for your apis things like that and so it was an interesting experience in like the broader"
+  },
+  {
+   "start": 439.38,
+   "end": 444.3,
+   "speaker": null,
+   "text": "like everything outside of a dev environment when you need to start using when you want to run tests"
+  },
+  {
+   "start": 444.3,
+   "end": 448.62,
+   "speaker": null,
+   "text": "and you need more tooling and those things aren't supported so it was a great way to like plunge into"
+  },
+  {
+   "start": 448.62,
+   "end": 453.7,
+   "speaker": null,
+   "text": "the space but ultimately we learned that a good abstraction is only good if it pairs well with the"
+  },
+  {
+   "start": 453.7,
+   "end": 457.0,
+   "speaker": null,
+   "text": "problem that's solving. And if you're good at solving problems, you're going to have new ones"
+  },
+  {
+   "start": 457.0,
+   "end": 460.8,
+   "speaker": null,
+   "text": "to solve, which means you'll need new abstractions or a flexible abstraction. And so that's when we"
+  },
+  {
+   "start": 460.8,
+   "end": 465.68,
+   "speaker": null,
+   "text": "kind of pivoted away from that and built like the current version of bread. And a lot of what you"
+  },
+  {
+   "start": 465.68,
+   "end": 470.7,
+   "speaker": null,
+   "text": "described, I mean, I've never tried to sneak tablets on an Uber or something like that,"
+  },
+  {
+   "start": 470.7,
+   "end": 476.98,
+   "speaker": null,
+   "text": "which sounds like a really fun thing to try to do. And I love I love that story. Probably a less"
+  },
+  {
+   "start": 476.98,
+   "end": 483.98,
+   "speaker": null,
+   "text": "fun thing for me in my life is like the general like arena of the very kind of specialized and"
+  },
+  {
+   "start": 483.98,
+   "end": 491.02,
+   "speaker": null,
+   "text": "weird dependency issues specifically related to like machine learning and AI sorts of environments"
+  },
+  {
+   "start": 491.02,
+   "end": 498.5,
+   "speaker": null,
+   "text": "and the differences that people have between like trying to prototype something locally and then"
+  },
+  {
+   "start": 498.5,
+   "end": 503.76,
+   "speaker": null,
+   "text": "trying to scale it out in a reasonable way. Did that factor into your thinking when you were"
+  },
+  {
+   "start": 503.76,
+   "end": 509.28,
+   "speaker": null,
+   "text": "building this in terms of like these like data science people out here this like explosion of"
+  },
+  {
+   "start": 509.28,
+   "end": 514.8,
+   "speaker": null,
+   "text": "AI tooling and all of that or was that something that came along the way as you were kind of going"
+  },
+  {
+   "start": 514.8,
+   "end": 519.54,
+   "speaker": null,
+   "text": "in this journey and thinking about like what kind of problems these abstractions were thinking about"
+  },
+  {
+   "start": 519.54,
+   "end": 523.62,
+   "speaker": null,
+   "text": "what kind of problems these solve yeah so it's definitely something that we learned along the"
+  },
+  {
+   "start": 523.62,
+   "end": 528.48,
+   "speaker": null,
+   "text": "way we initially started by trying to solve our own problem we at brev exclusively use brev for all of"
+  },
+  {
+   "start": 528.48,
+   "end": 532.16,
+   "speaker": null,
+   "text": "our own development it's just a much kind of to your point right you're not dealing with environment"
+  },
+  {
+   "start": 532.16,
+   "end": 536.66,
+   "speaker": null,
+   "text": "issues we upgraded we have a blog post about when we upgraded from golang version 1.17 to 18"
+  },
+  {
+   "start": 536.66,
+   "end": 542.3,
+   "speaker": null,
+   "text": "it caused a memory leak but our co-founder fixed it his environment and so when i wanted to update"
+  },
+  {
+   "start": 542.3,
+   "end": 546.48,
+   "speaker": null,
+   "text": "my environment i just reset and i'm on the latest and so being able to just move your environment"
+  },
+  {
+   "start": 546.48,
+   "end": 552.06,
+   "speaker": null,
+   "text": "that way it is really uh it makes everything a lot easier what we've learned is that some of"
+  },
+  {
+   "start": 552.06,
+   "end": 556.24,
+   "speaker": null,
+   "text": "our power users were ai developers because ai dev environments are really complicated and they"
+  },
+  {
+   "start": 556.24,
+   "end": 560.86,
+   "speaker": null,
+   "text": "specifically asked us to support gpus and when we started to support gpu instance types it just"
+  },
+  {
+   "start": 560.86,
+   "end": 566.06,
+   "speaker": null,
+   "text": "kind of opened our eyes to how many i guess there's kind of raw devops problems there are within the"
+  },
+  {
+   "start": 566.06,
+   "end": 572.08,
+   "speaker": null,
+   "text": "mlops space uh you know gpus are really expensive a lot of times the gpu is sitting idle if you need"
+  },
+  {
+   "start": 572.08,
+   "end": 576.18,
+   "speaker": null,
+   "text": "to do some sort of development you might spin up a gpu just because there's the off chance you do"
+  },
+  {
+   "start": 576.18,
+   "end": 581.34,
+   "speaker": null,
+   "text": "some gpu development right now but a cpu would have sufficed so the way brev works is it's the"
+  },
+  {
+   "start": 581.34,
+   "end": 585.42,
+   "speaker": null,
+   "text": "idea is you can move your dev environment between different instances so you can if you're not using"
+  },
+  {
+   "start": 585.42,
+   "end": 590.52,
+   "speaker": null,
+   "text": "the gpu deallocate it and just go to a really cheap pennies per hour cpu instance and only"
+  },
+  {
+   "start": 590.52,
+   "end": 592.14,
+   "speaker": null,
+   "text": "when you need the GPU, do you turn it on?"
+  },
+  {
+   "start": 592.28,
+   "end": 593.58,
+   "speaker": null,
+   "text": "We also have auto-stop."
+  },
+  {
+   "start": 593.7,
+   "end": 594.7,
+   "speaker": null,
+   "text": "So I learned from Workday,"
+  },
+  {
+   "start": 594.82,
+   "end": 596.92,
+   "speaker": null,
+   "text": "they were burning a lot of money every month"
+  },
+  {
+   "start": 596.92,
+   "end": 599.1,
+   "speaker": null,
+   "text": "because developers forgot to shut these instances off."
+  },
+  {
+   "start": 599.36,
+   "end": 601.56,
+   "speaker": null,
+   "text": "This also happens from individual developers."
+  },
+  {
+   "start": 601.72,
+   "end": 603.2,
+   "speaker": null,
+   "text": "So if you don't use your Brev instance,"
+  },
+  {
+   "start": 603.32,
+   "end": 604.64,
+   "speaker": null,
+   "text": "we'll automatically power it down."
+  },
+  {
+   "start": 604.96,
+   "end": 606.68,
+   "speaker": null,
+   "text": "You can start it again from the CLI"
+  },
+  {
+   "start": 606.68,
+   "end": 608.68,
+   "speaker": null,
+   "text": "and it's just, and it's back up and running."
+  },
+  {
+   "start": 608.92,
+   "end": 610.8,
+   "speaker": null,
+   "text": "So Brev is a CLI that makes it really easy"
+  },
+  {
+   "start": 610.8,
+   "end": 612.0,
+   "speaker": null,
+   "text": "to spin up these dev environments"
+  },
+  {
+   "start": 612.0,
+   "end": 614.2,
+   "speaker": null,
+   "text": "and we connect your local tools to that remote instance."
+  },
+  {
+   "start": 614.5,
+   "end": 616.4,
+   "speaker": null,
+   "text": "So we kind of, the CLI wraps SSH."
+  },
+  {
+   "start": 616.86,
+   "end": 618.8,
+   "speaker": null,
+   "text": "So all you have to do is run Brev start"
+  },
+  {
+   "start": 618.8,
+   "end": 620.84,
+   "speaker": null,
+   "text": "and start coding and not really have to worry"
+  },
+  {
+   "start": 620.84,
+   "end": 622.28,
+   "speaker": null,
+   "text": "about the actual environment issue."
+  },
+  {
+   "start": 622.76,
+   "end": 623.6,
+   "speaker": null,
+   "text": "That sounds really cool."
+  },
+  {
+   "start": 623.72,
+   "end": 625.9,
+   "speaker": null,
+   "text": "Let me ask you a kind of a baseline question"
+  },
+  {
+   "start": 625.9,
+   "end": 629.56,
+   "speaker": null,
+   "text": "that is I'm learning about how you've done this,"
+  },
+  {
+   "start": 629.66,
+   "end": 631.58,
+   "speaker": null,
+   "text": "but I'm starting kind of from where I'm coming from"
+  },
+  {
+   "start": 631.58,
+   "end": 634.0,
+   "speaker": null,
+   "text": "and probably where more than a few of our listeners have."
+  },
+  {
+   "start": 634.3,
+   "end": 636.86,
+   "speaker": null,
+   "text": "Like I'm used to, you know, using Docker"
+  },
+  {
+   "start": 636.86,
+   "end": 638.98,
+   "speaker": null,
+   "text": "and, you know, getting in a container"
+  },
+  {
+   "start": 638.98,
+   "end": 641.76,
+   "speaker": null,
+   "text": "and it has, you know, access to an NVIDIA GPU,"
+  },
+  {
+   "start": 642.2,
+   "end": 644.26,
+   "speaker": null,
+   "text": "kind of the way a lot of folks are doing it."
+  },
+  {
+   "start": 644.6,
+   "end": 646.22,
+   "speaker": null,
+   "text": "Can you kind of tell us a little bit"
+  },
+  {
+   "start": 646.22,
+   "end": 647.7,
+   "speaker": null,
+   "text": "about what the difference is"
+  },
+  {
+   "start": 647.7,
+   "end": 649.82,
+   "speaker": null,
+   "text": "between that kind of that classical approach"
+  },
+  {
+   "start": 649.82,
+   "end": 651.66,
+   "speaker": null,
+   "text": "that a lot of people use"
+  },
+  {
+   "start": 651.66,
+   "end": 653.76,
+   "speaker": null,
+   "text": "and in what ways are you differentiating"
+  },
+  {
+   "start": 653.76,
+   "end": 656.6,
+   "speaker": null,
+   "text": "and stepping up from that into brev.dev?"
+  },
+  {
+   "start": 657.18,
+   "end": 658.44,
+   "speaker": null,
+   "text": "Yeah, and can you explain to me maybe like"
+  },
+  {
+   "start": 658.44,
+   "end": 659.92,
+   "speaker": null,
+   "text": "where are you running this container?"
+  },
+  {
+   "start": 660.16,
+   "end": 661.92,
+   "speaker": null,
+   "text": "How are you running this on your machine?"
+  },
+  {
+   "start": 662.08,
+   "end": 664.66,
+   "speaker": null,
+   "text": "It has the NVIDIA GPUs, yeah."
+  },
+  {
+   "start": 665.12,
+   "end": 667.02,
+   "speaker": null,
+   "text": "You have to have a set of images"
+  },
+  {
+   "start": 667.02,
+   "end": 668.96,
+   "speaker": null,
+   "text": "that you have, you know, set up."
+  },
+  {
+   "start": 669.06,
+   "end": 670.74,
+   "speaker": null,
+   "text": "There's a bunch of configuration ahead of time,"
+  },
+  {
+   "start": 670.76,
+   "end": 672.7,
+   "speaker": null,
+   "text": "which I know I don't have to do on yours,"
+  },
+  {
+   "start": 672.94,
+   "end": 676.06,
+   "speaker": null,
+   "text": "but essentially I'm having to say,"
+  },
+  {
+   "start": 676.06,
+   "end": 682.4,
+   "speaker": null,
+   "text": "okay, I have a GPU available in some place on the network or maybe in the cloud, and I'm going to do"
+  },
+  {
+   "start": 682.4,
+   "end": 687.22,
+   "speaker": null,
+   "text": "those configurations. And then maybe I'm on my laptop, maybe I'm on a server, but a lot of people"
+  },
+  {
+   "start": 687.22,
+   "end": 693.58,
+   "speaker": null,
+   "text": "are logging into containers to do the work and then trying to move the container around and be able to"
+  },
+  {
+   "start": 693.58,
+   "end": 699.74,
+   "speaker": null,
+   "text": "access those resources from different locations. I know that I'm starting from that because it has"
+  },
+  {
+   "start": 699.74,
+   "end": 704.0,
+   "speaker": null,
+   "text": "some good things, but it also has some real pain in the butt aspects to it in terms of having to"
+  },
+  {
+   "start": 704.0,
+   "end": 708.6,
+   "speaker": null,
+   "text": "make it all work and so i'm kind of wanting it sounds like what you're describing up front is a"
+  },
+  {
+   "start": 708.6,
+   "end": 713.8,
+   "speaker": null,
+   "text": "really good user experience and so i'm trying to get a sense of like what the differences are in"
+  },
+  {
+   "start": 713.8,
+   "end": 719.22,
+   "speaker": null,
+   "text": "the two yeah so i think at a minimum if you want to just run a brev environment with or without a"
+  },
+  {
+   "start": 719.22,
+   "end": 723.72,
+   "speaker": null,
+   "text": "container uh whether or not you have that set up the way we kind of handle this is with a simple"
+  },
+  {
+   "start": 723.72,
+   "end": 728.26,
+   "speaker": null,
+   "text": "bash script knowing that every brev environment is running the same version of ubuntu we have the"
+  },
+  {
+   "start": 728.26,
+   "end": 733.36,
+   "speaker": null,
+   "text": "specific version listed in our docs running a bash script is bash is ubiquitous it's available"
+  },
+  {
+   "start": 733.36,
+   "end": 735.18,
+   "speaker": null,
+   "text": "You can make, um, and you can run anything on it."
+  },
+  {
+   "start": 735.18,
+   "end": 737.08,
+   "speaker": null,
+   "text": "So, uh, or you can install anything with it rather."
+  },
+  {
+   "start": 737.32,
+   "end": 738.88,
+   "speaker": null,
+   "text": "So you can start with just a bash script."
+  },
+  {
+   "start": 738.88,
+   "end": 742.2,
+   "speaker": null,
+   "text": "If you don't want to run a container, if you just want to like try something and have"
+  },
+  {
+   "start": 742.2,
+   "end": 742.56,
+   "speaker": null,
+   "text": "that run."
+  },
+  {
+   "start": 742.62,
+   "end": 745.4,
+   "speaker": null,
+   "text": "So we leverage this a lot for some of our templates."
+  },
+  {
+   "start": 745.72,
+   "end": 750.6,
+   "speaker": null,
+   "text": "If you have a bash script committed to your repo that has set up instructions, Brev can"
+  },
+  {
+   "start": 750.6,
+   "end": 752.38,
+   "speaker": null,
+   "text": "automatically run it when you spin up an instance."
+  },
+  {
+   "start": 752.38,
+   "end": 756.52,
+   "speaker": null,
+   "text": "So you create a new environment, you give it the Git repo and the path to the script"
+  },
+  {
+   "start": 756.52,
+   "end": 757.3,
+   "speaker": null,
+   "text": "that you want it to run."
+  },
+  {
+   "start": 757.38,
+   "end": 760.22,
+   "speaker": null,
+   "text": "And that script will get run immediately for you when the instance is created."
+  },
+  {
+   "start": 760.22,
+   "end": 764.88,
+   "speaker": null,
+   "text": "the user experience is creating the new environment whether in the cli or through the ui"
+  },
+  {
+   "start": 764.88,
+   "end": 769.68,
+   "speaker": null,
+   "text": "setting the path to that setup script or you can also just start with one of our templates and then"
+  },
+  {
+   "start": 769.68,
+   "end": 773.92,
+   "speaker": null,
+   "text": "from your terminal you run brev open and we'll open up vs code connected to the remote instance"
+  },
+  {
+   "start": 773.92,
+   "end": 779.28,
+   "speaker": null,
+   "text": "or brev shell if you um we support vim emacs jetbrains whatever ide it is that you want to use"
+  },
+  {
+   "start": 779.28,
+   "end": 783.94,
+   "speaker": null,
+   "text": "or code editor and then if you do have a containerized workflow anything that you were going"
+  },
+  {
+   "start": 783.94,
+   "end": 786.86,
+   "speaker": null,
+   "text": "to run in your terminal if you're going to run docker compose commands if you're going to run"
+  },
+  {
+   "start": 786.86,
+   "end": 791.46,
+   "speaker": null,
+   "text": "cog if you're using replicate anything that it is you're trying to run you can just put in the"
+  },
+  {
+   "start": 791.46,
+   "end": 794.96,
+   "speaker": null,
+   "text": "bash script and know that that's going to reliably run for you or someone else that you're sharing"
+  },
+  {
+   "start": 794.96,
+   "end": 801.9,
+   "speaker": null,
+   "text": "this with but i think the big thing here is there's a lot of optimizations around the gpu spend so the"
+  },
+  {
+   "start": 801.9,
+   "end": 806.1,
+   "speaker": null,
+   "text": "way that it's being backed up for the volume uh we're doing like intelligent backups i guess where"
+  },
+  {
+   "start": 806.1,
+   "end": 810.32,
+   "speaker": null,
+   "text": "we can back up just the amount of volume that's actually being used so you're not paying for unused"
+  },
+  {
+   "start": 810.32,
+   "end": 814.9,
+   "speaker": null,
+   "text": "volumes even when your instance is off there's auto stop making sure that your instances aren't"
+  },
+  {
+   "start": 814.9,
+   "end": 819.94,
+   "speaker": null,
+   "text": "costing you a lot when you're not using them uh you can use brev scale which lets you deallocate"
+  },
+  {
+   "start": 819.94,
+   "end": 825.24,
+   "speaker": null,
+   "text": "the gpu or get a more powerful instance if you need it so flexible compute needs without having to"
+  },
+  {
+   "start": 825.24,
+   "end": 828.76,
+   "speaker": null,
+   "text": "reset up or install anything and there's the obvious benefit of not running a container"
+  },
+  {
+   "start": 828.76,
+   "end": 833.82,
+   "speaker": null,
+   "text": "locally if you're on a mac that kind of like casually eats up like 20 gigs of ram i actually"
+  },
+  {
+   "start": 833.82,
+   "end": 839.94,
+   "speaker": null,
+   "text": "um so i haven't used it a lot i have to be honest but i did spin up a couple of environments in brev"
+  },
+  {
+   "start": 839.94,
+   "end": 844.86,
+   "speaker": null,
+   "text": "dot dev um leading up to this conversation because i wanted to understand a little bit more about it"
+  },
+  {
+   "start": 844.86,
+   "end": 846.38,
+   "speaker": null,
+   "text": "And it was really fun."
+  },
+  {
+   "start": 846.64,
+   "end": 853.52,
+   "speaker": null,
+   "text": "Like Chris was saying, like, I think it's true that the sort of dev and onboarding experiences is really nice."
+  },
+  {
+   "start": 853.52,
+   "end": 871.68,
+   "speaker": null,
+   "text": "And I was using like the UI configuration and the experience I had was that and I don't know, I'm kind of curious, like what you've heard from other users, I guess is my question, because my experience was similar to like, OK, I created the dev environment like with the UI."
+  },
+  {
+   "start": 871.68,
+   "end": 876.42,
+   "speaker": null,
+   "text": "it's a little bit different UI than I'm used to, but there's like familiarity with certain of the"
+  },
+  {
+   "start": 876.42,
+   "end": 881.32,
+   "speaker": null,
+   "text": "things, right? I'm pointing it to a Git repo. I'm maybe defining, like you're saying, like a startup"
+  },
+  {
+   "start": 881.32,
+   "end": 886.92,
+   "speaker": null,
+   "text": "script or something like that. Um, I'm naming it. Okay. It's creating this thing. I add a GPU,"
+  },
+  {
+   "start": 887.06,
+   "end": 891.3,
+   "speaker": null,
+   "text": "whatever. There's similarities between that and like what I would create in an instance in the"
+  },
+  {
+   "start": 891.3,
+   "end": 896.38,
+   "speaker": null,
+   "text": "cloud. But then I have this dev environment. And I think the point where like something switched"
+  },
+  {
+   "start": 896.38,
+   "end": 905.04,
+   "speaker": null,
+   "text": "in my brain was I was, you know, local in my terminal. And I, I actually even forget the command"
+  },
+  {
+   "start": 905.04,
+   "end": 910.74,
+   "speaker": null,
+   "text": "now, but like brev, brev open the environment name, that's what it was brev open. And it,"
+  },
+  {
+   "start": 910.9,
+   "end": 918.28,
+   "speaker": null,
+   "text": "it just popped up VS code. And then I realized like, I had my VS code open, and I could open"
+  },
+  {
+   "start": 918.28,
+   "end": 924.22,
+   "speaker": null,
+   "text": "like a terminal VS code, but that was running in the environment that I created remotely. So that's"
+  },
+  {
+   "start": 924.22,
+   "end": 929.72,
+   "speaker": null,
+   "text": "where like things switched in my brain like oh I'm now using that environment that I set up and"
+  },
+  {
+   "start": 929.72,
+   "end": 933.76,
+   "speaker": null,
+   "text": "I could share that environment with someone else and then they could pop open their code editor and"
+  },
+  {
+   "start": 933.76,
+   "end": 939.14,
+   "speaker": null,
+   "text": "see this. I'm curious other people that you've talked to people that have started using it where"
+  },
+  {
+   "start": 939.14,
+   "end": 944.64,
+   "speaker": null,
+   "text": "are those light bulbs going off for them and what are the things that they're really like getting"
+  },
+  {
+   "start": 944.64,
+   "end": 949.24,
+   "speaker": null,
+   "text": "excited about I guess. I mean I just did a slew of user interviews and the first question I always"
+  },
+  {
+   "start": 949.24,
+   "end": 953.96,
+   "speaker": null,
+   "text": "ask is what does Brev do? It's always really exciting to hear that from someone before I have"
+  },
+  {
+   "start": 953.96,
+   "end": 958.58,
+   "speaker": null,
+   "text": "an opportunity to like kind of accidentally influence that conversation. And the biggest"
+  },
+  {
+   "start": 958.58,
+   "end": 963.46,
+   "speaker": null,
+   "text": "things we hear is that Brev is the most delightful or easiest experience to run anything on a GPU in"
+  },
+  {
+   "start": 963.46,
+   "end": 968.1,
+   "speaker": null,
+   "text": "the cloud. So that's been a lot of our focus is, you know, dev environments are kind of the thing"
+  },
+  {
+   "start": 968.1,
+   "end": 971.98,
+   "speaker": null,
+   "text": "that gets in the way of what you're trying to do. And so that's been our focus from the beginning,"
+  },
+  {
+   "start": 971.98,
+   "end": 978.14,
+   "speaker": null,
+   "text": "but there's a lot more complicated workflows, especially with AI and just the dramatic cost."
+  },
+  {
+   "start": 978.14,
+   "end": 985.02,
+   "speaker": null,
+   "text": "Like we have one user whose Google cloud bill was like, uh, about $280 with, uh, just running"
+  },
+  {
+   "start": 985.02,
+   "end": 986.04,
+   "speaker": null,
+   "text": "on their GPU instance."
+  },
+  {
+   "start": 986.04,
+   "end": 988.86,
+   "speaker": null,
+   "text": "But with something like brev scale, they brought it down to about 25 bucks."
+  },
+  {
+   "start": 989.0,
+   "end": 991.58,
+   "speaker": null,
+   "text": "I think their exact thing was like 27 or something dollars."
+  },
+  {
+   "start": 991.58,
+   "end": 996.22,
+   "speaker": null,
+   "text": "And so that's like a, you know, 10 X reduced, uh, cost just because that GPU was sitting"
+  },
+  {
+   "start": 996.22,
+   "end": 998.52,
+   "speaker": null,
+   "text": "idle while they were like actively coding and building things."
+  },
+  {
+   "start": 998.52,
+   "end": 1002.58,
+   "speaker": null,
+   "text": "So I think our goal is just to have something that is a much more delightful and really"
+  },
+  {
+   "start": 1002.58,
+   "end": 1004.84,
+   "speaker": null,
+   "text": "simple experience, but also saving a lot of money."
+  },
+  {
+   "start": 1004.96,
+   "end": 1007.54,
+   "speaker": null,
+   "text": "A lot of what we're focused on right now is integrating with other clouds."
+  },
+  {
+   "start": 1007.54,
+   "end": 1016.58,
+   "speaker": null,
+   "text": "You know, we to get this far have been just been built on AWS, but we're partnering with like Lambda Labs right now to support their GPU instances because they're a third of the cost."
+  },
+  {
+   "start": 1016.68,
+   "end": 1024.52,
+   "speaker": null,
+   "text": "And we're leaning deeper into actually a container strategy, which will let us provide kind of like start and stop across clouds, which I think will be really exciting."
+  },
+  {
+   "start": 1024.86,
+   "end": 1028.96,
+   "speaker": null,
+   "text": "So this is something that we're getting ready to release over the next two weeks."
+  },
+  {
+   "start": 1029.04,
+   "end": 1031.16,
+   "speaker": null,
+   "text": "And I'm going to start kind of talking a bit more about."
+  },
+  {
+   "start": 1031.16,
+   "end": 1038.38,
+   "speaker": null,
+   "text": "But actually, I was just going to say, you can go ahead if you want to dive a little bit into that right now, because you really piqued my interest with that."
+  },
+  {
+   "start": 1038.54,
+   "end": 1040.72,
+   "speaker": null,
+   "text": "So if you don't tell me now, I'm going to pester you later."
+  },
+  {
+   "start": 1042.4,
+   "end": 1049.52,
+   "speaker": null,
+   "text": "Yeah, well, the way that we're approaching it, I think, is we're going to and it's a bit experimental still right now, but we'll have something out within two weeks."
+  },
+  {
+   "start": 1049.76,
+   "end": 1053.48,
+   "speaker": null,
+   "text": "Our team has pretty quick velocity. We're a small but potent and passionate team."
+  },
+  {
+   "start": 1053.48,
+   "end": 1059.62,
+   "speaker": null,
+   "text": "And so we really want to be able to support start and stop across any anywhere that there is a GPU available for us in the cloud."
+  },
+  {
+   "start": 1059.62,
+   "end": 1062.52,
+   "speaker": null,
+   "text": "And it might not be at a large data center, it might be at a small one, and that's okay."
+  },
+  {
+   "start": 1062.88,
+   "end": 1066.8,
+   "speaker": null,
+   "text": "If it's a cheap GPU that's in a region that's not going to introduce a lot of latency for you,"
+  },
+  {
+   "start": 1067.02,
+   "end": 1069.46,
+   "speaker": null,
+   "text": "you should be able to leverage it while we have access to it."
+  },
+  {
+   "start": 1069.66,
+   "end": 1074.04,
+   "speaker": null,
+   "text": "And if it's rugged from us, if you stop your instance, you should be able to start it again."
+  },
+  {
+   "start": 1074.2,
+   "end": 1077.06,
+   "speaker": null,
+   "text": "And it might not be on the same instance in the same data center, but that's okay."
+  },
+  {
+   "start": 1077.34,
+   "end": 1080.14,
+   "speaker": null,
+   "text": "We're really just trying to optimize on, you know, GPU itself."
+  },
+  {
+   "start": 1080.4,
+   "end": 1081.92,
+   "speaker": null,
+   "text": "A GPU is a commodity."
+  },
+  {
+   "start": 1082.14,
+   "end": 1085.84,
+   "speaker": null,
+   "text": "It's like you just want the cheapest one and you want to be able to run your code on it easily."
+  },
+  {
+   "start": 1085.84,
+   "end": 1089.62,
+   "speaker": null,
+   "text": "And so that's, yeah, in like two weeks, I think we'll have a pretty exciting launch on that."
+  },
+  {
+   "start": 1090.14,
+   "end": 1090.82,
+   "speaker": null,
+   "text": "That sounds pretty cool."
+  },
+  {
+   "start": 1090.94,
+   "end": 1096.12,
+   "speaker": null,
+   "text": "So there's another aspect of that that's got me thinking with you looking at multi-cloud"
+  },
+  {
+   "start": 1096.12,
+   "end": 1098.88,
+   "speaker": null,
+   "text": "and you kind of said it could be a small data center."
+  },
+  {
+   "start": 1099.0,
+   "end": 1101.84,
+   "speaker": null,
+   "text": "It could be, you know, I'm getting the impression there can be a lot of diversity"
+  },
+  {
+   "start": 1101.84,
+   "end": 1105.38,
+   "speaker": null,
+   "text": "potentially in what you're targeting for getting your GPU."
+  },
+  {
+   "start": 1105.98,
+   "end": 1110.24,
+   "speaker": null,
+   "text": "What are some of the kind of considerations somebody might have for if they're using"
+  },
+  {
+   "start": 1110.24,
+   "end": 1117.38,
+   "speaker": null,
+   "text": "brev.dev like how might they decide and and is there any strategy yet other than just kind of"
+  },
+  {
+   "start": 1117.38,
+   "end": 1122.36,
+   "speaker": null,
+   "text": "whimsical on saying hey i want to go with this one or that one versus is it just a cost thing"
+  },
+  {
+   "start": 1122.36,
+   "end": 1126.28,
+   "speaker": null,
+   "text": "or could there be other considerations that you guys have thought about in terms of being able"
+  },
+  {
+   "start": 1126.28,
+   "end": 1131.08,
+   "speaker": null,
+   "text": "to provide you know like going to a small data center here at this company rather than the big"
+  },
+  {
+   "start": 1131.08,
+   "end": 1137.0,
+   "speaker": null,
+   "text": "aws one in northern virginia over here uh any thinking around that yeah so uh just to clarify"
+  },
+  {
+   "start": 1137.0,
+   "end": 1138.74,
+   "speaker": null,
+   "text": "on the kind of whimsical approach,"
+  },
+  {
+   "start": 1138.78,
+   "end": 1139.72,
+   "speaker": null,
+   "text": "are you talking for us"
+  },
+  {
+   "start": 1139.72,
+   "end": 1142.2,
+   "speaker": null,
+   "text": "as we have tried to find GPUs that we can offer?"
+  },
+  {
+   "start": 1142.2,
+   "end": 1143.66,
+   "speaker": null,
+   "text": "No, for the user perspective,"
+  },
+  {
+   "start": 1143.8,
+   "end": 1145.94,
+   "speaker": null,
+   "text": "because am I correct in thinking"
+  },
+  {
+   "start": 1145.94,
+   "end": 1148.5,
+   "speaker": null,
+   "text": "they can kind of choose where to target on that"
+  },
+  {
+   "start": 1148.5,
+   "end": 1150.14,
+   "speaker": null,
+   "text": "or is it something you're doing behind the scenes?"
+  },
+  {
+   "start": 1150.44,
+   "end": 1152.7,
+   "speaker": null,
+   "text": "Our goal is to make it really easy"
+  },
+  {
+   "start": 1152.7,
+   "end": 1154.92,
+   "speaker": null,
+   "text": "but expose as many options to a user as they want."
+  },
+  {
+   "start": 1155.0,
+   "end": 1156.84,
+   "speaker": null,
+   "text": "So for example, we'll default right now"
+  },
+  {
+   "start": 1156.84,
+   "end": 1158.0,
+   "speaker": null,
+   "text": "to a region that makes sense,"
+  },
+  {
+   "start": 1158.06,
+   "end": 1159.28,
+   "speaker": null,
+   "text": "but you can always open up the region"
+  },
+  {
+   "start": 1159.28,
+   "end": 1160.56,
+   "speaker": null,
+   "text": "and pick one that you would like."
+  },
+  {
+   "start": 1161.26,
+   "end": 1163.28,
+   "speaker": null,
+   "text": "Again, right now we're only working with AWS,"
+  },
+  {
+   "start": 1163.52,
+   "end": 1164.84,
+   "speaker": null,
+   "text": "but that'll change really quickly"
+  },
+  {
+   "start": 1164.84,
+   "end": 1165.94,
+   "speaker": null,
+   "text": "like in these next two weeks."
+  },
+  {
+   "start": 1165.94,
+   "end": 1170.66,
+   "speaker": null,
+   "text": "um so we always want to make it an option for a user to see transparently where their instance"
+  },
+  {
+   "start": 1170.66,
+   "end": 1174.54,
+   "speaker": null,
+   "text": "is coming from there's i don't think reason for us to hide that however we do have an option for"
+  },
+  {
+   "start": 1174.54,
+   "end": 1178.74,
+   "speaker": null,
+   "text": "you right now to connect your aws account and what i've noticed is only like two users have"
+  },
+  {
+   "start": 1178.74,
+   "end": 1183.72,
+   "speaker": null,
+   "text": "bought like two individual users not teams have used that and i think what that means to me is"
+  },
+  {
+   "start": 1183.72,
+   "end": 1188.38,
+   "speaker": null,
+   "text": "the specific location of the gpu doesn't really matter it's just like hey i want to run this on"
+  },
+  {
+   "start": 1188.38,
+   "end": 1194.44,
+   "speaker": null,
+   "text": "an a100 go run this on an a100 gotcha so one of the things that is sort of a question running"
+  },
+  {
+   "start": 1194.44,
+   "end": 1198.32,
+   "speaker": null,
+   "text": "through my mind is I thought it was really powerful. Like when I opened up the environment,"
+  },
+  {
+   "start": 1198.32,
+   "end": 1202.4,
+   "speaker": null,
+   "text": "I had the environment, I could run stable diffusion or whatever, because I had a GPU"
+  },
+  {
+   "start": 1202.4,
+   "end": 1205.8,
+   "speaker": null,
+   "text": "in the background. I had enough memory, like all of those things. It's really nice."
+  },
+  {
+   "start": 1206.24,
+   "end": 1211.42,
+   "speaker": null,
+   "text": "And I could see how that would allow me to sort of understand the environment that I'm"
+  },
+  {
+   "start": 1211.42,
+   "end": 1215.58,
+   "speaker": null,
+   "text": "like eventually building towards in terms of what I want to release in production."
+  },
+  {
+   "start": 1215.72,
+   "end": 1221.18,
+   "speaker": null,
+   "text": "And I could share that environment with other people. What would be like from your perspective"
+  },
+  {
+   "start": 1221.18,
+   "end": 1226.74,
+   "speaker": null,
+   "text": "as both the founder and creator, but also a user of Brev,"
+  },
+  {
+   "start": 1227.16,
+   "end": 1230.5,
+   "speaker": null,
+   "text": "what is the workflow that you've seen work"
+  },
+  {
+   "start": 1230.5,
+   "end": 1233.08,
+   "speaker": null,
+   "text": "in terms of going from that local dev"
+  },
+  {
+   "start": 1233.08,
+   "end": 1235.96,
+   "speaker": null,
+   "text": "and sharing local dev environments with other team members"
+  },
+  {
+   "start": 1235.96,
+   "end": 1237.76,
+   "speaker": null,
+   "text": "towards something you would run"
+  },
+  {
+   "start": 1237.76,
+   "end": 1240.5,
+   "speaker": null,
+   "text": "in the same type of environment in production?"
+  },
+  {
+   "start": 1240.5,
+   "end": 1243.4,
+   "speaker": null,
+   "text": "Like, okay, I've now used a Brev environment"
+  },
+  {
+   "start": 1243.4,
+   "end": 1253.02,
+   "speaker": null,
+   "text": "to like figure out how to run this, you know, fast API code that serves my model or something"
+  },
+  {
+   "start": 1253.02,
+   "end": 1253.56,
+   "speaker": null,
+   "text": "like that."
+  },
+  {
+   "start": 1253.56,
+   "end": 1259.42,
+   "speaker": null,
+   "text": "And now I want to run the same type of environment, but I want to deploy that in, in my AWS or"
+  },
+  {
+   "start": 1259.42,
+   "end": 1261.38,
+   "speaker": null,
+   "text": "something like how, how does that work?"
+  },
+  {
+   "start": 1261.38,
+   "end": 1264.68,
+   "speaker": null,
+   "text": "And how does like Brev, you know, uh, factor into that, I guess."
+  },
+  {
+   "start": 1265.0,
+   "end": 1265.2,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 1265.3,
+   "end": 1266.32,
+   "speaker": null,
+   "text": "So it's really funny, right?"
+  },
+  {
+   "start": 1266.34,
+   "end": 1269.6,
+   "speaker": null,
+   "text": "Think about how many times you have to kind of do like the same redundant work and all"
+  },
+  {
+   "start": 1269.6,
+   "end": 1271.92,
+   "speaker": null,
+   "text": "of this being like, not the thing you're trying to actually build."
+  },
+  {
+   "start": 1271.92,
+   "end": 1275.64,
+   "speaker": null,
+   "text": "so you go and install everything so you can work on the dev environment then you go and install"
+  },
+  {
+   "start": 1275.64,
+   "end": 1279.5,
+   "speaker": null,
+   "text": "everything so you can go run run your tests if you have a pipeline then you go and install"
+  },
+  {
+   "start": 1279.5,
+   "end": 1283.14,
+   "speaker": null,
+   "text": "everything so that you can deploy everything in production and like theoretically we've already"
+  },
+  {
+   "start": 1283.14,
+   "end": 1287.88,
+   "speaker": null,
+   "text": "done this and so i'm good friends with the team at banana.dev we we love working together i think"
+  },
+  {
+   "start": 1287.88,
+   "end": 1292.24,
+   "speaker": null,
+   "text": "our products are both very synergistic and something that we're working on is if somebody"
+  },
+  {
+   "start": 1292.24,
+   "end": 1296.78,
+   "speaker": null,
+   "text": "has a brev environment they should be able to click a button and it deploys on banana um it's"
+  },
+  {
+   "start": 1296.78,
+   "end": 1302.04,
+   "speaker": null,
+   "text": "a serverless GPU for production, right? That's the helpful way to look at this is there's two"
+  },
+  {
+   "start": 1302.04,
+   "end": 1306.14,
+   "speaker": null,
+   "text": "types of compute. There's interactive compute and non-interactive compute. If you're deployed on"
+  },
+  {
+   "start": 1306.14,
+   "end": 1310.38,
+   "speaker": null,
+   "text": "production, that's a non-interactive compute, right? Your API is up and running. You don't"
+  },
+  {
+   "start": 1310.38,
+   "end": 1314.06,
+   "speaker": null,
+   "text": "need an active shell into it. And in fact, that might even be an anti-pattern. If you have"
+  },
+  {
+   "start": 1314.06,
+   "end": 1317.9,
+   "speaker": null,
+   "text": "interactive compute, you're actively developing, you're open in the terminal, you're running"
+  },
+  {
+   "start": 1317.9,
+   "end": 1323.1,
+   "speaker": null,
+   "text": "things and seeing it live and making iterations to it. And so if you look at Brev and Banana,"
+  },
+  {
+   "start": 1323.1,
+   "end": 1327.54,
+   "speaker": null,
+   "text": "for example as like interactive and non-interactive computes that are very that work really well"
+  },
+  {
+   "start": 1327.54,
+   "end": 1332.28,
+   "speaker": null,
+   "text": "together you can take your interactive dev environment on brev get things running and once"
+  },
+  {
+   "start": 1332.28,
+   "end": 1337.42,
+   "speaker": null,
+   "text": "you're done press a button move it to banana so that it's non-interactive it's not costing you as"
+  },
+  {
+   "start": 1337.42,
+   "end": 1342.64,
+   "speaker": null,
+   "text": "much it's just it's on the serverless model and then if you have a server error right if you have"
+  },
+  {
+   "start": 1342.64,
+   "end": 1348.26,
+   "speaker": null,
+   "text": "some so you get some sort of century log on your uh banana server then you should be able to click"
+  },
+  {
+   "start": 1348.26,
+   "end": 1352.94,
+   "speaker": null,
+   "text": "a button and open it up in brev an interactive compute so you can figure out what's wrong fix"
+  },
+  {
+   "start": 1352.94,
+   "end": 1357.88,
+   "speaker": null,
+   "text": "it and send it back. And if you're able to have that kind of workflow, you're taking away a lot"
+  },
+  {
+   "start": 1357.88,
+   "end": 1362.56,
+   "speaker": null,
+   "text": "of this DevOps overhead because at the end of the day, we're just trying to build. I think that's"
+  },
+  {
+   "start": 1362.56,
+   "end": 1368.0,
+   "speaker": null,
+   "text": "where I see the future kind of heading is how smooth can we move between the states that the"
+  },
+  {
+   "start": 1368.0,
+   "end": 1374.5,
+   "speaker": null,
+   "text": "user essentially wants. Yeah, I think that's a really insightful sort of direction because I"
+  },
+  {
+   "start": 1374.5,
+   "end": 1380.08,
+   "speaker": null,
+   "text": "see this efficiency gain with Brev and sharing environments for that interactive compute that's"
+  },
+  {
+   "start": 1380.08,
+   "end": 1387.12,
+   "speaker": null,
+   "text": "really important but then if you can make that connection to the sort of production deploy that's"
+  },
+  {
+   "start": 1387.12,
+   "end": 1392.52,
+   "speaker": null,
+   "text": "huge because now like there's still so much so much of the time there's this friction that you"
+  },
+  {
+   "start": 1392.52,
+   "end": 1398.1,
+   "speaker": null,
+   "text": "talked about where like even if I'm developing against like a cloud instance right there's some"
+  },
+  {
+   "start": 1398.1,
+   "end": 1405.54,
+   "speaker": null,
+   "text": "sort of like non-negligible labor costs of like me going through the headache of going and you know"
+  },
+  {
+   "start": 1405.54,
+   "end": 1411.38,
+   "speaker": null,
+   "text": "deploying something to production and it's still not the same right or there's some issue like you"
+  },
+  {
+   "start": 1411.38,
+   "end": 1415.98,
+   "speaker": null,
+   "text": "were talking about when things go wrong and there's debugging so if you can replicate that"
+  },
+  {
+   "start": 1415.98,
+   "end": 1420.74,
+   "speaker": null,
+   "text": "environment both in an interactive and non-interactive way i personally think that's"
+  },
+  {
+   "start": 1420.74,
+   "end": 1427.52,
+   "speaker": null,
+   "text": "really really powerful and and interesting um i think actually uh just a note i think we've got"
+  },
+  {
+   "start": 1427.52,
+   "end": 1433.36,
+   "speaker": null,
+   "text": "a scheduled to have the an interview with banana coming upcoming so listeners uh watch out for that"
+  },
+  {
+   "start": 1433.36,
+   "end": 1438.58,
+   "speaker": null,
+   "text": "one i'm excited about that really exciting product and i just i think a really really exciting space"
+  },
+  {
+   "start": 1438.58,
+   "end": 1443.98,
+   "speaker": null,
+   "text": "of just like the ml ai operation like ops dev tooling coming out right now um yeah definitely"
+  },
+  {
+   "start": 1443.98,
+   "end": 1447.54,
+   "speaker": null,
+   "text": "really excited and to kind of take what you said even a step further like you know you might be"
+  },
+  {
+   "start": 1447.54,
+   "end": 1451.44,
+   "speaker": null,
+   "text": "reading a research paper and you see a google colab notebook that has a model and you want to"
+  },
+  {
+   "start": 1451.44,
+   "end": 1455.14,
+   "speaker": null,
+   "text": "go take it fine tune it for your own self uh for your own you know whatever you want to do with it"
+  },
+  {
+   "start": 1455.14,
+   "end": 1461.0,
+   "speaker": null,
+   "text": "and then go ahead and deploy it and i mean brev is kind of in the center uh of like interactive"
+  },
+  {
+   "start": 1461.0,
+   "end": 1465.52,
+   "speaker": null,
+   "text": "compute where we could take a google if we have an import tool for collab notebooks where you can"
+  },
+  {
+   "start": 1465.52,
+   "end": 1469.36,
+   "speaker": null,
+   "text": "kind of import it on brev change the compute that you want get something more powerful fine tune it"
+  },
+  {
+   "start": 1469.36,
+   "end": 1474.7,
+   "speaker": null,
+   "text": "the way you'd like maybe even use a template for api framework so you get like flask apis uh set"
+  },
+  {
+   "start": 1474.7,
+   "end": 1479.32,
+   "speaker": null,
+   "text": "up ready for you you can kind of continue to modify from there and then hit the production"
+  },
+  {
+   "start": 1479.32,
+   "end": 1484.36,
+   "speaker": null,
+   "text": "button and go to banana that's kind of like the dream workflow i see where we're behind the scenes"
+  },
+  {
+   "start": 1484.36,
+   "end": 1488.14,
+   "speaker": null,
+   "text": "always finding the cheapest gpu for you to do that you're able to get as powerful of a compute"
+  },
+  {
+   "start": 1488.14,
+   "end": 1492.54,
+   "speaker": null,
+   "text": "need as you need it's really simple to go from like collab to something scaffolded with like"
+  },
+  {
+   "start": 1492.54,
+   "end": 1496.56,
+   "speaker": null,
+   "text": "apis that are ready for you to deploy to production um and again we just get to focus on the fun part"
+  },
+  {
+   "start": 1496.56,
+   "end": 1503.72,
+   "speaker": null,
+   "text": "all right so um natter i'm looking through the templates that you have at brev.dev and you know"
+  },
+  {
+   "start": 1503.72,
+   "end": 1508.8,
+   "speaker": null,
+   "text": "just to give people a sense of like some of the things that you can kind of spin up an environment"
+  },
+  {
+   "start": 1508.8,
+   "end": 1514.5,
+   "speaker": null,
+   "text": "quickly get and do right away um i see a couple different stable diffusion stable diffusion"
+  },
+  {
+   "start": 1514.5,
+   "end": 1521.44,
+   "speaker": null,
+   "text": "stable diffusion version two dream booth tensorflow whisper clip image captioning all sorts"
+  },
+  {
+   "start": 1521.44,
+   "end": 1526.68,
+   "speaker": null,
+   "text": "of different things but then there's you know environments that you have templated out for"
+  },
+  {
+   "start": 1526.68,
+   "end": 1532.16,
+   "speaker": null,
+   "text": "things like go and rust and you know other environments that people might be interested"
+  },
+  {
+   "start": 1532.16,
+   "end": 1538.8,
+   "speaker": null,
+   "text": "in you already alluded to the fact that you're a quickly moving you know small team and i'm"
+  },
+  {
+   "start": 1538.8,
+   "end": 1545.82,
+   "speaker": null,
+   "text": "wondering like out of all the sort of like areas that you know you could focus on it's probably"
+  },
+  {
+   "start": 1545.82,
+   "end": 1552.32,
+   "speaker": null,
+   "text": "one of the things I would guess is it's maybe difficult to position this for a certain group"
+  },
+  {
+   "start": 1552.32,
+   "end": 1557.52,
+   "speaker": null,
+   "text": "of people that really need it because it's kind of a common need across you know all dev"
+  },
+  {
+   "start": 1557.52,
+   "end": 1563.24,
+   "speaker": null,
+   "text": "environments so I'm wondering how you it seems like you've kind of brought some focus to the area"
+  },
+  {
+   "start": 1563.24,
+   "end": 1567.84,
+   "speaker": null,
+   "text": "of GPUs and data science, AI type of workflows specifically,"
+  },
+  {
+   "start": 1568.36,
+   "end": 1569.8,
+   "speaker": null,
+   "text": "do you think that's mostly been driven"
+  },
+  {
+   "start": 1569.8,
+   "end": 1572.14,
+   "speaker": null,
+   "text": "by this sort of GPU element"
+  },
+  {
+   "start": 1572.14,
+   "end": 1574.02,
+   "speaker": null,
+   "text": "and the complexity of those environments?"
+  },
+  {
+   "start": 1574.02,
+   "end": 1578.04,
+   "speaker": null,
+   "text": "Or how do you think about like where to head from here"
+  },
+  {
+   "start": 1578.04,
+   "end": 1581.8,
+   "speaker": null,
+   "text": "in terms of like the verticals and the industries"
+  },
+  {
+   "start": 1581.8,
+   "end": 1583.96,
+   "speaker": null,
+   "text": "and the specific dev workflows"
+  },
+  {
+   "start": 1583.96,
+   "end": 1586.2,
+   "speaker": null,
+   "text": "that you're thinking about and you're focusing on?"
+  },
+  {
+   "start": 1586.32,
+   "end": 1588.08,
+   "speaker": null,
+   "text": "And how is that working?"
+  },
+  {
+   "start": 1588.2,
+   "end": 1590.2,
+   "speaker": null,
+   "text": "And what are you hearing from users in that respect?"
+  },
+  {
+   "start": 1590.56,
+   "end": 1591.66,
+   "speaker": null,
+   "text": "Yeah, so it's kind of funny."
+  },
+  {
+   "start": 1591.66,
+   "end": 1596.66,
+   "speaker": null,
+   "text": "before we leaned into the AI ML workflows pretty heavily, you're right, right? It's a"
+  },
+  {
+   "start": 1596.66,
+   "end": 1601.08,
+   "speaker": null,
+   "text": "dev environments is like, who is your target audience? People who code, right? And that's"
+  },
+  {
+   "start": 1601.08,
+   "end": 1606.02,
+   "speaker": null,
+   "text": "kind of a very naive answer for a very early stage of the product. I think what we learned is"
+  },
+  {
+   "start": 1606.02,
+   "end": 1610.28,
+   "speaker": null,
+   "text": "you really want to be able to solve someone's problem as quickly and acutely as possible and"
+  },
+  {
+   "start": 1610.28,
+   "end": 1614.22,
+   "speaker": null,
+   "text": "get out of the way. And I think that's been a big change in direction for us. Even if you look at the"
+  },
+  {
+   "start": 1614.22,
+   "end": 1618.42,
+   "speaker": null,
+   "text": "like the way that the product onboards, you need to have the CLI so you can run brev open."
+  },
+  {
+   "start": 1618.42,
+   "end": 1643.46,
+   "speaker": null,
+   "text": "So we used to say, oh, well, when you make an account, we'll tell you to install the CLI right there. But the user doesn't know yet why they want to install the CLI. They haven't had expressed desire to open their dev environment yet. So the way that we changed it is it's just focused on getting your environment created. When your environment's created, then you see an open tab. When you click the open tab there, it tells you install the CLI because you haven't yet. And so that's, you know, the user says, I want a thing. And then we can kind of show and not really impose."
+  },
+  {
+   "start": 1643.46,
+   "end": 1654.18,
+   "speaker": null,
+   "text": "And so when we were thinking about like broadly dev environments, when we initially started this tool or when we initially started building Brev, it felt like we, you know, someone says, hey, my local environment is not working."
+  },
+  {
+   "start": 1654.38,
+   "end": 1656.66,
+   "speaker": null,
+   "text": "And so we'd say, great, we can make one for you in the cloud."
+  },
+  {
+   "start": 1656.66,
+   "end": 1660.24,
+   "speaker": null,
+   "text": "But now we're not just introducing Brev as a tool to solve their environment issues."
+  },
+  {
+   "start": 1660.34,
+   "end": 1661.82,
+   "speaker": null,
+   "text": "We're also introducing the cloud."
+  },
+  {
+   "start": 1661.92,
+   "end": 1662.88,
+   "speaker": null,
+   "text": "It's a separate thing."
+  },
+  {
+   "start": 1663.12,
+   "end": 1665.78,
+   "speaker": null,
+   "text": "And so in terms of like acutely solving the problem, we're not doing that."
+  },
+  {
+   "start": 1665.84,
+   "end": 1670.08,
+   "speaker": null,
+   "text": "We're introducing the element of the cloud, which they have not yet expressed a desire for."
+  },
+  {
+   "start": 1670.08,
+   "end": 1698.64,
+   "speaker": null,
+   "text": "And so what's great about the GPU use cases is we're meeting people where they are, which is in the cloud, right? They're saying I am trying to access an A100 that does not exist on my MacBook Pro. And I want to get this running, right? So the cloud intention is coming from them, not us, right? And we're not kind of like sneakily trying to introduce something else that way we can get them to use brev. It's just meeting the user where they are making it in the issues with using a GPU in the cloud is that they're really expensive, and they're really painful to get set up. And then, of course, all the dev environment issues."
+  },
+  {
+   "start": 1698.64,
+   "end": 1713.56,
+   "speaker": null,
+   "text": "And so that's been a really great focus for us. And we're leaning in as hard as possible to the MLOps tooling. The dev environment issues are much more severe here. It makes a lot more sense for there's there's a lot more room for us to delight users by making a much better experience."
+  },
+  {
+   "start": 1713.56,
+   "end": 1718.58,
+   "speaker": null,
+   "text": "and going back to that container strategy if we can move between different clouds we can also"
+  },
+  {
+   "start": 1718.58,
+   "end": 1723.7,
+   "speaker": null,
+   "text": "move between one local cloud which is your actual computer so i think the way that we kind of want"
+  },
+  {
+   "start": 1723.7,
+   "end": 1728.4,
+   "speaker": null,
+   "text": "to approach broader dev environments is you should be able to run something on your computer and then"
+  },
+  {
+   "start": 1728.4,
+   "end": 1734.5,
+   "speaker": null,
+   "text": "say i now have a need for the cloud i want double the ram i want a gpu i want something so you can"
+  },
+  {
+   "start": 1734.5,
+   "end": 1738.52,
+   "speaker": null,
+   "text": "start local and then move it to a cloud and that's the way that i think we can ultimately"
+  },
+  {
+   "start": 1738.52,
+   "end": 1743.46,
+   "speaker": null,
+   "text": "broaden from ml dev environments but this is a huge focus for us right now and what i really"
+  },
+  {
+   "start": 1743.46,
+   "end": 1748.54,
+   "speaker": null,
+   "text": "want to do is rather than think about so many of those other use cases, how do we get really tight"
+  },
+  {
+   "start": 1748.54,
+   "end": 1753.42,
+   "speaker": null,
+   "text": "integration with banana? How do we get a really easy way to go from a collab notebook to something"
+  },
+  {
+   "start": 1753.42,
+   "end": 1758.48,
+   "speaker": null,
+   "text": "that you're now fine tuning on a much more powerful GPU? How do we find an interface with"
+  },
+  {
+   "start": 1758.48,
+   "end": 1762.18,
+   "speaker": null,
+   "text": "other clouds? And like, that's where we're focused right now. And there's a lot of work to do here."
+  },
+  {
+   "start": 1762.94,
+   "end": 1769.06,
+   "speaker": null,
+   "text": "Yeah, clearly, you have such a focus on kind of accessibility in terms of the user experience. And,"
+  },
+  {
+   "start": 1769.06,
+   "end": 1774.18,
+   "speaker": null,
+   "text": "And, you know, you have a bunch of different ways of connecting in, you know, like I use VS Code."
+  },
+  {
+   "start": 1774.28,
+   "end": 1775.28,
+   "speaker": null,
+   "text": "So I went and looked at that."
+  },
+  {
+   "start": 1775.84,
+   "end": 1782.44,
+   "speaker": null,
+   "text": "And you have the guides that address different common models that we would be interested in that are really popular right now, like stable diffusion."
+  },
+  {
+   "start": 1783.14,
+   "end": 1784.86,
+   "speaker": null,
+   "text": "And you talk about the different clouds."
+  },
+  {
+   "start": 1785.3,
+   "end": 1789.34,
+   "speaker": null,
+   "text": "Could you pick one, whatever one you want, and just kind of walk us verbally through?"
+  },
+  {
+   "start": 1789.46,
+   "end": 1796.96,
+   "speaker": null,
+   "text": "And I know it's audio only, but if you can walk us verbally through kind of what the workflow looks like and what people might expect, just to give a sense."
+  },
+  {
+   "start": 1797.28,
+   "end": 1798.82,
+   "speaker": null,
+   "text": "It looks really good, but I'm trying in my head."
+  },
+  {
+   "start": 1798.82,
+   "end": 1801.18,
+   "speaker": null,
+   "text": "I'm trying to put it all together from an end to end."
+  },
+  {
+   "start": 1801.32,
+   "end": 1802.72,
+   "speaker": null,
+   "text": "And I bet you've done this before."
+  },
+  {
+   "start": 1802.84,
+   "end": 1805.84,
+   "speaker": null,
+   "text": "So I'm hoping you can kind of just give us a little narrative that's easy to follow on"
+  },
+  {
+   "start": 1805.84,
+   "end": 1806.04,
+   "speaker": null,
+   "text": "that."
+  },
+  {
+   "start": 1806.44,
+   "end": 1806.6,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 1806.7,
+   "end": 1810.9,
+   "speaker": null,
+   "text": "So let's say you want to run Dreambooth and you want to make a bunch of cool photos of"
+  },
+  {
+   "start": 1810.9,
+   "end": 1811.68,
+   "speaker": null,
+   "text": "you and your friends."
+  },
+  {
+   "start": 1812.38,
+   "end": 1814.3,
+   "speaker": null,
+   "text": "So you can go to our Dreambooth template."
+  },
+  {
+   "start": 1814.76,
+   "end": 1816.32,
+   "speaker": null,
+   "text": "It says, click a link."
+  },
+  {
+   "start": 1816.4,
+   "end": 1820.62,
+   "speaker": null,
+   "text": "Any environment, you can actually make a URL to easily share it."
+  },
+  {
+   "start": 1820.66,
+   "end": 1821.32,
+   "speaker": null,
+   "text": "So we've made one."
+  },
+  {
+   "start": 1821.42,
+   "end": 1822.94,
+   "speaker": null,
+   "text": "That's a URL template for running Dreambooth."
+  },
+  {
+   "start": 1823.24,
+   "end": 1827.96,
+   "speaker": null,
+   "text": "So you click the link from our blog post or from the guide in our docs, and it will take"
+  },
+  {
+   "start": 1827.96,
+   "end": 1831.46,
+   "speaker": null,
+   "text": "you to the dev environment page with everything filled out it has the gpu that you'll need"
+  },
+  {
+   "start": 1831.46,
+   "end": 1836.98,
+   "speaker": null,
+   "text": "selected it has the volume the amount of hard drive that you need the repos that you need the"
+  },
+  {
+   "start": 1836.98,
+   "end": 1839.88,
+   "speaker": null,
+   "text": "setup scripts that you don't you don't have to worry about anything just pretty much hit the"
+  },
+  {
+   "start": 1839.88,
+   "end": 1843.92,
+   "speaker": null,
+   "text": "create button when you do that the environment essentially what we're doing behind the scenes"
+  },
+  {
+   "start": 1843.92,
+   "end": 1848.26,
+   "speaker": null,
+   "text": "is spinning up the gpu that you need we are installing everything that's needed all the"
+  },
+  {
+   "start": 1848.26,
+   "end": 1852.96,
+   "speaker": null,
+   "text": "dependencies that are needed for that when you're done with that with the brev cli run brev open in"
+  },
+  {
+   "start": 1852.96,
+   "end": 1857.74,
+   "speaker": null,
+   "text": "the name of your environment and it'll open up the s code to that environment and in the readme it'll"
+  },
+  {
+   "start": 1857.74,
+   "end": 1863.82,
+   "speaker": null,
+   "text": "say upload 10 photos of yourself in this folder and it we kind of show you how to run uh how to"
+  },
+  {
+   "start": 1863.82,
+   "end": 1869.46,
+   "speaker": null,
+   "text": "train and that's it so the idea is you know in like four minutes you have a gpu running everything"
+  },
+  {
+   "start": 1869.46,
+   "end": 1873.5,
+   "speaker": null,
+   "text": "and all you have to do really is focus on the fine-tuning that's uh that you kind of want to"
+  },
+  {
+   "start": 1873.5,
+   "end": 1879.7,
+   "speaker": null,
+   "text": "focus on that sounds great yeah could you uh share a little bit also about like because part of this"
+  },
+  {
+   "start": 1879.7,
+   "end": 1887.38,
+   "speaker": null,
+   "text": "i think is like i'm doing a specific thing in my environment that i've created which is special to"
+  },
+  {
+   "start": 1887.38,
+   "end": 1893.26,
+   "speaker": null,
+   "text": "me but now somehow like i need to share that with chris right how would that work out in this type"
+  },
+  {
+   "start": 1893.26,
+   "end": 1897.76,
+   "speaker": null,
+   "text": "of scenario yeah so there's a few things that brev does behind the scenes there's like things that"
+  },
+  {
+   "start": 1897.76,
+   "end": 1902.62,
+   "speaker": null,
+   "text": "are that we intend for you to share but every environment that i have i have my own get aliases"
+  },
+  {
+   "start": 1902.62,
+   "end": 1907.6,
+   "speaker": null,
+   "text": "like when i type c that's that's a function for get commit right s is get status there's a bunch"
+  },
+  {
+   "start": 1907.6,
+   "end": 1913.04,
+   "speaker": null,
+   "text": "of things that i just expect and i have set up in my zish rc so you can set up your own developer"
+  },
+  {
+   "start": 1913.04,
+   "end": 1917.56,
+   "speaker": null,
+   "text": "preferences. And every time you create a dev environment, we take whatever was shared in the"
+  },
+  {
+   "start": 1917.56,
+   "end": 1921.76,
+   "speaker": null,
+   "text": "template, and then we add all of your settings on top of it. There's also HashiCorp Vault is hooked"
+  },
+  {
+   "start": 1921.76,
+   "end": 1926.22,
+   "speaker": null,
+   "text": "up by default into every instance. So you have like an encrypted secrets manager. So I have my"
+  },
+  {
+   "start": 1926.22,
+   "end": 1932.48,
+   "speaker": null,
+   "text": "AWS credentials encrypted and it stays in my AWS account. And every time I create a dev environment,"
+  },
+  {
+   "start": 1932.48,
+   "end": 1935.94,
+   "speaker": null,
+   "text": "if my co-founder shares one with me or someone on the team gives me their environment,"
+  },
+  {
+   "start": 1936.32,
+   "end": 1940.96,
+   "speaker": null,
+   "text": "I reliably know that my terminal settings are all going to be loaded in. My AWS credentials will"
+  },
+  {
+   "start": 1940.96,
+   "end": 1947.88,
+   "speaker": null,
+   "text": "loaded in. But also there's scopes to the encrypted secrets manager. So you can say that if someone"
+  },
+  {
+   "start": 1947.88,
+   "end": 1951.28,
+   "speaker": null,
+   "text": "shares this environment, make sure that these secrets are added into the environment. It's like"
+  },
+  {
+   "start": 1951.28,
+   "end": 1956.86,
+   "speaker": null,
+   "text": "an environment scoped setting. So it's up to you to decide what you want to be shared. We're not"
+  },
+  {
+   "start": 1956.86,
+   "end": 1960.0,
+   "speaker": null,
+   "text": "going to share secrets that you don't want. You're not going to share your AWS credentials if you"
+  },
+  {
+   "start": 1960.0,
+   "end": 1965.12,
+   "speaker": null,
+   "text": "don't want it. You're never sharing a machine with somebody. We're just setting up one for them and"
+  },
+  {
+   "start": 1965.12,
+   "end": 1970.28,
+   "speaker": null,
+   "text": "setting it up kind of identically. Yeah, yeah. Which I guess gets to that sort of idea of"
+  },
+  {
+   "start": 1970.28,
+   "end": 1975.2,
+   "speaker": null,
+   "text": "templates, right? You're creating a template which you intend another person to use, but"
+  },
+  {
+   "start": 1975.2,
+   "end": 1980.66,
+   "speaker": null,
+   "text": "maybe in a slightly different way than you used it, right? Yeah, exactly. So I'm going to throw"
+  },
+  {
+   "start": 1980.66,
+   "end": 1985.04,
+   "speaker": null,
+   "text": "out kind of a random question, and it's okay if you haven't gone here. I just want to ask,"
+  },
+  {
+   "start": 1985.36,
+   "end": 1991.8,
+   "speaker": null,
+   "text": "have you ever thought about having one that is essentially, you know, we see these services that"
+  },
+  {
+   "start": 1991.8,
+   "end": 1995.84,
+   "speaker": null,
+   "text": "companies will run and then they'll end up deploying it kind of on a private server or"
+  },
+  {
+   "start": 1995.84,
+   "end": 2000.16,
+   "speaker": null,
+   "text": "something so that it can go into a secure environment that kind of thing as a standalone"
+  },
+  {
+   "start": 2000.16,
+   "end": 2004.92,
+   "speaker": null,
+   "text": "instead of being web accessible any thought toward doing something like that where you could use it"
+  },
+  {
+   "start": 2004.92,
+   "end": 2010.24,
+   "speaker": null,
+   "text": "in a non-public environment yeah so that's how larger teams will use brev so at a minimum you"
+  },
+  {
+   "start": 2010.24,
+   "end": 2014.02,
+   "speaker": null,
+   "text": "can just deploy all of the instances that the instances themselves stay in your aws account"
+  },
+  {
+   "start": 2014.02,
+   "end": 2019.12,
+   "speaker": null,
+   "text": "but we can also deploy the entire control plane behind your vpc so nothing's really exposed out"
+  },
+  {
+   "start": 2019.12,
+   "end": 2024.12,
+   "speaker": null,
+   "text": "but that's kind of more on the enterprise route individual developers i don't think have those"
+  },
+  {
+   "start": 2024.12,
+   "end": 2045.7,
+   "speaker": null,
+   "text": "I totally get it. And it's the enterprise route that I was kind of asking about is like, you know, you'll have large organizations that have their own GPUs and stuff like that. But they're still just GPUs. And so I was wondering whether like, you know, moving into that, if the control plane can say, okay, I'm gonna hook up what you have in your data center. Here's your workforce, and you kind of have your own environment. So that's something you clearly all have been thinking about doing."
+  },
+  {
+   "start": 2045.7,
+   "end": 2049.6,
+   "speaker": null,
+   "text": "yeah and something that we actively support and we have teams that we're talking with that are"
+  },
+  {
+   "start": 2049.6,
+   "end": 2053.74,
+   "speaker": null,
+   "text": "going this route it's uh you get all the same benefits where you know you can still scale down"
+  },
+  {
+   "start": 2053.74,
+   "end": 2057.92,
+   "speaker": null,
+   "text": "your instances scale up your instances obviously you might not benefit from some of the cheaper gpus"
+  },
+  {
+   "start": 2057.92,
+   "end": 2063.54,
+   "speaker": null,
+   "text": "and the other clouds because they're not behind the vpc but um if you're on like aws or gcp um we"
+  },
+  {
+   "start": 2063.54,
+   "end": 2068.6,
+   "speaker": null,
+   "text": "can absolutely do that and uh we know from like an individual user perspective if you're gonna"
+  },
+  {
+   "start": 2068.6,
+   "end": 2072.48,
+   "speaker": null,
+   "text": "pay an extra eight hours by accident because you know we always forget to shut our instances off"
+  },
+  {
+   "start": 2072.48,
+   "end": 2084.42,
+   "speaker": null,
+   "text": "If you're a team of 180 engineers, that cost just is amplified. And I saw that at Workday when I worked there as well. So definitely we've kind of had some of those learnings brought into the product as well. So, yeah."
+  },
+  {
+   "start": 2084.42,
+   "end": 2101.34,
+   "speaker": null,
+   "text": "Yeah, that's awesome. I'm just thinking like looking back at my own sort of progression and like trying to run some of these things myself and like just thinking back, I mean, the tooling has improved, right? But the environments were still difficult, right?"
+  },
+  {
+   "start": 2101.34,
+   "end": 2117.62,
+   "speaker": null,
+   "text": "So like either I had like, you know, the consumer GPU card that's in my like workstation here, or I'm trying to use one in the cloud and like the GitHub repo is there and like the tooling, like I can understand what's happening in the code, right?"
+  },
+  {
+   "start": 2117.74,
+   "end": 2119.74,
+   "speaker": null,
+   "text": "Like that has gotten much easier."
+  },
+  {
+   "start": 2119.86,
+   "end": 2124.38,
+   "speaker": null,
+   "text": "I can deploy stable diffusion in like very small number of lines, right?"
+  },
+  {
+   "start": 2124.4,
+   "end": 2126.42,
+   "speaker": null,
+   "text": "But the environment is still quite difficult."
+  },
+  {
+   "start": 2126.42,
+   "end": 2129.0,
+   "speaker": null,
+   "text": "So I think this is really exciting and encouraging."
+  },
+  {
+   "start": 2129.0,
+   "end": 2134.7,
+   "speaker": null,
+   "text": "i'm wondering what what encourages you and what are you thinking about kind of like looking towards"
+  },
+  {
+   "start": 2134.7,
+   "end": 2141.84,
+   "speaker": null,
+   "text": "the future um what excites you about this space oh man what excites me about the space i uh"
+  },
+  {
+   "start": 2141.84,
+   "end": 2147.98,
+   "speaker": null,
+   "text": "i think i don't know how to say it there there's just so much to focus on in every realm right"
+  },
+  {
+   "start": 2147.98,
+   "end": 2152.02,
+   "speaker": null,
+   "text": "within interactive and non-interactive compute like i've talked to eric at banana about just how"
+  },
+  {
+   "start": 2152.02,
+   "end": 2157.46,
+   "speaker": null,
+   "text": "we both both of our teams are at the same size and we're both 100 focused in our space and it"
+  },
+  {
+   "start": 2157.46,
+   "end": 2161.88,
+   "speaker": null,
+   "text": "just feels like there's an infinite amount just looking down so looking up there's even more uh"
+  },
+  {
+   "start": 2161.88,
+   "end": 2168.74,
+   "speaker": null,
+   "text": "you guys mentioned your last episode was on chat gpt and i i think ai is really exciting not so much"
+  },
+  {
+   "start": 2168.74,
+   "end": 2172.58,
+   "speaker": null,
+   "text": "in that it's going to replace us all but it kind of lets us be more creative directors of our own"
+  },
+  {
+   "start": 2172.58,
+   "end": 2177.58,
+   "speaker": null,
+   "text": "lives if you think about any creative process as having like some generative aspect and then some"
+  },
+  {
+   "start": 2177.58,
+   "end": 2182.46,
+   "speaker": null,
+   "text": "like malleable aspect so if someone's making clay they like throw a bunch of clay down that's the"
+  },
+  {
+   "start": 2182.46,
+   "end": 2187.06,
+   "speaker": null,
+   "text": "generative and then you kind of like form it nicely into the bowl or cup that you want right and that's"
+  },
+  {
+   "start": 2187.06,
+   "end": 2192.14,
+   "speaker": null,
+   "text": "the kind of like morphing it in. So there's always those two aspects. And when AI is able to help us"
+  },
+  {
+   "start": 2192.14,
+   "end": 2196.76,
+   "speaker": null,
+   "text": "just kind of really push on that generative side, and we're still in control of the output, we're"
+  },
+  {
+   "start": 2196.76,
+   "end": 2201.9,
+   "speaker": null,
+   "text": "still the ones that are kind of morphing the final product. I view it as like just an extremely"
+  },
+  {
+   "start": 2201.9,
+   "end": 2206.02,
+   "speaker": null,
+   "text": "empowering thing. And so it's been really exciting seeing what all the developments in the space"
+  },
+  {
+   "start": 2206.02,
+   "end": 2210.46,
+   "speaker": null,
+   "text": "really bought into the idea that you make things a little bit easier and you can just dramatically"
+  },
+  {
+   "start": 2210.46,
+   "end": 2214.26,
+   "speaker": null,
+   "text": "increase the affordance for things to happen. And so as much as possible, how do we get rid of"
+  },
+  {
+   "start": 2214.26,
+   "end": 2218.36,
+   "speaker": null,
+   "text": "machine problems and that people who want to build really exciting things and build the next"
+  },
+  {
+   "start": 2218.36,
+   "end": 2222.36,
+   "speaker": null,
+   "text": "new affordances and the new models essentially be able to do that with as little friction as"
+  },
+  {
+   "start": 2222.36,
+   "end": 2228.08,
+   "speaker": null,
+   "text": "possible. And that's not just within their fine tuning and resource constraints that they might"
+  },
+  {
+   "start": 2228.08,
+   "end": 2233.26,
+   "speaker": null,
+   "text": "have, but also in terms of like moving it and shipping it and delivering it. And so on one hand,"
+  },
+  {
+   "start": 2233.3,
+   "end": 2238.12,
+   "speaker": null,
+   "text": "the things that are being built is very exciting, but on the other, the energy in the space is huge,"
+  },
+  {
+   "start": 2238.18,
+   "end": 2243.2,
+   "speaker": null,
+   "text": "right? I think everyone has been so inspired by what's been done recently with ChatGPT and"
+  },
+  {
+   "start": 2243.2,
+   "end": 2247.52,
+   "speaker": null,
+   "text": "the recent AI models that are out, that it's just, it's galvanizing a lot of people to build a lot"
+  },
+  {
+   "start": 2247.52,
+   "end": 2252.16,
+   "speaker": null,
+   "text": "of really cool things. Everyone I know, especially here in San Francisco, founder or not is, you know,"
+  },
+  {
+   "start": 2252.18,
+   "end": 2256.3,
+   "speaker": null,
+   "text": "it's funny seeing founders who have nothing to do with AI thinking about AI side projects, right?"
+  },
+  {
+   "start": 2256.44,
+   "end": 2260.88,
+   "speaker": null,
+   "text": "That's galvanizing people. And so everyone is really excited about building this stuff right"
+  },
+  {
+   "start": 2260.88,
+   "end": 2265.6,
+   "speaker": null,
+   "text": "now. And I just hope we don't lose that energy and just make things as frictionless as possible"
+  },
+  {
+   "start": 2265.6,
+   "end": 2270.26,
+   "speaker": null,
+   "text": "as we do that. Yeah. Even I, I'm guilty. I have a little Saturday project I'm throwing together"
+  },
+  {
+   "start": 2270.26,
+   "end": 2272.8,
+   "speaker": null,
+   "text": "with some generative AI stuff, right?"
+  },
+  {
+   "start": 2272.88,
+   "end": 2274.66,
+   "speaker": null,
+   "text": "There's a lot of really cool stuff that's happening."
+  },
+  {
+   "start": 2274.94,
+   "end": 2275.68,
+   "speaker": null,
+   "text": "So that's great."
+  },
+  {
+   "start": 2275.8,
+   "end": 2278.76,
+   "speaker": null,
+   "text": "Yeah, well, thank you, Nader and your team"
+  },
+  {
+   "start": 2278.76,
+   "end": 2281.46,
+   "speaker": null,
+   "text": "for helping us reduce some of that friction"
+  },
+  {
+   "start": 2281.46,
+   "end": 2283.14,
+   "speaker": null,
+   "text": "and get people's ideas out there."
+  },
+  {
+   "start": 2283.4,
+   "end": 2285.22,
+   "speaker": null,
+   "text": "Like this is super exciting."
+  },
+  {
+   "start": 2285.44,
+   "end": 2287.2,
+   "speaker": null,
+   "text": "And I think, speaking of friction,"
+  },
+  {
+   "start": 2287.4,
+   "end": 2288.92,
+   "speaker": null,
+   "text": "I think one of the things that you mentioned"
+  },
+  {
+   "start": 2288.92,
+   "end": 2291.22,
+   "speaker": null,
+   "text": "prior to our conversation is that"
+  },
+  {
+   "start": 2291.22,
+   "end": 2295.02,
+   "speaker": null,
+   "text": "you'll spin up a coupon code for our listeners"
+  },
+  {
+   "start": 2295.02,
+   "end": 2298.78,
+   "speaker": null,
+   "text": "for some compute on brev.dev"
+  },
+  {
+   "start": 2298.78,
+   "end": 2302.88,
+   "speaker": null,
+   "text": "and removing even some of those barriers"
+  },
+  {
+   "start": 2302.88,
+   "end": 2304.64,
+   "speaker": null,
+   "text": "for our listeners as they're getting started."
+  },
+  {
+   "start": 2304.86,
+   "end": 2307.2,
+   "speaker": null,
+   "text": "So we'll make sure and include that in our show notes."
+  },
+  {
+   "start": 2307.48,
+   "end": 2309.38,
+   "speaker": null,
+   "text": "So please take a look at that."
+  },
+  {
+   "start": 2309.84,
+   "end": 2310.94,
+   "speaker": null,
+   "text": "Get on brev.dev."
+  },
+  {
+   "start": 2311.28,
+   "end": 2311.92,
+   "speaker": null,
+   "text": "I did it."
+  },
+  {
+   "start": 2312.02,
+   "end": 2313.36,
+   "speaker": null,
+   "text": "It only takes a couple minutes."
+  },
+  {
+   "start": 2313.52,
+   "end": 2314.02,
+   "speaker": null,
+   "text": "It's awesome."
+  },
+  {
+   "start": 2314.58,
+   "end": 2317.06,
+   "speaker": null,
+   "text": "So yeah, thanks, Snatter, for coming on the show"
+  },
+  {
+   "start": 2317.06,
+   "end": 2318.58,
+   "speaker": null,
+   "text": "and telling us about what you're doing."
+  },
+  {
+   "start": 2318.96,
+   "end": 2319.28,
+   "speaker": null,
+   "text": "Absolutely."
+  },
+  {
+   "start": 2319.5,
+   "end": 2320.62,
+   "speaker": null,
+   "text": "Thank you guys so much for having me."
+  },
+  {
+   "start": 2320.8,
+   "end": 2321.7,
+   "speaker": null,
+   "text": "Really loved the conversation."
+  },
+  {
+   "start": 2321.9,
+   "end": 2323.8,
+   "speaker": null,
+   "text": "And by the way, Chris, you mentioned Lockheed Martin earlier."
+  },
+  {
+   "start": 2324.4,
+   "end": 2325.48,
+   "speaker": null,
+   "text": "My mom was a nuclear engineer"
+  },
+  {
+   "start": 2325.48,
+   "end": 2326.6,
+   "speaker": null,
+   "text": "and worked at Lockheed Martin as well."
+  },
+  {
+   "start": 2326.68,
+   "end": 2327.78,
+   "speaker": null,
+   "text": "So that's awesome."
+  },
+  {
+   "start": 2328.3,
+   "end": 2329.68,
+   "speaker": null,
+   "text": "Oh, thanks for telling me that."
+  },
+  {
+   "start": 2329.74,
+   "end": 2331.94,
+   "speaker": null,
+   "text": "I'm definitely in good company and awesome."
+  },
+  {
+   "start": 2332.18,
+   "end": 2332.4,
+   "speaker": null,
+   "text": "Cool."
+  },
+  {
+   "start": 2332.78,
+   "end": 2332.94,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 2333.32,
+   "end": 2333.78,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 2333.86,
+   "end": 2334.28,
+   "speaker": null,
+   "text": "Thanks."
+  },
+  {
+   "start": 2334.38,
+   "end": 2335.0,
+   "speaker": null,
+   "text": "See you guys."
+  },
+  {
+   "start": 2344.65,
+   "end": 2345.47,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 2345.61,
+   "end": 2347.19,
+   "speaker": null,
+   "text": "That is our show for this week."
+  },
+  {
+   "start": 2347.45,
+   "end": 2349.81,
+   "speaker": null,
+   "text": "If you dig it, don't forget to subscribe."
+  },
+  {
+   "start": 2350.39,
+   "end": 2352.99,
+   "speaker": null,
+   "text": "Head to practicalai.fm for all the ways."
+  },
+  {
+   "start": 2353.51,
+   "end": 2357.91,
+   "speaker": null,
+   "text": "And if Practical AI has benefited your life, pay it forward by sharing the show with a"
+  },
+  {
+   "start": 2357.91,
+   "end": 2358.89,
+   "speaker": null,
+   "text": "friend or a colleague."
+  },
+  {
+   "start": 2358.89,
+   "end": 2362.25,
+   "speaker": null,
+   "text": "Word of mouth is the number one way people find shows like ours."
+  },
+  {
+   "start": 2362.65,
+   "end": 2365.51,
+   "speaker": null,
+   "text": "Thanks again to Fastly for fronting our static assets."
+  },
+  {
+   "start": 2365.51,
+   "end": 2371.07,
+   "speaker": null,
+   "text": "to fly.io for backing our dynamic requests to breakmaster cylinder for the beats and to you"
+  },
+  {
+   "start": 2371.07,
+   "end": 2375.31,
+   "speaker": null,
+   "text": "for listening. We appreciate you. That's all for now. We'll talk to you again on the next one."
+  }
+ ]
+}

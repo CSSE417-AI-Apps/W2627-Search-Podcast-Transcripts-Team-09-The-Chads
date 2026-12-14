@@ -1,0 +1,2598 @@
+{
+ "filename": "9c4196d7d3dfcc80",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Explainable AI that is accessible for all humans"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: We are seeing an explosion of AI apps that are (at their core) a thin UI on top of calls to OpenAI generative models. What risks are associated with this sort of approach to AI integration, and is explainability and accountability something that can be achieved in chat-"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "based assistants? Beth Rudden of Bast.ai has been thinking about this topic for some time and has developed an ontological approach to creating conversational AI. We hear more about that approach and related work in this episode. Sponsors: Fly.io – The home of Changelog.com — Deploy your apps and"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Fastly – Our bandwidth partner. Fastly powers fast, secure, and"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Typesense – Lightning fast, globally distributed Search-as-a-Service that runs in memory. You literally can’t get any faster! Featuring: Beth Rudden – LinkedIn, X"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Bast.ai Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.67,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.65,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.73,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.21,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.65,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.65,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 42.88,
+   "end": 49.4,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I'm a data scientist with SIL"
+  },
+  {
+   "start": 49.4,
+   "end": 54.24,
+   "speaker": null,
+   "text": "International and I'm joined as always by my co-host Chris Benson who's a tech strategist"
+  },
+  {
+   "start": 54.24,
+   "end": 59.3,
+   "speaker": null,
+   "text": "at Lockheed Martin. How you doing Chris? Doing well. How are you today Daniel? Oh man so much"
+  },
+  {
+   "start": 59.3,
+   "end": 65.0,
+   "speaker": null,
+   "text": "better than last week. As you know I was sick last week when we were supposed to record so"
+  },
+  {
+   "start": 65.0,
+   "end": 72.36,
+   "speaker": null,
+   "text": "sorry for the skip of the week but I'm happy to be back here and with a super relevant topic"
+  },
+  {
+   "start": 72.36,
+   "end": 79.24,
+   "speaker": null,
+   "text": "around AI systems and explainability, the delivery of AI systems that are explainable."
+  },
+  {
+   "start": 79.56,
+   "end": 85.14,
+   "speaker": null,
+   "text": "We have with us today Beth Rudden, who is CEO at Bast AI. Welcome, Beth."
+  },
+  {
+   "start": 85.52,
+   "end": 86.42,
+   "speaker": null,
+   "text": "Thank you for having me."
+  },
+  {
+   "start": 86.42,
+   "end": 93.02,
+   "speaker": null,
+   "text": "Yeah, yeah. We were just talking before the show about like this craziness that we're experiencing"
+  },
+  {
+   "start": 93.02,
+   "end": 99.74,
+   "speaker": null,
+   "text": "around the hype of these AI systems, which maybe are just like a web page that connects to open AI."
+  },
+  {
+   "start": 99.74,
+   "end": 109.76,
+   "speaker": null,
+   "text": "But you were talking about how you've been thinking for quite a while about explainability and accountability of AI systems."
+  },
+  {
+   "start": 110.02,
+   "end": 118.18,
+   "speaker": null,
+   "text": "I'm wondering if maybe you could start out by just giving us a little bit about the journey you took to landing in that space."
+  },
+  {
+   "start": 118.36,
+   "end": 121.42,
+   "speaker": null,
+   "text": "Like, how did you get interested in those topics specifically?"
+  },
+  {
+   "start": 121.42,
+   "end": 127.9,
+   "speaker": null,
+   "text": "I think that a really good place to start is, you know, understanding 2012."
+  },
+  {
+   "start": 128.48,
+   "end": 133.44,
+   "speaker": null,
+   "text": "The Harvard Business Review said that the data scientist would be the sexiest job of the 21st century."
+  },
+  {
+   "start": 134.06,
+   "end": 138.84,
+   "speaker": null,
+   "text": "Yes, which is why some of us on the call are data scientists."
+  },
+  {
+   "start": 140.22,
+   "end": 145.22,
+   "speaker": null,
+   "text": "So I was working at IBM and I was a pleaser."
+  },
+  {
+   "start": 145.48,
+   "end": 149.24,
+   "speaker": null,
+   "text": "So I went after the information architect certification."
+  },
+  {
+   "start": 149.24,
+   "end": 160.54,
+   "speaker": null,
+   "text": "But I had a couple of friends that were mathematicians and statisticians and, you know, really data engineers and, you know, DevOps people and software engineers."
+  },
+  {
+   "start": 160.96,
+   "end": 164.12,
+   "speaker": null,
+   "text": "And, you know, they didn't really want to be an information architect."
+  },
+  {
+   "start": 164.12,
+   "end": 165.7,
+   "speaker": null,
+   "text": "They didn't want to be an IT architect."
+  },
+  {
+   "start": 165.7,
+   "end": 181.76,
+   "speaker": null,
+   "text": "So we, you know, rinsed and repeated experiential certification to be able to say, well, how can we make sure that we're making data scientists that actually know how to use data in the scientific method to solve business problems?"
+  },
+  {
+   "start": 182.12,
+   "end": 186.14,
+   "speaker": null,
+   "text": "And so we started that and it took us about six, seven years."
+  },
+  {
+   "start": 186.24,
+   "end": 187.6,
+   "speaker": null,
+   "text": "It's accredited through Open Group."
+  },
+  {
+   "start": 187.74,
+   "end": 188.72,
+   "speaker": null,
+   "text": "Anybody can get it."
+  },
+  {
+   "start": 188.72,
+   "end": 196.72,
+   "speaker": null,
+   "text": "and it's hard because you actually have to submit like you know depending on your level one two or"
+  },
+  {
+   "start": 196.72,
+   "end": 203.24,
+   "speaker": null,
+   "text": "three you have to submit a you know several projects that say you know here's how I took my"
+  },
+  {
+   "start": 203.24,
+   "end": 209.86,
+   "speaker": null,
+   "text": "problem and put it into a hypothesis that could be tested and then here's how I negotiated with my"
+  },
+  {
+   "start": 209.86,
+   "end": 215.44,
+   "speaker": null,
+   "text": "business stakeholder and then here's how I like you know showed my results and then you know as"
+  },
+  {
+   "start": 215.44,
+   "end": 221.22,
+   "speaker": null,
+   "text": "you get further and further along. Here's how I integrated my model into production. And I think"
+  },
+  {
+   "start": 221.22,
+   "end": 226.5,
+   "speaker": null,
+   "text": "that's when things get a little crazy and people are like, wait, what? How do I do that? You know,"
+  },
+  {
+   "start": 226.52,
+   "end": 233.14,
+   "speaker": null,
+   "text": "here's my Jupyter notebook. Isn't that great? But I've been writing or, you know, looking at how"
+  },
+  {
+   "start": 233.14,
+   "end": 238.72,
+   "speaker": null,
+   "text": "to deliver AI, but I've been doing a lot more on the linguistics or the semantic side and for"
+  },
+  {
+   "start": 238.72,
+   "end": 248.42,
+   "speaker": null,
+   "text": "probably about 15, 20 years. And if you look at, you know, how the NLP work is really, you know,"
+  },
+  {
+   "start": 248.44,
+   "end": 252.98,
+   "speaker": null,
+   "text": "a lot of people are like, oh, hey, I pulled down this thing from Spacey, I can write NLP, right?"
+  },
+  {
+   "start": 253.06,
+   "end": 260.24,
+   "speaker": null,
+   "text": "You know, I just call this like, cosine similarity kind of, you know, model, I'm good to go. And I"
+  },
+  {
+   "start": 260.24,
+   "end": 265.66,
+   "speaker": null,
+   "text": "was an archaeologist in, you know, the late 90s. That's what I actually got my degree in. I did"
+  },
+  {
+   "start": 265.66,
+   "end": 272.34,
+   "speaker": null,
+   "text": "Greek and Latin and spent some time in Italy. And when you're learning languages, you know,"
+  },
+  {
+   "start": 272.38,
+   "end": 277.14,
+   "speaker": null,
+   "text": "you're learning declensions and you're learning, you know, etymology and you're learning stemming"
+  },
+  {
+   "start": 277.14,
+   "end": 282.02,
+   "speaker": null,
+   "text": "and laminatization and tokenization and, you know, all of the text preprocessing. So I was"
+  },
+  {
+   "start": 282.02,
+   "end": 286.94,
+   "speaker": null,
+   "text": "always the squishy human data scientist. I was the one that was studying languages and doing"
+  },
+  {
+   "start": 286.94,
+   "end": 293.68,
+   "speaker": null,
+   "text": "semantics. So I think it was 2015, Andrew Ng's like, oh, hey, if we use GPUs or graphical"
+  },
+  {
+   "start": 293.68,
+   "end": 298.88,
+   "speaker": null,
+   "text": "processing units, we can process all this structured data like really, really fast against"
+  },
+  {
+   "start": 298.88,
+   "end": 306.38,
+   "speaker": null,
+   "text": "these statistical models. And so a lot of people, I think, forgot about entity extraction and,"
+  },
+  {
+   "start": 306.38,
+   "end": 313.34,
+   "speaker": null,
+   "text": "you know, ontologies and the semantic web. And, you know, I use the OWL, which are formal"
+  },
+  {
+   "start": 313.34,
+   "end": 319.02,
+   "speaker": null,
+   "text": "knowledge graphs. And I hopefully am not speaking Greek to a lot of people, but really"
+  },
+  {
+   "start": 319.02,
+   "end": 324.9,
+   "speaker": null,
+   "text": "looking at the language side as opposed to the machine learning side. And that understanding"
+  },
+  {
+   "start": 324.9,
+   "end": 331.1,
+   "speaker": null,
+   "text": "of semantics is like, it's really put me in a great position now because all of the statistical"
+  },
+  {
+   "start": 331.1,
+   "end": 337.88,
+   "speaker": null,
+   "text": "models, NLP has three, I kind of chunk them into three things, NLU, natural language understanding,"
+  },
+  {
+   "start": 338.28,
+   "end": 343.36,
+   "speaker": null,
+   "text": "NLC, which is classification, which is your prediction, and then NLG, which is your generation."
+  },
+  {
+   "start": 343.36,
+   "end": 352.66,
+   "speaker": null,
+   "text": "and prior to having access to GPT we were generating language old school and it's super"
+  },
+  {
+   "start": 352.66,
+   "end": 357.66,
+   "speaker": null,
+   "text": "hard I mean it's really really hard like if you think of like pronouns and you know trying to"
+  },
+  {
+   "start": 357.66,
+   "end": 363.46,
+   "speaker": null,
+   "text": "say you know John was John was the guy you know who referred to him and then he took the notch"
+  },
+  {
+   "start": 363.46,
+   "end": 370.92,
+   "speaker": null,
+   "text": "or the wrench from Joe etc etc I mean just it's so complicated but now that we have a really good"
+  },
+  {
+   "start": 370.92,
+   "end": 378.74,
+   "speaker": null,
+   "text": "natural language generator I'm like kicking butt because I have the semantic side so I have really"
+  },
+  {
+   "start": 378.74,
+   "end": 386.54,
+   "speaker": null,
+   "text": "really high MLU or natural language understanding because how an ontology works and I try to remind"
+  },
+  {
+   "start": 386.54,
+   "end": 392.36,
+   "speaker": null,
+   "text": "people of this an ontology is the study of the nature of your reality based on the language that"
+  },
+  {
+   "start": 392.36,
+   "end": 400.16,
+   "speaker": null,
+   "text": "you use so when you use language I'm understanding your reality and so I map that into a knowledge"
+  },
+  {
+   "start": 400.16,
+   "end": 405.64,
+   "speaker": null,
+   "text": "graph and then take that language to understand whatever you're going to say against it. So I have"
+  },
+  {
+   "start": 405.64,
+   "end": 412.06,
+   "speaker": null,
+   "text": "a map. So when the natural language generator generates all the variation that I need in order"
+  },
+  {
+   "start": 412.06,
+   "end": 418.06,
+   "speaker": null,
+   "text": "to put into my machine learning models, and then I have a map to make sure that I understand"
+  },
+  {
+   "start": 418.06,
+   "end": 425.86,
+   "speaker": null,
+   "text": "what kind of things you actually want to talk about, I can create conversational AI that has"
+  },
+  {
+   "start": 425.86,
+   "end": 432.26,
+   "speaker": null,
+   "text": "lineage and provenance that has the source of where you're starting from. And then I use all"
+  },
+  {
+   "start": 432.26,
+   "end": 439.24,
+   "speaker": null,
+   "text": "of the GPT generators to effectively generate the fluff or the syntax around whatever entities that"
+  },
+  {
+   "start": 439.24,
+   "end": 443.8,
+   "speaker": null,
+   "text": "I extract about whatever you want to talk about. If you guys could help me break that down into"
+  },
+  {
+   "start": 443.8,
+   "end": 447.0,
+   "speaker": null,
+   "text": "better English, that's what I've been trying to do for the last couple months."
+  },
+  {
+   "start": 447.68,
+   "end": 455.6,
+   "speaker": null,
+   "text": "That's awesome. I would love to. So one reference point in my ontology of this space"
+  },
+  {
+   "start": 455.6,
+   "end": 462.46,
+   "speaker": null,
+   "text": "is people sort of talking and we even talked about this in our last episode with Brian McCann from"
+  },
+  {
+   "start": 462.46,
+   "end": 469.44,
+   "speaker": null,
+   "text": "you.com about grounding, right? Like some people are thinking about, okay, like I can generate text"
+  },
+  {
+   "start": 469.44,
+   "end": 478.52,
+   "speaker": null,
+   "text": "or a response to a user query by looking at some external knowledge and grounding my response in"
+  },
+  {
+   "start": 478.52,
+   "end": 484.22,
+   "speaker": null,
+   "text": "that sort of context. How would you compare it? So like one way you could do that is to say,"
+  },
+  {
+   "start": 484.22,
+   "end": 488.08,
+   "speaker": null,
+   "text": "okay, I'm going to go, I'm going to pull an article and like insert a paragraph from that"
+  },
+  {
+   "start": 488.08,
+   "end": 492.96,
+   "speaker": null,
+   "text": "article in a prompt, a natural language prompt to a language model. And that's the way I'm"
+  },
+  {
+   "start": 492.96,
+   "end": 500.16,
+   "speaker": null,
+   "text": "inserting knowledge into like my response here. You have this sort of concept of a knowledge graph"
+  },
+  {
+   "start": 500.16,
+   "end": 506.64,
+   "speaker": null,
+   "text": "and entities and like ontology. Would you consider that grounding or is it slightly different in"
+  },
+  {
+   "start": 506.64,
+   "end": 511.98,
+   "speaker": null,
+   "text": "terms of like what you're talking about with this ontology and, um, kind of bringing that"
+  },
+  {
+   "start": 511.98,
+   "end": 517.94,
+   "speaker": null,
+   "text": "external knowledge into the generation? You know, the nice thing about software is it's"
+  },
+  {
+   "start": 517.94,
+   "end": 526.36,
+   "speaker": null,
+   "text": "multi-directional. So how the conversational AI, the product in just a quote here. So we named"
+  },
+  {
+   "start": 526.36,
+   "end": 532.02,
+   "speaker": null,
+   "text": "our company or I named my company Bast AI. It is after the Egyptian cat got us and we build"
+  },
+  {
+   "start": 532.02,
+   "end": 537.72,
+   "speaker": null,
+   "text": "conversational AI technology. So we build cats. Ah, nice. And we really wanted to distinguish"
+  },
+  {
+   "start": 537.72,
+   "end": 543.1,
+   "speaker": null,
+   "text": "from bots. And, you know, having the word cat makes a lot of sense, at least in my mind,"
+  },
+  {
+   "start": 543.16,
+   "end": 548.34,
+   "speaker": null,
+   "text": "because I've been, you know, overriding the bot. But the idea is that the conversational AI"
+  },
+  {
+   "start": 548.34,
+   "end": 555.74,
+   "speaker": null,
+   "text": "technology includes a data pipeline. So bring your own data, let me take a book that you have"
+  },
+  {
+   "start": 555.74,
+   "end": 562.08,
+   "speaker": null,
+   "text": "written. And then the cat through the data pipeline ingests that book and then puts the"
+  },
+  {
+   "start": 562.08,
+   "end": 569.78,
+   "speaker": null,
+   "text": "entities into the ontology. And that can be done both supervised and unsupervised. I am a big"
+  },
+  {
+   "start": 569.78,
+   "end": 576.14,
+   "speaker": null,
+   "text": "proponent, and I hope we can get into this a little bit of AI is to augment human beings."
+  },
+  {
+   "start": 576.14,
+   "end": 582.18,
+   "speaker": null,
+   "text": "It's really to help us understand. And I'm always like, why can't we carry a pocket brain like we"
+  },
+  {
+   "start": 582.18,
+   "end": 590.02,
+   "speaker": null,
+   "text": "carry a pocket GPS? So the cat ingests the book, and then those entities go into the knowledge"
+  },
+  {
+   "start": 590.02,
+   "end": 596.06,
+   "speaker": null,
+   "text": "graph and then that those entities are in a concept hierarchy and they carry well it was"
+  },
+  {
+   "start": 596.06,
+   "end": 602.1,
+   "speaker": null,
+   "text": "from this paragraph on this page in the book so that carries the actual provenance of where that"
+  },
+  {
+   "start": 602.1,
+   "end": 609.78,
+   "speaker": null,
+   "text": "entity was and the understanding of that entity within the concept hierarchy then when the cat"
+  },
+  {
+   "start": 609.78,
+   "end": 614.94,
+   "speaker": null,
+   "text": "you are interacting with the cat with the conversational interface the cat will be able"
+  },
+  {
+   "start": 614.94,
+   "end": 623.66,
+   "speaker": null,
+   "text": "to respond using those entities and so it will show you where it got its response from and so"
+  },
+  {
+   "start": 623.66,
+   "end": 629.34,
+   "speaker": null,
+   "text": "it's predicting the response based on your question because I have that high degree of NLU"
+  },
+  {
+   "start": 629.34,
+   "end": 636.6,
+   "speaker": null,
+   "text": "so I take your question and I do text pre-processing and I match it against the entities in that"
+  },
+  {
+   "start": 636.6,
+   "end": 642.92,
+   "speaker": null,
+   "text": "ontology or if it's not in that ontology we have a series of orchestration to send it to"
+  },
+  {
+   "start": 642.92,
+   "end": 649.7,
+   "speaker": null,
+   "text": "a couple of various different places that we had to create. The way that we handle toxicity"
+  },
+  {
+   "start": 649.7,
+   "end": 654.9,
+   "speaker": null,
+   "text": "is something that I'd love to talk about too, just because I think the way that we're handling that"
+  },
+  {
+   "start": 654.9,
+   "end": 662.72,
+   "speaker": null,
+   "text": "is very, very elegant and fun. And the idea is that we wanted to have fully explainable AI."
+  },
+  {
+   "start": 662.72,
+   "end": 669.22,
+   "speaker": null,
+   "text": "We wanted to show people how they could ingest a paragraph and then be able to communicate with"
+  },
+  {
+   "start": 669.22,
+   "end": 676.5,
+   "speaker": null,
+   "text": "the conversation or communicate with the AI to understand how that paragraph is being understood"
+  },
+  {
+   "start": 676.5,
+   "end": 684.12,
+   "speaker": null,
+   "text": "in the relation of what the person is asking for. Yeah. And maybe just to give an example of this,"
+  },
+  {
+   "start": 684.2,
+   "end": 691.04,
+   "speaker": null,
+   "text": "I love the way that you frame this in terms of like reaching out to ontology that's hierarchical"
+  },
+  {
+   "start": 691.04,
+   "end": 697.42,
+   "speaker": null,
+   "text": "and you can kind of ground citations in that as well. So like just to give an example, let's say"
+  },
+  {
+   "start": 697.42,
+   "end": 704.3,
+   "speaker": null,
+   "text": "that I had a book, maybe it's a novel I'm reading right now. I don't know if you ever read it,"
+  },
+  {
+   "start": 704.5,
+   "end": 710.7,
+   "speaker": null,
+   "text": "The Cuckoo's Egg by Cliff Stoll. It's about like a hacker at the Lawrence Berkeley labs"
+  },
+  {
+   "start": 710.7,
+   "end": 716.2,
+   "speaker": null,
+   "text": "way back in the day. It was really interesting. Anyway, like, let's say I have that book and I"
+  },
+  {
+   "start": 716.2,
+   "end": 722.14,
+   "speaker": null,
+   "text": "put it through this data pipeline. So I've got my ontology and I've forgotten like, oh, did Cliff"
+  },
+  {
+   "start": 722.14,
+   "end": 727.28,
+   "speaker": null,
+   "text": "like reach out to the NSA or was it the CIA when he was talking? And I asked the question, you know,"
+  },
+  {
+   "start": 727.42,
+   "end": 734.96,
+   "speaker": null,
+   "text": "did Cliff reach out to the CIA or the NSA? What would happen next in that? How would that query,"
+  },
+  {
+   "start": 735.1,
+   "end": 741.98,
+   "speaker": null,
+   "text": "the processing of that query differ in that example as compared to maybe other types of"
+  },
+  {
+   "start": 741.98,
+   "end": 749.46,
+   "speaker": null,
+   "text": "ways of handling this? So instead, I mean, in that case, we would have the direct path where we could"
+  },
+  {
+   "start": 749.46,
+   "end": 755.34,
+   "speaker": null,
+   "text": "say, okay, well, Cliff is a character in the book and it was the CIA, not the NSA. So I know that"
+  },
+  {
+   "start": 755.34,
+   "end": 761.9,
+   "speaker": null,
+   "text": "for a fact in the ontology. So then, you know, I could do it two ways where I could answer you"
+  },
+  {
+   "start": 761.9,
+   "end": 766.12,
+   "speaker": null,
+   "text": "directly. And we, I don't know if you call it cheating a little bit, but we have a corpus."
+  },
+  {
+   "start": 766.52,
+   "end": 771.46,
+   "speaker": null,
+   "text": "So anything that's answerable, that is really, really easy answerable, we stick into open search,"
+  },
+  {
+   "start": 771.48,
+   "end": 777.08,
+   "speaker": null,
+   "text": "which is just a form of elastic search. So then we just pull that, give you the answer. We know"
+  },
+  {
+   "start": 777.08,
+   "end": 783.94,
+   "speaker": null,
+   "text": "with 100% certainty that it was a CIA done. And all of these scores, we have about 50-ish"
+  },
+  {
+   "start": 783.94,
+   "end": 790.08,
+   "speaker": null,
+   "text": "different models depending if you how you count them that is run through our orchestration system"
+  },
+  {
+   "start": 790.08,
+   "end": 795.86,
+   "speaker": null,
+   "text": "so each one of those models have scores you have targets configurability you can expose different"
+  },
+  {
+   "start": 795.86,
+   "end": 803.66,
+   "speaker": null,
+   "text": "hyperparameters etc etc or we could take the cliff entity and the cia and the nsa and we could do"
+  },
+  {
+   "start": 803.66,
+   "end": 810.1,
+   "speaker": null,
+   "text": "prompt engineering and we can give you like if you wanted to say give me cliff's reply and tell me"
+  },
+  {
+   "start": 810.1,
+   "end": 816.26,
+   "speaker": null,
+   "text": "was at the CIA or the NSA and then you could go like you know ask it to generate a response for"
+  },
+  {
+   "start": 816.26,
+   "end": 821.78,
+   "speaker": null,
+   "text": "you and one of the things that we're really playing around with is conversations should be"
+  },
+  {
+   "start": 821.78,
+   "end": 828.78,
+   "speaker": null,
+   "text": "interactive so we want the cat to also engage the person so we could say um oh Cliff was part"
+  },
+  {
+   "start": 828.78,
+   "end": 834.64,
+   "speaker": null,
+   "text": "of the CIA and you wanted me to generate like a response that Cliff would give here you go"
+  },
+  {
+   "start": 834.64,
+   "end": 839.46,
+   "speaker": null,
+   "text": "and what else would you like me to do would you like me to generate like some books that Cliff"
+  },
+  {
+   "start": 839.46,
+   "end": 844.74,
+   "speaker": null,
+   "text": "would have written in the style of Cliff. So, you know, you can kind of really start to do that"
+  },
+  {
+   "start": 844.74,
+   "end": 851.06,
+   "speaker": null,
+   "text": "engagement too. And, you know, I, I use the word lineage and provenance, um, but it's really"
+  },
+  {
+   "start": 851.06,
+   "end": 858.08,
+   "speaker": null,
+   "text": "attribution. And when you're starting to attribute things to the right, to the right source system,"
+  },
+  {
+   "start": 858.08,
+   "end": 863.74,
+   "speaker": null,
+   "text": "everything changes. And anytime I like, you know, show some of the cats to people,"
+  },
+  {
+   "start": 863.74,
+   "end": 870.94,
+   "speaker": null,
+   "text": "one of their first responses is like, let me put my own data in it. And that's exactly what I want"
+  },
+  {
+   "start": 870.94,
+   "end": 878.3,
+   "speaker": null,
+   "text": "to instigate with humans is not having the black box algorithm do the answering, just have the"
+  },
+  {
+   "start": 878.3,
+   "end": 886.24,
+   "speaker": null,
+   "text": "black box algorithm do the generating. And I know that a lot of people are super excited about using"
+  },
+  {
+   "start": 886.24,
+   "end": 894.6,
+   "speaker": null,
+   "text": "them, I would really caution about creating them. Because with the generative AI, it's just going"
+  },
+  {
+   "start": 894.6,
+   "end": 900.72,
+   "speaker": null,
+   "text": "to generate based on syntax, not based on understanding. And I think that that's like"
+  },
+  {
+   "start": 900.72,
+   "end": 906.54,
+   "speaker": null,
+   "text": "the biggest thing that I want people to hear. There's no sentient, there's no sapience,"
+  },
+  {
+   "start": 906.64,
+   "end": 912.7,
+   "speaker": null,
+   "text": "there's no consciousness. And I think that that's all a distraction for the amount of compute that"
+  },
+  {
+   "start": 912.7,
+   "end": 919.02,
+   "speaker": null,
+   "text": "these models really take so I'm like can we make it like a utility and everybody uses it sort of"
+  },
+  {
+   "start": 919.02,
+   "end": 927.38,
+   "speaker": null,
+   "text": "like a dictionary and then you know we're good to go or like a thesaurus and I just I I really do"
+  },
+  {
+   "start": 927.38,
+   "end": 933.04,
+   "speaker": null,
+   "text": "think that when you're using the generative transformer to generate transformations that's"
+  },
+  {
+   "start": 933.04,
+   "end": 939.54,
+   "speaker": null,
+   "text": "the big difference that I'm trying to get people to see is like with the ontology as the map and"
+  },
+  {
+   "start": 939.54,
+   "end": 951.62,
+   "speaker": null,
+   "text": "And actually, GPT gave me this analogy, and it's very good at analogies and metaphors because of how it's built and, you know, clustering and all of the things that happen behind the scenes."
+  },
+  {
+   "start": 952.1,
+   "end": 966.62,
+   "speaker": null,
+   "text": "So when you're using an ontology with our conversational AI or with our cats and you own a toy store, if you want to ask that cat about any toy in your toy store, you'll have that ontology to tell you about any toy in your toy store."
+  },
+  {
+   "start": 967.1,
+   "end": 972.14,
+   "speaker": null,
+   "text": "If you ask the cat about a toy that's not in your toy store, it will tell you it's not in your toy store."
+  },
+  {
+   "start": 972.46,
+   "end": 976.38,
+   "speaker": null,
+   "text": "If you do the same thing to ChatGPT, it's going to tell you about a toy that doesn't exist."
+  },
+  {
+   "start": 987.24,
+   "end": 991.08,
+   "speaker": null,
+   "text": "So, Beth, that was a fantastic explanation, and I'm learning a lot."
+  },
+  {
+   "start": 991.32,
+   "end": 994.06,
+   "speaker": null,
+   "text": "Daniel is quite the expert in this area himself, but I'm not."
+  },
+  {
+   "start": 994.64,
+   "end": 1001.84,
+   "speaker": null,
+   "text": "But as we were coming into the break, you made a point that has been weighing on me for the last moment or two as you were finishing up."
+  },
+  {
+   "start": 1001.84,
+   "end": 1021.7,
+   "speaker": null,
+   "text": "And that was, as you are a user and you're interacting with this capability, remarkable capability that's really taken all of our attention this year, you pointed out that it's really important for that user not to infer intelligence, not to infer a consciousness in that."
+  },
+  {
+   "start": 1022.1,
+   "end": 1030.72,
+   "speaker": null,
+   "text": "I would argue that that, for the typical user out there, someone who's not in the AI space and doesn't have an understanding of these, that's a really hard ask."
+  },
+  {
+   "start": 1031.44,
+   "end": 1044.8,
+   "speaker": null,
+   "text": "And I'm definitely, with this year, with GPT Everything, chat, GPT-4 has been out this last week, and as we're recording this, and I'm talking to a lot of people, and I think they're really struggling with that."
+  },
+  {
+   "start": 1044.8,
+   "end": 1049.26,
+   "speaker": null,
+   "text": "So you kind of gave that direction, but I think that's easy for us."
+  },
+  {
+   "start": 1049.42,
+   "end": 1051.86,
+   "speaker": null,
+   "text": "I think that's a tall order for people not in the space."
+  },
+  {
+   "start": 1052.42,
+   "end": 1056.76,
+   "speaker": null,
+   "text": "And a lot of people, a lot of our audience are people kind of coming into this and learning about it."
+  },
+  {
+   "start": 1056.76,
+   "end": 1068.3,
+   "speaker": null,
+   "text": "Can you provide some guidance in how you keep that separate and what it means and how you should use this new capability as people are now engaging?"
+  },
+  {
+   "start": 1068.4,
+   "end": 1072.06,
+   "speaker": null,
+   "text": "Because it's changing the way we're all operating day to day."
+  },
+  {
+   "start": 1072.18,
+   "end": 1077.62,
+   "speaker": null,
+   "text": "Even non-technical people who have never really done any AI are now going to chat GPT and things."
+  },
+  {
+   "start": 1077.8,
+   "end": 1085.94,
+   "speaker": null,
+   "text": "And we're really at a moment where people need to understand how to appropriately engage this brand new technology."
+  },
+  {
+   "start": 1085.94,
+   "end": 1103.26,
+   "speaker": null,
+   "text": "I think that it's a combination of things. But, you know, I think that TLDR, go out and use it and use it as much as possible and ask it about yourself, ask it about things that you know. And, you know, the way to really understand how something works."
+  },
+  {
+   "start": 1103.26,
+   "end": 1127.36,
+   "speaker": null,
+   "text": "And, you know, remember, we're in the realm of cognitive science that binds philosophy, psychology, and computer science. And I think that really, when you understand that it is a generative transformer, it generates transformations. It does not have the understanding to have consciousness or sentience."
+  },
+  {
+   "start": 1127.36,
+   "end": 1135.5,
+   "speaker": null,
+   "text": "it doesn't understand what you're saying, it's a stochastic parrot. It mimics language. So it"
+  },
+  {
+   "start": 1135.5,
+   "end": 1142.7,
+   "speaker": null,
+   "text": "mimics what you're saying based on the syntactical rules of that language. And it's incredibly good"
+  },
+  {
+   "start": 1142.7,
+   "end": 1150.44,
+   "speaker": null,
+   "text": "because it's been fed a huge amount of data. So if I'm having a conversation at work with somebody"
+  },
+  {
+   "start": 1150.44,
+   "end": 1154.98,
+   "speaker": null,
+   "text": "who's not a technologist, they might be in a marketing department or something like that."
+  },
+  {
+   "start": 1155.54,
+   "end": 1160.74,
+   "speaker": null,
+   "text": "How does that change how they're engaging in terms of how they should be thinking about"
+  },
+  {
+   "start": 1160.74,
+   "end": 1160.96,
+   "speaker": null,
+   "text": "it?"
+  },
+  {
+   "start": 1161.2,
+   "end": 1167.0,
+   "speaker": null,
+   "text": "Because I would argue that that's a tall order to actually get, you can say that to someone"
+  },
+  {
+   "start": 1167.0,
+   "end": 1167.56,
+   "speaker": null,
+   "text": "and they'll say."
+  },
+  {
+   "start": 1168.02,
+   "end": 1168.16,
+   "speaker": null,
+   "text": "Right."
+  },
+  {
+   "start": 1168.34,
+   "end": 1168.56,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 1168.58,
+   "end": 1171.98,
+   "speaker": null,
+   "text": "Ask it about a product that you are not selling, that you're not marketing."
+  },
+  {
+   "start": 1172.36,
+   "end": 1179.3,
+   "speaker": null,
+   "text": "You know, ask it about something, you know, and you know, to be true and ask it to say,"
+  },
+  {
+   "start": 1179.3,
+   "end": 1183.12,
+   "speaker": null,
+   "text": "you know, I, I would like you to market a blue tomato."
+  },
+  {
+   "start": 1183.12,
+   "end": 1189.3,
+   "speaker": null,
+   "text": "we have blue tomatoes blue tomatoes grow on trees could you market that for me and it will give you"
+  },
+  {
+   "start": 1189.3,
+   "end": 1196.28,
+   "speaker": null,
+   "text": "marketing for blue tomatoes that grow on trees and so I really want people to come from a space"
+  },
+  {
+   "start": 1196.28,
+   "end": 1203.72,
+   "speaker": null,
+   "text": "of abundance not scarcity I really want people to think about what do they have right now and what"
+  },
+  {
+   "start": 1203.72,
+   "end": 1213.1,
+   "speaker": null,
+   "text": "every human being has is their own experience. And what this AI has been trained on is a very"
+  },
+  {
+   "start": 1213.1,
+   "end": 1218.7,
+   "speaker": null,
+   "text": "small number of people's experience who have been on the internet and been writing on the internet."
+  },
+  {
+   "start": 1219.52,
+   "end": 1227.46,
+   "speaker": null,
+   "text": "And so my opinion is that every single human being is already impacted by AI, they should be"
+  },
+  {
+   "start": 1227.46,
+   "end": 1233.8,
+   "speaker": null,
+   "text": "using it. And they should be using it in a way that, you know, I used it to help my daughter"
+  },
+  {
+   "start": 1233.8,
+   "end": 1240.94,
+   "speaker": null,
+   "text": "come up with an analogy on reciprocals. I asked it to come up with a good metaphor in order to"
+  },
+  {
+   "start": 1240.94,
+   "end": 1246.96,
+   "speaker": null,
+   "text": "explain, you know, what an ontology does. You know, there's so many different things that"
+  },
+  {
+   "start": 1246.96,
+   "end": 1254.84,
+   "speaker": null,
+   "text": "you can use it for. And I really think that the best way that people can do is go out and use it"
+  },
+  {
+   "start": 1254.84,
+   "end": 1261.1,
+   "speaker": null,
+   "text": "and ask it about things that you know. Many authors are like, oh, so I wrote 10 books, not"
+  },
+  {
+   "start": 1261.1,
+   "end": 1267.92,
+   "speaker": null,
+   "text": "four. You know, I mean, people are starting to see that it's going to generate the next proper"
+  },
+  {
+   "start": 1267.92,
+   "end": 1275.84,
+   "speaker": null,
+   "text": "noun, the next predicate, the next syntactically correct. And I'm, you know, doing it in a sentence,"
+  },
+  {
+   "start": 1275.84,
+   "end": 1283.04,
+   "speaker": null,
+   "text": "but it's so smart because it has been fed so much data. But here's a myth. You know, I talked"
+  },
+  {
+   "start": 1283.04,
+   "end": 1289.96,
+   "speaker": null,
+   "text": "a lot technically about using ontologies and knowledge graphs and concept hierarchies and"
+  },
+  {
+   "start": 1289.96,
+   "end": 1297.24,
+   "speaker": null,
+   "text": "you know all these things but here you go all of what I just talked about can run on something that"
+  },
+  {
+   "start": 1297.24,
+   "end": 1305.3,
+   "speaker": null,
+   "text": "was like the very first iPhone one the myth you do not need big data and big honking machines to"
+  },
+  {
+   "start": 1305.3,
+   "end": 1313.08,
+   "speaker": null,
+   "text": "create AI. And I would ask, who does that myth serve? And if everyone could understand how to"
+  },
+  {
+   "start": 1313.08,
+   "end": 1318.4,
+   "speaker": null,
+   "text": "use the data that they have that is special to them, that they understand that they, like,"
+  },
+  {
+   "start": 1318.46,
+   "end": 1324.42,
+   "speaker": null,
+   "text": "if you take your grandfather's journals and put them into an AI so that you can have a conversation"
+  },
+  {
+   "start": 1324.42,
+   "end": 1331.7,
+   "speaker": null,
+   "text": "with your grandfather, this is what the technology is enabling us to do. And we want it to be"
+  },
+  {
+   "start": 1331.7,
+   "end": 1337.36,
+   "speaker": null,
+   "text": "distributed to every human on earth, because every human on earth is being impacted by AI."
+  },
+  {
+   "start": 1338.08,
+   "end": 1343.42,
+   "speaker": null,
+   "text": "Yeah. And I don't know if you can talk at all. One of the things I love how you brought out this"
+  },
+  {
+   "start": 1343.42,
+   "end": 1350.1,
+   "speaker": null,
+   "text": "element of people being able to bring their own data to the table, kind of combined with the fact"
+  },
+  {
+   "start": 1350.1,
+   "end": 1354.5,
+   "speaker": null,
+   "text": "of them being able to run this, maybe even on their own hardware. How shocking would that be?"
+  },
+  {
+   "start": 1354.5,
+   "end": 1369.0,
+   "speaker": null,
+   "text": "And I love that also because, like, I think that there's a real concern that I've been having over time of just how Western and English focused most of this conversational AI is."
+  },
+  {
+   "start": 1369.64,
+   "end": 1382.32,
+   "speaker": null,
+   "text": "And the fact is that, like, we come to the NLP table with these biases that say, like, oh, wouldn't it be great if every language community in the world had a translated version of Wikipedia?"
+  },
+  {
+   "start": 1382.32,
+   "end": 1384.46,
+   "speaker": null,
+   "text": "And that concept makes sense to us."
+  },
+  {
+   "start": 1384.46,
+   "end": 1388.04,
+   "speaker": null,
+   "text": "But the reality is some language communities, they don't want that."
+  },
+  {
+   "start": 1388.12,
+   "end": 1390.42,
+   "speaker": null,
+   "text": "It's explicitly not how they use their language."
+  },
+  {
+   "start": 1390.42,
+   "end": 1396.02,
+   "speaker": null,
+   "text": "And they want to use their language in a community setting, maybe for storytelling or"
+  },
+  {
+   "start": 1396.02,
+   "end": 1397.88,
+   "speaker": null,
+   "text": "maybe for like whatever it is."
+  },
+  {
+   "start": 1397.88,
+   "end": 1401.86,
+   "speaker": null,
+   "text": "And they would rather bring a different kind of data to the table."
+  },
+  {
+   "start": 1402.0,
+   "end": 1405.58,
+   "speaker": null,
+   "text": "So I think that that also helps in this regard."
+  },
+  {
+   "start": 1405.58,
+   "end": 1419.54,
+   "speaker": null,
+   "text": "I don't know if you've also seen like in the ontology space or the knowledge graph space, how do you think about like, I guess, bias and like the availability of data?"
+  },
+  {
+   "start": 1419.62,
+   "end": 1422.34,
+   "speaker": null,
+   "text": "Because that's a big topic with these large language models, right?"
+  },
+  {
+   "start": 1422.42,
+   "end": 1428.66,
+   "speaker": null,
+   "text": "Is like if you're just using them for generation, they come loaded with what they're trained with, right?"
+  },
+  {
+   "start": 1428.66,
+   "end": 1436.34,
+   "speaker": null,
+   "text": "You know, I was stunned at how quickly the models are able to statistically generate the language."
+  },
+  {
+   "start": 1436.34,
+   "end": 1447.54,
+   "speaker": null,
+   "text": "And, you know, just we used to make fun of like, you know, natural language processing, statistically generating language like, you know, it's abhorrent and it's such an oxymoron in so many ways."
+  },
+  {
+   "start": 1447.96,
+   "end": 1455.58,
+   "speaker": null,
+   "text": "There's actually a really great article by Karen Hale about the Maori people and what they are doing with artificial intelligence."
+  },
+  {
+   "start": 1455.58,
+   "end": 1463.48,
+   "speaker": null,
+   "text": "And I'd love to link that just because it was from MIT and it was fantastic review and really speaks to what you were saying about that."
+  },
+  {
+   "start": 1464.02,
+   "end": 1470.78,
+   "speaker": null,
+   "text": "As far as bias, again, I'm going to go back to cognitive science, you know, philosophy."
+  },
+  {
+   "start": 1471.1,
+   "end": 1474.04,
+   "speaker": null,
+   "text": "How do you know what you know? Psychology."
+  },
+  {
+   "start": 1474.46,
+   "end": 1478.44,
+   "speaker": null,
+   "text": "How do you make sure that you are not using your powers to manipulate humans?"
+  },
+  {
+   "start": 1478.72,
+   "end": 1483.36,
+   "speaker": null,
+   "text": "Seriously, like just put some ethics there and then computer science."
+  },
+  {
+   "start": 1483.36,
+   "end": 1493.32,
+   "speaker": null,
+   "text": "So when you're talking about bias and, you know, there's a cognitive codex and it's like 188 cognitive biases and counting."
+  },
+  {
+   "start": 1494.22,
+   "end": 1503.16,
+   "speaker": null,
+   "text": "And one of the best ways that I did this when I was still in IBM is I started the Trustworthy AI Center of Excellence."
+  },
+  {
+   "start": 1503.72,
+   "end": 1509.68,
+   "speaker": null,
+   "text": "And many of my peers are still they're so strong and what they're doing is amazing."
+  },
+  {
+   "start": 1509.68,
+   "end": 1517.36,
+   "speaker": null,
+   "text": "but what I wanted to do with bias is we did some modeling on the Titanic and we did some predictions"
+  },
+  {
+   "start": 1517.36,
+   "end": 1524.8,
+   "speaker": null,
+   "text": "on whether somebody was going to live or die based on their class in order to show the social bias of"
+  },
+  {
+   "start": 1524.8,
+   "end": 1529.82,
+   "speaker": null,
+   "text": "the time because the person in steerage would never have gotten a lifeboat and I use that"
+  },
+  {
+   "start": 1529.82,
+   "end": 1537.04,
+   "speaker": null,
+   "text": "explicitly to talk about bias and what you said about the very small you didn't use the word"
+  },
+  {
+   "start": 1537.04,
+   "end": 1542.76,
+   "speaker": null,
+   "text": "homogeneous, but like Western kind of culture that we're sort of codifying into this AI,"
+  },
+  {
+   "start": 1543.56,
+   "end": 1550.2,
+   "speaker": null,
+   "text": "we have got to have a wider variance, we have got to have more diversity. And that's why we really"
+  },
+  {
+   "start": 1550.2,
+   "end": 1557.7,
+   "speaker": null,
+   "text": "need to be able to give everyone the ability to build their own without having to build their own"
+  },
+  {
+   "start": 1557.7,
+   "end": 1562.68,
+   "speaker": null,
+   "text": "generative model. Can you talk a little bit about like how to do that? Because this is a topic that"
+  },
+  {
+   "start": 1562.68,
+   "end": 1568.2,
+   "speaker": null,
+   "text": "we've talked about in different ways over a number of episodes. It's very hard to get it out"
+  },
+  {
+   "start": 1568.2,
+   "end": 1574.26,
+   "speaker": null,
+   "text": "there. It is definitely not an equal world. That's right. Access. Yeah. Can you talk a little"
+  },
+  {
+   "start": 1574.26,
+   "end": 1579.98,
+   "speaker": null,
+   "text": "bit about access and how you create that and how that becomes possible? Well, shameless plug,"
+  },
+  {
+   "start": 1579.98,
+   "end": 1587.68,
+   "speaker": null,
+   "text": "I'm looking for funding and investment. But, you know, I think that the ability to use the"
+  },
+  {
+   "start": 1587.68,
+   "end": 1594.46,
+   "speaker": null,
+   "text": "combination of like knowledge graphs and semantics and you know being able to access these generative"
+  },
+  {
+   "start": 1594.46,
+   "end": 1600.0,
+   "speaker": null,
+   "text": "models and one of the things that i did with the orchestration and the reason that i use sort of the"
+  },
+  {
+   "start": 1600.0,
+   "end": 1606.42,
+   "speaker": null,
+   "text": "corpus driven and dump a bunch of stuff into open search is to make it small enough and accessible"
+  },
+  {
+   "start": 1606.42,
+   "end": 1613.0,
+   "speaker": null,
+   "text": "by as many people as possible so just use the access to the generation to generate all the"
+  },
+  {
+   "start": 1613.0,
+   "end": 1619.0,
+   "speaker": null,
+   "text": "variants that you need but eventually you're done you don't need any more and you have that stored"
+  },
+  {
+   "start": 1619.0,
+   "end": 1626.48,
+   "speaker": null,
+   "text": "in a corpus so you can access that as much as you want and so it's really about like how do we use"
+  },
+  {
+   "start": 1626.48,
+   "end": 1634.22,
+   "speaker": null,
+   "text": "the generative ai more as a utility that everybody uses instead of creating i call them cheese"
+  },
+  {
+   "start": 1634.22,
+   "end": 1639.68,
+   "speaker": null,
+   "text": "graters because that's how i think of the generative model is they cheese grate the text"
+  },
+  {
+   "start": 1639.68,
+   "end": 1644.48,
+   "speaker": null,
+   "text": "and then they sort of glue it back together or stitch it back together with duct tape or"
+  },
+  {
+   "start": 1644.48,
+   "end": 1654.58,
+   "speaker": null,
+   "text": "you know whatever but I mean it's codifying so much of our western notion of ideas if you go to"
+  },
+  {
+   "start": 1654.58,
+   "end": 1661.52,
+   "speaker": null,
+   "text": "aboriginal societies their construct of time is entirely different like if you're facing the west"
+  },
+  {
+   "start": 1661.52,
+   "end": 1667.1,
+   "speaker": null,
+   "text": "or the north or the east their concept of time is different and that's expressive in their language"
+  },
+  {
+   "start": 1667.1,
+   "end": 1677.44,
+   "speaker": null,
+   "text": "So to think that we have created a generative model that can encompass all of our world is not correct."
+  },
+  {
+   "start": 1677.58,
+   "end": 1680.64,
+   "speaker": null,
+   "text": "We can do so much more if we have a wide variant."
+  },
+  {
+   "start": 1681.16,
+   "end": 1686.34,
+   "speaker": null,
+   "text": "Have you guys heard of the diversity prediction theorem or the wisdom of the crowd?"
+  },
+  {
+   "start": 1686.84,
+   "end": 1687.26,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 1687.6,
+   "end": 1689.74,
+   "speaker": null,
+   "text": "To me, it's the secret of the universe."
+  },
+  {
+   "start": 1690.04,
+   "end": 1693.1,
+   "speaker": null,
+   "text": "Like the wider your variants, the more standard your mean."
+  },
+  {
+   "start": 1693.1,
+   "end": 1701.98,
+   "speaker": null,
+   "text": "Like the closer to truth that we want to get to, the more diverse human neocortexes that we need to get there."
+  },
+  {
+   "start": 1702.6,
+   "end": 1712.02,
+   "speaker": null,
+   "text": "So I'm a big proponent of, you know, to really answer your question, Chris, we need to make the generative model something that is accessible."
+  },
+  {
+   "start": 1712.54,
+   "end": 1718.12,
+   "speaker": null,
+   "text": "And OpenAI has done a really great job of like making it accessible to a wide range of people."
+  },
+  {
+   "start": 1718.12,
+   "end": 1724.08,
+   "speaker": null,
+   "text": "but I was talking to you know my parents today and they were like we don't even know how to access"
+  },
+  {
+   "start": 1724.08,
+   "end": 1729.5,
+   "speaker": null,
+   "text": "that but I think I went to Google and it might have done something because it gave me a weird"
+  },
+  {
+   "start": 1729.5,
+   "end": 1734.66,
+   "speaker": null,
+   "text": "response so I shut it down and then I tried to go to the other thing I was like oh good so we"
+  },
+  {
+   "start": 1734.66,
+   "end": 1741.3,
+   "speaker": null,
+   "text": "need to be better about really making sure that people understand that they are accessing"
+  },
+  {
+   "start": 1741.3,
+   "end": 1747.4,
+   "speaker": null,
+   "text": "just a generative model that's it I think that's one of the one of the challenges I see"
+  },
+  {
+   "start": 1747.4,
+   "end": 1753.32,
+   "speaker": null,
+   "text": "is we're here in this AI community, you know, and we're a tiny little slice of that in this episode"
+  },
+  {
+   "start": 1753.32,
+   "end": 1759.74,
+   "speaker": null,
+   "text": "as we talk. But at the same time, I participate in other communities that are not technical at all."
+  },
+  {
+   "start": 1759.82,
+   "end": 1764.32,
+   "speaker": null,
+   "text": "And the other participants in those communities are not technical. And I think that's the challenge"
+  },
+  {
+   "start": 1764.32,
+   "end": 1769.12,
+   "speaker": null,
+   "text": "is trying to do exactly what you said with people who otherwise not just don't have access, don't"
+  },
+  {
+   "start": 1769.12,
+   "end": 1776.32,
+   "speaker": null,
+   "text": "even know it exists in a lot of cases. So yeah, I used to say in a friend of mine reminded me of"
+  },
+  {
+   "start": 1776.32,
+   "end": 1783.4,
+   "speaker": null,
+   "text": "this a long time ago, but there's no hand waving in math. So if somebody is not explaining how"
+  },
+  {
+   "start": 1783.4,
+   "end": 1791.18,
+   "speaker": null,
+   "text": "they got to the prediction or how the model works or saying it's proprietary or shoving a bunch of"
+  },
+  {
+   "start": 1791.18,
+   "end": 1795.58,
+   "speaker": null,
+   "text": "data into a neural net to have it guess the features, you know, engineering, they're probably"
+  },
+  {
+   "start": 1795.58,
+   "end": 1802.34,
+   "speaker": null,
+   "text": "hitting the easy button. They're not doing the work. And I come by that honestly, because I think"
+  },
+  {
+   "start": 1802.34,
+   "end": 1808.14,
+   "speaker": null,
+   "text": "that people need to understand there's no hand waving in math. We need to stop thinking that"
+  },
+  {
+   "start": 1808.14,
+   "end": 1814.12,
+   "speaker": null,
+   "text": "just because it's AI or just because it's statistics. You've heard the Mark Twain quote?"
+  },
+  {
+   "start": 1814.74,
+   "end": 1817.34,
+   "speaker": null,
+   "text": "Is it a statistics quote? I probably should have."
+  },
+  {
+   "start": 1817.84,
+   "end": 1819.54,
+   "speaker": null,
+   "text": "Lies, damn lies and statistics."
+  },
+  {
+   "start": 1819.54,
+   "end": 1831.04,
+   "speaker": null,
+   "text": "Yes. So it's just statistically 2013-ish, 10 years ago. Goodness. Jennifer Goldbleck,"
+  },
+  {
+   "start": 1831.04,
+   "end": 1837.12,
+   "speaker": null,
+   "text": "social scientist, gets on the TED stage, tells the world that she can statistically"
+  },
+  {
+   "start": 1837.12,
+   "end": 1842.58,
+   "speaker": null,
+   "text": "predict whether you have done drugs or not based on five of your likes on Facebook."
+  },
+  {
+   "start": 1843.22,
+   "end": 1849.58,
+   "speaker": null,
+   "text": "And I was like, hallelujah, everybody understands. Everybody sees it, right? Everybody understands"
+  },
+  {
+   "start": 1849.58,
+   "end": 1857.84,
+   "speaker": null,
+   "text": "that we can now predict these things statistically if we have enough data. And no, I still don't"
+  },
+  {
+   "start": 1857.84,
+   "end": 1864.78,
+   "speaker": null,
+   "text": "think that people can get that. And we need to teach, like I taught my kids probability through"
+  },
+  {
+   "start": 1864.78,
+   "end": 1873.6,
+   "speaker": null,
+   "text": "poker. Like we can teach this to people so that they understand that it's only statistically"
+  },
+  {
+   "start": 1873.6,
+   "end": 1883.62,
+   "speaker": null,
+   "text": "accurate to a certain probability. So if it's 97% accurate, what does 3% look like? What's your test"
+  },
+  {
+   "start": 1883.62,
+   "end": 1892.42,
+   "speaker": null,
+   "text": "reliability for that 3%. Is that 3% going to give you that same answer every single time? And if not,"
+  },
+  {
+   "start": 1892.86,
+   "end": 1898.38,
+   "speaker": null,
+   "text": "it's not science. I love so much about this conversation. And one of the things that I was"
+  },
+  {
+   "start": 1898.38,
+   "end": 1906.76,
+   "speaker": null,
+   "text": "thinking about in my own context is like my own tendency to not give users enough credit. So like"
+  },
+  {
+   "start": 1906.76,
+   "end": 1912.32,
+   "speaker": null,
+   "text": "one of the things that happens when like we anthropomorphize AI and like talk about it in"
+  },
+  {
+   "start": 1912.32,
+   "end": 1917.64,
+   "speaker": null,
+   "text": "these different ways is you know there's a tendency to like maybe think it's always right or it has"
+  },
+  {
+   "start": 1917.64,
+   "end": 1923.26,
+   "speaker": null,
+   "text": "more like you're talking about more intelligence than it really does have but I've also found where"
+  },
+  {
+   "start": 1923.26,
+   "end": 1927.86,
+   "speaker": null,
+   "text": "it's whether it's like family members in my own life who aren't involved in the AI world and"
+  },
+  {
+   "start": 1927.86,
+   "end": 1935.02,
+   "speaker": null,
+   "text": "they're using chat GPT a lot of times they interact with it more responsibly I feel than"
+  },
+  {
+   "start": 1935.02,
+   "end": 1941.24,
+   "speaker": null,
+   "text": "some colleagues in the AI world in the sense that like my like my brother-in-law Jack I don't know"
+  },
+  {
+   "start": 1941.24,
+   "end": 1948.44,
+   "speaker": null,
+   "text": "if you're listening. Hey, if out there like he we were talking last night over tacos and he had"
+  },
+  {
+   "start": 1948.44,
+   "end": 1955.8,
+   "speaker": null,
+   "text": "like used chat GPT to write up some like speech or something that he was giving at work. And I'm"
+  },
+  {
+   "start": 1955.8,
+   "end": 1960.82,
+   "speaker": null,
+   "text": "like, oh, so you like wrote that with chat GPT. And he's like, yeah, like I used it. But I what"
+  },
+  {
+   "start": 1960.82,
+   "end": 1966.82,
+   "speaker": null,
+   "text": "I do is I don't like just have it generate it for me. I'll just like type as fast as I can and just"
+  },
+  {
+   "start": 1966.82,
+   "end": 1971.08,
+   "speaker": null,
+   "text": "have it rephrase it into something good that's grammatically correct. And I'm like, wow, that's"
+  },
+  {
+   "start": 1971.08,
+   "end": 1976.88,
+   "speaker": null,
+   "text": "like yeah go for it that's really good like that's awesome because like that's a great way or like"
+  },
+  {
+   "start": 1976.88,
+   "end": 1982.38,
+   "speaker": null,
+   "text": "I'm thinking of teams that we work with in in India in my day job I was talking to someone and"
+  },
+  {
+   "start": 1982.38,
+   "end": 1988.04,
+   "speaker": null,
+   "text": "like some people would say like oh we can't like just output machine translations because like they"
+  },
+  {
+   "start": 1988.04,
+   "end": 1993.54,
+   "speaker": null,
+   "text": "won't post edit them and like make them good or like look for corrections and in fact like"
+  },
+  {
+   "start": 1993.54,
+   "end": 1998.5,
+   "speaker": null,
+   "text": "you know translation teams are working with in India they know it's a machine translation they're"
+  },
+  {
+   "start": 1998.5,
+   "end": 2003.12,
+   "speaker": null,
+   "text": "just happy they don't have to type as much because typing is really difficult in in their language"
+  },
+  {
+   "start": 2003.12,
+   "end": 2009.6,
+   "speaker": null,
+   "text": "right like they're fine to post edit it so yeah I'm wondering if you've seen this as well and like"
+  },
+  {
+   "start": 2009.6,
+   "end": 2015.68,
+   "speaker": null,
+   "text": "if you have any recommendations specifically after working with users in conversational interfaces"
+  },
+  {
+   "start": 2015.68,
+   "end": 2021.98,
+   "speaker": null,
+   "text": "which can seem kind of like human like like it's like you're having a conversation how do you set"
+  },
+  {
+   "start": 2021.98,
+   "end": 2029.84,
+   "speaker": null,
+   "text": "up an interface? How do you set up a system such that it like produces useful behavior and like"
+  },
+  {
+   "start": 2029.84,
+   "end": 2035.24,
+   "speaker": null,
+   "text": "promotes the right type of usage? You know, I started playing with very earlier versions of"
+  },
+  {
+   "start": 2035.24,
+   "end": 2041.86,
+   "speaker": null,
+   "text": "GPT. And so we strung them up in Slack. And we did that on purpose because we didn't want to deal"
+  },
+  {
+   "start": 2041.86,
+   "end": 2045.86,
+   "speaker": null,
+   "text": "with identity access management and all the other stuff. And Slack's a great interface for plugging"
+  },
+  {
+   "start": 2045.86,
+   "end": 2052.74,
+   "speaker": null,
+   "text": "things in. But it's also really something that, you know, I was the anthropologist. And when we"
+  },
+  {
+   "start": 2052.74,
+   "end": 2057.72,
+   "speaker": null,
+   "text": "installed Slack and the largest enterprise in IBM, I watched, you know, the people going,"
+  },
+  {
+   "start": 2057.92,
+   "end": 2062.86,
+   "speaker": null,
+   "text": "oh, my gosh, what's the protocol? And really, when you deal with like, really senior executives,"
+  },
+  {
+   "start": 2062.86,
+   "end": 2067.58,
+   "speaker": null,
+   "text": "they're like, wait, this is persistent. This is kept forever. What do you know, what are we doing?"
+  },
+  {
+   "start": 2067.58,
+   "end": 2069.1,
+   "speaker": null,
+   "text": "How do I respond to this gift?"
+  },
+  {
+   "start": 2069.1,
+   "end": 2076.38,
+   "speaker": null,
+   "text": "that's right that's right and so and so like you know I had I had a lot of what you would call"
+  },
+  {
+   "start": 2076.38,
+   "end": 2082.74,
+   "speaker": null,
+   "text": "training in trying to get people to understand this new modality of communication so we were"
+  },
+  {
+   "start": 2082.74,
+   "end": 2088.18,
+   "speaker": null,
+   "text": "playing around with the bots and we wanted the bots to talk to each other and so we use the cats"
+  },
+  {
+   "start": 2088.18,
+   "end": 2094.62,
+   "speaker": null,
+   "text": "now to test out what we're doing and you know we talked a little bit earlier about like setting up"
+  },
+  {
+   "start": 2094.62,
+   "end": 2099.34,
+   "speaker": null,
+   "text": "an iframe or a web page that just like, you know, strung up to open AI and you can ask it any"
+  },
+  {
+   "start": 2099.34,
+   "end": 2106.62,
+   "speaker": null,
+   "text": "question you want. But if that AI doesn't give the answer that you like and it causes your customer"
+  },
+  {
+   "start": 2106.62,
+   "end": 2114.82,
+   "speaker": null,
+   "text": "to not trust you, that's a big deal. So you really want it to be tested. And so we use the, we use"
+  },
+  {
+   "start": 2114.82,
+   "end": 2119.58,
+   "speaker": null,
+   "text": "the cats to test the cats or the cats to make kittens or the cats to test the kittens or the"
+  },
+  {
+   "start": 2119.58,
+   "end": 2125.98,
+   "speaker": null,
+   "text": "cats to test the intents or you know and this is the the joy of having some of this automated"
+  },
+  {
+   "start": 2125.98,
+   "end": 2132.08,
+   "speaker": null,
+   "text": "and when we were you know back in the day when you used to do like conversational ai and that you"
+  },
+  {
+   "start": 2132.08,
+   "end": 2137.02,
+   "speaker": null,
+   "text": "you would do like you know either dialogue flow or corpus driven it was always the it group that"
+  },
+  {
+   "start": 2137.02,
+   "end": 2141.44,
+   "speaker": null,
+   "text": "had to do like give me a hundred variations of how somebody would say this give me a thousand"
+  },
+  {
+   "start": 2141.44,
+   "end": 2146.88,
+   "speaker": null,
+   "text": "variations of how somebody would say that give me 16 synonyms for this give me 17 synonyms for that"
+  },
+  {
+   "start": 2146.88,
+   "end": 2154.92,
+   "speaker": null,
+   "text": "so we're using it all the time because again it's great at generating variations one of the ways"
+  },
+  {
+   "start": 2154.92,
+   "end": 2161.16,
+   "speaker": null,
+   "text": "that I used it with teachers and students and I get to work with this amazing university"
+  },
+  {
+   "start": 2161.16,
+   "end": 2166.76,
+   "speaker": null,
+   "text": "Maryville University that is truly transforming education and they're doing such amazing things"
+  },
+  {
+   "start": 2166.76,
+   "end": 2173.0,
+   "speaker": null,
+   "text": "with my friend Phil Kumarny who used to be SVP of innovation at Salesforce we're doing great things"
+  },
+  {
+   "start": 2173.0,
+   "end": 2181.72,
+   "speaker": null,
+   "text": "there and I got to do a fantastic workshop with all of the teachers and the faculty and they came"
+  },
+  {
+   "start": 2181.72,
+   "end": 2187.76,
+   "speaker": null,
+   "text": "to my session really kind of skeptical and they left my session going oh my gosh I now understand"
+  },
+  {
+   "start": 2187.76,
+   "end": 2195.06,
+   "speaker": null,
+   "text": "how to use this and what I did is I had chat GPT list out 50 things that a teacher does all day"
+  },
+  {
+   "start": 2195.06,
+   "end": 2201.52,
+   "speaker": null,
+   "text": "and then I had chat GPT list out 50 things that a student does all day and then I had the teachers"
+  },
+  {
+   "start": 2201.52,
+   "end": 2208.74,
+   "speaker": null,
+   "text": "and the students, I had 138 people on a Miro board working together for 15 minutes. And I'm"
+  },
+  {
+   "start": 2208.74,
+   "end": 2212.48,
+   "speaker": null,
+   "text": "like, what are you going to eliminate? What are you going to raise up? What are you going to reduce?"
+  },
+  {
+   "start": 2212.56,
+   "end": 2218.22,
+   "speaker": null,
+   "text": "And what are you going to create? And so give people an understanding of what the technology"
+  },
+  {
+   "start": 2218.22,
+   "end": 2225.2,
+   "speaker": null,
+   "text": "does. And then the messy middle between the skills that you have and the title or the role that you"
+  },
+  {
+   "start": 2225.2,
+   "end": 2230.26,
+   "speaker": null,
+   "text": "have, it's what do you do all day? Like, what do people do all day? I'm like, Richard's scary."
+  },
+  {
+   "start": 2230.26,
+   "end": 2238.5,
+   "speaker": null,
+   "text": "1968 but like when you're doing that you're like wait a second I don't in gosh when I was a mom"
+  },
+  {
+   "start": 2238.5,
+   "end": 2243.7,
+   "speaker": null,
+   "text": "or like a mom of younger kids I guess I'm still a mom even though my child is 18 or one of them is"
+  },
+  {
+   "start": 2243.7,
+   "end": 2248.84,
+   "speaker": null,
+   "text": "anyway I digress like I would sit there and I'm like oh my gosh my head is hurting what do I do"
+  },
+  {
+   "start": 2248.84,
+   "end": 2255.78,
+   "speaker": null,
+   "text": "for dinner chat GPT give me a recipe with chicken and broccoli you know like it can be so useful for"
+  },
+  {
+   "start": 2255.78,
+   "end": 2263.54,
+   "speaker": null,
+   "text": "so many people to just generate what the idea needs, especially when you're tired or you're"
+  },
+  {
+   "start": 2263.54,
+   "end": 2269.68,
+   "speaker": null,
+   "text": "exhausted, or I definitely wouldn't want to fire your entire marketing team, but you know,"
+  },
+  {
+   "start": 2269.8,
+   "end": 2277.08,
+   "speaker": null,
+   "text": "because you want to keep it on, like on cue, but you really can use it to really augment your"
+  },
+  {
+   "start": 2277.08,
+   "end": 2282.84,
+   "speaker": null,
+   "text": "business and augment what you're doing. Just keep it in the realm of fiction and creativity,"
+  },
+  {
+   "start": 2282.84,
+   "end": 2288.72,
+   "speaker": null,
+   "text": "you know those kind of things and we haven't even talked about um you know some of the"
+  },
+  {
+   "start": 2288.72,
+   "end": 2297.14,
+   "speaker": null,
+   "text": "some of the art and the the creative expression and then i'm a huge fan of like you know especially"
+  },
+  {
+   "start": 2297.14,
+   "end": 2303.26,
+   "speaker": null,
+   "text": "for people who don't code i'm like go ahead program in it like get it to render some code"
+  },
+  {
+   "start": 2303.26,
+   "end": 2308.84,
+   "speaker": null,
+   "text": "for like a graph is so that you can see like a visualization and code's great because it kind of"
+  },
+  {
+   "start": 2308.84,
+   "end": 2315.48,
+   "speaker": null,
+   "text": "works or not. True. We've talked a lot about this sort of idea of knowledge graphs and ontologies"
+  },
+  {
+   "start": 2315.48,
+   "end": 2322.98,
+   "speaker": null,
+   "text": "as a reference that's domain specific and known in combination with generative models. Do you think"
+  },
+  {
+   "start": 2322.98,
+   "end": 2331.56,
+   "speaker": null,
+   "text": "there's a parallel in the sort of image, vision, audio space where like, I imagine, you know,"
+  },
+  {
+   "start": 2331.56,
+   "end": 2338.52,
+   "speaker": null,
+   "text": "groups are like, hey, I need to generate a new design for a web page, or I need to fill this"
+  },
+  {
+   "start": 2338.52,
+   "end": 2345.04,
+   "speaker": null,
+   "text": "empty room with furniture and, you know, I could generate a couch, but it'd be really nice if I"
+  },
+  {
+   "start": 2345.04,
+   "end": 2350.74,
+   "speaker": null,
+   "text": "knew that this couch existed and I could order it online and it's an actual couch that exists"
+  },
+  {
+   "start": 2350.74,
+   "end": 2357.96,
+   "speaker": null,
+   "text": "because otherwise I could sell this design to my client and now like I can't source the couch for"
+  },
+  {
+   "start": 2357.96,
+   "end": 2364.46,
+   "speaker": null,
+   "text": "my room. What are your thoughts on that in terms of maybe extending some of your ideas about"
+  },
+  {
+   "start": 2364.46,
+   "end": 2370.66,
+   "speaker": null,
+   "text": "combining knowledge graphs with generative models to more modalities than just text?"
+  },
+  {
+   "start": 2370.82,
+   "end": 2375.48,
+   "speaker": null,
+   "text": "We're in the realm of like, most human beings can't see the difference between 4k and 8k."
+  },
+  {
+   "start": 2375.7,
+   "end": 2381.14,
+   "speaker": null,
+   "text": "But you ask any artists to kind of look at and I've done a ton of work with me, you know,"
+  },
+  {
+   "start": 2381.14,
+   "end": 2386.8,
+   "speaker": null,
+   "text": "just playing around to it's like, it's kind of off. And you don't know why. So but it'll it will"
+  },
+  {
+   "start": 2386.8,
+   "end": 2392.62,
+   "speaker": null,
+   "text": "get better and better and better. So I think that what I hope will become more valuable is"
+  },
+  {
+   "start": 2392.62,
+   "end": 2399.9,
+   "speaker": null,
+   "text": "attribution and AI that can give actual attribution. And so you could do that with anything"
+  },
+  {
+   "start": 2399.9,
+   "end": 2405.98,
+   "speaker": null,
+   "text": "visual. You could do that with video. You can do that with, you know, any sort of, you know,"
+  },
+  {
+   "start": 2405.98,
+   "end": 2411.24,
+   "speaker": null,
+   "text": "as you were doing it with like kind of like a design or shopping. I was once having a conversation"
+  },
+  {
+   "start": 2411.24,
+   "end": 2420.0,
+   "speaker": null,
+   "text": "and again, this is the geek in me, but I'm like an AI can produce its own architecture and its"
+  },
+  {
+   "start": 2420.0,
+   "end": 2427.44,
+   "speaker": null,
+   "text": "own architectural diagrams or its own ERD. And that's where I think we should be going is for the"
+  },
+  {
+   "start": 2427.44,
+   "end": 2434.64,
+   "speaker": null,
+   "text": "AI to explain how it works in and of itself. And, you know, that's where we're going to potentially"
+  },
+  {
+   "start": 2434.64,
+   "end": 2441.48,
+   "speaker": null,
+   "text": "get to, you know, cognito ergo soon. But I think that it would be really cool if AI can start to"
+  },
+  {
+   "start": 2441.48,
+   "end": 2448.84,
+   "speaker": null,
+   "text": "think in terms of that, that three dimensionality. And I think that if you can get the AI to design"
+  },
+  {
+   "start": 2448.84,
+   "end": 2453.92,
+   "speaker": null,
+   "text": "how it's functioning and how it's working within itself, that's going to be far more"
+  },
+  {
+   "start": 2453.92,
+   "end": 2458.5,
+   "speaker": null,
+   "text": "valuable and, again, far more trusted because that's something that you're going to want"
+  },
+  {
+   "start": 2458.5,
+   "end": 2460.32,
+   "speaker": null,
+   "text": "to actually build a relationship with."
+  },
+  {
+   "start": 2460.7,
+   "end": 2465.94,
+   "speaker": null,
+   "text": "The big problem that I see with the generative transformers that are pre-trained right now"
+  },
+  {
+   "start": 2465.94,
+   "end": 2471.44,
+   "speaker": null,
+   "text": "is that they're pre-trained on data that was harvested without people's consent, which"
+  },
+  {
+   "start": 2471.44,
+   "end": 2474.32,
+   "speaker": null,
+   "text": "means that that data was potentially put there."
+  },
+  {
+   "start": 2474.32,
+   "end": 2479.38,
+   "speaker": null,
+   "text": "you know, I've been, I thought it was my job to lie to all of the search engines for the last,"
+  },
+  {
+   "start": 2479.66,
+   "end": 2488.34,
+   "speaker": null,
+   "text": "you know, at least 10 years. So, I mean, how good is that data? And my hypothesis,"
+  },
+  {
+   "start": 2488.74,
+   "end": 2493.66,
+   "speaker": null,
+   "text": "and I've played it out many times, is like when people interact with my cats, where it's AI that"
+  },
+  {
+   "start": 2493.66,
+   "end": 2500.62,
+   "speaker": null,
+   "text": "they trust, and AI that they know where the data comes from, it's an entirely different experience"
+  },
+  {
+   "start": 2500.62,
+   "end": 2506.6,
+   "speaker": null,
+   "text": "then you know back to your initial question Chris like when you're interacting with something that"
+  },
+  {
+   "start": 2506.6,
+   "end": 2511.22,
+   "speaker": null,
+   "text": "you don't know how it works and you don't know where the data comes from that is you know you're"
+  },
+  {
+   "start": 2511.22,
+   "end": 2517.4,
+   "speaker": null,
+   "text": "being told that it's fed data you're like what you know what it's such a different experience"
+  },
+  {
+   "start": 2517.4,
+   "end": 2523.62,
+   "speaker": null,
+   "text": "when you can interact with something you trust yeah it does change your perception coming into"
+  },
+  {
+   "start": 2523.62,
+   "end": 2528.68,
+   "speaker": null,
+   "text": "an interface knowing like oh this is I'm searching against my company's knowledge base"
+  },
+  {
+   "start": 2528.68,
+   "end": 2531.88,
+   "speaker": null,
+   "text": "or I'm searching against like a PDF of this book"
+  },
+  {
+   "start": 2531.88,
+   "end": 2533.32,
+   "speaker": null,
+   "text": "or, you know, whatever it is."
+  },
+  {
+   "start": 2533.76,
+   "end": 2535.86,
+   "speaker": null,
+   "text": "As we kind of draw to a close here,"
+  },
+  {
+   "start": 2535.94,
+   "end": 2540.62,
+   "speaker": null,
+   "text": "I'd love to hear maybe like you've talked a lot about things"
+  },
+  {
+   "start": 2540.62,
+   "end": 2543.2,
+   "speaker": null,
+   "text": "that you're actively working on"
+  },
+  {
+   "start": 2543.2,
+   "end": 2544.62,
+   "speaker": null,
+   "text": "and that's all really exciting."
+  },
+  {
+   "start": 2544.62,
+   "end": 2546.46,
+   "speaker": null,
+   "text": "As you look to the future"
+  },
+  {
+   "start": 2546.46,
+   "end": 2548.96,
+   "speaker": null,
+   "text": "or what are you most excited about"
+  },
+  {
+   "start": 2548.96,
+   "end": 2551.86,
+   "speaker": null,
+   "text": "in terms of maybe what's going to be possible"
+  },
+  {
+   "start": 2551.86,
+   "end": 2555.42,
+   "speaker": null,
+   "text": "in the coming year that we aren't quite there yet,"
+  },
+  {
+   "start": 2555.42,
+   "end": 2557.32,
+   "speaker": null,
+   "text": "but that is really on your mind."
+  },
+  {
+   "start": 2557.32,
+   "end": 2562.16,
+   "speaker": null,
+   "text": "And it could be something that, you know, you're actively working on or just something in the industry as a whole."
+  },
+  {
+   "start": 2562.26,
+   "end": 2572.04,
+   "speaker": null,
+   "text": "What as a positive kind of closeout, what are you most excited about in terms of like trends that are happening or things that you're working on or thinking about?"
+  },
+  {
+   "start": 2572.04,
+   "end": 2585.4,
+   "speaker": null,
+   "text": "I have a couple. I do think that with the technology that I have and with an ontology, I can take like a paragraph of your text and understand something about your existing mental model."
+  },
+  {
+   "start": 2585.4,
+   "end": 2590.28,
+   "speaker": null,
+   "text": "so if I can relate new information to your existing mental model like I found out you"
+  },
+  {
+   "start": 2590.28,
+   "end": 2596.42,
+   "speaker": null,
+   "text": "live in Indiana if I say something about Indiana that makes you not only trust me it makes me give"
+  },
+  {
+   "start": 2596.42,
+   "end": 2602.12,
+   "speaker": null,
+   "text": "you new information in a way that reduces your period of disequilibrium we can make people learn"
+  },
+  {
+   "start": 2602.12,
+   "end": 2611.94,
+   "speaker": null,
+   "text": "faster and that's truly exciting to me and I think that human beings given trusted evidence-based"
+  },
+  {
+   "start": 2611.94,
+   "end": 2619.38,
+   "speaker": null,
+   "text": "tested artificial intelligence, if they had that, you know, I think that it opens up this entire"
+  },
+  {
+   "start": 2619.38,
+   "end": 2626.24,
+   "speaker": null,
+   "text": "world of visual thinkers. And shout out to Temple Granin and her new book, Visual Thinking,"
+  },
+  {
+   "start": 2627.3,
+   "end": 2633.18,
+   "speaker": null,
+   "text": "all about how we've been living in a verbally dominant society. Well, guess what? Words just"
+  },
+  {
+   "start": 2633.18,
+   "end": 2639.76,
+   "speaker": null,
+   "text": "became very cheap, very much of a commodity. So the engineers, the tradesmen, the plumbers,"
+  },
+  {
+   "start": 2639.76,
+   "end": 2658.4,
+   "speaker": null,
+   "text": "You know, the people who are doing the things with their hands, the artists, the fuzzies, you know, this is our time. And I think that you're opening up an entirely new market for everyone to be able to create. And that, to me, is super exciting."
+  },
+  {
+   "start": 2658.4,
+   "end": 2679.36,
+   "speaker": null,
+   "text": "That's awesome. Yeah, I think that's a great way to close out and a great thought. And I now know my next book after I finish The Cuckoo's Egg. So thank you so much for joining us, Beth. It's been a real pleasure to talk through things. I recommend people check the show notes for links that we'll include there. And hope to chat with you again soon, Beth. Thanks so much."
+  },
+  {
+   "start": 2679.58,
+   "end": 2680.52,
+   "speaker": null,
+   "text": "You're welcome. Thank you."
+  },
+  {
+   "start": 2680.52,
+   "end": 2696.41,
+   "speaker": null,
+   "text": "thank you for listening to practical ai your next step is to subscribe now if you haven't already"
+  },
+  {
+   "start": 2696.41,
+   "end": 2702.03,
+   "speaker": null,
+   "text": "and if you're a longtime listener of the show help us reach more people by sharing practical ai with"
+  },
+  {
+   "start": 2702.03,
+   "end": 2706.91,
+   "speaker": null,
+   "text": "your friends and colleagues thanks once again to fastly and fly for partnering with us to bring"
+  },
+  {
+   "start": 2706.91,
+   "end": 2713.75,
+   "speaker": null,
+   "text": "you all changetog podcasts check out what they're up to at fastly.com and fly.io and to our beat"
+  },
+  {
+   "start": 2713.75,
+   "end": 2718.09,
+   "speaker": null,
+   "text": "freaking residents breakmaster cylinder for continuously cranking out the best beats in the"
+  },
+  {
+   "start": 2718.09,
+   "end": 2722.89,
+   "speaker": null,
+   "text": "is that's all for now we'll talk to you again next time"
+  }
+ ]
+}

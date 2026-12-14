@@ -1,0 +1,2670 @@
+{
+ "filename": "a16cce76246b3807",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Large Action Models (LAMs) & Rabbits 🐇"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Recently the release of the rabbit r1 device resulted in huge interest in both the device and “Large Action Models” (or LAMs). What is an LAM? Is this something new? Did these models come out of nowhere, or are they related to other things we are already using? Chris and"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Daniel dig into LAMs in this episode and discuss neuro-symbolic AI, AI tool usage, multimodal models, and more. Sponsors: Read Write Own – Read, Write, Own: Building the Next Era of the Internet—a new book from entrepreneur and investor Chris Dixon—explores one possible solution to the internet’s"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "authenticity problem: Blockchains. From AI that tracks its source material to generative programs that compensate—rather than cannibalize—creators. It’s a call to action for a more open, transparent, and democratic internet. One that opens the black box of AI, tracks the origins we see online, and"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "much more. Order your copy of Read, Write, Own today at readwriteown.com Shopify – Sign up for a $1/month trial period at shopify.com/practicalai Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Featuring: Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: rabbit r1 Salesforce blog on LAMs LangChain tools MM-"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "LLMs: Recent Advances in MultiModal Large Language Models Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.32,
+   "end": 8.66,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.28,
+   "end": 19.56,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.14,
+   "end": 24.92,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.26,
+   "end": 35.28,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30-plus regions on six continents, so you can launch your app near your users."
+  },
+  {
+   "start": 35.28,
+   "end": 37.86,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 39.0,
+   "end": 48.09,
+   "speaker": null,
+   "text": "Welcome to another fully connected episode of the Practical AI podcast."
+  },
+  {
+   "start": 48.61,
+   "end": 56.65,
+   "speaker": null,
+   "text": "In these fully connected episodes, we try to keep you up to date with everything that's happening in the AI and machine learning world"
+  },
+  {
+   "start": 56.65,
+   "end": 61.81,
+   "speaker": null,
+   "text": "and try to give you a few learning resources to level up your AI game."
+  },
+  {
+   "start": 61.95,
+   "end": 66.51,
+   "speaker": null,
+   "text": "This is Daniel Wynack. I'm the founder and CEO of Prediction Guard."
+  },
+  {
+   "start": 66.51,
+   "end": 71.39,
+   "speaker": null,
+   "text": "and I'm joined as always by my co-host Chris Benson, who's a tech strategist at Lockheed"
+  },
+  {
+   "start": 71.39,
+   "end": 78.01,
+   "speaker": null,
+   "text": "Martin. How you doing, Chris? Doing very well, Daniel. It's enjoying the day. And by the way,"
+  },
+  {
+   "start": 78.39,
+   "end": 83.15,
+   "speaker": null,
+   "text": "since you've traveled to the Atlanta area tonight, we haven't gotten together, but you're just a few"
+  },
+  {
+   "start": 83.15,
+   "end": 89.35,
+   "speaker": null,
+   "text": "minutes away actually. So welcome to Atlanta. Just got in. Yeah, we're within not maybe a"
+  },
+  {
+   "start": 89.35,
+   "end": 96.11,
+   "speaker": null,
+   "text": "short drive, depending on your view of what a short drive is. Anything under three hours is"
+  },
+  {
+   "start": 96.11,
+   "end": 101.01,
+   "speaker": null,
+   "text": "short in atlanta so and i think you're like 45 minutes away from me right now so yeah so uh"
+  },
+  {
+   "start": 101.01,
+   "end": 106.07,
+   "speaker": null,
+   "text": "hopefully we'll we'll get a chance to catch up tomorrow which will be awesome because uh we"
+  },
+  {
+   "start": 106.07,
+   "end": 114.21,
+   "speaker": null,
+   "text": "rarely get to see each other in person it's been an interesting couple weeks uh for me i so for"
+  },
+  {
+   "start": 114.21,
+   "end": 122.61,
+   "speaker": null,
+   "text": "those that are listening from abroad maybe we had some major ice and snow type storms uh recently"
+  },
+  {
+   "start": 122.61,
+   "end": 130.03,
+   "speaker": null,
+   "text": "and my great uh and embarrassing moment was i was walking back from the office and the like"
+  },
+  {
+   "start": 130.03,
+   "end": 138.81,
+   "speaker": null,
+   "text": "freezing rain and i slipped and fell and my laptop bag with laptop in it broke my fall which is maybe"
+  },
+  {
+   "start": 138.81,
+   "end": 145.93,
+   "speaker": null,
+   "text": "good but that also broke the laptop so um actually the laptop works it's just the screen doesn't work"
+  },
+  {
+   "start": 145.93,
+   "end": 150.75,
+   "speaker": null,
+   "text": "so maybe i'll be able to resolve that but it's like a mini portable server there isn't it you"
+  },
+  {
+   "start": 150.75,
+   "end": 164.05,
+   "speaker": null,
+   "text": "Yeah, exactly. You know, you have enough monitors around. It's not that much of an issue. But yeah, I had to put Ubuntu on a burner laptop for the trip. So yeah, it's always a fun time."
+  },
+  {
+   "start": 164.05,
+   "end": 184.39,
+   "speaker": null,
+   "text": "Speaking of personal devices, there's been a lot of interesting news and releases not of, well, I guess of models, but also of interesting actual hardware devices related to AI recently."
+  },
+  {
+   "start": 184.39,
+   "end": 193.19,
+   "speaker": null,
+   "text": "one of those is the rabbit r1 which was announced and sort of launched to pre-orders with a lot of"
+  },
+  {
+   "start": 193.19,
+   "end": 200.25,
+   "speaker": null,
+   "text": "acclaim another one that i saw was the ai pen p-i-n which is like a little i don't know my"
+  },
+  {
+   "start": 200.25,
+   "end": 207.31,
+   "speaker": null,
+   "text": "grandma would call it a brooch maybe a thing like a large pen you put on your uh jacket or something"
+  },
+  {
+   "start": 207.31,
+   "end": 213.97,
+   "speaker": null,
+   "text": "like that i am wondering chris as you see these devices and i want to dig a lot more into some"
+  },
+  {
+   "start": 213.97,
+   "end": 220.91,
+   "speaker": null,
+   "text": "of the interesting research and models and data behind some of these things like rabbit but just"
+  },
+  {
+   "start": 220.91,
+   "end": 229.25,
+   "speaker": null,
+   "text": "generally what are your thoughts on this sort of trend of ai driven personal devices to help you"
+  },
+  {
+   "start": 229.25,
+   "end": 235.45,
+   "speaker": null,
+   "text": "with all of your personal things and plugged into all of your personal data and sort of ai attached"
+  },
+  {
+   "start": 235.45,
+   "end": 241.87,
+   "speaker": null,
+   "text": "to everything in your life well i think it's coming maybe it's here but i know that i i am"
+  },
+  {
+   "start": 241.87,
+   "end": 248.79,
+   "speaker": null,
+   "text": "definitely torn i mean i love the idea of all this help along the way there's so many like i forget"
+  },
+  {
+   "start": 248.79,
+   "end": 254.15,
+   "speaker": null,
+   "text": "everything i'm terrible if i don't write something down and then follow up on the list i am not a"
+  },
+  {
+   "start": 254.15,
+   "end": 260.33,
+   "speaker": null,
+   "text": "naturally organized person so my wife is and my wife is always reminding me that i really struggle"
+  },
+  {
+   "start": 260.33,
+   "end": 265.95,
+   "speaker": null,
+   "text": "in this area and usually she's she's not being very nice in the way that she says it so um it's"
+  },
+  {
+   "start": 265.95,
+   "end": 272.51,
+   "speaker": null,
+   "text": "all love i'm sure but yes yeah so part of me is like wow this is the way i could actually you know"
+  },
+  {
+   "start": 272.51,
+   "end": 278.77,
+   "speaker": null,
+   "text": "be all there get all the things done but the idea of just giving up all my data and just being uh"
+  },
+  {
+   "start": 278.77,
+   "end": 285.93,
+   "speaker": null,
+   "text": "it's like so many others it's not uh that aspect is not appealing so yeah i guess i'm i i'm not"
+  },
+  {
+   "start": 285.93,
+   "end": 293.23,
+   "speaker": null,
+   "text": "leaping how much different do you think this sort of thing is than everything we already give over"
+  },
+  {
+   "start": 293.23,
+   "end": 298.99,
+   "speaker": null,
+   "text": "with our smartphones it's a good point you're making i mean we've had computing devices with us"
+  },
+  {
+   "start": 298.99,
+   "end": 307.71,
+   "speaker": null,
+   "text": "in our pocket or on our person 24 7 for what at least the past 10 years you know for at least for"
+  },
+  {
+   "start": 307.71,
+   "end": 315.31,
+   "speaker": null,
+   "text": "those that adopted the iphone or whatever when it came out but um yeah i so in terms of location"
+  },
+  {
+   "start": 315.31,
+   "end": 323.59,
+   "speaker": null,
+   "text": "certainly account access and certain automations what do you think makes it because obviously this"
+  },
+  {
+   "start": 323.59,
+   "end": 330.83,
+   "speaker": null,
+   "text": "is something on the mind of the makers of these devices because i think both the ai pen and the"
+  },
+  {
+   "start": 330.83,
+   "end": 337.67,
+   "speaker": null,
+   "text": "rabbit r1 make some sort of explicit statements in their launch and in their website about privacy"
+  },
+  {
+   "start": 337.67,
+   "end": 343.39,
+   "speaker": null,
+   "text": "is really important to us this is how we're doing things to because we really care about this so"
+  },
+  {
+   "start": 343.39,
+   "end": 349.19,
+   "speaker": null,
+   "text": "obviously they anticipated some kind of additional reaction but we we all already have smartphones"
+  },
+  {
+   "start": 349.19,
+   "end": 355.53,
+   "speaker": null,
+   "text": "i think most of us if we are willing to admit it we know that we're being tracked everywhere and"
+  },
+  {
+   "start": 355.53,
+   "end": 361.71,
+   "speaker": null,
+   "text": "all of our data goes everywhere so i don't know what is it about this ai element that you think"
+  },
+  {
+   "start": 361.71,
+   "end": 367.81,
+   "speaker": null,
+   "text": "either makes a an actual difference in terms of the substance of what's happening with the data"
+  },
+  {
+   "start": 367.81,
+   "end": 369.71,
+   "speaker": null,
+   "text": "Or is it just a perception thing?"
+  },
+  {
+   "start": 370.09,
+   "end": 372.75,
+   "speaker": null,
+   "text": "It's probably a perception thing with me."
+  },
+  {
+   "start": 372.89,
+   "end": 375.25,
+   "speaker": null,
+   "text": "I mean, because everything that you said, I agree with."
+  },
+  {
+   "start": 375.37,
+   "end": 376.25,
+   "speaker": null,
+   "text": "You're dead on."
+  },
+  {
+   "start": 376.87,
+   "end": 380.43,
+   "speaker": null,
+   "text": "And we've been giving this data up for years and we've gotten comfortable with it."
+  },
+  {
+   "start": 380.83,
+   "end": 385.07,
+   "speaker": null,
+   "text": "And that's just something that we all kind of don't like about it, but we've been accepting"
+  },
+  {
+   "start": 385.07,
+   "end": 385.81,
+   "speaker": null,
+   "text": "it for years."
+  },
+  {
+   "start": 386.37,
+   "end": 391.43,
+   "speaker": null,
+   "text": "And I guess it's the expectation that with these AI assistants that we've been hearing"
+  },
+  {
+   "start": 391.43,
+   "end": 395.39,
+   "speaker": null,
+   "text": "about for so long coming and we're starting to see things like the rabbit come into market"
+  },
+  {
+   "start": 395.39,
+   "end": 402.81,
+   "speaker": null,
+   "text": "and such that there's probably a whole new level of kind of analysis of us and all the things and"
+  },
+  {
+   "start": 402.81,
+   "end": 408.89,
+   "speaker": null,
+   "text": "in a sense knowing you better than you do that is uncomfortable and probably will not be as"
+  },
+  {
+   "start": 408.89,
+   "end": 413.81,
+   "speaker": null,
+   "text": "uncomfortable in the years to come because we'll grow used to that as well. But I have to admit"
+  },
+  {
+   "start": 413.81,
+   "end": 420.09,
+   "speaker": null,
+   "text": "right now it's an emotional reaction. It makes me a little bit leery. Yeah, maybe it's prior to"
+  },
+  {
+   "start": 420.09,
+   "end": 428.71,
+   "speaker": null,
+   "text": "these sorts of devices there was sort of the perception at least that yes my data is going"
+  },
+  {
+   "start": 428.71,
+   "end": 435.93,
+   "speaker": null,
+   "text": "somewhere maybe there's a nefarious person behind this but there's sort of a person behind this like"
+  },
+  {
+   "start": 435.93,
+   "end": 441.95,
+   "speaker": null,
+   "text": "the data is going all to Facebook or Meta and they're like maybe they're even listening in on"
+  },
+  {
+   "start": 441.95,
+   "end": 450.07,
+   "speaker": null,
+   "text": "me and putting ads for mattresses in my feed or whatever the thing is, right? So that perception"
+  },
+  {
+   "start": 450.07,
+   "end": 456.19,
+   "speaker": null,
+   "text": "has been around for quite some time, regardless of whether Facebook is actually listening in or"
+  },
+  {
+   "start": 456.19,
+   "end": 462.23,
+   "speaker": null,
+   "text": "whatever, or it's another party like the NSA and the government's listening in. But I think all"
+  },
+  {
+   "start": 462.23,
+   "end": 468.47,
+   "speaker": null,
+   "text": "of those perceptions really relied on this idea that even if there's something bad happening that"
+  },
+  {
+   "start": 468.47,
+   "end": 473.71,
+   "speaker": null,
+   "text": "I don't want happening with my data. There's sort of a group of people back there doing something"
+  },
+  {
+   "start": 473.71,
+   "end": 480.61,
+   "speaker": null,
+   "text": "with it. And now there's this sort of idea of this agentic entity behind the scenes that's"
+  },
+  {
+   "start": 480.61,
+   "end": 486.21,
+   "speaker": null,
+   "text": "doing something with my data without human oversight. I think maybe that's, if there's"
+  },
+  {
+   "start": 486.21,
+   "end": 492.65,
+   "speaker": null,
+   "text": "anything sort of fundamentally different here, I think it's the level of automation and the sort"
+  },
+  {
+   "start": 492.65,
+   "end": 499.57,
+   "speaker": null,
+   "text": "of agentic nature of this which does provide some sort of difference although there's always like"
+  },
+  {
+   "start": 499.57,
+   "end": 505.63,
+   "speaker": null,
+   "text": "you know if you're processing voice or something there's voice analytics and you can put that to"
+  },
+  {
+   "start": 505.63,
+   "end": 511.77,
+   "speaker": null,
+   "text": "text and then there are always nlp models in the background doing various things or whatever so"
+  },
+  {
+   "start": 511.77,
+   "end": 516.41,
+   "speaker": null,
+   "text": "there's some level of automation that's already been there but i agree and i think but you mentioned"
+  },
+  {
+   "start": 516.41,
+   "end": 522.23,
+   "speaker": null,
+   "text": "perception up front and i think that makes a big difference um i guess with like you mentioned"
+  },
+  {
+   "start": 522.23,
+   "end": 527.63,
+   "speaker": null,
+   "text": "NSA intelligence agencies I think we all just assume that they're all listening to all the"
+  },
+  {
+   "start": 527.63,
+   "end": 532.61,
+   "speaker": null,
+   "text": "things all the time now and that's one of those things that's completely beyond your control"
+  },
+  {
+   "start": 532.61,
+   "end": 538.89,
+   "speaker": null,
+   "text": "and so there's almost no reason to worry about it I suppose unless you happen to be one of the"
+  },
+  {
+   "start": 538.89,
+   "end": 543.07,
+   "speaker": null,
+   "text": "people that an intelligence agency would care about which I don't particularly think I am yeah"
+  },
+  {
+   "start": 543.07,
+   "end": 548.27,
+   "speaker": null,
+   "text": "so it just goes someplace and you just kind of shrug it off there's a certain amount of what we've"
+  },
+  {
+   "start": 548.27,
+   "end": 553.83,
+   "speaker": null,
+   "text": "done these years with mobile where it's uh you're opting in i think it's leveling up to we're saying"
+  },
+  {
+   "start": 553.83,
+   "end": 559.11,
+   "speaker": null,
+   "text": "with some of these ai agents coming out we know how much data about ourselves is going to be there"
+  },
+  {
+   "start": 559.11,
+   "end": 564.55,
+   "speaker": null,
+   "text": "and so it's just escalating the opt-in up to a whole new level so um hopefully we'll see what"
+  },
+  {
+   "start": 564.55,
+   "end": 570.73,
+   "speaker": null,
+   "text": "happens i'm yeah hope it works out well we haven't really uh for the listeners maybe that are just"
+  },
+  {
+   "start": 570.73,
+   "end": 575.65,
+   "speaker": null,
+   "text": "listening to this and haven't actually maybe you're in parallel doing the search and looking"
+  },
+  {
+   "start": 575.65,
+   "end": 581.73,
+   "speaker": null,
+   "text": "at these devices but in case you're on your run or in your car we can describe a little bit so"
+  },
+  {
+   "start": 581.73,
+   "end": 587.77,
+   "speaker": null,
+   "text": "the I described the AI pen thing a little bit the rabbit I thought was really really cool design it"
+  },
+  {
+   "start": 587.77,
+   "end": 596.83,
+   "speaker": null,
+   "text": "I don't know if there's any nerds out there that love this sort of synthesizer analog sequencer"
+  },
+  {
+   "start": 596.83,
+   "end": 602.75,
+   "speaker": null,
+   "text": "teenage engineering stuff that's out there but actually the sort of hardware design teenage"
+  },
+  {
+   "start": 602.75,
+   "end": 607.85,
+   "speaker": null,
+   "text": "engineering was involved in that in some way so it's like a little square thing the rabbit r1"
+  },
+  {
+   "start": 607.85,
+   "end": 615.91,
+   "speaker": null,
+   "text": "it's got like one button you can push and speak a command it's got a little hard actual hardware"
+  },
+  {
+   "start": 615.91,
+   "end": 622.25,
+   "speaker": null,
+   "text": "wheel that you can spend to scroll and the screen is kind of just they show it as black most of the"
+  },
+  {
+   "start": 622.25,
+   "end": 628.05,
+   "speaker": null,
+   "text": "time but it pops up with you know the song you're playing on spotify or some of the things you would"
+  },
+  {
+   "start": 628.05,
+   "end": 634.39,
+   "speaker": null,
+   "text": "expect to be happening on a touch screen or that sort of thing. But the primary interface is thought"
+  },
+  {
+   "start": 634.39,
+   "end": 640.57,
+   "speaker": null,
+   "text": "to be, in my understanding, speech, not that you would be pulling up a keyboard on the thing and"
+  },
+  {
+   "start": 640.57,
+   "end": 645.65,
+   "speaker": null,
+   "text": "typing in a lot. That's kind of not the point. The point would be this sort of speech-driven"
+  },
+  {
+   "start": 645.65,
+   "end": 653.99,
+   "speaker": null,
+   "text": "conversational, and they even call it an operating system, conversational operating system to do"
+  },
+  {
+   "start": 653.99,
+   "end": 660.07,
+   "speaker": null,
+   "text": "certain actions or tasks which we'll talk a lot more about the kind of research behind that but"
+  },
+  {
+   "start": 660.07,
+   "end": 665.59,
+   "speaker": null,
+   "text": "that's kind of what the device is and and looks like it's interesting that you know going with"
+  },
+  {
+   "start": 665.59,
+   "end": 670.37,
+   "speaker": null,
+   "text": "the device route you know and the fact that they're selling the actual unit itself and"
+  },
+  {
+   "start": 670.37,
+   "end": 675.05,
+   "speaker": null,
+   "text": "you know over the years we've been you know we started on on our computer or well we started on"
+  },
+  {
+   "start": 675.05,
+   "end": 680.41,
+   "speaker": null,
+   "text": "desktops and then went to laptops and then went to our phones and the phones have evolved over time"
+  },
+  {
+   "start": 680.41,
+   "end": 684.59,
+   "speaker": null,
+   "text": "And we've been talking about, you know, wearables and things like that over the years as they've"
+  },
+  {
+   "start": 684.59,
+   "end": 684.99,
+   "speaker": null,
+   "text": "evolved."
+  },
+  {
+   "start": 685.15,
+   "end": 689.49,
+   "speaker": null,
+   "text": "But I think there's a little bit of a gamble in actually having it as a physical device"
+  },
+  {
+   "start": 689.49,
+   "end": 693.31,
+   "speaker": null,
+   "text": "because that's something else that they're presuming you're going to put at the center"
+  },
+  {
+   "start": 693.31,
+   "end": 694.01,
+   "speaker": null,
+   "text": "of your life."
+  },
+  {
+   "start": 694.25,
+   "end": 699.41,
+   "speaker": null,
+   "text": "That versus being kind of the traditional phone app approach where you're using the"
+  },
+  {
+   "start": 699.41,
+   "end": 702.63,
+   "speaker": null,
+   "text": "thing that they are, that your, your customer already has in their hands."
+  },
+  {
+   "start": 702.83,
+   "end": 705.91,
+   "speaker": null,
+   "text": "What are your thoughts about the physicalness of this offering?"
+  },
+  {
+   "start": 706.47,
+   "end": 707.23,
+   "speaker": null,
+   "text": "I think it's interesting."
+  },
+  {
+   "start": 707.23,
+   "end": 714.49,
+   "speaker": null,
+   "text": "one of the points if you watch the release or launch or promotion video for the rabbit r1"
+  },
+  {
+   "start": 714.49,
+   "end": 721.27,
+   "speaker": null,
+   "text": "he talks about sort of the app driven nature of smartphones and there's an app for everything"
+  },
+  {
+   "start": 721.27,
+   "end": 728.31,
+   "speaker": null,
+   "text": "and there's so many apps now that navigating apps is kind of a task in and of itself and"
+  },
+  {
+   "start": 728.31,
+   "end": 733.91,
+   "speaker": null,
+   "text": "the silicon valley meme no one ever deletes an app right so you just accumulate more and more and"
+  },
+  {
+   "start": 733.91,
+   "end": 739.55,
+   "speaker": null,
+   "text": "more apps and they kind of build up on your phone and now you have to organize them into little"
+  },
+  {
+   "start": 739.55,
+   "end": 746.77,
+   "speaker": null,
+   "text": "groupings or whatever. So I think the point being that it's nice that there's an app for"
+  },
+  {
+   "start": 746.77,
+   "end": 754.37,
+   "speaker": null,
+   "text": "everything, but the navigation and orchestration of those various apps is sometimes not seamless"
+  },
+  {
+   "start": 754.37,
+   "end": 761.61,
+   "speaker": null,
+   "text": "and burdensome. I'm even thinking about myself and kind of checking over here, you know, I got"
+  },
+  {
+   "start": 761.61,
+   "end": 768.09,
+   "speaker": null,
+   "text": "in the uber oh i forgot um to switch over my payment on my uber app so now i've got to open"
+  },
+  {
+   "start": 768.09,
+   "end": 774.27,
+   "speaker": null,
+   "text": "my bank app right and then grab my virtual card number and copy that over but then i've got to go"
+  },
+  {
+   "start": 774.27,
+   "end": 779.29,
+   "speaker": null,
+   "text": "to my password management app to like copy my password or like there's all these sorts of"
+  },
+  {
+   "start": 779.29,
+   "end": 785.31,
+   "speaker": null,
+   "text": "interactions between various things that aren't seamless as you might think they would be but"
+  },
+  {
+   "start": 785.31,
+   "end": 793.09,
+   "speaker": null,
+   "text": "it's easy for me to say in words conversationally, hey, I want to update the payment on my current"
+  },
+  {
+   "start": 793.09,
+   "end": 794.89,
+   "speaker": null,
+   "text": "Uber ride or whatever, right?"
+  },
+  {
+   "start": 794.97,
+   "end": 801.99,
+   "speaker": null,
+   "text": "So the thought that that would be an easy thing to express conversationally is interesting"
+  },
+  {
+   "start": 801.99,
+   "end": 807.51,
+   "speaker": null,
+   "text": "and then have that be accomplished in the background if it actually works is also quite"
+  },
+  {
+   "start": 807.51,
+   "end": 807.95,
+   "speaker": null,
+   "text": "interesting."
+  },
+  {
+   "start": 808.49,
+   "end": 809.21,
+   "speaker": null,
+   "text": "I agree with that."
+  },
+  {
+   "start": 809.21,
+   "end": 815.05,
+   "speaker": null,
+   "text": "And I can't help but wonder if you look back at the advent of the phone and the smartphone"
+  },
+  {
+   "start": 815.05,
+   "end": 820.21,
+   "speaker": null,
+   "text": "and you know the iphone comes out and it really isn't really so much a phone anymore but a little"
+  },
+  {
+   "start": 820.21,
+   "end": 826.93,
+   "speaker": null,
+   "text": "computer and so we kind of the idea of the phone being the base device in your life has been something"
+  },
+  {
+   "start": 826.93,
+   "end": 832.75,
+   "speaker": null,
+   "text": "that's been with us now for you know over 15 years and so one of the things i wonder is could"
+  },
+  {
+   "start": 832.75,
+   "end": 837.81,
+   "speaker": null,
+   "text": "there be a trend where maybe the phone doesn't become if you think about it you're texting but a"
+  },
+  {
+   "start": 837.81,
+   "end": 842.91,
+   "speaker": null,
+   "text": "lot of your texting isn't really texting it's messaging and apps maybe the phone is no longer"
+  },
+  {
+   "start": 842.91,
+   "end": 847.87,
+   "speaker": null,
+   "text": "the central device in your life going forward, and maybe you're actually having your primary"
+  },
+  {
+   "start": 847.87,
+   "end": 848.23,
+   "speaker": null,
+   "text": "thing."
+  },
+  {
+   "start": 848.33,
+   "end": 852.53,
+   "speaker": null,
+   "text": "And so that would obviously play into Rabbit's approach, where they're giving you another"
+  },
+  {
+   "start": 852.53,
+   "end": 857.69,
+   "speaker": null,
+   "text": "device, it packages everything together in that AI OS that they're talking about, where"
+  },
+  {
+   "start": 857.69,
+   "end": 862.59,
+   "speaker": null,
+   "text": "conversationally it runs your life if you expose your life to it the way you are across"
+  },
+  {
+   "start": 862.59,
+   "end": 863.97,
+   "speaker": null,
+   "text": "many apps on the phone."
+  },
+  {
+   "start": 864.09,
+   "end": 870.59,
+   "speaker": null,
+   "text": "But it's an opportunity, potentially, to take a left turn with the way we think about devices,"
+  },
+  {
+   "start": 870.59,
+   "end": 874.47,
+   "speaker": null,
+   "text": "And maybe the phone is no longer in the future, in the not so distant future, maybe the phone"
+  },
+  {
+   "start": 874.47,
+   "end": 876.01,
+   "speaker": null,
+   "text": "is no longer the centerpiece."
+  },
+  {
+   "start": 876.55,
+   "end": 894.5,
+   "speaker": null,
+   "text": "If you're listening, you know that artificial intelligence is revolutionizing the way we"
+  },
+  {
+   "start": 894.5,
+   "end": 900.82,
+   "speaker": null,
+   "text": "produce information, changing society, culture, politics, the economy, but it's also created"
+  },
+  {
+   "start": 900.82,
+   "end": 904.7,
+   "speaker": null,
+   "text": "a world of AI generated content, including deep fakes."
+  },
+  {
+   "start": 904.92,
+   "end": 907.16,
+   "speaker": null,
+   "text": "So how can we tell what's real online?"
+  },
+  {
+   "start": 907.6,
+   "end": 912.6,
+   "speaker": null,
+   "text": "Read, write, own, building the next era of the internet, a new book from entrepreneur"
+  },
+  {
+   "start": 912.6,
+   "end": 918.56,
+   "speaker": null,
+   "text": "and investor Chris Dixon explores one possible solution to the internet's authenticity problem,"
+  },
+  {
+   "start": 918.88,
+   "end": 924.08,
+   "speaker": null,
+   "text": "blockchains. From AI that tracks its source material to generative programs that compensate"
+  },
+  {
+   "start": 924.08,
+   "end": 929.9,
+   "speaker": null,
+   "text": "rather than cannibalize creators. ReadWriteOwn is a call to action for a more open,"
+  },
+  {
+   "start": 930.28,
+   "end": 934.4,
+   "speaker": null,
+   "text": "transparent, and democratic internet, one that opens the black box of AI,"
+  },
+  {
+   "start": 934.86,
+   "end": 939.7,
+   "speaker": null,
+   "text": "tracks the origins we see online, and much more. This is our chance to reimagine"
+  },
+  {
+   "start": 939.7,
+   "end": 944.44,
+   "speaker": null,
+   "text": "world-changing technologies to build the internet we want, not the one we inherited."
+  },
+  {
+   "start": 944.92,
+   "end": 951.28,
+   "speaker": null,
+   "text": "Order your copy of Read Write Own today or go to readwriteown.com to learn more."
+  },
+  {
+   "start": 951.78,
+   "end": 979.18,
+   "speaker": null,
+   "text": "All right, Chris. Well, there's a few things interacting in the background here in terms"
+  },
+  {
+   "start": 979.18,
+   "end": 985.88,
+   "speaker": null,
+   "text": "of the technology behind the Rabbit device and I'm sure other similar types of devices that"
+  },
+  {
+   "start": 985.88,
+   "end": 992.38,
+   "speaker": null,
+   "text": "have come out actually there's some of this sort of technology that we've talked a little bit about"
+  },
+  {
+   "start": 992.38,
+   "end": 1000.16,
+   "speaker": null,
+   "text": "on the podcast before i don't know if you remember we had the episode with ask ui which they had this"
+  },
+  {
+   "start": 1000.16,
+   "end": 1007.08,
+   "speaker": null,
+   "text": "sort of multimodal model that i think a lot of their focus over time was on testing you know a"
+  },
+  {
+   "start": 1007.08,
+   "end": 1012.48,
+   "speaker": null,
+   "text": "lot of people might test web applications or websites using something like selenium or something"
+  },
+  {
+   "start": 1012.48,
+   "end": 1019.22,
+   "speaker": null,
+   "text": "like that that automates desktop activity or interactions with web applications and actually"
+  },
+  {
+   "start": 1019.22,
+   "end": 1025.78,
+   "speaker": null,
+   "text": "automates that for testing purposes or other purposes and ask you i had some of this technology"
+  },
+  {
+   "start": 1025.78,
+   "end": 1032.3,
+   "speaker": null,
+   "text": "a while back to kind of perform certain actions using ai on a user interface without sort of"
+  },
+  {
+   "start": 1032.3,
+   "end": 1041.34,
+   "speaker": null,
+   "text": "hard coding like click on 100 pixels this way and 20 pixels down this way right so that i think has"
+  },
+  {
+   "start": 1041.34,
+   "end": 1047.68,
+   "speaker": null,
+   "text": "been going on for some time this adds a sort of different element to it in that there's the voice"
+  },
+  {
+   "start": 1047.68,
+   "end": 1055.04,
+   "speaker": null,
+   "text": "interaction but then they're really emphasizing the flexibility of this and the updating of it"
+  },
+  {
+   "start": 1055.04,
+   "end": 1061.82,
+   "speaker": null,
+   "text": "so actually they emphasize like i think some of the examples they gave is you know i have a certain"
+  },
+  {
+   "start": 1061.82,
+   "end": 1068.82,
+   "speaker": null,
+   "text": "configuration on my laptop or on my screen that i'm using with a browser with certain plugins that"
+  },
+  {
+   "start": 1068.82,
+   "end": 1073.56,
+   "speaker": null,
+   "text": "make it look a certain way and everything sort of looks different for everybody and it's all"
+  },
+  {
+   "start": 1073.56,
+   "end": 1081.04,
+   "speaker": null,
+   "text": "configured in their own sort of way even app wise apps kind of are very personalized now right which"
+  },
+  {
+   "start": 1081.04,
+   "end": 1086.7,
+   "speaker": null,
+   "text": "makes it challenge to say click on this button at this place it might not be at the same place"
+  },
+  {
+   "start": 1086.7,
+   "end": 1092.16,
+   "speaker": null,
+   "text": "for everybody all the time and of course apps update and that sort of thing so the solution"
+  },
+  {
+   "start": 1092.16,
+   "end": 1101.7,
+   "speaker": null,
+   "text": "that rabbit has come out with to deal with this is what they're calling a large action model and"
+  },
+  {
+   "start": 1101.7,
+   "end": 1108.38,
+   "speaker": null,
+   "text": "specifically they're talking about this large action model being a neurosymbolic model and i"
+  },
+  {
+   "start": 1108.38,
+   "end": 1114.16,
+   "speaker": null,
+   "text": "want to talk through a little bit of that but before i do i think we sort of have to back up"
+  },
+  {
+   "start": 1114.16,
+   "end": 1119.78,
+   "speaker": null,
+   "text": "and talk a little bit about ai models large language models chat gpt has been interacting"
+  },
+  {
+   "start": 1119.78,
+   "end": 1127.4,
+   "speaker": null,
+   "text": "with external things for some time now i think there's confusion at least about how that happens"
+  },
+  {
+   "start": 1127.4,
+   "end": 1134.96,
+   "speaker": null,
+   "text": "and you know what the model is doing so it might be good just to kind of set the stage for this"
+  },
+  {
+   "start": 1134.96,
+   "end": 1141.28,
+   "speaker": null,
+   "text": "in terms of how these models are interacting with external things so the way that this looks at least"
+  },
+  {
+   "start": 1141.28,
+   "end": 1147.94,
+   "speaker": null,
+   "text": "in the rabbit case is you click the button and you say oh i want to change the payment card on my"
+  },
+  {
+   "start": 1147.94,
+   "end": 1154.44,
+   "speaker": null,
+   "text": "uber unclick and like stuff happens in the background and somehow the large action model"
+  },
+  {
+   "start": 1154.44,
+   "end": 1160.14,
+   "speaker": null,
+   "text": "interacts with uber and maybe my bank app or whatever and actually makes the update right"
+  },
+  {
+   "start": 1160.14,
+   "end": 1168.24,
+   "speaker": null,
+   "text": "so the question is how this happens um have you used any of the plugins or anything in chat gpt or"
+  },
+  {
+   "start": 1168.24,
+   "end": 1175.18,
+   "speaker": null,
+   "text": "the kind of search the web type of plugin to a chat interface or anything like that absolutely"
+  },
+  {
+   "start": 1175.18,
+   "end": 1204.36,
+   "speaker": null,
+   "text": "I mean, that's what makes the, I mean, I think people tend to focus on the model itself, you know, I mean, that's where all the glory is and people say, ah, this model versus that. But so much of the power comes in the plugins themselves and or other ways in which they interact with the world. And so as we're trying to kind of pave our way into the future and figure out how we're going to use these and how they're going to impact our lives, whether it be the rabbit way or whether you're talking chat GPT with its plugins, that's the key."
+  },
+  {
+   "start": 1204.36,
+   "end": 1214.44,
+   "speaker": null,
+   "text": "It's all those interactions. It's the touch points with the different things that you care about, which makes it worthwhile. So yes, absolutely. And I'm looking forward to doing it some more."
+  },
+  {
+   "start": 1214.44,
+   "end": 1237.78,
+   "speaker": null,
+   "text": "Yeah. So there's a couple of things maybe that we can talk about. And actually, some of them are even highlighted in recent things that happen that we may want to highlight. Also, one of those is if you think about a large language model like that used in chat GPT or, you know, neural chat, Llama 2, whatever it is, you put text in and you get text out."
+  },
+  {
+   "start": 1237.78,
+   "end": 1243.12,
+   "speaker": null,
+   "text": "we've talked about that a lot on the show. And so you put your prompt in and you get a completion."
+  },
+  {
+   "start": 1243.46,
+   "end": 1247.86,
+   "speaker": null,
+   "text": "It's like fancy autocomplete and you get this completion out, right? Not that interesting."
+  },
+  {
+   "start": 1248.4,
+   "end": 1257.24,
+   "speaker": null,
+   "text": "We've talked a little bit about rag on the show, which means I am programming some logic around"
+  },
+  {
+   "start": 1257.24,
+   "end": 1264.18,
+   "speaker": null,
+   "text": "my prompt such that when I get my user input, I'm searching some of my own data or some external"
+  },
+  {
+   "start": 1264.18,
+   "end": 1271.14,
+   "speaker": null,
+   "text": "data that i've stored in a vector database or in a set of embeddings to retrieve text that's"
+  },
+  {
+   "start": 1271.14,
+   "end": 1278.1,
+   "speaker": null,
+   "text": "semantically similar to my query and just pushing that into the prompt as a sort of grounding"
+  },
+  {
+   "start": 1278.1,
+   "end": 1285.38,
+   "speaker": null,
+   "text": "mechanism to sort of ground the answer in that external data so you got sort of basic autocomplete"
+  },
+  {
+   "start": 1285.38,
+   "end": 1294.46,
+   "speaker": null,
+   "text": "you've got retrieval to insert external data via a vector database you've got some multimodal"
+  },
+  {
+   "start": 1294.46,
+   "end": 1303.22,
+   "speaker": null,
+   "text": "inputs so and by multimodal models i'm meaning things like lava and actually this week there was"
+  },
+  {
+   "start": 1303.22,
+   "end": 1312.8,
+   "speaker": null,
+   "text": "a great published on january 24th i saw it in the daily papers on hugging face mmllm's recent advances"
+  },
+  {
+   "start": 1312.8,
+   "end": 1314.96,
+   "speaker": null,
+   "text": "in multimodal large language models."
+  },
+  {
+   "start": 1315.12,
+   "end": 1318.54,
+   "speaker": null,
+   "text": "So if you're wanting to know sort of the state of the art"
+  },
+  {
+   "start": 1318.54,
+   "end": 1321.5,
+   "speaker": null,
+   "text": "and what's going on in multimodal large language models,"
+  },
+  {
+   "start": 1321.56,
+   "end": 1322.54,
+   "speaker": null,
+   "text": "like I just mentioned,"
+  },
+  {
+   "start": 1323.04,
+   "end": 1326.24,
+   "speaker": null,
+   "text": "that's probably a much deeper dive that you can go into."
+  },
+  {
+   "start": 1326.4,
+   "end": 1328.84,
+   "speaker": null,
+   "text": "So check out that and we'll link it in our show notes."
+  },
+  {
+   "start": 1328.92,
+   "end": 1332.44,
+   "speaker": null,
+   "text": "But these are models that would not only take a text prompt,"
+  },
+  {
+   "start": 1332.5,
+   "end": 1335.98,
+   "speaker": null,
+   "text": "but might take a text prompt paired with an image, right?"
+  },
+  {
+   "start": 1335.98,
+   "end": 1338.14,
+   "speaker": null,
+   "text": "So you could put an image in and you say,"
+  },
+  {
+   "start": 1338.32,
+   "end": 1340.58,
+   "speaker": null,
+   "text": "also have a text prompt that says,"
+  },
+  {
+   "start": 1340.68,
+   "end": 1342.78,
+   "speaker": null,
+   "text": "is there a raccoon in this image, right?"
+  },
+  {
+   "start": 1342.8,
+   "end": 1347.82,
+   "speaker": null,
+   "text": "And then, you know, hopefully the reasoning happens and it says yes or no."
+  },
+  {
+   "start": 1347.98,
+   "end": 1352.0,
+   "speaker": null,
+   "text": "If there's isn't there always a raccoon in there, there's always a raccoon everywhere."
+  },
+  {
+   "start": 1352.64,
+   "end": 1362.2,
+   "speaker": null,
+   "text": "That's one element of this as a that would be a specialized model that allows you to integrate multiple modes of data."
+  },
+  {
+   "start": 1362.24,
+   "end": 1366.94,
+   "speaker": null,
+   "text": "And there's similar ones out there for audio and text and other things."
+  },
+  {
+   "start": 1367.16,
+   "end": 1371.1,
+   "speaker": null,
+   "text": "So, again, summary, you've got text to text autocomplete."
+  },
+  {
+   "start": 1371.1,
+   "end": 1377.18,
+   "speaker": null,
+   "text": "you've got this retrieval mechanism to pull in some external text data into your text prompt"
+  },
+  {
+   "start": 1377.18,
+   "end": 1385.3,
+   "speaker": null,
+   "text": "you've got specialized models that allow you to bring in an image and text all of that's super"
+  },
+  {
+   "start": 1385.3,
+   "end": 1392.16,
+   "speaker": null,
+   "text": "interesting and i think it's connected to what rabbit is doing but there's actually more to what's"
+  },
+  {
+   "start": 1392.16,
+   "end": 1400.2,
+   "speaker": null,
+   "text": "going on with let's say when people perform actions on external systems or integrate external"
+  },
+  {
+   "start": 1400.2,
+   "end": 1408.76,
+   "speaker": null,
+   "text": "systems with these sorts of ai models and this is what in the sort of lang chain world if you've"
+  },
+  {
+   "start": 1408.76,
+   "end": 1414.84,
+   "speaker": null,
+   "text": "interacted with lang chain at all they would call this maybe tools and you even saw things in the"
+  },
+  {
+   "start": 1414.84,
+   "end": 1423.16,
+   "speaker": null,
+   "text": "past like tool former and other models where the idea was well okay i have uh maybe it's the google"
+  },
+  {
+   "start": 1423.16,
+   "end": 1430.0,
+   "speaker": null,
+   "text": "search API, right, or SERP API or one of these search APIs, right? I know that I can take a"
+  },
+  {
+   "start": 1430.0,
+   "end": 1436.74,
+   "speaker": null,
+   "text": "JSON object, send it off to that API and get a search result, right? Okay, so now if I want to"
+  },
+  {
+   "start": 1436.74,
+   "end": 1445.46,
+   "speaker": null,
+   "text": "call that search API with an AI model, what I need to do is get the AI model to generate the right"
+  },
+  {
+   "start": 1445.46,
+   "end": 1451.88,
+   "speaker": null,
+   "text": "JSON structured output that I can then just programmatically, not with any sort of fancy"
+  },
+  {
+   "start": 1451.88,
+   "end": 1459.14,
+   "speaker": null,
+   "text": "AI logic but programmatically take that JSON object and send it off to the API get the response"
+  },
+  {
+   "start": 1459.14,
+   "end": 1465.5,
+   "speaker": null,
+   "text": "and either plug that in in the sort of retrieval way that we talked about before just give it back"
+  },
+  {
+   "start": 1465.5,
+   "end": 1471.86,
+   "speaker": null,
+   "text": "to the user as the response that they wanted right so this has been happening for quite a while"
+  },
+  {
+   "start": 1471.86,
+   "end": 1480.02,
+   "speaker": null,
+   "text": "this is kind of like we saw one of these cool AI demos every week right where oh the AI is"
+  },
+  {
+   "start": 1480.02,
+   "end": 1485.98,
+   "speaker": null,
+   "text": "integrated with kayak now to get me a rental car and the ai is integrated with you know this"
+  },
+  {
+   "start": 1485.98,
+   "end": 1491.4,
+   "speaker": null,
+   "text": "external system and all really cool but at the heart of that was the idea that i would generate"
+  },
+  {
+   "start": 1491.4,
+   "end": 1500.06,
+   "speaker": null,
+   "text": "structured output that i could use in a regular computer programming way to call an api and then"
+  },
+  {
+   "start": 1500.06,
+   "end": 1506.58,
+   "speaker": null,
+   "text": "get a result back which i would then use in my system so that's that's kind of this tool idea"
+  },
+  {
+   "start": 1506.58,
+   "end": 1511.72,
+   "speaker": null,
+   "text": "which is still not quite what rabbit is doing but i think that's something that people don't"
+  },
+  {
+   "start": 1511.72,
+   "end": 1517.04,
+   "speaker": null,
+   "text": "realize is happening behind the scenes in these tools i think that's really popular in the"
+  },
+  {
+   "start": 1517.04,
+   "end": 1521.28,
+   "speaker": null,
+   "text": "enterprise you know and i'm you know in the enterprise with air quotes there uh because"
+  },
+  {
+   "start": 1521.28,
+   "end": 1527.8,
+   "speaker": null,
+   "text": "that approach is you know in large organizations uh they're going to other you know the the cloud"
+  },
+  {
+   "start": 1527.8,
+   "end": 1533.48,
+   "speaker": null,
+   "text": "providers with their apis you know microsoft is you know has their relationship with open ai and"
+  },
+  {
+   "start": 1533.48,
+   "end": 1539.78,
+   "speaker": null,
+   "text": "they're wrapping that, you know, Google has their APIs and they're using RAG, you know, in that same"
+  },
+  {
+   "start": 1539.78,
+   "end": 1545.26,
+   "speaker": null,
+   "text": "way to try to integrate with systems instead of actually creating the models on their own. I would"
+  },
+  {
+   "start": 1545.26,
+   "end": 1550.7,
+   "speaker": null,
+   "text": "say that's a very, very popular approach right now in enterprise environments that are still more"
+  },
+  {
+   "start": 1550.7,
+   "end": 1556.66,
+   "speaker": null,
+   "text": "software driven and still trying to figure out how to use APIs for AI models. Yeah. And I can give"
+  },
+  {
+   "start": 1556.66,
+   "end": 1563.26,
+   "speaker": null,
+   "text": "you a concrete example of something we did with a customer prediction guard, which is the Shopify"
+  },
+  {
+   "start": 1563.26,
+   "end": 1571.66,
+   "speaker": null,
+   "text": "API, right? So e-commerce customer, the Shopify API has this sort of Shopify, I think it's called"
+  },
+  {
+   "start": 1571.66,
+   "end": 1578.66,
+   "speaker": null,
+   "text": "Shopify QL query language. It's structured, right? And you can call the regular API via GraphQL,"
+  },
+  {
+   "start": 1579.22,
+   "end": 1586.2,
+   "speaker": null,
+   "text": "right? And so it's a very structured sort of way you can call this API to get sales information or"
+  },
+  {
+   "start": 1586.2,
+   "end": 1592.76,
+   "speaker": null,
+   "text": "order information or do certain tasks, right? And so you can create a natural language query"
+  },
+  {
+   "start": 1592.76,
+   "end": 1600.24,
+   "speaker": null,
+   "text": "and say, okay, well, don't try to give me natural language out, but give me Shopify QL or give me"
+  },
+  {
+   "start": 1600.24,
+   "end": 1605.24,
+   "speaker": null,
+   "text": "something that I can plug into a GraphQL query. And then I'm going to go off and query the Shopify"
+  },
+  {
+   "start": 1605.24,
+   "end": 1611.2,
+   "speaker": null,
+   "text": "API and either perform some interaction or get some data, right? So this is very popular. This"
+  },
+  {
+   "start": 1611.2,
+   "end": 1619.56,
+   "speaker": null,
+   "text": "is how you sort of get ai on top of tools what's interesting i think that rabbit observes in what"
+  },
+  {
+   "start": 1619.56,
+   "end": 1626.72,
+   "speaker": null,
+   "text": "they're saying and others have observed as well i think you know you take the case like ask ui like"
+  },
+  {
+   "start": 1626.72,
+   "end": 1635.1,
+   "speaker": null,
+   "text": "we talked about before and the observation is that not everything has this sort of nice structured"
+  },
+  {
+   "start": 1635.1,
+   "end": 1641.64,
+   "speaker": null,
+   "text": "way you can interact with it with an API. So think about pull out your phone. You've got all of these"
+  },
+  {
+   "start": 1641.64,
+   "end": 1649.0,
+   "speaker": null,
+   "text": "apps on your phone. Some of them will have a nice API that's well-defined. Some of them will have"
+  },
+  {
+   "start": 1649.0,
+   "end": 1654.48,
+   "speaker": null,
+   "text": "an API that me as a user, I know nothing about, right? There's maybe an API that exists there,"
+  },
+  {
+   "start": 1654.48,
+   "end": 1661.7,
+   "speaker": null,
+   "text": "but it's hard to use or not that well-documented, or maybe I don't have the right account to use it"
+  },
+  {
+   "start": 1661.7,
+   "end": 1670.64,
+   "speaker": null,
+   "text": "or something there's all these interactions that i want to do on my accounts with my web apps with"
+  },
+  {
+   "start": 1670.64,
+   "end": 1679.42,
+   "speaker": null,
+   "text": "my apps that have no defined structured api to execute all of those things so then the question"
+  },
+  {
+   "start": 1679.42,
+   "end": 1684.7,
+   "speaker": null,
+   "text": "comes and that's why i wanted to lead up to this is because even if you can retrieve data to get"
+  },
+  {
+   "start": 1684.7,
+   "end": 1690.76,
+   "speaker": null,
+   "text": "grounded answers even if you can integrate images even if you can interact with apis all of that"
+  },
+  {
+   "start": 1690.76,
+   "end": 1696.9,
+   "speaker": null,
+   "text": "gets you pretty far as we've seen but ultimately not everything is going to have a nice structured"
+  },
+  {
+   "start": 1696.9,
+   "end": 1702.84,
+   "speaker": null,
+   "text": "api or it's not going to have an api that's updated or has all the features that you want"
+  },
+  {
+   "start": 1702.84,
+   "end": 1707.68,
+   "speaker": null,
+   "text": "or does all the things you want right so the question i think the fundamental question that"
+  },
+  {
+   "start": 1707.68,
+   "end": 1715.62,
+   "speaker": null,
+   "text": "the rabbit research team is thinking about is how do we then reformulate the problem in a flexible"
+  },
+  {
+   "start": 1715.62,
+   "end": 1725.4,
+   "speaker": null,
+   "text": "way to allow a user to trigger an AI system to perform arbitrary actions across an arbitrary"
+  },
+  {
+   "start": 1725.4,
+   "end": 1733.6,
+   "speaker": null,
+   "text": "number of applications or an application without knowing beforehand the structure of that application"
+  },
+  {
+   "start": 1733.6,
+   "end": 1739.36,
+   "speaker": null,
+   "text": "or its API. So I think that's the really interesting question. I agree with you completely."
+  },
+  {
+   "start": 1739.36,
+   "end": 1746.9,
+   "speaker": null,
+   "text": "And, you know, there's so much complexity that they refer to it as human intentions expressed through actions on a computer."
+  },
+  {
+   "start": 1747.36,
+   "end": 1750.62,
+   "speaker": null,
+   "text": "And that sounds really, really simple, you know, when you say it like that."
+  },
+  {
+   "start": 1750.68,
+   "end": 1755.9,
+   "speaker": null,
+   "text": "But there's so that's quite a challenge to make that work in an unstructured world."
+  },
+  {
+   "start": 1756.3,
+   "end": 1758.34,
+   "speaker": null,
+   "text": "So I'm really curious."
+  },
+  {
+   "start": 1758.54,
+   "end": 1766.84,
+   "speaker": null,
+   "text": "I haven't they have their research page, but I don't guess they've they've put out any papers that describe some of the research they've done yet, have they?"
+  },
+  {
+   "start": 1766.84,
+   "end": 1776.52,
+   "speaker": null,
+   "text": "Just in general terms. And that's where we get to the exciting world of large action models."
+  },
+  {
+   "start": 1778.1,
+   "end": 1781.22,
+   "speaker": null,
+   "text": "Somehow that makes me think of like Arnold Schwarzenegger."
+  },
+  {
+   "start": 1781.72,
+   "end": 1784.34,
+   "speaker": null,
+   "text": "Large action heroes."
+  },
+  {
+   "start": 1784.52,
+   "end": 1785.5,
+   "speaker": null,
+   "text": "There you go. Exactly."
+  },
+  {
+   "start": 1786.42,
+   "end": 1810.26,
+   "speaker": null,
+   "text": "You know, when we started podcasting back in 2009,"
+  },
+  {
+   "start": 1810.68,
+   "end": 1813.2,
+   "speaker": null,
+   "text": "an online store was just the furthest thing from our minds."
+  },
+  {
+   "start": 1813.2,
+   "end": 1820.54,
+   "speaker": null,
+   "text": "Now we have merch.changelog.com, and you can go there right now and order some t-shirts, and that's all powered by Shopify."
+  },
+  {
+   "start": 1821.02,
+   "end": 1824.16,
+   "speaker": null,
+   "text": "It's so easy, all because Shopify is amazing."
+  },
+  {
+   "start": 1825.04,
+   "end": 1830.28,
+   "speaker": null,
+   "text": "Shopify is the global commerce platform that helps you sell at every stage of your business."
+  },
+  {
+   "start": 1830.6,
+   "end": 1840.64,
+   "speaker": null,
+   "text": "From the launch your online shop stage to the first real-life store stage, all the way to the did we just hit a million-dollar stage, Shopify is there to help you grow."
+  },
+  {
+   "start": 1840.64,
+   "end": 1853.62,
+   "speaker": null,
+   "text": "Whether you're selling security systems or marketing memory modules, Shopify helps you sell everywhere from their all-in-one e-commerce platform to their in-person POS system, wherever and whatever you're selling, Shopify has got you covered."
+  },
+  {
+   "start": 1854.0,
+   "end": 1863.58,
+   "speaker": null,
+   "text": "Shopify helps you turn browsers into buyers with the internet's best converting checkout up to 36% better compared to other leading commerce platforms and sell more with less effort."
+  },
+  {
+   "start": 1863.58,
+   "end": 1866.52,
+   "speaker": null,
+   "text": "Thanks to Shopify Magic, your AI-powered all-star."
+  },
+  {
+   "start": 1866.96,
+   "end": 1876.9,
+   "speaker": null,
+   "text": "You know, nothing gets me and Jared more excited than when our guests get that coupon code in their email when their show ships or to everyone out there who loves Change Law Podcasts."
+  },
+  {
+   "start": 1876.92,
+   "end": 1881.04,
+   "speaker": null,
+   "text": "And can go to merch.changelaw.com and get your favorite threads to support our podcasts."
+  },
+  {
+   "start": 1881.72,
+   "end": 1883.74,
+   "speaker": null,
+   "text": "It is just the best thing ever."
+  },
+  {
+   "start": 1883.96,
+   "end": 1888.4,
+   "speaker": null,
+   "text": "From stickers to threads, all that is at merch.changelaw.com."
+  },
+  {
+   "start": 1888.4,
+   "end": 1893.54,
+   "speaker": null,
+   "text": "And did you know that Shopify powers 10% of all e-commerce in the U.S.?"
+  },
+  {
+   "start": 1893.54,
+   "end": 1904.38,
+   "speaker": null,
+   "text": "And Shopify is the global force behind Allbirds, Rothy's, and Brooklinen, and millions of other entrepreneurs of every size across 175 countries."
+  },
+  {
+   "start": 1905.0,
+   "end": 1911.12,
+   "speaker": null,
+   "text": "Plus, Shopify's extensive help resources are there to support you and your success every step of the way."
+  },
+  {
+   "start": 1911.48,
+   "end": 1914.14,
+   "speaker": null,
+   "text": "Because businesses that grow, grow with Shopify."
+  },
+  {
+   "start": 1914.14,
+   "end": 1921.92,
+   "speaker": null,
+   "text": "Sign up for a $1 per month trial period at shopify.com slash practicalai, all lowercase."
+  },
+  {
+   "start": 1921.92,
+   "end": 1929.22,
+   "speaker": null,
+   "text": "Go to shopify.com slash practical AI now to grow your business no matter what stage you're in."
+  },
+  {
+   "start": 1929.72,
+   "end": 1932.88,
+   "speaker": null,
+   "text": "Again, shopify.com slash practical AI."
+  },
+  {
+   "start": 1933.42,
+   "end": 1955.43,
+   "speaker": null,
+   "text": "Yeah, Chris."
+  },
+  {
+   "start": 1955.57,
+   "end": 1962.25,
+   "speaker": null,
+   "text": "So coming from Arnold Schwarzenegger and large action heroes to large action models,"
+  },
+  {
+   "start": 1962.25,
+   "end": 1966.63,
+   "speaker": null,
+   "text": "I was wondering if this was a term that Rabbit came up with."
+  },
+  {
+   "start": 1966.71,
+   "end": 1969.85,
+   "speaker": null,
+   "text": "I think it has existed for some amount of time."
+  },
+  {
+   "start": 1969.85,
+   "end": 1988.51,
+   "speaker": null,
+   "text": "I at least saw it at least as far as back as June of last year, 2023, I saw Silvio Savaris' article on Salesforce AI research blog about LAMs from large language models to large action models."
+  },
+  {
+   "start": 1988.51,
+   "end": 1994.53,
+   "speaker": null,
+   "text": "I think the focus of that article was very much on the sort of agentic stuff that we"
+  },
+  {
+   "start": 1994.53,
+   "end": 1999.83,
+   "speaker": null,
+   "text": "talked about before in terms of interacting with different systems, but in a very automated"
+  },
+  {
+   "start": 1999.83,
+   "end": 2000.27,
+   "speaker": null,
+   "text": "way."
+  },
+  {
+   "start": 2000.53,
+   "end": 2007.31,
+   "speaker": null,
+   "text": "The term large action model, as far as Rabbit refers to it, it's this new architecture that"
+  },
+  {
+   "start": 2007.31,
+   "end": 2009.91,
+   "speaker": null,
+   "text": "they are saying that they've come up with."
+  },
+  {
+   "start": 2009.99,
+   "end": 2013.35,
+   "speaker": null,
+   "text": "And I'm sure they have because it seems like the device works."
+  },
+  {
+   "start": 2013.89,
+   "end": 2016.57,
+   "speaker": null,
+   "text": "We don't know, I think, all of the details about it."
+  },
+  {
+   "start": 2016.57,
+   "end": 2031.03,
+   "speaker": null,
+   "text": "At least I haven't seen all of the details or it is sort of not transparent in the way that maybe a model release would be on hugging face with code associated with it in a long research paper."
+  },
+  {
+   "start": 2031.21,
+   "end": 2035.75,
+   "speaker": null,
+   "text": "Maybe I'm missing that somewhere or listeners can tell me if they found it, but I couldn't find that."
+  },
+  {
+   "start": 2035.75,
+   "end": 2046.61,
+   "speaker": null,
+   "text": "They do have a research page, though, which gives us a few clues as to what's going on and some explanation in kind of general terms."
+  },
+  {
+   "start": 2047.37,
+   "end": 2056.39,
+   "speaker": null,
+   "text": "And what they've described is that their goal is to observe human interactions with a UI."
+  },
+  {
+   "start": 2056.77,
+   "end": 2064.81,
+   "speaker": null,
+   "text": "And there seems to be some sort of multimodal model that is detecting what things are where in the UI."
+  },
+  {
+   "start": 2064.81,
+   "end": 2073.59,
+   "speaker": null,
+   "text": "and they're mapping that onto some kind of flexible, symbolic, synthesized representation"
+  },
+  {
+   "start": 2073.59,
+   "end": 2082.41,
+   "speaker": null,
+   "text": "of a program. So the user is doing this thing, right? So I'm changing the payment on my Uber app"
+  },
+  {
+   "start": 2082.41,
+   "end": 2090.93,
+   "speaker": null,
+   "text": "and that's represented or synthesized behind the scenes in some sort of structured way"
+  },
+  {
+   "start": 2090.93,
+   "end": 2095.97,
+   "speaker": null,
+   "text": "and kind of updated over time as it sees demonstrations,"
+  },
+  {
+   "start": 2096.31,
+   "end": 2098.43,
+   "speaker": null,
+   "text": "human demonstrations of this going on."
+  },
+  {
+   "start": 2098.95,
+   "end": 2101.93,
+   "speaker": null,
+   "text": "And so the words that they, I'll just kind of read this"
+  },
+  {
+   "start": 2101.93,
+   "end": 2104.61,
+   "speaker": null,
+   "text": "so people, if they're not looking at the article,"
+  },
+  {
+   "start": 2105.25,
+   "end": 2108.01,
+   "speaker": null,
+   "text": "they say, we designed the technical stack from the ground up"
+  },
+  {
+   "start": 2108.01,
+   "end": 2112.09,
+   "speaker": null,
+   "text": "from the data collection platform to the new network architecture."
+  },
+  {
+   "start": 2113.09,
+   "end": 2116.51,
+   "speaker": null,
+   "text": "And here's the sort of very dense loaded wording"
+  },
+  {
+   "start": 2116.51,
+   "end": 2118.91,
+   "speaker": null,
+   "text": "that probably has a lot packed into it."
+  },
+  {
+   "start": 2118.91,
+   "end": 2134.67,
+   "speaker": null,
+   "text": "They say that utilizes both transformer style attention and graph based message passing combined with program synthesizers that are demonstration and example guided."
+  },
+  {
+   "start": 2135.11,
+   "end": 2137.69,
+   "speaker": null,
+   "text": "So that's a lot in that statement."
+  },
+  {
+   "start": 2137.81,
+   "end": 2142.21,
+   "speaker": null,
+   "text": "And of course, they mention a few in more description in other places."
+  },
+  {
+   "start": 2142.21,
+   "end": 2157.47,
+   "speaker": null,
+   "text": "But it seems like my sort of interpretation of this is that the requested action comes in to the system, to the network architecture, right?"
+  },
+  {
+   "start": 2157.47,
+   "end": 2177.11,
+   "speaker": null,
+   "text": "And there's a neural layer. So this is a neural symbolic model. So there's a neural layer that somehow interprets that user action into a set of symbols or representations that it's learned about the AI, like the UI, I mean, the Shopify UI or the Uber UI or whatever."
+  },
+  {
+   "start": 2177.11,
+   "end": 2194.29,
+   "speaker": null,
+   "text": "And then they use some sort of symbolic logic processing of this sort of synthesized program to actually execute a series of actions within the app and perform an action that it's learned through demonstration."
+  },
+  {
+   "start": 2194.29,
+   "end": 2221.07,
+   "speaker": null,
+   "text": "So this is sort of what they mean, I think, when they're talking about neuro symbolic. So there's a neural network portion of this kind of like when you put something into chat GPT or a transformer based large language model and you get something out in the case of we were talking about getting JSON structured out when we're interacting with an external tool."
+  },
+  {
+   "start": 2221.07,
+   "end": 2243.79,
+   "speaker": null,
+   "text": "But here it seems like you're getting some sort of thing out, whatever that is, a set of symbols or some sort of structured thing that's then passed through symbolic processing layers that are essentially symbolic and rule based ways to execute a learned program over this application."
+  },
+  {
+   "start": 2243.79,
+   "end": 2265.29,
+   "speaker": null,
+   "text": "And by program here, I think they mean they reference a couple of papers and my best interpretation is that they mean not a computer program in the sense of Python code, but a logical program that represents an action like here is the logical program to update the payment on the Uber app."
+  },
+  {
+   "start": 2265.47,
+   "end": 2271.67,
+   "speaker": null,
+   "text": "You go here and then you click this and then you enter that and then you blah, blah, you do those things."
+  },
+  {
+   "start": 2271.67,
+   "end": 2284.81,
+   "speaker": null,
+   "text": "Right. Except here, those programs, those synthesized programs are learned by looking at human intentions and what they do in an application."
+  },
+  {
+   "start": 2285.51,
+   "end": 2287.67,
+   "speaker": null,
+   "text": "And that's how those programs are are synthesized."
+  },
+  {
+   "start": 2288.51,
+   "end": 2298.87,
+   "speaker": null,
+   "text": "So that was a long I don't know how well that held together, but that was my my best at this point without seeing anything else from a single sort of blog post."
+  },
+  {
+   "start": 2298.87,
+   "end": 2309.99,
+   "speaker": null,
+   "text": "When you can keep me quiet for a couple of minutes there, it means you're doing a pretty good job. I have a question I want to throw out, and I don't know that you'd be able to answer it, obviously, but it's just to speculate."
+  },
+  {
+   "start": 2309.99,
+   "end": 2317.31,
+   "speaker": null,
+   "text": "while we were talking about that and thinking about multimodal i'm wondering the device itself"
+  },
+  {
+   "start": 2317.31,
+   "end": 2322.97,
+   "speaker": null,
+   "text": "comes with many of the same uh you know sensors that you're going to find in a cell phone"
+  },
+  {
+   "start": 2322.97,
+   "end": 2329.09,
+   "speaker": null,
+   "text": "these days but i'm wondering if that feeds in more than just the the speech and that obviously"
+  },
+  {
+   "start": 2329.09,
+   "end": 2334.97,
+   "speaker": null,
+   "text": "has the camera on it it comes with a magnum meter i can't say the word gps accelerometer"
+  },
+  {
+   "start": 2334.97,
+   "end": 2339.67,
+   "speaker": null,
+   "text": "and gyroscope. And obviously, so, you know, it's detecting motion, it knows location,"
+  },
+  {
+   "start": 2339.89,
+   "end": 2346.05,
+   "speaker": null,
+   "text": "all the things, uh, has the camera, has the mic. How much of that do you think is relevant"
+  },
+  {
+   "start": 2346.05,
+   "end": 2352.59,
+   "speaker": null,
+   "text": "to the lambs, to the large action model in terms of inputs? Do you think that there is, uh,"
+  },
+  {
+   "start": 2352.81,
+   "end": 2358.51,
+   "speaker": null,
+   "text": "potentially relevance in the non-speech and non-camera concerns on it? Do you think the way"
+  },
+  {
+   "start": 2358.51,
+   "end": 2363.81,
+   "speaker": null,
+   "text": "people move, uh, could have some play in there? I know we're being purely speculative. I'm just,"
+  },
+  {
+   "start": 2363.81,
+   "end": 2372.45,
+   "speaker": null,
+   "text": "caught my imagination. Yeah, I'm not sure. I mean, it could be that that's used in ways similar to"
+  },
+  {
+   "start": 2372.45,
+   "end": 2380.79,
+   "speaker": null,
+   "text": "how those sensors are used on smartphones these days, right? Like if I'm asking Rabbit to book me"
+  },
+  {
+   "start": 2380.79,
+   "end": 2388.43,
+   "speaker": null,
+   "text": "an Uber to here or something like that, right? Now, it could infer the location maybe of where"
+  },
+  {
+   "start": 2388.43,
+   "end": 2395.21,
+   "speaker": null,
+   "text": "i am based on where i'm wanting to go or ask me where i am but likely the easiest thing would be"
+  },
+  {
+   "start": 2395.21,
+   "end": 2401.87,
+   "speaker": null,
+   "text": "to use a gps sensor right to know my location and just like put that as the pin in the uber app and"
+  },
+  {
+   "start": 2401.87,
+   "end": 2407.81,
+   "speaker": null,
+   "text": "now it knows so i think there's some level of interaction between these things i'm not sure"
+  },
+  {
+   "start": 2407.81,
+   "end": 2414.31,
+   "speaker": null,
+   "text": "how much but it seems like at least in terms of location i could definitely see that coming into"
+  },
+  {
+   "start": 2414.31,
+   "end": 2420.03,
+   "speaker": null,
+   "text": "play I'm not sure on the other ones well it looks a lot like a physically it looks like a lot like"
+  },
+  {
+   "start": 2420.03,
+   "end": 2427.03,
+   "speaker": null,
+   "text": "a smartphone without the phone yeah yeah a smartphone different sort of aspect ratio but"
+  },
+  {
+   "start": 2427.03,
+   "end": 2433.17,
+   "speaker": null,
+   "text": "still kind of touchscreen I think you can still pull up a keyboard and that sort of thing and"
+  },
+  {
+   "start": 2433.17,
+   "end": 2440.51,
+   "speaker": null,
+   "text": "you know you see things when you prompt it so yeah I imagine that that's maybe an evolution of"
+  },
+  {
+   "start": 2440.51,
+   "end": 2447.63,
+   "speaker": null,
+   "text": "this over time is sensory input of various things like I could imagine that being very interesting"
+  },
+  {
+   "start": 2447.63,
+   "end": 2455.45,
+   "speaker": null,
+   "text": "in running or fitness type of scenarios right if I've got my rabbit with me and I instruct rabbit"
+  },
+  {
+   "start": 2455.45,
+   "end": 2466.57,
+   "speaker": null,
+   "text": "to post a celebratory social media post every time I keep my mileage or my time per mile"
+  },
+  {
+   "start": 2466.57,
+   "end": 2473.03,
+   "speaker": null,
+   "text": "at a certain level or something and it's using some sort of sensors on the device to do that i"
+  },
+  {
+   "start": 2473.03,
+   "end": 2478.49,
+   "speaker": null,
+   "text": "think there's probably ways that that will work out i'm not sure about now it'll be interesting"
+  },
+  {
+   "start": 2478.49,
+   "end": 2486.19,
+   "speaker": null,
+   "text": "that if this approach sticks and i might make an analogy to things like the aura ring you know for"
+  },
+  {
+   "start": 2486.19,
+   "end": 2492.87,
+   "speaker": null,
+   "text": "wearing that and then competitors started coming out and then um you know amazon has their own"
+  },
+  {
+   "start": 2492.87,
+   "end": 2495.81,
+   "speaker": null,
+   "text": "version of a health ring that's coming out."
+  },
+  {
+   "start": 2496.19,
+   "end": 2501.93,
+   "speaker": null,
+   "text": "Along those lines, you have all these incumbent players in the AI space that are, for the"
+  },
+  {
+   "start": 2501.93,
+   "end": 2508.51,
+   "speaker": null,
+   "text": "most part, very large, well-funded cloud companies, and in at least one case, a retail"
+  },
+  {
+   "start": 2508.51,
+   "end": 2510.81,
+   "speaker": null,
+   "text": "company blended in there."
+  },
+  {
+   "start": 2510.81,
+   "end": 2517.63,
+   "speaker": null,
+   "text": "And so if this might be an alternative in some ways to the smartphone being the dominant"
+  },
+  {
+   "start": 2517.63,
+   "end": 2522.85,
+   "speaker": null,
+   "text": "device, and it has all the same capabilities plus more, and they have the"
+  },
+  {
+   "start": 2522.85,
+   "end": 2528.97,
+   "speaker": null,
+   "text": "lamb behind it to drive that functionality. How long does it take for an Amazon or a Google or a"
+  },
+  {
+   "start": 2528.97,
+   "end": 2535.57,
+   "speaker": null,
+   "text": "Microsoft to come along after this and start producing their own variant? Because they"
+  },
+  {
+   "start": 2535.57,
+   "end": 2540.93,
+   "speaker": null,
+   "text": "already have the infrastructure that they need to produce the back end. And they're going to be able"
+  },
+  {
+   "start": 2540.93,
+   "end": 2545.13,
+   "speaker": null,
+   "text": "to produce, you know, Google and Amazon certainly produce front end stuff quite a lot as well."
+  },
+  {
+   "start": 2545.45,
+   "end": 2550.41,
+   "speaker": null,
+   "text": "So it'll be interesting to see if this is the beginning of a new marketplace opening up in"
+  },
+  {
+   "start": 2550.41,
+   "end": 2557.99,
+   "speaker": null,
+   "text": "the AI space as an entrant. So there's already really great hardware out there for smartphones"
+  },
+  {
+   "start": 2557.99,
+   "end": 2568.13,
+   "speaker": null,
+   "text": "and I wonder if something like this is kind of a shock to the market but in some ways you know just"
+  },
+  {
+   "start": 2568.13,
+   "end": 2576.57,
+   "speaker": null,
+   "text": "as phones with external key buttons sort of morphed into smartphones with touchscreens"
+  },
+  {
+   "start": 2576.57,
+   "end": 2583.45,
+   "speaker": null,
+   "text": "otherwise I could see smartphones that are primarily app-driven in the way that we interact"
+  },
+  {
+   "start": 2583.45,
+   "end": 2590.73,
+   "speaker": null,
+   "text": "with them now being pushed in a certain direction because of these interfaces and so smartphones"
+  },
+  {
+   "start": 2590.73,
+   "end": 2596.99,
+   "speaker": null,
+   "text": "won't look the same in two years as they do now and they won't follow that same sort of app-driven"
+  },
+  {
+   "start": 2596.99,
+   "end": 2604.19,
+   "speaker": null,
+   "text": "trajectory like they are now probably because of things that are rethought and it might not be"
+  },
+  {
+   "start": 2604.19,
+   "end": 2611.55,
+   "speaker": null,
+   "text": "that we all have rabbits in our pocket but maybe smartphones become more like rabbits over time"
+  },
+  {
+   "start": 2611.55,
+   "end": 2617.91,
+   "speaker": null,
+   "text": "I'm not sure I think that that's very likely a thing that happened it's also interesting to me"
+  },
+  {
+   "start": 2617.91,
+   "end": 2626.29,
+   "speaker": null,
+   "text": "it's a little bit hard to parse out for me what's happening what's the workload like between what's"
+  },
+  {
+   "start": 2626.29,
+   "end": 2631.75,
+   "speaker": null,
+   "text": "happening on the device and what's happening in the cloud and what sort of connectivity"
+  },
+  {
+   "start": 2631.75,
+   "end": 2638.87,
+   "speaker": null,
+   "text": "is actually needed for full functionality with the device maybe that's something if you want to"
+  },
+  {
+   "start": 2638.87,
+   "end": 2645.83,
+   "speaker": null,
+   "text": "share your own findings on that in in our slack community at changelog.com slash community we'd"
+  },
+  {
+   "start": 2645.83,
+   "end": 2651.23,
+   "speaker": null,
+   "text": "love to hear about it my understanding is there is at least a good portion of the lamb"
+  },
+  {
+   "start": 2651.23,
+   "end": 2658.53,
+   "speaker": null,
+   "text": "and the lamb powered routines that are operating in a centralized sort of platform and hardware"
+  },
+  {
+   "start": 2658.53,
+   "end": 2668.17,
+   "speaker": null,
+   "text": "So there's not this kind of huge, large model running on a very low power device that might suck away all the energy."
+  },
+  {
+   "start": 2668.17,
+   "end": 2698.09,
+   "speaker": null,
+   "text": "But I think that's also an interesting direction is how far could we get, especially with local models getting so good recently with fine tuned local optimized quantized models doing action related things on edge devices in our pockets that aren't relying on stable and high speed Internet connections, which also, of course, helps with the privacy related issues."
+  },
+  {
+   "start": 2698.09,
+   "end": 2704.63,
+   "speaker": null,
+   "text": "as well i agree i by the way i'm going to make a prediction i'm predicting that a large cloud"
+  },
+  {
+   "start": 2704.63,
+   "end": 2712.75,
+   "speaker": null,
+   "text": "computing service provider will purchase rabbit all right you heard it here first uh uh i don't"
+  },
+  {
+   "start": 2712.75,
+   "end": 2719.11,
+   "speaker": null,
+   "text": "know what sort of odds chris is is giving um or i'm not gonna bet against him that's for sure"
+  },
+  {
+   "start": 2719.11,
+   "end": 2725.01,
+   "speaker": null,
+   "text": "but uh yeah i think i think that's interesting that is definitely a lot of i think there will be"
+  },
+  {
+   "start": 2725.01,
+   "end": 2736.29,
+   "speaker": null,
+   "text": "a lot of action models of some type whether those be tool using llms or lambs or slms or whatever"
+  },
+  {
+   "start": 2736.29,
+   "end": 2741.93,
+   "speaker": null,
+   "text": "whatever we've got coming up um and they should have named it they could have named it a lamb"
+  },
+  {
+   "start": 2741.93,
+   "end": 2746.03,
+   "speaker": null,
+   "text": "instead of a rabbit is you know i just want to point out they're they're getting their animals"
+  },
+  {
+   "start": 2746.03,
+   "end": 2750.47,
+   "speaker": null,
+   "text": "mixed up man i actually yeah that's a really good point i don't know if they came up with rabbit"
+  },
+  {
+   "start": 2750.47,
+   "end": 2756.91,
+   "speaker": null,
+   "text": "before lamb but maybe they just had the lack of the bee there but i think they probably could"
+  },
+  {
+   "start": 2756.91,
+   "end": 2761.55,
+   "speaker": null,
+   "text": "have figured out something yeah and and the only thing that could have bit the just in the lamb is"
+  },
+  {
+   "start": 2761.55,
+   "end": 2767.07,
+   "speaker": null,
+   "text": "raccoon of course but that's beside the point you have to come around full circle there of course"
+  },
+  {
+   "start": 2767.07,
+   "end": 2774.93,
+   "speaker": null,
+   "text": "of course we'll we'll leave that device up to you as well yeah all right well this has been fun chris"
+  },
+  {
+   "start": 2774.93,
+   "end": 2784.15,
+   "speaker": null,
+   "text": "I do recommend in terms of if people want to learn more, there's a really good research page on rabbit.tech, rabbit.tech slash research."
+  },
+  {
+   "start": 2784.65,
+   "end": 2796.79,
+   "speaker": null,
+   "text": "And down at the bottom of the page, there's a list of references that they share throughout that people might find interesting as they explore the technology."
+  },
+  {
+   "start": 2796.79,
+   "end": 2805.59,
+   "speaker": null,
+   "text": "I would also recommend that people look at Langchain's documentation on tools and also maybe just check out a couple of these tools."
+  },
+  {
+   "start": 2805.75,
+   "end": 2807.05,
+   "speaker": null,
+   "text": "They're not that complicated."
+  },
+  {
+   "start": 2807.39,
+   "end": 2813.31,
+   "speaker": null,
+   "text": "Like I say, there's sort of they expect JSON input and then they run a software function and do a thing."
+  },
+  {
+   "start": 2813.63,
+   "end": 2815.41,
+   "speaker": null,
+   "text": "That's sort of what's happening there."
+  },
+  {
+   "start": 2815.61,
+   "end": 2822.29,
+   "speaker": null,
+   "text": "So maybe check out some of those in the array of tools that people have built for Langchain and try using them."
+  },
+  {
+   "start": 2822.49,
+   "end": 2824.15,
+   "speaker": null,
+   "text": "So, yeah, this has been fun, Chris."
+  },
+  {
+   "start": 2824.59,
+   "end": 2825.45,
+   "speaker": null,
+   "text": "Thanks. It was great."
+  },
+  {
+   "start": 2825.45,
+   "end": 2827.37,
+   "speaker": null,
+   "text": "Thanks for bringing the rabbit to our attention."
+  },
+  {
+   "start": 2827.67,
+   "end": 2827.85,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 2827.97,
+   "end": 2830.39,
+   "speaker": null,
+   "text": "Hopefully see you in person soon."
+  },
+  {
+   "start": 2830.65,
+   "end": 2831.15,
+   "speaker": null,
+   "text": "That's right."
+  },
+  {
+   "start": 2831.39,
+   "end": 2835.03,
+   "speaker": null,
+   "text": "And yeah, we'll include some links in our show notes."
+  },
+  {
+   "start": 2835.13,
+   "end": 2836.29,
+   "speaker": null,
+   "text": "So everyone take a look at them."
+  },
+  {
+   "start": 2836.57,
+   "end": 2837.39,
+   "speaker": null,
+   "text": "Talk to you soon, Chris."
+  },
+  {
+   "start": 2837.73,
+   "end": 2838.37,
+   "speaker": null,
+   "text": "Have a good one."
+  },
+  {
+   "start": 2846.92,
+   "end": 2849.34,
+   "speaker": null,
+   "text": "Thank you for listening to Practical AI."
+  },
+  {
+   "start": 2850.04,
+   "end": 2853.66,
+   "speaker": null,
+   "text": "Your next step is to subscribe now, if you haven't already."
+  },
+  {
+   "start": 2854.28,
+   "end": 2855.9,
+   "speaker": null,
+   "text": "And if you're a longtime listener of the show,"
+  },
+  {
+   "start": 2856.26,
+   "end": 2860.14,
+   "speaker": null,
+   "text": "help us reach more people by sharing Practical AI with your friends and colleagues."
+  },
+  {
+   "start": 2860.8,
+   "end": 2865.52,
+   "speaker": null,
+   "text": "Thanks once again to Fastly and Fly for partnering with us to bring you all Change Talk podcasts."
+  },
+  {
+   "start": 2866.1,
+   "end": 2869.9,
+   "speaker": null,
+   "text": "Check out what they're up to at Fastly.com and Fly.io."
+  },
+  {
+   "start": 2870.3,
+   "end": 2875.62,
+   "speaker": null,
+   "text": "And to our Beat Freakin' Residence Breakmaster Cylinder for continuously cranking out the best beats in the biz."
+  },
+  {
+   "start": 2875.9,
+   "end": 2878.22,
+   "speaker": null,
+   "text": "That's all for now. We'll talk to you again next time."
+  }
+ ]
+}

@@ -1,0 +1,2538 @@
+{
+ "filename": "928744918965714a",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: YOLOv9: Computer vision is alive and well"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: While everyone is super hyped about generative AI, computer vision researchers have been working in the background on significant advancements in deep learning architectures. YOLOv9 was just released with some noteworthy advancements relevant to parameter efficient"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "models. In this episode, Chris and Daniel dig into the details and also discuss advancements in parameter efficient LLMs, such as Microsofts 1-Bit LLMs and Qualcomm’s new AI Hub. Sponsors: Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today."
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Sentry –"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Launch week! New features and products all week long (so get comfy)! Tune in to Sentry’s YouTube and Discord daily at 9am PT to hear the latest scoop. Too busy? No problem - enter your email address to receive all the announcements (and win swag along the way). Use the code CHANGELOG when you sign"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "up to get $100 OFF the team plan. Typesense – Lightning fast, globally distributed Search-as-a-Service that runs in memory. You literally can’t get any faster! Featuring: Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: YOLOv9: Yolov9: Learning What You"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Want to Learn Using Programmable Gradient Information Yolov9 Object Detection with Programmable Gradient Information (PGI) and Generalized Efficient Yolov9: A Comprehensive Guide and Custom Dataset Fine-Tuning YOLOv9 SOTA Machine Learning Object Detection Model YOLOv9 Unleashing the Power of YOLOv9"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "YOLOv9 with NNCF and OpenVINO ArXiv:2402.13616 Parameter efficient LLMs: Hugging Face Paper page, 1-Bit LLMs ArXiv paper: “The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits” Qualcomm AI Hub Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.29,
+   "end": 8.67,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.29,
+   "end": 19.57,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.13,
+   "end": 24.93,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.25,
+   "end": 35.29,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30-plus regions on six continents, so you can launch your app near your users."
+  },
+  {
+   "start": 35.29,
+   "end": 37.81,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 38.21,
+   "end": 48.51,
+   "speaker": null,
+   "text": "Welcome to another fully connected episode of the Practical AI podcast."
+  },
+  {
+   "start": 48.99,
+   "end": 57.75,
+   "speaker": null,
+   "text": "In these fully connected episodes, Chris and I keep you fully connected with everything that's happening in the AI and machine learning world."
+  },
+  {
+   "start": 57.75,
+   "end": 66.43,
+   "speaker": null,
+   "text": "We'll take some time to dig into the latest news articles and releases from the AI community"
+  },
+  {
+   "start": 66.43,
+   "end": 71.63,
+   "speaker": null,
+   "text": "and hopefully share some learning resources that'll help you level up your machine learning"
+  },
+  {
+   "start": 71.63,
+   "end": 71.97,
+   "speaker": null,
+   "text": "game."
+  },
+  {
+   "start": 72.47,
+   "end": 74.39,
+   "speaker": null,
+   "text": "My name is Daniel Whitenack."
+  },
+  {
+   "start": 74.49,
+   "end": 80.27,
+   "speaker": null,
+   "text": "I am the founder and CEO at Prediction Guard, and I'm joined as always by my co-host, Chris"
+  },
+  {
+   "start": 80.27,
+   "end": 83.07,
+   "speaker": null,
+   "text": "Benson, who is a tech strategist at Lockheed Martin."
+  },
+  {
+   "start": 83.41,
+   "end": 84.09,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 84.39,
+   "end": 85.21,
+   "speaker": null,
+   "text": "Doing great, Daniel."
+  },
+  {
+   "start": 85.25,
+   "end": 85.73,
+   "speaker": null,
+   "text": "How's it going?"
+  },
+  {
+   "start": 86.31,
+   "end": 87.03,
+   "speaker": null,
+   "text": "It's going great."
+  },
+  {
+   "start": 87.03,
+   "end": 94.59,
+   "speaker": null,
+   "text": "I'm spending a few weeks in the UK, which is a lot of fun and have got enough sleep to"
+  },
+  {
+   "start": 94.59,
+   "end": 97.25,
+   "speaker": null,
+   "text": "not be jet lagged quite as much."
+  },
+  {
+   "start": 97.47,
+   "end": 98.77,
+   "speaker": null,
+   "text": "So that's encouraging."
+  },
+  {
+   "start": 99.43,
+   "end": 100.03,
+   "speaker": null,
+   "text": "Okay."
+  },
+  {
+   "start": 100.07,
+   "end": 102.79,
+   "speaker": null,
+   "text": "So we have a transatlantic podcast going here today."
+  },
+  {
+   "start": 102.91,
+   "end": 103.47,
+   "speaker": null,
+   "text": "Exactly."
+  },
+  {
+   "start": 103.79,
+   "end": 104.39,
+   "speaker": null,
+   "text": "Worldwide."
+  },
+  {
+   "start": 104.57,
+   "end": 105.07,
+   "speaker": null,
+   "text": "That's right."
+  },
+  {
+   "start": 105.29,
+   "end": 106.17,
+   "speaker": null,
+   "text": "Across the pond."
+  },
+  {
+   "start": 106.63,
+   "end": 110.79,
+   "speaker": null,
+   "text": "Practical AI worldwide, 21st Century Incorporated."
+  },
+  {
+   "start": 111.05,
+   "end": 111.33,
+   "speaker": null,
+   "text": "I don't know."
+  },
+  {
+   "start": 111.35,
+   "end": 112.21,
+   "speaker": null,
+   "text": "We need rebranding."
+  },
+  {
+   "start": 112.55,
+   "end": 113.15,
+   "speaker": null,
+   "text": "Exactly."
+  },
+  {
+   "start": 113.53,
+   "end": 113.77,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 113.77,
+   "end": 113.97,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 113.97,
+   "end": 134.31,
+   "speaker": null,
+   "text": "Well, Chris, one of the things I was going through, I don't know how often people are flying these days, but one of the things that stood out to me as I took my flight across the pond was now when you board at least some flights, you don't even give them your ticket, right?"
+  },
+  {
+   "start": 134.31,
+   "end": 151.45,
+   "speaker": null,
+   "text": "You just go up and there's a little, I guess you would call it a kiosk, a little edge device that takes a picture of your face and matches it, I assume, with what was your scanned passport, which you scanned at the time of check-in and you board your plane, of course."
+  },
+  {
+   "start": 151.45,
+   "end": 167.59,
+   "speaker": null,
+   "text": "And it was really, really fast as well. And the same thing happened, you know, crossing into the border into the UK. As long as you have a certain passport, you just go up to the little machine and scan your passport and then it takes your picture."
+  },
+  {
+   "start": 167.59,
+   "end": 170.95,
+   "speaker": null,
+   "text": "And I'm assuming I could do a little bit of research."
+  },
+  {
+   "start": 171.11,
+   "end": 189.99,
+   "speaker": null,
+   "text": "I'm assuming what's happening under the hood is that it's matching your actual facial features up with the image on your passport and computing some score of shadiness or something like that, or risk associated with you not being the person in the end."
+  },
+  {
+   "start": 189.99,
+   "end": 192.51,
+   "speaker": null,
+   "text": "But I was amazed at how fast it was."
+  },
+  {
+   "start": 193.03,
+   "end": 195.13,
+   "speaker": null,
+   "text": "And I'm assuming I could be wrong."
+  },
+  {
+   "start": 195.13,
+   "end": 202.77,
+   "speaker": null,
+   "text": "I'm assuming maybe some of that's running at the edge, not reliant on an internet connection to do that facial recognition."
+  },
+  {
+   "start": 202.91,
+   "end": 207.39,
+   "speaker": null,
+   "text": "I'm not sure if you know or if you've had also this experience, Chris."
+  },
+  {
+   "start": 207.77,
+   "end": 211.97,
+   "speaker": null,
+   "text": "I don't know what they're using algorithmically, but I definitely partake of the technology."
+  },
+  {
+   "start": 212.19,
+   "end": 218.15,
+   "speaker": null,
+   "text": "It's an area that I forgo privacy and always buy my way into expeditious processing."
+  },
+  {
+   "start": 218.35,
+   "end": 219.45,
+   "speaker": null,
+   "text": "So, yes, I'm curious."
+  },
+  {
+   "start": 219.45,
+   "end": 222.01,
+   "speaker": null,
+   "text": "Well, I don't know in that case if you have a choice."
+  },
+  {
+   "start": 222.01,
+   "end": 228.81,
+   "speaker": null,
+   "text": "maybe there is an opt out situation or something. I'm not sure. But it's pretty cool that some of"
+  },
+  {
+   "start": 228.81,
+   "end": 236.77,
+   "speaker": null,
+   "text": "this technology is being applied at the edge and in a very seemingly efficient way, such that you"
+  },
+  {
+   "start": 236.77,
+   "end": 241.71,
+   "speaker": null,
+   "text": "could use it on a mass scale like that. Or I don't know if you'd consider that a mass scale,"
+  },
+  {
+   "start": 241.83,
+   "end": 246.31,
+   "speaker": null,
+   "text": "but it's definitely in use for many. You know, there's a huge flood of people going through"
+  },
+  {
+   "start": 246.31,
+   "end": 253.57,
+   "speaker": null,
+   "text": "those stalls. And the computation happens very quickly and reliably enough to make a judgment."
+  },
+  {
+   "start": 254.51,
+   "end": 261.17,
+   "speaker": null,
+   "text": "In the midst of all the hype around generative AI, one of the things that stood out to me over this"
+  },
+  {
+   "start": 261.17,
+   "end": 270.55,
+   "speaker": null,
+   "text": "last news cycle, Chris, was the release of YOLO V9. So we're on the ninth iteration of this YOLO"
+  },
+  {
+   "start": 270.55,
+   "end": 278.63,
+   "speaker": null,
+   "text": "model. Did you happen to see any of the videos of YOLO 9 in action, Chris? I haven't seen the YOLO 9"
+  },
+  {
+   "start": 278.63,
+   "end": 282.83,
+   "speaker": null,
+   "text": "one, but I'm kind of stunned. You know, when you think about it, YOLO has been around a long time,"
+  },
+  {
+   "start": 282.95,
+   "end": 288.59,
+   "speaker": null,
+   "text": "I was occurring to me, because we actually had some conversations about YOLO back in the very"
+  },
+  {
+   "start": 288.59,
+   "end": 294.73,
+   "speaker": null,
+   "text": "first days of this podcast, which has been, you know, closing in on six years now. So it's V9 is"
+  },
+  {
+   "start": 294.73,
+   "end": 299.65,
+   "speaker": null,
+   "text": "a long time coming. And we haven't really gone back and touched such models in quite a while."
+  },
+  {
+   "start": 299.65,
+   "end": 306.81,
+   "speaker": null,
+   "text": "It's we're long overdue. Yeah, yeah. So as everyone is freaking out and enjoying the hype"
+  },
+  {
+   "start": 306.81,
+   "end": 313.09,
+   "speaker": null,
+   "text": "over large language models and other generative types of models, Sora and all the things coming"
+  },
+  {
+   "start": 313.09,
+   "end": 318.45,
+   "speaker": null,
+   "text": "out in the background somewhere, there's these amazing computer vision people that are just"
+  },
+  {
+   "start": 318.45,
+   "end": 324.59,
+   "speaker": null,
+   "text": "really cranking and innovating actually at the architecture level of neural networks"
+  },
+  {
+   "start": 324.59,
+   "end": 329.55,
+   "speaker": null,
+   "text": "in really interesting ways. So it might be good to set a little bit of background for this."
+  },
+  {
+   "start": 329.65,
+   "end": 334.99,
+   "speaker": null,
+   "text": "Chris, you mentioned we've been kind of talking about YOLO for some time."
+  },
+  {
+   "start": 335.53,
+   "end": 343.29,
+   "speaker": null,
+   "text": "So if people just search for YOLO, Y-O-L-O object detection, you'll see a huge set of"
+  },
+  {
+   "start": 343.29,
+   "end": 347.29,
+   "speaker": null,
+   "text": "articles and GitHub and everything about YOLO."
+  },
+  {
+   "start": 347.61,
+   "end": 355.23,
+   "speaker": null,
+   "text": "YOLO actually kind of made a splash because it processed entire images in a single pass"
+  },
+  {
+   "start": 355.23,
+   "end": 358.23,
+   "speaker": null,
+   "text": "for object detection and bounding box detection."
+  },
+  {
+   "start": 358.23,
+   "end": 370.05,
+   "speaker": null,
+   "text": "So if you think about if you've ever seen one of those videos of like a street with a bunch of people walking around and cars and dogs and shops and scooters and whatever."
+  },
+  {
+   "start": 370.51,
+   "end": 371.61,
+   "speaker": null,
+   "text": "With their boxes around them."
+  },
+  {
+   "start": 371.75,
+   "end": 376.29,
+   "speaker": null,
+   "text": "Yeah. And they have their boxes around them and they they're labeled person or whatever."
+  },
+  {
+   "start": 376.59,
+   "end": 378.15,
+   "speaker": null,
+   "text": "That's likely YOLO."
+  },
+  {
+   "start": 378.15,
+   "end": 400.89,
+   "speaker": null,
+   "text": "So what happens is that single image in a YOLO model goes into the model and then out comes the bounding boxes and the actual classification of those bounding boxes, which is interesting because previous models, previous to YOLO, I'm still sure some models do this in a multi-stage way, which is more computationally expensive."
+  },
+  {
+   "start": 400.89,
+   "end": 405.73,
+   "speaker": null,
+   "text": "So they actually take multiple passes through a model or multiple models to compute both"
+  },
+  {
+   "start": 405.73,
+   "end": 408.41,
+   "speaker": null,
+   "text": "the bounding boxes and the classes."
+  },
+  {
+   "start": 409.13,
+   "end": 414.69,
+   "speaker": null,
+   "text": "Yeah, I remember way back when we were first starting and I was at a different employer."
+  },
+  {
+   "start": 414.79,
+   "end": 417.91,
+   "speaker": null,
+   "text": "I was at Honeywell leading AI there at the time."
+  },
+  {
+   "start": 418.05,
+   "end": 423.07,
+   "speaker": null,
+   "text": "I remember just as YOLO 2 came out, we were using that for a couple of projects that we"
+  },
+  {
+   "start": 423.07,
+   "end": 424.91,
+   "speaker": null,
+   "text": "were working on way back in the day."
+  },
+  {
+   "start": 424.97,
+   "end": 429.09,
+   "speaker": null,
+   "text": "But that seems, I mean, that's like before dinosaurs were in the earth by AI standards."
+  },
+  {
+   "start": 429.51,
+   "end": 430.43,
+   "speaker": null,
+   "text": "But yeah, way back."
+  },
+  {
+   "start": 430.43,
+   "end": 439.17,
+   "speaker": null,
+   "text": "Yeah. And I think even we had a podcast episode, maybe about fast R-CNN or whatever it's called,"
+  },
+  {
+   "start": 439.23,
+   "end": 441.89,
+   "speaker": null,
+   "text": "the fast version of R-CNN. Good memory."
+  },
+  {
+   "start": 442.53,
+   "end": 450.19,
+   "speaker": null,
+   "text": "Yeah. That one's cool. I mean, that one, I think how that one worked was you pass your image in"
+  },
+  {
+   "start": 450.19,
+   "end": 458.17,
+   "speaker": null,
+   "text": "and then it detects the bounding boxes of objects. And then in a second pass, it then classifies"
+  },
+  {
+   "start": 458.17,
+   "end": 465.59,
+   "speaker": null,
+   "text": "each kind of subsection of the image as its class which also is very effective but it's less"
+  },
+  {
+   "start": 465.59,
+   "end": 472.03,
+   "speaker": null,
+   "text": "efficient computationally than the YOLO kind of single pass thing and as you mentioned there have"
+  },
+  {
+   "start": 472.03,
+   "end": 478.47,
+   "speaker": null,
+   "text": "been multiple versions of this so between YOLO and now version 2 version 3 all the way up to"
+  },
+  {
+   "start": 478.47,
+   "end": 487.59,
+   "speaker": null,
+   "text": "version 9 kind of each version of these in some ways has and not just in a kind of more train with"
+  },
+  {
+   "start": 487.59,
+   "end": 494.15,
+   "speaker": null,
+   "text": "more data way they've actually made kind of very significant discoveries and improvements in neural"
+  },
+  {
+   "start": 494.15,
+   "end": 500.15,
+   "speaker": null,
+   "text": "network architecture training methodologies this sort of thing that has led it to be kind of the"
+  },
+  {
+   "start": 500.15,
+   "end": 507.01,
+   "speaker": null,
+   "text": "go-to solution for at least real-time object detection in images which is why you see all"
+  },
+  {
+   "start": 507.01,
+   "end": 513.35,
+   "speaker": null,
+   "text": "these videos of the bounding boxes around around people and such they've at least gotten the visual"
+  },
+  {
+   "start": 513.35,
+   "end": 518.13,
+   "speaker": null,
+   "text": "bit a little bit nicer than they used to. We had the big clunky boxes overlaying everything."
+  },
+  {
+   "start": 518.13,
+   "end": 528.33,
+   "speaker": null,
+   "text": "Correct. Yeah. Well, the V9 version of the project, which dropped at least if the date on the archive"
+  },
+  {
+   "start": 528.33,
+   "end": 536.45,
+   "speaker": null,
+   "text": "article link is right, that would have been the 21st of February of 2024 as we're recording this."
+  },
+  {
+   "start": 536.45,
+   "end": 548.55,
+   "speaker": null,
+   "text": "So not that long ago, but it was developed by an open source team and kind of built on top of a code base from Ultralytics YOLO version five."
+  },
+  {
+   "start": 549.25,
+   "end": 555.47,
+   "speaker": null,
+   "text": "And it's released, I believe, under the GPL three license is the code that they released."
+  },
+  {
+   "start": 555.47,
+   "end": 573.85,
+   "speaker": null,
+   "text": "But it seems like what they focused on with YOLO v9 was continued focus on efficiency to where like you can do real time object detection, meaning like as the frames of a video are coming in, you can process those in real time with the model."
+  },
+  {
+   "start": 574.03,
+   "end": 577.53,
+   "speaker": null,
+   "text": "So efficiency is really key in these types of applications."
+  },
+  {
+   "start": 577.53,
+   "end": 600.61,
+   "speaker": null,
+   "text": "And then they focused on one of the fundamental challenges of deep learning models of these deep neural network models, which is called the information bottleneck principle, which happens because especially as you kind of propagate, if you think about a neural network, what it is is a big data transformation, right?"
+  },
+  {
+   "start": 600.61,
+   "end": 611.05,
+   "speaker": null,
+   "text": "You take a bunch of matrix data in the front end, maybe representative of an image, and that gets processed through successive layers of processing."
+  },
+  {
+   "start": 611.71,
+   "end": 616.51,
+   "speaker": null,
+   "text": "And then out the other end comes maybe these indication of classes or other things."
+  },
+  {
+   "start": 616.51,
+   "end": 641.27,
+   "speaker": null,
+   "text": "The information bottleneck principle talks about the errors or the lack of information or the loss of information that you lose as you process an input through the successive layers of the feed forward process of that of that neural network, which in some ways can be addressed by having bigger networks and more data."
+  },
+  {
+   "start": 641.27,
+   "end": 648.15,
+   "speaker": null,
+   "text": "Maybe you're less prone to these informational problems, but it's more of a problem when you're"
+  },
+  {
+   "start": 648.15,
+   "end": 654.19,
+   "speaker": null,
+   "text": "dealing with these very efficient, lightweight networks like the YOLO networks, because you have"
+  },
+  {
+   "start": 654.19,
+   "end": 659.13,
+   "speaker": null,
+   "text": "less layers to deal with and you don't want to lose any information that might be relevant to"
+  },
+  {
+   "start": 659.13,
+   "end": 666.39,
+   "speaker": null,
+   "text": "the classification of the outputs. I notice within YOLO's nine docs, they talk about also"
+  },
+  {
+   "start": 666.39,
+   "end": 673.43,
+   "speaker": null,
+   "text": "reversible functions as well does that feed into no pun intended does that feed into the ability"
+  },
+  {
+   "start": 673.43,
+   "end": 678.51,
+   "speaker": null,
+   "text": "to not lose data by reversing that feed forward through a function backward how does how do you"
+  },
+  {
+   "start": 678.51,
+   "end": 685.03,
+   "speaker": null,
+   "text": "see that's utility yeah so the interesting way that they dealt with this or or kind of address"
+  },
+  {
+   "start": 685.03,
+   "end": 690.41,
+   "speaker": null,
+   "text": "this at least in this version of the model is something that they're calling programmable"
+  },
+  {
+   "start": 690.41,
+   "end": 701.27,
+   "speaker": null,
+   "text": "gradient information or PGI. And the PGI portion of their research and advancement relies on a"
+  },
+  {
+   "start": 701.27,
+   "end": 709.89,
+   "speaker": null,
+   "text": "couple of things. But one of the main things is this focus on, again, improving the informational"
+  },
+  {
+   "start": 709.89,
+   "end": 715.71,
+   "speaker": null,
+   "text": "efficiency of the network. And one of the ways that they've done this is with what they call"
+  },
+  {
+   "start": 715.71,
+   "end": 722.31,
+   "speaker": null,
+   "text": "an auxiliary reversible branch. And this gets to these reversible functions that you mentioned."
+  },
+  {
+   "start": 722.93,
+   "end": 728.97,
+   "speaker": null,
+   "text": "So the concept of a reversible function for those that maybe that's new to them means that the"
+  },
+  {
+   "start": 728.97,
+   "end": 735.27,
+   "speaker": null,
+   "text": "function and the inverse of the function can transform data without the loss of information."
+  },
+  {
+   "start": 735.83,
+   "end": 740.85,
+   "speaker": null,
+   "text": "And so again, there's that loss of information piece there. And so it's a little bit hard to"
+  },
+  {
+   "start": 740.85,
+   "end": 746.25,
+   "speaker": null,
+   "text": "describe this on the podcast without having a whiteboard or a visual. But if you think about"
+  },
+  {
+   "start": 746.25,
+   "end": 752.49,
+   "speaker": null,
+   "text": "this PGI functionality that they've added into the network, it's kind of like they're bolting on"
+  },
+  {
+   "start": 752.49,
+   "end": 759.53,
+   "speaker": null,
+   "text": "this auxiliary reversible branch, which helps deal with this information loss as gradients are"
+  },
+  {
+   "start": 759.53,
+   "end": 766.57,
+   "speaker": null,
+   "text": "calculated during the training process. And so during the training process, this reversible"
+  },
+  {
+   "start": 766.57,
+   "end": 773.99,
+   "speaker": null,
+   "text": "branch helps not lose that gradient information as during the forward pass and during the calculation"
+  },
+  {
+   "start": 773.99,
+   "end": 779.67,
+   "speaker": null,
+   "text": "of the updates of the weights of the model. And that helps it be very efficient during the"
+  },
+  {
+   "start": 779.67,
+   "end": 785.77,
+   "speaker": null,
+   "text": "training process, but it's called auxiliary, which is key because you can actually unbolt it"
+  },
+  {
+   "start": 785.77,
+   "end": 790.91,
+   "speaker": null,
+   "text": "and take it off for inference, which means I think part of the problem in the past with these"
+  },
+  {
+   "start": 790.91,
+   "end": 797.17,
+   "speaker": null,
+   "text": "reversible branches and efforts at this were helped with the information loss, but it also"
+  },
+  {
+   "start": 797.17,
+   "end": 803.67,
+   "speaker": null,
+   "text": "decreases the efficiency in terms of computational efficiency of the model during inference."
+  },
+  {
+   "start": 804.27,
+   "end": 809.41,
+   "speaker": null,
+   "text": "I'm going to throw a question at you, and I realize this is not your thing, but just in case,"
+  },
+  {
+   "start": 809.87,
+   "end": 814.87,
+   "speaker": null,
+   "text": "is you're using a reversible function in that programmable gradient information process that"
+  },
+  {
+   "start": 814.87,
+   "end": 819.61,
+   "speaker": null,
+   "text": "you're talking about. And in a normal feed-forward network, you know, you're maintaining the weights"
+  },
+  {
+   "start": 819.61,
+   "end": 821.99,
+   "speaker": null,
+   "text": "as they're going through and those are changed."
+  },
+  {
+   "start": 822.25,
+   "end": 827.89,
+   "speaker": null,
+   "text": "And are you reversing functions to maintain that back in the same space"
+  },
+  {
+   "start": 827.89,
+   "end": 829.53,
+   "speaker": null,
+   "text": "to where you're actually maintaining a new weight"
+  },
+  {
+   "start": 829.53,
+   "end": 834.21,
+   "speaker": null,
+   "text": "and you're keeping that gradient information for maybe future feed-forward passes?"
+  },
+  {
+   "start": 834.49,
+   "end": 836.95,
+   "speaker": null,
+   "text": "Or do you have any sense of what the purpose of that is?"
+  },
+  {
+   "start": 837.33,
+   "end": 841.73,
+   "speaker": null,
+   "text": "Yeah, I think that definitely we'll link some of the papers"
+  },
+  {
+   "start": 841.73,
+   "end": 843.87,
+   "speaker": null,
+   "text": "and the explanations in the show notes."
+  },
+  {
+   "start": 844.05,
+   "end": 848.57,
+   "speaker": null,
+   "text": "So feel free to look at that for accurate information"
+  },
+  {
+   "start": 848.57,
+   "end": 850.27,
+   "speaker": null,
+   "text": "and let us know if we get it wrong."
+  },
+  {
+   "start": 850.73,
+   "end": 853.51,
+   "speaker": null,
+   "text": "But yeah, I think that the idea is that"
+  },
+  {
+   "start": 853.51,
+   "end": 856.51,
+   "speaker": null,
+   "text": "and the reason why this is especially useful"
+  },
+  {
+   "start": 856.51,
+   "end": 860.95,
+   "speaker": null,
+   "text": "in the training side of what they're trying to do"
+  },
+  {
+   "start": 860.95,
+   "end": 864.63,
+   "speaker": null,
+   "text": "and it's kind of unbolted during the inference side"
+  },
+  {
+   "start": 864.63,
+   "end": 866.81,
+   "speaker": null,
+   "text": "is that during the training time,"
+  },
+  {
+   "start": 866.81,
+   "end": 869.59,
+   "speaker": null,
+   "text": "it's really crucial that as you're calculating"
+  },
+  {
+   "start": 869.59,
+   "end": 872.01,
+   "speaker": null,
+   "text": "the updates to your weights,"
+  },
+  {
+   "start": 872.01,
+   "end": 875.41,
+   "speaker": null,
+   "text": "you can do that in a very informationally accurate,"
+  },
+  {
+   "start": 876.19,
+   "end": 877.47,
+   "speaker": null,
+   "text": "precise manner,"
+  },
+  {
+   "start": 877.47,
+   "end": 884.71,
+   "speaker": null,
+   "text": "especially for these lightweight networks, which have fewer parameters to train. And so"
+  },
+  {
+   "start": 884.71,
+   "end": 889.91,
+   "speaker": null,
+   "text": "maintaining that information, especially as you're calculating updates based on the gradients is"
+  },
+  {
+   "start": 889.91,
+   "end": 913.73,
+   "speaker": null,
+   "text": "really important. Gotcha. This is a changelog news break. Shipping quality software in hostile"
+  },
+  {
+   "start": 913.73,
+   "end": 920.35,
+   "speaker": null,
+   "text": "environments. Luca Klederic writes, quote, I once had the opportunity to work for a startup that"
+  },
+  {
+   "start": 920.35,
+   "end": 927.27,
+   "speaker": null,
+   "text": "had fallen from tech debt into tech bankruptcy bankruptcy michael is nature's do-over it's a"
+  },
+  {
+   "start": 927.27,
+   "end": 933.33,
+   "speaker": null,
+   "text": "fresh start it's a clean slate like the witness protection program exactly although we managed"
+  },
+  {
+   "start": 933.33,
+   "end": 937.75,
+   "speaker": null,
+   "text": "to get it back on the right track it made me rethink the concept of tech debt and how we"
+  },
+  {
+   "start": 937.75,
+   "end": 944.27,
+   "speaker": null,
+   "text": "ship software especially in hostile environments end quote he goes on to tell this true story in"
+  },
+  {
+   "start": 944.27,
+   "end": 949.83,
+   "speaker": null,
+   "text": "great detail which is horrifying yet echoes so many of our experiences here's just one of the"
+  },
+  {
+   "start": 949.83,
+   "end": 956.81,
+   "speaker": null,
+   "text": "many horror scenes Luca describes. Quote, there is also a handcrafted build server, a Jenkins box"
+  },
+  {
+   "start": 956.81,
+   "end": 961.83,
+   "speaker": null,
+   "text": "hosted in the office, but no record of how it's provisioned or configured. If something were to"
+  },
+  {
+   "start": 961.83,
+   "end": 967.73,
+   "speaker": null,
+   "text": "happen to it, the way you build software would just be lost. Each job on it is subtly different,"
+  },
+  {
+   "start": 968.07,
+   "end": 973.33,
+   "speaker": null,
+   "text": "even for the same tech. You have an Android source code that you build three instances out of,"
+  },
+  {
+   "start": 973.33,
+   "end": 979.55,
+   "speaker": null,
+   "text": "but each of them builds in a different way. End quote. This is a solid essay replete with"
+  },
+  {
+   "start": 979.55,
+   "end": 984.27,
+   "speaker": null,
+   "text": "warnings, and a plea at the end to ditch the tech debt concept altogether."
+  },
+  {
+   "start": 984.71,
+   "end": 989.85,
+   "speaker": null,
+   "text": "You just heard one of our five top stories from Monday's Changelog News."
+  },
+  {
+   "start": 990.25,
+   "end": 994.77,
+   "speaker": null,
+   "text": "Subscribe to the podcast to get all of the week's top stories and pop your email address"
+  },
+  {
+   "start": 994.77,
+   "end": 1001.11,
+   "speaker": null,
+   "text": "in at changelog.com slash news to also receive our free companion email with even more developer"
+  },
+  {
+   "start": 1001.11,
+   "end": 1002.63,
+   "speaker": null,
+   "text": "news worth your attention."
+  },
+  {
+   "start": 1003.07,
+   "end": 1006.51,
+   "speaker": null,
+   "text": "Once again, that's changelog.com slash news."
+  },
+  {
+   "start": 1006.51,
+   "end": 1038.93,
+   "speaker": null,
+   "text": "We talked a little bit about YOLO version 9's programmable gradient information. I had to remind myself, PGI, programmable gradient information. The other piece of the architecture, and I think this is just really interesting, you've sort of got all of this going on on the LLM side where things are getting very interesting ways to fine tune and preference tune and all these families of models."
+  },
+  {
+   "start": 1038.93,
+   "end": 1049.43,
+   "speaker": null,
+   "text": "On the computer vision side, man, they're really, really thinking deeply about the architectures going into these models, which have made them so, so efficient."
+  },
+  {
+   "start": 1049.43,
+   "end": 1060.69,
+   "speaker": null,
+   "text": "The other thing that kind of is a combination of things that have come in the past that they're utilizing in this YOLO v9 is a generalized Elon architecture."
+  },
+  {
+   "start": 1061.51,
+   "end": 1072.43,
+   "speaker": null,
+   "text": "So this is kind of a progression of a couple of things that have been in YOLO models in previous generations, but they've combined them in kind of a unique way."
+  },
+  {
+   "start": 1072.55,
+   "end": 1077.89,
+   "speaker": null,
+   "text": "This stands for Generalized Efficient Layer Aggregation Network, or G-Elon."
+  },
+  {
+   "start": 1077.89,
+   "end": 1087.61,
+   "speaker": null,
+   "text": "And this combines a couple of things from previous generations of YOLO and from things like CSPNet."
+  },
+  {
+   "start": 1087.95,
+   "end": 1095.83,
+   "speaker": null,
+   "text": "This has to do with how features are aggregated and gradients are aggregated through the model in a very efficient way."
+  },
+  {
+   "start": 1095.83,
+   "end": 1111.43,
+   "speaker": null,
+   "text": "Again, leading to a very parameter efficient model, meaning a smaller set of parameters in YOLO V9 will have similar performance to maybe models with many more parameters."
+  },
+  {
+   "start": 1111.77,
+   "end": 1114.05,
+   "speaker": null,
+   "text": "So this leads to the efficiency overall."
+  },
+  {
+   "start": 1114.05,
+   "end": 1122.81,
+   "speaker": null,
+   "text": "It's pretty interesting. They talk about being able to adapt to a much wider range of applications without sacrificing speed or accuracy."
+  },
+  {
+   "start": 1122.81,
+   "end": 1129.65,
+   "speaker": null,
+   "text": "Is that a form of fine-tuning the model or something that they're doing ahead of time that you're then fine-tuning on top of that?"
+  },
+  {
+   "start": 1129.65,
+   "end": 1137.07,
+   "speaker": null,
+   "text": "At least how I read some of that flexibility in was, yes, there's kind of a parameter efficient."
+  },
+  {
+   "start": 1137.47,
+   "end": 1152.95,
+   "speaker": null,
+   "text": "This is a parameter efficient setup for fine tuning maybe to a variety of types of scenarios or even training a new model from scratch in an entirely new domain and doing that very efficient."
+  },
+  {
+   "start": 1152.95,
+   "end": 1174.95,
+   "speaker": null,
+   "text": "And some of the things that I've seen, people have already quantized this model using things like OpenVINO, which is very popular for these kind of edge vision cases, and running this very efficient, so real-time object detection on even desktop or laptop CPUs."
+  },
+  {
+   "start": 1174.95,
+   "end": 1189.53,
+   "speaker": null,
+   "text": "So the new architecture developments are both geared towards, yeah, that efficiency, but also squeezing every ounce of performance out of parameter efficient models, both in terms of training and flexibility across different use cases."
+  },
+  {
+   "start": 1189.61,
+   "end": 1202.73,
+   "speaker": null,
+   "text": "Yeah, I think there's great applications for this on the edge where you're not in one of the giant clouds with essentially, if you're willing to pay for it, infinite compute available to you, whether it be training or for inference either way."
+  },
+  {
+   "start": 1202.73,
+   "end": 1212.85,
+   "speaker": null,
+   "text": "So the fact that this can run on just about anything, I mean, back in the early days, we could do YOLO v2 on smaller equipment, but it didn't run smoothly."
+  },
+  {
+   "start": 1213.05,
+   "end": 1216.27,
+   "speaker": null,
+   "text": "You'd have points where it would overwhelm the computational cycle."
+  },
+  {
+   "start": 1216.51,
+   "end": 1219.81,
+   "speaker": null,
+   "text": "And so it's nice seeing something like this has come this far."
+  },
+  {
+   "start": 1220.09,
+   "end": 1221.51,
+   "speaker": null,
+   "text": "It's quite an open source library."
+  },
+  {
+   "start": 1221.51,
+   "end": 1232.01,
+   "speaker": null,
+   "text": "Yeah, and there's a link that we'll add into the show notes, which includes a notebook for running YOLO v9 in a collab notebook."
+  },
+  {
+   "start": 1232.73,
+   "end": 1239.03,
+   "speaker": null,
+   "text": "even, like I say, on CPUs. So in terms of the efficiency, one of the things that I saw was"
+  },
+  {
+   "start": 1239.03,
+   "end": 1249.91,
+   "speaker": null,
+   "text": "YOLO v9 operates with 42% fewer parameters and 21% less computational demand than YOLO v7,"
+  },
+  {
+   "start": 1249.91,
+   "end": 1258.25,
+   "speaker": null,
+   "text": "yet it achieves comparable accuracy. So it was already fairly accurate and kind of an industry"
+  },
+  {
+   "start": 1258.25,
+   "end": 1265.33,
+   "speaker": null,
+   "text": "standard, but now with much fewer parameters. And I think that that is definitely a trend that"
+  },
+  {
+   "start": 1265.33,
+   "end": 1271.17,
+   "speaker": null,
+   "text": "we've been seeing not only in computer vision, but in other cases where you see things like"
+  },
+  {
+   "start": 1271.17,
+   "end": 1279.47,
+   "speaker": null,
+   "text": "OLAMA or other things that LAMA CPP that are allowing you to run large language models on a"
+  },
+  {
+   "start": 1279.47,
+   "end": 1287.67,
+   "speaker": null,
+   "text": "variety of hardware, including just on your local laptop. And quantization type of libraries like"
+  },
+  {
+   "start": 1287.67,
+   "end": 1296.05,
+   "speaker": null,
+   "text": "bits and bytes and optimum and big DL and these libraries that allow you to run maybe"
+  },
+  {
+   "start": 1296.05,
+   "end": 1302.41,
+   "speaker": null,
+   "text": "7 billion parameter large language models or other generative AI models, but in lower"
+  },
+  {
+   "start": 1302.41,
+   "end": 1308.51,
+   "speaker": null,
+   "text": "precisions so that you can run them on a variety of hardware, optimize them for a variety of"
+  },
+  {
+   "start": 1308.51,
+   "end": 1315.81,
+   "speaker": null,
+   "text": "hardware. We also had Neural Magic on the show a little while back now, who has a set of libraries"
+  },
+  {
+   "start": 1315.81,
+   "end": 1320.05,
+   "speaker": null,
+   "text": "for optimizing models to run on CPUs."
+  },
+  {
+   "start": 1320.61,
+   "end": 1322.83,
+   "speaker": null,
+   "text": "And yeah, so there's a lot of kind of precision"
+  },
+  {
+   "start": 1322.83,
+   "end": 1325.11,
+   "speaker": null,
+   "text": "and quantization that can happen"
+  },
+  {
+   "start": 1325.11,
+   "end": 1327.07,
+   "speaker": null,
+   "text": "even on top of the use"
+  },
+  {
+   "start": 1327.07,
+   "end": 1328.91,
+   "speaker": null,
+   "text": "of these parameter efficient models."
+  },
+  {
+   "start": 1329.61,
+   "end": 1331.59,
+   "speaker": null,
+   "text": "One of the interesting things also"
+  },
+  {
+   "start": 1331.59,
+   "end": 1334.29,
+   "speaker": null,
+   "text": "that I saw this last news cycle,"
+  },
+  {
+   "start": 1334.53,
+   "end": 1337.49,
+   "speaker": null,
+   "text": "which at least in the circles that I run in"
+  },
+  {
+   "start": 1337.49,
+   "end": 1338.83,
+   "speaker": null,
+   "text": "with large language models,"
+  },
+  {
+   "start": 1338.83,
+   "end": 1340.33,
+   "speaker": null,
+   "text": "people were talking about a lot,"
+  },
+  {
+   "start": 1340.79,
+   "end": 1343.21,
+   "speaker": null,
+   "text": "which is this release from Microsoft"
+  },
+  {
+   "start": 1343.21,
+   "end": 1344.75,
+   "speaker": null,
+   "text": "or a paper from Microsoft"
+  },
+  {
+   "start": 1344.75,
+   "end": 1351.95,
+   "speaker": null,
+   "text": "that I think is titled something like the era of one bit LLMs, which is interesting because"
+  },
+  {
+   "start": 1351.95,
+   "end": 1358.79,
+   "speaker": null,
+   "text": "you know, a lot of people have talked about going from maybe float 32 to float 16 and eight and four"
+  },
+  {
+   "start": 1358.79,
+   "end": 1366.95,
+   "speaker": null,
+   "text": "bit precision, that sort of thing. And this kind of brings in this idea of one bit LLMs with this"
+  },
+  {
+   "start": 1366.95,
+   "end": 1373.91,
+   "speaker": null,
+   "text": "architecture bit net. And so I found it interesting that we got both YOLO v9, but now"
+  },
+  {
+   "start": 1373.91,
+   "end": 1381.45,
+   "speaker": null,
+   "text": "comes on the LLM side, this one-bit architecture. And it seems like a similar thing is happening."
+  },
+  {
+   "start": 1381.45,
+   "end": 1387.17,
+   "speaker": null,
+   "text": "I don't know if you remember back when we were talking about RCNN and some of the larger"
+  },
+  {
+   "start": 1387.17,
+   "end": 1393.15,
+   "speaker": null,
+   "text": "computer vision models. We've seen the progression to more and more parameter efficiency and"
+  },
+  {
+   "start": 1393.15,
+   "end": 1401.43,
+   "speaker": null,
+   "text": "flexibility across deployment scenarios. And now we're seeing that maybe in a more rapid way with"
+  },
+  {
+   "start": 1401.43,
+   "end": 1407.57,
+   "speaker": null,
+   "text": "LLMs and this, you know, one bit LLM, but also all the other quantization and that sort of stuff"
+  },
+  {
+   "start": 1407.57,
+   "end": 1412.13,
+   "speaker": null,
+   "text": "that we've seen on the generative side. Do you have any sense from an application standpoint,"
+  },
+  {
+   "start": 1412.13,
+   "end": 1416.53,
+   "speaker": null,
+   "text": "like where you might go with these one bit LLMs? Like what are some of the use cases that come to"
+  },
+  {
+   "start": 1416.53,
+   "end": 1424.05,
+   "speaker": null,
+   "text": "mind for you? Yeah, I think it's interesting. So this one bit LLM that was released, they talk"
+  },
+  {
+   "start": 1424.05,
+   "end": 1431.65,
+   "speaker": null,
+   "text": "about it having similar performance to a model of the same parameter size but more computational"
+  },
+  {
+   "start": 1431.65,
+   "end": 1438.73,
+   "speaker": null,
+   "text": "efficiency because of course these parameters are bits are actually not just zero and one we can talk"
+  },
+  {
+   "start": 1438.73,
+   "end": 1444.59,
+   "speaker": null,
+   "text": "about that here in a second but more computational efficiency so i think that this is really"
+  },
+  {
+   "start": 1444.59,
+   "end": 1452.11,
+   "speaker": null,
+   "text": "interesting for cases where you do want to run maybe an llm on an edge device in a scenario like"
+  },
+  {
+   "start": 1452.11,
+   "end": 1457.23,
+   "speaker": null,
+   "text": "think about disaster relief and you have a device out in the field that's giving"
+  },
+  {
+   "start": 1457.23,
+   "end": 1464.25,
+   "speaker": null,
+   "text": "help to first responders or something, giving them information or processing information from"
+  },
+  {
+   "start": 1464.25,
+   "end": 1470.37,
+   "speaker": null,
+   "text": "training documents or something, and you're using an LLM to provide answers, it's likely very"
+  },
+  {
+   "start": 1470.37,
+   "end": 1475.13,
+   "speaker": null,
+   "text": "spotty internet connection in that case. And so having something that could run"
+  },
+  {
+   "start": 1475.13,
+   "end": 1482.43,
+   "speaker": null,
+   "text": "on device in a variety of scenarios would be quite relevant or maybe so one scenario would"
+  },
+  {
+   "start": 1482.43,
+   "end": 1490.33,
+   "speaker": null,
+   "text": "be lack of connectivity. I think another scenario would be very latency sensitive scenarios where"
+  },
+  {
+   "start": 1490.33,
+   "end": 1497.47,
+   "speaker": null,
+   "text": "you want a response very quickly. You don't want to have to rely on network overhead or things going"
+  },
+  {
+   "start": 1497.47,
+   "end": 1502.37,
+   "speaker": null,
+   "text": "out of a network that you're operating in for security reasons, that sort of thing might be"
+  },
+  {
+   "start": 1502.37,
+   "end": 1508.15,
+   "speaker": null,
+   "text": "good use of these yep that sounds interesting they have a term in here that i'm curious about"
+  },
+  {
+   "start": 1508.15,
+   "end": 1516.81,
+   "speaker": null,
+   "text": "uh referring to bitnet uh they talk about it being a 1.58 bit llm uh and hugging face in their paper"
+  },
+  {
+   "start": 1516.81,
+   "end": 1522.53,
+   "speaker": null,
+   "text": "notes that all large language models are 1.58 do you have any comment about that what that means"
+  },
+  {
+   "start": 1522.53,
+   "end": 1528.35,
+   "speaker": null,
+   "text": "the reality is if you i think they talk about this in the paper if you go down to a truly one"
+  },
+  {
+   "start": 1528.35,
+   "end": 1538.79,
+   "speaker": null,
+   "text": "bit LLM, each weight of your model is either zero or one, then yeah, you would expect to lose a lot"
+  },
+  {
+   "start": 1538.79,
+   "end": 1544.99,
+   "speaker": null,
+   "text": "of information that might be important. And so they make a slight compromise in here. Maybe it's"
+  },
+  {
+   "start": 1544.99,
+   "end": 1552.21,
+   "speaker": null,
+   "text": "unfair to call it a compromise. They make an astute conversion from bytes, in other words,"
+  },
+  {
+   "start": 1552.21,
+   "end": 1563.09,
+   "speaker": null,
+   "text": "zero to one or bits to what they call ternaries. So these are basically triplets of or three"
+  },
+  {
+   "start": 1563.09,
+   "end": 1569.39,
+   "speaker": null,
+   "text": "bits together. So you have, for example, weight could be minus one, zero, one or something like"
+  },
+  {
+   "start": 1569.39,
+   "end": 1576.07,
+   "speaker": null,
+   "text": "that. So you've got three numbers that represent certain information and that's where they kind of"
+  },
+  {
+   "start": 1576.07,
+   "end": 1585.99,
+   "speaker": null,
+   "text": "get this 1.58 bit. So this is also why it's kind of, they release this new type of architecture"
+  },
+  {
+   "start": 1585.99,
+   "end": 1595.55,
+   "speaker": null,
+   "text": "that processes these ternary bits or ternaries, these combinations of three bits. And that's"
+  },
+  {
+   "start": 1595.55,
+   "end": 1601.41,
+   "speaker": null,
+   "text": "presented in the Microsoft paper. But yeah, I think this is only the kind of latest. I think"
+  },
+  {
+   "start": 1601.41,
+   "end": 1607.81,
+   "speaker": null,
+   "text": "we'll see my prediction would be that we'll see many more things like this where people are trying"
+  },
+  {
+   "start": 1607.81,
+   "end": 1615.33,
+   "speaker": null,
+   "text": "to be parameter and compute efficient with large language models we've seen models getting more"
+  },
+  {
+   "start": 1615.33,
+   "end": 1623.35,
+   "speaker": null,
+   "text": "more efficient and more you know compact over time and as we're looking at so many smaller very"
+  },
+  {
+   "start": 1623.35,
+   "end": 1629.01,
+   "speaker": null,
+   "text": "capable models being used out on edge devices do you envision something like this where they're"
+  },
+  {
+   "start": 1629.01,
+   "end": 1633.85,
+   "speaker": null,
+   "text": "really targeting, you know, efficiency in terms of being able to do that in something like small"
+  },
+  {
+   "start": 1633.85,
+   "end": 1638.35,
+   "speaker": null,
+   "text": "electronics? Or is that a little bit overly ambitious for where this might take us in a"
+  },
+  {
+   "start": 1638.35,
+   "end": 1644.29,
+   "speaker": null,
+   "text": "reasonably foreseeable future? Yeah, it's actually a good question because one of the things that we"
+  },
+  {
+   "start": 1644.29,
+   "end": 1651.71,
+   "speaker": null,
+   "text": "saw also, I don't know if it was this week, but recently at least, was Qualcomm's announcement"
+  },
+  {
+   "start": 1651.71,
+   "end": 1658.43,
+   "speaker": null,
+   "text": "and release of a huge number of, I forget how many, a whole bunch of models on what they're"
+  },
+  {
+   "start": 1658.43,
+   "end": 1666.47,
+   "speaker": null,
+   "text": "calling the Qualcomm AI hub for models that run on device on their Snapdragon processors and other"
+  },
+  {
+   "start": 1666.47,
+   "end": 1674.63,
+   "speaker": null,
+   "text": "things at the edge on small devices. So these wouldn't be like the small devices of like a"
+  },
+  {
+   "start": 1674.63,
+   "end": 1680.51,
+   "speaker": null,
+   "text": "microcontroller or something like that. There's still a good a bit of power in these processors."
+  },
+  {
+   "start": 1681.37,
+   "end": 1687.51,
+   "speaker": null,
+   "text": "But it is super interesting that Qualcomm has made the effort to make these types of models,"
+  },
+  {
+   "start": 1687.51,
+   "end": 1697.41,
+   "speaker": null,
+   "text": "whether that be object detection or large language models or other things available in optimized forms to run on very small devices."
+  },
+  {
+   "start": 1697.73,
+   "end": 1700.27,
+   "speaker": null,
+   "text": "And I think it's a trend that we'll keep seeing."
+  },
+  {
+   "start": 1700.77,
+   "end": 1724.53,
+   "speaker": null,
+   "text": "It seems somehow like in computer vision, it took maybe, what, five years we've been doing, five or six years we've been doing this podcast."
+  },
+  {
+   "start": 1724.53,
+   "end": 1731.43,
+   "speaker": null,
+   "text": "And over that time, we've seen computer vision models shrink down and down and become faster and more parameter efficient."
+  },
+  {
+   "start": 1731.75,
+   "end": 1738.95,
+   "speaker": null,
+   "text": "It almost seems like that's happening much faster on the large language model side and generative model size."
+  },
+  {
+   "start": 1739.27,
+   "end": 1746.73,
+   "speaker": null,
+   "text": "It's like shrunk from five years to one year where a lot of that's coming out for on-device usage."
+  },
+  {
+   "start": 1746.73,
+   "end": 1752.57,
+   "speaker": null,
+   "text": "when we and the rest of the changelog team are looking at what content to bring onto the show"
+  },
+  {
+   "start": 1752.57,
+   "end": 1757.21,
+   "speaker": null,
+   "text": "and there are various guests and there are all sorts of topics and advancements going out"
+  },
+  {
+   "start": 1757.21,
+   "end": 1763.89,
+   "speaker": null,
+   "text": "it's become quite challenging to narrow it down to just what we can cover in these shows and"
+  },
+  {
+   "start": 1763.89,
+   "end": 1768.83,
+   "speaker": null,
+   "text": "largely that's because of what Daniel was just saying that tremendous acceleration in the"
+  },
+  {
+   "start": 1768.83,
+   "end": 1774.33,
+   "speaker": null,
+   "text": "advancement of this technology is very hard to keep up with and report on especially trying to"
+  },
+  {
+   "start": 1774.33,
+   "end": 1781.77,
+   "speaker": null,
+   "text": "figure out what folks are most in need of hearing or being pointed to so on any given week how which"
+  },
+  {
+   "start": 1781.77,
+   "end": 1787.07,
+   "speaker": null,
+   "text": "of the dozens of things that that are happening do you want to do so and i would say for those"
+  },
+  {
+   "start": 1787.07,
+   "end": 1793.41,
+   "speaker": null,
+   "text": "out there listening like in this episode we've talked a lot about parameter efficient models and"
+  },
+  {
+   "start": 1793.41,
+   "end": 1801.39,
+   "speaker": null,
+   "text": "whether it be the qualcomm ai models or the one bit llms or yolo and running these on device and"
+  },
+  {
+   "start": 1801.39,
+   "end": 1806.45,
+   "speaker": null,
+   "text": "at the edge, it might be natural to think, oh, the news cycle is totally switched to local models,"
+  },
+  {
+   "start": 1806.49,
+   "end": 1812.43,
+   "speaker": null,
+   "text": "running all the models locally, and that'll solve all the problems. And I think the reality is in"
+  },
+  {
+   "start": 1812.43,
+   "end": 1820.13,
+   "speaker": null,
+   "text": "the future, it's going to be kind of both and, right? You're not going to serve, let's say that"
+  },
+  {
+   "start": 1820.13,
+   "end": 1827.17,
+   "speaker": null,
+   "text": "you integrate a model into some social media application or whatever mobile application,"
+  },
+  {
+   "start": 1827.17,
+   "end": 1833.77,
+   "speaker": null,
+   "text": "or you're serving a web app and it's got some AI integration or something like that."
+  },
+  {
+   "start": 1833.77,
+   "end": 1839.75,
+   "speaker": null,
+   "text": "It's very unlikely, I think, that you're going to want to serve up millions and millions of"
+  },
+  {
+   "start": 1839.75,
+   "end": 1845.49,
+   "speaker": null,
+   "text": "requests using only local models. And in the same way, if you've got an enterprise"
+  },
+  {
+   "start": 1845.49,
+   "end": 1852.71,
+   "speaker": null,
+   "text": "batch use case, right, and you want to process 1.5 million documents through a large language"
+  },
+  {
+   "start": 1852.71,
+   "end": 1858.99,
+   "speaker": null,
+   "text": "model you likely don't want that running on your mac m2 or something like that like that's not the"
+  },
+  {
+   "start": 1858.99,
+   "end": 1864.97,
+   "speaker": null,
+   "text": "deployment strategy for that scenario but yet you will see a lot of models running at the edge or"
+  },
+  {
+   "start": 1864.97,
+   "end": 1872.37,
+   "speaker": null,
+   "text": "locally and i think the reality is that we'll go into kind of a both and sort of scenario where"
+  },
+  {
+   "start": 1872.37,
+   "end": 1878.69,
+   "speaker": null,
+   "text": "yes a lot of things you'll be able to run locally but the same as like i mean you can run a lot of"
+  },
+  {
+   "start": 1878.69,
+   "end": 1883.39,
+   "speaker": null,
+   "text": "software locally but it doesn't mean that you're also not running software in the cloud you know"
+  },
+  {
+   "start": 1883.39,
+   "end": 1889.55,
+   "speaker": null,
+   "text": "ai is just a new layer in your kind of software stack so we're going to run it locally yeah and"
+  },
+  {
+   "start": 1889.55,
+   "end": 1895.15,
+   "speaker": null,
+   "text": "we're going to run it in the cloud that's exactly right that was where i was going to go uh anyway"
+  },
+  {
+   "start": 1895.15,
+   "end": 1900.83,
+   "speaker": null,
+   "text": "you just hit it and that was it's following the maturity trend of software and just as we have"
+  },
+  {
+   "start": 1900.83,
+   "end": 1907.49,
+   "speaker": null,
+   "text": "huge software systems that you can only run in the cloud and are massive scale and you have apps on"
+  },
+  {
+   "start": 1907.49,
+   "end": 1911.57,
+   "speaker": null,
+   "text": "your phone. And you have also very small microelectronics, which have even smaller"
+  },
+  {
+   "start": 1911.57,
+   "end": 1917.77,
+   "speaker": null,
+   "text": "software functions on them integrated in, maybe in the BIOS, all these different areas. And we're"
+  },
+  {
+   "start": 1917.77,
+   "end": 1922.75,
+   "speaker": null,
+   "text": "seeing models doing the same thing. So one of the things that we're often asked to address,"
+  },
+  {
+   "start": 1922.77,
+   "end": 1929.09,
+   "speaker": null,
+   "text": "and we have done repeatedly over the years, is what's the current way to do training and"
+  },
+  {
+   "start": 1929.09,
+   "end": 1934.93,
+   "speaker": null,
+   "text": "deployment? And I think to your point, Daniel, there are now, now that we're maturing rapidly"
+  },
+  {
+   "start": 1934.93,
+   "end": 1940.97,
+   "speaker": null,
+   "text": "in this industry there are many ways and there's not one right way to do it anymore that's kind of"
+  },
+  {
+   "start": 1940.97,
+   "end": 1947.23,
+   "speaker": null,
+   "text": "figuring out your use case figuring out what mixture of different model types need to contribute"
+  },
+  {
+   "start": 1947.23,
+   "end": 1952.41,
+   "speaker": null,
+   "text": "into that and what the architecture for all those models and how they communicate through the software"
+  },
+  {
+   "start": 1952.41,
+   "end": 1957.91,
+   "speaker": null,
+   "text": "and what hardware is available to them so it's become quite complicated there's no longer"
+  },
+  {
+   "start": 1957.91,
+   "end": 1964.77,
+   "speaker": null,
+   "text": "the way uh you know to bar the mandalorian saying it's it's now it's now many ways do you have any"
+  },
+  {
+   "start": 1964.77,
+   "end": 1968.93,
+   "speaker": null,
+   "text": "thoughts on how people might approach that? How do you think about it when you're doing things"
+  },
+  {
+   "start": 1968.93,
+   "end": 1972.63,
+   "speaker": null,
+   "text": "in PredictionGuard and trying to help your customers move forward?"
+  },
+  {
+   "start": 1973.05,
+   "end": 1981.21,
+   "speaker": null,
+   "text": "Basically, you kind of have to split things up a little bit by stage of your project and also"
+  },
+  {
+   "start": 1981.21,
+   "end": 1989.31,
+   "speaker": null,
+   "text": "the use case that you're considering. So what I mean by stage of your project is I really encourage"
+  },
+  {
+   "start": 1989.31,
+   "end": 1996.43,
+   "speaker": null,
+   "text": "people, especially if they have a generative AI use case, the best thing you can do to get a sense"
+  },
+  {
+   "start": 1996.43,
+   "end": 2003.25,
+   "speaker": null,
+   "text": "of, let's say that I want to summarize news articles related to stocks that I want to trade"
+  },
+  {
+   "start": 2003.25,
+   "end": 2009.15,
+   "speaker": null,
+   "text": "on or something like that. The very best thing you can do is not jump right to, okay, I'm going"
+  },
+  {
+   "start": 2009.15,
+   "end": 2015.47,
+   "speaker": null,
+   "text": "to fine tune a model for that or spin up some crazy GPU infrastructure or something like that."
+  },
+  {
+   "start": 2015.47,
+   "end": 2022.01,
+   "speaker": null,
+   "text": "the best thing you can do is just get some off the shelf models. And if you want to either run"
+  },
+  {
+   "start": 2022.01,
+   "end": 2027.41,
+   "speaker": null,
+   "text": "them, the easiest cloud way to run those would be to run them, you know, if they're small enough"
+  },
+  {
+   "start": 2027.41,
+   "end": 2032.85,
+   "speaker": null,
+   "text": "and just a collab notebook or a hosted notebook environment like that, that's more than enough"
+  },
+  {
+   "start": 2032.85,
+   "end": 2038.71,
+   "speaker": null,
+   "text": "to figure out if, if they're going to work for your use case, right. Or if you want to go the more"
+  },
+  {
+   "start": 2038.71,
+   "end": 2044.59,
+   "speaker": null,
+   "text": "local deployment route, there's things like I already mentioned, you know, of course, if you"
+  },
+  {
+   "start": 2044.59,
+   "end": 2050.45,
+   "speaker": null,
+   "text": "want to run YOLO, that's easier now than ever. And there's quantized versions of that that you"
+  },
+  {
+   "start": 2050.45,
+   "end": 2056.45,
+   "speaker": null,
+   "text": "can run on a CPU even. You don't need even a special type of hardware. But then for the"
+  },
+  {
+   "start": 2056.45,
+   "end": 2063.99,
+   "speaker": null,
+   "text": "generative side of things, there's things like Ollama and LM Studio and Llama CPP and these"
+  },
+  {
+   "start": 2063.99,
+   "end": 2068.69,
+   "speaker": null,
+   "text": "things that will allow you to prompt models and figure out if they'll work for your use case"
+  },
+  {
+   "start": 2068.69,
+   "end": 2075.13,
+   "speaker": null,
+   "text": "locally. So that's kind of exploration stage. Then you have to decide, okay, well, if this"
+  },
+  {
+   "start": 2075.13,
+   "end": 2081.49,
+   "speaker": null,
+   "text": "project is a work project, right? I figured out maybe that I can prototype this and figure out"
+  },
+  {
+   "start": 2081.49,
+   "end": 2086.07,
+   "speaker": null,
+   "text": "it might work. Then you kind of have to play through the scenarios in your mind. Well, oh,"
+  },
+  {
+   "start": 2086.09,
+   "end": 2091.87,
+   "speaker": null,
+   "text": "if this is a mobile app and I'm processing customers' private data, maybe it makes sense"
+  },
+  {
+   "start": 2091.87,
+   "end": 2099.25,
+   "speaker": null,
+   "text": "to try to run a model at the edge in my mobile app on their device, a Qualcomm AI model from"
+  },
+  {
+   "start": 2099.25,
+   "end": 2102.97,
+   "speaker": null,
+   "text": "their AI hub on their mobile device, and that would be really good."
+  },
+  {
+   "start": 2102.97,
+   "end": 2110.01,
+   "speaker": null,
+   "text": "But if it's a web app application and there's not as aggressive of a security posture, probably"
+  },
+  {
+   "start": 2110.01,
+   "end": 2115.03,
+   "speaker": null,
+   "text": "you want to figure out how you're going to run and host that model in a way that makes"
+  },
+  {
+   "start": 2115.03,
+   "end": 2121.25,
+   "speaker": null,
+   "text": "sense to you, even from a public endpoint that's just a product like Together AI or"
+  },
+  {
+   "start": 2121.25,
+   "end": 2128.77,
+   "speaker": null,
+   "text": "Mistral or something like that, or you're going to figure out how to run it in a secure local"
+  },
+  {
+   "start": 2128.77,
+   "end": 2134.93,
+   "speaker": null,
+   "text": "environment with either a product that can host that model in a secure environment in your own"
+  },
+  {
+   "start": 2134.93,
+   "end": 2143.03,
+   "speaker": null,
+   "text": "cloud or in your own network or your own kind of self-deployment of that model using things"
+  },
+  {
+   "start": 2143.03,
+   "end": 2147.91,
+   "speaker": null,
+   "text": "in your cloud infrastructure like SageMaker and AWS or other things like that."
+  },
+  {
+   "start": 2147.91,
+   "end": 2166.41,
+   "speaker": null,
+   "text": "Yeah, that's increasingly, it's becoming part of the software and your larger architecture. As you, you know, we've seen in, you know, the recent couple of years, especially the strong rise of MLOps, you know, which kind of corresponds to DevOps in terms of deployment and all those things."
+  },
+  {
+   "start": 2166.41,
+   "end": 2171.97,
+   "speaker": null,
+   "text": "do you tend to think of it in more of an integrated way or do you still at this point in time as we're"
+  },
+  {
+   "start": 2171.97,
+   "end": 2177.89,
+   "speaker": null,
+   "text": "in 2024 think of it as separate approaches you know from the software how do you parse those"
+  },
+  {
+   "start": 2177.89,
+   "end": 2184.49,
+   "speaker": null,
+   "text": "two sides of that coin it's interesting i think i at least in my own mind i tend to separate them"
+  },
+  {
+   "start": 2184.49,
+   "end": 2193.25,
+   "speaker": null,
+   "text": "out maybe depending on some of what's involved in a project so if it's the use of a pre-trained"
+  },
+  {
+   "start": 2193.25,
+   "end": 2200.87,
+   "speaker": null,
+   "text": "model. I think the burden is a lot more in kind of the traditional DevOps monitoring, testing,"
+  },
+  {
+   "start": 2201.11,
+   "end": 2206.63,
+   "speaker": null,
+   "text": "uptime, automation, deployment, that sort of thing, because likely you're just interacting"
+  },
+  {
+   "start": 2206.63,
+   "end": 2212.35,
+   "speaker": null,
+   "text": "with the model via an API, like you would integrate any other API. Now there's certain"
+  },
+  {
+   "start": 2212.35,
+   "end": 2220.21,
+   "speaker": null,
+   "text": "things that can help you like versioning prompts and testing for model drift and or data drift"
+  },
+  {
+   "start": 2220.21,
+   "end": 2221.07,
+   "speaker": null,
+   "text": "and that sort of thing."
+  },
+  {
+   "start": 2221.23,
+   "end": 2224.07,
+   "speaker": null,
+   "text": "But it's not so dissimilar, I would say,"
+  },
+  {
+   "start": 2224.17,
+   "end": 2226.65,
+   "speaker": null,
+   "text": "to your traditional software development."
+  },
+  {
+   "start": 2227.17,
+   "end": 2230.33,
+   "speaker": null,
+   "text": "Whereas if you really have a unique scenario"
+  },
+  {
+   "start": 2230.33,
+   "end": 2233.95,
+   "speaker": null,
+   "text": "and you're fine-tuning a model for a unique scenario,"
+  },
+  {
+   "start": 2234.31,
+   "end": 2236.91,
+   "speaker": null,
+   "text": "you're likely going multiple iterations"
+  },
+  {
+   "start": 2236.91,
+   "end": 2239.33,
+   "speaker": null,
+   "text": "on curating your data set,"
+  },
+  {
+   "start": 2239.45,
+   "end": 2240.51,
+   "speaker": null,
+   "text": "on training your model,"
+  },
+  {
+   "start": 2240.63,
+   "end": 2241.99,
+   "speaker": null,
+   "text": "on evaluating your model,"
+  },
+  {
+   "start": 2242.57,
+   "end": 2244.57,
+   "speaker": null,
+   "text": "on versioning your model,"
+  },
+  {
+   "start": 2245.09,
+   "end": 2247.21,
+   "speaker": null,
+   "text": "releasing it in your model servers,"
+  },
+  {
+   "start": 2247.49,
+   "end": 2249.61,
+   "speaker": null,
+   "text": "updating it with new data that comes in."
+  },
+  {
+   "start": 2249.61,
+   "end": 2257.71,
+   "speaker": null,
+   "text": "And I think some of that specific MLOps type of software will likely appeal to the people"
+  },
+  {
+   "start": 2257.71,
+   "end": 2263.57,
+   "speaker": null,
+   "text": "that are doing that process, which are usually data scientists and not software engineers"
+  },
+  {
+   "start": 2263.57,
+   "end": 2269.59,
+   "speaker": null,
+   "text": "and versioning your model, versioning your data, evaluating your model and the way that"
+  },
+  {
+   "start": 2269.59,
+   "end": 2274.51,
+   "speaker": null,
+   "text": "those systems are set up like weights and biases or clear ML and these types of things"
+  },
+  {
+   "start": 2274.51,
+   "end": 2279.25,
+   "speaker": null,
+   "text": "are quite useful in terms of versioning your model out"
+  },
+  {
+   "start": 2279.25,
+   "end": 2280.37,
+   "speaker": null,
+   "text": "when you're training it like that."
+  },
+  {
+   "start": 2280.43,
+   "end": 2282.49,
+   "speaker": null,
+   "text": "So I think MOOps is alive and well,"
+  },
+  {
+   "start": 2282.49,
+   "end": 2285.57,
+   "speaker": null,
+   "text": "but I also think that with the rise"
+  },
+  {
+   "start": 2285.57,
+   "end": 2290.11,
+   "speaker": null,
+   "text": "of this kind of API-driven AI development,"
+  },
+  {
+   "start": 2290.73,
+   "end": 2293.35,
+   "speaker": null,
+   "text": "a lot of that does or can fit"
+  },
+  {
+   "start": 2293.35,
+   "end": 2297.91,
+   "speaker": null,
+   "text": "into more of the DevOps side of things."
+  },
+  {
+   "start": 2298.37,
+   "end": 2299.99,
+   "speaker": null,
+   "text": "Yeah, when you're using an API"
+  },
+  {
+   "start": 2299.99,
+   "end": 2301.39,
+   "speaker": null,
+   "text": "that somebody else is hosting,"
+  },
+  {
+   "start": 2301.51,
+   "end": 2304.09,
+   "speaker": null,
+   "text": "maintaining, has fine-tuned, all that,"
+  },
+  {
+   "start": 2304.09,
+   "end": 2308.75,
+   "speaker": null,
+   "text": "you're basically using it as a service like any other service that would not be AI. And so you"
+  },
+  {
+   "start": 2308.75,
+   "end": 2314.73,
+   "speaker": null,
+   "text": "just treat it as an API along the way. Yeah. Yeah. And where that's maybe slightly different is"
+  },
+  {
+   "start": 2314.73,
+   "end": 2320.81,
+   "speaker": null,
+   "text": "you are getting kind of some variability out of that API, both in terms of performance and"
+  },
+  {
+   "start": 2320.81,
+   "end": 2325.79,
+   "speaker": null,
+   "text": "latency, which are maybe common across software projects, but also in terms of the performance"
+  },
+  {
+   "start": 2325.79,
+   "end": 2332.53,
+   "speaker": null,
+   "text": "output of the model, especially if you're using like a closed model product, like an open AI or"
+  },
+  {
+   "start": 2332.53,
+   "end": 2337.91,
+   "speaker": null,
+   "text": "philanthropic or something like that, they're making improvements to their underlying model"
+  },
+  {
+   "start": 2337.91,
+   "end": 2343.03,
+   "speaker": null,
+   "text": "under the hood all the time. And it is really more of a product. It's not just you're hitting"
+  },
+  {
+   "start": 2343.03,
+   "end": 2349.47,
+   "speaker": null,
+   "text": "the model. There's layers around the model, which are product layers that can influence the behavior"
+  },
+  {
+   "start": 2349.47,
+   "end": 2355.15,
+   "speaker": null,
+   "text": "of that model. I mean, you just kind of look at what's happened with Gemini over the past three or"
+  },
+  {
+   "start": 2355.15,
+   "end": 2361.37,
+   "speaker": null,
+   "text": "four weeks. We don't need to get into all of the details of that. If people want to look it up,"
+  },
+  {
+   "start": 2361.37,
+   "end": 2366.85,
+   "speaker": null,
+   "text": "they can. But I think a lot of those issues that that product had were actual product issues"
+  },
+  {
+   "start": 2366.85,
+   "end": 2373.17,
+   "speaker": null,
+   "text": "that were at the product layer surrounding the model, not performance necessarily or biases"
+  },
+  {
+   "start": 2373.17,
+   "end": 2379.77,
+   "speaker": null,
+   "text": "in the actual model, but in the filters around the model and how things are modified in and out of"
+  },
+  {
+   "start": 2379.77,
+   "end": 2387.35,
+   "speaker": null,
+   "text": "the model. And so that actual product that you're interacting with can really cause small changes"
+  },
+  {
+   "start": 2387.35,
+   "end": 2390.73,
+   "speaker": null,
+   "text": "and how things go into the model on the product level"
+  },
+  {
+   "start": 2390.73,
+   "end": 2396.37,
+   "speaker": null,
+   "text": "can make huge changes in the quality of the outputs of the model."
+  },
+  {
+   "start": 2396.97,
+   "end": 2400.75,
+   "speaker": null,
+   "text": "That sounds like some pretty good practical AI advice right there."
+  },
+  {
+   "start": 2400.97,
+   "end": 2403.71,
+   "speaker": null,
+   "text": "I think for me, at least, that very much helps me"
+  },
+  {
+   "start": 2403.71,
+   "end": 2406.59,
+   "speaker": null,
+   "text": "to kind of contextualize the different things"
+  },
+  {
+   "start": 2406.59,
+   "end": 2409.41,
+   "speaker": null,
+   "text": "that we may be doing at work for myself"
+  },
+  {
+   "start": 2409.41,
+   "end": 2411.37,
+   "speaker": null,
+   "text": "as we're making choices and decisions"
+  },
+  {
+   "start": 2411.37,
+   "end": 2413.23,
+   "speaker": null,
+   "text": "and how we're going to tackle different problems."
+  },
+  {
+   "start": 2413.49,
+   "end": 2416.31,
+   "speaker": null,
+   "text": "So I appreciate you sharing that guidance there."
+  },
+  {
+   "start": 2416.31,
+   "end": 2435.87,
+   "speaker": null,
+   "text": "Yeah. And I guess we're talking about the MLOps side of things. And we've talked about practicalities of deployment schemes and quantization and all of that this episode. And in terms of a learning resource for people, if they want to dive into some of this, there's a lot of great ones out there."
+  },
+  {
+   "start": 2435.87,
+   "end": 2446.05,
+   "speaker": null,
+   "text": "One is to follow the MLOps community podcast, which is a podcast that Chris and I love and have collaborated with over time."
+  },
+  {
+   "start": 2446.57,
+   "end": 2449.07,
+   "speaker": null,
+   "text": "Dimitrios, shout out to the great things you're doing."
+  },
+  {
+   "start": 2449.49,
+   "end": 2450.47,
+   "speaker": null,
+   "text": "Funniest guy in AI."
+  },
+  {
+   "start": 2451.69,
+   "end": 2453.95,
+   "speaker": null,
+   "text": "Yeah, check out everything that they're doing over there."
+  },
+  {
+   "start": 2454.09,
+   "end": 2461.07,
+   "speaker": null,
+   "text": "I also ran across this Intel MLOps professional certification from Intel."
+  },
+  {
+   "start": 2461.07,
+   "end": 2468.99,
+   "speaker": null,
+   "text": "If you just search for Intel ML Ops certification, this is totally free as far as I can tell."
+  },
+  {
+   "start": 2469.53,
+   "end": 2473.05,
+   "speaker": null,
+   "text": "There's seven modules and eight hands-on labs."
+  },
+  {
+   "start": 2473.71,
+   "end": 2479.87,
+   "speaker": null,
+   "text": "And I'm talking about software solution architectures for machine learning and AI,"
+  },
+  {
+   "start": 2480.43,
+   "end": 2486.51,
+   "speaker": null,
+   "text": "API and endpoint design, principles of ML Ops, optimizing the full stack."
+  },
+  {
+   "start": 2486.51,
+   "end": 2496.97,
+   "speaker": null,
+   "text": "So really seems to be a good a good set of things to look at if you're wanting to think more about the practicalities of these deployments and other things."
+  },
+  {
+   "start": 2497.65,
+   "end": 2501.51,
+   "speaker": null,
+   "text": "All right. Sounds good. Well, thanks for sharing your wisdom again today."
+  },
+  {
+   "start": 2501.89,
+   "end": 2507.87,
+   "speaker": null,
+   "text": "Really good episode. I'm going to I guess I'll see you in the UK for the next few weeks to come."
+  },
+  {
+   "start": 2508.11,
+   "end": 2510.69,
+   "speaker": null,
+   "text": "Sounds good. Yeah. Thanks, Chris. We'll see you soon."
+  },
+  {
+   "start": 2510.93,
+   "end": 2511.43,
+   "speaker": null,
+   "text": "See you later."
+  },
+  {
+   "start": 2511.43,
+   "end": 2526.44,
+   "speaker": null,
+   "text": "right that is practical ai for this week subscribe now if you haven't already head to"
+  },
+  {
+   "start": 2526.44,
+   "end": 2533.22,
+   "speaker": null,
+   "text": "practicalai.fm for all the ways and join our free slack team where you can hang out with daniel"
+  },
+  {
+   "start": 2533.22,
+   "end": 2541.24,
+   "speaker": null,
+   "text": "chris and the entire changelog community sign up today at practicalai.fm slash community"
+  },
+  {
+   "start": 2541.24,
+   "end": 2547.58,
+   "speaker": null,
+   "text": "thanks again to our partners at fly.io to our beat freaking residents breakmaster cylinder"
+  },
+  {
+   "start": 2547.58,
+   "end": 2552.44,
+   "speaker": null,
+   "text": "and to you for listening we appreciate you spending time with us that's all for now"
+  },
+  {
+   "start": 2552.44,
+   "end": 2554.4,
+   "speaker": null,
+   "text": "we'll talk to you again next time"
+  }
+ ]
+}

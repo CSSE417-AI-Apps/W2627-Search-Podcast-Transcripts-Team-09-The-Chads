@@ -1,0 +1,2808 @@
+{
+ "filename": "d68cd309b8176434",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Deep learning in Rust with Burn 🔥"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: It seems like everyone is interested in Rust these days. Even the most popular Python linter, Ruff, isn’t written in Python! It’s written in Rust. But what is the state of training or inferencing deep learning models in Rust? In this episode, we are joined by Nathaniel"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Simard, the creator burn. We discuss Rust in general, the need to have support for AI in multiple languages, and the current state of doing “AI things” in Rust. Sponsors: Neo4j – NODES 2023 is coming in October! Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Featuring: Nathaniel Simard – GitHub, LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: burn-rs: This library strives to serve as a"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "comprehensive deep learning framework, offering exceptional flexibility and written in Rust. Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 7.89,
+   "end": 10.05,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 10.45,
+   "end": 20.79,
+   "speaker": null,
+   "text": "If you work with artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 21.55,
+   "end": 26.35,
+   "speaker": null,
+   "text": "Thank you to our partners for helping us bring you practical AI each and every week."
+  },
+  {
+   "start": 26.75,
+   "end": 31.33,
+   "speaker": null,
+   "text": "FASI.com, Fly.io, and Typesense.org."
+  },
+  {
+   "start": 42.78,
+   "end": 46.24,
+   "speaker": null,
+   "text": "What's up, friends? There's so much going on in the data and machine learning space."
+  },
+  {
+   "start": 46.66,
+   "end": 48.0,
+   "speaker": null,
+   "text": "It's just hard to keep up."
+  },
+  {
+   "start": 48.0,
+   "end": 54.06,
+   "speaker": null,
+   "text": "Did you know that graph technology lets you connect the dots across your data and ground your LLM in actual knowledge?"
+  },
+  {
+   "start": 54.06,
+   "end": 59.6,
+   "speaker": null,
+   "text": "To learn about this new approach, don't miss Nodes on October 26th at this free online conference."
+  },
+  {
+   "start": 59.7,
+   "end": 70.44,
+   "speaker": null,
+   "text": "Developers and data scientists from around the world will share how they use graph technology for everything from building intelligent apps and APIs to enhancing machine learning and improving data visualizations."
+  },
+  {
+   "start": 71.08,
+   "end": 73.7,
+   "speaker": null,
+   "text": "There are 90 inspiring talks over 24 hours."
+  },
+  {
+   "start": 73.82,
+   "end": 76.92,
+   "speaker": null,
+   "text": "So no matter where you're at in the world, you can attend live sessions."
+  },
+  {
+   "start": 76.92,
+   "end": 81.2,
+   "speaker": null,
+   "text": "To register for this free conference, visit neo4j.com slash nodes."
+  },
+  {
+   "start": 81.36,
+   "end": 86.84,
+   "speaker": null,
+   "text": "That's N-E-O, the number 4, j.com slash nodes."
+  },
+  {
+   "start": 88.2,
+   "end": 106.45,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI."
+  },
+  {
+   "start": 106.81,
+   "end": 108.39,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 108.51,
+   "end": 113.85,
+   "speaker": null,
+   "text": "I am the founder at Prediction Guard, and I'm joined as always by my co-host, Chris Benson,"
+  },
+  {
+   "start": 114.13,
+   "end": 116.69,
+   "speaker": null,
+   "text": "who is a tech strategist at Lockheed Martin."
+  },
+  {
+   "start": 117.05,
+   "end": 117.95,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 118.25,
+   "end": 119.93,
+   "speaker": null,
+   "text": "I am doing very well today, Daniel."
+  },
+  {
+   "start": 120.67,
+   "end": 123.69,
+   "speaker": null,
+   "text": "It is fall weather out, and I'm enjoying getting outside."
+  },
+  {
+   "start": 124.15,
+   "end": 126.35,
+   "speaker": null,
+   "text": "It's fall. It's raining here today."
+  },
+  {
+   "start": 126.59,
+   "end": 128.43,
+   "speaker": null,
+   "text": "Yeah, it's a little cloudy out, but I'm enjoying it."
+  },
+  {
+   "start": 128.47,
+   "end": 132.65,
+   "speaker": null,
+   "text": "It's nice weather, and so, you know, it's like part of me wants to stay inside"
+  },
+  {
+   "start": 132.65,
+   "end": 135.95,
+   "speaker": null,
+   "text": "and do the fun things, like especially about what we're going to be talking about today."
+  },
+  {
+   "start": 136.13,
+   "end": 136.35,
+   "speaker": null,
+   "text": "Right."
+  },
+  {
+   "start": 136.45,
+   "end": 138.65,
+   "speaker": null,
+   "text": "And part of me wants to get outside and enjoy the weather."
+  },
+  {
+   "start": 139.03,
+   "end": 144.75,
+   "speaker": null,
+   "text": "Well, it's that time of year where you just want to curl up next to a fireplace"
+  },
+  {
+   "start": 144.75,
+   "end": 146.37,
+   "speaker": null,
+   "text": "and burn some firewood."
+  },
+  {
+   "start": 146.37,
+   "end": 149.23,
+   "speaker": null,
+   "text": "Oh, my gosh. You took us right there."
+  },
+  {
+   "start": 149.23,
+   "end": 161.77,
+   "speaker": null,
+   "text": "I'll tell you what, before you say that, I'll just say this is an exciting episode coming up because I think this is a little moment where we're going to talk about our industry maturing a little bit through one effort."
+  },
+  {
+   "start": 162.11,
+   "end": 164.47,
+   "speaker": null,
+   "text": "And with that said, I'll let you go ahead and do the intro."
+  },
+  {
+   "start": 164.47,
+   "end": 173.05,
+   "speaker": null,
+   "text": "Well, the connection to Burn is because Burn is a deep learning framework that's built in Rust."
+  },
+  {
+   "start": 173.89,
+   "end": 178.65,
+   "speaker": null,
+   "text": "And today we have with us the creator of Burn, Nathaniel Samar."
+  },
+  {
+   "start": 178.65,
+   "end": 185.87,
+   "speaker": null,
+   "text": "Welcome Nathaniel. Hi, thanks for having me. Yeah, well I admitted to you before the episode that I"
+  },
+  {
+   "start": 185.87,
+   "end": 197.83,
+   "speaker": null,
+   "text": "am basically uninitiated in terms of Rust goes. I've looked at various articles. I think that I've"
+  },
+  {
+   "start": 197.83,
+   "end": 205.51,
+   "speaker": null,
+   "text": "run Rust programs just in a sort of hello world sort of way. Probably my biggest use of Rust has"
+  },
+  {
+   "start": 205.51,
+   "end": 214.63,
+   "speaker": null,
+   "text": "been using Rust in the Python linter called Ruff, which is really great. So that's kind of a circular"
+  },
+  {
+   "start": 214.63,
+   "end": 221.79,
+   "speaker": null,
+   "text": "thing. But for those others out there in our audience that might not be as familiar with Rust"
+  },
+  {
+   "start": 221.79,
+   "end": 228.35,
+   "speaker": null,
+   "text": "as a programming language, could you just tell us a little bit about this sort of like, what is Rust"
+  },
+  {
+   "start": 228.35,
+   "end": 235.05,
+   "speaker": null,
+   "text": "and why Rust? Yeah, Rust is, I think it's falsely being categorized as a low-level programming"
+  },
+  {
+   "start": 235.05,
+   "end": 240.29,
+   "speaker": null,
+   "text": "language, probably because of the historical reason, but it's very general programming language"
+  },
+  {
+   "start": 240.29,
+   "end": 246.41,
+   "speaker": null,
+   "text": "that can be used for high-level stuff as well as low-level stuff. So the main reason to use ROS"
+  },
+  {
+   "start": 246.41,
+   "end": 252.51,
+   "speaker": null,
+   "text": "is maybe when you need to go through multiple abstraction libraries without having to pay for"
+  },
+  {
+   "start": 252.51,
+   "end": 260.47,
+   "speaker": null,
+   "text": "performance. So yeah, this is how I defined it. And I could be wrong about this, but I think one"
+  },
+  {
+   "start": 260.47,
+   "end": 267.61,
+   "speaker": null,
+   "text": "of the great features along with go having a really great mascot we've got isn't it a crab"
+  },
+  {
+   "start": 267.61,
+   "end": 274.27,
+   "speaker": null,
+   "text": "uh if you see crabs or something for rust isn't that a thing yeah i think it's a it's a cute crab"
+  },
+  {
+   "start": 274.27,
+   "end": 280.65,
+   "speaker": null,
+   "text": "it's a cute crab that's the mascot yeah i think it's important for programming language to have"
+  },
+  {
+   "start": 280.65,
+   "end": 287.29,
+   "speaker": null,
+   "text": "that yes you have python or the snake with the with this programming language we've got i don't"
+  },
+  {
+   "start": 287.29,
+   "end": 293.07,
+   "speaker": null,
+   "text": "know what it is for go it's the the gopher the go gopher yeah it's it's quite nice yeah the gopher"
+  },
+  {
+   "start": 293.07,
+   "end": 299.09,
+   "speaker": null,
+   "text": "it's funny and you mentioned that go is actually uh how daniel and i got to know each other we met"
+  },
+  {
+   "start": 299.09,
+   "end": 304.29,
+   "speaker": null,
+   "text": "in the go programming language community and we were kind of the two data oriented people at the"
+  },
+  {
+   "start": 304.29,
+   "end": 309.09,
+   "speaker": null,
+   "text": "time this is going way back there are many many data oriented people these days but uh got to"
+  },
+  {
+   "start": 309.09,
+   "end": 314.93,
+   "speaker": null,
+   "text": "know each other subsequent to that i had been hearing about rust for a while and i got very"
+  },
+  {
+   "start": 314.93,
+   "end": 319.71,
+   "speaker": null,
+   "text": "interested in it, not only for, because as you pointed out, it's a fantastic general purpose"
+  },
+  {
+   "start": 319.71,
+   "end": 325.33,
+   "speaker": null,
+   "text": "programming language all around, but it also does have a lot of really amazing low-level features"
+  },
+  {
+   "start": 325.33,
+   "end": 331.69,
+   "speaker": null,
+   "text": "and performance capability that attracted me to it. So I'm not nearly as accomplished in the"
+  },
+  {
+   "start": 331.69,
+   "end": 337.57,
+   "speaker": null,
+   "text": "language as you are, Nathaniel. I still love Go, but Rust is now another programming language that"
+  },
+  {
+   "start": 337.57,
+   "end": 342.81,
+   "speaker": null,
+   "text": "I have fallen in love with. Yeah, I think Go is really well suited for web services. So we've got"
+  },
+  {
+   "start": 342.81,
+   "end": 347.79,
+   "speaker": null,
+   "text": "a lot of tooling around that. It's very pragmatic to use it for that stuff. So yeah, Rust is getting"
+  },
+  {
+   "start": 347.79,
+   "end": 354.33,
+   "speaker": null,
+   "text": "there, but we've got the whole async stories behind that. Yep. And for Rust itself, you mentioned"
+  },
+  {
+   "start": 354.33,
+   "end": 360.99,
+   "speaker": null,
+   "text": "kind of people have this stereotype of Rust as a low-level programming language, but could you"
+  },
+  {
+   "start": 360.99,
+   "end": 367.47,
+   "speaker": null,
+   "text": "give maybe some examples of the types of things either you've built in Rust over time or that"
+  },
+  {
+   "start": 367.47,
+   "end": 373.57,
+   "speaker": null,
+   "text": "are possibilities just to kind of give people a sense of what people are doing with the language"
+  },
+  {
+   "start": 373.57,
+   "end": 378.51,
+   "speaker": null,
+   "text": "obviously we're going to be talking about deep learning which is thanks to you something that"
+  },
+  {
+   "start": 378.51,
+   "end": 383.41,
+   "speaker": null,
+   "text": "can be done with the language but what are some of the other things that are out there that people"
+  },
+  {
+   "start": 383.41,
+   "end": 389.37,
+   "speaker": null,
+   "text": "are doing right now with Rust? Well I think it was first created as a replacement for C++ to"
+  },
+  {
+   "start": 389.37,
+   "end": 394.89,
+   "speaker": null,
+   "text": "write browser engines so this is maybe why it was known as a low-level programming language"
+  },
+  {
+   "start": 395.39,
+   "end": 397.85,
+   "speaker": null,
+   "text": "But now I think it's used in game engines."
+  },
+  {
+   "start": 398.27,
+   "end": 400.23,
+   "speaker": null,
+   "text": "It's also used to do web frontend."
+  },
+  {
+   "start": 400.55,
+   "end": 403.45,
+   "speaker": null,
+   "text": "So you've got like Lettos and Deoxys,"
+  },
+  {
+   "start": 403.59,
+   "end": 406.31,
+   "speaker": null,
+   "text": "which are frontend libraries like React and Vue."
+  },
+  {
+   "start": 406.43,
+   "end": 407.71,
+   "speaker": null,
+   "text": "So this is pretty high level."
+  },
+  {
+   "start": 408.19,
+   "end": 410.39,
+   "speaker": null,
+   "text": "We've got also command line libraries"
+  },
+  {
+   "start": 410.39,
+   "end": 413.21,
+   "speaker": null,
+   "text": "that you can use like metaprogramming"
+  },
+  {
+   "start": 413.21,
+   "end": 416.73,
+   "speaker": null,
+   "text": "so that it's very easy to do your command line arguments,"
+  },
+  {
+   "start": 417.01,
+   "end": 418.05,
+   "speaker": null,
+   "text": "all of that kind of stuff."
+  },
+  {
+   "start": 418.39,
+   "end": 419.71,
+   "speaker": null,
+   "text": "So yeah, there's tons of things"
+  },
+  {
+   "start": 419.71,
+   "end": 420.71,
+   "speaker": null,
+   "text": "that are built with Rust,"
+  },
+  {
+   "start": 421.05,
+   "end": 422.31,
+   "speaker": null,
+   "text": "high level and low level."
+  },
+  {
+   "start": 422.31,
+   "end": 425.13,
+   "speaker": null,
+   "text": "So you can mix and match by your own applications."
+  },
+  {
+   "start": 425.53,
+   "end": 433.21,
+   "speaker": null,
+   "text": "Of course, there is like the web services with Tokyo, the Async Front Time, Action, a lot of if you want to do web services."
+  },
+  {
+   "start": 433.69,
+   "end": 435.69,
+   "speaker": null,
+   "text": "There is also libraries for that."
+  },
+  {
+   "start": 436.31,
+   "end": 437.97,
+   "speaker": null,
+   "text": "Yeah, this is a project on top of my mind."
+  },
+  {
+   "start": 438.49,
+   "end": 442.89,
+   "speaker": null,
+   "text": "It was one of the first languages that really embraced WebAssembly and got it out there."
+  },
+  {
+   "start": 442.89,
+   "end": 448.83,
+   "speaker": null,
+   "text": "it's interesting uh coming speaking as kind of a novice in the language and coming from most"
+  },
+  {
+   "start": 448.83,
+   "end": 454.49,
+   "speaker": null,
+   "text": "recently go there's always this debate on go versus rust that you tend to see in articles out there"
+  },
+  {
+   "start": 454.49,
+   "end": 460.59,
+   "speaker": null,
+   "text": "and i i really found room for both of them um and i go back and forth at this point i will point"
+  },
+  {
+   "start": 460.59,
+   "end": 465.37,
+   "speaker": null,
+   "text": "out uh you know whereas go is one of those languages that has runtimes that kind of manages"
+  },
+  {
+   "start": 465.37,
+   "end": 470.49,
+   "speaker": null,
+   "text": "memory rust has a really cool feature to it it's not specific to what we're talking about today"
+  },
+  {
+   "start": 470.49,
+   "end": 477.05,
+   "speaker": null,
+   "text": "but the compiler ensures that you don't have memory faults, seg faults, which is something"
+  },
+  {
+   "start": 477.05,
+   "end": 482.77,
+   "speaker": null,
+   "text": "like 70% of all the bugs in software according to Microsoft. And so it has a really interesting"
+  },
+  {
+   "start": 482.77,
+   "end": 489.05,
+   "speaker": null,
+   "text": "way of approaching ensuring that you can produce bug-free software or at least much fewer bugs in"
+  },
+  {
+   "start": 489.05,
+   "end": 493.85,
+   "speaker": null,
+   "text": "it, far fewer bugs in it. So it's a pretty cool language. I'm just curious as we're talking about"
+  },
+  {
+   "start": 493.85,
+   "end": 498.15,
+   "speaker": null,
+   "text": "the language in general, what's your favorite feature or what are some of the things that"
+  },
+  {
+   "start": 498.15,
+   "end": 501.37,
+   "speaker": null,
+   "text": "made you turn to Rust versus some of the other languages you may have worked in?"
+  },
+  {
+   "start": 501.83,
+   "end": 506.25,
+   "speaker": null,
+   "text": "Ah, this is hard to just choose one feature. I think this is the whole package."
+  },
+  {
+   "start": 506.47,
+   "end": 508.69,
+   "speaker": null,
+   "text": "Said like a real Rust aficionado there."
+  },
+  {
+   "start": 508.93,
+   "end": 515.29,
+   "speaker": null,
+   "text": "Yeah, but like my favorite feature is not the reason why I started writing in Rust. But now"
+  },
+  {
+   "start": 515.29,
+   "end": 520.71,
+   "speaker": null,
+   "text": "I think my favorite feature is just associated types, because it can abstract data types,"
+  },
+  {
+   "start": 520.95,
+   "end": 524.99,
+   "speaker": null,
+   "text": "like something that is really hard to do with other languages. So yeah."
+  },
+  {
+   "start": 524.99,
+   "end": 534.49,
+   "speaker": null,
+   "text": "And could you explain a little bit of like when might that be useful or how is that useful in terms of like when that might come up in your programming?"
+  },
+  {
+   "start": 534.67,
+   "end": 542.49,
+   "speaker": null,
+   "text": "Well, it's when you need to abstract the type you're going to use, but you let the implementation decide the types."
+  },
+  {
+   "start": 542.99,
+   "end": 549.75,
+   "speaker": null,
+   "text": "Normally, like you have the generics, the generics you have to, maybe you have a list and you have to say, OK, I want a list of string."
+  },
+  {
+   "start": 549.75,
+   "end": 556.01,
+   "speaker": null,
+   "text": "but it's when you use the list that you decide the type where associative type is okay i've got"
+  },
+  {
+   "start": 556.01,
+   "end": 561.33,
+   "speaker": null,
+   "text": "maybe a list but i don't know of what it's the implementation that decides of what's going to be"
+  },
+  {
+   "start": 561.33,
+   "end": 567.15,
+   "speaker": null,
+   "text": "the list so sometimes it makes sense for instance in burn we've got a backend a backend traits which"
+  },
+  {
+   "start": 567.15,
+   "end": 573.57,
+   "speaker": null,
+   "text": "we can have multiple implementations like cpu gpu and we have associative types for the memory for"
+  },
+  {
+   "start": 573.57,
+   "end": 579.15,
+   "speaker": null,
+   "text": "the tensile handles for all those things that you can manipulate at a high level but you don't have"
+  },
+  {
+   "start": 579.15,
+   "end": 585.75,
+   "speaker": null,
+   "text": "to know which type it is it's to the implementation to decide i'm just going to ask maybe like an"
+  },
+  {
+   "start": 585.75,
+   "end": 593.01,
+   "speaker": null,
+   "text": "ignorant question but i think maybe some people out there might be wondering it if i'm working in"
+  },
+  {
+   "start": 593.01,
+   "end": 601.33,
+   "speaker": null,
+   "text": "python this is a language where i don't have to compile my python code some of the things that"
+  },
+  {
+   "start": 601.33,
+   "end": 606.05,
+   "speaker": null,
+   "text": "we're talking about here with the compiler and other things a lot of people don't think about"
+  },
+  {
+   "start": 606.05,
+   "end": 611.47,
+   "speaker": null,
+   "text": "although there's some intersection with that. So could you describe like when you're writing a"
+  },
+  {
+   "start": 611.47,
+   "end": 617.73,
+   "speaker": null,
+   "text": "Rust program, what does that look like in terms of is it a statically typed language? You're"
+  },
+  {
+   "start": 617.73,
+   "end": 622.79,
+   "speaker": null,
+   "text": "talking a little bit about type there. It sounds like you talked about a compiler. So am I right"
+  },
+  {
+   "start": 622.79,
+   "end": 629.47,
+   "speaker": null,
+   "text": "in that it's a compiled program and then you can run the binary on some architecture? What is it"
+  },
+  {
+   "start": 629.47,
+   "end": 635.49,
+   "speaker": null,
+   "text": "like to work in Rust as compared to something that people might be very familiar with like"
+  },
+  {
+   "start": 635.49,
+   "end": 641.49,
+   "speaker": null,
+   "text": "Python, where a lot of people that are probably listening to our episode or have their Google"
+  },
+  {
+   "start": 641.49,
+   "end": 644.37,
+   "speaker": null,
+   "text": "CoLab notebook pulled up right next to them, right?"
+  },
+  {
+   "start": 644.43,
+   "end": 647.63,
+   "speaker": null,
+   "text": "And they're doing all sorts of things with a Python interpreter."
+  },
+  {
+   "start": 648.19,
+   "end": 654.65,
+   "speaker": null,
+   "text": "What is the workflow and programming like in Rust as far as how the language is set"
+  },
+  {
+   "start": 654.65,
+   "end": 655.93,
+   "speaker": null,
+   "text": "up and how you work with it?"
+  },
+  {
+   "start": 656.33,
+   "end": 659.21,
+   "speaker": null,
+   "text": "Obviously, it's a bit different than working in a notebook."
+  },
+  {
+   "start": 659.67,
+   "end": 665.47,
+   "speaker": null,
+   "text": "Like you said, it's a strongly typed static programming language, similar to like C++"
+  },
+  {
+   "start": 665.47,
+   "end": 672.09,
+   "speaker": null,
+   "text": "java all of those older language so for people that comes from python maybe you're aware of the"
+  },
+  {
+   "start": 672.09,
+   "end": 678.47,
+   "speaker": null,
+   "text": "python type int that you can use it's a bit like that but you have to use that everywhere in all of"
+  },
+  {
+   "start": 678.47,
+   "end": 685.31,
+   "speaker": null,
+   "text": "your functions and definitions and the workflow something that i like is that in rust it's i think"
+  },
+  {
+   "start": 685.31,
+   "end": 689.81,
+   "speaker": null,
+   "text": "it's the one of the only programming language that does that is that when you write the function"
+  },
+  {
+   "start": 689.81,
+   "end": 695.17,
+   "speaker": null,
+   "text": "you can just write the test below it so that's kind of the way where you can get some feedback"
+  },
+  {
+   "start": 695.17,
+   "end": 696.97,
+   "speaker": null,
+   "text": "on what you're actually writing."
+  },
+  {
+   "start": 697.45,
+   "end": 699.21,
+   "speaker": null,
+   "text": "And it encourages good practice"
+  },
+  {
+   "start": 699.21,
+   "end": 700.41,
+   "speaker": null,
+   "text": "because you're writing a test"
+  },
+  {
+   "start": 700.41,
+   "end": 702.35,
+   "speaker": null,
+   "text": "that can be reused all the time."
+  },
+  {
+   "start": 702.77,
+   "end": 704.01,
+   "speaker": null,
+   "text": "It's not a script that you're trying"
+  },
+  {
+   "start": 704.01,
+   "end": 705.63,
+   "speaker": null,
+   "text": "to just run on the side."
+  },
+  {
+   "start": 705.73,
+   "end": 706.85,
+   "speaker": null,
+   "text": "You can actually commit that"
+  },
+  {
+   "start": 706.85,
+   "end": 709.17,
+   "speaker": null,
+   "text": "and it describes how the code should run."
+  },
+  {
+   "start": 709.43,
+   "end": 712.47,
+   "speaker": null,
+   "text": "And that's how you get interactivity with this."
+  },
+  {
+   "start": 712.87,
+   "end": 714.83,
+   "speaker": null,
+   "text": "And since you have a packet manager,"
+  },
+  {
+   "start": 715.03,
+   "end": 715.59,
+   "speaker": null,
+   "text": "which is Cargo,"
+  },
+  {
+   "start": 715.85,
+   "end": 718.09,
+   "speaker": null,
+   "text": "it's pretty easy to just execute"
+  },
+  {
+   "start": 718.09,
+   "end": 718.97,
+   "speaker": null,
+   "text": "the code you're writing."
+  },
+  {
+   "start": 719.27,
+   "end": 720.61,
+   "speaker": null,
+   "text": "To follow up on that,"
+  },
+  {
+   "start": 720.81,
+   "end": 722.29,
+   "speaker": null,
+   "text": "Cargo, the package manager,"
+  },
+  {
+   "start": 722.29,
+   "end": 725.75,
+   "speaker": null,
+   "text": "is based on a lot of the best practices we see"
+  },
+  {
+   "start": 725.75,
+   "end": 727.29,
+   "speaker": null,
+   "text": "in some of the other programming languages."
+  },
+  {
+   "start": 727.59,
+   "end": 731.29,
+   "speaker": null,
+   "text": "For instance, in JavaScript and the Node community,"
+  },
+  {
+   "start": 731.65,
+   "end": 734.41,
+   "speaker": null,
+   "text": "you have NPM and there are several others."
+  },
+  {
+   "start": 734.59,
+   "end": 736.65,
+   "speaker": null,
+   "text": "And the Rust community really drew"
+  },
+  {
+   "start": 736.65,
+   "end": 738.65,
+   "speaker": null,
+   "text": "from kind of best practices on that."
+  },
+  {
+   "start": 738.97,
+   "end": 741.69,
+   "speaker": null,
+   "text": "Another thing to kind of follow up on the compiler notes"
+  },
+  {
+   "start": 741.69,
+   "end": 742.81,
+   "speaker": null,
+   "text": "that Nathaniel was mentioning"
+  },
+  {
+   "start": 742.81,
+   "end": 747.93,
+   "speaker": null,
+   "text": "was a lot of Rust developers kind of see the compiler"
+  },
+  {
+   "start": 747.93,
+   "end": 750.79,
+   "speaker": null,
+   "text": "almost as a pair programming partner, in a sense,"
+  },
+  {
+   "start": 750.79,
+   "end": 753.57,
+   "speaker": null,
+   "text": "to where instead of just hitting compile from time to time"
+  },
+  {
+   "start": 753.57,
+   "end": 756.17,
+   "speaker": null,
+   "text": "like you would in Java or something like that,"
+  },
+  {
+   "start": 756.51,
+   "end": 759.73,
+   "speaker": null,
+   "text": "the compiler is so comprehensive that it kind of helps you"
+  },
+  {
+   "start": 759.73,
+   "end": 761.89,
+   "speaker": null,
+   "text": "and you kind of use it to write the right code"
+  },
+  {
+   "start": 761.89,
+   "end": 763.51,
+   "speaker": null,
+   "text": "and you get to the end of the process"
+  },
+  {
+   "start": 763.51,
+   "end": 766.69,
+   "speaker": null,
+   "text": "and know that your code will actually work without runtime errors."
+  },
+  {
+   "start": 767.21,
+   "end": 770.27,
+   "speaker": null,
+   "text": "So it's a different way of thinking about being a developer."
+  },
+  {
+   "start": 770.45,
+   "end": 773.81,
+   "speaker": null,
+   "text": "It takes a little bit of a mind shift to adjust over to it."
+  },
+  {
+   "start": 774.19,
+   "end": 775.11,
+   "speaker": null,
+   "text": "This is very different."
+  },
+  {
+   "start": 775.29,
+   "end": 779.17,
+   "speaker": null,
+   "text": "Like in Python, an important skill is just to be able to read the stack trace"
+  },
+  {
+   "start": 779.17,
+   "end": 781.01,
+   "speaker": null,
+   "text": "because you're going to have a lot of exceptions"
+  },
+  {
+   "start": 781.01,
+   "end": 783.11,
+   "speaker": null,
+   "text": "when you run your programs"
+  },
+  {
+   "start": 783.11,
+   "end": 785.75,
+   "speaker": null,
+   "text": "and you have to learn how to develop your program."
+  },
+  {
+   "start": 785.87,
+   "end": 788.27,
+   "speaker": null,
+   "text": "This is kind of a hard skill you have to do"
+  },
+  {
+   "start": 788.27,
+   "end": 789.15,
+   "speaker": null,
+   "text": "when you learn Python."
+  },
+  {
+   "start": 789.69,
+   "end": 791.99,
+   "speaker": null,
+   "text": "In Rust, it's you have to learn"
+  },
+  {
+   "start": 791.99,
+   "end": 793.65,
+   "speaker": null,
+   "text": "how to write the compiler errors."
+  },
+  {
+   "start": 794.11,
+   "end": 796.33,
+   "speaker": null,
+   "text": "But they made, at least they tried to make it"
+  },
+  {
+   "start": 796.33,
+   "end": 797.69,
+   "speaker": null,
+   "text": "as easy as possible."
+  },
+  {
+   "start": 797.87,
+   "end": 800.59,
+   "speaker": null,
+   "text": "Even sometimes you've got links to the documentation."
+  },
+  {
+   "start": 801.09,
+   "end": 801.99,
+   "speaker": null,
+   "text": "It opens a browser,"
+  },
+  {
+   "start": 802.17,
+   "end": 803.59,
+   "speaker": null,
+   "text": "it can read why you have that error."
+  },
+  {
+   "start": 803.95,
+   "end": 805.15,
+   "speaker": null,
+   "text": "It explains the reasons why."
+  },
+  {
+   "start": 805.53,
+   "end": 807.81,
+   "speaker": null,
+   "text": "So this is a different set of skills."
+  },
+  {
+   "start": 807.81,
+   "end": 812.67,
+   "speaker": null,
+   "text": "And yeah, this is quite different from the workflow you use with Python."
+  },
+  {
+   "start": 813.35,
+   "end": 820.11,
+   "speaker": null,
+   "text": "Maybe just one more question about Rust in general before we dive into some other things."
+  },
+  {
+   "start": 820.85,
+   "end": 827.89,
+   "speaker": null,
+   "text": "What is the Rust community like in terms of whether it be, is there active channels"
+  },
+  {
+   "start": 827.89,
+   "end": 832.83,
+   "speaker": null,
+   "text": "where the Rust community communicates with one another, conferences, meetups?"
+  },
+  {
+   "start": 832.83,
+   "end": 837.01,
+   "speaker": null,
+   "text": "What is the Rust community like and is it growing?"
+  },
+  {
+   "start": 837.81,
+   "end": 843.19,
+   "speaker": null,
+   "text": "How is it changing over time as you've been with the language for some time?"
+  },
+  {
+   "start": 843.31,
+   "end": 846.79,
+   "speaker": null,
+   "text": "How has it developed in the time that you've been part of the community?"
+  },
+  {
+   "start": 847.11,
+   "end": 851.43,
+   "speaker": null,
+   "text": "I'm not sure about all of the community, obviously, but I think it's pretty friendly."
+  },
+  {
+   "start": 851.99,
+   "end": 857.07,
+   "speaker": null,
+   "text": "Like there are some Discord channels where you can just go and ask your questions if you want to."
+  },
+  {
+   "start": 857.27,
+   "end": 860.41,
+   "speaker": null,
+   "text": "There is an active GitHub issue, so the language is open source."
+  },
+  {
+   "start": 860.85,
+   "end": 864.77,
+   "speaker": null,
+   "text": "If you have a problem, just open an issue and people maybe are going to help."
+  },
+  {
+   "start": 865.19,
+   "end": 867.39,
+   "speaker": null,
+   "text": "So this is a pretty inviting community, I think."
+  },
+  {
+   "start": 867.39,
+   "end": 873.23,
+   "speaker": null,
+   "text": "This is part of the reason why it succeeds, I think, because if you don't answer questions,"
+  },
+  {
+   "start": 873.33,
+   "end": 877.25,
+   "speaker": null,
+   "text": "you don't help people use your technology, it doesn't really work out."
+  },
+  {
+   "start": 877.61,
+   "end": 883.13,
+   "speaker": null,
+   "text": "I never went to a conference for us yet, but I know there are many, so maybe I'm going"
+  },
+  {
+   "start": 883.13,
+   "end": 884.39,
+   "speaker": null,
+   "text": "to go to some later."
+  },
+  {
+   "start": 885.33,
+   "end": 890.65,
+   "speaker": null,
+   "text": "You know, one of the topics that has been kind of a recurring topic between Daniel and"
+  },
+  {
+   "start": 890.65,
+   "end": 896.85,
+   "speaker": null,
+   "text": "me over a number of episodes, we've been tracking kind of the maturity process."
+  },
+  {
+   "start": 896.85,
+   "end": 903.39,
+   "speaker": null,
+   "text": "of the ai community and and kind of what it takes to kind of level up and to take it to the next"
+  },
+  {
+   "start": 903.39,
+   "end": 909.27,
+   "speaker": null,
+   "text": "level and uh on a number of different occasions we've talked about the fact that if you look at"
+  },
+  {
+   "start": 909.27,
+   "end": 914.65,
+   "speaker": null,
+   "text": "other communities uh that have arisen before this one often it takes kind of broad support"
+  },
+  {
+   "start": 914.65,
+   "end": 920.51,
+   "speaker": null,
+   "text": "whereas uh in the kind of the early days you know that we're really still in in my view"
+  },
+  {
+   "start": 920.51,
+   "end": 926.17,
+   "speaker": null,
+   "text": "of modern ai it has been largely dominated by a single programming language which most of our"
+  },
+  {
+   "start": 926.17,
+   "end": 931.75,
+   "speaker": null,
+   "text": "listeners are very aware of, which is Python, which has really been kind of the focus of where"
+  },
+  {
+   "start": 931.75,
+   "end": 937.03,
+   "speaker": null,
+   "text": "all the work is. It's where all the APIs have been focused on and everything. And we've discussed"
+  },
+  {
+   "start": 937.03,
+   "end": 943.57,
+   "speaker": null,
+   "text": "quite a bit about how for AI to mature, it needs to become more broadly available to other"
+  },
+  {
+   "start": 943.57,
+   "end": 949.93,
+   "speaker": null,
+   "text": "languages. And so that as you have different types of use cases, addressing, you know,"
+  },
+  {
+   "start": 949.93,
+   "end": 954.57,
+   "speaker": null,
+   "text": "different business needs, and that requires languages other than just Python all the time,"
+  },
+  {
+   "start": 954.57,
+   "end": 960.19,
+   "speaker": null,
+   "text": "how do you get to ai and what kind of bridging do you need to do it leads me nathaniel as i wanted"
+  },
+  {
+   "start": 960.19,
+   "end": 966.47,
+   "speaker": null,
+   "text": "to ask you is it's clearly a need that the community has had to be able to start getting"
+  },
+  {
+   "start": 966.47,
+   "end": 972.17,
+   "speaker": null,
+   "text": "rust and other languages in there i'm curious how did you approach this what was it about"
+  },
+  {
+   "start": 972.17,
+   "end": 977.79,
+   "speaker": null,
+   "text": "trying to get rust working as a framework that could work with ai tools of the day"
+  },
+  {
+   "start": 977.79,
+   "end": 983.13,
+   "speaker": null,
+   "text": "how did you get into that what was your motivation what did you see as the need at a personal level"
+  },
+  {
+   "start": 983.13,
+   "end": 1010.31,
+   "speaker": null,
+   "text": "Well, I started working on Bird because I was experimenting with asynchronous neural network and I wanted to make something a bit not standard, let's say that. And I needed like multi-trading, concurrency and stuff like that. And it was really hard to do with Python. And I have a software engineering background. So I said to myself, well, if it's hard for me to do that, then maybe it's too hard for any researcher to do that."
+  },
+  {
+   "start": 1010.31,
+   "end": 1013.79,
+   "speaker": null,
+   "text": "So that's why maybe we don't have yet an architecture for that kind of stuff."
+  },
+  {
+   "start": 1013.79,
+   "end": 1019.47,
+   "speaker": null,
+   "text": "So I say, well, let me try and make a framework in a language that has support for high-level"
+  },
+  {
+   "start": 1019.47,
+   "end": 1022.59,
+   "speaker": null,
+   "text": "programming and concurrency and all those things."
+  },
+  {
+   "start": 1023.15,
+   "end": 1025.85,
+   "speaker": null,
+   "text": "And yeah, it's pretty much the description of Rust."
+  },
+  {
+   "start": 1026.09,
+   "end": 1029.21,
+   "speaker": null,
+   "text": "So that's why I started writing a framework in this language."
+  },
+  {
+   "start": 1029.63,
+   "end": 1032.61,
+   "speaker": null,
+   "text": "And then it's just was a personal project for a long time."
+  },
+  {
+   "start": 1032.71,
+   "end": 1034.35,
+   "speaker": null,
+   "text": "I just was experimenting with it."
+  },
+  {
+   "start": 1034.43,
+   "end": 1037.15,
+   "speaker": null,
+   "text": "And yeah, it grew with time."
+  },
+  {
+   "start": 1037.15,
+   "end": 1059.71,
+   "speaker": null,
+   "text": "When you first started thinking about burn and these problems that you were looking at, what was the current support for doing, whether it be kind of, quote unquote, traditional machine learning, like, you know, random forests, SVM, whatever that is in all the way up to kind of deep learning in Rust?"
+  },
+  {
+   "start": 1059.71,
+   "end": 1061.45,
+   "speaker": null,
+   "text": "What was kind of the state of things?"
+  },
+  {
+   "start": 1061.89,
+   "end": 1067.65,
+   "speaker": null,
+   "text": "I'm looking at your burn repo and I see you've at least been submitting pull requests since"
+  },
+  {
+   "start": 1067.65,
+   "end": 1068.97,
+   "speaker": null,
+   "text": "July of 2022."
+  },
+  {
+   "start": 1069.73,
+   "end": 1072.85,
+   "speaker": null,
+   "text": "Maybe I'm sure some of it goes back further than that."
+  },
+  {
+   "start": 1072.99,
+   "end": 1078.25,
+   "speaker": null,
+   "text": "So back to those days, what did the ecosystem look like in terms of its support for these"
+  },
+  {
+   "start": 1078.25,
+   "end": 1078.57,
+   "speaker": null,
+   "text": "things?"
+  },
+  {
+   "start": 1079.13,
+   "end": 1082.33,
+   "speaker": null,
+   "text": "Well, I don't think there was a lot of deep learning framework in Rust."
+  },
+  {
+   "start": 1082.77,
+   "end": 1088.23,
+   "speaker": null,
+   "text": "So there were some experiments, but nothing really pragmatic that you can use."
+  },
+  {
+   "start": 1088.23,
+   "end": 1095.49,
+   "speaker": null,
+   "text": "So I think there was a library for normal like SV and random forest in Rust."
+  },
+  {
+   "start": 1095.83,
+   "end": 1096.67,
+   "speaker": null,
+   "text": "I never used it."
+  },
+  {
+   "start": 1097.07,
+   "end": 1102.73,
+   "speaker": null,
+   "text": "But yeah, I don't think it's comparable yet to Scikit-Learn and PyTorch, which is very complete."
+  },
+  {
+   "start": 1103.33,
+   "end": 1109.37,
+   "speaker": null,
+   "text": "It's interesting because some of the sort of early stuff that we were doing in Go was similar there."
+  },
+  {
+   "start": 1109.37,
+   "end": 1122.21,
+   "speaker": null,
+   "text": "There were certain packages like for whether it be kinds of regression or hypothesis testing, statistical things, but not really a robust deep learning framework."
+  },
+  {
+   "start": 1122.21,
+   "end": 1140.31,
+   "speaker": null,
+   "text": "One of my questions would be in Go, I know one of the struggles with trying to support really robust deep learning is not necessarily the fact that you can't create a nice package with a good API,"
+  },
+  {
+   "start": 1140.31,
+   "end": 1153.23,
+   "speaker": null,
+   "text": "But a lot of these sort of specialized libraries and toolkits like CUDA and GPU support make things a little bit more difficult."
+  },
+  {
+   "start": 1153.23,
+   "end": 1165.37,
+   "speaker": null,
+   "text": "So it might not be that, but what did you see at the time you started working on burn as the big challenges on the Rust side?"
+  },
+  {
+   "start": 1165.37,
+   "end": 1173.41,
+   "speaker": null,
+   "text": "And has that been the case as you develop the package or have other things become the kind of dominant challenges over time?"
+  },
+  {
+   "start": 1173.73,
+   "end": 1183.11,
+   "speaker": null,
+   "text": "Yeah, all of those things are hard to work with, like CUDA, having your own GPU kernels, all the drivers, not necessarily easy to install on all our platforms."
+  },
+  {
+   "start": 1183.71,
+   "end": 1188.05,
+   "speaker": null,
+   "text": "There is a GPU libraries in Rust that house write kernels."
+  },
+  {
+   "start": 1188.39,
+   "end": 1190.91,
+   "speaker": null,
+   "text": "This is like WGPU, so it's targeting the web."
+  },
+  {
+   "start": 1190.91,
+   "end": 1205.91,
+   "speaker": null,
+   "text": "But when I started working on Burn, I acknowledged that it was pretty important to be generic over the backend so that we can write the best backend for the specific hardware you're actually targeting."
+  },
+  {
+   "start": 1205.91,
+   "end": 1210.51,
+   "speaker": null,
+   "text": "because it's probably always going to be faster to write CUDA for NVIDIA,"
+  },
+  {
+   "start": 1210.89,
+   "end": 1217.09,
+   "speaker": null,
+   "text": "to write like low-level C or Rust maybe with SCMD support for CPU"
+  },
+  {
+   "start": 1217.09,
+   "end": 1221.59,
+   "speaker": null,
+   "text": "or to write with the Metal graphics driver for Mac."
+  },
+  {
+   "start": 1221.69,
+   "end": 1225.65,
+   "speaker": null,
+   "text": "So I was aware that one backend cannot be written for all of them."
+  },
+  {
+   "start": 1225.65,
+   "end": 1231.49,
+   "speaker": null,
+   "text": "And I just defined the API and I just used LibTorch as a backend"
+  },
+  {
+   "start": 1231.49,
+   "end": 1234.91,
+   "speaker": null,
+   "text": "because there was already bindings to LibTorch and Rust."
+  },
+  {
+   "start": 1234.91,
+   "end": 1251.21,
+   "speaker": null,
+   "text": "So this allowed myself to iterate over the abstraction over the user space API and not necessarily worry about speed and writing all of the kernels, just getting the abstractions in place and the software architecture in place."
+  },
+  {
+   "start": 1251.97,
+   "end": 1253.65,
+   "speaker": null,
+   "text": "And it's more pragmatics."
+  },
+  {
+   "start": 1253.77,
+   "end": 1257.31,
+   "speaker": null,
+   "text": "It's probably like as fast as the torch by default."
+  },
+  {
+   "start": 1257.31,
+   "end": 1262.99,
+   "speaker": null,
+   "text": "And then I can just go and write more kernels afterwards, which is what we're doing right now."
+  },
+  {
+   "start": 1262.99,
+   "end": 1292.59,
+   "speaker": null,
+   "text": "I'm curious, do you feel, given the low-level capabilities that Rust brings to bear that so many other languages don't have, and that when you're looking at whether it be GPUs over time, and I know you're talking about using LibTorch in this case, but do you think that as you move forward that that low-level capability that you have in this language that other languages don't bring to bear will be a helpful part of developing it and maturing?"
+  },
+  {
+   "start": 1292.99,
+   "end": 1298.03,
+   "speaker": null,
+   "text": "burn over the years ahead. Does that low level give you an advantage that you might not have"
+  },
+  {
+   "start": 1298.03,
+   "end": 1302.77,
+   "speaker": null,
+   "text": "with other languages that we're trying to integrate in? I think so. Mostly in the part"
+  },
+  {
+   "start": 1302.77,
+   "end": 1307.61,
+   "speaker": null,
+   "text": "where we need to handle memory. So that's an important part of deep learning framework. You"
+  },
+  {
+   "start": 1307.61,
+   "end": 1313.29,
+   "speaker": null,
+   "text": "don't have to waste memory. We can leverage all of the type system of Rust to actually do"
+  },
+  {
+   "start": 1313.29,
+   "end": 1319.89,
+   "speaker": null,
+   "text": "graph optimizations and all of that kind of stuff that we're going to work on soon. And I think it's"
+  },
+  {
+   "start": 1319.89,
+   "end": 1325.59,
+   "speaker": null,
+   "text": "going to be easier to work with Rust to do that with good performance than it would be with maybe"
+  },
+  {
+   "start": 1325.59,
+   "end": 1330.23,
+   "speaker": null,
+   "text": "another programming language with the garbage collection because it has fine control over the"
+  },
+  {
+   "start": 1330.23,
+   "end": 1336.25,
+   "speaker": null,
+   "text": "memory. So not necessarily to write GPU kernels. When you do that, you're actually writing compute"
+  },
+  {
+   "start": 1336.25,
+   "end": 1343.03,
+   "speaker": null,
+   "text": "shaders. So it's not relevant to Python or C++ or even Rust. But if you want to handle memory and"
+  },
+  {
+   "start": 1343.03,
+   "end": 1349.85,
+   "speaker": null,
+   "text": "write the optimization pipeline, then I think Rust can be really useful. And just to get a sense of"
+  },
+  {
+   "start": 1349.85,
+   "end": 1358.47,
+   "speaker": null,
+   "text": "kind of the current state of burn what is possible in terms of support and what you can do"
+  },
+  {
+   "start": 1358.47,
+   "end": 1366.35,
+   "speaker": null,
+   "text": "right now and what are some of the highest requested things that you would like to work on"
+  },
+  {
+   "start": 1366.35,
+   "end": 1371.35,
+   "speaker": null,
+   "text": "but kind of aren't there yet i don't know there are so many things that i want to work on"
+  },
+  {
+   "start": 1371.35,
+   "end": 1380.37,
+   "speaker": null,
+   "text": "time is just is limited so quite hard what i'm i'm really excited to work on is our kernel fusion"
+  },
+  {
+   "start": 1380.37,
+   "end": 1386.43,
+   "speaker": null,
+   "text": "and really optimize the compute pipeline with lazy evaluation so that's something i i'm really"
+  },
+  {
+   "start": 1386.43,
+   "end": 1391.65,
+   "speaker": null,
+   "text": "excited to work on could you dive into that a little bit and kind of what that might mean"
+  },
+  {
+   "start": 1391.65,
+   "end": 1398.25,
+   "speaker": null,
+   "text": "for a user specifically yeah in terms of user it's just going to be faster so this is really"
+  },
+  {
+   "start": 1398.25,
+   "end": 1403.63,
+   "speaker": null,
+   "text": "like optimization techniques that the framework the deep learning framework can use so yeah there"
+  },
+  {
+   "start": 1403.63,
+   "end": 1411.19,
+   "speaker": null,
+   "text": "isn't a lot of impacts and in terms of user api and usability but it's just going to be faster"
+  },
+  {
+   "start": 1411.19,
+   "end": 1418.99,
+   "speaker": null,
+   "text": "gotcha and would you say that right now in terms of what people are doing with the package now you"
+  },
+  {
+   "start": 1418.99,
+   "end": 1427.29,
+   "speaker": null,
+   "text": "mentioned that part of what got you into it was building kind of experimental models or"
+  },
+  {
+   "start": 1427.29,
+   "end": 1433.89,
+   "speaker": null,
+   "text": "architectures that maybe you are experimenting with on the research side. So I'm wondering with"
+  },
+  {
+   "start": 1433.89,
+   "end": 1442.03,
+   "speaker": null,
+   "text": "this package, what are you seeing as the people that are using it? What are they most doing with"
+  },
+  {
+   "start": 1442.03,
+   "end": 1448.85,
+   "speaker": null,
+   "text": "the package? Is it that sort of experimental research implementation side? Is it taking models"
+  },
+  {
+   "start": 1448.85,
+   "end": 1454.81,
+   "speaker": null,
+   "text": "that aren't maybe experimental and embedding them in, you know, Rust applications where they"
+  },
+  {
+   "start": 1454.81,
+   "end": 1458.89,
+   "speaker": null,
+   "text": "wouldn't have been able to before? Is it something else? What are you seeing in terms of what people"
+  },
+  {
+   "start": 1458.89,
+   "end": 1464.33,
+   "speaker": null,
+   "text": "are doing over and over again? I think a lot of people are using it because it's easy to deploy"
+  },
+  {
+   "start": 1464.33,
+   "end": 1469.19,
+   "speaker": null,
+   "text": "on any platform because we have different backends. So you can deploy on WebAssembly,"
+  },
+  {
+   "start": 1469.57,
+   "end": 1475.53,
+   "speaker": null,
+   "text": "you can deploy on even a device without operating systems. So this is pretty great in terms of"
+  },
+  {
+   "start": 1475.53,
+   "end": 1481.77,
+   "speaker": null,
+   "text": "deployment flexibility. But even though I started the framework because I had like a research idea"
+  },
+  {
+   "start": 1481.77,
+   "end": 1488.91,
+   "speaker": null,
+   "text": "I wanted to do. The goal of Bern isn't necessarily to be only for research. I wanted to go with kind"
+  },
+  {
+   "start": 1488.91,
+   "end": 1493.47,
+   "speaker": null,
+   "text": "of a blank sheet and thinking about all the constraints and who is going to use the framework."
+  },
+  {
+   "start": 1493.95,
+   "end": 1499.23,
+   "speaker": null,
+   "text": "So I'm always thinking about the machine learning engineer perspective, the researcher's perspective,"
+  },
+  {
+   "start": 1499.23,
+   "end": 1504.51,
+   "speaker": null,
+   "text": "and then the backend engineer's perspective. So the one that is going to write the actual low-level"
+  },
+  {
+   "start": 1504.51,
+   "end": 1510.49,
+   "speaker": null,
+   "text": "kernel code and CUDA kernels and stuff. So there are kind of different user profiles or"
+  },
+  {
+   "start": 1510.49,
+   "end": 1515.99,
+   "speaker": null,
+   "text": "use cases that you can assign to the framework, kind of as a follow-up to that, is you were"
+  },
+  {
+   "start": 1515.99,
+   "end": 1519.41,
+   "speaker": null,
+   "text": "looking, and I noticed that you had quite a few people that were making contributions."
+  },
+  {
+   "start": 1519.83,
+   "end": 1526.29,
+   "speaker": null,
+   "text": "For being a relatively young project overall, you have a lot of people involved in it."
+  },
+  {
+   "start": 1526.37,
+   "end": 1528.49,
+   "speaker": null,
+   "text": "So, I mean, it looks like it's really getting a lot of traction."
+  },
+  {
+   "start": 1529.01,
+   "end": 1535.07,
+   "speaker": null,
+   "text": "How do you kind of organize the work around it and kind of satisfy the interests of each"
+  },
+  {
+   "start": 1535.07,
+   "end": 1537.59,
+   "speaker": null,
+   "text": "of those personas along the way?"
+  },
+  {
+   "start": 1537.59,
+   "end": 1542.75,
+   "speaker": null,
+   "text": "you know is there one that tends to lead or do you tend to try to have certain people that do"
+  },
+  {
+   "start": 1542.75,
+   "end": 1548.09,
+   "speaker": null,
+   "text": "different ones how do you approach that to be honest i'm not sure i think the key is just to be"
+  },
+  {
+   "start": 1548.09,
+   "end": 1553.73,
+   "speaker": null,
+   "text": "reactive so if there is an issue just go and comment it if there is a bug try and go fix it"
+  },
+  {
+   "start": 1553.73,
+   "end": 1560.29,
+   "speaker": null,
+   "text": "and i think the most important work i can do is in terms of architecture like setting the stones in"
+  },
+  {
+   "start": 1560.29,
+   "end": 1567.11,
+   "speaker": null,
+   "text": "place but then if we i want to extend maybe add more tensor operations or if i want to add"
+  },
+  {
+   "start": 1567.11,
+   "end": 1572.19,
+   "speaker": null,
+   "text": "more neural network modules, then I can open issues. And people that are interested can just"
+  },
+  {
+   "start": 1572.19,
+   "end": 1577.47,
+   "speaker": null,
+   "text": "assign themselves and actually do a pull request. And I just have to be really,"
+  },
+  {
+   "start": 1577.47,
+   "end": 1583.55,
+   "speaker": null,
+   "text": "really conscious about that, do code review correctly, be kind. And I think that's pretty"
+  },
+  {
+   "start": 1583.55,
+   "end": 1590.25,
+   "speaker": null,
+   "text": "much it. I don't have any other secret. So Nathaniel, I've deployed a lot of models as"
+  },
+  {
+   "start": 1590.25,
+   "end": 1601.05,
+   "speaker": null,
+   "text": "part of my day job let's say that I am interested in Rust and I am interested to maybe take some"
+  },
+  {
+   "start": 1601.05,
+   "end": 1608.63,
+   "speaker": null,
+   "text": "model that I might have experimented a little bit with in a collab notebook or something like that"
+  },
+  {
+   "start": 1608.63,
+   "end": 1614.27,
+   "speaker": null,
+   "text": "and I want to make it like you said have the support for multiple backends implemented in a"
+  },
+  {
+   "start": 1614.27,
+   "end": 1621.79,
+   "speaker": null,
+   "text": "maybe more efficient application, what would be the process that someone would have to do to,"
+  },
+  {
+   "start": 1622.03,
+   "end": 1629.97,
+   "speaker": null,
+   "text": "let's say, get one of the kind of popular quote unquote models these days up and running in Rust"
+  },
+  {
+   "start": 1629.97,
+   "end": 1634.87,
+   "speaker": null,
+   "text": "using Burn? Is that something that's possible right now? How are people kind of pushing the"
+  },
+  {
+   "start": 1634.87,
+   "end": 1640.13,
+   "speaker": null,
+   "text": "edges with respect to that? Well, I think there are two different strategies. So we're actually"
+  },
+  {
+   "start": 1640.13,
+   "end": 1647.83,
+   "speaker": null,
+   "text": "working on being able to import onyx model so if you have maybe an image classification models"
+  },
+  {
+   "start": 1647.83,
+   "end": 1653.83,
+   "speaker": null,
+   "text": "then maybe our end port is going to work it's still in whip but if there is no crash it's going"
+  },
+  {
+   "start": 1653.83,
+   "end": 1660.25,
+   "speaker": null,
+   "text": "to work not all operations are supported but maybe for other models you maybe need to write"
+  },
+  {
+   "start": 1660.25,
+   "end": 1666.45,
+   "speaker": null,
+   "text": "the model from scratch using our framework and then translate the weights and you would be fine"
+  },
+  {
+   "start": 1666.45,
+   "end": 1672.81,
+   "speaker": null,
+   "text": "to deploy it. So it's a bit of work, but working it with burn is quite intuitive. So the API is"
+  },
+  {
+   "start": 1672.81,
+   "end": 1680.53,
+   "speaker": null,
+   "text": "similar to PyTorch, the modeling API at least. So it's not that hard depending on obviously the"
+  },
+  {
+   "start": 1680.53,
+   "end": 1686.69,
+   "speaker": null,
+   "text": "size of the model and the complexity of the model. Yeah. And I think I saw a few on the repo that"
+  },
+  {
+   "start": 1686.69,
+   "end": 1692.45,
+   "speaker": null,
+   "text": "people have already sort of done this. What are some examples of some of these that people have"
+  },
+  {
+   "start": 1692.45,
+   "end": 1698.87,
+   "speaker": null,
+   "text": "brought over into burn yeah i think there are community models for llama for stable diffusion"
+  },
+  {
+   "start": 1698.87,
+   "end": 1705.37,
+   "speaker": null,
+   "text": "for whisper this is thanks to the community i didn't actually quote those model but yeah"
+  },
+  {
+   "start": 1705.37,
+   "end": 1710.83,
+   "speaker": null,
+   "text": "since it's open source i think if you actually do the work to port maybe a model i think it's"
+  },
+  {
+   "start": 1710.83,
+   "end": 1716.39,
+   "speaker": null,
+   "text": "great to share it with the community people can start using it so yeah we have a few but we would"
+  },
+  {
+   "start": 1716.39,
+   "end": 1722.77,
+   "speaker": null,
+   "text": "like more yeah so call out to the listeners out there that are rust people in the audience check"
+  },
+  {
+   "start": 1722.77,
+   "end": 1728.21,
+   "speaker": null,
+   "text": "it out and submit some of your own model implementations that that's a great way to"
+  },
+  {
+   "start": 1728.21,
+   "end": 1736.77,
+   "speaker": null,
+   "text": "contribute I'm sure you mentioned it having a similar API to PyTorch and I'm kind of looking"
+  },
+  {
+   "start": 1736.77,
+   "end": 1741.45,
+   "speaker": null,
+   "text": "through some of the documentation here I'm wondering if you could just comment on a few"
+  },
+  {
+   "start": 1741.45,
+   "end": 1747.95,
+   "speaker": null,
+   "text": "of the things that you call out as far as features of burn and kind of explain what you mean by some"
+  },
+  {
+   "start": 1747.95,
+   "end": 1753.43,
+   "speaker": null,
+   "text": "of those things i think we already talked a little bit about the customizable intuitive user-friendly"
+  },
+  {
+   "start": 1753.43,
+   "end": 1759.07,
+   "speaker": null,
+   "text": "neural network module so this kind of familiarity with maybe a pytorch api maybe there's more to"
+  },
+  {
+   "start": 1759.07,
+   "end": 1765.63,
+   "speaker": null,
+   "text": "that but you also mentioned this comprehensive training tools including metrics logging"
+  },
+  {
+   "start": 1765.63,
+   "end": 1771.87,
+   "speaker": null,
+   "text": "checkpointing. Could you describe that a little bit in terms of what the thought process is in"
+  },
+  {
+   "start": 1771.87,
+   "end": 1776.75,
+   "speaker": null,
+   "text": "the framework around these things, which are definitely important practically, as you said,"
+  },
+  {
+   "start": 1776.85,
+   "end": 1781.85,
+   "speaker": null,
+   "text": "for the machine learning engineer, for the actual practical person who's trying to build models?"
+  },
+  {
+   "start": 1781.85,
+   "end": 1786.15,
+   "speaker": null,
+   "text": "Yeah, and even the researchers. Sometimes they don't want to actually write all of the training"
+  },
+  {
+   "start": 1786.15,
+   "end": 1792.13,
+   "speaker": null,
+   "text": "loop if that's not the core of their research. Yeah, there is a library which is called Burn"
+  },
+  {
+   "start": 1792.13,
+   "end": 1799.01,
+   "speaker": null,
+   "text": "train which try to bring a training loop to the user so they don't have to write it so you've got"
+  },
+  {
+   "start": 1799.01,
+   "end": 1805.73,
+   "speaker": null,
+   "text": "like a basic cli dashboard where you can follow all your metrics and you have your login so if you"
+  },
+  {
+   "start": 1805.73,
+   "end": 1812.37,
+   "speaker": null,
+   "text": "want to maybe synchronize the drive to maybe a google account you can probably do that so"
+  },
+  {
+   "start": 1812.37,
+   "end": 1817.97,
+   "speaker": null,
+   "text": "it's similar maybe to pytorch lightning so for the pytorch user that are familiar with the projects"
+  },
+  {
+   "start": 1817.97,
+   "end": 1822.91,
+   "speaker": null,
+   "text": "but we also have that for burn and we just have that it's just easier to get started with the"
+  },
+  {
+   "start": 1822.91,
+   "end": 1827.37,
+   "speaker": null,
+   "text": "framework i think it's essential for now if you're starting a new framework to provide that"
+  },
+  {
+   "start": 1827.37,
+   "end": 1834.01,
+   "speaker": null,
+   "text": "we already talked a little bit about the versatile backends i don't know if you want to say any more"
+  },
+  {
+   "start": 1834.01,
+   "end": 1839.89,
+   "speaker": null,
+   "text": "about the other options for that you mentioned torch and web gpu but i see a couple others here"
+  },
+  {
+   "start": 1839.89,
+   "end": 1845.23,
+   "speaker": null,
+   "text": "mentioned are there any call outs that you'd like to make there both in terms of other options but"
+  },
+  {
+   "start": 1845.23,
+   "end": 1848.37,
+   "speaker": null,
+   "text": "when also those other options might be useful."
+  },
+  {
+   "start": 1848.71,
+   "end": 1851.19,
+   "speaker": null,
+   "text": "People might not realize in the audience"
+  },
+  {
+   "start": 1851.19,
+   "end": 1853.71,
+   "speaker": null,
+   "text": "when you would want to use a Torch backend"
+  },
+  {
+   "start": 1853.71,
+   "end": 1855.63,
+   "speaker": null,
+   "text": "versus something else."
+  },
+  {
+   "start": 1856.15,
+   "end": 1857.37,
+   "speaker": null,
+   "text": "Yeah, I think the Torch backend"
+  },
+  {
+   "start": 1857.37,
+   "end": 1860.21,
+   "speaker": null,
+   "text": "is probably the fastest if you have an NVIDIA GPU."
+  },
+  {
+   "start": 1860.75,
+   "end": 1864.17,
+   "speaker": null,
+   "text": "For the CPU, I'm not sure it depends on the model,"
+  },
+  {
+   "start": 1864.71,
+   "end": 1866.69,
+   "speaker": null,
+   "text": "but we also have an NDArray backend."
+  },
+  {
+   "start": 1866.93,
+   "end": 1870.69,
+   "speaker": null,
+   "text": "So NDArray is similar to NumPy or Rust."
+  },
+  {
+   "start": 1871.19,
+   "end": 1873.71,
+   "speaker": null,
+   "text": "This is maybe the fastest backend,"
+  },
+  {
+   "start": 1873.87,
+   "end": 1875.03,
+   "speaker": null,
+   "text": "but this is extremely portable."
+  },
+  {
+   "start": 1875.23,
+   "end": 1877.17,
+   "speaker": null,
+   "text": "So you can deploy the backend everywhere."
+  },
+  {
+   "start": 1877.69,
+   "end": 1879.03,
+   "speaker": null,
+   "text": "So if you've got a small model,"
+  },
+  {
+   "start": 1879.13,
+   "end": 1880.61,
+   "speaker": null,
+   "text": "it can be very handy to have that"
+  },
+  {
+   "start": 1880.61,
+   "end": 1883.25,
+   "speaker": null,
+   "text": "or to write unit tests and stuff like that."
+  },
+  {
+   "start": 1883.73,
+   "end": 1885.83,
+   "speaker": null,
+   "text": "We also have a Kendall backend."
+  },
+  {
+   "start": 1886.11,
+   "end": 1888.41,
+   "speaker": null,
+   "text": "So Kendall, it's also a new framework"
+  },
+  {
+   "start": 1888.41,
+   "end": 1890.99,
+   "speaker": null,
+   "text": "built by Hugging Face in Rust."
+  },
+  {
+   "start": 1891.45,
+   "end": 1893.95,
+   "speaker": null,
+   "text": "So they're trying to make it easier"
+  },
+  {
+   "start": 1893.95,
+   "end": 1895.17,
+   "speaker": null,
+   "text": "to deploy a model with that."
+  },
+  {
+   "start": 1895.17,
+   "end": 1897.57,
+   "speaker": null,
+   "text": "So we actually have their framework"
+  },
+  {
+   "start": 1897.57,
+   "end": 1898.83,
+   "speaker": null,
+   "text": "as a backend for burn."
+  },
+  {
+   "start": 1899.05,
+   "end": 1900.77,
+   "speaker": null,
+   "text": "So we can benefit from their work."
+  },
+  {
+   "start": 1901.31,
+   "end": 1904.03,
+   "speaker": null,
+   "text": "And yeah, we have the web GPU backend as well."
+  },
+  {
+   "start": 1904.03,
+   "end": 1906.57,
+   "speaker": null,
+   "text": "So we can target any GPU."
+  },
+  {
+   "start": 1906.89,
+   "end": 1910.07,
+   "speaker": null,
+   "text": "So if you don't have NVIDIA, don't be sorry, we have you covered."
+  },
+  {
+   "start": 1910.49,
+   "end": 1910.77,
+   "speaker": null,
+   "text": "Awesome."
+  },
+  {
+   "start": 1911.37,
+   "end": 1918.01,
+   "speaker": null,
+   "text": "So I also noticed on your GitHub repo, in addition to kind of the familiarizing us with kind"
+  },
+  {
+   "start": 1918.01,
+   "end": 1924.81,
+   "speaker": null,
+   "text": "of the capabilities and features, you also have the burn book, which I assume was maybe"
+  },
+  {
+   "start": 1924.81,
+   "end": 1926.77,
+   "speaker": null,
+   "text": "inspired by the Rust book."
+  },
+  {
+   "start": 1926.83,
+   "end": 1928.45,
+   "speaker": null,
+   "text": "That seems to be a common thing."
+  },
+  {
+   "start": 1928.83,
+   "end": 1931.67,
+   "speaker": null,
+   "text": "What is the burn book and how can we best use it?"
+  },
+  {
+   "start": 1931.73,
+   "end": 1932.75,
+   "speaker": null,
+   "text": "What's it for in your mind?"
+  },
+  {
+   "start": 1932.75,
+   "end": 1961.93,
+   "speaker": null,
+   "text": "Yeah, the BIRD book is to help people getting started with the framework. So it's like a big tutorial slash reference that you can use to actually start using BIRD. At the beginning, it tells how to install Rust, how to get started with the language, how to make basic models, the training loop, the data, the data pipeline, all of that. So it's just with all the explanations and stuff like that. So it's really to help people getting started with the framework in an easy way."
+  },
+  {
+   "start": 1961.93,
+   "end": 1967.77,
+   "speaker": null,
+   "text": "of the people that are coming through and learning from the burn book interacting with you on the"
+  },
+  {
+   "start": 1967.77,
+   "end": 1976.83,
+   "speaker": null,
+   "text": "repo do you see a lot of people coming from the non-rust community in because they have either"
+  },
+  {
+   "start": 1976.83,
+   "end": 1983.63,
+   "speaker": null,
+   "text": "you know performance related things or maybe their company is exploring deploying things in rust or"
+  },
+  {
+   "start": 1983.63,
+   "end": 1988.67,
+   "speaker": null,
+   "text": "other people that sort of thing so people coming from maybe the python community or do you see"
+  },
+  {
+   "start": 1988.67,
+   "end": 1996.63,
+   "speaker": null,
+   "text": "more people kind of Rust engineers who are already building things in Rust. And so now that everybody"
+  },
+  {
+   "start": 1996.63,
+   "end": 2003.49,
+   "speaker": null,
+   "text": "wants to integrate AI into their applications, you sort of have the influx from that way. Are you"
+  },
+  {
+   "start": 2003.49,
+   "end": 2010.11,
+   "speaker": null,
+   "text": "seeing both? Which side is kind of coming your direction more? I'm not sure necessarily about"
+  },
+  {
+   "start": 2010.11,
+   "end": 2016.99,
+   "speaker": null,
+   "text": "the backend of users of Bird, but I think the main pain point is that they want to deploy"
+  },
+  {
+   "start": 2016.99,
+   "end": 2024.57,
+   "speaker": null,
+   "text": "their model reliably and they're coming to burn to do that and some of them once they get familiar"
+  },
+  {
+   "start": 2024.57,
+   "end": 2029.61,
+   "speaker": null,
+   "text": "with the thing where they actually port also the training part so they can have all of their"
+  },
+  {
+   "start": 2029.61,
+   "end": 2035.49,
+   "speaker": null,
+   "text": "machine learning workflow working with burn so it can be people with python background or rust"
+  },
+  {
+   "start": 2035.49,
+   "end": 2043.01,
+   "speaker": null,
+   "text": "engineer i'm not sure but i think this is the main traction point i will offer kind of a burn newbie"
+  },
+  {
+   "start": 2043.01,
+   "end": 2049.41,
+   "speaker": null,
+   "text": "perspective on that myself when i ran across spurn and reached out to you i was really excited"
+  },
+  {
+   "start": 2049.41,
+   "end": 2056.35,
+   "speaker": null,
+   "text": "about it in part because as this industry is maturing and affecting as a you know many other"
+  },
+  {
+   "start": 2056.35,
+   "end": 2063.35,
+   "speaker": null,
+   "text": "vertical industries out there we are seeing ai capability being pushed out from only being you"
+  },
+  {
+   "start": 2063.35,
+   "end": 2068.93,
+   "speaker": null,
+   "text": "know in data centers and stuff out into onto the edge and you can define the edge in many many ways"
+  },
+  {
+   "start": 2068.93,
+   "end": 2074.93,
+   "speaker": null,
+   "text": "obviously but the place where processing is happening and even training is happening is"
+  },
+  {
+   "start": 2074.93,
+   "end": 2082.05,
+   "speaker": null,
+   "text": "evolving over time and if you look at businesses and their other use cases the the fact that they"
+  },
+  {
+   "start": 2082.05,
+   "end": 2087.05,
+   "speaker": null,
+   "text": "are they need ai in all these other industry things that they're doing all these other businesses"
+  },
+  {
+   "start": 2087.05,
+   "end": 2092.19,
+   "speaker": null,
+   "text": "they may be you know platforms that are mobile like such as we have you know autonomous cars"
+  },
+  {
+   "start": 2092.19,
+   "end": 2097.99,
+   "speaker": null,
+   "text": "out these days and you name it all sorts of stuff that are increasingly relying on ai and"
+  },
+  {
+   "start": 2097.99,
+   "end": 2102.77,
+   "speaker": null,
+   "text": "they're turning because those are autonomous things they need the performance in many cases"
+  },
+  {
+   "start": 2102.77,
+   "end": 2108.23,
+   "speaker": null,
+   "text": "the safety and low level performance capability that rust offers i know that i got super excited"
+  },
+  {
+   "start": 2108.23,
+   "end": 2114.71,
+   "speaker": null,
+   "text": "when i came across burn because i'm in this ai world but i'm also in this high performance things"
+  },
+  {
+   "start": 2114.71,
+   "end": 2121.31,
+   "speaker": null,
+   "text": "moving around time and space world as well and being able to combine those into one have one"
+  },
+  {
+   "start": 2121.31,
+   "end": 2127.01,
+   "speaker": null,
+   "text": "language that is able to do both at the same time and deploy out to the edge in a very safe"
+  },
+  {
+   "start": 2127.01,
+   "end": 2132.09,
+   "speaker": null,
+   "text": "way and highly performant way was hugely exciting and it's been a point of conversation that i've"
+  },
+  {
+   "start": 2132.09,
+   "end": 2138.55,
+   "speaker": null,
+   "text": "had with colleagues for quite some time so i think you've hit a sweet spot with burn that is going"
+  },
+  {
+   "start": 2138.55,
+   "end": 2144.51,
+   "speaker": null,
+   "text": "to get probably as people become aware of it you'll get a lot more uptake because it solves"
+  },
+  {
+   "start": 2144.51,
+   "end": 2149.01,
+   "speaker": null,
+   "text": "what would otherwise be a big problem that they're going to be faced with you know in the years ahead"
+  },
+  {
+   "start": 2149.01,
+   "end": 2155.77,
+   "speaker": null,
+   "text": "yeah and i think it's not just about like there is a good a good amount of solutions to just deploy"
+  },
+  {
+   "start": 2155.77,
+   "end": 2162.11,
+   "speaker": null,
+   "text": "an inference model, like with Onyx and stuff like that, but it's not going to cover the training"
+  },
+  {
+   "start": 2162.11,
+   "end": 2167.45,
+   "speaker": null,
+   "text": "part. And I think it's valuable to be able to do training everywhere. Like maybe the next"
+  },
+  {
+   "start": 2167.45,
+   "end": 2172.09,
+   "speaker": null,
+   "text": "generation of models are going to call backward during inference. We don't know that. It's cool"
+  },
+  {
+   "start": 2172.09,
+   "end": 2180.07,
+   "speaker": null,
+   "text": "to have like one tool that you can do both on any platform. As you kind of look to the future of the"
+  },
+  {
+   "start": 2180.07,
+   "end": 2189.67,
+   "speaker": null,
+   "text": "project itself I maybe have kind of two elements to this question what are some of your hopes for"
+  },
+  {
+   "start": 2189.67,
+   "end": 2196.79,
+   "speaker": null,
+   "text": "what burn becomes into the future as a framework in terms of like the sweet spot and and what it"
+  },
+  {
+   "start": 2196.79,
+   "end": 2201.49,
+   "speaker": null,
+   "text": "does really well what people turn to it for so what what is your kind of hope and vision for the"
+  },
+  {
+   "start": 2201.49,
+   "end": 2208.61,
+   "speaker": null,
+   "text": "project I guess and then for yourself in terms of your own work and how you're using the project"
+  },
+  {
+   "start": 2208.61,
+   "end": 2214.83,
+   "speaker": null,
+   "text": "or other things what is your hope for the future you have your own interests obviously in terms of"
+  },
+  {
+   "start": 2214.83,
+   "end": 2220.41,
+   "speaker": null,
+   "text": "developing um ai related applications so i'd love to hear both of those things if you have a comment"
+  },
+  {
+   "start": 2220.41,
+   "end": 2227.39,
+   "speaker": null,
+   "text": "on them i think i would like burn to be widely used for maybe complex model i think rust really"
+  },
+  {
+   "start": 2227.39,
+   "end": 2234.11,
+   "speaker": null,
+   "text": "shines when you've got complexity so if you've got a convolutional neural network with just a few"
+  },
+  {
+   "start": 2234.11,
+   "end": 2240.91,
+   "speaker": null,
+   "text": "layer, maybe the benefits of using Rust isn't as massive, maybe for deployment. But if you've got"
+  },
+  {
+   "start": 2240.91,
+   "end": 2246.87,
+   "speaker": null,
+   "text": "like a big models and a lot of complexity in the building blocks, then I think Brian will shine"
+  },
+  {
+   "start": 2246.87,
+   "end": 2252.97,
+   "speaker": null,
+   "text": "in that place. So I would like to see like innovative new deep learning application being"
+  },
+  {
+   "start": 2252.97,
+   "end": 2258.85,
+   "speaker": null,
+   "text": "built with it, as well as maybe just normal deep learning models like that we're familiar with,"
+  },
+  {
+   "start": 2258.85,
+   "end": 2262.11,
+   "speaker": null,
+   "text": "like ResNet, Transformers, all of those ones,"
+  },
+  {
+   "start": 2262.43,
+   "end": 2264.17,
+   "speaker": null,
+   "text": "but deploy on any hardware"
+  },
+  {
+   "start": 2264.17,
+   "end": 2268.47,
+   "speaker": null,
+   "text": "so that everybody can run maybe locally some models,"
+  },
+  {
+   "start": 2268.59,
+   "end": 2270.93,
+   "speaker": null,
+   "text": "maybe not the big ones, but at least the smaller ones."
+  },
+  {
+   "start": 2271.57,
+   "end": 2275.41,
+   "speaker": null,
+   "text": "And what I would like to do with it is maybe more research,"
+  },
+  {
+   "start": 2275.79,
+   "end": 2278.27,
+   "speaker": null,
+   "text": "like I said previously, on maybe bigger models,"
+  },
+  {
+   "start": 2278.43,
+   "end": 2279.93,
+   "speaker": null,
+   "text": "maybe asynchronous neural network,"
+  },
+  {
+   "start": 2280.39,
+   "end": 2283.49,
+   "speaker": null,
+   "text": "like try to leverage the current nature of the framework."
+  },
+  {
+   "start": 2284.21,
+   "end": 2284.39,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 2284.39,
+   "end": 2288.37,
+   "speaker": null,
+   "text": "And as we kind of get close to an end here,"
+  },
+  {
+   "start": 2288.37,
+   "end": 2294.75,
+   "speaker": null,
+   "text": "just for those because it is a podcast people are listening in their car and maybe taking mental"
+  },
+  {
+   "start": 2294.75,
+   "end": 2302.79,
+   "speaker": null,
+   "text": "notes of some things or on their run where do people go to find out more about burn and what"
+  },
+  {
+   "start": 2302.79,
+   "end": 2310.35,
+   "speaker": null,
+   "text": "would you suggest let's say it's a newbie to burn what should they do to get familiar with it"
+  },
+  {
+   "start": 2310.35,
+   "end": 2315.85,
+   "speaker": null,
+   "text": "and try things out so where do they go and what would you suggest they start with i think the best"
+  },
+  {
+   "start": 2315.85,
+   "end": 2322.75,
+   "speaker": null,
+   "text": "place to start is to go to the website so it's just burn.dev pretty simple and from there you can"
+  },
+  {
+   "start": 2322.75,
+   "end": 2329.49,
+   "speaker": null,
+   "text": "just go in the book that we spoke about and just follow along if you are not familiar with russ"
+  },
+  {
+   "start": 2329.49,
+   "end": 2334.87,
+   "speaker": null,
+   "text": "we're going to provide links so that you can get familiar with the language and then you can come"
+  },
+  {
+   "start": 2334.87,
+   "end": 2341.91,
+   "speaker": null,
+   "text": "back afterwards follow the rest of the book and if you're interested you can also go to the github"
+  },
+  {
+   "start": 2341.91,
+   "end": 2348.11,
+   "speaker": null,
+   "text": "try the examples you can run them with one command line so you can try to do end friends or"
+  },
+  {
+   "start": 2348.11,
+   "end": 2354.45,
+   "speaker": null,
+   "text": "to even launch a training on your own laptop so that can be great so yeah that would be the place"
+  },
+  {
+   "start": 2354.45,
+   "end": 2362.33,
+   "speaker": null,
+   "text": "i would go to start awesome well thank you so much for taking time to join us and not burn us"
+  },
+  {
+   "start": 2362.33,
+   "end": 2368.31,
+   "speaker": null,
+   "text": "you were very kind um so thank you thank you for for your time we're really excited about what you're"
+  },
+  {
+   "start": 2368.31,
+   "end": 2374.41,
+   "speaker": null,
+   "text": "doing and hope to have you on the show maybe next year or sometime to see all the exciting things"
+  },
+  {
+   "start": 2374.41,
+   "end": 2380.13,
+   "speaker": null,
+   "text": "that are happening in deep learning and rust and burn so thanks so much nathaniel thanks a lot man"
+  },
+  {
+   "start": 2380.13,
+   "end": 2389.01,
+   "speaker": null,
+   "text": "thanks to you for having me if you enjoy the music you hear on practical ai you'll be happy"
+  },
+  {
+   "start": 2389.01,
+   "end": 2396.01,
+   "speaker": null,
+   "text": "to know we've released two full-length albums for purchase or streaming just search for changelog"
+  },
+  {
+   "start": 2396.01,
+   "end": 2400.99,
+   "speaker": null,
+   "text": "beats in your music app of choice and check them out volume zero is called theme songs"
+  },
+  {
+   "start": 2400.99,
+   "end": 2404.59,
+   "speaker": null,
+   "text": "and it includes special remixes in addition to the classics."
+  },
+  {
+   "start": 2405.17,
+   "end": 2407.31,
+   "speaker": null,
+   "text": "And our first volume is called Next Level,"
+  },
+  {
+   "start": 2407.61,
+   "end": 2409.77,
+   "speaker": null,
+   "text": "featuring many of the video game-inspired tracks"
+  },
+  {
+   "start": 2409.77,
+   "end": 2411.97,
+   "speaker": null,
+   "text": "you've heard on Changelog podcasts over the years."
+  },
+  {
+   "start": 2412.39,
+   "end": 2413.83,
+   "speaker": null,
+   "text": "Check us out, Changelog Beats."
+  },
+  {
+   "start": 2414.31,
+   "end": 2415.61,
+   "speaker": null,
+   "text": "Thanks once again to our partners,"
+  },
+  {
+   "start": 2416.19,
+   "end": 2419.71,
+   "speaker": null,
+   "text": "Fastly.com, Fly.io, and Typesense.org."
+  },
+  {
+   "start": 2420.09,
+   "end": 2422.21,
+   "speaker": null,
+   "text": "That's all for now, but we'll be back"
+  },
+  {
+   "start": 2422.21,
+   "end": 2424.99,
+   "speaker": null,
+   "text": "with more practical AI goodness next week."
+  }
+ ]
+}

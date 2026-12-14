@@ -1,0 +1,2178 @@
+{
+ "filename": "ba88b5ab819cbd80",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Udio & the age of multi-modal AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: 2024 promises to be the year of multi-modal AI, and we are already seeing some amazing things. In this “fully connected” episode, Chris and Daniel explore the new Udio product/service for generating music. Then they dig into the differences between recent multi-modal"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "efforts and more “traditional” ways of combining data modalities. Sponsors: Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "more at fly.io/changelog and check out the speedrun in their docs. Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today. Featuring: Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Udio CLIP BridgeTower"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "LLaVA Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.35,
+   "end": 8.67,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.35,
+   "end": 19.55,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.23,
+   "end": 24.93,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.61,
+   "end": 32.37,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30-plus regions on six continents,"
+  },
+  {
+   "start": 32.37,
+   "end": 35.41,
+   "speaker": null,
+   "text": "so you can launch your app near your users."
+  },
+  {
+   "start": 35.41,
+   "end": 37.81,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 38.61,
+   "end": 48.3,
+   "speaker": null,
+   "text": "Welcome to another fully connected episode of the Practical AI podcast."
+  },
+  {
+   "start": 48.84,
+   "end": 57.48,
+   "speaker": null,
+   "text": "In these fully connected episodes, Chris and I keep you fully connected with everything that's happening in the AI world,"
+  },
+  {
+   "start": 57.58,
+   "end": 61.08,
+   "speaker": null,
+   "text": "the news, the trends, the new models, all the good stuff,"
+  },
+  {
+   "start": 61.18,
+   "end": 65.74,
+   "speaker": null,
+   "text": "and talk through some things that will hopefully level up your machine learning game."
+  },
+  {
+   "start": 65.74,
+   "end": 72.7,
+   "speaker": null,
+   "text": "I'm Daniel Whitenack. I am founder and CEO at PredictionGuard, and I'm joined as always by my"
+  },
+  {
+   "start": 72.7,
+   "end": 78.04,
+   "speaker": null,
+   "text": "co-host, Chris Benson, who is a principal AI research engineer at Lockheed Martin. How are"
+  },
+  {
+   "start": 78.04,
+   "end": 81.52,
+   "speaker": null,
+   "text": "you doing, Chris? Doing great today, Daniel. I don't know how we're going to pick what to talk"
+  },
+  {
+   "start": 81.52,
+   "end": 87.46,
+   "speaker": null,
+   "text": "about. There's so much stuff coming out right now. There's a lot, mostly kind of new. Well,"
+  },
+  {
+   "start": 87.46,
+   "end": 94.2,
+   "speaker": null,
+   "text": "there's always new models, I guess, but it did seem like a big week with, I think, new GPT for"
+  },
+  {
+   "start": 94.2,
+   "end": 101.66,
+   "speaker": null,
+   "text": "turbo new gemini it's really hard for me to keep track of the numbers and parameter counts and all"
+  },
+  {
+   "start": 101.66,
+   "end": 107.74,
+   "speaker": null,
+   "text": "that but i know that new gemini i had 1.5 something i forget the different numbers yeah and then new"
+  },
+  {
+   "start": 107.74,
+   "end": 115.42,
+   "speaker": null,
+   "text": "mistral new i think it's a different mixture of experts top of the open lm leaderboard we've got"
+  },
+  {
+   "start": 115.42,
+   "end": 123.58,
+   "speaker": null,
+   "text": "udio which i was just so i've been at some startup accelerator stuff and then at conferences"
+  },
+  {
+   "start": 123.58,
+   "end": 130.26,
+   "speaker": null,
+   "text": "events and I'm like it seems like I go into one of these events and at the end of the day people"
+  },
+  {
+   "start": 130.26,
+   "end": 137.22,
+   "speaker": null,
+   "text": "just say oh did you hear about x and I'm like no I was I haven't had my laptop open something else"
+  },
+  {
+   "start": 137.22,
+   "end": 142.04,
+   "speaker": null,
+   "text": "has happened apparently for the last two hours I haven't had my laptop and I've missed I was doing"
+  },
+  {
+   "start": 142.04,
+   "end": 151.32,
+   "speaker": null,
+   "text": "work you know yeah I don't know if you've seen the trend I think this was a prediction for 2024"
+  },
+  {
+   "start": 151.32,
+   "end": 157.28,
+   "speaker": null,
+   "text": "which I think was a well-informed prediction for 2024 from many different people."
+  },
+  {
+   "start": 157.92,
+   "end": 165.3,
+   "speaker": null,
+   "text": "And I think we talked about this in our own discussions of 2024 around multi-modality"
+  },
+  {
+   "start": 165.3,
+   "end": 173.54,
+   "speaker": null,
+   "text": "of AI in 2024, whereas in 2023, you kind of saw this explosion of, in many cases, text-to-text"
+  },
+  {
+   "start": 173.54,
+   "end": 177.12,
+   "speaker": null,
+   "text": "AI, meaning I put in a text prompt and I get some text back."
+  },
+  {
+   "start": 177.12,
+   "end": 185.86,
+   "speaker": null,
+   "text": "Now we're seeing an explosion of multiple modalities of data input and or output to these models."
+  },
+  {
+   "start": 186.24,
+   "end": 187.8,
+   "speaker": null,
+   "text": "And that's mostly what I'm seeing."
+  },
+  {
+   "start": 187.9,
+   "end": 190.26,
+   "speaker": null,
+   "text": "Is that consistent with your view as well, Chris?"
+  },
+  {
+   "start": 190.74,
+   "end": 191.12,
+   "speaker": null,
+   "text": "Totally."
+  },
+  {
+   "start": 191.24,
+   "end": 194.62,
+   "speaker": null,
+   "text": "I was thinking about that in a moment for us to brag."
+  },
+  {
+   "start": 194.82,
+   "end": 198.64,
+   "speaker": null,
+   "text": "We've actually been fairly good with our predictions the last few years."
+  },
+  {
+   "start": 198.92,
+   "end": 199.64,
+   "speaker": null,
+   "text": "Who knows?"
+  },
+  {
+   "start": 199.88,
+   "end": 203.82,
+   "speaker": null,
+   "text": "Maybe we're actually setting the it's a self-fulfilling prophecy."
+  },
+  {
+   "start": 203.82,
+   "end": 209.08,
+   "speaker": null,
+   "text": "It's just everyone's listening to practical AI and they're making our predictions real."
+  },
+  {
+   "start": 209.22,
+   "end": 210.78,
+   "speaker": null,
+   "text": "That must be what it is, I'm sure."
+  },
+  {
+   "start": 211.16,
+   "end": 217.48,
+   "speaker": null,
+   "text": "You know that all of the, you know, like over at OpenAI, they're just listening to us and they're going, okay, that's what we need to go work on."
+  },
+  {
+   "start": 217.56,
+   "end": 218.4,
+   "speaker": null,
+   "text": "It's a lot of pressure."
+  },
+  {
+   "start": 218.7,
+   "end": 222.76,
+   "speaker": null,
+   "text": "I tell you what, it's a good thing we're steering the entire industry by ourselves, right?"
+  },
+  {
+   "start": 223.08,
+   "end": 225.62,
+   "speaker": null,
+   "text": "Yeah, it's a lot of pressure, but it's good."
+  },
+  {
+   "start": 225.74,
+   "end": 227.68,
+   "speaker": null,
+   "text": "Sure. No pressure at all, man."
+  },
+  {
+   "start": 227.68,
+   "end": 241.24,
+   "speaker": null,
+   "text": "I do want to talk about multimodality today, but I've just got to share with you some of this Udio stuff, Chris, which I think, well, Udio, Udio, I don't know if anyone knows how to say this yet."
+  },
+  {
+   "start": 241.48,
+   "end": 246.32,
+   "speaker": null,
+   "text": "I was saying Udio, maybe it's Udio, U-D-I-O, I believe."
+  },
+  {
+   "start": 246.88,
+   "end": 249.86,
+   "speaker": null,
+   "text": "I'm not going to hazard a guess till I hear somebody else do it."
+  },
+  {
+   "start": 249.86,
+   "end": 269.92,
+   "speaker": null,
+   "text": "Yeah, yeah. It's coming out of beta. I think that there were some leaks of some of what they were doing before. But essentially, if you go to this website, you can sign up for an account. They have it marked as beta. So I'm not sure exactly where this is going necessarily product wise."
+  },
+  {
+   "start": 269.92,
+   "end": 278.2,
+   "speaker": null,
+   "text": "but what you see, at least in its beta form, is essentially a space where you can put in a text"
+  },
+  {
+   "start": 278.2,
+   "end": 283.68,
+   "speaker": null,
+   "text": "prompt. It kind of reminded me of almost like a clip drop or something, some of these image"
+  },
+  {
+   "start": 283.68,
+   "end": 290.32,
+   "speaker": null,
+   "text": "generation platforms where you can kind of pre-select some elements of the prompt. And the"
+  },
+  {
+   "start": 290.32,
+   "end": 299.2,
+   "speaker": null,
+   "text": "goal would be to completely generate a coherent and compelling song or piece of music or composition."
+  },
+  {
+   "start": 299.2,
+   "end": 307.04,
+   "speaker": null,
+   "text": "it's essentially a music generator so we've seen a little bit of this in the past right and in the"
+  },
+  {
+   "start": 307.04,
+   "end": 317.06,
+   "speaker": null,
+   "text": "past we've kind of heard things generated like kind of dreamy ambient things and and maybe useful"
+  },
+  {
+   "start": 317.06,
+   "end": 324.36,
+   "speaker": null,
+   "text": "for kind of backing youtube videos or something like that but not really compelling music in and"
+  },
+  {
+   "start": 324.36,
+   "end": 331.92,
+   "speaker": null,
+   "text": "of itself. And I think what's interesting about this UDO is that it generates both this sort of"
+  },
+  {
+   "start": 331.92,
+   "end": 339.48,
+   "speaker": null,
+   "text": "compelling music, but also lyrics and also synthesized voices singing the lyrics all"
+  },
+  {
+   "start": 339.48,
+   "end": 346.72,
+   "speaker": null,
+   "text": "together in one. So Chris, before, while you were setting up your studio there to record the podcast,"
+  },
+  {
+   "start": 346.72,
+   "end": 353.56,
+   "speaker": null,
+   "text": "I was busy on UDO figuring out what is there. Now there's a couple of really interesting ones"
+  },
+  {
+   "start": 353.56,
+   "end": 360.18,
+   "speaker": null,
+   "text": "that I listen to. And I've preloaded a couple in here for us to listen to and to give our audience"
+  },
+  {
+   "start": 360.18,
+   "end": 366.58,
+   "speaker": null,
+   "text": "a little bit of a sense of the audio. Absolutely. Because this is an audio podcast. So, you know,"
+  },
+  {
+   "start": 366.58,
+   "end": 375.2,
+   "speaker": null,
+   "text": "what better format? So one of these, which I found really intriguing, was Dune, the Broadway"
+  },
+  {
+   "start": 375.2,
+   "end": 380.4,
+   "speaker": null,
+   "text": "musical. And I would go to that, by the way, just to make it very clear, I'm standing in line to"
+  },
+  {
+   "start": 380.4,
+   "end": 387.92,
+   "speaker": null,
+   "text": "buy tickets so to speak well the music has been generated for this and um i'll cite uh bobby b"
+  },
+  {
+   "start": 387.92,
+   "end": 396.76,
+   "speaker": null,
+   "text": "so bobby b on udo and he's created dune the broadway musical so just to give a sense of"
+  },
+  {
+   "start": 396.76,
+   "end": 404.34,
+   "speaker": null,
+   "text": "people the prompt that went in that to this to create it it says teen pop show tunes film"
+  },
+  {
+   "start": 404.34,
+   "end": 412.12,
+   "speaker": null,
+   "text": "soundtrack, uplifting, playful, female vocalist, happy. Anyway, so you get a sense of kind of"
+  },
+  {
+   "start": 412.12,
+   "end": 418.34,
+   "speaker": null,
+   "text": "similar to a, I guess, like an image generation prompt where you're saying like, high resolution,"
+  },
+  {
+   "start": 418.62,
+   "end": 423.74,
+   "speaker": null,
+   "text": "Unreal Engine, like this sort of stuff to give it some stylistic guidance. But I've got this"
+  },
+  {
+   "start": 423.74,
+   "end": 430.92,
+   "speaker": null,
+   "text": "preloaded in here, Chris, everything that you're going to hear is AI generated. So let's listen to"
+  },
+  {
+   "start": 430.92,
+   "end": 437.7,
+   "speaker": null,
+   "text": "song of arrakis from dune the broadway musical oh you got my attention man"
+  },
+  {
+   "start": 437.7,
+   "end": 464.3,
+   "speaker": null,
+   "text": "what do you think move over wicked move over les miserables all i just you know i saw hamilton"
+  },
+  {
+   "start": 464.3,
+   "end": 469.3,
+   "speaker": null,
+   "text": "recently. Move over Hamilton. We're all about doing the musical now. That's it. Exactly. Yeah."
+  },
+  {
+   "start": 469.36,
+   "end": 476.44,
+   "speaker": null,
+   "text": "So good. And even the lyrics, you know, eyes bright blue and hair jet black. You should see"
+  },
+  {
+   "start": 476.44,
+   "end": 481.52,
+   "speaker": null,
+   "text": "him right on a sandworm's back. I mean, that's great. That's good right there. I like the fact"
+  },
+  {
+   "start": 481.52,
+   "end": 487.2,
+   "speaker": null,
+   "text": "that the music actually deviated far from the darkness of Dune, you know, the perpetual"
+  },
+  {
+   "start": 487.2,
+   "end": 492.92,
+   "speaker": null,
+   "text": "darkness of the theme. That was fun. That was great. All right. Ready for more? Yeah."
+  },
+  {
+   "start": 492.92,
+   "end": 495.76,
+   "speaker": null,
+   "text": "so I tried out my own"
+  },
+  {
+   "start": 495.76,
+   "end": 497.62,
+   "speaker": null,
+   "text": "of course I had to try out my own"
+  },
+  {
+   "start": 497.62,
+   "end": 498.44,
+   "speaker": null,
+   "text": "of course"
+  },
+  {
+   "start": 498.44,
+   "end": 501.7,
+   "speaker": null,
+   "text": "so my prompt that I put in"
+  },
+  {
+   "start": 501.7,
+   "end": 503.96,
+   "speaker": null,
+   "text": "and I only experimented with this"
+  },
+  {
+   "start": 503.96,
+   "end": 505.22,
+   "speaker": null,
+   "text": "so I'm sure you can do much better"
+  },
+  {
+   "start": 505.22,
+   "end": 507.66,
+   "speaker": null,
+   "text": "but I put in a song about"
+  },
+  {
+   "start": 507.66,
+   "end": 509.26,
+   "speaker": null,
+   "text": "two podcast hosts"
+  },
+  {
+   "start": 509.26,
+   "end": 511.74,
+   "speaker": null,
+   "text": "trying to navigate the wild and"
+  },
+  {
+   "start": 511.74,
+   "end": 513.14,
+   "speaker": null,
+   "text": "crazy world of AI"
+  },
+  {
+   "start": 513.14,
+   "end": 515.96,
+   "speaker": null,
+   "text": "in the style of pop rock"
+  },
+  {
+   "start": 515.96,
+   "end": 517.82,
+   "speaker": null,
+   "text": "practical AI the musical"
+  },
+  {
+   "start": 517.82,
+   "end": 519.46,
+   "speaker": null,
+   "text": "we really appreciate you"
+  },
+  {
+   "start": 519.46,
+   "end": 521.76,
+   "speaker": null,
+   "text": "Breakmaster Cylinder the mysterious"
+  },
+  {
+   "start": 521.76,
+   "end": 529.46,
+   "speaker": null,
+   "text": "um break master cylinder but behind our our theme music for the show but this is what uh udo can do"
+  },
+  {
+   "start": 529.46,
+   "end": 536.74,
+   "speaker": null,
+   "text": "and um i selected specifically to have it pop rock and to auto generate the lyrics so i didn't put in"
+  },
+  {
+   "start": 536.74,
+   "end": 543.46,
+   "speaker": null,
+   "text": "in any lyrics so i have two options for you chris i have two selections that you can see"
+  },
+  {
+   "start": 543.46,
+   "end": 552.4,
+   "speaker": null,
+   "text": "which one you like better here's the first thing they do hit record in their room discussing the"
+  },
+  {
+   "start": 552.4,
+   "end": 564.26,
+   "speaker": null,
+   "text": "trends where the thoughts will take us and launch in the forecast oh yeah in a wave where the data"
+  },
+  {
+   "start": 564.26,
+   "end": 570.42,
+   "speaker": null,
+   "text": "stream's tight with a crackle in the voice and the laughter just right they chat with a rhythm"
+  },
+  {
+   "start": 570.42,
+   "end": 582.42,
+   "speaker": null,
+   "text": "that's as quick as a flash all right selection one thoughts i like that one you just transported me"
+  },
+  {
+   "start": 582.42,
+   "end": 588.92,
+   "speaker": null,
+   "text": "from like you know 53 which is what i'm at now all the way back to like 16 in the 80s you know"
+  },
+  {
+   "start": 588.92,
+   "end": 594.26,
+   "speaker": null,
+   "text": "late 80s that i was all about that that was good okay cool yeah i love it okay that one was"
+  },
+  {
+   "start": 594.26,
+   "end": 599.68,
+   "speaker": null,
+   "text": "they also generated a title it's interesting i don't know how much of this you know how many"
+  },
+  {
+   "start": 599.68,
+   "end": 605.32,
+   "speaker": null,
+   "text": "models are at play under the hood here and how they're coordinated i'm guessing maybe there's"
+  },
+  {
+   "start": 605.32,
+   "end": 611.34,
+   "speaker": null,
+   "text": "some that generate the lyrics and some that generate the title and then somehow that's"
+  },
+  {
+   "start": 611.34,
+   "end": 617.08,
+   "speaker": null,
+   "text": "merged together in a music generation because obviously the voice and the lyrics have to be"
+  },
+  {
+   "start": 617.08,
+   "end": 623.96,
+   "speaker": null,
+   "text": "coordinated somehow. I at least didn't see a lot of underlying explanation of what's going on here,"
+  },
+  {
+   "start": 624.04,
+   "end": 630.02,
+   "speaker": null,
+   "text": "but pretty interesting. And that was generated, I would say, in 30 seconds or something. I don't"
+  },
+  {
+   "start": 630.02,
+   "end": 635.32,
+   "speaker": null,
+   "text": "know. Not that long, right? So let's take a listen to number two. This one was titled Digital Odyssey."
+  },
+  {
+   "start": 660.01,
+   "end": 672.51,
+   "speaker": null,
+   "text": "there you go even with a little bit of a guitar type solo there at the end i know it was good i"
+  },
+  {
+   "start": 672.51,
+   "end": 677.25,
+   "speaker": null,
+   "text": "like i like the first one better the first one felt like i was you know like i was a kid again"
+  },
+  {
+   "start": 677.25,
+   "end": 683.15,
+   "speaker": null,
+   "text": "right there but but i like both and uh yeah this was good i could just spend all day generating"
+  },
+  {
+   "start": 683.15,
+   "end": 689.07,
+   "speaker": null,
+   "text": "music now that i may do that actually i might have just taken up your saturday oh my god my wife has"
+  },
+  {
+   "start": 689.07,
+   "end": 693.27,
+   "speaker": null,
+   "text": "all these chores planned for me because we're recording here late on a Saturday morning and I'm"
+  },
+  {
+   "start": 693.27,
+   "end": 701.83,
+   "speaker": null,
+   "text": "I may get myself in trouble by yes okay well there you go so you do check it out super cool stuff"
+  },
+  {
+   "start": 701.83,
+   "end": 710.79,
+   "speaker": null,
+   "text": "I think this does bring up some really interesting challenges issues struggles excitement also of"
+  },
+  {
+   "start": 710.79,
+   "end": 716.39,
+   "speaker": null,
+   "text": "course joy in hearing doing the musical but it is super interesting I even thought about this"
+  },
+  {
+   "start": 716.39,
+   "end": 717.77,
+   "speaker": null,
+   "text": "when I was going through here."
+  },
+  {
+   "start": 718.47,
+   "end": 722.73,
+   "speaker": null,
+   "text": "Well, you know, Bobby B created Dune, the Broadway musical,"
+  },
+  {
+   "start": 723.45,
+   "end": 727.09,
+   "speaker": null,
+   "text": "and I just downloaded and I'm doing it what I want with it,"
+  },
+  {
+   "start": 727.17,
+   "end": 729.11,
+   "speaker": null,
+   "text": "which I guess is playing it on my podcast."
+  },
+  {
+   "start": 729.53,
+   "end": 731.59,
+   "speaker": null,
+   "text": "So Bobby B, I hope you're okay with that."
+  },
+  {
+   "start": 731.69,
+   "end": 735.87,
+   "speaker": null,
+   "text": "Now, technically, this is machine generated."
+  },
+  {
+   "start": 735.87,
+   "end": 743.83,
+   "speaker": null,
+   "text": "So at least as far as I understand in the current U.S. legal system,"
+  },
+  {
+   "start": 743.83,
+   "end": 752.57,
+   "speaker": null,
+   "text": "such a thing would not be copyrightable. Sorry, Bobby. Sorry, Bobby. I'm not giving legal advice"
+  },
+  {
+   "start": 752.57,
+   "end": 757.93,
+   "speaker": null,
+   "text": "here, obviously, and not a lawyer. But that's my understanding from our previous conversations."
+  },
+  {
+   "start": 757.93,
+   "end": 765.85,
+   "speaker": null,
+   "text": "But what's interesting is, I think similar to these AI generated art things that, you know,"
+  },
+  {
+   "start": 765.91,
+   "end": 772.89,
+   "speaker": null,
+   "text": "were put into art competitions and won, right? There could be now in my case, I just put in a"
+  },
+  {
+   "start": 772.89,
+   "end": 779.95,
+   "speaker": null,
+   "text": "simple prompt that, you know, generated something in 30 seconds, there could be some really deep"
+  },
+  {
+   "start": 779.95,
+   "end": 787.51,
+   "speaker": null,
+   "text": "thought put into how to construct this prompt and the various kind of, I think Bobby's prompt"
+  },
+  {
+   "start": 787.51,
+   "end": 795.07,
+   "speaker": null,
+   "text": "was much better constructed than mine. And also you can upload your own lyrics into this to add"
+  },
+  {
+   "start": 795.07,
+   "end": 802.43,
+   "speaker": null,
+   "text": "a level of creativity. So there's really an open question here of how much human creativity is"
+  },
+  {
+   "start": 802.43,
+   "end": 811.97,
+   "speaker": null,
+   "text": "actually a big portion of this generation? And will the established laws and legal entities"
+  },
+  {
+   "start": 811.97,
+   "end": 816.89,
+   "speaker": null,
+   "text": "eventually recognize the creativity that's put into prompting these sorts of systems?"
+  },
+  {
+   "start": 817.35,
+   "end": 823.97,
+   "speaker": null,
+   "text": "Just like there was a time when there was a question of whether or not if you took a picture"
+  },
+  {
+   "start": 823.97,
+   "end": 829.63,
+   "speaker": null,
+   "text": "with a camera, right, you just click the button. Now, photographers out there are going to get"
+  },
+  {
+   "start": 829.63,
+   "end": 833.55,
+   "speaker": null,
+   "text": "really mad at me because I think they would recognize it's way more than clicking a button,"
+  },
+  {
+   "start": 833.55,
+   "end": 839.57,
+   "speaker": null,
+   "text": "right? There is a whole lot to photography. And that's, I think, why it's been accepted as an art."
+  },
+  {
+   "start": 839.85,
+   "end": 846.65,
+   "speaker": null,
+   "text": "But people argued at one point, you know, hey, you click that button, it's machine generated,"
+  },
+  {
+   "start": 846.93,
+   "end": 852.69,
+   "speaker": null,
+   "text": "you can't have a copyright for that. But eventually that those laws change. So I wonder, Chris,"
+  },
+  {
+   "start": 852.71,
+   "end": 856.79,
+   "speaker": null,
+   "text": "if you have any thoughts about it, if or when that might change in these cases?"
+  },
+  {
+   "start": 856.79,
+   "end": 872.69,
+   "speaker": null,
+   "text": "Yeah, I mean, I think it will, because I guess if you look at the stream of AI advancements that we've covered over the years, there's a sense of inevitability that when these things come out, they catch on and they become popular and then they become the norm."
+  },
+  {
+   "start": 872.89,
+   "end": 886.19,
+   "speaker": null,
+   "text": "And then eventually, as we keep seeing, the laws gradually catch up over time. And things like UDO, if I'm pronouncing the name right, is going to be typical. It won't just be them. There'll be others as well."
+  },
+  {
+   "start": 886.19,
+   "end": 906.31,
+   "speaker": null,
+   "text": "And so I know that, you know, by way of example of that inevitability, we have a Spotify account for our family and, um, you know, we're listening to the traditional way of streaming music historically. And one of the things I do on that is I really like to explore new genres and new types of music that I don't know. And I'm always trying to think, how do I get to that?"
+  },
+  {
+   "start": 906.31,
+   "end": 922.47,
+   "speaker": null,
+   "text": "But I'm very likely to use something like Udeo to prompt what I'm feeling, what I'm thinking, and try to explore new music that way because I don't really care as a user whether or not it's an artist that's human or an AI model that generated if it sounds good to me."
+  },
+  {
+   "start": 922.97,
+   "end": 928.13,
+   "speaker": null,
+   "text": "And so I think that sense of inevitability will bring about the change over time."
+  },
+  {
+   "start": 928.13,
+   "end": 957.61,
+   "speaker": null,
+   "text": "Yeah, I think personally, I think right now, even it's a gray area where, especially if you're going back and forth, like you're trying a prompt and then maybe you're modifying the lyrics. And if there's some sort of back and forth, that definitely gets into a little bit of a gray area where how much even of the generated stuff, ignoring the creativity and the prompt, how much of the generated stuff is actually machine generated versus human post edited, for example."
+  },
+  {
+   "start": 957.61,
+   "end": 962.57,
+   "speaker": null,
+   "text": "that's right so yeah i think that that even now that's a bit of a gray area but then"
+  },
+  {
+   "start": 962.57,
+   "end": 970.71,
+   "speaker": null,
+   "text": "my personal uh thought is eventually this will be more recognized as a creative pursuit but you know"
+  },
+  {
+   "start": 970.71,
+   "end": 977.15,
+   "speaker": null,
+   "text": "we'll see you know this new inroads into music through this ai model with this being so far"
+  },
+  {
+   "start": 977.15,
+   "end": 983.49,
+   "speaker": null,
+   "text": "the most interesting that i've seen this probably will really scare the music industry you know because"
+  },
+  {
+   "start": 983.49,
+   "end": 988.27,
+   "speaker": null,
+   "text": "this is taking it to a whole different level. And there probably will be a lot of lobbying,"
+  },
+  {
+   "start": 988.37,
+   "end": 996.89,
+   "speaker": null,
+   "text": "a lot of lawsuits. We saw this past year, actors going on strike because of AI-based video and the"
+  },
+  {
+   "start": 996.89,
+   "end": 1002.03,
+   "speaker": null,
+   "text": "creation of characters or the representation potentially of live people. And I think we'll see"
+  },
+  {
+   "start": 1002.03,
+   "end": 1006.49,
+   "speaker": null,
+   "text": "some form of that here. This is a process we're going to go through over and over again. And I"
+  },
+  {
+   "start": 1006.49,
+   "end": 1013.41,
+   "speaker": null,
+   "text": "was talking to a good friend just the other day about this and life ahead and stuff and and how"
+  },
+  {
+   "start": 1013.41,
+   "end": 1019.73,
+   "speaker": null,
+   "text": "to do this and i i said the smart people will align themselves with these capabilities you know it's"
+  },
+  {
+   "start": 1019.73,
+   "end": 1025.45,
+   "speaker": null,
+   "text": "not about whether it's a good future or a bad future or whatever from perspective but it's an inevitable"
+  },
+  {
+   "start": 1025.45,
+   "end": 1031.97,
+   "speaker": null,
+   "text": "future if i could give advice as a non-lawyer uh and non-professional musician in the music"
+  },
+  {
+   "start": 1031.97,
+   "end": 1037.61,
+   "speaker": null,
+   "text": "industry but someone observing this i would say find a way to get on board with it and make it"
+  },
+  {
+   "start": 1037.61,
+   "end": 1045.77,
+   "speaker": null,
+   "text": "work for you quickly because it's not going away yeah yeah very true and i do also wonder of course"
+  },
+  {
+   "start": 1045.77,
+   "end": 1050.99,
+   "speaker": null,
+   "text": "those things that we just heard were completely ai generated but it's interesting to me that"
+  },
+  {
+   "start": 1050.99,
+   "end": 1059.03,
+   "speaker": null,
+   "text": "maybe a creative person who is and there are many that are embracing some of these things like"
+  },
+  {
+   "start": 1059.03,
+   "end": 1065.19,
+   "speaker": null,
+   "text": "musicians could actually iterate very very quickly on different ideas putting their own voice"
+  },
+  {
+   "start": 1065.19,
+   "end": 1071.89,
+   "speaker": null,
+   "text": "to backing music or getting prompted with lyrics that aren't quite so good as what they would"
+  },
+  {
+   "start": 1071.89,
+   "end": 1078.71,
+   "speaker": null,
+   "text": "like but gives them a creative starting point and you know really explore spaces that they might not"
+  },
+  {
+   "start": 1078.71,
+   "end": 1085.95,
+   "speaker": null,
+   "text": "have explored before so that might be cool to see as well that kind of human udo teaming yeah i agree"
+  },
+  {
+   "start": 1085.95,
+   "end": 1112.71,
+   "speaker": null,
+   "text": "And another thing that I think will become inevitable, so here's a startup idea for folks, is with all the advancements over the last few years in kind of emotional recognition from models and understanding if you combine a capability like this and you choose to opt in, which there's privacy concerns, obviously, with a service that also is monitoring yourself."
+  },
+  {
+   "start": 1112.71,
+   "end": 1138.11,
+   "speaker": null,
+   "text": "You know, and maybe, maybe the data is only available to you, but can generate content that is exactly specific to what you're dealing with in life. And when it, when you need to pick me up and not only does it find the right music, but it finds the right lyrics for the situation and stuff. And so there's a lot of interesting psychological considerations here that could be both good or bad, obviously. So, but I think that's pretty fascinating."
+  },
+  {
+   "start": 1138.11,
+   "end": 1142.33,
+   "speaker": null,
+   "text": "I'm wondering if I can find a service in a few years that will do that."
+  },
+  {
+   "start": 1142.43,
+   "end": 1149.83,
+   "speaker": null,
+   "text": "And it follows me through the day and I keep the content private to me in my account, but it gives me the pick me up when I want."
+  },
+  {
+   "start": 1150.01,
+   "end": 1153.33,
+   "speaker": null,
+   "text": "That's what I'm looking for, for whoever is going to go out and do that in the world."
+  },
+  {
+   "start": 1153.61,
+   "end": 1157.53,
+   "speaker": null,
+   "text": "Personal soundtrack and narration and vibe."
+  },
+  {
+   "start": 1157.73,
+   "end": 1158.47,
+   "speaker": null,
+   "text": "My life."
+  },
+  {
+   "start": 1158.93,
+   "end": 1159.23,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 1174.98,
+   "end": 1177.02,
+   "speaker": null,
+   "text": "This is a changelog news break."
+  },
+  {
+   "start": 1177.02,
+   "end": 1190.04,
+   "speaker": null,
+   "text": "YouTuber Internet of Bugs posted a lengthy breakdown exposing Devin's creators, Cognition Labs, for falsifying claims about their world's first AI software engineer."
+  },
+  {
+   "start": 1190.04,
+   "end": 1200.64,
+   "speaker": null,
+   "text": "Devin was pitched as a fully autonomous software developer, and one of the more impressive demos showed it completing and getting paid for freelance jobs on Upwork."
+  },
+  {
+   "start": 1201.12,
+   "end": 1202.38,
+   "speaker": null,
+   "text": "Sound too good to be true?"
+  },
+  {
+   "start": 1202.76,
+   "end": 1205.78,
+   "speaker": null,
+   "text": "It did to Internet of Bugs, who says, quote,"
+  },
+  {
+   "start": 1205.78,
+   "end": 1211.46,
+   "speaker": null,
+   "text": "I broke down the Devin Upwork video frame by frame, and here I show what Devin was supposed"
+  },
+  {
+   "start": 1211.46,
+   "end": 1216.92,
+   "speaker": null,
+   "text": "to do, what it actually managed to do instead, and how bad a job of that it did."
+  },
+  {
+   "start": 1217.3,
+   "end": 1221.56,
+   "speaker": null,
+   "text": "On the whole, that's not surprising given the current state of generative AI, and I"
+  },
+  {
+   "start": 1221.56,
+   "end": 1226.48,
+   "speaker": null,
+   "text": "wouldn't be bothering to debunk it except, one, the company lied about what Devin could"
+  },
+  {
+   "start": 1226.48,
+   "end": 1231.84,
+   "speaker": null,
+   "text": "do in the video description, and two, a lot of people uncritically parroted the lie all"
+  },
+  {
+   "start": 1231.84,
+   "end": 1236.96,
+   "speaker": null,
+   "text": "over the internet and three that caused a lot of non-technical people to believe that ai might"
+  },
+  {
+   "start": 1236.96,
+   "end": 1243.16,
+   "speaker": null,
+   "text": "replace programmers soon end quote devin really did garner a lot of attention also known as money"
+  },
+  {
+   "start": 1243.16,
+   "end": 1248.48,
+   "speaker": null,
+   "text": "because of that demo we talked about it on our shows with a healthy amount of skepticism i think"
+  },
+  {
+   "start": 1248.48,
+   "end": 1253.84,
+   "speaker": null,
+   "text": "but i'm thankful their claims have been debunked and i hope we all give cognition labs the side eye"
+  },
+  {
+   "start": 1253.84,
+   "end": 1259.84,
+   "speaker": null,
+   "text": "from here on out exaggerating your development capabilities maybe devin really is human after"
+  },
+  {
+   "start": 1259.84,
+   "end": 1266.86,
+   "speaker": null,
+   "text": "all you just heard one of our five top stories from monday's changelog news subscribe to the"
+  },
+  {
+   "start": 1266.86,
+   "end": 1272.06,
+   "speaker": null,
+   "text": "podcast to get all of the week's top stories and pop your email address in at changelog.com"
+  },
+  {
+   "start": 1272.06,
+   "end": 1278.06,
+   "speaker": null,
+   "text": "slash news to also receive our free companion email with even more developer news worth your"
+  },
+  {
+   "start": 1278.06,
+   "end": 1290.26,
+   "speaker": null,
+   "text": "attention once again that's changelog.com slash news a lot of these things like i say"
+  },
+  {
+   "start": 1290.26,
+   "end": 1298.66,
+   "speaker": null,
+   "text": "are moving into this multimodal sphere. And it might be worth just kind of looking back"
+  },
+  {
+   "start": 1298.66,
+   "end": 1304.98,
+   "speaker": null,
+   "text": "a little bit at how we got to where we're at in terms of multimodal functionality,"
+  },
+  {
+   "start": 1305.3,
+   "end": 1314.12,
+   "speaker": null,
+   "text": "sort of how that gradually has changed over time from NLP and speech to multimodal models that"
+  },
+  {
+   "start": 1314.12,
+   "end": 1321.34,
+   "speaker": null,
+   "text": "we're seeing now. I think one good way to, if we kind of step back and look at it on a holistic"
+  },
+  {
+   "start": 1321.34,
+   "end": 1331.08,
+   "speaker": null,
+   "text": "or historical standpoint, you kind of started out with modes of data processing that were"
+  },
+  {
+   "start": 1331.08,
+   "end": 1337.28,
+   "speaker": null,
+   "text": "maybe separated, but often tied together in a sort of chained way. We didn't really think about"
+  },
+  {
+   "start": 1337.28,
+   "end": 1343.26,
+   "speaker": null,
+   "text": "it chaining at the time, right? But you had speech synthesis models, for example, that were"
+  },
+  {
+   "start": 1343.26,
+   "end": 1351.9,
+   "speaker": null,
+   "text": "really specifically trained to only do text to speech right and in some cases even that was"
+  },
+  {
+   "start": 1351.9,
+   "end": 1361.3,
+   "speaker": null,
+   "text": "broken up into sub models of like a vocoder and other types of models and you had text to text"
+  },
+  {
+   "start": 1361.3,
+   "end": 1370.26,
+   "speaker": null,
+   "text": "models you had maybe computer vision models that would process images to do object recognition or"
+  },
+  {
+   "start": 1370.26,
+   "end": 1375.98,
+   "speaker": null,
+   "text": "even videos in certain cases or frames of videos. But all of these were specializations."
+  },
+  {
+   "start": 1376.8,
+   "end": 1383.7,
+   "speaker": null,
+   "text": "So the whole idea of there being computer vision as a specialization is that I am specializing in"
+  },
+  {
+   "start": 1383.7,
+   "end": 1391.74,
+   "speaker": null,
+   "text": "models that process this mode of data. And speech technology, the discipline of speech technology"
+  },
+  {
+   "start": 1391.74,
+   "end": 1398.78,
+   "speaker": null,
+   "text": "is a discipline of really focusing on processing either speech inputs or speech outputs."
+  },
+  {
+   "start": 1398.78,
+   "end": 1411.66,
+   "speaker": null,
+   "text": "And then NLP, quote unquote, had special models that would take in text and maybe classify or detect entities or do machine translation or these sorts of things."
+  },
+  {
+   "start": 1411.66,
+   "end": 1435.54,
+   "speaker": null,
+   "text": "So we kind of, that historically was kind of how the field was developing. And if we skip kind of the middle portion and come back to it, now we've gotten to a point where there's seemingly these large foundation models that are able to take in multiple inputs at the same time of multiple modes."
+  },
+  {
+   "start": 1435.54,
+   "end": 1460.96,
+   "speaker": null,
+   "text": "So for example, an image and text in the same input paired together and, you know, answer questions. So this would be like what we see with GPT vision, or we see a text prompt or even in video input, like we have seen with Gemini recently, where you can import a whole video and ask for a summary of all the visual components and that sort of thing."
+  },
+  {
+   "start": 1460.96,
+   "end": 1465.26,
+   "speaker": null,
+   "text": "And that's kind of, from my end, how I view the bookends."
+  },
+  {
+   "start": 1465.44,
+   "end": 1472.02,
+   "speaker": null,
+   "text": "Is that also, from your standpoint, any comments on that, Chris, in terms of how we've progressed from one end to the other of that?"
+  },
+  {
+   "start": 1472.02,
+   "end": 1483.88,
+   "speaker": null,
+   "text": "I'll pivot slightly in response to that and say, as you were describing that, it really resonated with me with something else that I've been thinking in that development."
+  },
+  {
+   "start": 1484.14,
+   "end": 1489.02,
+   "speaker": null,
+   "text": "And that is, I consume a lot of content through audiobooks."
+  },
+  {
+   "start": 1489.02,
+   "end": 1493.84,
+   "speaker": null,
+   "text": "Anytime I'm kind of on autopilot, you know, driving or mowing the lawn or doing any kind"
+  },
+  {
+   "start": 1493.84,
+   "end": 1499.42,
+   "speaker": null,
+   "text": "of thing, I'm listening to audio books for learning purposes, mostly at kind of a double"
+  },
+  {
+   "start": 1499.42,
+   "end": 1503.3,
+   "speaker": null,
+   "text": "speed as fast as my brain can process it because I like to consume as much as I can."
+  },
+  {
+   "start": 1503.46,
+   "end": 1504.22,
+   "speaker": null,
+   "text": "I can't do that."
+  },
+  {
+   "start": 1504.48,
+   "end": 1505.7,
+   "speaker": null,
+   "text": "My mind is too slow."
+  },
+  {
+   "start": 1505.7,
+   "end": 1511.34,
+   "speaker": null,
+   "text": "No, you get used to it after a while, but it's just to get the information in."
+  },
+  {
+   "start": 1511.68,
+   "end": 1516.38,
+   "speaker": null,
+   "text": "And I just went through a really Pulitzer Prize winning book through audio called An"
+  },
+  {
+   "start": 1516.38,
+   "end": 1521.66,
+   "speaker": null,
+   "text": "immense world by ed young which is fascinating and i highly recommend it to anybody that wants"
+  },
+  {
+   "start": 1521.66,
+   "end": 1528.1,
+   "speaker": null,
+   "text": "to do it but it is all about the way we and all animals and not only humans but all animals in"
+  },
+  {
+   "start": 1528.1,
+   "end": 1532.8,
+   "speaker": null,
+   "text": "their unique ways perceive the world through their senses and how vastly different those are"
+  },
+  {
+   "start": 1532.8,
+   "end": 1539.72,
+   "speaker": null,
+   "text": "and the theme that came up to me throughout that was how multimodal everything about humans are"
+  },
+  {
+   "start": 1539.72,
+   "end": 1545.16,
+   "speaker": null,
+   "text": "the way that we learn our experiences are all multimodal we don't have just vision and just"
+  },
+  {
+   "start": 1545.16,
+   "end": 1550.94,
+   "speaker": null,
+   "text": "audio and just text. We're taking it all in at the same time. I think this progression that we've seen"
+  },
+  {
+   "start": 1550.94,
+   "end": 1556.2,
+   "speaker": null,
+   "text": "in terms of moving into multimodal this year has been really fascinating in terms of coming in to"
+  },
+  {
+   "start": 1556.2,
+   "end": 1562.38,
+   "speaker": null,
+   "text": "really how we take in information and how we learn. And I think going back to UDO today and"
+  },
+  {
+   "start": 1562.38,
+   "end": 1566.6,
+   "speaker": null,
+   "text": "seeing, you know, what they're doing and looking at the other multimodal capabilities that we've"
+  },
+  {
+   "start": 1566.6,
+   "end": 1570.48,
+   "speaker": null,
+   "text": "been learning, it feels like we're finally getting to some, I know we keep saying this,"
+  },
+  {
+   "start": 1570.56,
+   "end": 1574.66,
+   "speaker": null,
+   "text": "it's always kind of cool at the moment when the new thing comes out, but it feels like it's really"
+  },
+  {
+   "start": 1574.66,
+   "end": 1579.84,
+   "speaker": null,
+   "text": "aligning with what it means to be human as well ironically that's the background thought process"
+  },
+  {
+   "start": 1579.84,
+   "end": 1585.7,
+   "speaker": null,
+   "text": "i had as you were going through that yeah there's these scenarios in which knowledge is definite"
+  },
+  {
+   "start": 1585.7,
+   "end": 1593.46,
+   "speaker": null,
+   "text": "like we process knowledge across multiple modes of data inputs and certain things are not all you"
+  },
+  {
+   "start": 1593.46,
+   "end": 1601.96,
+   "speaker": null,
+   "text": "know many things are not all represented in text or in any given mode and i think you've seen this"
+  },
+  {
+   "start": 1601.96,
+   "end": 1609.06,
+   "speaker": null,
+   "text": "already kind of utility over this with things like GPT Vision, which is a kind of visual"
+  },
+  {
+   "start": 1609.06,
+   "end": 1614.84,
+   "speaker": null,
+   "text": "instruction tuned model. And maybe that's something to share with the audience. If you're"
+  },
+  {
+   "start": 1614.84,
+   "end": 1620.3,
+   "speaker": null,
+   "text": "not familiar, there's kind of this, the music generation stuff, maybe that's a little bit newer,"
+  },
+  {
+   "start": 1620.3,
+   "end": 1631.48,
+   "speaker": null,
+   "text": "but there's kind of this ongoing work in visual instruction tuning. And this would be the type of"
+  },
+  {
+   "start": 1631.48,
+   "end": 1640.68,
+   "speaker": null,
+   "text": "model in which you would have an image input and maybe a text prompt. And traditionally,"
+  },
+  {
+   "start": 1641.18,
+   "end": 1646.88,
+   "speaker": null,
+   "text": "like I remember, I think there's even some of these models still that are quite popular to use"
+  },
+  {
+   "start": 1646.88,
+   "end": 1654.68,
+   "speaker": null,
+   "text": "on, for example, AWS Textract, for example, is a OCR system, but you can also do visual question"
+  },
+  {
+   "start": 1654.68,
+   "end": 1661.74,
+   "speaker": null,
+   "text": "answering. Now, it used to be you had a specific model architecture for visual question answering."
+  },
+  {
+   "start": 1661.92,
+   "end": 1666.76,
+   "speaker": null,
+   "text": "It was a research topic in and of itself. There was a specialized model. And this kind of"
+  },
+  {
+   "start": 1666.76,
+   "end": 1671.84,
+   "speaker": null,
+   "text": "illustrates some of the progression that we've had. There was a very specific discipline around"
+  },
+  {
+   "start": 1671.84,
+   "end": 1677.88,
+   "speaker": null,
+   "text": "visual question answering and very specific models that could do those things. And they"
+  },
+  {
+   "start": 1677.88,
+   "end": 1686.16,
+   "speaker": null,
+   "text": "advanced. But then recently you've got what has begun being termed visual instruction tuning"
+  },
+  {
+   "start": 1686.16,
+   "end": 1694.06,
+   "speaker": null,
+   "text": "for models, where the models are actually similar foundation models to what people are using for"
+  },
+  {
+   "start": 1694.06,
+   "end": 1701.88,
+   "speaker": null,
+   "text": "other modes. So for example, if we look at the LAVA model, L-L-A-V-A, so not llama, but lava,"
+  },
+  {
+   "start": 1701.88,
+   "end": 1710.86,
+   "speaker": null,
+   "text": "maybe a bit hard to distinguish in the audio that's a open source manifestation of the GPT"
+  },
+  {
+   "start": 1710.86,
+   "end": 1718.3,
+   "speaker": null,
+   "text": "vision system or similar functionality to that and if we look at how that operates it actually"
+  },
+  {
+   "start": 1718.3,
+   "end": 1723.82,
+   "speaker": null,
+   "text": "is built off of and this is kind of we talk about this a lot on the podcast Chris where"
+  },
+  {
+   "start": 1723.82,
+   "end": 1729.28,
+   "speaker": null,
+   "text": "you're always sort of building on the shoulders of giants and a lot of what's come before even though"
+  },
+  {
+   "start": 1729.28,
+   "end": 1735.36,
+   "speaker": null,
+   "text": "some of these functionalities seem to pop up out of nowhere but there are kind of previous signals"
+  },
+  {
+   "start": 1735.36,
+   "end": 1741.46,
+   "speaker": null,
+   "text": "and chris i don't know if you remember we i think had an episode where we talked about clip yes"
+  },
+  {
+   "start": 1741.46,
+   "end": 1749.72,
+   "speaker": null,
+   "text": "which was a multimodal way to embed both text and images and yep something developed by open ai"
+  },
+  {
+   "start": 1749.72,
+   "end": 1756.28,
+   "speaker": null,
+   "text": "contrastive language image pre-training is what clip is from open ai correct which thankfully is"
+  },
+  {
+   "start": 1756.28,
+   "end": 1764.32,
+   "speaker": null,
+   "text": "open to everyone back in the days when open ai was open and we can still use it but clip allows you"
+  },
+  {
+   "start": 1764.32,
+   "end": 1774.62,
+   "speaker": null,
+   "text": "to embed an image or text in a similar embedding space which means you're converting an image or"
+  },
+  {
+   "start": 1774.62,
+   "end": 1782.74,
+   "speaker": null,
+   "text": "a piece of text into a set of numbers and if you compare those sets of numbers in that vector space"
+  },
+  {
+   "start": 1782.74,
+   "end": 1788.54,
+   "speaker": null,
+   "text": "you can actually find things that are semantically similar by the distance between those vectors,"
+  },
+  {
+   "start": 1788.54,
+   "end": 1794.28,
+   "speaker": null,
+   "text": "which is interesting and kind of makes immediate sense if you're doing text to text things like"
+  },
+  {
+   "start": 1794.28,
+   "end": 1799.46,
+   "speaker": null,
+   "text": "the semantics of one piece of text or the meaning of one piece of text could be similar to the"
+  },
+  {
+   "start": 1799.46,
+   "end": 1803.82,
+   "speaker": null,
+   "text": "meaning of another piece of text. It's very intriguing, though, if you make this multimodal"
+  },
+  {
+   "start": 1803.82,
+   "end": 1813.54,
+   "speaker": null,
+   "text": "say, a nice sunset on a beach in Florida. And then you have an image of a sunset somewhere on a beach."
+  },
+  {
+   "start": 1813.72,
+   "end": 1819.08,
+   "speaker": null,
+   "text": "And then you have an image of a car driving through New York. And then you have an image of"
+  },
+  {
+   "start": 1819.08,
+   "end": 1826.16,
+   "speaker": null,
+   "text": "a spaceship in outer space. And you could actually find which of those images is semantically similar"
+  },
+  {
+   "start": 1826.16,
+   "end": 1832.48,
+   "speaker": null,
+   "text": "to a text input, right? So that's kind of the clip way of embedding things. And then on the other"
+  },
+  {
+   "start": 1832.48,
+   "end": 1840.52,
+   "speaker": null,
+   "text": "side you have large language models right which can take a text prompt reason over that text prompt"
+  },
+  {
+   "start": 1840.52,
+   "end": 1845.62,
+   "speaker": null,
+   "text": "even though it's not really reasoning it's just auto completing but we can think of you know"
+  },
+  {
+   "start": 1845.62,
+   "end": 1852.38,
+   "speaker": null,
+   "text": "functionally it takes in that prompt and outputs some output related to the question that's input"
+  },
+  {
+   "start": 1852.38,
+   "end": 1858.08,
+   "speaker": null,
+   "text": "the query the instruction and that sort of thing so what they've done with lava which has been"
+  },
+  {
+   "start": 1858.08,
+   "end": 1863.46,
+   "speaker": null,
+   "text": "around for some time and people have built different types of lava models and sort of"
+  },
+  {
+   "start": 1863.46,
+   "end": 1871.66,
+   "speaker": null,
+   "text": "its own family in and of itself is paired the clip style embedding model or a visual"
+  },
+  {
+   "start": 1871.66,
+   "end": 1881.66,
+   "speaker": null,
+   "text": "encoding system with a large language model and then created this text and image input."
+  },
+  {
+   "start": 1881.66,
+   "end": 1893.76,
+   "speaker": null,
+   "text": "So if you look at the architecture of what they do, what happens is they have an image input that goes through the vision encoder, for example, clip that produces an embedding."
+  },
+  {
+   "start": 1893.84,
+   "end": 1905.74,
+   "speaker": null,
+   "text": "They have a language model like llama that accepts a language instruction or text input, and that creates an internal hidden representation embedding."
+  },
+  {
+   "start": 1905.74,
+   "end": 1912.56,
+   "speaker": null,
+   "text": "And the first thing they do is they train a projection matrix for the vision encoder."
+  },
+  {
+   "start": 1913.0,
+   "end": 1916.1,
+   "speaker": null,
+   "text": "And can you talk about real quick what a projection matrix is?"
+  },
+  {
+   "start": 1916.24,
+   "end": 1916.8,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 1916.92,
+   "end": 1922.12,
+   "speaker": null,
+   "text": "So the language model produces an embedding, embedded representation of the text."
+  },
+  {
+   "start": 1922.36,
+   "end": 1926.34,
+   "speaker": null,
+   "text": "The vision model creates an embedded representation of the image."
+  },
+  {
+   "start": 1926.86,
+   "end": 1932.3,
+   "speaker": null,
+   "text": "But these two are different model architectures and the embeddings can't be directly compared"
+  },
+  {
+   "start": 1932.3,
+   "end": 1938.9,
+   "speaker": null,
+   "text": "one to another because one's llama and one's clip even though they functionally produce embeddings"
+  },
+  {
+   "start": 1938.9,
+   "end": 1946.44,
+   "speaker": null,
+   "text": "so the projection matrix is a sort of translation of the output of the vision encoder the clip model"
+  },
+  {
+   "start": 1946.44,
+   "end": 1953.16,
+   "speaker": null,
+   "text": "into a space in which it's concatenated or combined together in some way with the output of"
+  },
+  {
+   "start": 1953.16,
+   "end": 1960.62,
+   "speaker": null,
+   "text": "the llama model and that is a trained projection such that it accomplishes the end tasks that you're"
+  },
+  {
+   "start": 1960.62,
+   "end": 1965.1,
+   "speaker": null,
+   "text": "training for like a visual question answering or reasoning over an image that sort of thing"
+  },
+  {
+   "start": 1965.1,
+   "end": 1971.18,
+   "speaker": null,
+   "text": "so that's the initial pre-training is is finding that projection matrix and the interesting thing"
+  },
+  {
+   "start": 1971.18,
+   "end": 1976.48,
+   "speaker": null,
+   "text": "here is actually this it's a combination of models which is intriguing right because you can"
+  },
+  {
+   "start": 1976.48,
+   "end": 1982.84,
+   "speaker": null,
+   "text": "always update llama to the next cool thing like gemma or you could always update clip to the next"
+  },
+  {
+   "start": 1982.84,
+   "end": 1989.36,
+   "speaker": null,
+   "text": "cool thing like bridge tower from intel and combine them in really interesting ways and do"
+  },
+  {
+   "start": 1989.36,
+   "end": 1995.4,
+   "speaker": null,
+   "text": "this retraining. And then people then fine tune these models based on data sets that they've"
+  },
+  {
+   "start": 1995.4,
+   "end": 2001.18,
+   "speaker": null,
+   "text": "created for specific tasks, like we've seen with language models. So there might be a science"
+  },
+  {
+   "start": 2001.18,
+   "end": 2008.68,
+   "speaker": null,
+   "text": "question and answer for reasoning over science images, right? Or sort of visual chat in a specific"
+  },
+  {
+   "start": 2008.68,
+   "end": 2013.46,
+   "speaker": null,
+   "text": "domain. So to give people a sense of the functionality of this type of model, if you"
+  },
+  {
+   "start": 2013.46,
+   "end": 2019.52,
+   "speaker": null,
+   "text": "haven't played around with gpt vision or something like that one of the examples on the the lava"
+  },
+  {
+   "start": 2019.52,
+   "end": 2028.02,
+   "speaker": null,
+   "text": "paper uh site which i find interesting is there's like a meme image of a world map but it's made out"
+  },
+  {
+   "start": 2028.02,
+   "end": 2033.6,
+   "speaker": null,
+   "text": "of chicken nuggets and so it looks like a world but it's made out of chicken nuggets so the picture"
+  },
+  {
+   "start": 2033.6,
+   "end": 2041.42,
+   "speaker": null,
+   "text": "is there and then the user input the text input along with the image input is can you explain this"
+  },
+  {
+   "start": 2041.42,
+   "end": 2048.28,
+   "speaker": null,
+   "text": "meme in detail. So there's some element of the question that's needed to answer that question"
+  },
+  {
+   "start": 2048.28,
+   "end": 2054.72,
+   "speaker": null,
+   "text": "because you're saying this is a meme, you're asking for specific details, right? And then"
+  },
+  {
+   "start": 2054.72,
+   "end": 2061.28,
+   "speaker": null,
+   "text": "you definitely need the visual content to answer that question. Otherwise, you would just hallucinate"
+  },
+  {
+   "start": 2061.28,
+   "end": 2068.24,
+   "speaker": null,
+   "text": "something about a meme. Sure. So the lava answer is the meme in this image is a creative and"
+  },
+  {
+   "start": 2068.24,
+   "end": 2072.94,
+   "speaker": null,
+   "text": "humorous take on food with a focus on chicken nuggets as the center of the universe the meme"
+  },
+  {
+   "start": 2072.94,
+   "end": 2078.62,
+   "speaker": null,
+   "text": "begins blah blah and it essentially explains the humor which is maybe not the best way to make"
+  },
+  {
+   "start": 2078.62,
+   "end": 2084.8,
+   "speaker": null,
+   "text": "something more humorous yeah a little bit dry there yeah but you can think of other cases where"
+  },
+  {
+   "start": 2084.8,
+   "end": 2090.36,
+   "speaker": null,
+   "text": "you would need sort of visual input and text input to create an answer right like if you say"
+  },
+  {
+   "start": 2090.36,
+   "end": 2097.26,
+   "speaker": null,
+   "text": "what was the guy who raised his right hand in this video wearing right that necessarily like"
+  },
+  {
+   "start": 2097.26,
+   "end": 2103.66,
+   "speaker": null,
+   "text": "as a human, we would process that both from the text input standpoint and the visual content"
+  },
+  {
+   "start": 2103.66,
+   "end": 2111.44,
+   "speaker": null,
+   "text": "standpoint. And so I think it's really interesting, this sort of exploration of not just chained"
+  },
+  {
+   "start": 2111.44,
+   "end": 2117.88,
+   "speaker": null,
+   "text": "models from multiple modes together, like we've seen in the past, kind of in history,"
+  },
+  {
+   "start": 2117.88,
+   "end": 2121.72,
+   "speaker": null,
+   "text": "where you have a speech model, you have a computer vision model, you have a language model,"
+  },
+  {
+   "start": 2121.72,
+   "end": 2143.76,
+   "speaker": null,
+   "text": "You can chain them together in interesting ways, but this joint encoding, this joint processing of multiple modes of data at the same time is actually required for some of the types of reasoning that we might want to augment or automate from a standpoint of how we process information as humans."
+  },
+  {
+   "start": 2143.76,
+   "end": 2148.52,
+   "speaker": null,
+   "text": "So, yeah, I would recommend that people look into this Lava model."
+  },
+  {
+   "start": 2148.74,
+   "end": 2149.24,
+   "speaker": null,
+   "text": "It's open."
+  },
+  {
+   "start": 2149.4,
+   "end": 2153.22,
+   "speaker": null,
+   "text": "There's multiple, like I say, it's sort of a family or a style of doing things."
+  },
+  {
+   "start": 2153.36,
+   "end": 2157.36,
+   "speaker": null,
+   "text": "So there's a bunch of examples of that on Hugging Face and demos that you can actually"
+  },
+  {
+   "start": 2157.36,
+   "end": 2163.82,
+   "speaker": null,
+   "text": "try out and try kind of an open version of what you get with GPT Vision."
+  },
+  {
+   "start": 2164.02,
+   "end": 2165.0,
+   "speaker": null,
+   "text": "That sounds good."
+  },
+  {
+   "start": 2165.22,
+   "end": 2169.52,
+   "speaker": null,
+   "text": "I've just been struck through our entire conversation, going back to what I mentioned"
+  },
+  {
+   "start": 2169.52,
+   "end": 2176.46,
+   "speaker": null,
+   "text": "earlier about how how close this is in terms of uh matching how we as humans process you know as"
+  },
+  {
+   "start": 2176.46,
+   "end": 2183.2,
+   "speaker": null,
+   "text": "you as you took us through the merging of the modalities uh a few minutes ago and me having"
+  },
+  {
+   "start": 2183.2,
+   "end": 2188.06,
+   "speaker": null,
+   "text": "just uh i'm actually in the middle of a i think it's called the great courses and i'm about the"
+  },
+  {
+   "start": 2188.06,
+   "end": 2194.9,
+   "speaker": null,
+   "text": "best brain and it's talking about how exactly that happens in our brain to convert it into a form"
+  },
+  {
+   "start": 2194.9,
+   "end": 2200.28,
+   "speaker": null,
+   "text": "which is a chemical, you know, electrical in nature for our brains to actually operate on"
+  },
+  {
+   "start": 2200.28,
+   "end": 2206.16,
+   "speaker": null,
+   "text": "since we don't actually see and smell. And so it's just fascinating that while the underlying AI"
+  },
+  {
+   "start": 2206.16,
+   "end": 2212.02,
+   "speaker": null,
+   "text": "models are not the way the brain operates, that kind of the modalities are starting to merge in"
+  },
+  {
+   "start": 2212.02,
+   "end": 2218.14,
+   "speaker": null,
+   "text": "that way. It's really neat. So thank you very much for taking us through that understanding of"
+  },
+  {
+   "start": 2218.14,
+   "end": 2221.26,
+   "speaker": null,
+   "text": "how multimodality works in a practical sense."
+  },
+  {
+   "start": 2221.6,
+   "end": 2225.0,
+   "speaker": null,
+   "text": "You lived up to practical AI in all ways there."
+  },
+  {
+   "start": 2225.42,
+   "end": 2227.56,
+   "speaker": null,
+   "text": "Well, this episode has a little bit for everybody"
+  },
+  {
+   "start": 2227.56,
+   "end": 2230.36,
+   "speaker": null,
+   "text": "where you get a fun Broadway song"
+  },
+  {
+   "start": 2230.36,
+   "end": 2232.74,
+   "speaker": null,
+   "text": "and then we also talk about projection matrices."
+  },
+  {
+   "start": 2233.14,
+   "end": 2234.1,
+   "speaker": null,
+   "text": "So there you go."
+  },
+  {
+   "start": 2234.24,
+   "end": 2236.62,
+   "speaker": null,
+   "text": "Something for everyone that I enjoyed it, Chris."
+  },
+  {
+   "start": 2236.78,
+   "end": 2238.54,
+   "speaker": null,
+   "text": "And yeah, I think this will be a trend"
+  },
+  {
+   "start": 2238.54,
+   "end": 2240.56,
+   "speaker": null,
+   "text": "that we continue seeing throughout this year."
+  },
+  {
+   "start": 2240.56,
+   "end": 2242.72,
+   "speaker": null,
+   "text": "So if you haven't got hands-on"
+  },
+  {
+   "start": 2242.72,
+   "end": 2245.6,
+   "speaker": null,
+   "text": "and tried a little bit of this multimodal stuff,"
+  },
+  {
+   "start": 2245.6,
+   "end": 2259.12,
+   "speaker": null,
+   "text": "Whether you go to UDO and try to create a song or you go to ChatGPT and try to use GPT Vision or Gemini and process a video or download the lava model and try to run some multimodal queries."
+  },
+  {
+   "start": 2259.66,
+   "end": 2265.44,
+   "speaker": null,
+   "text": "That's the best way to sort of get an intuition for how these things behave and what's possible."
+  },
+  {
+   "start": 2265.88,
+   "end": 2268.3,
+   "speaker": null,
+   "text": "We'd really encourage you to get hands on."
+  },
+  {
+   "start": 2268.72,
+   "end": 2272.94,
+   "speaker": null,
+   "text": "So homework assignment between now and next episode, I guess."
+  },
+  {
+   "start": 2273.3,
+   "end": 2273.58,
+   "speaker": null,
+   "text": "Absolutely."
+  },
+  {
+   "start": 2273.58,
+   "end": 2274.46,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 2274.58,
+   "end": 2275.48,
+   "speaker": null,
+   "text": "It's been fun, Chris."
+  },
+  {
+   "start": 2275.6,
+   "end": 2276.38,
+   "speaker": null,
+   "text": "We'll talk to you soon."
+  },
+  {
+   "start": 2276.68,
+   "end": 2277.34,
+   "speaker": null,
+   "text": "Take care, Daniel."
+  },
+  {
+   "start": 2277.7,
+   "end": 2285.79,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 2286.05,
+   "end": 2288.45,
+   "speaker": null,
+   "text": "That is Practical AI for this week."
+  },
+  {
+   "start": 2289.25,
+   "end": 2290.27,
+   "speaker": null,
+   "text": "Subscribe now."
+  },
+  {
+   "start": 2290.27,
+   "end": 2295.43,
+   "speaker": null,
+   "text": "If you haven't already, head to practicalai.fm for all the ways."
+  },
+  {
+   "start": 2295.87,
+   "end": 2300.75,
+   "speaker": null,
+   "text": "And join our free Slack team where you can hang out with Daniel, Chris, and the entire"
+  },
+  {
+   "start": 2300.75,
+   "end": 2301.85,
+   "speaker": null,
+   "text": "ChangeLog community."
+  },
+  {
+   "start": 2302.41,
+   "end": 2307.05,
+   "speaker": null,
+   "text": "Sign up today at practicalai.fm slash community."
+  },
+  {
+   "start": 2307.05,
+   "end": 2313.41,
+   "speaker": null,
+   "text": "thanks again to our partners at fly.io to our beat freaking residents breakmaster cylinder"
+  },
+  {
+   "start": 2313.41,
+   "end": 2318.27,
+   "speaker": null,
+   "text": "and to you for listening we appreciate you spending time with us that's all for now"
+  },
+  {
+   "start": 2318.27,
+   "end": 2320.19,
+   "speaker": null,
+   "text": "we'll talk to you again next time"
+  }
+ ]
+}

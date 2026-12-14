@@ -1,0 +1,3228 @@
+{
+ "filename": "3638ad9d7bb4dfbf",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Automating code optimization with LLMs"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: You might have heard a lot about code generation tools using AI, but could LLMs and generative AI make our existing code better? In this episode, we sit down with Mike from TurinTech to hear about practical code optimizations using AI “translation” of slow to fast code."
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "We learn about their process for accomplishing this task along with impressive results when automated code optimization is run on existing open source projects. Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "fly.io/changelog and check out the speedrun in their docs. Typesense – Lightning fast, globally distributed Search-as-a-Service that runs in memory. You literally can’t get any faster! Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today."
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Featuring: Mike Basios – LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: TurinTech AI Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.67,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.73,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.19,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 43.49,
+   "end": 46.29,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI."
+  },
+  {
+   "start": 46.67,
+   "end": 48.35,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 48.45,
+   "end": 50.37,
+   "speaker": null,
+   "text": "I'm the founder of Prediction Guard."
+  },
+  {
+   "start": 50.85,
+   "end": 53.39,
+   "speaker": null,
+   "text": "And I'm joined as always by my co-host, Chris Benson,"
+  },
+  {
+   "start": 53.67,
+   "end": 56.07,
+   "speaker": null,
+   "text": "who is a tech strategist at Lockheed Martin."
+  },
+  {
+   "start": 56.63,
+   "end": 57.39,
+   "speaker": null,
+   "text": "How you doing, Chris?"
+  },
+  {
+   "start": 57.57,
+   "end": 58.99,
+   "speaker": null,
+   "text": "Doing well today, Daniel."
+  },
+  {
+   "start": 59.53,
+   "end": 62.93,
+   "speaker": null,
+   "text": "Just there's so much going on these days in this industry"
+  },
+  {
+   "start": 62.93,
+   "end": 67.69,
+   "speaker": null,
+   "text": "in terms of AI that just constantly learning new stuff"
+  },
+  {
+   "start": 67.69,
+   "end": 69.19,
+   "speaker": null,
+   "text": "and finding out who's doing what."
+  },
+  {
+   "start": 69.19,
+   "end": 73.45,
+   "speaker": null,
+   "text": "Yeah, it's almost like you need to optimize some things"
+  },
+  {
+   "start": 73.45,
+   "end": 75.43,
+   "speaker": null,
+   "text": "about your life to keep up."
+  },
+  {
+   "start": 75.53,
+   "end": 76.57,
+   "speaker": null,
+   "text": "Would you say that's accurate?"
+  },
+  {
+   "start": 76.91,
+   "end": 77.23,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 77.39,
+   "end": 80.37,
+   "speaker": null,
+   "text": "Speaking of optimization, I think that's a thread to pull right there."
+  },
+  {
+   "start": 80.99,
+   "end": 81.75,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 81.75,
+   "end": 91.21,
+   "speaker": null,
+   "text": "So speaking of today, we have with us Mike Basios, who is the CTO and co-founder at Turintech"
+  },
+  {
+   "start": 91.21,
+   "end": 91.59,
+   "speaker": null,
+   "text": "AI."
+  },
+  {
+   "start": 91.99,
+   "end": 92.61,
+   "speaker": null,
+   "text": "Welcome, Mike."
+  },
+  {
+   "start": 93.01,
+   "end": 93.53,
+   "speaker": null,
+   "text": "Hello, guys."
+  },
+  {
+   "start": 93.75,
+   "end": 94.37,
+   "speaker": null,
+   "text": "Nice to meet you."
+  },
+  {
+   "start": 94.69,
+   "end": 100.59,
+   "speaker": null,
+   "text": "Yeah, well, we alluded to optimization, and I know one of the things that Turintech is"
+  },
+  {
+   "start": 100.59,
+   "end": 109.45,
+   "speaker": null,
+   "text": "working on is code optimization with AI. And maybe some people, actually, probably a lot of people"
+  },
+  {
+   "start": 109.45,
+   "end": 117.45,
+   "speaker": null,
+   "text": "listening to this podcast are familiar with certain developer tools that are AI flavored, maybe GitHub"
+  },
+  {
+   "start": 117.45,
+   "end": 123.23,
+   "speaker": null,
+   "text": "Copilot or something like that for generation. I'm wondering if you could take a moment before we"
+  },
+  {
+   "start": 123.23,
+   "end": 130.27,
+   "speaker": null,
+   "text": "dive into AI driven code optimization, if you could just help set the stage for those that"
+  },
+  {
+   "start": 130.27,
+   "end": 135.31,
+   "speaker": null,
+   "text": "aren't aware, what do you mean when you say code optimization? Why is it useful? How has"
+  },
+  {
+   "start": 135.31,
+   "end": 141.87,
+   "speaker": null,
+   "text": "code optimization, quote unquote, been part of the developer lifecycle for some time?"
+  },
+  {
+   "start": 142.73,
+   "end": 150.79,
+   "speaker": null,
+   "text": "We are in an area nowadays that we see more and more applications consuming a lot of"
+  },
+  {
+   "start": 150.79,
+   "end": 158.31,
+   "speaker": null,
+   "text": "cloud resources and a lot of resources and everybody is trying to optimize the performance"
+  },
+  {
+   "start": 158.31,
+   "end": 163.61,
+   "speaker": null,
+   "text": "of their code. Now, when we're talking about code optimization and in particular performance,"
+  },
+  {
+   "start": 163.77,
+   "end": 170.21,
+   "speaker": null,
+   "text": "typically people would like to optimize things like application being faster, maybe memory"
+  },
+  {
+   "start": 170.21,
+   "end": 175.53,
+   "speaker": null,
+   "text": "consumption. We know everybody complaining about Chrome using too much memory, for example,"
+  },
+  {
+   "start": 175.53,
+   "end": 181.99,
+   "speaker": null,
+   "text": "in the past, or CPU usage, which is connected very much with the energy that the different"
+  },
+  {
+   "start": 181.99,
+   "end": 187.95,
+   "speaker": null,
+   "text": "software is using. If we talk about mobile phones, application there, we would all like"
+  },
+  {
+   "start": 187.95,
+   "end": 194.01,
+   "speaker": null,
+   "text": "to be more efficient and consume less energy. And practically, that's the area that we have"
+  },
+  {
+   "start": 194.01,
+   "end": 198.59,
+   "speaker": null,
+   "text": "been focusing in my research and our group in our research and in the company."
+  },
+  {
+   "start": 199.31,
+   "end": 204.83,
+   "speaker": null,
+   "text": "Maybe you could talk a little bit about some of the history of that research. I'm sure that that has"
+  },
+  {
+   "start": 204.83,
+   "end": 211.91,
+   "speaker": null,
+   "text": "just like everything else been impacted by this kind of latest wave of AI technologies and"
+  },
+  {
+   "start": 211.91,
+   "end": 218.15,
+   "speaker": null,
+   "text": "generative AI, but I know that the company and yourself have been involved in research"
+  },
+  {
+   "start": 218.15,
+   "end": 223.87,
+   "speaker": null,
+   "text": "prior to and all during the development of these things. So could you give us a little bit of"
+  },
+  {
+   "start": 223.87,
+   "end": 230.89,
+   "speaker": null,
+   "text": "background on how you first started thinking about these problems and how it kind of developed"
+  },
+  {
+   "start": 230.89,
+   "end": 236.71,
+   "speaker": null,
+   "text": "over time? Yeah, code optimization is not a new thing. If you read the research papers 20, 30 years"
+  },
+  {
+   "start": 236.71,
+   "end": 243.51,
+   "speaker": null,
+   "text": "ago. Everybody would like to optimize and make the code efficient. Like there is a lot of tools"
+  },
+  {
+   "start": 243.51,
+   "end": 250.91,
+   "speaker": null,
+   "text": "like profilers. There are, you know, that help developers find hotspots. The biggest problem in"
+  },
+  {
+   "start": 250.91,
+   "end": 256.97,
+   "speaker": null,
+   "text": "this area is, okay, we profile our code, but how we can automatically improve it. So we make it"
+  },
+  {
+   "start": 256.97,
+   "end": 263.97,
+   "speaker": null,
+   "text": "faster. Typically, this is a very, very manual process. And majority of the people that work on"
+  },
+  {
+   "start": 263.97,
+   "end": 271.37,
+   "speaker": null,
+   "text": "these areas are super specialized. And it's more and more difficult nowadays to find people that"
+  },
+  {
+   "start": 271.37,
+   "end": 277.59,
+   "speaker": null,
+   "text": "know how to optimize the performance of their code because the programming languages are becoming"
+  },
+  {
+   "start": 277.59,
+   "end": 283.97,
+   "speaker": null,
+   "text": "higher and higher level. Like now people write more in language like Python, JavaScript, TypeScript."
+  },
+  {
+   "start": 284.53,
+   "end": 290.47,
+   "speaker": null,
+   "text": "So nowadays, the real companies that deal with code optimization are companies in the"
+  },
+  {
+   "start": 290.47,
+   "end": 296.87,
+   "speaker": null,
+   "text": "lowers from the hardware space, like big Intel, NVIDIA, and those. They write specialized"
+  },
+  {
+   "start": 296.87,
+   "end": 302.39,
+   "speaker": null,
+   "text": "software that take advantage of their hardware, whether they show the hardware it outperforms,"
+  },
+  {
+   "start": 302.39,
+   "end": 307.01,
+   "speaker": null,
+   "text": "or technology companies that need the scalability. But majority of developers"
+  },
+  {
+   "start": 307.01,
+   "end": 315.95,
+   "speaker": null,
+   "text": "will not necessarily bother about the performance of the code as an immediate first thing that they"
+  },
+  {
+   "start": 315.95,
+   "end": 323.43,
+   "speaker": null,
+   "text": "need to optimize. And we have tried, and we have a platform that we helped practical engineers to"
+  },
+  {
+   "start": 323.43,
+   "end": 329.73,
+   "speaker": null,
+   "text": "automate this kind of process, to make it easier for developers to identify places in their code"
+  },
+  {
+   "start": 329.73,
+   "end": 336.23,
+   "speaker": null,
+   "text": "that are slow, and then to optimize it without necessarily having the knowledge that they need,"
+  },
+  {
+   "start": 336.79,
+   "end": 342.27,
+   "speaker": null,
+   "text": "but also do it automatically. Now, the history of code optimization, as I said, it was a very,"
+  },
+  {
+   "start": 342.27,
+   "end": 347.87,
+   "speaker": null,
+   "text": "very manual process at the very beginning. Very few people know how to optimize code for specific"
+  },
+  {
+   "start": 347.87,
+   "end": 354.57,
+   "speaker": null,
+   "text": "hardware. In the past, I guess, they had to read books and compiler options. Eventually, then you"
+  },
+  {
+   "start": 354.57,
+   "end": 360.71,
+   "speaker": null,
+   "text": "had better and better compilers. So you can use compilation option to optimize your code and"
+  },
+  {
+   "start": 360.71,
+   "end": 367.01,
+   "speaker": null,
+   "text": "tune the options of the compilers, et cetera. And then you have a lot of profiling tools that"
+  },
+  {
+   "start": 367.01,
+   "end": 373.49,
+   "speaker": null,
+   "text": "help developers also optimize. But still, all these processes most of the time has been"
+  },
+  {
+   "start": 373.49,
+   "end": 382.83,
+   "speaker": null,
+   "text": "manual or semi-manual, right? And that's where we see the advances of AI helping this process."
+  },
+  {
+   "start": 383.29,
+   "end": 388.07,
+   "speaker": null,
+   "text": "And to give you a bit of context, how we started our startup, this started after"
+  },
+  {
+   "start": 388.07,
+   "end": 394.33,
+   "speaker": null,
+   "text": "we published a paper in 2018, I think, that was in the Foundation of Software Engineering"
+  },
+  {
+   "start": 394.33,
+   "end": 399.85,
+   "speaker": null,
+   "text": "conference where we showed that we could automatically help developers choose better"
+  },
+  {
+   "start": 399.85,
+   "end": 406.11,
+   "speaker": null,
+   "text": "data structures by taking a code, looking at data structures, and optimize it by giving"
+  },
+  {
+   "start": 406.11,
+   "end": 406.69,
+   "speaker": null,
+   "text": "variations."
+  },
+  {
+   "start": 406.87,
+   "end": 411.71,
+   "speaker": null,
+   "text": "For example, sometimes in languages like Java, for example, you don't need to use an array"
+  },
+  {
+   "start": 411.71,
+   "end": 416.49,
+   "speaker": null,
+   "text": "list if you potentially can use a linked list in a scenario that may be better."
+  },
+  {
+   "start": 416.49,
+   "end": 423.03,
+   "speaker": null,
+   "text": "So we try to do these small changes and show that we have good performance impact."
+  },
+  {
+   "start": 423.67,
+   "end": 429.59,
+   "speaker": null,
+   "text": "But majority of people at that point were manually translating code, like rule-based"
+  },
+  {
+   "start": 429.59,
+   "end": 434.47,
+   "speaker": null,
+   "text": "transformation, like regular expressions, if I see this pattern, convert it to this"
+  },
+  {
+   "start": 434.47,
+   "end": 434.79,
+   "speaker": null,
+   "text": "pattern."
+  },
+  {
+   "start": 434.79,
+   "end": 441.21,
+   "speaker": null,
+   "text": "So that is how people have been doing those things with code refactoring tools until the"
+  },
+  {
+   "start": 441.21,
+   "end": 443.29,
+   "speaker": null,
+   "text": "LLM came into the discussion."
+  },
+  {
+   "start": 444.07,
+   "end": 448.79,
+   "speaker": null,
+   "text": "Speaking of that, kind of getting into this latest wave of maybe what I'll just refer"
+  },
+  {
+   "start": 448.79,
+   "end": 452.51,
+   "speaker": null,
+   "text": "to as developer tools that are AI related."
+  },
+  {
+   "start": 453.03,
+   "end": 460.37,
+   "speaker": null,
+   "text": "Again, you know, people might be familiar with code generation type of tools or explainers"
+  },
+  {
+   "start": 460.37,
+   "end": 461.47,
+   "speaker": null,
+   "text": "or something like that."
+  },
+  {
+   "start": 461.69,
+   "end": 468.77,
+   "speaker": null,
+   "text": "There've also been, I've seen kind of agentic type of tools that will like write up PR for"
+  },
+  {
+   "start": 468.77,
+   "end": 473.05,
+   "speaker": null,
+   "text": "you to do like you say, hey, I want to do this thing."
+  },
+  {
+   "start": 473.15,
+   "end": 475.79,
+   "speaker": null,
+   "text": "And there's a PR generated here."
+  },
+  {
+   "start": 475.79,
+   "end": 482.13,
+   "speaker": null,
+   "text": "Given the focus on code optimization, could you draw out some of just for people that"
+  },
+  {
+   "start": 482.13,
+   "end": 488.19,
+   "speaker": null,
+   "text": "are maybe kind of getting into this, could you draw out some of when they would want to use this"
+  },
+  {
+   "start": 488.19,
+   "end": 495.79,
+   "speaker": null,
+   "text": "kind of tool versus some of these other maybe generative application or applications of generative"
+  },
+  {
+   "start": 495.79,
+   "end": 501.09,
+   "speaker": null,
+   "text": "AI to code, I guess? Yeah. How does it fit into that ecosystem? So the way we present the code"
+  },
+  {
+   "start": 501.09,
+   "end": 508.41,
+   "speaker": null,
+   "text": "optimization tool currently is part of your CI CD process. So you make a pull request, then you will"
+  },
+  {
+   "start": 508.41,
+   "end": 510.39,
+   "speaker": null,
+   "text": "run some unit tests, you'll have"
+  },
+  {
+   "start": 510.39,
+   "end": 512.39,
+   "speaker": null,
+   "text": "your integration testing, potentially you'll"
+  },
+  {
+   "start": 512.39,
+   "end": 514.59,
+   "speaker": null,
+   "text": "have a scanning, security"
+  },
+  {
+   "start": 514.59,
+   "end": 516.63,
+   "speaker": null,
+   "text": "scanning tool like SNCC or checkmarks,"
+  },
+  {
+   "start": 516.75,
+   "end": 518.45,
+   "speaker": null,
+   "text": "etc. And then the"
+  },
+  {
+   "start": 518.45,
+   "end": 520.27,
+   "speaker": null,
+   "text": "next step is, depending on where your"
+  },
+  {
+   "start": 520.27,
+   "end": 522.35,
+   "speaker": null,
+   "text": "application is deployed, we analyze your code"
+  },
+  {
+   "start": 522.35,
+   "end": 524.51,
+   "speaker": null,
+   "text": "and we tell you, make those changes because"
+  },
+  {
+   "start": 524.51,
+   "end": 526.33,
+   "speaker": null,
+   "text": "you can have this"
+  },
+  {
+   "start": 526.33,
+   "end": 528.09,
+   "speaker": null,
+   "text": "20% improvement in CPU"
+  },
+  {
+   "start": 528.09,
+   "end": 529.75,
+   "speaker": null,
+   "text": "and execution time, etc."
+  },
+  {
+   "start": 530.29,
+   "end": 532.37,
+   "speaker": null,
+   "text": "That is the way"
+  },
+  {
+   "start": 532.37,
+   "end": 534.21,
+   "speaker": null,
+   "text": "we present it currently as a CI"
+  },
+  {
+   "start": 534.21,
+   "end": 536.29,
+   "speaker": null,
+   "text": "CD tool in the"
+  },
+  {
+   "start": 536.29,
+   "end": 537.99,
+   "speaker": null,
+   "text": "tool chain of the developer tools."
+  },
+  {
+   "start": 538.41,
+   "end": 550.23,
+   "speaker": null,
+   "text": "However, if you think about the technology underneath and all dev tools, the way I see it, are going to be using AI and they will take advantage of LLM-based solutions."
+  },
+  {
+   "start": 550.23,
+   "end": 560.27,
+   "speaker": null,
+   "text": "From the moment you are using LLM, if you generate code or you translate code, it's a kind of the same kind of approach."
+  },
+  {
+   "start": 560.55,
+   "end": 564.67,
+   "speaker": null,
+   "text": "It depends on the data that you will apply the LLM."
+  },
+  {
+   "start": 564.67,
+   "end": 576.49,
+   "speaker": null,
+   "text": "So code generation tools, practically, they see when you say for the PR example, the way those LLMs have been trained is that they see that there is some comments below the code."
+  },
+  {
+   "start": 576.63,
+   "end": 580.29,
+   "speaker": null,
+   "text": "So you say, if I give you those comments, can you predict the code?"
+  },
+  {
+   "start": 580.85,
+   "end": 589.83,
+   "speaker": null,
+   "text": "So in the code translation, where you don't know about the speed of the code, you say, I have seen this C++ code and the equivalent of Python code."
+  },
+  {
+   "start": 589.83,
+   "end": 590.93,
+   "speaker": null,
+   "text": "And LLMs do it."
+  },
+  {
+   "start": 591.07,
+   "end": 595.75,
+   "speaker": null,
+   "text": "Like, for example, Copilot or ChatGPT, they can translate code."
+  },
+  {
+   "start": 596.11,
+   "end": 598.93,
+   "speaker": null,
+   "text": "Like, if it's perfect, probably not yet."
+  },
+  {
+   "start": 599.25,
+   "end": 601.17,
+   "speaker": null,
+   "text": "But that is a fundamental technology."
+  },
+  {
+   "start": 601.31,
+   "end": 605.05,
+   "speaker": null,
+   "text": "So code optimization is on the same set of tools."
+  },
+  {
+   "start": 605.27,
+   "end": 608.15,
+   "speaker": null,
+   "text": "But it says, this is a slow code that I have seen."
+  },
+  {
+   "start": 608.65,
+   "end": 610.97,
+   "speaker": null,
+   "text": "Now I have seen a variation of faster code."
+  },
+  {
+   "start": 611.21,
+   "end": 614.43,
+   "speaker": null,
+   "text": "So I can recommend you this faster code."
+  },
+  {
+   "start": 614.43,
+   "end": 623.43,
+   "speaker": null,
+   "text": "But eventually, you can expose LLM, like any other tool that is built on VS Code or LLM-based."
+  },
+  {
+   "start": 623.61,
+   "end": 632.89,
+   "speaker": null,
+   "text": "You can expose it in an editor, and then the developers from our LLM will get suggestions for faster code."
+  },
+  {
+   "start": 633.01,
+   "end": 640.69,
+   "speaker": null,
+   "text": "That doesn't mean that will be beautiful code necessarily, but it will be faster for the hardware that you need to run it."
+  },
+  {
+   "start": 640.69,
+   "end": 659.05,
+   "speaker": null,
+   "text": "I'm kind of curious, as we're talking about speed, are there any other dimensions that are relevant in there that you guys are interested in that are either adjacent to speed or contribute to speed or any other characteristics that may not be directly speed specific, but are things that you're starting to target or expect to target?"
+  },
+  {
+   "start": 659.59,
+   "end": 662.03,
+   "speaker": null,
+   "text": "We apply multi-objective optimization."
+  },
+  {
+   "start": 662.39,
+   "end": 663.93,
+   "speaker": null,
+   "text": "So when you do the translation,"
+  },
+  {
+   "start": 664.17,
+   "end": 665.75,
+   "speaker": null,
+   "text": "you can have different objectives"
+  },
+  {
+   "start": 665.75,
+   "end": 667.15,
+   "speaker": null,
+   "text": "that you try to optimize."
+  },
+  {
+   "start": 667.33,
+   "end": 668.53,
+   "speaker": null,
+   "text": "Like speed is one factor."
+  },
+  {
+   "start": 669.25,
+   "end": 670.47,
+   "speaker": null,
+   "text": "Memory usage is another."
+  },
+  {
+   "start": 671.29,
+   "end": 672.31,
+   "speaker": null,
+   "text": "CPU usage."
+  },
+  {
+   "start": 672.57,
+   "end": 675.03,
+   "speaker": null,
+   "text": "Typically, there is a trade-off"
+  },
+  {
+   "start": 675.03,
+   "end": 676.77,
+   "speaker": null,
+   "text": "between speed and memory usage."
+  },
+  {
+   "start": 677.09,
+   "end": 678.21,
+   "speaker": null,
+   "text": "If you have more memory,"
+  },
+  {
+   "start": 678.31,
+   "end": 679.35,
+   "speaker": null,
+   "text": "you would like to use it,"
+  },
+  {
+   "start": 679.49,
+   "end": 680.39,
+   "speaker": null,
+   "text": "it increases speed."
+  },
+  {
+   "start": 680.39,
+   "end": 682.45,
+   "speaker": null,
+   "text": "So our tool allow you"
+  },
+  {
+   "start": 682.45,
+   "end": 683.93,
+   "speaker": null,
+   "text": "and gives you different suggestions"
+  },
+  {
+   "start": 683.93,
+   "end": 685.03,
+   "speaker": null,
+   "text": "for what you need."
+  },
+  {
+   "start": 685.53,
+   "end": 687.57,
+   "speaker": null,
+   "text": "But we see users, for example,"
+  },
+  {
+   "start": 687.57,
+   "end": 696.23,
+   "speaker": null,
+   "text": "we see this paradigm to be used in other use cases like users have told us i can improve the"
+  },
+  {
+   "start": 696.23,
+   "end": 701.97,
+   "speaker": null,
+   "text": "readability of my code as far as i know that i don't impact performance for example because"
+  },
+  {
+   "start": 701.97,
+   "end": 708.11,
+   "speaker": null,
+   "text": "there are managers in teams that they have five projects and they would like let's say five"
+  },
+  {
+   "start": 708.11,
+   "end": 713.91,
+   "speaker": null,
+   "text": "projects with five teams with developers and they would like to guarantee that the quality across"
+  },
+  {
+   "start": 713.91,
+   "end": 721.73,
+   "speaker": null,
+   "text": "is good. So this AI approach, these tools, Artemis, our tool, or other tools in the LLM space,"
+  },
+  {
+   "start": 721.73,
+   "end": 729.81,
+   "speaker": null,
+   "text": "will be able to help with those. But the biggest problem of any LLM-based tool currently,"
+  },
+  {
+   "start": 730.59,
+   "end": 734.93,
+   "speaker": null,
+   "text": "like Chris, you mentioned you are working for Lockheed Marketing, et cetera, is that"
+  },
+  {
+   "start": 734.93,
+   "end": 742.05,
+   "speaker": null,
+   "text": "the code generated by any LLM, it's not guaranteed that it will work 100%."
+  },
+  {
+   "start": 742.05,
+   "end": 747.87,
+   "speaker": null,
+   "text": "And also, you need existing tools to check if this code is secure."
+  },
+  {
+   "start": 748.57,
+   "end": 751.53,
+   "speaker": null,
+   "text": "And also, you do not know if you will break your code."
+  },
+  {
+   "start": 751.67,
+   "end": 757.29,
+   "speaker": null,
+   "text": "So still in the early stages of incorporating those LLMs, that's why it's also easy for"
+  },
+  {
+   "start": 757.29,
+   "end": 759.55,
+   "speaker": null,
+   "text": "a developer to give it as a suggestion right now."
+  },
+  {
+   "start": 760.01,
+   "end": 768.87,
+   "speaker": null,
+   "text": "But I'm pretty sure companies like that work in bug fixing, code security checks, they"
+  },
+  {
+   "start": 768.87,
+   "end": 775.45,
+   "speaker": null,
+   "text": "are using and they will be using more and more LLMs because they can train on the data that they"
+  },
+  {
+   "start": 775.45,
+   "end": 781.09,
+   "speaker": null,
+   "text": "have access so they can have competitive advantage. Would it be a good parallel just to kind of drop"
+  },
+  {
+   "start": 781.09,
+   "end": 786.43,
+   "speaker": null,
+   "text": "to people's mind like maybe something they've seen before in other domains it almost sounds"
+  },
+  {
+   "start": 786.43,
+   "end": 794.75,
+   "speaker": null,
+   "text": "like a parallel to kind of a rephrasing type of prompt in an LLM where you you might say like I"
+  },
+  {
+   "start": 794.75,
+   "end": 801.33,
+   "speaker": null,
+   "text": "do this a lot with you know emails or other things like here's my really bad email you know make it"
+  },
+  {
+   "start": 801.33,
+   "end": 809.93,
+   "speaker": null,
+   "text": "flow better and sound better or here's my goofy email make it business professional or something"
+  },
+  {
+   "start": 809.93,
+   "end": 816.53,
+   "speaker": null,
+   "text": "like that you drew the the comparison to like maybe machine translation or something like that"
+  },
+  {
+   "start": 816.53,
+   "end": 823.53,
+   "speaker": null,
+   "text": "is rephrasing kind of a good way to think about this let me give you a very simple example let's"
+  },
+  {
+   "start": 823.53,
+   "end": 829.51,
+   "speaker": null,
+   "text": "say you have an essay that you need to write and you have 10 paragraphs in that essay. And you would"
+  },
+  {
+   "start": 829.51,
+   "end": 837.31,
+   "speaker": null,
+   "text": "like to have a version of that essay that is much better and you can get a better grade, right? Now"
+  },
+  {
+   "start": 837.31,
+   "end": 844.47,
+   "speaker": null,
+   "text": "what we do is we will look all the paragraphs and we will provide you better variations. So we will"
+  },
+  {
+   "start": 844.47,
+   "end": 851.19,
+   "speaker": null,
+   "text": "get you version one with three changes that are applied by different LLMs. Then you would need"
+  },
+  {
+   "start": 851.19,
+   "end": 857.69,
+   "speaker": null,
+   "text": "somebody to grade that essay so in this case we measure how fast the code is so somebody says okay"
+  },
+  {
+   "start": 857.69,
+   "end": 863.41,
+   "speaker": null,
+   "text": "you have a 70 percent then we take that output and then we provide and give it back to the LLM and"
+  },
+  {
+   "start": 863.41,
+   "end": 870.23,
+   "speaker": null,
+   "text": "give you another version so practically you start from version zero of your essay you apply the"
+  },
+  {
+   "start": 870.23,
+   "end": 875.37,
+   "speaker": null,
+   "text": "different LLMs you get feedback so it's like reinforcement learning live learning and get"
+  },
+  {
+   "start": 875.37,
+   "end": 880.13,
+   "speaker": null,
+   "text": "different variations and that score will be increasing eventually and at the end you have"
+  },
+  {
+   "start": 880.13,
+   "end": 882.95,
+   "speaker": null,
+   "text": "like a translated version of your original version,"
+  },
+  {
+   "start": 883.55,
+   "end": 885.97,
+   "speaker": null,
+   "text": "that the LLMs and all those refactoring did,"
+  },
+  {
+   "start": 886.45,
+   "end": 888.73,
+   "speaker": null,
+   "text": "which is better on the metric that you have."
+  },
+  {
+   "start": 889.31,
+   "end": 893.03,
+   "speaker": null,
+   "text": "But we in the platform test that the code passes,"
+  },
+  {
+   "start": 893.45,
+   "end": 895.99,
+   "speaker": null,
+   "text": "we compile it, and also we run the performance."
+  },
+  {
+   "start": 896.37,
+   "end": 898.91,
+   "speaker": null,
+   "text": "In this scenario, we'd have a teacher that would grade."
+  },
+  {
+   "start": 899.47,
+   "end": 901.55,
+   "speaker": null,
+   "text": "And if you think how OpenAI"
+  },
+  {
+   "start": 901.55,
+   "end": 904.13,
+   "speaker": null,
+   "text": "and everybody has been doing their training,"
+  },
+  {
+   "start": 904.27,
+   "end": 906.11,
+   "speaker": null,
+   "text": "they usually get LLMs,"
+  },
+  {
+   "start": 906.11,
+   "end": 909.11,
+   "speaker": null,
+   "text": "and then they use reinforcement learning and HLF"
+  },
+  {
+   "start": 909.11,
+   "end": 914.87,
+   "speaker": null,
+   "text": "hlf and all those techniques so we have done that in the code optimization setting that's why we"
+  },
+  {
+   "start": 914.87,
+   "end": 921.47,
+   "speaker": null,
+   "text": "we have had some impressive results in taking an open source library and we just put in a tool and"
+  },
+  {
+   "start": 921.47,
+   "end": 926.95,
+   "speaker": null,
+   "text": "then suddenly optimize by 30 percent the execution time without us doing anything the models learn"
+  },
+  {
+   "start": 926.95,
+   "end": 939.82,
+   "speaker": null,
+   "text": "themselves this is a changelog news break you can add meta's code llama to the ever-expanding"
+  },
+  {
+   "start": 939.82,
+   "end": 947.5,
+   "speaker": null,
+   "text": "list of code generating LLMs. Based on Llama 2, Code Llama comes in three sizes, 7 billion"
+  },
+  {
+   "start": 947.5,
+   "end": 953.92,
+   "speaker": null,
+   "text": "parameters, 13 billion, and 34 billion. And it comes in three different varieties, a general"
+  },
+  {
+   "start": 953.92,
+   "end": 961.6,
+   "speaker": null,
+   "text": "model, one tuned for NLP instructions, and one fine-tuned for Python. How does it stack up? Well,"
+  },
+  {
+   "start": 961.82,
+   "end": 967.26,
+   "speaker": null,
+   "text": "Meta claims it outperforms other publicly available LLMs, and it shares the same open-ish"
+  },
+  {
+   "start": 967.26,
+   "end": 973.06,
+   "speaker": null,
+   "text": "license as llama itself which is free for research and commercial use unless you compete with meta"
+  },
+  {
+   "start": 973.06,
+   "end": 980.02,
+   "speaker": null,
+   "text": "you just heard one of our five top stories from monday's changelog news subscribe to the podcast"
+  },
+  {
+   "start": 980.02,
+   "end": 985.88,
+   "speaker": null,
+   "text": "to get all of the week's top stories and pop your email address in at changelog.com slash news to"
+  },
+  {
+   "start": 985.88,
+   "end": 991.92,
+   "speaker": null,
+   "text": "also receive our free companion email with even more developer news worth your attention once"
+  },
+  {
+   "start": 991.92,
+   "end": 1003.53,
+   "speaker": null,
+   "text": "again that's changelog.com slash news so mike you you got into something that i'm super interested"
+  },
+  {
+   "start": 1003.53,
+   "end": 1010.65,
+   "speaker": null,
+   "text": "in in terms of how you're going about this problem which you alluded to the fact that you're using"
+  },
+  {
+   "start": 1010.65,
+   "end": 1018.59,
+   "speaker": null,
+   "text": "this sort of reinforcement learning loop or feedback loop to improve the performance of"
+  },
+  {
+   "start": 1018.59,
+   "end": 1025.85,
+   "speaker": null,
+   "text": "your tools, given that you and your team have worked with sort of code generation or code"
+  },
+  {
+   "start": 1025.85,
+   "end": 1032.13,
+   "speaker": null,
+   "text": "specific models for some time now, before we get into kind of some of the cool stuff"
+  },
+  {
+   "start": 1032.13,
+   "end": 1037.89,
+   "speaker": null,
+   "text": "that you've done specifically, could you just comment on kind of the state of code"
+  },
+  {
+   "start": 1037.89,
+   "end": 1043.03,
+   "speaker": null,
+   "text": "generation models that are out there on maybe the open source side specifically, but if"
+  },
+  {
+   "start": 1043.03,
+   "end": 1046.29,
+   "speaker": null,
+   "text": "you want to highlight any, you know, closed source ones, that's perfectly fine too."
+  },
+  {
+   "start": 1046.29,
+   "end": 1054.27,
+   "speaker": null,
+   "text": "But from your perspective, how is that the ecosystem of code generation models changing and advancing?"
+  },
+  {
+   "start": 1054.57,
+   "end": 1057.37,
+   "speaker": null,
+   "text": "And what is the state of it sort of these days, I guess?"
+  },
+  {
+   "start": 1058.07,
+   "end": 1067.73,
+   "speaker": null,
+   "text": "So I was one of the very first believers of LLM assistive code generation tools."
+  },
+  {
+   "start": 1067.73,
+   "end": 1074.67,
+   "speaker": null,
+   "text": "Like I try to get better access to GitHub Copilot, even try to use GPT-3 to see all this kind of technology."
+  },
+  {
+   "start": 1074.67,
+   "end": 1085.59,
+   "speaker": null,
+   "text": "I'm a very big believer because I have seen members of our team using LLM to build things much, much faster to code."
+  },
+  {
+   "start": 1085.69,
+   "end": 1087.79,
+   "speaker": null,
+   "text": "For example, we had the backend engineer."
+  },
+  {
+   "start": 1087.95,
+   "end": 1089.61,
+   "speaker": null,
+   "text": "We needed a prototype for a frontend."
+  },
+  {
+   "start": 1089.93,
+   "end": 1094.07,
+   "speaker": null,
+   "text": "He just used one of the closed source LLMs."
+  },
+  {
+   "start": 1094.27,
+   "end": 1098.43,
+   "speaker": null,
+   "text": "And he could, in one day, he did a new UI that he didn't even know the language."
+  },
+  {
+   "start": 1098.57,
+   "end": 1099.37,
+   "speaker": null,
+   "text": "He didn't know TypeScript."
+  },
+  {
+   "start": 1099.81,
+   "end": 1103.65,
+   "speaker": null,
+   "text": "So I see that they are very, very promising."
+  },
+  {
+   "start": 1103.65,
+   "end": 1111.03,
+   "speaker": null,
+   "text": "I see more usage right now for good developers that already know the basic of computer science."
+  },
+  {
+   "start": 1111.11,
+   "end": 1113.17,
+   "speaker": null,
+   "text": "I'm not a believer of, hey, you don't need to code."
+  },
+  {
+   "start": 1113.25,
+   "end": 1114.73,
+   "speaker": null,
+   "text": "You will use this LLM for you."
+  },
+  {
+   "start": 1115.07,
+   "end": 1118.99,
+   "speaker": null,
+   "text": "That are some videos, potentially, they are over-promoting that."
+  },
+  {
+   "start": 1119.43,
+   "end": 1124.33,
+   "speaker": null,
+   "text": "But if you are a good enough developer, you know what you need and you use,"
+  },
+  {
+   "start": 1124.33,
+   "end": 1130.17,
+   "speaker": null,
+   "text": "they can practically help you dramatically to build easy applications,"
+  },
+  {
+   "start": 1130.79,
+   "end": 1134.75,
+   "speaker": null,
+   "text": "to generate tests, to generate comments about your code."
+  },
+  {
+   "start": 1134.75,
+   "end": 1138.91,
+   "speaker": null,
+   "text": "And of course, the performance of, from our experience,"
+  },
+  {
+   "start": 1139.17,
+   "end": 1143.07,
+   "speaker": null,
+   "text": "I believe GitHub Compile and ChatGPT are still outperforming the other models."
+  },
+  {
+   "start": 1143.61,
+   "end": 1148.57,
+   "speaker": null,
+   "text": "But we see more and more open source models"
+  },
+  {
+   "start": 1148.57,
+   "end": 1152.73,
+   "speaker": null,
+   "text": "starting to become very, very good into the different languages."
+  },
+  {
+   "start": 1152.73,
+   "end": 1158.51,
+   "speaker": null,
+   "text": "Like we have been trying Lama 2, we have been trying CodeGen, we have been trying all of"
+  },
+  {
+   "start": 1158.51,
+   "end": 1162.71,
+   "speaker": null,
+   "text": "this, and we even expose them to our platform so people can compare the results of those."
+  },
+  {
+   "start": 1163.27,
+   "end": 1171.91,
+   "speaker": null,
+   "text": "Those tools will need to become a bit easier for developers and VS Code tools to use."
+  },
+  {
+   "start": 1172.09,
+   "end": 1177.93,
+   "speaker": null,
+   "text": "Because by default, people, this API exposure that some of the closed source models are giving"
+  },
+  {
+   "start": 1177.93,
+   "end": 1181.13,
+   "speaker": null,
+   "text": "is solving a lot of headaches for a lot of developers."
+  },
+  {
+   "start": 1181.13,
+   "end": 1185.29,
+   "speaker": null,
+   "text": "That's why a lot of developers still have preference for this."
+  },
+  {
+   "start": 1185.43,
+   "end": 1188.89,
+   "speaker": null,
+   "text": "But definitely open source models, they are very good."
+  },
+  {
+   "start": 1189.01,
+   "end": 1196.07,
+   "speaker": null,
+   "text": "And I see them becoming even better if they are fine-tuned on specific language or specific context."
+  },
+  {
+   "start": 1196.31,
+   "end": 1197.27,
+   "speaker": null,
+   "text": "I'll give you an example."
+  },
+  {
+   "start": 1197.45,
+   "end": 1205.41,
+   "speaker": null,
+   "text": "If we want to do translation from SQL to an SQL, let's say we want to optimize SQL queries that people are doing in their databases,"
+  },
+  {
+   "start": 1205.41,
+   "end": 1215.67,
+   "speaker": null,
+   "text": "You can take one of the open-source models and fine-tune it on SQL, and you probably will outperform GPT 3.5 or 4 on the context that you have."
+  },
+  {
+   "start": 1216.21,
+   "end": 1218.27,
+   "speaker": null,
+   "text": "But I'm truly a very big believer."
+  },
+  {
+   "start": 1219.17,
+   "end": 1230.33,
+   "speaker": null,
+   "text": "It's a bit of psychology between developers that say, but I am a believer that people that will use, they have advantage over people that don't use those tools currently."
+  },
+  {
+   "start": 1230.59,
+   "end": 1233.39,
+   "speaker": null,
+   "text": "So that raises an interesting point."
+  },
+  {
+   "start": 1233.39,
+   "end": 1238.45,
+   "speaker": null,
+   "text": "it's a little bit of a tangent, but you've kind of inferred it. This is kind of changing the way"
+  },
+  {
+   "start": 1238.45,
+   "end": 1244.37,
+   "speaker": null,
+   "text": "we humans are coding. I know you also talked about whether LLMs would just write the code for us and"
+  },
+  {
+   "start": 1244.37,
+   "end": 1251.11,
+   "speaker": null,
+   "text": "the overhype, you know, certainly today about that. But it's kind of changing the way that we"
+  },
+  {
+   "start": 1251.11,
+   "end": 1257.63,
+   "speaker": null,
+   "text": "code as humans and it's extending our capabilities dramatically in terms of being able to reach"
+  },
+  {
+   "start": 1257.63,
+   "end": 1262.89,
+   "speaker": null,
+   "text": "beyond what we might have been able to do two years ago, for instance. Do you see that"
+  },
+  {
+   "start": 1262.89,
+   "end": 1283.79,
+   "speaker": null,
+   "text": "And accelerating, when you're looking at the fact that if you looked at a traditional coding team a few years ago, as you're producing your product for folks, and you're starting to recognize that individual coders are starting to elbow their way out of their traditional swim lanes with these new tooling capabilities that you're providing, how does that change things?"
+  },
+  {
+   "start": 1283.87,
+   "end": 1287.03,
+   "speaker": null,
+   "text": "Like, how does the market change that you're looking at going forward?"
+  },
+  {
+   "start": 1287.31,
+   "end": 1292.15,
+   "speaker": null,
+   "text": "I believe dramatically in that we have tested this with our internal developers."
+  },
+  {
+   "start": 1292.15,
+   "end": 1302.07,
+   "speaker": null,
+   "text": "I have seen dramatic improvement in productivity of developers without access to LLMs and developers that have, like, there are two things."
+  },
+  {
+   "start": 1302.19,
+   "end": 1306.61,
+   "speaker": null,
+   "text": "One is you can make more efficient developers that everybody would like to hear."
+  },
+  {
+   "start": 1307.17,
+   "end": 1314.31,
+   "speaker": null,
+   "text": "But from a more senior level, manager level, you do not need, unfortunately, as many developers as you would need before."
+  },
+  {
+   "start": 1314.73,
+   "end": 1316.85,
+   "speaker": null,
+   "text": "You cannot avoid this."
+  },
+  {
+   "start": 1316.85,
+   "end": 1328.31,
+   "speaker": null,
+   "text": "And developers should think for me, like, okay, I am competing with some other developer in my team to produce, let's say, an API or produce a UI."
+  },
+  {
+   "start": 1328.65,
+   "end": 1342.49,
+   "speaker": null,
+   "text": "If the guy has access to Copilot or ChatGPT, the other person doesn't have, I guarantee you, like, with very, very big chances, the guy that has access to ChatGPT on those will outperform and have faster results."
+  },
+  {
+   "start": 1343.05,
+   "end": 1348.71,
+   "speaker": null,
+   "text": "So it is like you have a very, very good assistant next to you that you should use."
+  },
+  {
+   "start": 1348.85,
+   "end": 1349.91,
+   "speaker": null,
+   "text": "Otherwise, you're losing."
+  },
+  {
+   "start": 1350.13,
+   "end": 1351.03,
+   "speaker": null,
+   "text": "That's how I see it."
+  },
+  {
+   "start": 1351.03,
+   "end": 1355.59,
+   "speaker": null,
+   "text": "Yeah, as a two-second follow-up to that point you just made, when we start pervasively,"
+  },
+  {
+   "start": 1355.69,
+   "end": 1363.27,
+   "speaker": null,
+   "text": "because I think I've seen some stuff recently over the last month or two that the majority of active developers out there are now using LLMs."
+  },
+  {
+   "start": 1363.65,
+   "end": 1367.63,
+   "speaker": null,
+   "text": "So there's been really rapid adoption here within the developer community."
+  },
+  {
+   "start": 1367.63,
+   "end": 1374.71,
+   "speaker": null,
+   "text": "so we've kind of moved very quickly from those who had versus those who didn't have into a world"
+  },
+  {
+   "start": 1374.71,
+   "end": 1379.57,
+   "speaker": null,
+   "text": "where everybody has they may not all be using exactly the same models as things progress but"
+  },
+  {
+   "start": 1379.57,
+   "end": 1384.91,
+   "speaker": null,
+   "text": "everyone has it any thoughts about kind of what that means it's like you're democratizing llms"
+  },
+  {
+   "start": 1384.91,
+   "end": 1390.13,
+   "speaker": null,
+   "text": "across the population of developers and now they're competing so it's kind of like me and"
+  },
+  {
+   "start": 1390.13,
+   "end": 1396.41,
+   "speaker": null,
+   "text": "my llms are competing against you and your llms as a developer just any thoughts waxing poetic a little"
+  },
+  {
+   "start": 1396.41,
+   "end": 1401.53,
+   "speaker": null,
+   "text": "bit about what the implications there are? Yeah. I mean, it's a weird world that I don't"
+  },
+  {
+   "start": 1401.53,
+   "end": 1409.21,
+   "speaker": null,
+   "text": "know anymore. I code less and less, but I now can code again because, for example,"
+  },
+  {
+   "start": 1409.53,
+   "end": 1415.65,
+   "speaker": null,
+   "text": "we have a data scientist in the team and he says, I don't feel like I'm a coder anymore. I'm just a"
+  },
+  {
+   "start": 1415.65,
+   "end": 1423.41,
+   "speaker": null,
+   "text": "manager of a user of this LLM that I validate the output. And yeah, it's okay. And it's a bit"
+  },
+  {
+   "start": 1423.41,
+   "end": 1427.41,
+   "speaker": null,
+   "text": "ridiculous, he says, because even simple things like copy-paste, I will not bother. I'll just"
+  },
+  {
+   "start": 1427.41,
+   "end": 1433.69,
+   "speaker": null,
+   "text": "say, okay, can you refactor this? It definitely has changed. And okay, there may be implication"
+  },
+  {
+   "start": 1433.69,
+   "end": 1440.69,
+   "speaker": null,
+   "text": "about creativity of people. And if you go into the AI, LLM space, like for example, for images,"
+  },
+  {
+   "start": 1440.69,
+   "end": 1446.95,
+   "speaker": null,
+   "text": "when those models generate images, somebody, a painter may say to you, hey, you may lose"
+  },
+  {
+   "start": 1446.95,
+   "end": 1451.81,
+   "speaker": null,
+   "text": "creativity because you generate always the same thing. I don't have answers for those things. I"
+  },
+  {
+   "start": 1451.81,
+   "end": 1453.75,
+   "speaker": null,
+   "text": "I don't think a lot of people have answers."
+  },
+  {
+   "start": 1453.89,
+   "end": 1456.79,
+   "speaker": null,
+   "text": "We'll just see how things go sincerely."
+  },
+  {
+   "start": 1458.79,
+   "end": 1460.47,
+   "speaker": null,
+   "text": "But yeah, it's interesting, right?"
+  },
+  {
+   "start": 1461.47,
+   "end": 1467.63,
+   "speaker": null,
+   "text": "Yeah, this idea of being a manager of your assistants, I think, is really helpful."
+  },
+  {
+   "start": 1467.63,
+   "end": 1472.51,
+   "speaker": null,
+   "text": "I forget who it was we had on the show, Chris, but they were saying, hey, if you think about"
+  },
+  {
+   "start": 1472.51,
+   "end": 1477.97,
+   "speaker": null,
+   "text": "this thing just like a high school intern or something, you know, like, is a high school"
+  },
+  {
+   "start": 1477.97,
+   "end": 1481.11,
+   "speaker": null,
+   "text": "intern going to solve all of your problems?"
+  },
+  {
+   "start": 1481.35,
+   "end": 1481.69,
+   "speaker": null,
+   "text": "No."
+  },
+  {
+   "start": 1481.81,
+   "end": 1501.81,
+   "speaker": null,
+   "text": "But if they work all day on your problem, or let's say you have infinite number of those high school interns that just can do work all the time, is that useful? Certainly. There's a management aspect to that, right? Probably more so with high school interns than with LLMs, I'm not sure."
+  },
+  {
+   "start": 1501.81,
+   "end": 1527.65,
+   "speaker": null,
+   "text": "But yeah, I love that metaphor. That's really good. I'm also wondering, so this particular application of AI within someone's code base, right? I think similar to what we've seen in other cases with Copilot and some of the things that have happened there, it's a very sensitive area, particularly for like enterprise business users."
+  },
+  {
+   "start": 1527.65,
+   "end": 1539.33,
+   "speaker": null,
+   "text": "I think if you're like an indie hacker and like you say, you are wanting to create a TypeScript UI and you don't know TypeScript, like boom, you can get, you know, some really cool results really quickly."
+  },
+  {
+   "start": 1539.53,
+   "end": 1543.83,
+   "speaker": null,
+   "text": "Of course, enterprise code is part of the IP of a company."
+  },
+  {
+   "start": 1544.31,
+   "end": 1556.63,
+   "speaker": null,
+   "text": "There's, you know, two aspects of that, one of which is the fact that companies have been hesitant or even sued others over usage of their code or data in ways that they didn't expect."
+  },
+  {
+   "start": 1556.63,
+   "end": 1578.73,
+   "speaker": null,
+   "text": "I think, though, the other aspect of this that you alluded to is it really is powerful when you start to bring your own data to the table, especially with these open models, both because they have kind of privacy conserving deployments and there's also like code preference things and other things that your company might have."
+  },
+  {
+   "start": 1578.73,
+   "end": 1586.91,
+   "speaker": null,
+   "text": "So I'm wondering if you could speak to that a little bit and how you envision you're helping build a product that's doing code optimizations for people."
+  },
+  {
+   "start": 1587.03,
+   "end": 1600.49,
+   "speaker": null,
+   "text": "So how do you think about, you know, people creating customized models for their code bases and the sort of proliferation of these customer specific models and the hosting of those?"
+  },
+  {
+   "start": 1600.67,
+   "end": 1603.31,
+   "speaker": null,
+   "text": "What goes through your mind when you're thinking about those things?"
+  },
+  {
+   "start": 1603.67,
+   "end": 1606.43,
+   "speaker": null,
+   "text": "That's a very, very important topic."
+  },
+  {
+   "start": 1606.71,
+   "end": 1608.67,
+   "speaker": null,
+   "text": "And we have quite a lot of experience with this."
+  },
+  {
+   "start": 1608.95,
+   "end": 1615.39,
+   "speaker": null,
+   "text": "And I will mention an example where we went to a client, very big technology firm, super"
+  },
+  {
+   "start": 1615.39,
+   "end": 1616.31,
+   "speaker": null,
+   "text": "big, one of the best."
+  },
+  {
+   "start": 1616.37,
+   "end": 1618.41,
+   "speaker": null,
+   "text": "And we said, hey, this is our platform."
+  },
+  {
+   "start": 1618.55,
+   "end": 1619.47,
+   "speaker": null,
+   "text": "We have these LLMs."
+  },
+  {
+   "start": 1619.47,
+   "end": 1626.89,
+   "speaker": null,
+   "text": "You can use any LLM of your choice, like GPT-4 or open source LLMs, like Lama 2, etc."
+  },
+  {
+   "start": 1627.05,
+   "end": 1632.37,
+   "speaker": null,
+   "text": "In the beginning, they said, we don't have any approval for OpenAI because first, they"
+  },
+  {
+   "start": 1632.37,
+   "end": 1638.41,
+   "speaker": null,
+   "text": "don't know the IP issue. Second, they don't want the code to go outside. We're talking about"
+  },
+  {
+   "start": 1638.41,
+   "end": 1645.03,
+   "speaker": null,
+   "text": "proprietary code at a lot of such companies. So the solution there was, okay, you can use the"
+  },
+  {
+   "start": 1645.03,
+   "end": 1651.75,
+   "speaker": null,
+   "text": "custom open source LLM on your data. We do not see anything. So it's a custom solution on-premise."
+  },
+  {
+   "start": 1652.35,
+   "end": 1658.73,
+   "speaker": null,
+   "text": "And while they're using a product, then practically our platform allows them to generate their own"
+  },
+  {
+   "start": 1658.73,
+   "end": 1664.33,
+   "speaker": null,
+   "text": "training data set. So for example, they use Artemis, they optimize code, they see sometimes"
+  },
+  {
+   "start": 1664.33,
+   "end": 1669.69,
+   "speaker": null,
+   "text": "the code is optimized, it's not optimized, but they generate the data. And those data we cannot"
+  },
+  {
+   "start": 1669.69,
+   "end": 1676.45,
+   "speaker": null,
+   "text": "see. And the client should have those data for fine-tuning their own model. Then through the"
+  },
+  {
+   "start": 1676.45,
+   "end": 1682.15,
+   "speaker": null,
+   "text": "platform, they can further fine-tune their own model. That is how the industry will go,"
+  },
+  {
+   "start": 1682.71,
+   "end": 1688.67,
+   "speaker": null,
+   "text": "especially in financial sectors and technology sector or defense companies. They will never"
+  },
+  {
+   "start": 1688.67,
+   "end": 1690.83,
+   "speaker": null,
+   "text": "give their code outside on an open"
+  },
+  {
+   "start": 1690.83,
+   "end": 1692.85,
+   "speaker": null,
+   "text": "source level. But LLMs"
+  },
+  {
+   "start": 1692.85,
+   "end": 1694.69,
+   "speaker": null,
+   "text": "are super powerful on that. Like"
+  },
+  {
+   "start": 1694.69,
+   "end": 1696.89,
+   "speaker": null,
+   "text": "with one client that they said"
+  },
+  {
+   "start": 1696.89,
+   "end": 1698.93,
+   "speaker": null,
+   "text": "I'm not sure if I can get a recommendation"
+  },
+  {
+   "start": 1698.93,
+   "end": 1701.05,
+   "speaker": null,
+   "text": "if you give me a recommendation"
+  },
+  {
+   "start": 1701.05,
+   "end": 1702.83,
+   "speaker": null,
+   "text": "from an LLM who is"
+  },
+  {
+   "start": 1702.83,
+   "end": 1704.87,
+   "speaker": null,
+   "text": "liable if that"
+  },
+  {
+   "start": 1704.87,
+   "end": 1706.81,
+   "speaker": null,
+   "text": "code doesn't work, right? What is the"
+  },
+  {
+   "start": 1706.81,
+   "end": 1708.87,
+   "speaker": null,
+   "text": "IP issue? I said how do you solve"
+  },
+  {
+   "start": 1708.87,
+   "end": 1710.81,
+   "speaker": null,
+   "text": "it now? They have the IP checkers"
+  },
+  {
+   "start": 1710.81,
+   "end": 1713.15,
+   "speaker": null,
+   "text": "etc. I said you can just use the IP checker"
+  },
+  {
+   "start": 1713.15,
+   "end": 1714.91,
+   "speaker": null,
+   "text": "for this moment, you know"
+  },
+  {
+   "start": 1714.91,
+   "end": 1717.01,
+   "speaker": null,
+   "text": "the same code, the same process"
+  },
+  {
+   "start": 1717.01,
+   "end": 1718.25,
+   "speaker": null,
+   "text": "that you would do, right?"
+  },
+  {
+   "start": 1718.67,
+   "end": 1724.87,
+   "speaker": null,
+   "text": "But also, LLMs, and we have added this functionality, can do very good similarity search."
+  },
+  {
+   "start": 1725.23,
+   "end": 1731.53,
+   "speaker": null,
+   "text": "So if you have other code bases and similar functions in your code base, you can fine-tune"
+  },
+  {
+   "start": 1731.53,
+   "end": 1736.71,
+   "speaker": null,
+   "text": "nicely, or you can look like the same way people are building chatbots on your documents."
+  },
+  {
+   "start": 1736.75,
+   "end": 1741.69,
+   "speaker": null,
+   "text": "You can build your own chatbot on your code, so it's practically similarity search."
+  },
+  {
+   "start": 1742.31,
+   "end": 1746.39,
+   "speaker": null,
+   "text": "And then we could recommend that we even identify that three teams have implemented"
+  },
+  {
+   "start": 1746.39,
+   "end": 1748.23,
+   "speaker": null,
+   "text": "the same functionality a bit different, right?"
+  },
+  {
+   "start": 1748.23,
+   "end": 1750.89,
+   "speaker": null,
+   "text": "So you even save time, right?"
+  },
+  {
+   "start": 1751.37,
+   "end": 1759.49,
+   "speaker": null,
+   "text": "So still, you know, this technology, the underneath technology, if you know how to use it properly, you can take advantage of it."
+  },
+  {
+   "start": 1759.49,
+   "end": 1773.67,
+   "speaker": null,
+   "text": "And the biggest example is Databricks about Mosaic ML, because Mosaic ML for like they acquired Mosaic ML that helps organization fine tune their own LLMs or their data."
+  },
+  {
+   "start": 1773.67,
+   "end": 1778.55,
+   "speaker": null,
+   "text": "because no organization will give their data to OpenAI or any other company to fine-tune on top"
+  },
+  {
+   "start": 1778.55,
+   "end": 1784.13,
+   "speaker": null,
+   "text": "of them, especially big organizations that there is value on their data. So the same thing applies"
+  },
+  {
+   "start": 1784.13,
+   "end": 1788.25,
+   "speaker": null,
+   "text": "for coding. That's how we see, and that's why we adapted the product accordingly."
+  },
+  {
+   "start": 1789.25,
+   "end": 1794.19,
+   "speaker": null,
+   "text": "My next question is, I guess, sort of selfish, and I like to ask this of people that have"
+  },
+  {
+   "start": 1794.19,
+   "end": 1802.23,
+   "speaker": null,
+   "text": "really built impressive things with this kind of new reasoning layer of LLMs. I'm wondering,"
+  },
+  {
+   "start": 1802.23,
+   "end": 1811.71,
+   "speaker": null,
+   "text": "as you look back on building this product for code optimization with LLMs, are there any challenges"
+  },
+  {
+   "start": 1811.71,
+   "end": 1819.67,
+   "speaker": null,
+   "text": "that were unexpected that you had to overcome? And are there any sort of takeaways that you would"
+  },
+  {
+   "start": 1819.67,
+   "end": 1826.17,
+   "speaker": null,
+   "text": "give to practitioners that are maybe working on their own products or integrations with LLMs?"
+  },
+  {
+   "start": 1826.37,
+   "end": 1831.69,
+   "speaker": null,
+   "text": "What has been important for you to stress, especially as a CTO and bringing new people"
+  },
+  {
+   "start": 1831.69,
+   "end": 1835.65,
+   "speaker": null,
+   "text": "and to the team, as you're working with these types of models, what's"
+  },
+  {
+   "start": 1835.65,
+   "end": 1839.63,
+   "speaker": null,
+   "text": "important in your mind and, you know, any of those challenges that had come"
+  },
+  {
+   "start": 1839.63,
+   "end": 1843.61,
+   "speaker": null,
+   "text": "up, anything you'd like to highlight? If you're building applications and"
+  },
+  {
+   "start": 1843.61,
+   "end": 1847.71,
+   "speaker": null,
+   "text": "your application depends on an LLM output, right, then"
+  },
+  {
+   "start": 1847.71,
+   "end": 1851.53,
+   "speaker": null,
+   "text": "you need to make sure that as a first"
+  },
+  {
+   "start": 1851.53,
+   "end": 1855.53,
+   "speaker": null,
+   "text": "stage, I would recommend you use something like a closed source"
+  },
+  {
+   "start": 1855.53,
+   "end": 1859.19,
+   "speaker": null,
+   "text": "API usage because it will solve you the headache"
+  },
+  {
+   "start": 1859.19,
+   "end": 1863.73,
+   "speaker": null,
+   "text": "of deploying your own LLM, having good GPUs,"
+  },
+  {
+   "start": 1863.73,
+   "end": 1866.03,
+   "speaker": null,
+   "text": "that is a problem that you cannot scale, right?"
+  },
+  {
+   "start": 1866.15,
+   "end": 1869.51,
+   "speaker": null,
+   "text": "At this moment, most teams don't know how to do it."
+  },
+  {
+   "start": 1869.55,
+   "end": 1871.07,
+   "speaker": null,
+   "text": "And of course, there are a lot of startups,"
+  },
+  {
+   "start": 1871.41,
+   "end": 1873.45,
+   "speaker": null,
+   "text": "a lot of companies that are working on this"
+  },
+  {
+   "start": 1873.45,
+   "end": 1877.81,
+   "speaker": null,
+   "text": "on how to build your own LLM in a scalable way."
+  },
+  {
+   "start": 1877.91,
+   "end": 1880.67,
+   "speaker": null,
+   "text": "But that can be a nightmare to build."
+  },
+  {
+   "start": 1880.81,
+   "end": 1884.57,
+   "speaker": null,
+   "text": "So if your business is not how to deploy an LLM"
+  },
+  {
+   "start": 1884.57,
+   "end": 1885.79,
+   "speaker": null,
+   "text": "and the value somewhere else,"
+  },
+  {
+   "start": 1886.35,
+   "end": 1888.13,
+   "speaker": null,
+   "text": "if somebody provides it as a service,"
+  },
+  {
+   "start": 1888.13,
+   "end": 1889.25,
+   "speaker": null,
+   "text": "it makes sense to use it."
+  },
+  {
+   "start": 1889.67,
+   "end": 1894.25,
+   "speaker": null,
+   "text": "So in our site, we say you can import with an API key"
+  },
+  {
+   "start": 1894.25,
+   "end": 1897.59,
+   "speaker": null,
+   "text": "and a secret key any LLM that you have access."
+  },
+  {
+   "start": 1897.89,
+   "end": 1900.31,
+   "speaker": null,
+   "text": "Then your application becomes much easier."
+  },
+  {
+   "start": 1901.01,
+   "end": 1903.13,
+   "speaker": null,
+   "text": "But then you have the problem that you need to solve"
+  },
+  {
+   "start": 1903.13,
+   "end": 1905.87,
+   "speaker": null,
+   "text": "of is the client okay if those data are used on OpenAI"
+  },
+  {
+   "start": 1905.87,
+   "end": 1909.11,
+   "speaker": null,
+   "text": "or because there is the data that goes there."
+  },
+  {
+   "start": 1909.11,
+   "end": 1914.31,
+   "speaker": null,
+   "text": "This in financial sector currently cannot be accepted."
+  },
+  {
+   "start": 1914.31,
+   "end": 1921.71,
+   "speaker": null,
+   "text": "it. Then our product will have to deploy LAMA 2, have to deploy it. So then you have to build it"
+  },
+  {
+   "start": 1921.71,
+   "end": 1926.55,
+   "speaker": null,
+   "text": "yourself for use of service. So we had to build it because we were one of the early adopters,"
+  },
+  {
+   "start": 1927.13,
+   "end": 1931.69,
+   "speaker": null,
+   "text": "but there are tools like Hugging Face provides a very nice API for you to deploy. Now they changed"
+  },
+  {
+   "start": 1931.69,
+   "end": 1937.41,
+   "speaker": null,
+   "text": "the license, I think, but I think majority of people can use it. So the speed of LLMs is a"
+  },
+  {
+   "start": 1937.41,
+   "end": 1944.23,
+   "speaker": null,
+   "text": "big problem for scaling application, definitely. Then other issues about LLMs, which were a bit"
+  },
+  {
+   "start": 1944.23,
+   "end": 1947.81,
+   "speaker": null,
+   "text": "in the beginning, now they're trying to be fixed, is token size."
+  },
+  {
+   "start": 1948.35,
+   "end": 1951.85,
+   "speaker": null,
+   "text": "Every time you ask and the result may be incomplete."
+  },
+  {
+   "start": 1953.19,
+   "end": 1957.55,
+   "speaker": null,
+   "text": "If there is, then how do you deal with the previous context and all this kind?"
+  },
+  {
+   "start": 1957.63,
+   "end": 1960.01,
+   "speaker": null,
+   "text": "You need to spend time on this to do it properly."
+  },
+  {
+   "start": 1960.67,
+   "end": 1964.59,
+   "speaker": null,
+   "text": "I'm expecting more and more tools and open source are solving,"
+  },
+  {
+   "start": 1964.59,
+   "end": 1968.43,
+   "speaker": null,
+   "text": "like Langchain and those tools also open source are doing some of the things."
+  },
+  {
+   "start": 1968.95,
+   "end": 1971.53,
+   "speaker": null,
+   "text": "And of course, the biggest problem that a lot of people talk"
+  },
+  {
+   "start": 1971.53,
+   "end": 1973.71,
+   "speaker": null,
+   "text": "is about hallucination of the models."
+  },
+  {
+   "start": 1973.71,
+   "end": 1982.03,
+   "speaker": null,
+   "text": "You cannot trust necessarily the models and you cannot just say generate code and execute that code in your backend because somebody may do SQL injection."
+  },
+  {
+   "start": 1982.29,
+   "end": 1988.95,
+   "speaker": null,
+   "text": "Like similar to where people were doing SQL injection in the past, especially for coding, you can have LLM kind of injection."
+  },
+  {
+   "start": 1989.13,
+   "end": 1996.97,
+   "speaker": null,
+   "text": "So you need to be very careful on exposing the prompt to the end user because somebody can really damage."
+  },
+  {
+   "start": 1997.57,
+   "end": 1998.91,
+   "speaker": null,
+   "text": "So those are them."
+  },
+  {
+   "start": 1998.91,
+   "end": 2004.15,
+   "speaker": null,
+   "text": "When you're thinking about, you know, hallucinations from LLMs and you're, but you're working on a"
+  },
+  {
+   "start": 2004.15,
+   "end": 2008.19,
+   "speaker": null,
+   "text": "problem like optimization and stuff, and you acknowledged earlier, you know, some of the"
+  },
+  {
+   "start": 2008.19,
+   "end": 2012.25,
+   "speaker": null,
+   "text": "problems you face is one of them, you may not get, you know, the right code or compilable code"
+  },
+  {
+   "start": 2012.25,
+   "end": 2016.99,
+   "speaker": null,
+   "text": "because it's the output of an LLM. How do you approach that specific problem? I was actually"
+  },
+  {
+   "start": 2016.99,
+   "end": 2021.57,
+   "speaker": null,
+   "text": "wondering that earlier and the conversation continued on without it, but we kind of circle"
+  },
+  {
+   "start": 2021.57,
+   "end": 2025.89,
+   "speaker": null,
+   "text": "back around. Like, how do you think about dealing with hallucination when you're dealing with"
+  },
+  {
+   "start": 2025.89,
+   "end": 2031.07,
+   "speaker": null,
+   "text": "optimization and correctness, you know, and improving in that way, balancing the two?"
+  },
+  {
+   "start": 2031.41,
+   "end": 2035.27,
+   "speaker": null,
+   "text": "Very good question. So it depends on the programming language and the existing tools"
+  },
+  {
+   "start": 2035.27,
+   "end": 2041.43,
+   "speaker": null,
+   "text": "that you can also use. So if you go for programming language like Haskell and functional programming,"
+  },
+  {
+   "start": 2041.43,
+   "end": 2047.63,
+   "speaker": null,
+   "text": "in theory, you can have a bit more proofs about code before and code after works the same. NASA,"
+  },
+  {
+   "start": 2047.81,
+   "end": 2054.17,
+   "speaker": null,
+   "text": "for example, would want this proof. You cannot have code. Second mechanism is, ideally would"
+  },
+  {
+   "start": 2054.17,
+   "end": 2056.21,
+   "speaker": null,
+   "text": "like applications to have unit tests and test"
+  },
+  {
+   "start": 2056.21,
+   "end": 2057.95,
+   "speaker": null,
+   "text": "all the scenarios. So when you do change,"
+  },
+  {
+   "start": 2058.25,
+   "end": 2060.29,
+   "speaker": null,
+   "text": "ideally, but not all code bases"
+  },
+  {
+   "start": 2060.29,
+   "end": 2062.23,
+   "speaker": null,
+   "text": "have, right? You mean not all code bases"
+  },
+  {
+   "start": 2062.23,
+   "end": 2063.63,
+   "speaker": null,
+   "text": "are fully covered?"
+  },
+  {
+   "start": 2064.39,
+   "end": 2064.81,
+   "speaker": null,
+   "text": "I hope."
+  },
+  {
+   "start": 2069.19,
+   "end": 2069.67,
+   "speaker": null,
+   "text": "Unfortunately,"
+  },
+  {
+   "start": 2069.99,
+   "end": 2071.69,
+   "speaker": null,
+   "text": "there are open source projects that"
+  },
+  {
+   "start": 2071.69,
+   "end": 2073.39,
+   "speaker": null,
+   "text": "unit tests don't even pass."
+  },
+  {
+   "start": 2073.97,
+   "end": 2076.21,
+   "speaker": null,
+   "text": "They are like, we take a code base,"
+  },
+  {
+   "start": 2076.31,
+   "end": 2078.19,
+   "speaker": null,
+   "text": "we save by test or whatever,"
+  },
+  {
+   "start": 2078.31,
+   "end": 2079.85,
+   "speaker": null,
+   "text": "they don't pass by default. So"
+  },
+  {
+   "start": 2079.85,
+   "end": 2081.85,
+   "speaker": null,
+   "text": "it's still, this needs to improve."
+  },
+  {
+   "start": 2081.97,
+   "end": 2083.33,
+   "speaker": null,
+   "text": "Hopefully LLMs can improve that."
+  },
+  {
+   "start": 2083.33,
+   "end": 2092.81,
+   "speaker": null,
+   "text": "The third mechanism is we aim for minimum code changes with the biggest optimization, and we go gradually."
+  },
+  {
+   "start": 2093.03,
+   "end": 2100.39,
+   "speaker": null,
+   "text": "Like, for example, we try to say first target data structure optimization that is one, two lines that you can check."
+  },
+  {
+   "start": 2100.77,
+   "end": 2103.81,
+   "speaker": null,
+   "text": "Then go on one single for loops, double for loops."
+  },
+  {
+   "start": 2104.23,
+   "end": 2105.83,
+   "speaker": null,
+   "text": "You go a bit gradually on that."
+  },
+  {
+   "start": 2105.83,
+   "end": 2112.99,
+   "speaker": null,
+   "text": "And we currently make a pull request with the recommended changes, so we still want the developer to validate."
+  },
+  {
+   "start": 2113.33,
+   "end": 2119.73,
+   "speaker": null,
+   "text": "those changes because you know you cannot take that risk and also from a psychology perspective"
+  },
+  {
+   "start": 2119.73,
+   "end": 2124.05,
+   "speaker": null,
+   "text": "if you have a tool there that you consider this is my performance expert and tells you"
+  },
+  {
+   "start": 2124.05,
+   "end": 2131.03,
+   "speaker": null,
+   "text": "at the end hey make those three changes that you can verify it's not different from if we change"
+  },
+  {
+   "start": 2131.03,
+   "end": 2135.77,
+   "speaker": null,
+   "text": "the name of the tool and put the developer name and make a pull request that person will not know"
+  },
+  {
+   "start": 2135.77,
+   "end": 2141.29,
+   "speaker": null,
+   "text": "where this pull request came from right so so you you follow the same process that's how we see it"
+  },
+  {
+   "start": 2141.29,
+   "end": 2166.21,
+   "speaker": null,
+   "text": "Something that I'm kind of getting in what you're saying as well, which I know is often a misconception that I run into when I'm either doing workshops or working hands on with people with generative models, is there's typically this misconception that you need to package everything into a single prompt and then output your final result."
+  },
+  {
+   "start": 2166.21,
+   "end": 2167.91,
+   "speaker": null,
+   "text": "It's a sort of one step thing."
+  },
+  {
+   "start": 2168.03,
+   "end": 2174.43,
+   "speaker": null,
+   "text": "I'm getting the sense that, you know, your workflow, for one, it probably involves, you"
+  },
+  {
+   "start": 2174.43,
+   "end": 2180.33,
+   "speaker": null,
+   "text": "know, multiple calls throughout the code base because of the context size, I would"
+  },
+  {
+   "start": 2180.33,
+   "end": 2182.11,
+   "speaker": null,
+   "text": "assume is partly because of that."
+  },
+  {
+   "start": 2182.11,
+   "end": 2188.29,
+   "speaker": null,
+   "text": "But then also you mentioned this kind of iterative element where, hey, there's kind of big rocks"
+  },
+  {
+   "start": 2188.29,
+   "end": 2191.55,
+   "speaker": null,
+   "text": "that you can move that are the sort of worst offending areas."
+  },
+  {
+   "start": 2191.93,
+   "end": 2194.43,
+   "speaker": null,
+   "text": "So there's hierarchy in that respect."
+  },
+  {
+   "start": 2194.43,
+   "end": 2214.83,
+   "speaker": null,
+   "text": "But also, it seems like, let's just assume, I know it's not a good assumption, but if we assume that a person's code base is fully tested, integration tests, unit tests, it seems like this is something you could just loop over and over and over and over again to get increasing optimizations, probably with diminishing return."
+  },
+  {
+   "start": 2215.31,
+   "end": 2220.93,
+   "speaker": null,
+   "text": "Could you speak a little bit to how you as a team think about that chaining element,"
+  },
+  {
+   "start": 2221.03,
+   "end": 2222.53,
+   "speaker": null,
+   "text": "I guess would be the way to say it."
+  },
+  {
+   "start": 2222.77,
+   "end": 2225.35,
+   "speaker": null,
+   "text": "And then also maybe iterative element."
+  },
+  {
+   "start": 2225.61,
+   "end": 2231.05,
+   "speaker": null,
+   "text": "First of all, the way we have presented this, like, let's say you take the original version"
+  },
+  {
+   "start": 2231.05,
+   "end": 2231.57,
+   "speaker": null,
+   "text": "of a code."
+  },
+  {
+   "start": 2232.03,
+   "end": 2233.19,
+   "speaker": null,
+   "text": "There are two approaches there."
+  },
+  {
+   "start": 2233.33,
+   "end": 2240.09,
+   "speaker": null,
+   "text": "It's one, I apply one LLM and take the first three, four suggestions of this LLM, right?"
+  },
+  {
+   "start": 2240.59,
+   "end": 2242.55,
+   "speaker": null,
+   "text": "And then apply which one works."
+  },
+  {
+   "start": 2242.55,
+   "end": 2255.79,
+   "speaker": null,
+   "text": "Like even on the papers on how good they are on the code base, they will say the first top five recommendations from the LLM, three out of five outperformed, something like this."
+  },
+  {
+   "start": 2255.83,
+   "end": 2259.15,
+   "speaker": null,
+   "text": "So it's not a one chance apply the LLM, et cetera."
+  },
+  {
+   "start": 2259.67,
+   "end": 2266.45,
+   "speaker": null,
+   "text": "Now, the best approach from what we have seen is you get the first version, you apply the first version."
+  },
+  {
+   "start": 2266.45,
+   "end": 2273.49,
+   "speaker": null,
+   "text": "And if you have the ability to get feedback from what you applied, that is where those LLMs are very, very good."
+  },
+  {
+   "start": 2273.57,
+   "end": 2275.75,
+   "speaker": null,
+   "text": "So, for example, you say, optimize this code."
+  },
+  {
+   "start": 2276.19,
+   "end": 2282.61,
+   "speaker": null,
+   "text": "You try to pass the unit tests or you try to compile your code and you get the compilation error message."
+  },
+  {
+   "start": 2282.99,
+   "end": 2290.17,
+   "speaker": null,
+   "text": "Then you go back automatically to the LLM and say, the recommendation you gave me didn't pass because of this error."
+  },
+  {
+   "start": 2290.27,
+   "end": 2292.51,
+   "speaker": null,
+   "text": "And then they can give you better."
+  },
+  {
+   "start": 2292.51,
+   "end": 2297.17,
+   "speaker": null,
+   "text": "It's like the Wolverine technique, or I think somebody did a demo where they were showing"
+  },
+  {
+   "start": 2297.17,
+   "end": 2298.75,
+   "speaker": null,
+   "text": "how you can compile and learn."
+  },
+  {
+   "start": 2299.51,
+   "end": 2303.95,
+   "speaker": null,
+   "text": "And because this is also, if you think how you are using those LLMs, let's say, write"
+  },
+  {
+   "start": 2303.95,
+   "end": 2306.95,
+   "speaker": null,
+   "text": "my email, they recommend, they say, sorry, this is too official."
+  },
+  {
+   "start": 2307.11,
+   "end": 2308.27,
+   "speaker": null,
+   "text": "I want it a bit more friendly."
+  },
+  {
+   "start": 2308.75,
+   "end": 2313.23,
+   "speaker": null,
+   "text": "This is, I believe, currently the best approach."
+  },
+  {
+   "start": 2313.43,
+   "end": 2316.15,
+   "speaker": null,
+   "text": "So it's like an iterative approach."
+  },
+  {
+   "start": 2316.35,
+   "end": 2320.65,
+   "speaker": null,
+   "text": "If you have a way to measure and give the feedback back, you can have the best result."
+  },
+  {
+   "start": 2320.65,
+   "end": 2323.81,
+   "speaker": null,
+   "text": "Like if we take the logs and give it to the LLM, we'll have even better."
+  },
+  {
+   "start": 2324.05,
+   "end": 2326.15,
+   "speaker": null,
+   "text": "But even if you say, hey, sorry, this is not good."
+  },
+  {
+   "start": 2326.21,
+   "end": 2327.01,
+   "speaker": null,
+   "text": "Give me something better."
+  },
+  {
+   "start": 2327.19,
+   "end": 2330.37,
+   "speaker": null,
+   "text": "It will, again, try to improve in the context."
+  },
+  {
+   "start": 2331.23,
+   "end": 2336.75,
+   "speaker": null,
+   "text": "You can even do things like, again, I think I was in a presentation on the LankChain"
+  },
+  {
+   "start": 2336.75,
+   "end": 2341.53,
+   "speaker": null,
+   "text": "and a similar one, where you can combine two, three versions of different LLMs."
+  },
+  {
+   "start": 2341.53,
+   "end": 2345.15,
+   "speaker": null,
+   "text": "And in the three base, you can have three and then combine them."
+  },
+  {
+   "start": 2345.23,
+   "end": 2346.55,
+   "speaker": null,
+   "text": "Say, take context from here."
+  },
+  {
+   "start": 2346.63,
+   "end": 2347.49,
+   "speaker": null,
+   "text": "This work didn't work."
+  },
+  {
+   "start": 2347.55,
+   "end": 2349.01,
+   "speaker": null,
+   "text": "So there are different approaches."
+  },
+  {
+   "start": 2349.59,
+   "end": 2350.59,
+   "speaker": null,
+   "text": "You just stole my question."
+  },
+  {
+   "start": 2350.65,
+   "end": 2355.39,
+   "speaker": null,
+   "text": "right out of my mouth. I was going to ask that to multiple LLMs and integrated. I was kind of"
+  },
+  {
+   "start": 2355.39,
+   "end": 2359.45,
+   "speaker": null,
+   "text": "wondering how you were thinking about that because you were addressing like when one LLM gave you"
+  },
+  {
+   "start": 2359.45,
+   "end": 2365.31,
+   "speaker": null,
+   "text": "multiple points back in terms of optimization and you're trying those out and kind of how you might"
+  },
+  {
+   "start": 2365.31,
+   "end": 2369.97,
+   "speaker": null,
+   "text": "extend that to multiple LLMs because we're getting in this world with an increasing number. We're"
+  },
+  {
+   "start": 2369.97,
+   "end": 2375.87,
+   "speaker": null,
+   "text": "going to just be awash in LLMs before long. And as you have so many APIs or so many deployments"
+  },
+  {
+   "start": 2375.87,
+   "end": 2380.29,
+   "speaker": null,
+   "text": "available to you, how does that change you? You know, it sounds like your workflow would work for"
+  },
+  {
+   "start": 2380.29,
+   "end": 2385.53,
+   "speaker": null,
+   "text": "that regardless. But, you know, does that add value or do you think there's diminishing returns"
+  },
+  {
+   "start": 2385.53,
+   "end": 2390.85,
+   "speaker": null,
+   "text": "as you keep adding LLMs into it? No, I think there is a value and also it gives a flexibility"
+  },
+  {
+   "start": 2390.85,
+   "end": 2397.43,
+   "speaker": null,
+   "text": "to the user to always not be locked to a single LLM. Like if you, for example, it may be different"
+  },
+  {
+   "start": 2397.43,
+   "end": 2404.31,
+   "speaker": null,
+   "text": "user. It may be pricing issue. It may be a new model this week can have bigger token size. It"
+  },
+  {
+   "start": 2404.31,
+   "end": 2405.79,
+   "speaker": null,
+   "text": "may be the performance of this."
+  },
+  {
+   "start": 2405.85,
+   "end": 2409.29,
+   "speaker": null,
+   "text": "So you cannot rely on one single LLM."
+  },
+  {
+   "start": 2409.41,
+   "end": 2412.87,
+   "speaker": null,
+   "text": "Nowadays, because it's so easy to build LLMs"
+  },
+  {
+   "start": 2412.87,
+   "end": 2414.03,
+   "speaker": null,
+   "text": "if you have the data,"
+  },
+  {
+   "start": 2414.69,
+   "end": 2416.33,
+   "speaker": null,
+   "text": "our business doesn't depend on,"
+  },
+  {
+   "start": 2416.45,
+   "end": 2417.69,
+   "speaker": null,
+   "text": "hey, we have the best LLM"
+  },
+  {
+   "start": 2417.69,
+   "end": 2420.01,
+   "speaker": null,
+   "text": "and somebody else suddenly in a week"
+  },
+  {
+   "start": 2420.01,
+   "end": 2421.99,
+   "speaker": null,
+   "text": "can give you a better LLM"
+  },
+  {
+   "start": 2421.99,
+   "end": 2423.15,
+   "speaker": null,
+   "text": "and then you are out of business"
+  },
+  {
+   "start": 2423.15,
+   "end": 2424.55,
+   "speaker": null,
+   "text": "because you need to spend 100 million"
+  },
+  {
+   "start": 2424.55,
+   "end": 2426.05,
+   "speaker": null,
+   "text": "to train on CPUs."
+  },
+  {
+   "start": 2426.29,
+   "end": 2429.13,
+   "speaker": null,
+   "text": "So in our case, combining LLMs,"
+  },
+  {
+   "start": 2429.31,
+   "end": 2432.17,
+   "speaker": null,
+   "text": "using LLMs and having that workflow,"
+  },
+  {
+   "start": 2432.17,
+   "end": 2439.19,
+   "speaker": null,
+   "text": "LLM agnostic. It's a way that you can utilize. Now, if people pay for better LLMs and access,"
+  },
+  {
+   "start": 2439.35,
+   "end": 2444.17,
+   "speaker": null,
+   "text": "then the result is better. Here, though, we have to mention one issue, which a lot of people may"
+  },
+  {
+   "start": 2444.17,
+   "end": 2451.09,
+   "speaker": null,
+   "text": "not know. It is a bit tricky when you use output from one LLM or the other LLM. So there are IP"
+  },
+  {
+   "start": 2451.09,
+   "end": 2456.33,
+   "speaker": null,
+   "text": "issues, et cetera. So you cannot, we are also investigating exactly. Yeah, but you cannot use,"
+  },
+  {
+   "start": 2456.33,
+   "end": 2464.05,
+   "speaker": null,
+   "text": "in theory, ChatGPT output to fine-tune LAMA in a commercial setting. Maybe, you know, the Alpaca"
+  },
+  {
+   "start": 2464.05,
+   "end": 2469.61,
+   "speaker": null,
+   "text": "paper, I think the first one showed that you can say to ChatGPT, give me examples, then fine-tune"
+  },
+  {
+   "start": 2469.61,
+   "end": 2475.73,
+   "speaker": null,
+   "text": "another model and then have it. But you are not allowed on a commercial side. But I'm sure there"
+  },
+  {
+   "start": 2475.73,
+   "end": 2480.99,
+   "speaker": null,
+   "text": "may be two open source LLMs eventually that you will use. As far as you have the framework,"
+  },
+  {
+   "start": 2480.99,
+   "end": 2484.27,
+   "speaker": null,
+   "text": "then we allow those things to happen."
+  },
+  {
+   "start": 2484.83,
+   "end": 2488.43,
+   "speaker": null,
+   "text": "As we kind of near the end of our conversation here,"
+  },
+  {
+   "start": 2488.69,
+   "end": 2493.07,
+   "speaker": null,
+   "text": "I'm wondering if you can paint a bit of a picture for us"
+  },
+  {
+   "start": 2493.07,
+   "end": 2495.73,
+   "speaker": null,
+   "text": "from your perspective as someone working day-to-day"
+  },
+  {
+   "start": 2495.73,
+   "end": 2499.29,
+   "speaker": null,
+   "text": "in developer tools that are AI-driven."
+  },
+  {
+   "start": 2500.05,
+   "end": 2503.29,
+   "speaker": null,
+   "text": "What are some of the most exciting things"
+  },
+  {
+   "start": 2503.29,
+   "end": 2505.01,
+   "speaker": null,
+   "text": "that keep you up at night"
+  },
+  {
+   "start": 2505.01,
+   "end": 2507.81,
+   "speaker": null,
+   "text": "as you look forward to sort of the next year?"
+  },
+  {
+   "start": 2508.43,
+   "end": 2510.01,
+   "speaker": null,
+   "text": "It could be things you're working on,"
+  },
+  {
+   "start": 2510.01,
+   "end": 2514.09,
+   "speaker": null,
+   "text": "but it might just be generally how this field is developing."
+  },
+  {
+   "start": 2514.37,
+   "end": 2518.67,
+   "speaker": null,
+   "text": "What's really exciting for you as a person building these sorts of tools"
+  },
+  {
+   "start": 2518.67,
+   "end": 2520.63,
+   "speaker": null,
+   "text": "as you look to the next year or so?"
+  },
+  {
+   "start": 2521.21,
+   "end": 2527.35,
+   "speaker": null,
+   "text": "I personally believe that this is the start of the power of this technology."
+  },
+  {
+   "start": 2527.59,
+   "end": 2531.17,
+   "speaker": null,
+   "text": "We already see how much it has changed the way people are coding."
+  },
+  {
+   "start": 2531.89,
+   "end": 2535.85,
+   "speaker": null,
+   "text": "What I want to see, and I see more and more things make it,"
+  },
+  {
+   "start": 2535.85,
+   "end": 2542.11,
+   "speaker": null,
+   "text": "And like people nowadays want to use like talk, speech to text and then code, these"
+  },
+  {
+   "start": 2542.11,
+   "end": 2547.17,
+   "speaker": null,
+   "text": "kind of things like they're trying to make developers even lazier, you know, these kind"
+  },
+  {
+   "start": 2547.17,
+   "end": 2547.61,
+   "speaker": null,
+   "text": "of things."
+  },
+  {
+   "start": 2548.15,
+   "end": 2553.71,
+   "speaker": null,
+   "text": "So from my perspective, from what we are trying to do, I want us to what we are in"
+  },
+  {
+   "start": 2553.71,
+   "end": 2559.09,
+   "speaker": null,
+   "text": "the process of looking open source project, going through our platform and really get"
+  },
+  {
+   "start": 2559.09,
+   "end": 2562.15,
+   "speaker": null,
+   "text": "great optimization that we can give to the community."
+  },
+  {
+   "start": 2562.15,
+   "end": 2576.47,
+   "speaker": null,
+   "text": "So, for example, if I can get a very slow machine learning library, 30%, 40% all automatically, make a pull request, show to the people how easily we can optimize the speed and everybody can benefit from that."
+  },
+  {
+   "start": 2576.97,
+   "end": 2590.65,
+   "speaker": null,
+   "text": "And it excites me to know that we still haven't found out what are the limitations of the current technology and how much inefficient code is outside there."
+  },
+  {
+   "start": 2590.65,
+   "end": 2609.27,
+   "speaker": null,
+   "text": "And I'm excited to find out how much we can improve in an automatic way, like, I don't know, Redis, these kind of things that everybody's using in their own day, because they can make our laptop faster, like already my phone is going crazy."
+  },
+  {
+   "start": 2609.63,
+   "end": 2615.63,
+   "speaker": null,
+   "text": "And yeah, that's what this combination of LLMs and coding is something very, very exciting."
+  },
+  {
+   "start": 2615.75,
+   "end": 2620.01,
+   "speaker": null,
+   "text": "Because we don't know the limitations of this, that's what I want to find out."
+  },
+  {
+   "start": 2620.01,
+   "end": 2643.59,
+   "speaker": null,
+   "text": "That's awesome. Well, we will certainly be on the edge of our seat as you're exploring those limitations and those possibilities. Really appreciate you joining us, Mike. It's been a great conversation. And I'm very much looking forward to my code running faster, despite my ignorance of how to make it do that. So thank you so much. And we'll talk to you soon."
+  },
+  {
+   "start": 2643.69,
+   "end": 2644.13,
+   "speaker": null,
+   "text": "Thanks a lot."
+  },
+  {
+   "start": 2644.35,
+   "end": 2645.23,
+   "speaker": null,
+   "text": "Thank you. Thank you, guys."
+  },
+  {
+   "start": 2645.23,
+   "end": 2660.5,
+   "speaker": null,
+   "text": "thank you for listening to practical ai your next step is to subscribe now if you haven't already"
+  },
+  {
+   "start": 2660.5,
+   "end": 2666.1,
+   "speaker": null,
+   "text": "and if you're a longtime listener of the show help us reach more people by sharing practical ai with"
+  },
+  {
+   "start": 2666.1,
+   "end": 2671.0,
+   "speaker": null,
+   "text": "your friends and colleagues thanks once again to fastly and fly for partnering with us to bring"
+  },
+  {
+   "start": 2671.0,
+   "end": 2677.84,
+   "speaker": null,
+   "text": "you all change talk podcasts check out what they're up to at fastly.com and fly.io and to our beat"
+  },
+  {
+   "start": 2677.84,
+   "end": 2682.18,
+   "speaker": null,
+   "text": "freaking residents breakmaster cylinder for continuously cranking out the best beats in the"
+  },
+  {
+   "start": 2682.18,
+   "end": 2686.98,
+   "speaker": null,
+   "text": "is that's all for now we'll talk to you again next time"
+  }
+ ]
+}

@@ -1,0 +1,2844 @@
+{
+ "filename": "2da1ec3aa4648e0c",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Generative models: exploration to deployment"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: What is the model lifecycle like for experimenting with and then deploying generative AI models? Although there are some similarities, this lifecycle differs somewhat from previous data science practices in that models are typically not trained from scratch (or even"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "fine-tuned). Chris and Daniel give a high level overview in this effort and discuss model optimization and serving. Sponsors: Neo4j – NODES 2023 is coming in October! Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "fly.io/changelog and check out the speedrun in their docs. Featuring: Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: BigDL Article: Making LLMs even more accessible with bitsandbytes, 4-bit quantization and QLoRA Previous episode: Running large models"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "on CPUs Baseten’s Truss Seldon Hugging Face’s TGI Intel Gaudi 2 Intel TDX Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.77,
+   "end": 8.59,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.17,
+   "end": 18.71,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.15,
+   "end": 24.59,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.89,
+   "end": 26.69,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 26.69,
+   "end": 32.01,
+   "speaker": null,
+   "text": "And to our friends at Fly, deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.39,
+   "end": 33.65,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.97,
+   "end": 36.01,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 43.3,
+   "end": 47.72,
+   "speaker": null,
+   "text": "Welcome to another Fully Connected episode of the Practical AI podcast."
+  },
+  {
+   "start": 48.3,
+   "end": 54.06,
+   "speaker": null,
+   "text": "In these episodes, Chris and I keep you fully connected with a bunch of different things"
+  },
+  {
+   "start": 54.06,
+   "end": 57.48,
+   "speaker": null,
+   "text": "that are happening in the AI and machine learning community."
+  },
+  {
+   "start": 58.0,
+   "end": 61.98,
+   "speaker": null,
+   "text": "And we talk through some things to help you level up your machine learning game."
+  },
+  {
+   "start": 62.44,
+   "end": 64.0,
+   "speaker": null,
+   "text": "My name is Daniel Whitenack."
+  },
+  {
+   "start": 64.1,
+   "end": 69.9,
+   "speaker": null,
+   "text": "I am a founder at Prediction Guard, and I'm joined as always by my co-host, Chris Benson,"
+  },
+  {
+   "start": 70.36,
+   "end": 72.4,
+   "speaker": null,
+   "text": "who is a tech strategist at Lockheed Martin."
+  },
+  {
+   "start": 72.4,
+   "end": 73.54,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 73.74,
+   "end": 75.72,
+   "speaker": null,
+   "text": "I'm doing great today, Daniel. How's it going?"
+  },
+  {
+   "start": 76.2,
+   "end": 81.6,
+   "speaker": null,
+   "text": "It's going good. You know, this week I was, well, it's been an interesting couple of weeks for me"
+  },
+  {
+   "start": 81.6,
+   "end": 91.04,
+   "speaker": null,
+   "text": "in that I was at the Intel Innovation Conference out in San Jose the week before last. And then"
+  },
+  {
+   "start": 91.04,
+   "end": 97.06,
+   "speaker": null,
+   "text": "this week I was at the Go Programming Language Conference called GopherCon and taught a workshop"
+  },
+  {
+   "start": 97.06,
+   "end": 104.64,
+   "speaker": null,
+   "text": "there and so that was really enjoyable so two weeks in sunny california or mostly sunny california i"
+  },
+  {
+   "start": 104.64,
+   "end": 110.52,
+   "speaker": null,
+   "text": "guess that was really cool so maybe even just highlighting a couple of cool things that are"
+  },
+  {
+   "start": 110.52,
+   "end": 117.12,
+   "speaker": null,
+   "text": "happening in in those communities at intel there were a couple of things that were highlighted"
+  },
+  {
+   "start": 117.12,
+   "end": 125.48,
+   "speaker": null,
+   "text": "that might be of interest one is it seems like their intel is really diving into the idea of"
+  },
+  {
+   "start": 125.48,
+   "end": 132.2,
+   "speaker": null,
+   "text": "AI enabled applications on your local machine which I know is something we might talk about"
+  },
+  {
+   "start": 132.2,
+   "end": 139.02,
+   "speaker": null,
+   "text": "a little bit in this show in particular that is like hey if I want to build a desktop application"
+  },
+  {
+   "start": 139.02,
+   "end": 147.86,
+   "speaker": null,
+   "text": "that people actually run on their laptop and I want that to run stable diffusion as part of the"
+  },
+  {
+   "start": 147.86,
+   "end": 153.76,
+   "speaker": null,
+   "text": "application and not you know reach out over the network to some API how would I build that and"
+  },
+  {
+   "start": 153.76,
+   "end": 160.92,
+   "speaker": null,
+   "text": "what would those sort of like AI PCs is I think what what they're calling them what would those"
+  },
+  {
+   "start": 160.92,
+   "end": 165.06,
+   "speaker": null,
+   "text": "have to look like and they're they're thinking about that with some of their processors which"
+  },
+  {
+   "start": 165.06,
+   "end": 170.96,
+   "speaker": null,
+   "text": "is interesting and then on the data center side they had a bunch of things including announcing"
+  },
+  {
+   "start": 170.96,
+   "end": 179.12,
+   "speaker": null,
+   "text": "the Intel developer cloud which is cool because you can go on there similar to other cloud"
+  },
+  {
+   "start": 179.12,
+   "end": 186.44,
+   "speaker": null,
+   "text": "environments and spin up either a vm or actually a connect to a bare metal instance that has their"
+  },
+  {
+   "start": 186.44,
+   "end": 193.24,
+   "speaker": null,
+   "text": "latest generation of processors including these gaudi 2 processors which are from habana labs they"
+  },
+  {
+   "start": 193.24,
+   "end": 200.6,
+   "speaker": null,
+   "text": "were acquired by intel i forget when but they have so they would be sort of on the data center side"
+  },
+  {
+   "start": 200.6,
+   "end": 205.7,
+   "speaker": null,
+   "text": "you're running accelerated workloads on these and we're actually running some of our prediction"
+  },
+  {
+   "start": 205.7,
+   "end": 211.16,
+   "speaker": null,
+   "text": "guard stuff on these gaudi processors and seeing really great performance so those are a couple"
+  },
+  {
+   "start": 211.16,
+   "end": 216.82,
+   "speaker": null,
+   "text": "things highlighted from there and yeah i don't know have you heard those themes in in your"
+  },
+  {
+   "start": 216.82,
+   "end": 222.52,
+   "speaker": null,
+   "text": "conversation as well in terms of either new processors advances in data center technology"
+  },
+  {
+   "start": 222.52,
+   "end": 231.18,
+   "speaker": null,
+   "text": "or this kind of local inference side of things i have quite a bit actually um and i'm certainly"
+  },
+  {
+   "start": 231.18,
+   "end": 235.88,
+   "speaker": null,
+   "text": "not an expert on microelectronics by any stretch, but I have friends who are and listen to them"
+  },
+  {
+   "start": 235.88,
+   "end": 242.06,
+   "speaker": null,
+   "text": "closely when they talk. There's a bit of an ongoing revolution on the microprocessor side."
+  },
+  {
+   "start": 242.6,
+   "end": 248.7,
+   "speaker": null,
+   "text": "And so many of us that have been in the AI world for a long time, there have been, for instance,"
+  },
+  {
+   "start": 248.88,
+   "end": 254.44,
+   "speaker": null,
+   "text": "GPUs from NVIDIA have been kind of a core to that. But there's a lot of chip types that have"
+  },
+  {
+   "start": 254.44,
+   "end": 260.5,
+   "speaker": null,
+   "text": "been coming out by a number of different vendors to compete with that. Famously, Google was probably"
+  },
+  {
+   "start": 260.5,
+   "end": 266.5,
+   "speaker": null,
+   "text": "the first one well known with their tpus tensor processing units but there's all sorts of"
+  },
+  {
+   "start": 266.5,
+   "end": 271.9,
+   "speaker": null,
+   "text": "specialized chips and chiplets that are coming out that that are enabling these types of things"
+  },
+  {
+   "start": 271.9,
+   "end": 277.46,
+   "speaker": null,
+   "text": "so i think intel is definitely one of the global leaders in that and looking forward to having"
+  },
+  {
+   "start": 277.46,
+   "end": 283.04,
+   "speaker": null,
+   "text": "it'll be nice when everyone's laptops and phones and everything are all completely equipped with"
+  },
+  {
+   "start": 283.04,
+   "end": 287.8,
+   "speaker": null,
+   "text": "everything they need yeah yeah it's super interesting especially for use cases where"
+  },
+  {
+   "start": 287.8,
+   "end": 295.54,
+   "speaker": null,
+   "text": "it's like your personal assistant, AI-enabled personal assistant that really is tied to"
+  },
+  {
+   "start": 295.54,
+   "end": 302.22,
+   "speaker": null,
+   "text": "you personally. Applications like that, I think you'd want to run a lot of those things locally"
+  },
+  {
+   "start": 302.22,
+   "end": 307.58,
+   "speaker": null,
+   "text": "and not be sending a lot of that data all around. So that's kind of interesting. They also"
+  },
+  {
+   "start": 307.58,
+   "end": 315.84,
+   "speaker": null,
+   "text": "talked a lot about confidential computing, which is an interesting topic that I think maybe some of"
+  },
+  {
+   "start": 315.84,
+   "end": 322.44,
+   "speaker": null,
+   "text": "our audience at least wouldn't be familiar with as much from what we talk on this show about but it"
+  },
+  {
+   "start": 322.44,
+   "end": 329.54,
+   "speaker": null,
+   "text": "is very connected to the AI world in the sense that if you are running kind of secure workloads"
+  },
+  {
+   "start": 329.54,
+   "end": 335.52,
+   "speaker": null,
+   "text": "through AI models whether you're doing that on NVIDIA chips or other chips like we've talked"
+  },
+  {
+   "start": 335.52,
+   "end": 345.74,
+   "speaker": null,
+   "text": "about there are ways and toolkits to enable you to actually secure the environments that you are"
+  },
+  {
+   "start": 345.74,
+   "end": 352.88,
+   "speaker": null,
+   "text": "running those models in and actually provide attestation to know that nothing has been tampered"
+  },
+  {
+   "start": 352.88,
+   "end": 358.26,
+   "speaker": null,
+   "text": "with inside of those kind of secure environments. So I'm going to surprise you. I actually know"
+  },
+  {
+   "start": 358.26,
+   "end": 362.16,
+   "speaker": null,
+   "text": "quite a lot about that. Those are trusted execution environments. Let's just say I've"
+  },
+  {
+   "start": 362.16,
+   "end": 368.14,
+   "speaker": null,
+   "text": "touched on those quite a lot. I think Intel's version is like TDX trusted. Yeah, it's something"
+  },
+  {
+   "start": 368.14,
+   "end": 372.1,
+   "speaker": null,
+   "text": "they have a couple of different versions. That's the one that's out in the marketplace right now."
+  },
+  {
+   "start": 372.1,
+   "end": 385.72,
+   "speaker": null,
+   "text": "But yeah, it's the idea of ensuring that when you normally, if you're running a program for audience, if you're running a program and it has to transit, obviously, from system to system, every system has a processor it's processing on."
+  },
+  {
+   "start": 385.72,
+   "end": 393.0,
+   "speaker": null,
+   "text": "And even if you're running encryption at the application layer, you have to unwrap that encryption for the processing to happen in the chip."
+  },
+  {
+   "start": 393.54,
+   "end": 406.58,
+   "speaker": null,
+   "text": "An adversary, you know, if it's on the order of a major nation state, has the ability to steal unencrypted information that had been encrypted in transit straight out of the processor memory."
+  },
+  {
+   "start": 406.58,
+   "end": 413.84,
+   "speaker": null,
+   "text": "and intel and other vendors are starting to push trusted execution environments and products and"
+  },
+  {
+   "start": 413.84,
+   "end": 420.2,
+   "speaker": null,
+   "text": "services around that which protects and guarantees the safety of that data inside the processor"
+  },
+  {
+   "start": 420.2,
+   "end": 426.16,
+   "speaker": null,
+   "text": "something i've spent some time on actually yeah it's super interesting and i think even the cto"
+  },
+  {
+   "start": 426.16,
+   "end": 433.5,
+   "speaker": null,
+   "text": "and his talk had like a t-shirt that sort of had a venn diagram kind of thing between like security"
+  },
+  {
+   "start": 433.5,
+   "end": 440.24,
+   "speaker": null,
+   "text": "and AI. And at the intersection of that is a lot of, you know, what he talked about this sort of"
+  },
+  {
+   "start": 440.24,
+   "end": 446.76,
+   "speaker": null,
+   "text": "idea that, hey, whatever hardware you're running on, if you can combine AI workloads with these"
+  },
+  {
+   "start": 446.76,
+   "end": 452.58,
+   "speaker": null,
+   "text": "sort of trusted or confidential computing ideas, that can be very powerful and take care of at"
+  },
+  {
+   "start": 452.58,
+   "end": 459.9,
+   "speaker": null,
+   "text": "least some of the security and privacy concerns that people have with AI workloads in general,"
+  },
+  {
+   "start": 459.9,
+   "end": 465.66,
+   "speaker": null,
+   "text": "which is cool so yeah the two are converging in a big way because while trusted execution"
+  },
+  {
+   "start": 465.66,
+   "end": 471.7,
+   "speaker": null,
+   "text": "environments which are referred to as tees have been around for years in processors now that we"
+  },
+  {
+   "start": 471.7,
+   "end": 477.98,
+   "speaker": null,
+   "text": "are having large federated workflows which is really classic on cloud-based ai jobs where you're"
+  },
+  {
+   "start": 477.98,
+   "end": 483.74,
+   "speaker": null,
+   "text": "where you're distributing an ai inference or training across many many systems you with very"
+  },
+  {
+   "start": 483.74,
+   "end": 489.4,
+   "speaker": null,
+   "text": "very important data that you would not want to get into an adversary's hands, that federation"
+  },
+  {
+   "start": 489.4,
+   "end": 495.98,
+   "speaker": null,
+   "text": "is really kind of pushing AI and chip providers together in that way to guarantee that."
+  },
+  {
+   "start": 495.98,
+   "end": 500.7,
+   "speaker": null,
+   "text": "We didn't see lots of workloads that would be falling in that category until we hit the"
+  },
+  {
+   "start": 500.7,
+   "end": 502.58,
+   "speaker": null,
+   "text": "AI space and it's chock full of them."
+  },
+  {
+   "start": 503.08,
+   "end": 507.42,
+   "speaker": null,
+   "text": "So I keep remembering things that happened over the past couple of weeks while I've"
+  },
+  {
+   "start": 507.42,
+   "end": 512.52,
+   "speaker": null,
+   "text": "been traveling and people have mentioned, but one maybe other noteworthy thing for people"
+  },
+  {
+   "start": 512.52,
+   "end": 519.58,
+   "speaker": null,
+   "text": "to be aware of on the more of the infrastructure side, which I think we will talk a little bit"
+  },
+  {
+   "start": 519.58,
+   "end": 525.9,
+   "speaker": null,
+   "text": "more about in this episode, is that Cloudflare announced their workers AI. And I think this is"
+  },
+  {
+   "start": 525.9,
+   "end": 535.44,
+   "speaker": null,
+   "text": "the latest in this sort of series of serverless GPU solutions. So these worker AIs are Cloudflare's"
+  },
+  {
+   "start": 535.44,
+   "end": 542.3,
+   "speaker": null,
+   "text": "version of the serverless GPU type environment that we've talked about with things like"
+  },
+  {
+   "start": 542.3,
+   "end": 549.96,
+   "speaker": null,
+   "text": "modal or base 10 or banana there's a lot of these coming out but i think it's worth noting that a"
+  },
+  {
+   "start": 549.96,
+   "end": 556.86,
+   "speaker": null,
+   "text": "very large player like cloudflare is now kind of dipping into this serverless gpu space which i"
+  },
+  {
+   "start": 556.86,
+   "end": 563.7,
+   "speaker": null,
+   "text": "think also signals that we'll be kind of seeing in the cloud side more and more push towards"
+  },
+  {
+   "start": 563.7,
+   "end": 571.66,
+   "speaker": null,
+   "text": "serverless gpu workloads and environments that support that interesting very interesting well"
+  },
+  {
+   "start": 571.66,
+   "end": 582.54,
+   "speaker": null,
+   "text": "Well, that's a bunch of infrastructure and confidential infrastructure and computing and security stuff that has crossed our paths in the past couple of weeks."
+  },
+  {
+   "start": 582.54,
+   "end": 601.62,
+   "speaker": null,
+   "text": "But one of the questions that you asked me leading up to this recording was about things are moving so fast and I think deploying and managing an AI workload may look different now than it even looked six months ago."
+  },
+  {
+   "start": 601.62,
+   "end": 617.18,
+   "speaker": null,
+   "text": "And it's been a while since we talked through the kind of developer or technical team perspective on how you might, if you want to use one of these models that's coming out all the time."
+  },
+  {
+   "start": 617.4,
+   "end": 625.18,
+   "speaker": null,
+   "text": "So Mistral AI's model just came out, the ones that received huge, amazing amount of funding just earlier in June."
+  },
+  {
+   "start": 625.18,
+   "end": 626.96,
+   "speaker": null,
+   "text": "And now they have their first model out."
+  },
+  {
+   "start": 627.06,
+   "end": 629.8,
+   "speaker": null,
+   "text": "It's released Apache 2, so you can download it."
+  },
+  {
+   "start": 629.8,
+   "end": 640.72,
+   "speaker": null,
+   "text": "So the question is, let's say you want to use one of these great models that's coming out these days and you want to host it in your company's infrastructure or even just play around with it as a developer."
+  },
+  {
+   "start": 641.14,
+   "end": 643.4,
+   "speaker": null,
+   "text": "What does that look like currently?"
+  },
+  {
+   "start": 643.76,
+   "end": 649.14,
+   "speaker": null,
+   "text": "Because there's also, along with these models that are coming out, new tooling that's coming out all the time."
+  },
+  {
+   "start": 649.14,
+   "end": 655.38,
+   "speaker": null,
+   "text": "so what does that look like these days and what are the various options and things to consider"
+  },
+  {
+   "start": 655.38,
+   "end": 661.18,
+   "speaker": null,
+   "text": "as you're interacting with these models and considering even hosting them yourself or"
+  },
+  {
+   "start": 661.18,
+   "end": 666.36,
+   "speaker": null,
+   "text": "integrating them in your own infrastructure that's a fair question because it's been it's"
+  },
+  {
+   "start": 666.36,
+   "end": 671.18,
+   "speaker": null,
+   "text": "been a while since we talked through some of the infrastructure i think chris it has and for what"
+  },
+  {
+   "start": 671.18,
+   "end": 675.64,
+   "speaker": null,
+   "text": "it's worth i'm going to brag on you for a second since i know that you would not do that to yourself"
+  },
+  {
+   "start": 675.64,
+   "end": 683.26,
+   "speaker": null,
+   "text": "with daniel uh being the founder of prediction guard this is a topic that he is like global expert"
+  },
+  {
+   "start": 683.26,
+   "end": 687.76,
+   "speaker": null,
+   "text": "in really really knows what he's doing and as we were talking about i've had so many people"
+  },
+  {
+   "start": 687.76,
+   "end": 692.6,
+   "speaker": null,
+   "text": "asking me these questions that daniel was just talking about lately and i was like well you know"
+  },
+  {
+   "start": 692.6,
+   "end": 698.2,
+   "speaker": null,
+   "text": "one of my best friends is a real pro at this so thank you uh if you can kind of start walking"
+  },
+  {
+   "start": 698.2,
+   "end": 703.02,
+   "speaker": null,
+   "text": "us through and this is a moving topic as you just pointed out it's changed in the last few months and"
+  },
+  {
+   "start": 703.02,
+   "end": 709.04,
+   "speaker": null,
+   "text": "will continue to evolve over time. But yeah, if you can start walking us through what that looks"
+  },
+  {
+   "start": 709.04,
+   "end": 714.62,
+   "speaker": null,
+   "text": "like today, you know, we're in the beginning of the fall of 2023, something that might help the"
+  },
+  {
+   "start": 714.62,
+   "end": 720.62,
+   "speaker": null,
+   "text": "rest of us for at least the next few months. And maybe one note on this is I'm also getting these"
+  },
+  {
+   "start": 720.62,
+   "end": 724.54,
+   "speaker": null,
+   "text": "questions all the time. And like you say, I'm deploying models all the time with Prediction"
+  },
+  {
+   "start": 724.54,
+   "end": 732.04,
+   "speaker": null,
+   "text": "Guard. I think a lot of people, if you're a developer or a infrastructure person, you just"
+  },
+  {
+   "start": 732.04,
+   "end": 737.58,
+   "speaker": null,
+   "text": "have that natural desire, even if you end up using a model that's behind some API that's"
+  },
+  {
+   "start": 737.58,
+   "end": 743.96,
+   "speaker": null,
+   "text": "hosted by someone else, it can be useful and instructive in building your own intuition"
+  },
+  {
+   "start": 743.96,
+   "end": 751.0,
+   "speaker": null,
+   "text": "even to just try deploying one of these models, see what's involved, see how they run, that"
+  },
+  {
+   "start": 751.0,
+   "end": 751.7,
+   "speaker": null,
+   "text": "sort of thing."
+  },
+  {
+   "start": 752.06,
+   "end": 759.82,
+   "speaker": null,
+   "text": "It's also kind of worthwhile from my perspective to experiment with different models before"
+  },
+  {
+   "start": 759.82,
+   "end": 766.3,
+   "speaker": null,
+   "text": "you say, you know, lock yourself into a certain model family or something, it's relatively easy"
+  },
+  {
+   "start": 766.3,
+   "end": 771.74,
+   "speaker": null,
+   "text": "now with the tooling to get somewhat of a sense of how these different models perform and build"
+  },
+  {
+   "start": 771.74,
+   "end": 776.46,
+   "speaker": null,
+   "text": "up that intuition for yourself. Even if you end up using a model that's behind an API. I mentioned I"
+  },
+  {
+   "start": 776.46,
+   "end": 781.88,
+   "speaker": null,
+   "text": "was at GopherCon this week, and that was some of the questions that came up to taught a workshop"
+  },
+  {
+   "start": 781.88,
+   "end": 787.36,
+   "speaker": null,
+   "text": "on generative AI. And that was a good long discussion in there that people had a lot of"
+  },
+  {
+   "start": 787.36,
+   "end": 793.22,
+   "speaker": null,
+   "text": "questions about was, hey, let's say I didn't want to use one of these APIs. How do I pull down a"
+  },
+  {
+   "start": 793.22,
+   "end": 801.02,
+   "speaker": null,
+   "text": "model and use it? So yeah, let's jump in. Let's first maybe talk about something that I know that"
+  },
+  {
+   "start": 801.02,
+   "end": 808.12,
+   "speaker": null,
+   "text": "we've touched on before, but just to emphasize here, where can you get models? And let's say"
+  },
+  {
+   "start": 808.12,
+   "end": 815.42,
+   "speaker": null,
+   "text": "that we're putting aside for a second, the kind of closed proprietary chunk of models. These would"
+  },
+  {
+   "start": 815.42,
+   "end": 822.8,
+   "speaker": null,
+   "text": "be ones from like open ai anthropic cohere etc they have their own apis they host those models"
+  },
+  {
+   "start": 822.8,
+   "end": 829.32,
+   "speaker": null,
+   "text": "let's say that we're interested in either an open an open access model but it could be either an"
+  },
+  {
+   "start": 829.32,
+   "end": 836.02,
+   "speaker": null,
+   "text": "open and somewhat restricted model or an open and somewhat permissively licensed model and we've"
+  },
+  {
+   "start": 836.02,
+   "end": 842.34,
+   "speaker": null,
+   "text": "we've talked about that on the show too for example there's models that come out that are"
+  },
+  {
+   "start": 842.34,
+   "end": 847.66,
+   "speaker": null,
+   "text": "licensed for commercial use or non-commercial use or research purposes only. But let's say you want"
+  },
+  {
+   "start": 847.66,
+   "end": 853.62,
+   "speaker": null,
+   "text": "to use one of these open access models. The first question that might come up is where do I find"
+  },
+  {
+   "start": 853.62,
+   "end": 861.06,
+   "speaker": null,
+   "text": "these models? The best place that you can find these models is on Hugging Face. So if you go to"
+  },
+  {
+   "start": 861.06,
+   "end": 867.94,
+   "speaker": null,
+   "text": "the Hugging Face website, just huggingface.co, and you click on models, you'll see that there's"
+  },
+  {
+   "start": 867.94,
+   "end": 873.48,
+   "speaker": null,
+   "text": "at the time of this recording, around 345,000 models on Hugging Face."
+  },
+  {
+   "start": 873.64,
+   "end": 874.64,
+   "speaker": null,
+   "text": "A few to choose from."
+  },
+  {
+   "start": 875.02,
+   "end": 879.18,
+   "speaker": null,
+   "text": "Yeah, yeah. A lot to choose from. And think about this, those of you that are familiar"
+  },
+  {
+   "start": 879.18,
+   "end": 886.06,
+   "speaker": null,
+   "text": "with GitHub, right? How many GitHub repositories are there? There's a lot of GitHub repositories"
+  },
+  {
+   "start": 886.06,
+   "end": 892.22,
+   "speaker": null,
+   "text": "that are someone like tried something in an afternoon and uploaded something to their GitHub"
+  },
+  {
+   "start": 892.22,
+   "end": 899.06,
+   "speaker": null,
+   "text": "repo right it doesn't mean that's the most useful thing for you to use in your your workflows although"
+  },
+  {
+   "start": 899.06,
+   "end": 903.94,
+   "speaker": null,
+   "text": "you could kind of learn from it maybe it's similar on hugging face there's a lot of people that might"
+  },
+  {
+   "start": 903.94,
+   "end": 911.14,
+   "speaker": null,
+   "text": "like oh i tried fine-tuning this model and now i uploaded it to my repo on hugging face"
+  },
+  {
+   "start": 911.14,
+   "end": 918.66,
+   "speaker": null,
+   "text": "and similar to github one of the things that you want to look at just as a practitioner is look"
+  },
+  {
+   "start": 918.66,
+   "end": 923.76,
+   "speaker": null,
+   "text": "at how many people are downloading the model look at how many people are hearting the model or you"
+  },
+  {
+   "start": 923.76,
+   "end": 931.72,
+   "speaker": null,
+   "text": "know liking the model and you can filter by those things so if I click on model I can then click on"
+  },
+  {
+   "start": 931.72,
+   "end": 939.14,
+   "speaker": null,
+   "text": "a filter like the task that I'm interested in a computer vision task or an NLP task or an audio"
+  },
+  {
+   "start": 939.14,
+   "end": 946.0,
+   "speaker": null,
+   "text": "task and then I can look at both the trending models and how many models were downloaded"
+  },
+  {
+   "start": 946.0,
+   "end": 952.66,
+   "speaker": null,
+   "text": "filtered by things like licenses and languages. So yeah, I think the first thing to be aware of is"
+  },
+  {
+   "start": 952.66,
+   "end": 959.28,
+   "speaker": null,
+   "text": "just the landscape of models and where you find them. And the best place for that currently,"
+  },
+  {
+   "start": 959.46,
+   "end": 965.42,
+   "speaker": null,
+   "text": "although there are other repositories, is by and far hugging face and go there and treat it"
+  },
+  {
+   "start": 965.42,
+   "end": 970.7,
+   "speaker": null,
+   "text": "similarly to GitHub in that there's going to be a lot of there that might not be of interest to you,"
+  },
+  {
+   "start": 970.8,
+   "end": 973.9,
+   "speaker": null,
+   "text": "but there's going to be some really great things there as well."
+  },
+  {
+   "start": 973.9,
+   "end": 985.79,
+   "speaker": null,
+   "text": "what's up friends there's so much going on in the data and machine learning space"
+  },
+  {
+   "start": 985.79,
+   "end": 990.59,
+   "speaker": null,
+   "text": "it's just hard to keep up did you know the graph technology lets you connect the dots across your"
+  },
+  {
+   "start": 990.59,
+   "end": 995.53,
+   "speaker": null,
+   "text": "data and ground your llm in actual knowledge to learn about this new approach don't miss"
+  },
+  {
+   "start": 995.53,
+   "end": 1000.85,
+   "speaker": null,
+   "text": "nodes on october 26th at this free online conference developers and data scientists"
+  },
+  {
+   "start": 1000.85,
+   "end": 1004.81,
+   "speaker": null,
+   "text": "from around the world will share how they use graph technology for everything from building"
+  },
+  {
+   "start": 1004.81,
+   "end": 1010.01,
+   "speaker": null,
+   "text": "intelligent apps and apis to enhancing machine learning and improving data visualizations"
+  },
+  {
+   "start": 1010.01,
+   "end": 1013.27,
+   "speaker": null,
+   "text": "There are 90 inspiring talks over 24 hours."
+  },
+  {
+   "start": 1013.39,
+   "end": 1017.99,
+   "speaker": null,
+   "text": "So no matter where you're at in the world, you can attend live sessions to register for this free conference."
+  },
+  {
+   "start": 1018.13,
+   "end": 1020.77,
+   "speaker": null,
+   "text": "Visit Neo4j.com slash nodes."
+  },
+  {
+   "start": 1020.91,
+   "end": 1026.41,
+   "speaker": null,
+   "text": "That's N-E-O, the number 4, J.com slash nodes."
+  },
+  {
+   "start": 1027.01,
+   "end": 1039.52,
+   "speaker": null,
+   "text": "Okay, Chris, I'm on Hugging Face and I see a bunch of different models that are potentially available to me."
+  },
+  {
+   "start": 1039.52,
+   "end": 1049.08,
+   "speaker": null,
+   "text": "and i can click on for example object detection and see that the trending model that i'm looking"
+  },
+  {
+   "start": 1049.08,
+   "end": 1059.94,
+   "speaker": null,
+   "text": "at is from facebook detr resnet 50 seems like people have used resnet quite a bit 603 000"
+  },
+  {
+   "start": 1059.94,
+   "end": 1064.96,
+   "speaker": null,
+   "text": "downloads and so maybe that's a good place i want to start if i'm looking at object detection"
+  },
+  {
+   "start": 1064.96,
+   "end": 1080.1,
+   "speaker": null,
+   "text": "If I go to, let's say, automatic speech recognition, up at the top would be OpenAI's Whisper model, which is a great choice and released openly that you can use for speech transcription."
+  },
+  {
+   "start": 1080.82,
+   "end": 1093.08,
+   "speaker": null,
+   "text": "If I go to, for example, text generation, which a lot of people care about these days, the trending one right now is this new Mistral 7 billion model that we mentioned earlier was just released."
+  },
+  {
+   "start": 1093.08,
+   "end": 1099.38,
+   "speaker": null,
+   "text": "so let's take those as our kind of example let's say i want to run something like open ai whisper"
+  },
+  {
+   "start": 1099.38,
+   "end": 1108.18,
+   "speaker": null,
+   "text": "or i want to run text generation with mistral 7 billion or there's even a range of sizes of"
+  },
+  {
+   "start": 1108.18,
+   "end": 1115.04,
+   "speaker": null,
+   "text": "models right the 7 billion model from mistral falcon 180 billion was released recently so one"
+  },
+  {
+   "start": 1115.04,
+   "end": 1124.32,
+   "speaker": null,
+   "text": "question that I think people have is, how do I know which model might serve my task well? And"
+  },
+  {
+   "start": 1124.32,
+   "end": 1129.3,
+   "speaker": null,
+   "text": "one thing I'd like to recommend to people is even before you try to download the model yourself and"
+  },
+  {
+   "start": 1129.3,
+   "end": 1138.04,
+   "speaker": null,
+   "text": "run it, you can go in and click on these models. Like if I click on Mistral 7 billion version 0.1,"
+  },
+  {
+   "start": 1138.04,
+   "end": 1146.82,
+   "speaker": null,
+   "text": "if you notice on the right hand side of the hugging face model card for that model a lot of"
+  },
+  {
+   "start": 1146.82,
+   "end": 1153.36,
+   "speaker": null,
+   "text": "these models already have a hosted interactive interface that you can just click the compute"
+  },
+  {
+   "start": 1153.36,
+   "end": 1159.74,
+   "speaker": null,
+   "text": "button and see the output of the output of the model so it's kind of like a playground that you"
+  },
+  {
+   "start": 1159.74,
+   "end": 1165.7,
+   "speaker": null,
+   "text": "can see a bit of the output of you can do the same thing with a lot of you know computer vision models"
+  },
+  {
+   "start": 1165.7,
+   "end": 1174.14,
+   "speaker": null,
+   "text": "or audio models and then below that you'll see a little thing called spaces using mistral 7"
+  },
+  {
+   "start": 1174.14,
+   "end": 1180.52,
+   "speaker": null,
+   "text": "billion or if you're on whisper spaces using whisper these are little demo apps that are"
+  },
+  {
+   "start": 1180.52,
+   "end": 1187.86,
+   "speaker": null,
+   "text": "actually hosted within hugging faces uh infrastructure where people have actually"
+  },
+  {
+   "start": 1187.86,
+   "end": 1194.28,
+   "speaker": null,
+   "text": "integrated mistral 7 billion and a lot of these are kind of just a simple input output interface"
+  },
+  {
+   "start": 1194.28,
+   "end": 1200.4,
+   "speaker": null,
+   "text": "and so even without downloading the model if you're just trying to get a sense for what these"
+  },
+  {
+   "start": 1200.4,
+   "end": 1206.88,
+   "speaker": null,
+   "text": "models do you can click through some of these spaces that are using them or just look at that"
+  },
+  {
+   "start": 1206.88,
+   "end": 1212.14,
+   "speaker": null,
+   "text": "kind of interactive playground feature and just try you know upload some of your own prompts or"
+  },
+  {
+   "start": 1212.14,
+   "end": 1217.66,
+   "speaker": null,
+   "text": "upload some of your own audio or whatever that is to see how the model operates i think a lot of"
+  },
+  {
+   "start": 1217.66,
+   "end": 1223.24,
+   "speaker": null,
+   "text": "people might miss this if they're just scrolling through let me ask you a quick question when if"
+  },
+  {
+   "start": 1223.24,
+   "end": 1227.88,
+   "speaker": null,
+   "text": "you're looking and you're trying to narrow down you know which model you want to pick we've talked"
+  },
+  {
+   "start": 1227.88,
+   "end": 1233.88,
+   "speaker": null,
+   "text": "on previous episodes about some of the concerns that go with different sizes and such so are there"
+  },
+  {
+   "start": 1233.88,
+   "end": 1241.04,
+   "speaker": null,
+   "text": "some models that uh unless i have a very large infrastructure available to me many many gpus for"
+  },
+  {
+   "start": 1241.04,
+   "end": 1246.7,
+   "speaker": null,
+   "text": "instance that i should probably disregard is there like a minimum and maximum practical"
+  },
+  {
+   "start": 1246.7,
+   "end": 1252.96,
+   "speaker": null,
+   "text": "threshold that let's say that i have some hardware but not everything that i would dream about that"
+  },
+  {
+   "start": 1252.96,
+   "end": 1259.26,
+   "speaker": null,
+   "text": "i might want to go for so there's kind of an answer to this and then a follow-up okay one is"
+  },
+  {
+   "start": 1259.26,
+   "end": 1267.16,
+   "speaker": null,
+   "text": "for this sort of transformer language models oftentimes if you go much beyond seven billion"
+  },
+  {
+   "start": 1267.16,
+   "end": 1273.44,
+   "speaker": null,
+   "text": "parameters maybe pushing it up to kind of 13 to 15 billion parameters you're not going to be able"
+  },
+  {
+   "start": 1273.44,
+   "end": 1279.32,
+   "speaker": null,
+   "text": "to run it very well just by default by downloading it and running it with the kind of standard"
+  },
+  {
+   "start": 1279.32,
+   "end": 1287.48,
+   "speaker": null,
+   "text": "tooling on anything but a single accelerated processor like a GPU. And even then, most of the"
+  },
+  {
+   "start": 1287.48,
+   "end": 1296.6,
+   "speaker": null,
+   "text": "time, not on a consumer GPU. However, the follow up to that is that a lot of people have created"
+  },
+  {
+   "start": 1296.6,
+   "end": 1304.48,
+   "speaker": null,
+   "text": "open source tooling around model optimization that may allow you to run these models on consumer"
+  },
+  {
+   "start": 1304.48,
+   "end": 1310.84,
+   "speaker": null,
+   "text": "hardware or even on cpus and i'd like to talk about that here in a bit that a lot of times you"
+  },
+  {
+   "start": 1310.84,
+   "end": 1317.3,
+   "speaker": null,
+   "text": "may want to consider this sort of model optimization piece of your pipeline when you're considering how"
+  },
+  {
+   "start": 1317.3,
+   "end": 1322.88,
+   "speaker": null,
+   "text": "to run the model because sometimes the sort of default size and default precision of the model"
+  },
+  {
+   "start": 1322.88,
+   "end": 1329.24,
+   "speaker": null,
+   "text": "might not be best for you both in terms of your needs in terms of performance or in terms of the"
+  },
+  {
+   "start": 1329.24,
+   "end": 1335.76,
+   "speaker": null,
+   "text": "hardware that's available to you. But I would say in this phase of like, what model is going to be"
+  },
+  {
+   "start": 1335.76,
+   "end": 1342.14,
+   "speaker": null,
+   "text": "good for me, go ahead and put that sort of hardware concern, although it's important, put it a little"
+  },
+  {
+   "start": 1342.14,
+   "end": 1350.28,
+   "speaker": null,
+   "text": "bit to the side and focus on which model is giving me the output behavior that I want, right? Because"
+  },
+  {
+   "start": 1350.28,
+   "end": 1357.2,
+   "speaker": null,
+   "text": "you have a certain task in mind, right? And if you could figure out, hey, this model kind of does"
+  },
+  {
+   "start": 1357.2,
+   "end": 1363.3,
+   "speaker": null,
+   "text": "what I want and it seems like it's giving pretty reasonable output and then you find out oh well"
+  },
+  {
+   "start": 1363.3,
+   "end": 1369.1,
+   "speaker": null,
+   "text": "I can't run it on the GPU that I have or I need to figure out how to run this on a CPU then then"
+  },
+  {
+   "start": 1369.1,
+   "end": 1374.46,
+   "speaker": null,
+   "text": "that kind of narrows down the type of tooling that you're going to have to use for optimization"
+  },
+  {
+   "start": 1374.46,
+   "end": 1380.24,
+   "speaker": null,
+   "text": "or you might not need to optimize at all so kind of start with the smaller models and build up to"
+  },
+  {
+   "start": 1380.24,
+   "end": 1385.68,
+   "speaker": null,
+   "text": "something that fulfills the behavior requirements that you have by just using some of these demos"
+  },
+  {
+   "start": 1385.68,
+   "end": 1392.58,
+   "speaker": null,
+   "text": "using some of these spaces and then think about, okay, I've now figured out I need Falcon 180"
+  },
+  {
+   "start": 1392.58,
+   "end": 1398.02,
+   "speaker": null,
+   "text": "billion. So what does that look like for me to run that in my own infrastructure? Then there's"
+  },
+  {
+   "start": 1398.02,
+   "end": 1403.52,
+   "speaker": null,
+   "text": "kind of a follow-up series of things that we can talk about related to that. Gotcha. Thanks. So I"
+  },
+  {
+   "start": 1403.52,
+   "end": 1408.02,
+   "speaker": null,
+   "text": "was kind of getting ahead of myself then a little bit in terms of worrying too much about hardware"
+  },
+  {
+   "start": 1408.02,
+   "end": 1413.52,
+   "speaker": null,
+   "text": "first. Yeah. Yeah. I think the question, well, maybe it's because I come from a data science"
+  },
+  {
+   "start": 1413.52,
+   "end": 1421.1,
+   "speaker": null,
+   "text": "background right my data science experience always tells me start with the smaller models"
+  },
+  {
+   "start": 1421.1,
+   "end": 1427.72,
+   "speaker": null,
+   "text": "and work your way up to the bigger ones until you find something that behaves in a way that"
+  },
+  {
+   "start": 1427.72,
+   "end": 1435.04,
+   "speaker": null,
+   "text": "will work for you and then figure out the kind of infrastructure requirements around that because"
+  },
+  {
+   "start": 1435.04,
+   "end": 1442.0,
+   "speaker": null,
+   "text": "if you start smaller and work to bigger it's going to be easier to work with that smaller"
+  },
+  {
+   "start": 1442.0,
+   "end": 1447.06,
+   "speaker": null,
+   "text": "model infrastructure-wise and latency-wise and all of that. But some people do have really"
+  },
+  {
+   "start": 1447.06,
+   "end": 1453.74,
+   "speaker": null,
+   "text": "complicated sets of problems where they need a really big, like, let's say, you know, I want to"
+  },
+  {
+   "start": 1453.74,
+   "end": 1459.16,
+   "speaker": null,
+   "text": "produce really, really, really, really good synthesized speech or really, really good"
+  },
+  {
+   "start": 1459.16,
+   "end": 1464.92,
+   "speaker": null,
+   "text": "transcriptions from audio. I'm going to need maybe a bigger model than a really, really small"
+  },
+  {
+   "start": 1464.92,
+   "end": 1473.32,
+   "speaker": null,
+   "text": "OpenAI Whisper model. So it has to do with the requirements of your use case as well, I would say."
+  },
+  {
+   "start": 1473.96,
+   "end": 1479.32,
+   "speaker": null,
+   "text": "Okay. So let's say you identify a model and you've kind of picked what you want to do. Where"
+  },
+  {
+   "start": 1479.32,
+   "end": 1485.28,
+   "speaker": null,
+   "text": "do you go from there? Yeah. So let's say that you've picked a model and let's take the first"
+  },
+  {
+   "start": 1485.28,
+   "end": 1493.72,
+   "speaker": null,
+   "text": "case where it's a model that could reasonably, or you think it could reasonably fit on a single"
+  },
+  {
+   "start": 1493.72,
+   "end": 1503.26,
+   "speaker": null,
+   "text": "processor a single accelerator or by your own sort of infrastructure constraints you need it"
+  },
+  {
+   "start": 1503.26,
+   "end": 1510.28,
+   "speaker": null,
+   "text": "to operate on a single accelerator and even if you don't have those infrastructure constraints I"
+  },
+  {
+   "start": 1510.28,
+   "end": 1517.18,
+   "speaker": null,
+   "text": "think one recommendation I often give is it's just way easier to run something on a single"
+  },
+  {
+   "start": 1517.18,
+   "end": 1523.88,
+   "speaker": null,
+   "text": "accelerator or a single cpu so i personally recommend to people even if it's a bit larger"
+  },
+  {
+   "start": 1523.88,
+   "end": 1530.56,
+   "speaker": null,
+   "text": "of a model convince yourself that you can't run it on a single accelerator or a single cpu before"
+  },
+  {
+   "start": 1530.56,
+   "end": 1536.82,
+   "speaker": null,
+   "text": "you make the jump to spin up a gpu cluster or something like that it's just a lot harder to deal"
+  },
+  {
+   "start": 1536.82,
+   "end": 1542.16,
+   "speaker": null,
+   "text": "with even with good tooling some good tooling around that side which we can talk about so yeah"
+  },
+  {
+   "start": 1542.16,
+   "end": 1546.58,
+   "speaker": null,
+   "text": "let's say that you found a model i don't know let's say it's our mistral seven billion model"
+  },
+  {
+   "start": 1546.58,
+   "end": 1554.04,
+   "speaker": null,
+   "text": "you should be able to run that on a single instance with an accelerator or gpu i would"
+  },
+  {
+   "start": 1554.04,
+   "end": 1562.84,
+   "speaker": null,
+   "text": "then look at that model and depending on the type of the model oftentimes in the model card"
+  },
+  {
+   "start": 1562.84,
+   "end": 1570.78,
+   "speaker": null,
+   "text": "on hugging face hopefully if it's a nicely maintained model in hugging face then it will"
+  },
+  {
+   "start": 1570.78,
+   "end": 1576.08,
+   "speaker": null,
+   "text": "likely just like a readme and github it will likely have a little code snippet that says hey"
+  },
+  {
+   "start": 1576.08,
+   "end": 1582.98,
+   "speaker": null,
+   "text": "here's an example of how to run this what i usually do in that case is i just spin up a"
+  },
+  {
+   "start": 1582.98,
+   "end": 1588.3,
+   "speaker": null,
+   "text": "google colab notebook because i want to see how this thing runs and how many resources it's going"
+  },
+  {
+   "start": 1588.3,
+   "end": 1594.22,
+   "speaker": null,
+   "text": "to consume so i'll spin up a google colab notebook if people aren't familiar google colab is just a"
+  },
+  {
+   "start": 1594.22,
+   "end": 1602.36,
+   "speaker": null,
+   "text": "hosted version of Jupyter notebooks with a few extra features like you can have certain free"
+  },
+  {
+   "start": 1602.36,
+   "end": 1609.42,
+   "speaker": null,
+   "text": "access to GPU resources. There's similar things from like Kaggle and Paperspace and DeepNote and"
+  },
+  {
+   "start": 1609.42,
+   "end": 1614.48,
+   "speaker": null,
+   "text": "a bunch of others. So spin up one of these hosted notebooks and just copy paste that example code"
+  },
+  {
+   "start": 1614.48,
+   "end": 1620.24,
+   "speaker": null,
+   "text": "in that notebook and try a single inference. And oftentimes what you can do in these environments"
+  },
+  {
+   "start": 1620.24,
+   "end": 1624.54,
+   "speaker": null,
+   "text": "is if you look up at the top right corner of Google CoLab,"
+  },
+  {
+   "start": 1624.64,
+   "end": 1626.84,
+   "speaker": null,
+   "text": "there's a little resources thing."
+  },
+  {
+   "start": 1627.38,
+   "end": 1629.16,
+   "speaker": null,
+   "text": "And once you load your model in,"
+  },
+  {
+   "start": 1629.64,
+   "end": 1630.84,
+   "speaker": null,
+   "text": "you can actually look at,"
+  },
+  {
+   "start": 1631.1,
+   "end": 1634.14,
+   "speaker": null,
+   "text": "oh, how much GPU memory am I taking up, right?"
+  },
+  {
+   "start": 1634.24,
+   "end": 1636.6,
+   "speaker": null,
+   "text": "How much CPU memory am I taking up?"
+  },
+  {
+   "start": 1636.9,
+   "end": 1638.62,
+   "speaker": null,
+   "text": "And that gives you a good sense of,"
+  },
+  {
+   "start": 1639.1,
+   "end": 1641.64,
+   "speaker": null,
+   "text": "hey, I loaded this model in, I performed an inference."
+  },
+  {
+   "start": 1641.64,
+   "end": 1643.28,
+   "speaker": null,
+   "text": "If I just do nothing else,"
+  },
+  {
+   "start": 1644.0,
+   "end": 1646.48,
+   "speaker": null,
+   "text": "like the most naive thing I can do,"
+  },
+  {
+   "start": 1646.48,
+   "end": 1654.24,
+   "speaker": null,
+   "text": "then i'm consuming 12 gigabytes of gpu memory or something like that and that kind of tells you if"
+  },
+  {
+   "start": 1654.24,
+   "end": 1662.18,
+   "speaker": null,
+   "text": "you don't do any optimization then you're going to need a gpu card that at least has 12 gigabytes of"
+  },
+  {
+   "start": 1662.18,
+   "end": 1669.56,
+   "speaker": null,
+   "text": "of memory and so maybe you use like a a10g or you could use an a100 that might be a little bit"
+  },
+  {
+   "start": 1669.56,
+   "end": 1675.2,
+   "speaker": null,
+   "text": "overkill in this case but one of these with maybe 24 gigabytes of memory you have a little"
+  },
+  {
+   "start": 1675.2,
+   "end": 1680.8,
+   "speaker": null,
+   "text": "bit of headroom there and you can say now you've narrowed down not only the model but potentially"
+  },
+  {
+   "start": 1680.8,
+   "end": 1686.3,
+   "speaker": null,
+   "text": "the hardware assuming you don't do any optimization potentially the hardware that you could use to"
+  },
+  {
+   "start": 1686.3,
+   "end": 1693.02,
+   "speaker": null,
+   "text": "to deploy it so as of yet i haven't spun up really any infrastructure this is kind of my standard"
+  },
+  {
+   "start": 1693.02,
+   "end": 1698.48,
+   "speaker": null,
+   "text": "thing where i'm like hey what what's the deal with this model how do i perform a single inference and"
+  },
+  {
+   "start": 1698.48,
+   "end": 1703.34,
+   "speaker": null,
+   "text": "what kind of resources am i going to need it's a nice little uh cheat code equivalent finding out"
+  },
+  {
+   "start": 1703.34,
+   "end": 1709.1,
+   "speaker": null,
+   "text": "what you're what you're getting into it sounds like yeah yeah for sure and if you happen to have"
+  },
+  {
+   "start": 1709.1,
+   "end": 1715.3,
+   "speaker": null,
+   "text": "the the other way i've done this in the past is if you happen to have a vm or maybe it's just your"
+  },
+  {
+   "start": 1715.3,
+   "end": 1721.16,
+   "speaker": null,
+   "text": "own like personal workstation and you have a consumer gpu card if you have docker running on"
+  },
+  {
+   "start": 1721.16,
+   "end": 1729.44,
+   "speaker": null,
+   "text": "that system you could pull down a pre-built you know transformers hugging face transformers"
+  },
+  {
+   "start": 1729.44,
+   "end": 1737.94,
+   "speaker": null,
+   "text": "docker image and just run it interactively open a bash shell into that docker container and run"
+  },
+  {
+   "start": 1737.94,
+   "end": 1743.34,
+   "speaker": null,
+   "text": "an inference just like i said or spin up the model loaded into memory in python and then in another"
+  },
+  {
+   "start": 1743.34,
+   "end": 1749.32,
+   "speaker": null,
+   "text": "tab or another terminal just run docker stats and it'll tell you you know how much memory you're"
+  },
+  {
+   "start": 1749.32,
+   "end": 1757.48,
+   "speaker": null,
+   "text": "consuming and that sort of thing or run nvidia smi or the similar for other systems or other"
+  },
+  {
+   "start": 1757.48,
+   "end": 1762.88,
+   "speaker": null,
+   "text": "processors that would tell you how much gpu memory you're running so this is kind of a next phase that"
+  },
+  {
+   "start": 1762.88,
+   "end": 1768.08,
+   "speaker": null,
+   "text": "i do the first is like maybe what kind of model do i want the second is how do i run an inference"
+  },
+  {
+   "start": 1768.08,
+   "end": 1776.2,
+   "speaker": null,
+   "text": "with this model then kind of is a whole branching series of funness which is either you're you go"
+  },
+  {
+   "start": 1776.2,
+   "end": 1782.26,
+   "speaker": null,
+   "text": "down the path of saying i want to optimize my model in some way to run it either faster or on"
+  },
+  {
+   "start": 1782.26,
+   "end": 1789.98,
+   "speaker": null,
+   "text": "fewer resources or i want to go down the path of saying nope this is fine i can run it with"
+  },
+  {
+   "start": 1789.98,
+   "end": 1798.6,
+   "speaker": null,
+   "text": "the resources that i figured out it needs and then you kind of move on to the deployment side of"
+  },
+  {
+   "start": 1798.6,
+   "end": 1826.17,
+   "speaker": null,
+   "text": "things okay chris let's say that we want to follow the path on our choose your own adventure"
+  },
+  {
+   "start": 1826.17,
+   "end": 1833.05,
+   "speaker": null,
+   "text": "that you want to do some model optimization on your model okay the reason you would want to do"
+  },
+  {
+   "start": 1833.05,
+   "end": 1844.51,
+   "speaker": null,
+   "text": "this is one of two reasons one is hey it turns out i crashed my google colab trying to run falcon"
+  },
+  {
+   "start": 1844.51,
+   "end": 1851.15,
+   "speaker": null,
+   "text": "180 billion because i ran out of gpu memory and turns out you need more gpu memory for that or"
+  },
+  {
+   "start": 1851.15,
+   "end": 1856.39,
+   "speaker": null,
+   "text": "multiple gpus and i don't either have access to that or don't want to pay a bunch of money to spin"
+  },
+  {
+   "start": 1856.39,
+   "end": 1863.01,
+   "speaker": null,
+   "text": "up a gpu cluster and run the model in a distributed way or it's maybe even a smaller model and you"
+  },
+  {
+   "start": 1863.01,
+   "end": 1870.87,
+   "speaker": null,
+   "text": "want to run it either faster or on standard non-accelerated hardware like i heard a talk"
+  },
+  {
+   "start": 1870.87,
+   "end": 1878.25,
+   "speaker": null,
+   "text": "at gopher con about a workflow where people were running a model at the edge in a lab to process"
+  },
+  {
+   "start": 1878.25,
+   "end": 1883.81,
+   "speaker": null,
+   "text": "imagery coming off of a microscope and it was all disconnected from the public internet so"
+  },
+  {
+   "start": 1883.81,
+   "end": 1890.23,
+   "speaker": null,
+   "text": "in that case that you just have a cpu maybe you need to optimize on the cpu so there's gradually"
+  },
+  {
+   "start": 1890.23,
+   "end": 1896.99,
+   "speaker": null,
+   "text": "more and more options that are out there to do this some people might have seen things like"
+  },
+  {
+   "start": 1896.99,
+   "end": 1903.89,
+   "speaker": null,
+   "text": "llama cpp which is sort of a implementation of the llama architecture that's very efficient and"
+  },
+  {
+   "start": 1903.89,
+   "end": 1911.61,
+   "speaker": null,
+   "text": "allows you to run llama language models on like your laptop or on like an i think a lot of people"
+  },
+  {
+   "start": 1911.61,
+   "end": 1918.07,
+   "speaker": null,
+   "text": "were running them on macbooks with m1 or m2 processors if you want to kind of scroll through"
+  },
+  {
+   "start": 1918.07,
+   "end": 1930.01,
+   "speaker": null,
+   "text": "this set of optimization stuff if you go to the intel analytics big dl repo that's big dl like big"
+  },
+  {
+   "start": 1930.01,
+   "end": 1937.43,
+   "speaker": null,
+   "text": "deep learning first of all the big dl library does a lot of this sort of optimization or helps"
+  },
+  {
+   "start": 1937.43,
+   "end": 1942.47,
+   "speaker": null,
+   "text": "you run these sorts of models in optimized way but they also have this little note at the top"
+  },
+  {
+   "start": 1942.47,
+   "end": 1948.45,
+   "speaker": null,
+   "text": "which is actually a very i found it to be a very helpful little index as well they say"
+  },
+  {
+   "start": 1948.45,
+   "end": 1956.93,
+   "speaker": null,
+   "text": "this is built on top of the excellent work of llama cpp gptq ggml llama cpp python bits and"
+  },
+  {
+   "start": 1956.93,
+   "end": 1965.31,
+   "speaker": null,
+   "text": "bytes cue laura etc etc etc these are all things that people have done to run big models in a"
+  },
+  {
+   "start": 1965.31,
+   "end": 1971.21,
+   "speaker": null,
+   "text": "smaller way i guess would be the right way to put it so bits and bytes is a good example of this"
+  },
+  {
+   "start": 1971.21,
+   "end": 1978.67,
+   "speaker": null,
+   "text": "hugging face has a bunch of blog posts about this where they've run you know the big bloom model in"
+  },
+  {
+   "start": 1978.67,
+   "end": 1986.23,
+   "speaker": null,
+   "text": "a google colab notebook by loading it not in the full precision but in a quantized way but there's"
+  },
+  {
+   "start": 1986.23,
+   "end": 1992.03,
+   "speaker": null,
+   "text": "a lot of different ways to do this. And that's a kind of a good reference to see a bunch of those"
+  },
+  {
+   "start": 1992.03,
+   "end": 1996.85,
+   "speaker": null,
+   "text": "different ways. At some point for a future show, we should come back and revisit that. That sounds"
+  },
+  {
+   "start": 1996.85,
+   "end": 2003.03,
+   "speaker": null,
+   "text": "really cool. Yeah, yeah. And I think it probably deserves a show in and of itself. People might"
+  },
+  {
+   "start": 2003.03,
+   "end": 2010.99,
+   "speaker": null,
+   "text": "refer back to an episode that we had with Neural Magic on the podcast where they talked about the"
+  },
+  {
+   "start": 2010.99,
+   "end": 2020.03,
+   "speaker": null,
+   "text": "various strategies for optimizing a model to run on commodity hardware like cpus but there's a ton"
+  },
+  {
+   "start": 2020.03,
+   "end": 2025.35,
+   "speaker": null,
+   "text": "of different projects in this space both from companies and open source projects like open"
+  },
+  {
+   "start": 2025.35,
+   "end": 2032.43,
+   "speaker": null,
+   "text": "vino and optimum and bits and bytes and and all of these so if you are needing to take this big"
+  },
+  {
+   "start": 2032.43,
+   "end": 2039.49,
+   "speaker": null,
+   "text": "model and make it either make it smaller or run it more optimized on certain hardware then you might"
+  },
+  {
+   "start": 2039.49,
+   "end": 2045.47,
+   "speaker": null,
+   "text": "want to go through this model optimization phase assuming you did that or you didn't need to"
+  },
+  {
+   "start": 2045.47,
+   "end": 2051.85,
+   "speaker": null,
+   "text": "optimize your model then we get to deployment um now chris what's in your mind when you think of"
+  },
+  {
+   "start": 2051.85,
+   "end": 2060.71,
+   "speaker": null,
+   "text": "these days where might people want to deploy models yeah i think so it's one of those situations"
+  },
+  {
+   "start": 2060.71,
+   "end": 2067.31,
+   "speaker": null,
+   "text": "where i a lot of people i'm talking to are trying to decide between cloud environments and we're"
+  },
+  {
+   "start": 2067.31,
+   "end": 2073.15,
+   "speaker": null,
+   "text": "seeing some people that had dived into cloud pulling back and investing in their own and as"
+  },
+  {
+   "start": 2073.15,
+   "end": 2078.81,
+   "speaker": null,
+   "text": "well as starting to explore some of the other chip offerings so people are kind of reconsidering"
+  },
+  {
+   "start": 2078.81,
+   "end": 2084.37,
+   "speaker": null,
+   "text": "that go cloud when it's too big for you now and looking at these open models in their own hardware"
+  },
+  {
+   "start": 2084.37,
+   "end": 2089.35,
+   "speaker": null,
+   "text": "and trying to figure out okay i don't really know how to do that at this point so that's where i'm"
+  },
+  {
+   "start": 2089.35,
+   "end": 2095.85,
+   "speaker": null,
+   "text": "really curious is let's say that we go ahead and and buy you know a reasonable gpu capability uh"
+  },
+  {
+   "start": 2095.85,
+   "end": 2100.57,
+   "speaker": null,
+   "text": "in-house but it's not too big what can i make of that if i'm willing to do a little bit of"
+  },
+  {
+   "start": 2100.57,
+   "end": 2104.67,
+   "speaker": null,
+   "text": "investment but not you know we're not talking millions and millions of dollars kind of thing"
+  },
+  {
+   "start": 2104.67,
+   "end": 2113.39,
+   "speaker": null,
+   "text": "yeah yeah so it might be good for people to kind of categorize the ways that you might want to"
+  },
+  {
+   "start": 2113.39,
+   "end": 2120.17,
+   "speaker": null,
+   "text": "deploy an ai model for your own application and even before i give those categories i think i"
+  },
+  {
+   "start": 2120.17,
+   "end": 2126.33,
+   "speaker": null,
+   "text": "also normally recommend to people that I think still the best way to think about deploying one"
+  },
+  {
+   "start": 2126.33,
+   "end": 2133.77,
+   "speaker": null,
+   "text": "of these models if you're deploying it to support some type of application in your business or for"
+  },
+  {
+   "start": 2133.77,
+   "end": 2138.63,
+   "speaker": null,
+   "text": "your own personal project or whatever it is any type of scale I think you're going to save yourself"
+  },
+  {
+   "start": 2138.63,
+   "end": 2147.89,
+   "speaker": null,
+   "text": "a lot of time by thinking about the deployment of the model as a REST API and then your application"
+  },
+  {
+   "start": 2147.89,
+   "end": 2153.59,
+   "speaker": null,
+   "text": "code connecting to that model or a REST API or a GRPC API or whatever type of API you want."
+  },
+  {
+   "start": 2153.67,
+   "end": 2158.95,
+   "speaker": null,
+   "text": "But the purpose of the model server is to serve the model. And then you have your application"
+  },
+  {
+   "start": 2158.95,
+   "end": 2165.33,
+   "speaker": null,
+   "text": "code that connects to that. Now, that could be running on the same machine or the same VM as your"
+  },
+  {
+   "start": 2165.33,
+   "end": 2170.11,
+   "speaker": null,
+   "text": "application code, or it could be running on a different one. But as soon as you make that"
+  },
+  {
+   "start": 2170.11,
+   "end": 2175.81,
+   "speaker": null,
+   "text": "separation a little bit, I don't really promote people microservice everything. But I think in"
+  },
+  {
+   "start": 2175.81,
+   "end": 2180.85,
+   "speaker": null,
+   "text": "terms of model serving it's useful because you can take care of the concerns of that model maybe"
+  },
+  {
+   "start": 2180.85,
+   "end": 2186.09,
+   "speaker": null,
+   "text": "the specialized hardware it's running on and then take care of the concerns of your application"
+  },
+  {
+   "start": 2186.09,
+   "end": 2194.39,
+   "speaker": null,
+   "text": "separately and if your application is a front-end web app or is something written an api written in"
+  },
+  {
+   "start": 2194.39,
+   "end": 2199.87,
+   "speaker": null,
+   "text": "go or you know rust or whatever it is then you don't have to worry about like oh how do i run"
+  },
+  {
+   "start": 2199.87,
+   "end": 2204.17,
+   "speaker": null,
+   "text": "this in a different language or that sort of thing you just handle that through the api"
+  },
+  {
+   "start": 2204.17,
+   "end": 2210.95,
+   "speaker": null,
+   "text": "contract so that's maybe one kind of classical separation of concerns you know that any developer"
+  },
+  {
+   "start": 2210.95,
+   "end": 2216.23,
+   "speaker": null,
+   "text": "would be doing yep yep exactly and then you can test each separately all of that good stuff sure"
+  },
+  {
+   "start": 2216.23,
+   "end": 2224.11,
+   "speaker": null,
+   "text": "but um if we think about the categories of how you might deploy these things there's the case"
+  },
+  {
+   "start": 2224.11,
+   "end": 2232.33,
+   "speaker": null,
+   "text": "where you would want to run this in a serverless way like we already talked about what cloudflare"
+  },
+  {
+   "start": 2232.33,
+   "end": 2238.63,
+   "speaker": null,
+   "text": "just released but there's a whole bunch of these options like cloudflare and banana and base 10"
+  },
+  {
+   "start": 2238.63,
+   "end": 2245.37,
+   "speaker": null,
+   "text": "and modal and a bunch of different places where you can spin up a gpu when you need it and then"
+  },
+  {
+   "start": 2245.37,
+   "end": 2252.35,
+   "speaker": null,
+   "text": "it shuts down our scales to zero afterwards and there are so depending on the size of your model"
+  },
+  {
+   "start": 2252.35,
+   "end": 2258.07,
+   "speaker": null,
+   "text": "and how you implement it the sort of cold start time or the time it takes to spin up that model"
+  },
+  {
+   "start": 2258.07,
+   "end": 2263.69,
+   "speaker": null,
+   "text": "and have it ready for you to use might be somewhat annoying for you, but the advantage is you're not"
+  },
+  {
+   "start": 2263.69,
+   "end": 2268.69,
+   "speaker": null,
+   "text": "going to pay a lot. So you could at least try that first. There's kind of this more and more"
+  },
+  {
+   "start": 2268.69,
+   "end": 2275.55,
+   "speaker": null,
+   "text": "offerings in that space, but a lot of them have like, you know, base 10, the cloud flare thing,"
+  },
+  {
+   "start": 2275.81,
+   "end": 2281.09,
+   "speaker": null,
+   "text": "whatever it is, you're going to be running it in someone else's infrastructure. So if you have"
+  },
+  {
+   "start": 2281.09,
+   "end": 2288.01,
+   "speaker": null,
+   "text": "like your own on-prem thing or something like that, maybe a little bit harder to deploy that"
+  },
+  {
+   "start": 2288.01,
+   "end": 2293.47,
+   "speaker": null,
+   "text": "sort of serverless infrastructure because they've optimized those systems for what they are so"
+  },
+  {
+   "start": 2293.47,
+   "end": 2298.75,
+   "speaker": null,
+   "text": "likely in that scenario you're signing up for an account on one of these platforms and you're"
+  },
+  {
+   "start": 2298.75,
+   "end": 2304.09,
+   "speaker": null,
+   "text": "deploying your model there and then you can interact with it when you want a second kind of"
+  },
+  {
+   "start": 2304.09,
+   "end": 2311.99,
+   "speaker": null,
+   "text": "way you could do this is like a containerized model server that's running either on a vm or a"
+  },
+  {
+   "start": 2311.99,
+   "end": 2319.45,
+   "speaker": null,
+   "text": "bare metal server that has an accelerator on it one or more accelerators on it right and so you"
+  },
+  {
+   "start": 2319.45,
+   "end": 2325.79,
+   "speaker": null,
+   "text": "could spin up an ec2 instance with a with a gpu or you know you could even run this as part of a"
+  },
+  {
+   "start": 2325.79,
+   "end": 2330.43,
+   "speaker": null,
+   "text": "auto scaling cluster that's like a kubernetes cluster or something like that but these would"
+  },
+  {
+   "start": 2330.43,
+   "end": 2338.27,
+   "speaker": null,
+   "text": "be vms that have a gpu attached or something like that and they would be probably up either all the"
+  },
+  {
+   "start": 2338.27,
+   "end": 2344.67,
+   "speaker": null,
+   "text": "time or they would have uptime that's different from the serverless offerings sure and so you'd"
+  },
+  {
+   "start": 2344.67,
+   "end": 2351.51,
+   "speaker": null,
+   "text": "just be paying for that all the time and in those cases like maybe you could use a model packaging"
+  },
+  {
+   "start": 2351.51,
+   "end": 2358.89,
+   "speaker": null,
+   "text": "system like base tens trust is one that i use but there's other ones as well uh selden and others"
+  },
+  {
+   "start": 2358.89,
+   "end": 2365.59,
+   "speaker": null,
+   "text": "that will actually create a model package in a dockerized way that allows you to deploy your"
+  },
+  {
+   "start": 2365.59,
+   "end": 2372.11,
+   "speaker": null,
+   "text": "system. Is there any standardization yet in that space or does each vendor have its own approach?"
+  },
+  {
+   "start": 2372.27,
+   "end": 2378.89,
+   "speaker": null,
+   "text": "I think each vendor has its own approach. Like if you look at Hugging Face, they have the TGI"
+  },
+  {
+   "start": 2378.89,
+   "end": 2384.97,
+   "speaker": null,
+   "text": "or text generation inference project, which I think is what they use a lot to serve some of"
+  },
+  {
+   "start": 2384.97,
+   "end": 2390.37,
+   "speaker": null,
+   "text": "their models. And that kind of is set up differently than Base 10's Trust, which is set"
+  },
+  {
+   "start": 2390.37,
+   "end": 2396.75,
+   "speaker": null,
+   "text": "up differently than selden's system um there are some standardization in that like if you have"
+  },
+  {
+   "start": 2396.75,
+   "end": 2404.89,
+   "speaker": null,
+   "text": "a general um like onyx model or something like that there's various servers that take in that"
+  },
+  {
+   "start": 2404.89,
+   "end": 2412.29,
+   "speaker": null,
+   "text": "format but the way in which you set up your rest api might be different in different frameworks so"
+  },
+  {
+   "start": 2412.29,
+   "end": 2418.77,
+   "speaker": null,
+   "text": "this is a very framework dependent thing i would say gotcha yeah and there's also an additional"
+  },
+  {
+   "start": 2418.77,
+   "end": 2424.39,
+   "speaker": null,
+   "text": "layer of choice here not only in terms of what framework you use but also in terms of"
+  },
+  {
+   "start": 2424.39,
+   "end": 2430.45,
+   "speaker": null,
+   "text": "optimizations around that so there's certain optimizations like vllm which is an open source"
+  },
+  {
+   "start": 2430.45,
+   "end": 2437.03,
+   "speaker": null,
+   "text": "project that not all so this doesn't modify the model but it modifies the inference code that"
+  },
+  {
+   "start": 2437.03,
+   "end": 2443.05,
+   "speaker": null,
+   "text": "allows the model to run more efficiently for inference so this is not the sort of model"
+  },
+  {
+   "start": 2443.05,
+   "end": 2448.53,
+   "speaker": null,
+   "text": "optimization that we talked about earlier which is actually changing the model in terms of precision"
+  },
+  {
+   "start": 2448.53,
+   "end": 2455.07,
+   "speaker": null,
+   "text": "or in other ways but this is actually a layer of optimization of how the model is called"
+  },
+  {
+   "start": 2455.07,
+   "end": 2464.03,
+   "speaker": null,
+   "text": "that helps it run faster so yeah there's there's a lot of a lot of choices uh there as well and"
+  },
+  {
+   "start": 2464.03,
+   "end": 2470.53,
+   "speaker": null,
+   "text": "i think once you get to that point and you've chosen like let's say you're using base 10's"
+  },
+  {
+   "start": 2470.53,
+   "end": 2476.81,
+   "speaker": null,
+   "text": "trust system and you've deployed your model you know either on a vm or in a serverless environment"
+  },
+  {
+   "start": 2476.81,
+   "end": 2484.17,
+   "speaker": null,
+   "text": "or you're using whatever system you're using I think then kind of gets to these additional"
+  },
+  {
+   "start": 2484.17,
+   "end": 2490.01,
+   "speaker": null,
+   "text": "operational concerns about like how do I plug all this together in an automated way"
+  },
+  {
+   "start": 2490.01,
+   "end": 2497.11,
+   "speaker": null,
+   "text": "so if I push my model to hugging face or if I update my inference code how does that trigger"
+  },
+  {
+   "start": 2497.11,
+   "end": 2504.65,
+   "speaker": null,
+   "text": "a rebuild of my server and then redeploy that on my infrastructure and that gets closer than into"
+  },
+  {
+   "start": 2504.65,
+   "end": 2512.99,
+   "speaker": null,
+   "text": "what is more traditionally devopsy infrastructure automation type of things which is its own whole"
+  },
+  {
+   "start": 2512.99,
+   "end": 2518.13,
+   "speaker": null,
+   "text": "land of frameworks and options and that sort of thing but it's more of a standardized thing that"
+  },
+  {
+   "start": 2518.13,
+   "end": 2524.95,
+   "speaker": null,
+   "text": "software engineers are are familiar with right that's kind of um from my perspective that's"
+  },
+  {
+   "start": 2524.95,
+   "end": 2533.03,
+   "speaker": null,
+   "text": "if we were to just summarize you kind of go from model selection and experimentation which i would"
+  },
+  {
+   "start": 2533.03,
+   "end": 2537.49,
+   "speaker": null,
+   "text": "say don't spin up your own infrastructure necessarily for that and once you figure out"
+  },
+  {
+   "start": 2537.49,
+   "end": 2543.57,
+   "speaker": null,
+   "text": "a behavior of a model that works well for you then decide if you need to optimize it to run it in the"
+  },
+  {
+   "start": 2543.57,
+   "end": 2550.13,
+   "speaker": null,
+   "text": "environment you need to if so optimize it and then once you're ready to deploy it think about"
+  },
+  {
+   "start": 2550.13,
+   "end": 2559.51,
+   "speaker": null,
+   "text": "a model server which is geared to specifically inferencing of your model and that's the separation"
+  },
+  {
+   "start": 2559.51,
+   "end": 2565.43,
+   "speaker": null,
+   "text": "of concerns and either you you can use a framework like one of these we've talked about or you could"
+  },
+  {
+   "start": 2565.43,
+   "end": 2572.17,
+   "speaker": null,
+   "text": "build your own you know fast api service around it or whatever api service you like and deploy it in a"
+  },
+  {
+   "start": 2572.17,
+   "end": 2580.59,
+   "speaker": null,
+   "text": "way that is ideally automated so that you can uh do all the nice devopsy things around it that"
+  },
+  {
+   "start": 2580.59,
+   "end": 2587.09,
+   "speaker": null,
+   "text": "sounds really good with uh so you've you've done a fantastic job of laying everything out i think"
+  },
+  {
+   "start": 2587.09,
+   "end": 2593.11,
+   "speaker": null,
+   "text": "i've talked to you hoarse uh at the moment trying to cover everything be careful what you ask for"
+  },
+  {
+   "start": 2593.11,
+   "end": 2601.11,
+   "speaker": null,
+   "text": "chris so as we are winding up for this episode what are some of the kind of you know open source"
+  },
+  {
+   "start": 2601.11,
+   "end": 2607.65,
+   "speaker": null,
+   "text": "go-to tools uh that pop top of mind for you that you tend to find yourself going to over and over"
+  },
+  {
+   "start": 2607.65,
+   "end": 2614.89,
+   "speaker": null,
+   "text": "again you know for folks to explore yeah i think on the pulling a model down and running it for"
+  },
+  {
+   "start": 2614.89,
+   "end": 2621.43,
+   "speaker": null,
+   "text": "inference just that sort of series of things there's really nothing in my opinion that beats"
+  },
+  {
+   "start": 2621.43,
+   "end": 2629.09,
+   "speaker": null,
+   "text": "the hugging face transformers library and this is not for people that aren't familiar this is not"
+  },
+  {
+   "start": 2629.09,
+   "end": 2635.35,
+   "speaker": null,
+   "text": "just for language models and that sort of transformers but this is general purpose"
+  },
+  {
+   "start": 2635.35,
+   "end": 2641.93,
+   "speaker": null,
+   "text": "functionality that you can use also for speech models and computer vision models and all sorts of"
+  },
+  {
+   "start": 2641.93,
+   "end": 2649.19,
+   "speaker": null,
+   "text": "models both in terms of data sets and pulling down models and extra convenience on top of that"
+  },
+  {
+   "start": 2649.19,
+   "end": 2654.99,
+   "speaker": null,
+   "text": "there's not really anything i think that is more comprehensive than that and hugging face has a"
+  },
+  {
+   "start": 2654.99,
+   "end": 2660.49,
+   "speaker": null,
+   "text": "great hugging face course where you can online if you just search for hugging face course it'll"
+  },
+  {
+   "start": 2660.49,
+   "end": 2668.37,
+   "speaker": null,
+   "text": "walk you through some of that in terms of the model optimization side of things i would recommend"
+  },
+  {
+   "start": 2668.37,
+   "end": 2676.59,
+   "speaker": null,
+   "text": "checking on a few different packages one of those is called optimum it's collaboration between a"
+  },
+  {
+   "start": 2676.59,
+   "end": 2685.05,
+   "speaker": null,
+   "text": "bunch of different parties but it allows you to load models with the hugging face api so similar"
+  },
+  {
+   "start": 2685.05,
+   "end": 2690.09,
+   "speaker": null,
+   "text": "to like how you would load them with hugging face but then optimize them on the fly for various"
+  },
+  {
+   "start": 2690.09,
+   "end": 2697.47,
+   "speaker": null,
+   "text": "architectures like cpus or gaudi processors or special processors in terms of like quantization"
+  },
+  {
+   "start": 2697.47,
+   "end": 2702.97,
+   "speaker": null,
+   "text": "and model optimization of the actual model like the model parameters you could look up bits and"
+  },
+  {
+   "start": 2702.97,
+   "end": 2712.29,
+   "speaker": null,
+   "text": "bytes by hugging face open vino by intel this big dl library from intel which i mentioned that"
+  },
+  {
+   "start": 2712.29,
+   "end": 2719.03,
+   "speaker": null,
+   "text": "readme and that github also links to other things that people have done so it's nice that you can"
+  },
+  {
+   "start": 2719.03,
+   "end": 2726.43,
+   "speaker": null,
+   "text": "kind of explore that as well and there are other projects like apache tvm and others that have been"
+  },
+  {
+   "start": 2726.43,
+   "end": 2732.45,
+   "speaker": null,
+   "text": "around for some time and do model optimization yep and we've talked about that one before yeah and"
+  },
+  {
+   "start": 2732.45,
+   "end": 2739.91,
+   "speaker": null,
+   "text": "then on the deployment side there's an increasing number the one that i've used quite a bit is called"
+  },
+  {
+   "start": 2739.91,
+   "end": 2747.63,
+   "speaker": null,
+   "text": "truss from base 10 uh t-r-u-s-s like a bridge truss and that allows kind of packaging and"
+  },
+  {
+   "start": 2747.63,
+   "end": 2752.95,
+   "speaker": null,
+   "text": "deployment of models you don't have to use their cloud environment you can deploy to their cloud"
+  },
+  {
+   "start": 2752.95,
+   "end": 2756.71,
+   "speaker": null,
+   "text": "environment if you want or you could just run it as a docker container but it's really this"
+  },
+  {
+   "start": 2756.71,
+   "end": 2766.55,
+   "speaker": null,
+   "text": "packaging but there's other ones i mentioned too like the tgi from hugging face or vllm if you're"
+  },
+  {
+   "start": 2766.55,
+   "end": 2773.41,
+   "speaker": null,
+   "text": "interested in in llms so yeah there's kind of a range there and of course each cloud provider has"
+  },
+  {
+   "start": 2773.41,
+   "end": 2781.07,
+   "speaker": null,
+   "text": "their option to deploy models as well like sage maker in aws which a lot of people use also so i"
+  },
+  {
+   "start": 2781.07,
+   "end": 2786.43,
+   "speaker": null,
+   "text": "think you've given us plenty of homework to go out there and explore a bit yeah yeah there's no"
+  },
+  {
+   "start": 2786.43,
+   "end": 2791.61,
+   "speaker": null,
+   "text": "shortage of things to try it can be a little bit overwhelming to navigate the landscape but i would"
+  },
+  {
+   "start": 2791.61,
+   "end": 2796.91,
+   "speaker": null,
+   "text": "just encourage people you know that first step of figuring out what model you need to use doesn't"
+  },
+  {
+   "start": 2796.91,
+   "end": 2802.07,
+   "speaker": null,
+   "text": "require you to deploy a bunch of stuff just try it in a notebook and once you figure that out then"
+  },
+  {
+   "start": 2802.07,
+   "end": 2810.25,
+   "speaker": null,
+   "text": "find a way even just search for like oh you found out you want to use llama to seven billion just"
+  },
+  {
+   "start": 2810.25,
+   "end": 2816.81,
+   "speaker": null,
+   "text": "search for the great thing now is you can search and say like running llama 7 billion on a cpu"
+  },
+  {
+   "start": 2816.81,
+   "end": 2822.39,
+   "speaker": null,
+   "text": "and there'll be a few different blog posts that you can follow to figure out how people have done"
+  },
+  {
+   "start": 2822.39,
+   "end": 2827.55,
+   "speaker": null,
+   "text": "that and um so just follow that path and kind of follow some of the examples that are out there"
+  },
+  {
+   "start": 2827.55,
+   "end": 2832.13,
+   "speaker": null,
+   "text": "it's not like any of us that are doing this day-to-day don't do the exact same thing"
+  },
+  {
+   "start": 2832.13,
+   "end": 2838.15,
+   "speaker": null,
+   "text": "like when we deployed recently on the gaudi processors and intel developer cloud i just"
+  },
+  {
+   "start": 2838.15,
+   "end": 2844.87,
+   "speaker": null,
+   "text": "went to the Habana Labs repo where they talk about Gaudi and they have like, you know, text"
+  },
+  {
+   "start": 2844.87,
+   "end": 2850.05,
+   "speaker": null,
+   "text": "generation dot pi example or whatever it was called. And you know, there's a lot of copy and"
+  },
+  {
+   "start": 2850.05,
+   "end": 2855.73,
+   "speaker": null,
+   "text": "pasting that happens. So that's okay. And that's how development works. So fantastic. Well, thank"
+  },
+  {
+   "start": 2855.73,
+   "end": 2861.91,
+   "speaker": null,
+   "text": "you for letting me pick your brain on this topic for a while. Sure. And like I said, I think you're"
+  },
+  {
+   "start": 2861.91,
+   "end": 2867.33,
+   "speaker": null,
+   "text": "almost hoarse after this one. But that was a really, really good instructional episode. So"
+  },
+  {
+   "start": 2867.33,
+   "end": 2869.57,
+   "speaker": null,
+   "text": "So I'll actually personally be going back over it."
+  },
+  {
+   "start": 2869.97,
+   "end": 2870.11,
+   "speaker": null,
+   "text": "Cool."
+  },
+  {
+   "start": 2870.25,
+   "end": 2871.15,
+   "speaker": null,
+   "text": "Well, it's fun, Chris."
+  },
+  {
+   "start": 2871.27,
+   "end": 2873.31,
+   "speaker": null,
+   "text": "Thanks for letting me ramble on."
+  },
+  {
+   "start": 2873.53,
+   "end": 2875.11,
+   "speaker": null,
+   "text": "And I'm sure we'll have some follow-ups"
+  },
+  {
+   "start": 2875.11,
+   "end": 2876.99,
+   "speaker": null,
+   "text": "on similar topics as well."
+  },
+  {
+   "start": 2877.47,
+   "end": 2877.91,
+   "speaker": null,
+   "text": "Absolutely."
+  },
+  {
+   "start": 2878.29,
+   "end": 2878.73,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 2878.81,
+   "end": 2880.43,
+   "speaker": null,
+   "text": "Well, that'll be it for this episode."
+  },
+  {
+   "start": 2880.67,
+   "end": 2881.91,
+   "speaker": null,
+   "text": "Thank you very much, Daniel,"
+  },
+  {
+   "start": 2882.07,
+   "end": 2885.21,
+   "speaker": null,
+   "text": "for filling both the host and the guest seat this week."
+  },
+  {
+   "start": 2886.01,
+   "end": 2887.43,
+   "speaker": null,
+   "text": "Another fully connected episode."
+  },
+  {
+   "start": 2887.55,
+   "end": 2888.37,
+   "speaker": null,
+   "text": "I'll talk to you next week."
+  },
+  {
+   "start": 2888.59,
+   "end": 2888.79,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 2888.83,
+   "end": 2889.43,
+   "speaker": null,
+   "text": "Talk to you soon."
+  },
+  {
+   "start": 2897.88,
+   "end": 2900.24,
+   "speaker": null,
+   "text": "Thank you for listening to Practical AI."
+  },
+  {
+   "start": 2900.58,
+   "end": 2903.32,
+   "speaker": null,
+   "text": "Your next step is to subscribe now."
+  },
+  {
+   "start": 2903.32,
+   "end": 2906.78,
+   "speaker": null,
+   "text": "If you haven't already, and if you're a longtime listener of the show,"
+  },
+  {
+   "start": 2907.14,
+   "end": 2911.04,
+   "speaker": null,
+   "text": "help us reach more people by sharing Practical AI with your friends and colleagues."
+  },
+  {
+   "start": 2911.68,
+   "end": 2916.42,
+   "speaker": null,
+   "text": "Thanks once again to Fastly and Fly for partnering with us to bring you all Change Talk podcasts."
+  },
+  {
+   "start": 2917.0,
+   "end": 2920.78,
+   "speaker": null,
+   "text": "Check out what they're up to at Fastly.com and Fly.io."
+  },
+  {
+   "start": 2921.2,
+   "end": 2923.6,
+   "speaker": null,
+   "text": "And to our Beat Freakin' residents, Breakmaster Cylinder,"
+  },
+  {
+   "start": 2923.76,
+   "end": 2926.5,
+   "speaker": null,
+   "text": "for continuously cranking out the best beats in the biz."
+  },
+  {
+   "start": 2926.78,
+   "end": 2929.1,
+   "speaker": null,
+   "text": "That's all for now. We'll talk to you again next time."
+  }
+ ]
+}

@@ -1,0 +1,2790 @@
+{
+ "filename": "316b070cff6645c1",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Vectoring in on Pinecone"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Daniel & Chris explore the advantages of vector databases with Roie Schwaber-Cohen of Pinecone. Roie starts with a very lucid explanation of why you need a vector database in your machine learning pipeline, and then goes on to discuss Pinecone’s vector database, designed"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "to facilitate efficient storage, retrieval, and management of vector data. Sponsors: Plumb – Low-code AI pipeline builder that helps you build complex AI pipelines fast. Easily create AI pipelines using their node-based editor. Iterate and deploy faster and more reliably than coding by hand, without"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "sacrificing control. Featuring: Roie Schwaber-Cohen – GitHub, LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Pinecone Pinecone | Blog Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.35,
+   "end": 8.65,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.35,
+   "end": 19.55,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.23,
+   "end": 24.93,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.61,
+   "end": 32.37,
+   "speaker": null,
+   "text": "Fly transforms containers into micro VMs that run on their hardware in 30-plus regions on six continents,"
+  },
+  {
+   "start": 32.37,
+   "end": 35.41,
+   "speaker": null,
+   "text": "so you can launch your app near your users."
+  },
+  {
+   "start": 35.41,
+   "end": 37.83,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 39.29,
+   "end": 46.08,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI."
+  },
+  {
+   "start": 46.4,
+   "end": 48.12,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 48.34,
+   "end": 54.1,
+   "speaker": null,
+   "text": "I am the CEO and founder at Prediction Guard, where we're enabling AI accuracy at scale."
+  },
+  {
+   "start": 54.62,
+   "end": 60.08,
+   "speaker": null,
+   "text": "And I'm joined, as always, by my co-host, Chris Benson, who is a principal AI research"
+  },
+  {
+   "start": 60.08,
+   "end": 61.56,
+   "speaker": null,
+   "text": "engineer at Lockheed Martin."
+  },
+  {
+   "start": 61.84,
+   "end": 62.48,
+   "speaker": null,
+   "text": "How are you doing, Chris?"
+  },
+  {
+   "start": 62.76,
+   "end": 63.88,
+   "speaker": null,
+   "text": "Doing great today, Daniel."
+  },
+  {
+   "start": 63.96,
+   "end": 64.44,
+   "speaker": null,
+   "text": "How's it going?"
+  },
+  {
+   "start": 64.62,
+   "end": 67.52,
+   "speaker": null,
+   "text": "I know we're recording leading into a holiday weekend here."
+  },
+  {
+   "start": 67.52,
+   "end": 76.22,
+   "speaker": null,
+   "text": "We are. And so many exciting things. Last week, I got the chance to briefly attend the AI Engineer"
+  },
+  {
+   "start": 76.22,
+   "end": 82.02,
+   "speaker": null,
+   "text": "World's Fair, which is sort of prompted in certain ways by our friends over at the Latent Space"
+  },
+  {
+   "start": 82.02,
+   "end": 89.44,
+   "speaker": null,
+   "text": "podcast. And that was awesome to see. And of course, a big topic there was all things having"
+  },
+  {
+   "start": 89.44,
+   "end": 98.08,
+   "speaker": null,
+   "text": "to do with vector databases, RAG, all sorts of retrievals, search sorts of topics."
+  },
+  {
+   "start": 98.88,
+   "end": 104.7,
+   "speaker": null,
+   "text": "And to dig into a little bit of that with us today, we have Rowie Schwaber-Cohen, who"
+  },
+  {
+   "start": 104.7,
+   "end": 107.02,
+   "speaker": null,
+   "text": "is a developer advocate at Pinecone."
+  },
+  {
+   "start": 107.28,
+   "end": 107.52,
+   "speaker": null,
+   "text": "Welcome."
+  },
+  {
+   "start": 108.1,
+   "end": 108.36,
+   "speaker": null,
+   "text": "Hi, guys."
+  },
+  {
+   "start": 108.44,
+   "end": 109.32,
+   "speaker": null,
+   "text": "Thanks for having me today."
+  },
+  {
+   "start": 109.72,
+   "end": 110.84,
+   "speaker": null,
+   "text": "I'm really excited to be on the show."
+  },
+  {
+   "start": 111.1,
+   "end": 111.38,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 111.56,
+   "end": 114.3,
+   "speaker": null,
+   "text": "Well, I mean, we were talking a little bit before the show."
+  },
+  {
+   "start": 114.3,
+   "end": 121.1,
+   "speaker": null,
+   "text": "So Pinecone is, from my perspective, one of the OGs out there in terms of coming to the"
+  },
+  {
+   "start": 121.1,
+   "end": 125.12,
+   "speaker": null,
+   "text": "vector search, semantic search embeddings type of stuff."
+  },
+  {
+   "start": 125.12,
+   "end": 130.74,
+   "speaker": null,
+   "text": "Not that that concept wasn't there before Pinecone, but certainly when I started hearing"
+  },
+  {
+   "start": 130.74,
+   "end": 136.4,
+   "speaker": null,
+   "text": "about vector search and retrieval and these sorts of things, Pinecone was already a name"
+  },
+  {
+   "start": 136.4,
+   "end": 137.92,
+   "speaker": null,
+   "text": "that people were saying."
+  },
+  {
+   "start": 138.32,
+   "end": 144.24,
+   "speaker": null,
+   "text": "So could you give us a little bit of background on Pinecone and kind of how it came about"
+  },
+  {
+   "start": 144.24,
+   "end": 149.7,
+   "speaker": null,
+   "text": "and what it is position-wise in terms of the AI stack?"
+  },
+  {
+   "start": 150.06,
+   "end": 152.62,
+   "speaker": null,
+   "text": "So PineCon was started about four years ago, give or take."
+  },
+  {
+   "start": 152.94,
+   "end": 156.52,
+   "speaker": null,
+   "text": "And our founder, Ido Liberty, was one of the people"
+  },
+  {
+   "start": 156.52,
+   "end": 160.54,
+   "speaker": null,
+   "text": "who were instrumental in founding SageMaker over at Amazon"
+  },
+  {
+   "start": 160.54,
+   "end": 163.76,
+   "speaker": null,
+   "text": "and had a lot of experience in his work at Yahoo."
+  },
+  {
+   "start": 163.84,
+   "end": 167.28,
+   "speaker": null,
+   "text": "And I think that one of the fundamental kind of insights that he had"
+  },
+  {
+   "start": 167.28,
+   "end": 171.94,
+   "speaker": null,
+   "text": "was that the future of pulling insights out of data"
+  },
+  {
+   "start": 171.94,
+   "end": 180.92,
+   "speaker": null,
+   "text": "was going to be found not exclusively but predominantly in our capability to construct"
+  },
+  {
+   "start": 180.92,
+   "end": 189.02,
+   "speaker": null,
+   "text": "vectors out of that data and that representation that was produced by neural networks was very very"
+  },
+  {
+   "start": 189.02,
+   "end": 194.64,
+   "speaker": null,
+   "text": "useful and was going to be useful moving forward i think he had that insight way before tools like"
+  },
+  {
+   "start": 194.64,
+   "end": 203.22,
+   "speaker": null,
+   "text": "Chad GPT became popular. And so that really gave Pinecone a great edge at being kind of the first"
+  },
+  {
+   "start": 203.22,
+   "end": 209.1,
+   "speaker": null,
+   "text": "mover in this space. And we've seen the repercussions of that ever since. With the"
+  },
+  {
+   "start": 209.1,
+   "end": 217.36,
+   "speaker": null,
+   "text": "rise of LLMs, I think people very quickly came to recognize the limitations that LLMs may have."
+  },
+  {
+   "start": 217.36,
+   "end": 224.3,
+   "speaker": null,
+   "text": "And it was clear that there needed to be a layer that sort of bridged the gap between the semantic"
+  },
+  {
+   "start": 224.3,
+   "end": 229.64,
+   "speaker": null,
+   "text": "world and the structured world in a way that would allow LLMs to rely on structured data,"
+  },
+  {
+   "start": 229.64,
+   "end": 232.56,
+   "speaker": null,
+   "text": "but also leverage their capabilities as they are."
+  },
+  {
+   "start": 232.96,
+   "end": 238.44,
+   "speaker": null,
+   "text": "And that is one of the places where vector databases play a very strong role."
+  },
+  {
+   "start": 239.08,
+   "end": 244.06,
+   "speaker": null,
+   "text": "You know, vector databases are distinct from vector indices in the sense that they are"
+  },
+  {
+   "start": 244.06,
+   "end": 246.0,
+   "speaker": null,
+   "text": "databases and not indices, right?"
+  },
+  {
+   "start": 246.02,
+   "end": 251.46,
+   "speaker": null,
+   "text": "So like an index may have basically is limited by the memory capacity, right?"
+  },
+  {
+   "start": 251.46,
+   "end": 254.32,
+   "speaker": null,
+   "text": "that the machine that it's running on allows it to have."
+  },
+  {
+   "start": 254.48,
+   "end": 256.66,
+   "speaker": null,
+   "text": "Whereas vector databases behave"
+  },
+  {
+   "start": 256.66,
+   "end": 259.48,
+   "speaker": null,
+   "text": "in the way that traditional databases behave"
+  },
+  {
+   "start": 259.48,
+   "end": 260.92,
+   "speaker": null,
+   "text": "and in the way that they scale."
+  },
+  {
+   "start": 261.38,
+   "end": 264.0,
+   "speaker": null,
+   "text": "Of course, there's a completely different set of challenges,"
+  },
+  {
+   "start": 264.46,
+   "end": 265.32,
+   "speaker": null,
+   "text": "algorithmic challenges,"
+  },
+  {
+   "start": 265.32,
+   "end": 269.02,
+   "speaker": null,
+   "text": "that come with the territory of dealing with vectors"
+  },
+  {
+   "start": 269.02,
+   "end": 270.64,
+   "speaker": null,
+   "text": "and high-dimensional vectors"
+  },
+  {
+   "start": 270.64,
+   "end": 275.84,
+   "speaker": null,
+   "text": "that don't exist in the world of just simple textual indexing"
+  },
+  {
+   "start": 275.84,
+   "end": 277.02,
+   "speaker": null,
+   "text": "and columnar data."
+  },
+  {
+   "start": 277.6,
+   "end": 281.28,
+   "speaker": null,
+   "text": "And that's where the secret sauce of pinecone lies, right?"
+  },
+  {
+   "start": 281.28,
+   "end": 292.2,
+   "speaker": null,
+   "text": "It's its ability to handle vector data at scale, but maintain, you know, the speed and maintainability and resiliency of a database."
+  },
+  {
+   "start": 292.98,
+   "end": 306.74,
+   "speaker": null,
+   "text": "As you were kind of comparing vector databases to indices and then kind of bringing that compared to that, one of the things that I run across still a lot are people, you know, vector databases are really, you know, incredibly helpful now."
+  },
+  {
+   "start": 306.74,
+   "end": 311.8,
+   "speaker": null,
+   "text": "but there's still a lot of people out there who don't really understand how they fit in you know"
+  },
+  {
+   "start": 311.8,
+   "end": 317.86,
+   "speaker": null,
+   "text": "they don't really get it versus the no sequel versus relational databases or fine tuning yeah"
+  },
+  {
+   "start": 317.86,
+   "end": 323.98,
+   "speaker": null,
+   "text": "and so and they they hear you say it does vectors and stuff like that could you take a moment since"
+  },
+  {
+   "start": 323.98,
+   "end": 330.08,
+   "speaker": null,
+   "text": "we since we have you as an expert in this thing and kind of like lay out the groundwork a little"
+  },
+  {
+   "start": 330.08,
+   "end": 334.98,
+   "speaker": null,
+   "text": "bit before we dive deeper into the conversation about what's different about a vector database"
+  },
+  {
+   "start": 334.98,
+   "end": 341.5,
+   "speaker": null,
+   "text": "that is storing vectors versus storing the same vectors in something else like why go that way"
+  },
+  {
+   "start": 341.5,
+   "end": 348.18,
+   "speaker": null,
+   "text": "for somebody who just isn't quite hasn't really ramped up on that yet so the basic premise is you"
+  },
+  {
+   "start": 348.18,
+   "end": 354.12,
+   "speaker": null,
+   "text": "want to use the right tool for the job right and the basic difference right between a relational"
+  },
+  {
+   "start": 354.12,
+   "end": 358.42,
+   "speaker": null,
+   "text": "database a graph database and a vector database or a document database for that matter right"
+  },
+  {
+   "start": 358.42,
+   "end": 365.86,
+   "speaker": null,
+   "text": "is the type of content that they are optimized to index meaning a relational database is meant to"
+  },
+  {
+   "start": 365.86,
+   "end": 372.18,
+   "speaker": null,
+   "text": "index a specific column and create an index that would be easily traversable right and in scale"
+  },
+  {
+   "start": 372.18,
+   "end": 377.8,
+   "speaker": null,
+   "text": "it would be able to traverse it across different machines right and do it effectively right graph"
+  },
+  {
+   "start": 377.8,
+   "end": 383.92,
+   "speaker": null,
+   "text": "database does the same thing only its world is nodes and edges right and it's supposed to be able"
+  },
+  {
+   "start": 383.92,
+   "end": 391.44,
+   "speaker": null,
+   "text": "to build a optimized representation of the graph such that it could do traversals on that graph"
+  },
+  {
+   "start": 391.44,
+   "end": 396.86,
+   "speaker": null,
+   "text": "efficiently. In vector databases, vector databases are meant to deal with vectors, which are"
+  },
+  {
+   "start": 396.86,
+   "end": 403.28,
+   "speaker": null,
+   "text": "essentially long, high-dimensional set of numbers, meaning you can think of an array with a lot of"
+  },
+  {
+   "start": 403.28,
+   "end": 409.6,
+   "speaker": null,
+   "text": "real numbers inside of that array. And you can think of this collection of vectors as being points"
+  },
+  {
+   "start": 409.6,
+   "end": 415.12,
+   "speaker": null,
+   "text": "in a high dimensional space and the vector database is building effective representations"
+  },
+  {
+   "start": 415.12,
+   "end": 422.38,
+   "speaker": null,
+   "text": "to find similarities or geometric similarities between those vectors in high dimensional space"
+  },
+  {
+   "start": 422.38,
+   "end": 430.22,
+   "speaker": null,
+   "text": "and that means that basically it would be very effective at given a vector finding a vector that"
+  },
+  {
+   "start": 430.22,
+   "end": 437.42,
+   "speaker": null,
+   "text": "is very close quote-unquote to that vector in a very large space right so to do that like you"
+  },
+  {
+   "start": 437.42,
+   "end": 443.28,
+   "speaker": null,
+   "text": "need to use a very specific set of algorithms that index the data in the first place and then"
+  },
+  {
+   "start": 443.28,
+   "end": 449.96,
+   "speaker": null,
+   "text": "query that data to retrieve that similar set of vectors to the query vector at a small amount of"
+  },
+  {
+   "start": 449.96,
+   "end": 455.1,
+   "speaker": null,
+   "text": "time and also being able to update or make modification to that high dimensional vector"
+  },
+  {
+   "start": 455.1,
+   "end": 460.34,
+   "speaker": null,
+   "text": "space in a way that is not cost prohibitive right or or time prohibitive right and that's like the"
+  },
+  {
+   "start": 460.34,
+   "end": 465.82,
+   "speaker": null,
+   "text": "the crux of the difference between a vector database and other types of databases just to"
+  },
+  {
+   "start": 465.82,
+   "end": 472.64,
+   "speaker": null,
+   "text": "draw that out a little bit more so from your perspective like what would be if you were to"
+  },
+  {
+   "start": 472.64,
+   "end": 479.72,
+   "speaker": null,
+   "text": "kind of explain to someone hey here I've got one piece of text and I'm wanting to match to some"
+  },
+  {
+   "start": 479.72,
+   "end": 488.5,
+   "speaker": null,
+   "text": "close piece of text in this vector space what might be advantageous about using this vector-based"
+  },
+  {
+   "start": 488.5,
+   "end": 494.78,
+   "speaker": null,
+   "text": "search approach and these embeddings in terms of what they mean and what they represent versus"
+  },
+  {
+   "start": 494.78,
+   "end": 501.86,
+   "speaker": null,
+   "text": "doing like a, you know, TF-IDF has been around for a long time. I can search based on keywords."
+  },
+  {
+   "start": 501.86,
+   "end": 509.3,
+   "speaker": null,
+   "text": "I can do a full text search. There's lots of ways to search text. You know, that concept isn't new,"
+  },
+  {
+   "start": 509.44,
+   "end": 516.08,
+   "speaker": null,
+   "text": "but this vector searches seems to be powerful in a certain way. From your perspective,"
+  },
+  {
+   "start": 516.08,
+   "end": 520.82,
+   "speaker": null,
+   "text": "how would you describe that? Yeah, I think that the linchpin here is the word embedding,"
+  },
+  {
+   "start": 520.82,
+   "end": 528.6,
+   "speaker": null,
+   "text": "right the vector search capability itself is a pretty straightforward mathematical operation"
+  },
+  {
+   "start": 528.6,
+   "end": 534.66,
+   "speaker": null,
+   "text": "that in and of itself doesn't necessarily have value right it basically it's like other"
+  },
+  {
+   "start": 534.66,
+   "end": 539.06,
+   "speaker": null,
+   "text": "mathematical operations it's a tool right the question is like where does the value come from"
+  },
+  {
+   "start": 539.06,
+   "end": 544.06,
+   "speaker": null,
+   "text": "and i would argue that the value comes from the embeddings and we'll talk about what exactly they"
+  },
+  {
+   "start": 544.06,
+   "end": 549.88,
+   "speaker": null,
+   "text": "are we just point a flag and say embeddings are represented as vectors which is why the vector"
+  },
+  {
+   "start": 549.88,
+   "end": 556.48,
+   "speaker": null,
+   "text": "database is so critical in this scenario but why are embeddings helpful in the first place right"
+  },
+  {
+   "start": 556.48,
+   "end": 563.16,
+   "speaker": null,
+   "text": "so embeddings come from a different set right like a very wide set of neural networks that"
+  },
+  {
+   "start": 563.16,
+   "end": 571.1,
+   "speaker": null,
+   "text": "have been trained on textual data and they create within them representations of different terms"
+  },
+  {
+   "start": 571.1,
+   "end": 578.18,
+   "speaker": null,
+   "text": "different surface forms sentences paragraphs etc that map onto a certain location and vector space"
+  },
+  {
+   "start": 578.18,
+   "end": 584.06,
+   "speaker": null,
+   "text": "the cool thing about embeddings is that it just so happens and we can talk about why it just so"
+  },
+  {
+   "start": 584.06,
+   "end": 591.5,
+   "speaker": null,
+   "text": "happens that terms that have semantic similarity have a closeness in vector space and that means"
+  },
+  {
+   "start": 591.5,
+   "end": 597.74,
+   "speaker": null,
+   "text": "that if i search for the word queen and i have the word king embedded as well in my vector database"
+  },
+  {
+   "start": 597.74,
+   "end": 603.36,
+   "speaker": null,
+   "text": "and i also have the word dog right because the word king is more semantically similar to the word"
+  },
+  {
+   "start": 603.36,
+   "end": 609.2,
+   "speaker": null,
+   "text": "queen, I will get that as a result and not the word dog, right? And that allows me to basically"
+  },
+  {
+   "start": 609.2,
+   "end": 615.56,
+   "speaker": null,
+   "text": "leverage the quote unquote understanding of the world that machine learning models and specifically"
+  },
+  {
+   "start": 615.56,
+   "end": 622.26,
+   "speaker": null,
+   "text": "neural networks have, right? Large language models have of the world, right? In a way that I can't"
+  },
+  {
+   "start": 622.26,
+   "end": 628.78,
+   "speaker": null,
+   "text": "quite leverage from other modalities like DFIDF and other, you know, BM25, et cetera, that like"
+  },
+  {
+   "start": 628.78,
+   "end": 635.12,
+   "speaker": null,
+   "text": "look at a more lexical kind of perspective on the world right and so when we talk about you know"
+  },
+  {
+   "start": 635.12,
+   "end": 641.1,
+   "speaker": null,
+   "text": "practical use cases right like rag comes up very very frequently and the reason for that is because"
+  },
+  {
+   "start": 641.1,
+   "end": 647.32,
+   "speaker": null,
+   "text": "we are in semantic space a user interacts with the system in semantic space so that means that they"
+  },
+  {
+   "start": 647.32,
+   "end": 652.88,
+   "speaker": null,
+   "text": "ask the system a question in natural language we can take that natural language and basically"
+  },
+  {
+   "start": 652.88,
+   "end": 659.68,
+   "speaker": null,
+   "text": "again quote unquote understand the user's intent right and map it again into our high dimensional"
+  },
+  {
+   "start": 659.68,
+   "end": 666.5,
+   "speaker": null,
+   "text": "vector space and find content that we've embedded that has some similarity to that intent right and"
+  },
+  {
+   "start": 666.5,
+   "end": 673.52,
+   "speaker": null,
+   "text": "so we're not looking for a exact lexical match but we're actually able to take a step back right"
+  },
+  {
+   "start": 673.52,
+   "end": 680.16,
+   "speaker": null,
+   "text": "and look at the more ambiguous uh intention and meaning of the query itself and match to it"
+  },
+  {
+   "start": 680.16,
+   "end": 685.6,
+   "speaker": null,
+   "text": "things that are uh semantically similar if that makes sense would it be fair to say that you're"
+  },
+  {
+   "start": 685.6,
+   "end": 692.24,
+   "speaker": null,
+   "text": "essentially because the output of those structures being embeddings and those are vectors and"
+  },
+  {
+   "start": 692.24,
+   "end": 699.1,
+   "speaker": null,
+   "text": "therefore you're essentially storing it and operating on it in a closer representation to"
+  },
+  {
+   "start": 699.1,
+   "end": 704.38,
+   "speaker": null,
+   "text": "how they naturally would be and so you're not doing a bunch of translation just to fit it into a storage"
+  },
+  {
+   "start": 704.38,
+   "end": 709.04,
+   "speaker": null,
+   "text": "medium and and to operate on it therefore it's going to be quite a bit faster since you're"
+  },
+  {
+   "start": 709.04,
+   "end": 711.56,
+   "speaker": null,
+   "text": "Is that fair? Is that a fair way of thinking about it?"
+  },
+  {
+   "start": 711.82,
+   "end": 733.86,
+   "speaker": null,
+   "text": "Perhaps we're, we're in a way we're compressing the representation into something very small in a sense, right? So you can think of an image, for example, right? An image would that could be like a megabyte big, right? We can get a representation that in terms of like its actual size in terms of the vector is quite is order of magnitudes smaller, right?"
+  },
+  {
+   "start": 733.86,
+   "end": 739.16,
+   "speaker": null,
+   "text": "And we can use that representation instead of using the entire image, right, to do our search."
+  },
+  {
+   "start": 739.52,
+   "end": 755.5,
+   "speaker": null,
+   "text": "Now, it just so happens that, again, when we're doing embeddings for images, right, we get like that same quality where we're not looking at, you know, we're not looking at an exact match or like pixel matching pixel to pixel with images that we have."
+  },
+  {
+   "start": 755.5,
+   "end": 761.66,
+   "speaker": null,
+   "text": "We can actually look at the semantic layer, meaning what is actually in that picture."
+  },
+  {
+   "start": 761.66,
+   "end": 767.94,
+   "speaker": null,
+   "text": "So if it's a picture of a cat, we would get, as a result, other pictures of cat we've embedded and saved in the database, right?"
+  },
+  {
+   "start": 768.32,
+   "end": 777.36,
+   "speaker": null,
+   "text": "And that will come out of the representation itself of the embeddings that were a result of, say, a clip model that we use to embed our image."
+  },
+  {
+   "start": 777.82,
+   "end": 781.88,
+   "speaker": null,
+   "text": "So I don't know if it necessarily means that it simplifies things."
+  },
+  {
+   "start": 781.92,
+   "end": 788.06,
+   "speaker": null,
+   "text": "In a lot of ways, it actually adds a lot of more oomph to the representation, right?"
+  },
+  {
+   "start": 788.06,
+   "end": 792.72,
+   "speaker": null,
+   "text": "So you can actually match on things that you wouldn't necessarily expect, right?"
+  },
+  {
+   "start": 792.74,
+   "end": 797.38,
+   "speaker": null,
+   "text": "And that's kind of like what the beauty of semantic search in that sense, right, is that"
+  },
+  {
+   "start": 797.38,
+   "end": 803.76,
+   "speaker": null,
+   "text": "users can write something and then get back results that don't even contain, right, anything"
+  },
+  {
+   "start": 803.76,
+   "end": 810.22,
+   "speaker": null,
+   "text": "remotely similar in terms of the surface form to their query, but semantically, right,"
+  },
+  {
+   "start": 810.46,
+   "end": 811.3,
+   "speaker": null,
+   "text": "it would be relevant."
+  },
+  {
+   "start": 811.3,
+   "end": 826.1,
+   "speaker": null,
+   "text": "hey friends this episode of practical ai is brought to you by our new friends over at plum"
+  },
+  {
+   "start": 826.1,
+   "end": 833.84,
+   "speaker": null,
+   "text": "plum is a low-code ai pipeline builder that helps you to build complex ai pipelines super fast you"
+  },
+  {
+   "start": 833.84,
+   "end": 839.0,
+   "speaker": null,
+   "text": "can easily create ai pipelines using their node-based editor iterate and deploy faster"
+  },
+  {
+   "start": 839.0,
+   "end": 845.58,
+   "speaker": null,
+   "text": "and more reliably than coding by hand without sacrificing control deployment is easy"
+  },
+  {
+   "start": 845.58,
+   "end": 852.46,
+   "speaker": null,
+   "text": "pipelines are live api endpoints eliminate the need for constant code redeployment and debugging"
+  },
+  {
+   "start": 852.46,
+   "end": 859.66,
+   "speaker": null,
+   "text": "by deploying complex ai pipelines as api endpoints team collaboration is easy too plums declarative"
+  },
+  {
+   "start": 859.66,
+   "end": 864.86,
+   "speaker": null,
+   "text": "node-based editor enables you to build quickly while empowering non-technical roles to iterate"
+  },
+  {
+   "start": 864.86,
+   "end": 870.38,
+   "speaker": null,
+   "text": "on what you've done without breaking it you can build advanced ai features get structured output"
+  },
+  {
+   "start": 870.38,
+   "end": 876.44,
+   "speaker": null,
+   "text": "every time transform data and leverage validated json schema to create reliable high quality"
+  },
+  {
+   "start": 876.44,
+   "end": 882.16,
+   "speaker": null,
+   "text": "structured output so plumb is built for builders early stage product teams are using plumb to go"
+  },
+  {
+   "start": 882.16,
+   "end": 890.18,
+   "speaker": null,
+   "text": "from idea to validation in record time to get started go to useplumb.com that's plumb with a b"
+  },
+  {
+   "start": 890.18,
+   "end": 899.5,
+   "speaker": null,
+   "text": "as in plumber to request access today that's u-s-e-p-l-u-m-b.com again useplumb.com"
+  },
+  {
+   "start": 899.5,
+   "end": 923.14,
+   "speaker": null,
+   "text": "Well, Roey, I really appreciate also the statement about adding oomph to your representations."
+  },
+  {
+   "start": 923.46,
+   "end": 928.48,
+   "speaker": null,
+   "text": "I think that would be some type of good t-shirt that could be derived out of that."
+  },
+  {
+   "start": 928.48,
+   "end": 936.22,
+   "speaker": null,
+   "text": "I see for listeners who are just listening on audio, Roey's wearing a shirt that says,"
+  },
+  {
+   "start": 936.46,
+   "end": 940.74,
+   "speaker": null,
+   "text": "love thy nearest neighbor, which is definitely applicable to today's conversation."
+  },
+  {
+   "start": 941.36,
+   "end": 942.28,
+   "speaker": null,
+   "text": "Well, this is great."
+  },
+  {
+   "start": 942.28,
+   "end": 954.34,
+   "speaker": null,
+   "text": "So we've kind of got a baseline, in a sense, from your perspective, what a vector database is, why it's useful in terms of what it represents in these embeddings and allows you to search through."
+  },
+  {
+   "start": 954.52,
+   "end": 963.52,
+   "speaker": null,
+   "text": "You mentioned RAG. We've talked a lot about RAG on the show over time, but maybe for listeners, this is the first episode that they've listened to."
+  },
+  {
+   "start": 963.52,
+   "end": 970.2,
+   "speaker": null,
+   "text": "what would be the kind of 30 seconds, uh, or, or, uh, some type of quick, uh, sort of remember"
+  },
+  {
+   "start": 970.2,
+   "end": 979.14,
+   "speaker": null,
+   "text": "rag is X from, from Rory. Right. So I love quoting Andre Kaprati, um, with his, uh, observation on,"
+  },
+  {
+   "start": 979.14,
+   "end": 984.34,
+   "speaker": null,
+   "text": "um, LLMs and hallucinations. So people, when usually people talk about rag, they say, Oh,"
+  },
+  {
+   "start": 984.44,
+   "end": 988.58,
+   "speaker": null,
+   "text": "rags sometimes hallucinate. And then that's really bad. Right. And Andre Kaprati says,"
+  },
+  {
+   "start": 988.6,
+   "end": 993.12,
+   "speaker": null,
+   "text": "actually, no, they're always hallucinate, right. That they do nothing but hallucinate. Right. And"
+  },
+  {
+   "start": 993.12,
+   "end": 999.24,
+   "speaker": null,
+   "text": "that's really true right because llms don't have any kind of tethering to real knowledge in a way"
+  },
+  {
+   "start": 999.24,
+   "end": 1005.04,
+   "speaker": null,
+   "text": "that we can trust right we don't have a way to say hey i can prove to you that what the llm said"
+  },
+  {
+   "start": 1005.04,
+   "end": 1009.6,
+   "speaker": null,
+   "text": "is correct or incorrect based on the llm itself right we need to go out and look and search"
+  },
+  {
+   "start": 1009.6,
+   "end": 1018.48,
+   "speaker": null,
+   "text": "right and rag to me is that opportunity where we can take the user's intent we can tie it using a"
+  },
+  {
+   "start": 1018.48,
+   "end": 1024.72,
+   "speaker": null,
+   "text": "for example, write a semantic similarity search to structured data that we can point to and say,"
+  },
+  {
+   "start": 1024.98,
+   "end": 1031.32,
+   "speaker": null,
+   "text": "this is the data that is actually trusted, and then feed that back to the LLM to produce a more"
+  },
+  {
+   "start": 1031.32,
+   "end": 1036.84,
+   "speaker": null,
+   "text": "reliable and truthful answer. Now, that's not to say that RAG is going to solve all of your"
+  },
+  {
+   "start": 1036.84,
+   "end": 1041.84,
+   "speaker": null,
+   "text": "problems, but it's definitely going to give you at least a handle on what's real and what's not,"
+  },
+  {
+   "start": 1041.92,
+   "end": 1046.2,
+   "speaker": null,
+   "text": "what's trusted and what's not, and where the data is coming from, where those responses are coming"
+  },
+  {
+   "start": 1046.2,
+   "end": 1053.54,
+   "speaker": null,
+   "text": "from. And it shifts the role of the LLM from being your source of truth to basically being"
+  },
+  {
+   "start": 1053.54,
+   "end": 1060.9,
+   "speaker": null,
+   "text": "a thin natural language wrapper that takes the response and makes it palatable and easy to consume"
+  },
+  {
+   "start": 1060.9,
+   "end": 1066.5,
+   "speaker": null,
+   "text": "to a human being. Great. Yeah. I think a lot of people have done a sort of, maybe they've done"
+  },
+  {
+   "start": 1066.5,
+   "end": 1074.7,
+   "speaker": null,
+   "text": "even their own demo with sort of a naive rag, maybe pulling in a chunk from a document that they've"
+  },
+  {
+   "start": 1074.7,
+   "end": 1079.96,
+   "speaker": null,
+   "text": "loaded into some vector database, they inject it into a prompt and they get some useful output."
+  },
+  {
+   "start": 1080.46,
+   "end": 1084.6,
+   "speaker": null,
+   "text": "One of the things that I think we haven't really talked about a lot on this show, we've talked"
+  },
+  {
+   "start": 1084.6,
+   "end": 1090.74,
+   "speaker": null,
+   "text": "about advanced RAG methods to one degree or another, but I know Pinecone along with other"
+  },
+  {
+   "start": 1090.74,
+   "end": 1097.0,
+   "speaker": null,
+   "text": "vector database providers, you know, offer more than a simple just like search. That's the only"
+  },
+  {
+   "start": 1097.0,
+   "end": 1102.32,
+   "speaker": null,
+   "text": "function you can do. There's a lot more to it that can make things useful in particular, like"
+  },
+  {
+   "start": 1102.32,
+   "end": 1108.88,
+   "speaker": null,
+   "text": "having, you know, you mentioned, Pinecone mentions kind of namespaces that can be used,"
+  },
+  {
+   "start": 1109.06,
+   "end": 1115.66,
+   "speaker": null,
+   "text": "metadata filters, sort of hybridized ways of doing these searches. Could you kind of help our"
+  },
+  {
+   "start": 1115.66,
+   "end": 1121.3,
+   "speaker": null,
+   "text": "listeners understand a little bit? So they may understand, here's my user statement."
+  },
+  {
+   "start": 1121.3,
+   "end": 1127.48,
+   "speaker": null,
+   "text": "I can search that against the database and get maybe a matched document. But for an actual"
+  },
+  {
+   "start": 1127.48,
+   "end": 1133.56,
+   "speaker": null,
+   "text": "application, like an application in my company that I'm building on top of this, what are some"
+  },
+  {
+   "start": 1133.56,
+   "end": 1140.96,
+   "speaker": null,
+   "text": "of these other key pieces of functionality that may be needed for a enterprise application or"
+  },
+  {
+   "start": 1140.96,
+   "end": 1147.12,
+   "speaker": null,
+   "text": "for a production application that go beyond just the sort of naive search functionality in a vector"
+  },
+  {
+   "start": 1147.12,
+   "end": 1153.2,
+   "speaker": null,
+   "text": "database? Yeah, for sure. So we can take these one by one. So metadata is definitely like one of"
+  },
+  {
+   "start": 1153.2,
+   "end": 1159.1,
+   "speaker": null,
+   "text": "those capabilities that vector databases have that are above and beyond what a vector index would"
+  },
+  {
+   "start": 1159.1,
+   "end": 1165.14,
+   "speaker": null,
+   "text": "provide you right and basically what they are is the again the ability to perform a filtering"
+  },
+  {
+   "start": 1165.14,
+   "end": 1171.94,
+   "speaker": null,
+   "text": "operation after your vector search is completed and so you could basically limit the result set to"
+  },
+  {
+   "start": 1171.94,
+   "end": 1177.26,
+   "speaker": null,
+   "text": "things that are applicable in the application context right so you can imagine different"
+  },
+  {
+   "start": 1177.26,
+   "end": 1183.9,
+   "speaker": null,
+   "text": "controls and selection boxes etc that come from the application that are more uh set in stone so"
+  },
+  {
+   "start": 1183.9,
+   "end": 1188.84,
+   "speaker": null,
+   "text": "to speak they're not just like natural language they're categorical data for example um and you"
+  },
+  {
+   "start": 1188.84,
+   "end": 1194.48,
+   "speaker": null,
+   "text": "can use those to limit the the result set right so that you hit only only what you want that is"
+  },
+  {
+   "start": 1194.48,
+   "end": 1199.9,
+   "speaker": null,
+   "text": "something that is very common to see in a lot of different production scenarios and could you give"
+  },
+  {
+   "start": 1199.9,
+   "end": 1205.54,
+   "speaker": null,
+   "text": "maybe an example of that like uh in a particular use case that kind of you've run across like what"
+  },
+  {
+   "start": 1205.54,
+   "end": 1211.32,
+   "speaker": null,
+   "text": "might be those categories or what just to give people something concrete in their mind yeah for"
+  },
+  {
+   "start": 1211.32,
+   "end": 1216.22,
+   "speaker": null,
+   "text": "example like you can imagine a case where i'm not going to name the the customer but like you can"
+  },
+  {
+   "start": 1216.22,
+   "end": 1222.84,
+   "speaker": null,
+   "text": "imagine the case where you want to perform a rag operation but you want to do it on a corpus of"
+  },
+  {
+   "start": 1222.84,
+   "end": 1227.88,
+   "speaker": null,
+   "text": "documents but not on the entire corpus but rather on a particular project within that corpus so"
+  },
+  {
+   "start": 1227.88,
+   "end": 1234.66,
+   "speaker": null,
+   "text": "imagine that you have multiple projects that your product is handling um like finance and uh you"
+  },
+  {
+   "start": 1234.66,
+   "end": 1241.38,
+   "speaker": null,
+   "text": "know hr and whatever uh engineering right and you want to perform that search and then limit it only"
+  },
+  {
+   "start": 1241.38,
+   "end": 1246.44,
+   "speaker": null,
+   "text": "to a particular project and in that case right you would use the categorical data that is associated"
+  },
+  {
+   "start": 1246.44,
+   "end": 1251.96,
+   "speaker": null,
+   "text": "with the vectors that you've embedded and saved in pinecone to only get the the data for that"
+  },
+  {
+   "start": 1251.96,
+   "end": 1257.16,
+   "speaker": null,
+   "text": "particular project right that is like a kind of super simple example but it can go beyond that"
+  },
+  {
+   "start": 1257.16,
+   "end": 1262.14,
+   "speaker": null,
+   "text": "right and move into like the logic of your application so like you can imagine a case where"
+  },
+  {
+   "start": 1262.14,
+   "end": 1268.54,
+   "speaker": null,
+   "text": "you know you're looking at um a movie a movie uh data set right like and you want to search through"
+  },
+  {
+   "start": 1268.54,
+   "end": 1275.0,
+   "speaker": null,
+   "text": "different uh plot lines of movies but you want to limit the results only to a particular genre"
+  },
+  {
+   "start": 1275.0,
+   "end": 1281.24,
+   "speaker": null,
+   "text": "right that's another case right like we could just leverage metadata you can think of um wanting to"
+  },
+  {
+   "start": 1281.24,
+   "end": 1287.34,
+   "speaker": null,
+   "text": "limit the results to a time span right a start and end date right things of that sort that kind"
+  },
+  {
+   "start": 1287.34,
+   "end": 1292.94,
+   "speaker": null,
+   "text": "of like have to do more with the nature of when and and how in what category the vector belongs"
+  },
+  {
+   "start": 1292.94,
+   "end": 1299.4,
+   "speaker": null,
+   "text": "into and not specifically the contents of the vector right so that's one thing namespaces are"
+  },
+  {
+   "start": 1299.4,
+   "end": 1304.4,
+   "speaker": null,
+   "text": "another feature that we've seen as being like incredibly important for multi-tenant kind of"
+  },
+  {
+   "start": 1304.4,
+   "end": 1310.46,
+   "speaker": null,
+   "text": "situation and multi-tenant rag has become kind of like a very strong use case for us and that's where"
+  },
+  {
+   "start": 1310.46,
+   "end": 1315.88,
+   "speaker": null,
+   "text": "you know you you see a customer that customer has customers of their own and not one or two but"
+  },
+  {
+   "start": 1315.88,
+   "end": 1320.84,
+   "speaker": null,
+   "text": "many many many and in that case you definitely don't want to have all of the documents that these"
+  },
+  {
+   "start": 1320.84,
+   "end": 1327.68,
+   "speaker": null,
+   "text": "that all of the sub customers have to be co-located in one index and in that case you basically break"
+  },
+  {
+   "start": 1327.68,
+   "end": 1333.04,
+   "speaker": null,
+   "text": "them apart right so they're still in one index so management of the index overall is maintained"
+  },
+  {
+   "start": 1333.04,
+   "end": 1339.76,
+   "speaker": null,
+   "text": "under one roof but the actual content and the the vectors themselves are separated out physically"
+  },
+  {
+   "start": 1339.76,
+   "end": 1341.86,
+   "speaker": null,
+   "text": "from one another in namespaces."
+  },
+  {
+   "start": 1342.28,
+   "end": 1345.3,
+   "speaker": null,
+   "text": "They're sort of sub-indexes to that super index."
+  },
+  {
+   "start": 1346.0,
+   "end": 1347.44,
+   "speaker": null,
+   "text": "And that's another feature that we've seen"
+  },
+  {
+   "start": 1347.44,
+   "end": 1351.0,
+   "speaker": null,
+   "text": "as being super important to our enterprise customers."
+  },
+  {
+   "start": 1351.78,
+   "end": 1353.58,
+   "speaker": null,
+   "text": "As you're looking at these enterprise customers"
+  },
+  {
+   "start": 1353.58,
+   "end": 1355.88,
+   "speaker": null,
+   "text": "and with maybe most enterprises"
+  },
+  {
+   "start": 1355.88,
+   "end": 1359.02,
+   "speaker": null,
+   "text": "getting into RAG at this point at some level"
+  },
+  {
+   "start": 1359.02,
+   "end": 1362.94,
+   "speaker": null,
+   "text": "and trying to find use cases for their business to do that,"
+  },
+  {
+   "start": 1362.94,
+   "end": 1366.3,
+   "speaker": null,
+   "text": "I know my company and lots of other companies are doing this."
+  },
+  {
+   "start": 1366.76,
+   "end": 1368.08,
+   "speaker": null,
+   "text": "What are some of the ways"
+  },
+  {
+   "start": 1368.08,
+   "end": 1371.96,
+   "speaker": null,
+   "text": "that they should be thinking about these different use cases when we're talking about RAG"
+  },
+  {
+   "start": 1371.96,
+   "end": 1380.26,
+   "speaker": null,
+   "text": "and semantic search and multimodal things that Pinecone does. What are good entry pathways for"
+  },
+  {
+   "start": 1380.26,
+   "end": 1385.02,
+   "speaker": null,
+   "text": "them to be thinking about how to do this? Because, you know, they may have come up with their own,"
+  },
+  {
+   "start": 1385.34,
+   "end": 1389.02,
+   "speaker": null,
+   "text": "their kind of own internal platform. It might have some open source, it might have some products"
+  },
+  {
+   "start": 1389.02,
+   "end": 1395.0,
+   "speaker": null,
+   "text": "already in play, but maybe they don't have a vector database in play yet. And so, you know,"
+  },
+  {
+   "start": 1395.0,
+   "end": 1408.88,
+   "speaker": null,
+   "text": "How do they think about where they're at when you guys are talking to them and you're saying, let me, you know, because we've been talking in the show so far about kind of the value of the vector database and these use cases, but not necessarily kind of an easy pathway."
+  },
+  {
+   "start": 1409.04,
+   "end": 1414.64,
+   "speaker": null,
+   "text": "So how do you onboard enterprise people to take advantage of the goodness on this?"
+  },
+  {
+   "start": 1414.64,
+   "end": 1433.12,
+   "speaker": null,
+   "text": "Yeah, that's an excellent question. And in fact, it's quite a big of a challenge because it ends up being a straightforward pipelining challenge that has existed from the beginning of the big data era. How do I leverage all the insight that is locked in my data in a beneficial way?"
+  },
+  {
+   "start": 1433.12,
+   "end": 1440.24,
+   "speaker": null,
+   "text": "right and the sad part about this story is that it always depends on the specific use case and"
+  },
+  {
+   "start": 1440.24,
+   "end": 1446.36,
+   "speaker": null,
+   "text": "it's hard to give a silver bullet a sort of light at the end of the tunnel is that we've recently"
+  },
+  {
+   "start": 1446.36,
+   "end": 1452.06,
+   "speaker": null,
+   "text": "published a tool called the rag planner and its purpose is to basically help you figure out what"
+  },
+  {
+   "start": 1452.06,
+   "end": 1458.78,
+   "speaker": null,
+   "text": "do you need to do to get from where you are to an actual rag application and follow through all of"
+  },
+  {
+   "start": 1458.78,
+   "end": 1463.22,
+   "speaker": null,
+   "text": "the different steps that are required in between right and sort of like understand like from an"
+  },
+  {
+   "start": 1463.22,
+   "end": 1467.7,
+   "speaker": null,
+   "text": "understanding of like where your data is stored how frequently it updates like what the scale of"
+  },
+  {
+   "start": 1467.7,
+   "end": 1472.62,
+   "speaker": null,
+   "text": "your data is etc etc to the point where it could give you some recommendation as to like what are"
+  },
+  {
+   "start": 1472.62,
+   "end": 1477.2,
+   "speaker": null,
+   "text": "like the steps that you have to do like in terms of do you build a batch pipeline do you build a"
+  },
+  {
+   "start": 1477.2,
+   "end": 1481.42,
+   "speaker": null,
+   "text": "streaming pipeline pipeline what tools should you be using to do those things what kind of data"
+  },
+  {
+   "start": 1481.42,
+   "end": 1486.38,
+   "speaker": null,
+   "text": "cleaning are you going to need to do what embedding models are you going to want to use to do this"
+  },
+  {
+   "start": 1486.38,
+   "end": 1490.32,
+   "speaker": null,
+   "text": "right? Like, how are you going to evaluate the results of your RAC pipeline? So all of these"
+  },
+  {
+   "start": 1490.32,
+   "end": 1495.6,
+   "speaker": null,
+   "text": "questions are pretty complex. So what I would say is, is a general rule of thumb. First of all,"
+  },
+  {
+   "start": 1495.62,
+   "end": 1501.9,
+   "speaker": null,
+   "text": "like you have to evaluate whether or not RAC is for you, right? So for example, there are a lot"
+  },
+  {
+   "start": 1501.9,
+   "end": 1508.2,
+   "speaker": null,
+   "text": "of situations where, you know, RAC may be the wrong choice, right? Because the data that you have,"
+  },
+  {
+   "start": 1508.2,
+   "end": 1514.14,
+   "speaker": null,
+   "text": "right, and the actual capability of answering the end users questions based on that data"
+  },
+  {
+   "start": 1514.14,
+   "end": 1520.6,
+   "speaker": null,
+   "text": "does not match up right and that's how you get to see you know cases where you know chatbots sort"
+  },
+  {
+   "start": 1520.6,
+   "end": 1528.02,
+   "speaker": null,
+   "text": "of spit out results that may seem ridiculous but nobody catches it and companies get into a lot of"
+  },
+  {
+   "start": 1528.02,
+   "end": 1532.52,
+   "speaker": null,
+   "text": "hot water because of it right there are a lot of scenarios where it's much easier to start that"
+  },
+  {
+   "start": 1532.52,
+   "end": 1537.7,
+   "speaker": null,
+   "text": "journey and to sort of develop the muscle memory that's required in order to set these things up"
+  },
+  {
+   "start": 1537.7,
+   "end": 1542.82,
+   "speaker": null,
+   "text": "in a lot of these use cases you see like a lot more internal processes definitely in bigger"
+  },
+  {
+   "start": 1542.82,
+   "end": 1549.16,
+   "speaker": null,
+   "text": "companies right where like there's a very big team that just needs access to its internal knowledge"
+  },
+  {
+   "start": 1549.16,
+   "end": 1555.58,
+   "speaker": null,
+   "text": "base in an efficient way but it's not a system that is going to be mission critical right in any"
+  },
+  {
+   "start": 1555.58,
+   "end": 1560.52,
+   "speaker": null,
+   "text": "way so like if if a person gets a wrong answer it's not going to be the end of the world nobody's"
+  },
+  {
+   "start": 1560.52,
+   "end": 1566.0,
+   "speaker": null,
+   "text": "going to get sued right and so what i would say is there's definitely a learning curve here for"
+  },
+  {
+   "start": 1566.0,
+   "end": 1572.8,
+   "speaker": null,
+   "text": "big organizations for sure it's usually recommended to develop again that that internal knowledge"
+  },
+  {
+   "start": 1572.8,
+   "end": 1578.72,
+   "speaker": null,
+   "text": "of what the expectation versus the realities on the ground is going to be, to have a really"
+  },
+  {
+   "start": 1578.72,
+   "end": 1584.02,
+   "speaker": null,
+   "text": "good idea of how you assess risk in those situations, and most importantly, how to evaluate"
+  },
+  {
+   "start": 1584.02,
+   "end": 1587.08,
+   "speaker": null,
+   "text": "the results that are produced by those systems, right?"
+  },
+  {
+   "start": 1587.08,
+   "end": 1590.7,
+   "speaker": null,
+   "text": "Because a lot of people are like, okay, you build the RAG system, great, and now produce"
+  },
+  {
+   "start": 1590.7,
+   "end": 1591.96,
+   "speaker": null,
+   "text": "the answers, I'm done, right?"
+  },
+  {
+   "start": 1592.04,
+   "end": 1593.38,
+   "speaker": null,
+   "text": "Like, everybody's happy."
+  },
+  {
+   "start": 1593.78,
+   "end": 1596.84,
+   "speaker": null,
+   "text": "That's farthest from the truth that you could possibly be, right?"
+  },
+  {
+   "start": 1596.92,
+   "end": 1600.98,
+   "speaker": null,
+   "text": "Like, these systems need to be continuously monitored, and feedback needs to be continuously"
+  },
+  {
+   "start": 1600.98,
+   "end": 1606.72,
+   "speaker": null,
+   "text": "collected to the point where you can understand right like how changes in your data and the way"
+  },
+  {
+   "start": 1606.72,
+   "end": 1611.78,
+   "speaker": null,
+   "text": "that you're interacting with it changes in large language models that you're implying are actually"
+  },
+  {
+   "start": 1611.78,
+   "end": 1617.24,
+   "speaker": null,
+   "text": "affecting the end results right um are going to be and how your users are actually interacting"
+  },
+  {
+   "start": 1617.24,
+   "end": 1622.64,
+   "speaker": null,
+   "text": "with the system overall right how all of these things kind of coexist and happen together and"
+  },
+  {
+   "start": 1622.64,
+   "end": 1626.26,
+   "speaker": null,
+   "text": "are they working in the way that you want them to and of course you want to do that you know"
+  },
+  {
+   "start": 1626.26,
+   "end": 1630.16,
+   "speaker": null,
+   "text": "in a quantitative and not qualitative way right so like there's a lot of instrumentation that has"
+  },
+  {
+   "start": 1630.16,
+   "end": 1635.04,
+   "speaker": null,
+   "text": "to go into it i'm curious as a little follow-up to that and obviously leaving specific customers"
+  },
+  {
+   "start": 1635.04,
+   "end": 1641.34,
+   "speaker": null,
+   "text": "out of it are you tending to see more internal use cases of rag deployment to internal you know"
+  },
+  {
+   "start": 1641.34,
+   "end": 1646.26,
+   "speaker": null,
+   "text": "groups of employees and stuff maybe from a risk reduction are you seeing more of an external"
+  },
+  {
+   "start": 1646.26,
+   "end": 1650.9,
+   "speaker": null,
+   "text": "i'm going to get this right out to my customers and try to beat my competition to it like where"
+  },
+  {
+   "start": 1650.9,
+   "end": 1655.5,
+   "speaker": null,
+   "text": "do you think the balance is as of today i think that there's a widespread and i think that it's"
+  },
+  {
+   "start": 1655.5,
+   "end": 1661.26,
+   "speaker": null,
+   "text": "journey right like i think that like the more tech native companies that we see that are more"
+  },
+  {
+   "start": 1661.26,
+   "end": 1666.98,
+   "speaker": null,
+   "text": "i would say forward looking or you know technologically uh adapt to kind of do these"
+  },
+  {
+   "start": 1666.98,
+   "end": 1675.0,
+   "speaker": null,
+   "text": "things quickly are more ready to not only take risks but take educated risks in this space with"
+  },
+  {
+   "start": 1675.0,
+   "end": 1678.8,
+   "speaker": null,
+   "text": "the evaluation that comes with it right so like these are not just like let's sudden forget but"
+  },
+  {
+   "start": 1678.8,
+   "end": 1683.42,
+   "speaker": null,
+   "text": "they actually know what they're doing um in those cases you see them going out to production with"
+  },
+  {
+   "start": 1683.42,
+   "end": 1689.06,
+   "speaker": null,
+   "text": "very big uh deployments that is our bread and butter i would say at the moment right with"
+  },
+  {
+   "start": 1689.06,
+   "end": 1693.6,
+   "speaker": null,
+   "text": "companies that are more traditional um that have been like they're not necessarily getting tech"
+  },
+  {
+   "start": 1693.6,
+   "end": 1700.02,
+   "speaker": null,
+   "text": "native you see a more uh cautious sort of progression which is only to be expected right"
+  },
+  {
+   "start": 1700.02,
+   "end": 1706.48,
+   "speaker": null,
+   "text": "like i think that's kind of like natural to see well roe i have uh something that i i saw on on"
+  },
+  {
+   "start": 1706.48,
+   "end": 1712.16,
+   "speaker": null,
+   "text": "your website which was new to my knowledge which i think is also really interesting one one of the"
+  },
+  {
+   "start": 1712.16,
+   "end": 1719.24,
+   "speaker": null,
+   "text": "things that I've really liked in experimenting with vector database rag type of systems as an AI"
+  },
+  {
+   "start": 1719.24,
+   "end": 1726.78,
+   "speaker": null,
+   "text": "developer is having the ability to run something without a lot of compute infrastructure, maybe in"
+  },
+  {
+   "start": 1726.78,
+   "end": 1732.12,
+   "speaker": null,
+   "text": "an embedded way or an on-disk index, something that I can spin up quickly, something that I don't"
+  },
+  {
+   "start": 1732.12,
+   "end": 1738.98,
+   "speaker": null,
+   "text": "have to deploy a Kubernetes cluster or something to, or set up a bunch of kind of client server"
+  },
+  {
+   "start": 1738.98,
+   "end": 1745.46,
+   "speaker": null,
+   "text": "architecture to to set up and test out maybe a prototype that i'm doing and i and i see pinecone"
+  },
+  {
+   "start": 1745.46,
+   "end": 1751.4,
+   "speaker": null,
+   "text": "is talking about pinecone serverless now which is really really intriguing to me just based on"
+  },
+  {
+   "start": 1751.4,
+   "end": 1756.96,
+   "speaker": null,
+   "text": "my experience in in working with people um these sort of serverless sort of implementations"
+  },
+  {
+   "start": 1756.96,
+   "end": 1762.12,
+   "speaker": null,
+   "text": "of this vector search i think can be really powerful so could you tell us a little bit about"
+  },
+  {
+   "start": 1762.12,
+   "end": 1768.26,
+   "speaker": null,
+   "text": "that and how that kind of evolved and and what it is what's the current state and and uh how"
+  },
+  {
+   "start": 1768.26,
+   "end": 1775.14,
+   "speaker": null,
+   "text": "Pinecone thinks about the serverless side of this. So serverless came about after we realized that"
+  },
+  {
+   "start": 1775.14,
+   "end": 1784.08,
+   "speaker": null,
+   "text": "tying compute and storage together is going to limit the growth factor that our bigger customers"
+  },
+  {
+   "start": 1784.08,
+   "end": 1789.96,
+   "speaker": null,
+   "text": "are expecting to see. And it basically makes growth kind of prohibitive in a space, right?"
+  },
+  {
+   "start": 1789.96,
+   "end": 1797.82,
+   "speaker": null,
+   "text": "And so we had to find a way to break apart these two considerations while maintaining the"
+  },
+  {
+   "start": 1797.82,
+   "end": 1803.58,
+   "speaker": null,
+   "text": "performance characteristics that our customers are expecting and are used to having from our"
+  },
+  {
+   "start": 1803.58,
+   "end": 1809.66,
+   "speaker": null,
+   "text": "previous architecture so essentially like serverless has been a pretty big undertaking"
+  },
+  {
+   "start": 1809.66,
+   "end": 1815.74,
+   "speaker": null,
+   "text": "on our side to ensure that you know the quality of the database is maintained but at the same time"
+  },
+  {
+   "start": 1815.74,
+   "end": 1822.66,
+   "speaker": null,
+   "text": "we can reduce cost dramatically for customers to just give you like an idea with like for the same"
+  },
+  {
+   "start": 1822.66,
+   "end": 1831.42,
+   "speaker": null,
+   "text": "cost of uh storing about i don't know around 500 000 vectors before um you can now store 10 million"
+  },
+  {
+   "start": 1831.42,
+   "end": 1836.02,
+   "speaker": null,
+   "text": "right and that's a humongous difference right like it's an order of magnitude difference"
+  },
+  {
+   "start": 1836.02,
+   "end": 1841.2,
+   "speaker": null,
+   "text": "i think that like to accomplish that right like there was like a lot of very clever engineering"
+  },
+  {
+   "start": 1841.2,
+   "end": 1848.1,
+   "speaker": null,
+   "text": "that had to happen because again now having compute and storage separated apart means that"
+  },
+  {
+   "start": 1848.1,
+   "end": 1854.24,
+   "speaker": null,
+   "text": "storage can become very cheap but on the other hand it requires you to handle the storage strategy"
+  },
+  {
+   "start": 1854.24,
+   "end": 1859.74,
+   "speaker": null,
+   "text": "and retrieval and a lot cleverer way we have a lot of content on the website that kind of delves"
+  },
+  {
+   "start": 1859.74,
+   "end": 1864.74,
+   "speaker": null,
+   "text": "deeper into how exactly technically that was achieved and we won't be able to cover that"
+  },
+  {
+   "start": 1864.74,
+   "end": 1871.14,
+   "speaker": null,
+   "text": "given the time that we have but like the basic premise is that you can now grow your vectors"
+  },
+  {
+   "start": 1871.14,
+   "end": 1877.48,
+   "speaker": null,
+   "text": "index to theoretically infinity but practically to tens of billions and hundreds of billions of"
+  },
+  {
+   "start": 1877.48,
+   "end": 1883.88,
+   "speaker": null,
+   "text": "vectors without the cost of the expense becoming prohibitive which is the main drive for us with"
+  },
+  {
+   "start": 1883.88,
+   "end": 1888.38,
+   "speaker": null,
+   "text": "our bigger customers and also with smaller customers like you can start experimenting"
+  },
+  {
+   "start": 1888.38,
+   "end": 1893.38,
+   "speaker": null,
+   "text": "we have like an incredibly generous free tier that allows you to start you know like you said"
+  },
+  {
+   "start": 1893.38,
+   "end": 1898.6,
+   "speaker": null,
+   "text": "right like if i'm just a developer on my own testing things and trying to understand how"
+  },
+  {
+   "start": 1898.6,
+   "end": 1903.68,
+   "speaker": null,
+   "text": "vector database works in my world it's very unlikely that i'll be able to tap the entire"
+  },
+  {
+   "start": 1903.68,
+   "end": 1910.94,
+   "speaker": null,
+   "text": "free tier plan even several months in with many many vectors uh stored right um and it will work"
+  },
+  {
+   "start": 1910.94,
+   "end": 1916.92,
+   "speaker": null,
+   "text": "the same way that our pro serverless tiers work in terms of its performance so it's not like a"
+  },
+  {
+   "start": 1916.92,
+   "end": 1922.06,
+   "speaker": null,
+   "text": "reduced capacity or performance in any way um so you get get to feel exactly what it would feel"
+  },
+  {
+   "start": 1922.06,
+   "end": 1928.2,
+   "speaker": null,
+   "text": "like and the effort that's required to stand it up is minimal to negligible right you just set up an"
+  },
+  {
+   "start": 1928.2,
+   "end": 1933.7,
+   "speaker": null,
+   "text": "account and the SDK is super, super easy to use. Yeah. And I understand sort of representing"
+  },
+  {
+   "start": 1933.7,
+   "end": 1940.6,
+   "speaker": null,
+   "text": "things, right? Like in terms of the, you know, massive. So there's a massive engineering effort,"
+  },
+  {
+   "start": 1940.68,
+   "end": 1945.72,
+   "speaker": null,
+   "text": "I'm sure, as you mentioned, to achieve this because it's not a trivial thing. But in terms of the user"
+  },
+  {
+   "start": 1945.72,
+   "end": 1951.3,
+   "speaker": null,
+   "text": "perspective, like if people use Pinecone before and they're using Pinecone now, you already"
+  },
+  {
+   "start": 1951.3,
+   "end": 1958.78,
+   "speaker": null,
+   "text": "mentioned the performance is the is the interaction similar it's just this sort of scaling and sort of"
+  },
+  {
+   "start": 1958.78,
+   "end": 1964.88,
+   "speaker": null,
+   "text": "from the user perspective scaling and pricing and maybe also you could touch on so pine cone is"
+  },
+  {
+   "start": 1964.88,
+   "end": 1970.58,
+   "speaker": null,
+   "text": "people might be searching for different options out there and some of them would require you to"
+  },
+  {
+   "start": 1970.58,
+   "end": 1978.24,
+   "speaker": null,
+   "text": "have your own infrastructure or some of them are hosted solutions pine cone at least in in its kind"
+  },
+  {
+   "start": 1978.24,
+   "end": 1984.74,
+   "speaker": null,
+   "text": "of most typical form would be hosted by you and yeah could you just talk a little bit about the"
+  },
+  {
+   "start": 1984.74,
+   "end": 1990.68,
+   "speaker": null,
+   "text": "user experience pre post serverless and then also kind of the infrastructure side like what do people"
+  },
+  {
+   "start": 1990.68,
+   "end": 1995.52,
+   "speaker": null,
+   "text": "need to know and what are the options around that in terms of what happened pre and post so"
+  },
+  {
+   "start": 1995.52,
+   "end": 2002.34,
+   "speaker": null,
+   "text": "before serverless there was like a lot of possible configuration choice that you could do right like"
+  },
+  {
+   "start": 2002.34,
+   "end": 2008.12,
+   "speaker": null,
+   "text": "so like there was in fact a lot of confusion with our users you know like what exactly is the best"
+  },
+  {
+   "start": 2008.12,
+   "end": 2013.14,
+   "speaker": null,
+   "text": "configuration for me? Should I use like this performance kind of configuration? Should I use"
+  },
+  {
+   "start": 2013.14,
+   "end": 2018.76,
+   "speaker": null,
+   "text": "like the throughput optimized configuration? What exactly am I supposed to use? And like the pricing"
+  },
+  {
+   "start": 2018.76,
+   "end": 2024.04,
+   "speaker": null,
+   "text": "mechanism was a little bit convoluted. And I think that like serverless, the attempt there was to"
+  },
+  {
+   "start": 2024.04,
+   "end": 2030.0,
+   "speaker": null,
+   "text": "simplify as much as possible and to make it really, really dead simple, right? For people to start and"
+  },
+  {
+   "start": 2030.0,
+   "end": 2036.06,
+   "speaker": null,
+   "text": "use, but also grow with us, right? So again, like I said, like the bottom line is, you know,"
+  },
+  {
+   "start": 2036.06,
+   "end": 2044.04,
+   "speaker": null,
+   "text": "the external view into what pinecone offers may have looked pretty similar right so like if you're"
+  },
+  {
+   "start": 2044.04,
+   "end": 2049.96,
+   "speaker": null,
+   "text": "just a user you may say like hey like i got like a cheaper pinecone bill this month and you know like"
+  },
+  {
+   "start": 2049.96,
+   "end": 2054.9,
+   "speaker": null,
+   "text": "i can store a lot more uh always a good thing right always a good thing right but not super"
+  },
+  {
+   "start": 2054.9,
+   "end": 2059.84,
+   "speaker": null,
+   "text": "amazing right like but the end result is the question is like what happens when you know you"
+  },
+  {
+   "start": 2059.84,
+   "end": 2065.52,
+   "speaker": null,
+   "text": "can actually store a lot more vectors right what what does that unlock for you and and again i think"
+  },
+  {
+   "start": 2065.52,
+   "end": 2070.6,
+   "speaker": null,
+   "text": "that like the end of the day, right? Like the way that we see Pinecone and this, this may help us"
+  },
+  {
+   "start": 2070.6,
+   "end": 2077.36,
+   "speaker": null,
+   "text": "kind of talk about like what's next for Pinecone is a place where your knowledge lives, right? And"
+  },
+  {
+   "start": 2077.36,
+   "end": 2083.24,
+   "speaker": null,
+   "text": "it allows you to build knowledgeable AI applications, right? And having more knowledge"
+  },
+  {
+   "start": 2083.24,
+   "end": 2089.14,
+   "speaker": null,
+   "text": "is always net positive, right? In that context, right? So the assumption is that like, you know,"
+  },
+  {
+   "start": 2089.18,
+   "end": 2094.46,
+   "speaker": null,
+   "text": "as AI applications grow, they accumulate more and more and more knowledge and they become"
+  },
+  {
+   "start": 2094.46,
+   "end": 2101.32,
+   "speaker": null,
+   "text": "that more powerful with any additional knowledge that you can stuff into them and so there's like"
+  },
+  {
+   "start": 2101.32,
+   "end": 2106.62,
+   "speaker": null,
+   "text": "actual value beyond the fact that you can store more right like and and it's cool right your"
+  },
+  {
+   "start": 2106.62,
+   "end": 2112.16,
+   "speaker": null,
+   "text": "application actually becomes more powerful because it can handle more types of of use cases"
+  },
+  {
+   "start": 2112.16,
+   "end": 2118.76,
+   "speaker": null,
+   "text": "it has a better ability to be more accurate and respond truthfully to a user when they are"
+  },
+  {
+   "start": 2118.76,
+   "end": 2124.94,
+   "speaker": null,
+   "text": "interacting with it and so i think that like in general like there's like this uh blatant kind of"
+  },
+  {
+   "start": 2124.94,
+   "end": 2131.44,
+   "speaker": null,
+   "text": "value that is only going to be apparent once people really experience what it means to have"
+  },
+  {
+   "start": 2131.44,
+   "end": 2136.6,
+   "speaker": null,
+   "text": "you know a million documents uh that are stored in pine cone versus 10 million documents that are"
+  },
+  {
+   "start": 2136.6,
+   "end": 2142.56,
+   "speaker": null,
+   "text": "stored in pine cone and that effect is going to be very powerful i think that's the majority of the"
+  },
+  {
+   "start": 2142.56,
+   "end": 2147.84,
+   "speaker": null,
+   "text": "of the benefit that i see maybe that gets to the next thing which i was going to ask about which i"
+  },
+  {
+   "start": 2147.84,
+   "end": 2153.76,
+   "speaker": null,
+   "text": "also see the announcement around pinecone assistance and i'd love to hear more about"
+  },
+  {
+   "start": 2153.76,
+   "end": 2160.62,
+   "speaker": null,
+   "text": "that like what is from of course um sometimes maybe that can be loaded language also for people"
+  },
+  {
+   "start": 2160.62,
+   "end": 2166.8,
+   "speaker": null,
+   "text": "in the in the ai space but in terms of of this assistance functionality for pinecone what are"
+  },
+  {
+   "start": 2166.8,
+   "end": 2170.54,
+   "speaker": null,
+   "text": "you trying to enable and where do you see it headed so that has to do with the question that"
+  },
+  {
+   "start": 2170.54,
+   "end": 2175.88,
+   "speaker": null,
+   "text": "chris had before which is like what is the journey right for customers right and i think that like"
+  },
+  {
+   "start": 2175.88,
+   "end": 2184.66,
+   "speaker": null,
+   "text": "as a general purpose that we had around assistant was to reduce the friction between me having a"
+  },
+  {
+   "start": 2184.66,
+   "end": 2190.28,
+   "speaker": null,
+   "text": "bunch of documents that i want to interact with with an llm or an ai in some form and capacity"
+  },
+  {
+   "start": 2190.28,
+   "end": 2196.52,
+   "speaker": null,
+   "text": "to the point where that actually works right there are a bunch of ways of going about it right i think"
+  },
+  {
+   "start": 2196.52,
+   "end": 2204.88,
+   "speaker": null,
+   "text": "pinecone wants to bring you know on top of our very robust vector database a very smooth experience"
+  },
+  {
+   "start": 2204.88,
+   "end": 2208.98,
+   "speaker": null,
+   "text": "that lets users really do very little"
+  },
+  {
+   "start": 2208.98,
+   "end": 2211.9,
+   "speaker": null,
+   "text": "and get all the value out of Pinecone"
+  },
+  {
+   "start": 2211.9,
+   "end": 2213.88,
+   "speaker": null,
+   "text": "without having to think too much about it."
+  },
+  {
+   "start": 2214.26,
+   "end": 2215.0,
+   "speaker": null,
+   "text": "So for that purpose,"
+  },
+  {
+   "start": 2215.2,
+   "end": 2217.62,
+   "speaker": null,
+   "text": "we don't only have the ability to take your documents"
+  },
+  {
+   "start": 2217.62,
+   "end": 2218.98,
+   "speaker": null,
+   "text": "and then embed them"
+  },
+  {
+   "start": 2218.98,
+   "end": 2222.22,
+   "speaker": null,
+   "text": "and do the end-to-end process"
+  },
+  {
+   "start": 2222.22,
+   "end": 2225.62,
+   "speaker": null,
+   "text": "of creating that completion endpoint for you, right?"
+  },
+  {
+   "start": 2225.92,
+   "end": 2227.6,
+   "speaker": null,
+   "text": "We're also the ones providing"
+  },
+  {
+   "start": 2227.6,
+   "end": 2230.64,
+   "speaker": null,
+   "text": "the actual inference layers as well, right?"
+  },
+  {
+   "start": 2230.74,
+   "end": 2233.38,
+   "speaker": null,
+   "text": "And so it's not going to be, again,"
+  },
+  {
+   "start": 2233.38,
+   "end": 2243.92,
+   "speaker": null,
+   "text": "And if you asked me this question, how do you build a RAG pipeline, like a year ago even, I'd have to tell you, hey, you have to go to some embedding provider."
+  },
+  {
+   "start": 2243.92,
+   "end": 2252.6,
+   "speaker": null,
+   "text": "You have to find someone who would do your PDF extraction or take the data and chunk it and do all this stuff."
+  },
+  {
+   "start": 2252.86,
+   "end": 2253.68,
+   "speaker": null,
+   "text": "No more."
+  },
+  {
+   "start": 2254.02,
+   "end": 2262.12,
+   "speaker": null,
+   "text": "The reality here is you can take a set of documents, throw them at this knowledge assistant, and the rest is kind of quote unquote magic."
+  },
+  {
+   "start": 2262.12,
+   "end": 2272.54,
+   "speaker": null,
+   "text": "It just happens for you behind the scenes while maintaining the quality that you want to get and at the scale that Pinecone can deliver, which is, again, another differentiator."
+  },
+  {
+   "start": 2272.98,
+   "end": 2285.3,
+   "speaker": null,
+   "text": "So like I said before, Pinecone is built to withstand hundreds of billions of documents, of vectors that you would store with us and still be able to produce responses in a reasonable amount of time."
+  },
+  {
+   "start": 2285.84,
+   "end": 2290.4,
+   "speaker": null,
+   "text": "And that's true for Knowledge Assistant because Assistant sits on top of the vector database."
+  },
+  {
+   "start": 2290.4,
+   "end": 2296.12,
+   "speaker": null,
+   "text": "So it sounds like that may be a really good way, especially for small organizations."
+  },
+  {
+   "start": 2296.12,
+   "end": 2310.08,
+   "speaker": null,
+   "text": "You know, we talked about enterprise and they have a certain infrastructure and teams to go with that, but there's so many more small organizations out there that have very little in terms of trained people necessarily to do that."
+  },
+  {
+   "start": 2310.08,
+   "end": 2320.38,
+   "speaker": null,
+   "text": "And they don't have all the infrastructure in place and they're looking, you know, with assistance and serverless, they're looking for simple ways to onboard and get utility out of it."
+  },
+  {
+   "start": 2320.4,
+   "end": 2326.54,
+   "speaker": null,
+   "text": "would you say that the combination of serverless and assistance and then maybe whatever they might"
+  },
+  {
+   "start": 2326.54,
+   "end": 2331.76,
+   "speaker": null,
+   "text": "have in aws or whatever platform that they're using is kind of just made to gel easily for"
+  },
+  {
+   "start": 2331.76,
+   "end": 2336.44,
+   "speaker": null,
+   "text": "them so they can get to something working pretty quick yeah i mean at the end of the day like if"
+  },
+  {
+   "start": 2336.44,
+   "end": 2341.76,
+   "speaker": null,
+   "text": "you think about it right like the process shouldn't be as complicated as it is right it's just that"
+  },
+  {
+   "start": 2341.76,
+   "end": 2346.58,
+   "speaker": null,
+   "text": "there are many parts to it and nobody picked up the gauntlet of saying like hey we'll just do it"
+  },
+  {
+   "start": 2346.58,
+   "end": 2353.5,
+   "speaker": null,
+   "text": "all you know what i mean uh because all of it is quite complicated to do right right and so um yeah"
+  },
+  {
+   "start": 2353.5,
+   "end": 2357.68,
+   "speaker": null,
+   "text": "like i think that like initially we'll see smaller organizations kind of you know picking that up"
+  },
+  {
+   "start": 2357.68,
+   "end": 2363.0,
+   "speaker": null,
+   "text": "because they don't have the resources but as time moves along you know you're gonna have to ask"
+  },
+  {
+   "start": 2363.0,
+   "end": 2368.32,
+   "speaker": null,
+   "text": "yourself even as a bigger organization do i want to own this pipeline right is it something that i"
+  },
+  {
+   "start": 2368.32,
+   "end": 2374.5,
+   "speaker": null,
+   "text": "need to own right and what value am i getting from actually owning all this right and so um yeah"
+  },
+  {
+   "start": 2374.5,
+   "end": 2378.36,
+   "speaker": null,
+   "text": "like it would be interesting to see so like this is a very very new product still in public beta"
+  },
+  {
+   "start": 2378.36,
+   "end": 2384.0,
+   "speaker": null,
+   "text": "and it will be interesting to see how the the market kind of reacts to it and and and sort of"
+  },
+  {
+   "start": 2384.0,
+   "end": 2390.5,
+   "speaker": null,
+   "text": "experiments with it but my bet is that as time progresses and knowledge assistants themselves"
+  },
+  {
+   "start": 2390.5,
+   "end": 2397.34,
+   "speaker": null,
+   "text": "become more capable doing things maybe beyond rag or beyond simple rag quote-unquote um that you"
+  },
+  {
+   "start": 2397.34,
+   "end": 2402.48,
+   "speaker": null,
+   "text": "know like more more and more uh sophisticated organizations might want to actually give it a"
+  },
+  {
+   "start": 2402.48,
+   "end": 2408.94,
+   "speaker": null,
+   "text": "try. And that really brings us maybe to a good way that we like to end episodes, which is asking"
+  },
+  {
+   "start": 2408.94,
+   "end": 2414.44,
+   "speaker": null,
+   "text": "our guests to sort of look into the future a little bit and not necessarily predict it because"
+  },
+  {
+   "start": 2414.44,
+   "end": 2420.66,
+   "speaker": null,
+   "text": "that's always hard, but to look into the future and kind of what are you excited about? It could"
+  },
+  {
+   "start": 2420.66,
+   "end": 2425.98,
+   "speaker": null,
+   "text": "be related to vector databases specifically or pine cones specifically, but maybe it's more generally"
+  },
+  {
+   "start": 2425.98,
+   "end": 2431.62,
+   "speaker": null,
+   "text": "in terms of how the AI industry is developing, the sorts of things that you're seeing customers do"
+  },
+  {
+   "start": 2431.62,
+   "end": 2437.64,
+   "speaker": null,
+   "text": "that are encouraging, whatever that is, what sort of keeps you excited about where things are headed"
+  },
+  {
+   "start": 2437.64,
+   "end": 2443.3,
+   "speaker": null,
+   "text": "going into the rest of this year? I'm excited about the fact that we're seeing sort of like a"
+  },
+  {
+   "start": 2443.3,
+   "end": 2450.4,
+   "speaker": null,
+   "text": "resurgence of what you would call traditional AI kind of come back into the fold in the form of,"
+  },
+  {
+   "start": 2450.56,
+   "end": 2456.48,
+   "speaker": null,
+   "text": "for example, Graphrag. I think that like the notion here is that, you know, for the longest"
+  },
+  {
+   "start": 2456.48,
+   "end": 2464.72,
+   "speaker": null,
+   "text": "time and i think that's been since like you know gpt 3.5 um you basically saw like this like uh i"
+  },
+  {
+   "start": 2464.72,
+   "end": 2470.28,
+   "speaker": null,
+   "text": "think over indexing on llms right um for good reasons right like they're super exciting they're"
+  },
+  {
+   "start": 2470.28,
+   "end": 2475.86,
+   "speaker": null,
+   "text": "they're very powerful right and they can do really really cool things right but um with that said um"
+  },
+  {
+   "start": 2475.86,
+   "end": 2482.24,
+   "speaker": null,
+   "text": "it's as if every every other technology that has ever existed before just like dropped off the face"
+  },
+  {
+   "start": 2482.24,
+   "end": 2487.38,
+   "speaker": null,
+   "text": "of the earth and nobody nobody has ever like talked about like okay wait so what can we do"
+  },
+  {
+   "start": 2487.38,
+   "end": 2492.9,
+   "speaker": null,
+   "text": "with those things and llms right like and where do llms fit in the bigger picture i think that"
+  },
+  {
+   "start": 2492.9,
+   "end": 2497.7,
+   "speaker": null,
+   "text": "vector databases kind of like put llms in their place a little bit in the sense that you know what"
+  },
+  {
+   "start": 2497.7,
+   "end": 2501.86,
+   "speaker": null,
+   "text": "i mean like you're not thinking of the llm as being the end all be all like this is the only tool that"
+  },
+  {
+   "start": 2501.86,
+   "end": 2509.96,
+   "speaker": null,
+   "text": "we need i'm very excited to think of llms as these operators or agents that can tap into the"
+  },
+  {
+   "start": 2509.96,
+   "end": 2514.94,
+   "speaker": null,
+   "text": "capabilities that exist in other systems and i think that what we're going to see more and more"
+  },
+  {
+   "start": 2514.94,
+   "end": 2520.22,
+   "speaker": null,
+   "text": "and more is that people are going to figure out like in what subset of the ecosystem does each"
+  },
+  {
+   "start": 2520.22,
+   "end": 2525.66,
+   "speaker": null,
+   "text": "tool belong so what set of problems that each tool solve for example like a vector database solves"
+  },
+  {
+   "start": 2525.66,
+   "end": 2530.78,
+   "speaker": null,
+   "text": "like the problem of bridging the gap between the semantic world and the structured world"
+  },
+  {
+   "start": 2530.78,
+   "end": 2537.14,
+   "speaker": null,
+   "text": "a graph database can solve problems like reason like formal reasoning over well-structured data"
+  },
+  {
+   "start": 2537.14,
+   "end": 2541.6,
+   "speaker": null,
+   "text": "relational databases can solve a whole set of different problems that they used to be solving"
+  },
+  {
+   "start": 2541.6,
+   "end": 2547.72,
+   "speaker": null,
+   "text": "like aggregation etc etc and then you can imagine that llms and agents can sit as sort of like an"
+  },
+  {
+   "start": 2547.72,
+   "end": 2552.74,
+   "speaker": null,
+   "text": "orchestrating mechanism and a natural language interface mechanism on top of all those things"
+  },
+  {
+   "start": 2552.74,
+   "end": 2558.32,
+   "speaker": null,
+   "text": "together and that's what i'm excited to see like it's kind of when like the community as a whole"
+  },
+  {
+   "start": 2558.32,
+   "end": 2563.48,
+   "speaker": null,
+   "text": "is going to like wake up from its like llm fever dream and sort of realize that like there's other"
+  },
+  {
+   "start": 2563.48,
+   "end": 2570.36,
+   "speaker": null,
+   "text": "things out there and realize that it has so many more powers that it could yield to make really"
+  },
+  {
+   "start": 2570.36,
+   "end": 2577.22,
+   "speaker": null,
+   "text": "exciting applications. That's awesome. Well, thanks for painting that picture for us, Roy,"
+  },
+  {
+   "start": 2577.38,
+   "end": 2584.0,
+   "speaker": null,
+   "text": "and for taking time to dig into so many amazing insights about vector databases and embeddings"
+  },
+  {
+   "start": 2584.0,
+   "end": 2590.6,
+   "speaker": null,
+   "text": "and knowledge management in general. So yeah, appreciate what you all are doing at Pinecone and"
+  },
+  {
+   "start": 2590.6,
+   "end": 2594.7,
+   "speaker": null,
+   "text": "And hope to have you on the show again to update us on all those things."
+  },
+  {
+   "start": 2595.08,
+   "end": 2595.6,
+   "speaker": null,
+   "text": "Thank you so much."
+  },
+  {
+   "start": 2595.66,
+   "end": 2596.34,
+   "speaker": null,
+   "text": "Thanks for having me."
+  },
+  {
+   "start": 2604.04,
+   "end": 2604.8,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 2605.06,
+   "end": 2607.46,
+   "speaker": null,
+   "text": "That is Practical AI for this week."
+  },
+  {
+   "start": 2608.28,
+   "end": 2609.3,
+   "speaker": null,
+   "text": "Subscribe now."
+  },
+  {
+   "start": 2609.48,
+   "end": 2614.48,
+   "speaker": null,
+   "text": "If you haven't already, head to practicalai.fm for all the ways."
+  },
+  {
+   "start": 2614.48,
+   "end": 2619.78,
+   "speaker": null,
+   "text": "And join our free Slack team where you can hang out with Daniel, Chris, and the entire"
+  },
+  {
+   "start": 2619.78,
+   "end": 2620.88,
+   "speaker": null,
+   "text": "ChangeLog community."
+  },
+  {
+   "start": 2621.46,
+   "end": 2626.1,
+   "speaker": null,
+   "text": "Sign up today at practicalai.fm slash community."
+  },
+  {
+   "start": 2626.1,
+   "end": 2632.44,
+   "speaker": null,
+   "text": "thanks again to our partners at fly.io to our beat freaking residents breakmaster cylinder"
+  },
+  {
+   "start": 2632.44,
+   "end": 2637.28,
+   "speaker": null,
+   "text": "and to you for listening we appreciate you spending time with us that's all for now"
+  },
+  {
+   "start": 2637.28,
+   "end": 2639.22,
+   "speaker": null,
+   "text": "we'll talk to you again next time"
+  }
+ ]
+}

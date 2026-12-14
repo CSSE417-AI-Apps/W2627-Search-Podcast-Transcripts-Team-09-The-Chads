@@ -1,0 +1,2112 @@
+{
+ "filename": "b1c222397b840b49",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Using edge models to find sensitive data"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: We’ve all heard about breaches of privacy and leaks of private health information (PHI). For healthcare providers and those storing this data, knowing where all the sensitive data is stored is non-trivial. Ramin, from Tausight, joins us to discuss how they have deploy"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "edge AI models to help company search through billions of records for PHI. Sponsors: Neo4j – Is your code getting dragged down by JOINs and long query times? The problem might be your database…Try simplifying the complex with graphs. Stop asking relational databases to do more than they were made"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "for. Graphs work well for use cases with lots of data connections like supply chain, fraud detection, real-time analytics, and genAI. With Neo4j, you can code in your favorite programming language and against any driver. Plus, it’s easy to integrate into your tech stack. Backblaze – Unlimited cloud"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "backup for Macs, PCs, and businesses for just $99/year. Easily protect business data through a centrally managed admin. Protect all the data on your machines automatically. Easy to deploy across multiple workstations with various deployment options. Featuring: Ramin Mohammadi – GitHub, LinkedIn"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Daniel Whitenack – Website, GitHub, X Show Notes: Tausight Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.35,
+   "end": 8.65,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.35,
+   "end": 19.55,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related tech is changing the world, this is the show for you."
+  },
+  {
+   "start": 20.23,
+   "end": 24.93,
+   "speaker": null,
+   "text": "Thank you to our partners at Fly.io, the home of changelog.com."
+  },
+  {
+   "start": 25.61,
+   "end": 32.37,
+   "speaker": null,
+   "text": "Fly transforms containers into micro-VMs that run on their hardware in 30-plus regions on six continents,"
+  },
+  {
+   "start": 32.37,
+   "end": 35.41,
+   "speaker": null,
+   "text": "so you can launch your app near your users."
+  },
+  {
+   "start": 35.41,
+   "end": 37.83,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 39.03,
+   "end": 45.95,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI."
+  },
+  {
+   "start": 46.33,
+   "end": 47.71,
+   "speaker": null,
+   "text": "This is Daniel Whitenack."
+  },
+  {
+   "start": 47.87,
+   "end": 53.43,
+   "speaker": null,
+   "text": "I am founder and CEO at Prediction Guard, where we're safeguarding private AI models."
+  },
+  {
+   "start": 54.07,
+   "end": 59.77,
+   "speaker": null,
+   "text": "And I'm really excited today because I'm joined by a friend who I've had the pleasure of getting"
+  },
+  {
+   "start": 59.77,
+   "end": 63.97,
+   "speaker": null,
+   "text": "to know a little bit over the past weeks in the startup community."
+  },
+  {
+   "start": 63.97,
+   "end": 71.21,
+   "speaker": null,
+   "text": "joined by Ramin Mohammadi, who is the AI and ML lead at TauCite and also an adjunct professor"
+  },
+  {
+   "start": 71.21,
+   "end": 74.97,
+   "speaker": null,
+   "text": "at Northeastern. Welcome, Ramin. Hi, and thanks for having me."
+  },
+  {
+   "start": 75.39,
+   "end": 80.49,
+   "speaker": null,
+   "text": "Yeah, yeah. It's great to have you here. It's been cool to visit the Boston startup community"
+  },
+  {
+   "start": 80.49,
+   "end": 87.83,
+   "speaker": null,
+   "text": "a couple of times and participate in a few events together. I've been really fascinated to hear"
+  },
+  {
+   "start": 87.83,
+   "end": 91.93,
+   "speaker": null,
+   "text": "about some of the things that you're doing at TauCite, so I'm excited to dig into those a"
+  },
+  {
+   "start": 91.93,
+   "end": 97.63,
+   "speaker": null,
+   "text": "little bit. I'm wondering if you could share a little bit with us about kind of, you're really"
+  },
+  {
+   "start": 97.63,
+   "end": 107.03,
+   "speaker": null,
+   "text": "thinking deeply about the intersection of AI and privacy, but specifically as related to privacy"
+  },
+  {
+   "start": 107.03,
+   "end": 113.65,
+   "speaker": null,
+   "text": "and personally identifying information, but also personal health information. So PHI. So TauCite"
+  },
+  {
+   "start": 113.65,
+   "end": 121.13,
+   "speaker": null,
+   "text": "is thinking deeply about how companies are handling very private, sensitive data and knowing about"
+  },
+  {
+   "start": 121.13,
+   "end": 127.05,
+   "speaker": null,
+   "text": "where that data is, which is actually a huge problem. I'm wondering if you could talk a little"
+  },
+  {
+   "start": 127.05,
+   "end": 132.51,
+   "speaker": null,
+   "text": "bit about, I was kind of shocked when I heard one of your presentations and you were talking about"
+  },
+  {
+   "start": 132.51,
+   "end": 138.69,
+   "speaker": null,
+   "text": "just the size of this problem and the scope of this problem related to PHI. So could you give"
+  },
+  {
+   "start": 138.69,
+   "end": 147.21,
+   "speaker": null,
+   "text": "us just a little bit of a sense of what PHI is, why companies handling PHI is kind of a problem"
+  },
+  {
+   "start": 147.21,
+   "end": 149.21,
+   "speaker": null,
+   "text": "and some of the challenges related to that?"
+  },
+  {
+   "start": 149.77,
+   "end": 150.95,
+   "speaker": null,
+   "text": "Sure, I can do that."
+  },
+  {
+   "start": 151.77,
+   "end": 158.05,
+   "speaker": null,
+   "text": "So first to give introduction, what's a PHI or personal health identifier rules?"
+  },
+  {
+   "start": 158.81,
+   "end": 162.99,
+   "speaker": null,
+   "text": "So based on the HIPAA rule, there are 18 identifiable,"
+  },
+  {
+   "start": 162.99,
+   "end": 171.05,
+   "speaker": null,
+   "text": "which can lead to identify an entity or a person within healthcare organizations."
+  },
+  {
+   "start": 171.79,
+   "end": 178.13,
+   "speaker": null,
+   "text": "And these informations are valuable and being targeted by hackers."
+  },
+  {
+   "start": 178.95,
+   "end": 183.81,
+   "speaker": null,
+   "text": "One of the reasons is that they have high value because they contain your sensitive personal information,"
+  },
+  {
+   "start": 183.81,
+   "end": 191.63,
+   "speaker": null,
+   "text": "such as medical history, social security number, and insurance details, which makes it very valuable on black market."
+  },
+  {
+   "start": 191.77,
+   "end": 193.93,
+   "speaker": null,
+   "text": "They also use this for monetary gains."
+  },
+  {
+   "start": 193.93,
+   "end": 202.43,
+   "speaker": null,
+   "text": "So hackers can sell this stolen PHI to criminals who use it for identity theft, insurance fraud, or other legal activities."
+  },
+  {
+   "start": 202.87,
+   "end": 205.33,
+   "speaker": null,
+   "text": "They also use it for exploitation and extortion."
+  },
+  {
+   "start": 205.91,
+   "end": 213.55,
+   "speaker": null,
+   "text": "Basically, they use this stolen health information to use for blackmailing individual organizations."
+  },
+  {
+   "start": 213.55,
+   "end": 224.43,
+   "speaker": null,
+   "text": "So 133 million healthcare data was breached in 2023, which means one out of three Americans' life was affected."
+  },
+  {
+   "start": 224.87,
+   "end": 234.17,
+   "speaker": null,
+   "text": "This means about 160% increase compared to 2022 and about 240% increase since 2018."
+  },
+  {
+   "start": 234.17,
+   "end": 248.19,
+   "speaker": null,
+   "text": "So like for our listeners, if at least if they're in the U.S., one out of every three of those listeners has had some portion of their health information exposed in some type of breach. Is that right?"
+  },
+  {
+   "start": 248.49,
+   "end": 252.77,
+   "speaker": null,
+   "text": "That is correct. That record came out in 2023."
+  },
+  {
+   "start": 252.77,
+   "end": 267.25,
+   "speaker": null,
+   "text": "Yeah, yeah, that's insane. And you mentioned hacking. How is this data being breached? Mostly by hackers or by sort of mistakes? What is the combination of ways that this data is getting exposed?"
+  },
+  {
+   "start": 267.25,
+   "end": 296.05,
+   "speaker": null,
+   "text": "That's a great question. So actually, based on the report on 23, 78% comes from hacking of the network storage, where the data resides in healthcare. And there are a small amount, which is about like a 2% happens by when someone stole a laptop, for example, and the laptop contained PHI, or sending an email via email or basically phishing emails, stuff like that."
+  },
+  {
+   "start": 296.05,
+   "end": 300.31,
+   "speaker": null,
+   "text": "So there's like a breakdown, but majority comes from hacking, 78%."
+  },
+  {
+   "start": 300.31,
+   "end": 308.39,
+   "speaker": null,
+   "text": "And are these companies sort of mostly healthcare companies or like who has this data and how"
+  },
+  {
+   "start": 308.39,
+   "end": 308.93,
+   "speaker": null,
+   "text": "is it given?"
+  },
+  {
+   "start": 309.21,
+   "end": 315.73,
+   "speaker": null,
+   "text": "So that's really interesting because technically healthcare organization like hospitals are"
+  },
+  {
+   "start": 315.73,
+   "end": 322.81,
+   "speaker": null,
+   "text": "only, I think, accountable for 30% of this incidence and the remaining 70% happens by"
+  },
+  {
+   "start": 322.81,
+   "end": 328.47,
+   "speaker": null,
+   "text": "hacking through their business partners, like third-party organizations that they have some"
+  },
+  {
+   "start": 328.47,
+   "end": 335.09,
+   "speaker": null,
+   "text": "sort of softwares or they're storage to keep tracking of the medical data. But at the end,"
+  },
+  {
+   "start": 335.17,
+   "end": 342.65,
+   "speaker": null,
+   "text": "the cost comes to the healthcare organizations. So that cost, what happens when this data is"
+  },
+  {
+   "start": 342.65,
+   "end": 351.39,
+   "speaker": null,
+   "text": "breached? What is the bad case scenario, I guess? Sure. So let me first tell you the overall cost"
+  },
+  {
+   "start": 351.39,
+   "end": 359.07,
+   "speaker": null,
+   "text": "of this yeah yeah yeah so healthcare cybersecurity has spent about 28 billion over five years spent"
+  },
+  {
+   "start": 359.07,
+   "end": 367.51,
+   "speaker": null,
+   "text": "and we are still not able to protect the phi and uh the way that it is that when an organization"
+  },
+  {
+   "start": 367.51,
+   "end": 373.69,
+   "speaker": null,
+   "text": "getting hacked or that there's some data breached uh depending on the states there are some cap"
+  },
+  {
+   "start": 373.69,
+   "end": 381.17,
+   "speaker": null,
+   "text": "if for example if you have been breached and you have lost more than 500 entities or life"
+  },
+  {
+   "start": 381.17,
+   "end": 387.77,
+   "speaker": null,
+   "text": "basically data you need to go public about it and also you will basically get sued and also you need"
+  },
+  {
+   "start": 387.77,
+   "end": 396.59,
+   "speaker": null,
+   "text": "to also get fined so we have this wall which we call it wall of shame unfortunately and government"
+  },
+  {
+   "start": 396.59,
+   "end": 405.29,
+   "speaker": null,
+   "text": "posts the names of the organization where they got hacked or they lost basically phi data and"
+  },
+  {
+   "start": 405.29,
+   "end": 407.79,
+   "speaker": null,
+   "text": "And this wall being constantly updated."
+  },
+  {
+   "start": 408.15,
+   "end": 413.35,
+   "speaker": null,
+   "text": "And the last thing any CISO or CIO wants is that to see their name on that wall."
+  },
+  {
+   "start": 413.67,
+   "end": 416.23,
+   "speaker": null,
+   "text": "Yeah, and their brand is hurt by that."
+  },
+  {
+   "start": 416.33,
+   "end": 421.29,
+   "speaker": null,
+   "text": "But also there's fines, right, for this sort of breach."
+  },
+  {
+   "start": 422.83,
+   "end": 438.61,
+   "speaker": null,
+   "text": "What's up, friends?"
+  },
+  {
+   "start": 438.73,
+   "end": 440.97,
+   "speaker": null,
+   "text": "Do you remember when ChatGPT launched?"
+  },
+  {
+   "start": 441.15,
+   "end": 441.61,
+   "speaker": null,
+   "text": "I do."
+  },
+  {
+   "start": 441.61,
+   "end": 446.11,
+   "speaker": null,
+   "text": "It felt like the LLM was this magical tool out of the box."
+  },
+  {
+   "start": 446.45,
+   "end": 449.87,
+   "speaker": null,
+   "text": "However, the more you use it, the more you realize that's just not the case."
+  },
+  {
+   "start": 449.87,
+   "end": 456.45,
+   "speaker": null,
+   "text": "The technology is brilliant, don't get me wrong, but it's prone to issues like hallucination on its own, but there's hope."
+  },
+  {
+   "start": 456.75,
+   "end": 458.13,
+   "speaker": null,
+   "text": "There is still hope."
+  },
+  {
+   "start": 458.55,
+   "end": 468.03,
+   "speaker": null,
+   "text": "Feed the LLM reliable current data, ground it in the right data and context, then and only then can it make the right connections and give the right answers."
+  },
+  {
+   "start": 468.41,
+   "end": 475.13,
+   "speaker": null,
+   "text": "The team at Neo4j has been exploring how to get results by pairing LLMs with knowledge graphs and vector search."
+  },
+  {
+   "start": 475.13,
+   "end": 482.25,
+   "speaker": null,
+   "text": "Check out their podcast episode about LLMs and knowledge graphs throughout 2023 at graphstuff.fm."
+  },
+  {
+   "start": 482.35,
+   "end": 486.21,
+   "speaker": null,
+   "text": "They share tips on retrieval methods, prompt engineering, and so much more."
+  },
+  {
+   "start": 486.47,
+   "end": 487.15,
+   "speaker": null,
+   "text": "Don't miss it."
+  },
+  {
+   "start": 487.43,
+   "end": 488.99,
+   "speaker": null,
+   "text": "Find a link in our show notes."
+  },
+  {
+   "start": 489.41,
+   "end": 490.27,
+   "speaker": null,
+   "text": "Yes, check it out."
+  },
+  {
+   "start": 490.47,
+   "end": 493.31,
+   "speaker": null,
+   "text": "Graphstuff.fm episode 23."
+  },
+  {
+   "start": 493.97,
+   "end": 516.08,
+   "speaker": null,
+   "text": "Could you talk a little bit about like, let's say that I'm a healthcare company and I want"
+  },
+  {
+   "start": 516.08,
+   "end": 518.8,
+   "speaker": null,
+   "text": "to not be on that wall of shame."
+  },
+  {
+   "start": 518.8,
+   "end": 526.3,
+   "speaker": null,
+   "text": "and i want to do the best practices and all of that like what is the reality of you know i know"
+  },
+  {
+   "start": 526.3,
+   "end": 532.84,
+   "speaker": null,
+   "text": "that of course you have been thinking very deeply about solving these issues with ai and machine"
+  },
+  {
+   "start": 532.84,
+   "end": 539.16,
+   "speaker": null,
+   "text": "learning or some related issues but let's just say that doesn't exist like what are the choices that"
+  },
+  {
+   "start": 539.16,
+   "end": 544.66,
+   "speaker": null,
+   "text": "a company has in terms of and what are the challenges that they face in terms of securing"
+  },
+  {
+   "start": 544.66,
+   "end": 551.52,
+   "speaker": null,
+   "text": "this data so currently healthcare organization have series of tools some of them like maybe"
+  },
+  {
+   "start": 551.52,
+   "end": 557.18,
+   "speaker": null,
+   "text": "four or five tools that they're going to do the same task and the way that this traditional tools"
+  },
+  {
+   "start": 557.18,
+   "end": 564.76,
+   "speaker": null,
+   "text": "work is that they have series of pattern like a regex for example and when someone tries to"
+  },
+  {
+   "start": 564.76,
+   "end": 570.64,
+   "speaker": null,
+   "text": "download the data if this matches for example with the some regex that they have it will says"
+  },
+  {
+   "start": 570.64,
+   "end": 574.28,
+   "speaker": null,
+   "text": "hey, you transferred PHI, or hey, you downloaded PHI."
+  },
+  {
+   "start": 574.68,
+   "end": 579.54,
+   "speaker": null,
+   "text": "So those types of files, which are coming directly out of EMR,"
+  },
+  {
+   "start": 580.0,
+   "end": 583.68,
+   "speaker": null,
+   "text": "electronic medical records, are easy to detect."
+  },
+  {
+   "start": 584.16,
+   "end": 587.86,
+   "speaker": null,
+   "text": "The problem is with what we call dark PHI,"
+  },
+  {
+   "start": 588.2,
+   "end": 591.86,
+   "speaker": null,
+   "text": "a PHI that resides on your network, on your machines,"
+  },
+  {
+   "start": 592.14,
+   "end": 596.6,
+   "speaker": null,
+   "text": "but you are not able to detect it because the patterns that you are using"
+  },
+  {
+   "start": 596.6,
+   "end": 599.84,
+   "speaker": null,
+   "text": "are basically not capable of detecting."
+  },
+  {
+   "start": 599.84,
+   "end": 606.92,
+   "speaker": null,
+   "text": "You know, we have, for example, an organization that has millions of patients in your network."
+  },
+  {
+   "start": 607.84,
+   "end": 611.26,
+   "speaker": null,
+   "text": "And I don't know if you probably have written Regex before."
+  },
+  {
+   "start": 612.24,
+   "end": 615.12,
+   "speaker": null,
+   "text": "Regex is always as good as the person who is writing it."
+  },
+  {
+   "start": 615.54,
+   "end": 615.88,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 616.04,
+   "end": 617.84,
+   "speaker": null,
+   "text": "And it also, what is that meme?"
+  },
+  {
+   "start": 618.66,
+   "end": 626.06,
+   "speaker": null,
+   "text": "It's you decide to solve a problem with Regex and then you just end up having another problem, which is Regex."
+  },
+  {
+   "start": 626.62,
+   "end": 627.38,
+   "speaker": null,
+   "text": "That's correct."
+  },
+  {
+   "start": 627.38,
+   "end": 638.4,
+   "speaker": null,
+   "text": "So current, from the prospects that we have talked with, is that updating these rules is costly and requires a dedicated engineers or IT professionals."
+  },
+  {
+   "start": 639.4,
+   "end": 641.04,
+   "speaker": null,
+   "text": "And no one likes the right regimes."
+  },
+  {
+   "start": 641.82,
+   "end": 642.28,
+   "speaker": null,
+   "text": "Very true."
+  },
+  {
+   "start": 642.52,
+   "end": 644.94,
+   "speaker": null,
+   "text": "At least I can say that."
+  },
+  {
+   "start": 645.58,
+   "end": 646.96,
+   "speaker": null,
+   "text": "So that's a problem."
+  },
+  {
+   "start": 647.12,
+   "end": 652.84,
+   "speaker": null,
+   "text": "They have tools in place, but it's incapable of solving the problem."
+  },
+  {
+   "start": 652.84,
+   "end": 676.4,
+   "speaker": null,
+   "text": "And when you say dark PHI, I'm assuming there's like, okay, you might have a regex for a social security number or something like that. But if I just think of like a doctor recording a dictation of a patient visit or something like that, there's a lot of natural text in there about diseases and all of those sorts of things."
+  },
+  {
+   "start": 676.4,
+   "end": 684.32,
+   "speaker": null,
+   "text": "so is that more natural text uh sort of health information is that what leads to kind of the dark"
+  },
+  {
+   "start": 684.32,
+   "end": 690.78,
+   "speaker": null,
+   "text": "phi or does it also have to do with you know oh it's easy to detect in this file format because"
+  },
+  {
+   "start": 690.78,
+   "end": 696.8,
+   "speaker": null,
+   "text": "i know the the pattern i'm getting but then someone scanned in this document and it's in like"
+  },
+  {
+   "start": 696.8,
+   "end": 704.68,
+   "speaker": null,
+   "text": "a pdf or something and my script doesn't know how to scrape these different data types what"
+  },
+  {
+   "start": 704.68,
+   "end": 711.04,
+   "speaker": null,
+   "text": "could you kind of go into i'm super fascinated by this idea of this dark phi sitting around"
+  },
+  {
+   "start": 711.04,
+   "end": 716.98,
+   "speaker": null,
+   "text": "so the first thing is that point out that is the 80 percent of healthcare data are unstructured"
+  },
+  {
+   "start": 716.98,
+   "end": 725.44,
+   "speaker": null,
+   "text": "unstructured means that from image to audio transcript like all sort of pdfs and what we"
+  },
+  {
+   "start": 725.44,
+   "end": 734.66,
+   "speaker": null,
+   "text": "have seen also on the healthcare it's a variety of data extensions so you will be surprised that"
+  },
+  {
+   "start": 734.66,
+   "end": 741.54,
+   "speaker": null,
+   "text": "the you will see file extensions that they don't exist but what the clinicians or researchers do"
+  },
+  {
+   "start": 741.54,
+   "end": 750.66,
+   "speaker": null,
+   "text": "is that when they did the file they put dot the last name so you we see like i think in the last"
+  },
+  {
+   "start": 750.66,
+   "end": 759.7,
+   "speaker": null,
+   "text": "study we we did we found 8 000 extensions on our basically prospects environment so literally the"
+  },
+  {
+   "start": 759.7,
+   "end": 762.32,
+   "speaker": null,
+   "text": "The personal information is in the file extension."
+  },
+  {
+   "start": 762.66,
+   "end": 763.18,
+   "speaker": null,
+   "text": "That's correct."
+  },
+  {
+   "start": 763.78,
+   "end": 764.56,
+   "speaker": null,
+   "text": "That's great."
+  },
+  {
+   "start": 764.56,
+   "end": 775.94,
+   "speaker": null,
+   "text": "Personal information could be in the extension, but also a random file extension that they might use in order to basically bypass some rules."
+  },
+  {
+   "start": 776.46,
+   "end": 777.18,
+   "speaker": null,
+   "text": "Oh, okay."
+  },
+  {
+   "start": 777.32,
+   "end": 777.8,
+   "speaker": null,
+   "text": "I gotcha."
+  },
+  {
+   "start": 777.88,
+   "end": 787.32,
+   "speaker": null,
+   "text": "So they're doing a workaround because there's like this annoying tool that prevents this data from being transferred around is blocking this file type."
+  },
+  {
+   "start": 787.4,
+   "end": 789.08,
+   "speaker": null,
+   "text": "So if I just change the file type."
+  },
+  {
+   "start": 789.08,
+   "end": 811.46,
+   "speaker": null,
+   "text": "That's correct. So one thing also here to point out is that healthcare lives on data. Clinicians need to access that data. And you should not stop them basically from doing the job. You just need to have a better way to detect and basically maybe, for example, encrypt the file."
+  },
+  {
+   "start": 811.46,
+   "end": 815.26,
+   "speaker": null,
+   "text": "So if someone else stole that file, they cannot open the file."
+  },
+  {
+   "start": 815.66,
+   "end": 821.62,
+   "speaker": null,
+   "text": "Our goal here is not to prevent clinicians from doing something, it's just to make it more secure."
+  },
+  {
+   "start": 822.08,
+   "end": 832.04,
+   "speaker": null,
+   "text": "Yeah, and maybe that starts to get a little bit to kind of transitioning to how AI and machine learning fit into this puzzle."
+  },
+  {
+   "start": 832.04,
+   "end": 847.26,
+   "speaker": null,
+   "text": "Before we exactly describe how it does fit into that puzzle, I think there might be a lot of listeners out there that are very intrigued by what the challenges might be of applying AI or machine learning in the context of health care."
+  },
+  {
+   "start": 847.26,
+   "end": 869.28,
+   "speaker": null,
+   "text": "What are the unique challenges? If you're a data scientist and you're building a model or wanting to use an LLM or building your own model to use in a healthcare context, what's unique about that context that makes it more challenging to maybe it's on the deployment side or the model building side?"
+  },
+  {
+   "start": 869.64,
+   "end": 874.82,
+   "speaker": null,
+   "text": "What are some of the challenges related to working in healthcare specifically with this technology?"
+  },
+  {
+   "start": 874.82,
+   "end": 891.78,
+   "speaker": null,
+   "text": "This is an interesting question. As someone who's keen on MLOps, I always say the main challenge is the whole project. But for us, these challenges are a bit more than some other AI technology due to the space which we are in."
+  },
+  {
+   "start": 891.78,
+   "end": 899.3,
+   "speaker": null,
+   "text": "for example we don't have access to real patient data to train our model and no healthcare"
+  },
+  {
+   "start": 899.3,
+   "end": 906.98,
+   "speaker": null,
+   "text": "organization will agree to let you use the data as it's said so and probably if one of them agreed"
+  },
+  {
+   "start": 906.98,
+   "end": 911.78,
+   "speaker": null,
+   "text": "to it i'm guessing you couldn't use that same model for a different organization because you trained"
+  },
+  {
+   "start": 911.78,
+   "end": 917.22,
+   "speaker": null,
+   "text": "on specific data that's sensitive for one organization is that right that's awesome"
+  },
+  {
+   "start": 917.22,
+   "end": 928.4,
+   "speaker": null,
+   "text": "We have a huge data heterogeneity problem, and that comes, for example, one organization, it's for cancer organization."
+  },
+  {
+   "start": 928.54,
+   "end": 931.18,
+   "speaker": null,
+   "text": "The other organization is like it's a dental organization."
+  },
+  {
+   "start": 931.82,
+   "end": 933.64,
+   "speaker": null,
+   "text": "These datas are different."
+  },
+  {
+   "start": 934.46,
+   "end": 941.46,
+   "speaker": null,
+   "text": "Other challenges that I can say is that you also cannot collect or transfer any data to the cloud."
+  },
+  {
+   "start": 942.0,
+   "end": 944.24,
+   "speaker": null,
+   "text": "That means everything needs to happen at the edge."
+  },
+  {
+   "start": 944.24,
+   "end": 947.18,
+   "speaker": null,
+   "text": "Data labeling is highly difficult."
+  },
+  {
+   "start": 947.5,
+   "end": 954.82,
+   "speaker": null,
+   "text": "Even human-level performance has about 8% to 10% labeling error for detecting PHIs."
+  },
+  {
+   "start": 955.24,
+   "end": 958.76,
+   "speaker": null,
+   "text": "Again, for example, you have lots of types and extensions."
+  },
+  {
+   "start": 959.72,
+   "end": 962.18,
+   "speaker": null,
+   "text": "Data normally contains bias."
+  },
+  {
+   "start": 962.84,
+   "end": 966.24,
+   "speaker": null,
+   "text": "Certain demographics have higher amount of data than others."
+  },
+  {
+   "start": 966.78,
+   "end": 972.56,
+   "speaker": null,
+   "text": "Model development is confined by first model performance"
+  },
+  {
+   "start": 972.56,
+   "end": 975.18,
+   "speaker": null,
+   "text": "And then optimization metrics."
+  },
+  {
+   "start": 976.3,
+   "end": 983.1,
+   "speaker": null,
+   "text": "And model deployment on the edge has its own difficulties, which we can talk about later."
+  },
+  {
+   "start": 983.9,
+   "end": 991.32,
+   "speaker": null,
+   "text": "I think lastly, unsupervised model monitoring makes it more challenging to detect drifts."
+  },
+  {
+   "start": 991.86,
+   "end": 995.56,
+   "speaker": null,
+   "text": "And just to kind of define a couple of those things, when you say the edge,"
+  },
+  {
+   "start": 995.56,
+   "end": 1000.22,
+   "speaker": null,
+   "text": "because people might have different definitions in their mind of whether that's"
+  },
+  {
+   "start": 1000.22,
+   "end": 1005.62,
+   "speaker": null,
+   "text": "a, you know, some staff member's laptop or a desktop in a lab or something like that,"
+  },
+  {
+   "start": 1005.62,
+   "end": 1011.8,
+   "speaker": null,
+   "text": "or like a phone or a microcontroller somewhere like people have a range of that."
+  },
+  {
+   "start": 1011.94,
+   "end": 1014.62,
+   "speaker": null,
+   "text": "So in the context of healthcare, what is the edge environment?"
+  },
+  {
+   "start": 1015.14,
+   "end": 1021.36,
+   "speaker": null,
+   "text": "Edge could be from laptop that Collision is working with from the desktops, could be the"
+  },
+  {
+   "start": 1021.36,
+   "end": 1027.34,
+   "speaker": null,
+   "text": "tablet, for example, that you're using and could be the storage, server storage, basically."
+  },
+  {
+   "start": 1027.34,
+   "end": 1034.98,
+   "speaker": null,
+   "text": "Gotcha. But all sort of on site with some health care data center or where staff are working on site."
+  },
+  {
+   "start": 1035.16,
+   "end": 1035.78,
+   "speaker": null,
+   "text": "That is correct."
+  },
+  {
+   "start": 1035.78,
+   "end": 1062.46,
+   "speaker": null,
+   "text": "Gotcha. And when you say unstructured model monitoring, what do you mean around that? So what are you monitoring for? You mentioned drift. So I'm assuming that that has to do with like this PHI might also be changing itself in terms of what it's like. There's a new form type or there's a new thing that starts being collected. Is that what you mean by model monitoring and that drift element?"
+  },
+  {
+   "start": 1062.46,
+   "end": 1089.94,
+   "speaker": null,
+   "text": "One of the things that we will say is that the change in the distribution of the data, as you scan across different groups within the same whole organization, for example, there's a group for radiology versus there's a group for like a normal PCPs, and the datas have different distribution, and we need to be able to detect any drift in the data distribution as early as possible."
+  },
+  {
+   "start": 1089.94,
+   "end": 1103.7,
+   "speaker": null,
+   "text": "Sometimes you also might find something like concept drifts, where it's more like a contextual, maybe a file that under certain scenarios considered as PHI."
+  },
+  {
+   "start": 1104.22,
+   "end": 1108.04,
+   "speaker": null,
+   "text": "In some scenarios, it's not actually PHI."
+  },
+  {
+   "start": 1108.6,
+   "end": 1112.64,
+   "speaker": null,
+   "text": "There are some rules over here, which makes it more difficult."
+  },
+  {
+   "start": 1113.6,
+   "end": 1117.2,
+   "speaker": null,
+   "text": "Yeah, contextualization, I guess, is a challenge."
+  },
+  {
+   "start": 1117.2,
+   "end": 1117.88,
+   "speaker": null,
+   "text": "Interesting."
+  },
+  {
+   "start": 1119.94,
+   "end": 1129.89,
+   "speaker": null,
+   "text": "What's up, friends? I love Backblaze. I'm happy to have them as a sponsor."
+  },
+  {
+   "start": 1130.37,
+   "end": 1134.49,
+   "speaker": null,
+   "text": "Backblaze makes backing up and accessing your data astonishingly easy."
+  },
+  {
+   "start": 1134.95,
+   "end": 1140.47,
+   "speaker": null,
+   "text": "This is a service I personally use. Go to backblaze.com slash practical AI."
+  },
+  {
+   "start": 1140.47,
+   "end": 1146.67,
+   "speaker": null,
+   "text": "You get unlimited cloud backups for Macs, PCs, businesses for just $99 a year."
+  },
+  {
+   "start": 1147.01,
+   "end": 1150.13,
+   "speaker": null,
+   "text": "You can easily protect business data through a centrally managed admin,"
+  },
+  {
+   "start": 1150.59,
+   "end": 1152.73,
+   "speaker": null,
+   "text": "protect all the data on your machines automatically,"
+  },
+  {
+   "start": 1152.73,
+   "end": 1158.61,
+   "speaker": null,
+   "text": "easily deploy across multiple workstations with various deployment options you can add on"
+  },
+  {
+   "start": 1158.61,
+   "end": 1164.17,
+   "speaker": null,
+   "text": "enterprise control including granular access permissions advanced single sign-on group"
+  },
+  {
+   "start": 1164.17,
+   "end": 1168.69,
+   "speaker": null,
+   "text": "management controls and compliance support they even offer multiple restore options including"
+  },
+  {
+   "start": 1168.69,
+   "end": 1174.89,
+   "speaker": null,
+   "text": "rapid recovery in the event of data loss or ransomware that sucks you can access your backed"
+  },
+  {
+   "start": 1174.89,
+   "end": 1180.77,
+   "speaker": null,
+   "text": "up data from anywhere in the world using their web app or their ios or android app you can even"
+  },
+  {
+   "start": 1180.77,
+   "end": 1186.13,
+   "speaker": null,
+   "text": "restore by mail they'll give you a hard drive with all your data shipped to your door you buy"
+  },
+  {
+   "start": 1186.13,
+   "end": 1191.53,
+   "speaker": null,
+   "text": "a hard drive restore send the hard drive back within 30 days and get a full refund get one"
+  },
+  {
+   "start": 1191.53,
+   "end": 1198.01,
+   "speaker": null,
+   "text": "year file retention and version history over 55 billion with a b files restored for customers so"
+  },
+  {
+   "start": 1198.01,
+   "end": 1203.37,
+   "speaker": null,
+   "text": "far visit backblaze.com slash practically i so they know where you came from and continue to support"
+  },
+  {
+   "start": 1203.37,
+   "end": 1210.35,
+   "speaker": null,
+   "text": "the show this is a service obviously recommended by me but also by new york times inc magazine"
+  },
+  {
+   "start": 1210.35,
+   "end": 1218.35,
+   "speaker": null,
+   "text": "mac world pc world life wire wired tom's guide nine to five mac and just so many more you receive"
+  },
+  {
+   "start": 1218.35,
+   "end": 1226.69,
+   "speaker": null,
+   "text": "a fully featured or no risk trial at backblaze.com slash practical ai again they're supporting the"
+  },
+  {
+   "start": 1226.69,
+   "end": 1231.99,
+   "speaker": null,
+   "text": "show go there play with it start protecting yourself from potential bad times start today"
+  },
+  {
+   "start": 1231.99,
+   "end": 1251.69,
+   "speaker": null,
+   "text": "yeah so maybe we could get a little bit now kind of into some of how you've been thinking about and"
+  },
+  {
+   "start": 1251.69,
+   "end": 1257.85,
+   "speaker": null,
+   "text": "approaching this problem and and thinking about it from the the tau site perspective so in the"
+  },
+  {
+   "start": 1257.85,
+   "end": 1263.25,
+   "speaker": null,
+   "text": "context of this edge environment in the context of this unstructured data in the context of the"
+  },
+  {
+   "start": 1263.25,
+   "end": 1269.61,
+   "speaker": null,
+   "text": "constraints that we just talked about how did you you and your team specifically think about"
+  },
+  {
+   "start": 1269.61,
+   "end": 1276.37,
+   "speaker": null,
+   "text": "applying ai and machine learning in the context of detecting phi and and maybe also like what is"
+  },
+  {
+   "start": 1276.37,
+   "end": 1284.09,
+   "speaker": null,
+   "text": "your goal here is your goal to stop breaches is your goal to provide sort of insights about this"
+  },
+  {
+   "start": 1284.09,
+   "end": 1291.13,
+   "speaker": null,
+   "text": "phi how did you decide on what the main problem is you wanted to solve and why ai or machine learning"
+  },
+  {
+   "start": 1291.13,
+   "end": 1296.93,
+   "speaker": null,
+   "text": "was relevant to solve that problem i'd actually first tell a short story that'd be great yeah"
+  },
+  {
+   "start": 1296.93,
+   "end": 1301.83,
+   "speaker": null,
+   "text": "Six months ago, I was on a going to the AI summit in Austin."
+  },
+  {
+   "start": 1302.29,
+   "end": 1308.05,
+   "speaker": null,
+   "text": "I got to the airport and I was passing the TSA pre where the TSA agent asked me to check my bag."
+  },
+  {
+   "start": 1308.93,
+   "end": 1314.31,
+   "speaker": null,
+   "text": "It turned out that the machine picked up on this pre-workout container, which I had in my bag."
+  },
+  {
+   "start": 1315.45,
+   "end": 1320.39,
+   "speaker": null,
+   "text": "The agent used this device on the box and the result was positive."
+  },
+  {
+   "start": 1320.39,
+   "end": 1326.31,
+   "speaker": null,
+   "text": "He was like, oh man, I need to call for this special unit to come and check this."
+  },
+  {
+   "start": 1326.31,
+   "end": 1332.75,
+   "speaker": null,
+   "text": "i was like sure then this special unit with something like a hazmat suit"
+  },
+  {
+   "start": 1332.75,
+   "end": 1341.59,
+   "speaker": null,
+   "text": "they came and used a kit with bunch of different reagents to more specifically test my pre-workout"
+  },
+  {
+   "start": 1341.59,
+   "end": 1346.69,
+   "speaker": null,
+   "text": "they started sampling from the pre-workout and added to bunch of these test tubes"
+  },
+  {
+   "start": 1346.69,
+   "end": 1352.31,
+   "speaker": null,
+   "text": "long story short the agent was like yeah you're good he was like this happened to my cousin also"
+  },
+  {
+   "start": 1352.31,
+   "end": 1355.17,
+   "speaker": null,
+   "text": "So these pre-workouts are causing false positives."
+  },
+  {
+   "start": 1356.59,
+   "end": 1363.25,
+   "speaker": null,
+   "text": "So we are like that special unit with a bunch of different model trains to find and protect"
+  },
+  {
+   "start": 1363.25,
+   "end": 1364.41,
+   "speaker": null,
+   "text": "the dark PHI."
+  },
+  {
+   "start": 1364.59,
+   "end": 1369.31,
+   "speaker": null,
+   "text": "While the current tools in the market are like the first and the second machine, which leads"
+  },
+  {
+   "start": 1369.31,
+   "end": 1373.21,
+   "speaker": null,
+   "text": "to false positive or unknown false negative."
+  },
+  {
+   "start": 1373.21,
+   "end": 1378.21,
+   "speaker": null,
+   "text": "At Tao's side, we do see this problem as a personal problem."
+  },
+  {
+   "start": 1378.21,
+   "end": 1386.31,
+   "speaker": null,
+   "text": "It's our PHI that's being targeted and clearly the current tools in the market, they cannot protect it."
+  },
+  {
+   "start": 1386.31,
+   "end": 1395.21,
+   "speaker": null,
+   "text": "So HIPAA security rule says that you must do a complete and true assessment of all your risk and vulnerabilities to ePHI."
+  },
+  {
+   "start": 1395.43,
+   "end": 1398.55,
+   "speaker": null,
+   "text": "It is so fundamental to what we need to do."
+  },
+  {
+   "start": 1398.75,
+   "end": 1404.91,
+   "speaker": null,
+   "text": "And AI is such a critical piece of taking advantage of the newer technology around."
+  },
+  {
+   "start": 1405.61,
+   "end": 1421.39,
+   "speaker": null,
+   "text": "Solving what used to be a labor-intensive problem that are could be much easier if you can define the scope of the problem and you can have machine learning models which can run effectively and accurately in a calibrated manner."
+  },
+  {
+   "start": 1421.89,
+   "end": 1422.99,
+   "speaker": null,
+   "text": "That's what we do."
+  },
+  {
+   "start": 1423.19,
+   "end": 1426.53,
+   "speaker": null,
+   "text": "We take advantage of the AI to find sensitive data."
+  },
+  {
+   "start": 1427.39,
+   "end": 1434.55,
+   "speaker": null,
+   "text": "I think we get to the point that where risk and threats and vulnerabilities are going to be detected at the edge using the AI."
+  },
+  {
+   "start": 1434.55,
+   "end": 1443.63,
+   "speaker": null,
+   "text": "As opposed to, gee, I have all these heuristic rules, which is how do we lots of stuff today when it comes to recognizing patterns."
+  },
+  {
+   "start": 1444.41,
+   "end": 1450.79,
+   "speaker": null,
+   "text": "So at TauCite, we use AI, for example, to recognize when the sensitive data is in unstructured content."
+  },
+  {
+   "start": 1451.45,
+   "end": 1455.13,
+   "speaker": null,
+   "text": "It doesn't require us to say, hey, there's a keyword here."
+  },
+  {
+   "start": 1455.21,
+   "end": 1459.59,
+   "speaker": null,
+   "text": "There's another keyword here that would be how you do heuristic programming."
+  },
+  {
+   "start": 1459.59,
+   "end": 1462.57,
+   "speaker": null,
+   "text": "A combination of these three words must mean this."
+  },
+  {
+   "start": 1462.67,
+   "end": 1464.75,
+   "speaker": null,
+   "text": "A combination of these four must mean this."
+  },
+  {
+   "start": 1465.77,
+   "end": 1469.17,
+   "speaker": null,
+   "text": "You never get to do all the rules."
+  },
+  {
+   "start": 1469.31,
+   "end": 1471.41,
+   "speaker": null,
+   "text": "You will never get to the variability you need."
+  },
+  {
+   "start": 1471.81,
+   "end": 1480.21,
+   "speaker": null,
+   "text": "So in our model, for example, one of our model with about 50 million parameters model that can be set to recognize this stuff."
+  },
+  {
+   "start": 1480.21,
+   "end": 1487.89,
+   "speaker": null,
+   "text": "You will never, in years of programming, get that much logic into your regex, right?"
+  },
+  {
+   "start": 1488.77,
+   "end": 1494.89,
+   "speaker": null,
+   "text": "So now the other main factor as far as the ability to run these models right at the edge"
+  },
+  {
+   "start": 1494.89,
+   "end": 1499.55,
+   "speaker": null,
+   "text": "where the data is being created, emailed, printed, copied, or faxed."
+  },
+  {
+   "start": 1499.55,
+   "end": 1505.03,
+   "speaker": null,
+   "text": "We bring the AI to the data rather than taking the data to the AI,"
+  },
+  {
+   "start": 1505.17,
+   "end": 1507.67,
+   "speaker": null,
+   "text": "which most of the current AI solution do that."
+  },
+  {
+   "start": 1508.25,
+   "end": 1512.17,
+   "speaker": null,
+   "text": "By doing so, we can ensure that our data is always protected,"
+  },
+  {
+   "start": 1512.53,
+   "end": 1516.35,
+   "speaker": null,
+   "text": "agnostic of hardware, spec, or network connections."
+  },
+  {
+   "start": 1516.35,
+   "end": 1545.17,
+   "speaker": null,
+   "text": "Yeah, so all of what you said makes a lot of sense in terms of the approach and how you're applying AI and machine learning. But also in my practical sort of data scientist mind, I'm like, oh, man, that's really, really difficult to sort of have these deployments of models, especially against sort of heterogeneous types of data, run them on the edge, run them across a diverse set of hardware."
+  },
+  {
+   "start": 1545.17,
+   "end": 1566.33,
+   "speaker": null,
+   "text": "From your perspective as a practitioner, where do you think was the most challenging of those issues? Was it having to do with the deployment targets and the diversity of those? Was it having to do with the types of models that you could or couldn't run in those edge environments? Did it have to do with the actual training and labeling of the data?"
+  },
+  {
+   "start": 1566.33,
+   "end": 1571.99,
+   "speaker": null,
+   "text": "I imagine all of those are really difficult problems to solve and you had to tackle all of them."
+  },
+  {
+   "start": 1572.41,
+   "end": 1579.79,
+   "speaker": null,
+   "text": "But what were you maybe, what was some of the hardest problems to solve with respect to those things?"
+  },
+  {
+   "start": 1579.79,
+   "end": 1588.97,
+   "speaker": null,
+   "text": "I definitely will say the first, but the most challenging problem is the data labeling and data creation."
+  },
+  {
+   "start": 1589.27,
+   "end": 1593.25,
+   "speaker": null,
+   "text": "Because we don't have access to real patient data."
+  },
+  {
+   "start": 1593.25,
+   "end": 1603.57,
+   "speaker": null,
+   "text": "So we need to create our own curated data set, which we need to ensure that we don't introduce bias, creation bias in that data."
+  },
+  {
+   "start": 1604.31,
+   "end": 1606.89,
+   "speaker": null,
+   "text": "The other thing comes around the model training."
+  },
+  {
+   "start": 1607.47,
+   "end": 1619.31,
+   "speaker": null,
+   "text": "So our solution needs to be able to live alongside other programs that are running on a given machine within a certain performance boundaries."
+  },
+  {
+   "start": 1619.31,
+   "end": 1642.21,
+   "speaker": null,
+   "text": "One example I give you is that IT has set of rules. If there's an application surpasses certain memory or CPU, it will block that application. So you need to be sure that all this ML models that you have or this ML pipeline that you have always remains below this basically boundary."
+  },
+  {
+   "start": 1642.21,
+   "end": 1665.93,
+   "speaker": null,
+   "text": "And is that because like these are essentially, I mean, I might say mission critical, but these are sort of life critical systems, right? Like they're using these to treat patients, right? So if they, if you pull the memory and the thing stops working, then it's potentially a life threatening type of situation, or at least a very concerning situation in the healthcare context, right?"
+  },
+  {
+   "start": 1666.09,
+   "end": 1667.27,
+   "speaker": null,
+   "text": "That is absolutely correct."
+  },
+  {
+   "start": 1667.27,
+   "end": 1687.81,
+   "speaker": null,
+   "text": "Gotcha. Yeah. And in light of those constraints, of course, some people now might just say, oh, well, we've got all these LLMs now and they're great at doing all of these things. But I'm guessing a lot of those aren't sort of fitting for this sort of environment, these memory constraints."
+  },
+  {
+   "start": 1687.81,
+   "end": 1706.41,
+   "speaker": null,
+   "text": "So where do you go with that? Is it looking back to sort of traditional NLP sorts of things? Is it model optimization? Is it a combination of those? How are you balancing the constraints, but also kind of looking forward to these new generations of models and that sort of thing?"
+  },
+  {
+   "start": 1706.41,
+   "end": 1713.55,
+   "speaker": null,
+   "text": "Regarding the LLMs, I was reading about this Phi 3 by Microsoft, the small model."
+  },
+  {
+   "start": 1713.79,
+   "end": 1713.95,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 1714.19,
+   "end": 1721.81,
+   "speaker": null,
+   "text": "And even that model requires a certain amount of core, RAM, or GPU."
+  },
+  {
+   "start": 1722.01,
+   "end": 1722.71,
+   "speaker": null,
+   "text": "Correct, yeah."
+  },
+  {
+   "start": 1722.71,
+   "end": 1728.11,
+   "speaker": null,
+   "text": "None of the healthcare organizations have computer with those specs."
+  },
+  {
+   "start": 1728.63,
+   "end": 1734.91,
+   "speaker": null,
+   "text": "They all have like four gigabyte of RAM maximum and some legacy CPUs."
+  },
+  {
+   "start": 1734.91,
+   "end": 1744.13,
+   "speaker": null,
+   "text": "The other problem with LLM is that it introduced some additional risk to the health care."
+  },
+  {
+   "start": 1744.83,
+   "end": 1749.15,
+   "speaker": null,
+   "text": "Some clinicians or researchers, they're using tools like, for example,"
+  },
+  {
+   "start": 1749.35,
+   "end": 1754.11,
+   "speaker": null,
+   "text": "CHAT-GPT to copy-paste patient data to get some summary extraction,"
+  },
+  {
+   "start": 1754.39,
+   "end": 1757.61,
+   "speaker": null,
+   "text": "which it's not how it should be used."
+  },
+  {
+   "start": 1758.69,
+   "end": 1762.51,
+   "speaker": null,
+   "text": "I know, for example, I know actually your company, Prediction Guard,"
+  },
+  {
+   "start": 1762.51,
+   "end": 1767.73,
+   "speaker": null,
+   "text": "you are trying to solve a problem like that. Yeah, there's certainly a lot of people pasting"
+  },
+  {
+   "start": 1767.73,
+   "end": 1772.79,
+   "speaker": null,
+   "text": "things into chat interfaces. That's very concerning. I'll definitely say that. Yeah,"
+  },
+  {
+   "start": 1772.89,
+   "end": 1780.11,
+   "speaker": null,
+   "text": "for sure. That is great. Now, when it comes to model optimization, we take a series of approaches"
+  },
+  {
+   "start": 1780.11,
+   "end": 1786.65,
+   "speaker": null,
+   "text": "to be sure that our models are optimized for such an environment. This could be from knowledge"
+  },
+  {
+   "start": 1786.65,
+   "end": 1794.15,
+   "speaker": null,
+   "text": "distillation or student-teacher networks, quantization, and model pruning. We do"
+  },
+  {
+   "start": 1794.15,
+   "end": 1800.15,
+   "speaker": null,
+   "text": "take a combination of all of these to ensure that every model that we have lives within a certain"
+  },
+  {
+   "start": 1800.15,
+   "end": 1805.41,
+   "speaker": null,
+   "text": "boundary. Gotcha. Yeah, yeah, that makes sense. So it's very important. And I'm guessing the"
+  },
+  {
+   "start": 1805.41,
+   "end": 1810.81,
+   "speaker": null,
+   "text": "model architectures and the approaches that you can only go so far. It's not like you're going to"
+  },
+  {
+   "start": 1810.81,
+   "end": 1818.43,
+   "speaker": null,
+   "text": "take llama 3 70 billion and do these optimization techniques and fit it into four gigabytes of memory"
+  },
+  {
+   "start": 1818.43,
+   "end": 1824.67,
+   "speaker": null,
+   "text": "and run it on a cpu so it's super interesting and i think i don't know what is your view as as maybe"
+  },
+  {
+   "start": 1824.67,
+   "end": 1830.99,
+   "speaker": null,
+   "text": "you observe in the marketplace people are exploring these open models exploring bigger models but at"
+  },
+  {
+   "start": 1830.99,
+   "end": 1837.95,
+   "speaker": null,
+   "text": "least in the space that you work in the only way that you kind of move forward is with small models"
+  },
+  {
+   "start": 1837.95,
+   "end": 1845.93,
+   "speaker": null,
+   "text": "or customized models, optimized models, how do you view that kind of shifting into the future?"
+  },
+  {
+   "start": 1846.13,
+   "end": 1851.53,
+   "speaker": null,
+   "text": "Do you think there will always be this sort of diverse set of environments in the healthcare"
+  },
+  {
+   "start": 1851.53,
+   "end": 1857.75,
+   "speaker": null,
+   "text": "space that you need to optimize models for? Will they eventually, you know, get over their hurdles"
+  },
+  {
+   "start": 1857.75,
+   "end": 1864.73,
+   "speaker": null,
+   "text": "of using kind of a cloud or large models? How do you see that developing moving forward and"
+  },
+  {
+   "start": 1864.73,
+   "end": 1873.21,
+   "speaker": null,
+   "text": "into the future? A report by Schneider Electric indicates that currently 95% of AI workload"
+  },
+  {
+   "start": 1873.21,
+   "end": 1882.83,
+   "speaker": null,
+   "text": "operates on data centers. They have forecast that this number to go to 50% between edge and cloud"
+  },
+  {
+   "start": 1882.83,
+   "end": 1888.93,
+   "speaker": null,
+   "text": "by 2028. When you're monitoring the current developments in the market, you can see that"
+  },
+  {
+   "start": 1888.93,
+   "end": 1895.87,
+   "speaker": null,
+   "text": "most of the chip manufacturers are moving towards creating much stronger chips or machines"
+  },
+  {
+   "start": 1895.87,
+   "end": 1898.25,
+   "speaker": null,
+   "text": "where they allow to run the AI at the edge."
+  },
+  {
+   "start": 1898.67,
+   "end": 1903.61,
+   "speaker": null,
+   "text": "For example, Intel's Meteor Lake or the AI PC, right?"
+  },
+  {
+   "start": 1904.55,
+   "end": 1912.15,
+   "speaker": null,
+   "text": "But it will take quite a while for healthcare organization to have that change adapted"
+  },
+  {
+   "start": 1912.15,
+   "end": 1914.13,
+   "speaker": null,
+   "text": "because it requires budgets."
+  },
+  {
+   "start": 1914.13,
+   "end": 1921.25,
+   "speaker": null,
+   "text": "and i think healthcare organization they go through machine update once every five years"
+  },
+  {
+   "start": 1921.25,
+   "end": 1928.11,
+   "speaker": null,
+   "text": "i don't think they do it over all their mission only maybe certain machines but definitely i do"
+  },
+  {
+   "start": 1928.11,
+   "end": 1935.59,
+   "speaker": null,
+   "text": "see the future that you can bring much larger models right at the edge but i don't think we"
+  },
+  {
+   "start": 1935.59,
+   "end": 1941.05,
+   "speaker": null,
+   "text": "are there yet not yeah i appreciate that perspective because some people i think in"
+  },
+  {
+   "start": 1941.05,
+   "end": 1946.75,
+   "speaker": null,
+   "text": "our listener base, like they're constantly overwhelmed by this news about these new big"
+  },
+  {
+   "start": 1946.75,
+   "end": 1952.97,
+   "speaker": null,
+   "text": "models. But it's harder to get this sort of story of a practitioner on the ground working with"
+  },
+  {
+   "start": 1952.97,
+   "end": 1960.41,
+   "speaker": null,
+   "text": "specific companies in certain constraints. There's still quite a diversity of constraints"
+  },
+  {
+   "start": 1960.41,
+   "end": 1966.85,
+   "speaker": null,
+   "text": "that a practicing data scientist or AI engineer has to work within. So I think that viewpoint's"
+  },
+  {
+   "start": 1966.85,
+   "end": 1973.87,
+   "speaker": null,
+   "text": "very important. As you kind of look at what you've done with TauCite and these tools that you've built"
+  },
+  {
+   "start": 1973.87,
+   "end": 1980.75,
+   "speaker": null,
+   "text": "in detecting PHI, helping companies know where their PHI is, reducing false positives,"
+  },
+  {
+   "start": 1981.51,
+   "end": 1986.33,
+   "speaker": null,
+   "text": "figuring out how to run these models on edge devices and all of those things, do you have"
+  },
+  {
+   "start": 1986.33,
+   "end": 1991.13,
+   "speaker": null,
+   "text": "anything that stands out in your mind in terms of, you don't have to mention specific customers"
+  },
+  {
+   "start": 1991.13,
+   "end": 1996.93,
+   "speaker": null,
+   "text": "or anything but but success stories or really things that you're proud of that you're glad that"
+  },
+  {
+   "start": 1996.93,
+   "end": 2003.07,
+   "speaker": null,
+   "text": "you've been able to be a part of in terms of helping protect this this phi any any sort of"
+  },
+  {
+   "start": 2003.07,
+   "end": 2010.33,
+   "speaker": null,
+   "text": "case studies or or use cases that pop into your mind yeah i can give some example without naming"
+  },
+  {
+   "start": 2010.33,
+   "end": 2018.85,
+   "speaker": null,
+   "text": "anyone but uh we have we were in this meeting and this cso was in the call and it's like i had this"
+  },
+  {
+   "start": 2018.85,
+   "end": 2025.47,
+   "speaker": null,
+   "text": "laptops that was stolen and I don't know what's on that laptop but because we have our software"
+  },
+  {
+   "start": 2025.47,
+   "end": 2031.55,
+   "speaker": null,
+   "text": "on that laptop we give them an inventory and it turns out the laptop contains lots of PHIs"
+  },
+  {
+   "start": 2031.55,
+   "end": 2041.79,
+   "speaker": null,
+   "text": "so they never have that view on this type of scenarios that where the PHI is or who has"
+  },
+  {
+   "start": 2041.79,
+   "end": 2049.93,
+   "speaker": null,
+   "text": "access to it but we can basically give you that oh I was on another customer call and it was like"
+  },
+  {
+   "start": 2049.93,
+   "end": 2056.53,
+   "speaker": null,
+   "text": "we are happy you know with the tools that we have they have less false positive but unknown"
+  },
+  {
+   "start": 2056.53,
+   "end": 2065.79,
+   "speaker": null,
+   "text": "false negative and we are quite unhappy for writing the rules yeah you know it takes us a while but"
+  },
+  {
+   "start": 2065.79,
+   "end": 2070.73,
+   "speaker": null,
+   "text": "But when you use our tool, there's no rules that you need to write."
+  },
+  {
+   "start": 2070.85,
+   "end": 2075.33,
+   "speaker": null,
+   "text": "It's basically out of the box after you're installing our product."
+  },
+  {
+   "start": 2076.23,
+   "end": 2081.93,
+   "speaker": null,
+   "text": "It will start scanning all the files and also monitoring what's happened on the machine."
+  },
+  {
+   "start": 2081.93,
+   "end": 2090.55,
+   "speaker": null,
+   "text": "So if someone copying or pasting, for example, PHI into an email or into another file, we can read that."
+  },
+  {
+   "start": 2091.03,
+   "end": 2091.93,
+   "speaker": null,
+   "text": "We can detect that."
+  },
+  {
+   "start": 2091.93,
+   "end": 2099.49,
+   "speaker": null,
+   "text": "if someone faxing it we can basically detect that so this customer calls that they have been on"
+  },
+  {
+   "start": 2099.49,
+   "end": 2106.17,
+   "speaker": null,
+   "text": "they also got to be positive and sometimes scary for customers because you know we are able to"
+  },
+  {
+   "start": 2106.17,
+   "end": 2114.05,
+   "speaker": null,
+   "text": "find really detailed information around your network you're pulling the curtain back there's"
+  },
+  {
+   "start": 2114.05,
+   "end": 2120.23,
+   "speaker": null,
+   "text": "there's work to do once you understand it yeah well maybe as we as we kind of draw pretty close"
+  },
+  {
+   "start": 2120.23,
+   "end": 2127.93,
+   "speaker": null,
+   "text": "to a close here. As you are kind of plugged in both on the academic side, you're plugged in on"
+  },
+  {
+   "start": 2127.93,
+   "end": 2135.41,
+   "speaker": null,
+   "text": "the startup side with TauCite, you're investing in this healthcare industry from the perspective"
+  },
+  {
+   "start": 2135.41,
+   "end": 2140.85,
+   "speaker": null,
+   "text": "of AI and ML. What gets you excited as you look to the coming year? Maybe it's things with TauCite,"
+  },
+  {
+   "start": 2140.97,
+   "end": 2145.61,
+   "speaker": null,
+   "text": "maybe it's things more generally in the AI community. What are you excited about and what"
+  },
+  {
+   "start": 2145.61,
+   "end": 2151.39,
+   "speaker": null,
+   "text": "do you think is some of the positive things that you're seeing kind of develop over the coming year?"
+  },
+  {
+   "start": 2151.39,
+   "end": 2156.63,
+   "speaker": null,
+   "text": "I think there are two things that I'm really interested. One is the development around"
+  },
+  {
+   "start": 2156.63,
+   "end": 2164.85,
+   "speaker": null,
+   "text": "these large models and the fact that they're getting smaller and smaller. I am looking for the"
+  },
+  {
+   "start": 2164.85,
+   "end": 2172.49,
+   "speaker": null,
+   "text": "day that I could work with those SLM or small large models and deploy those on right edge."
+  },
+  {
+   "start": 2173.33,
+   "end": 2177.97,
+   "speaker": null,
+   "text": "And I think the other thing that I'm quite interested in right now actively working on"
+  },
+  {
+   "start": 2177.97,
+   "end": 2180.11,
+   "speaker": null,
+   "text": "is the federated learning."
+  },
+  {
+   "start": 2180.53,
+   "end": 2184.71,
+   "speaker": null,
+   "text": "I know federated learning is kind of in the background."
+  },
+  {
+   "start": 2184.71,
+   "end": 2190.69,
+   "speaker": null,
+   "text": "Not many companies actively are doing it due to all the challenges that it has"
+  },
+  {
+   "start": 2190.69,
+   "end": 2192.45,
+   "speaker": null,
+   "text": "and also some security concerns."
+  },
+  {
+   "start": 2193.45,
+   "end": 2199.67,
+   "speaker": null,
+   "text": "But for a domain like healthcare, where you cannot transfer data"
+  },
+  {
+   "start": 2199.67,
+   "end": 2201.15,
+   "speaker": null,
+   "text": "and you cannot see the data,"
+  },
+  {
+   "start": 2201.15,
+   "end": 2208.65,
+   "speaker": null,
+   "text": "I found that absolutely necessary that for your models to be able to train themselves and update"
+  },
+  {
+   "start": 2208.65,
+   "end": 2213.43,
+   "speaker": null,
+   "text": "themselves. So I think those are the two main things that I'm looking for the upcoming years."
+  },
+  {
+   "start": 2213.83,
+   "end": 2218.39,
+   "speaker": null,
+   "text": "That's awesome. Yeah, I'm definitely excited by both of those things as well. And I know"
+  },
+  {
+   "start": 2218.39,
+   "end": 2224.01,
+   "speaker": null,
+   "text": "Chris and I on this podcast have mentioned federated learning for years. I hope that it"
+  },
+  {
+   "start": 2224.01,
+   "end": 2230.85,
+   "speaker": null,
+   "text": "kind of comes more to the forefront as people figure out paths to do this. I think that will"
+  },
+  {
+   "start": 2230.85,
+   "end": 2237.75,
+   "speaker": null,
+   "text": "be interesting. Well, Ramin, it's been great to have you on the show. I think we'll see each"
+  },
+  {
+   "start": 2237.75,
+   "end": 2242.89,
+   "speaker": null,
+   "text": "other again in Boston before too long, I think. But yeah, it was great to have you on the show."
+  },
+  {
+   "start": 2243.03,
+   "end": 2247.47,
+   "speaker": null,
+   "text": "And thanks for taking time out of your schedule to share some of these insights with us."
+  },
+  {
+   "start": 2247.47,
+   "end": 2252.05,
+   "speaker": null,
+   "text": "Yeah. Thanks for having me, Daniel. And see you soon in Boston."
+  },
+  {
+   "start": 2252.37,
+   "end": 2253.25,
+   "speaker": null,
+   "text": "Sounds good. See ya."
+  },
+  {
+   "start": 2268.43,
+   "end": 2275.05,
+   "speaker": null,
+   "text": "practicalai.fm for all the ways. And join our free Slack team where you can hang out with Daniel,"
+  },
+  {
+   "start": 2275.05,
+   "end": 2283.09,
+   "speaker": null,
+   "text": "Chris, and the entire ChangeLog community. Sign up today at practicalai.fm slash community."
+  },
+  {
+   "start": 2283.69,
+   "end": 2289.51,
+   "speaker": null,
+   "text": "Thanks again to our partners at fly.io, to our beat freaking residents, Breakmaster Cylinder,"
+  },
+  {
+   "start": 2289.73,
+   "end": 2294.27,
+   "speaker": null,
+   "text": "and to you for listening. We appreciate you spending time with us. That's all for now."
+  },
+  {
+   "start": 2294.53,
+   "end": 2296.17,
+   "speaker": null,
+   "text": "We'll talk to you again next time."
+  }
+ ]
+}

@@ -1,0 +1,3804 @@
+{
+ "filename": "3e3627f8432970c0",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Sidekick is an AI Shopify expert"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: Today, Chris explores Shopify Magic and other AI offerings with Mike Tamir, Distinguished ML Engineer and Head of Machine Learning, and Matt Colyer, Director of Product Management for Sidekick. They talk about how Shopify uses generative AI and LLMs to enhance their"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "products, and they take a deeper dive into Sidekick, a first-of-its-kind, AI-enabled commerce assistant that understands a merchant’s business (products, orders, customers) and has been trained to know all about Shopify. Sponsors: Fly.io – The home of Changelog.com — Deploy your apps close to your"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "users — global Anycast load-balancing, zero-configuration private networking, hardware isolation, and instant WireGuard VPN connections. Push-button deployments that scale to thousands of instances. Check out the speedrun to get started in minutes. Timescale – Purpose-built performance for AI Build"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "RAG, search, and AI agents on the cloud and with PostgreSQL and purpose-built extensions for AI: pgvector, pgvectorscale, and pgai. Eight Sleep – Up to $600 off Pod 4 Ultra — Go to eightsleep.com/changelog and use the code CHANGELOG. You can try it for free for 30 days - but we’re confident you will"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "not want to return it (we love ours). Once you experience AI-optimized sleep, you’ll wonder how you ever slept without it. Currently shipping to: United States, Canada, United Kingdom, Europe, and Australia. Featuring: Mike Tamir – LinkedIn Matt Colyer – LinkedIn, X Chris Benson – Website, GitHub,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "LinkedIn, X Show Notes: Shopify Shopify’s Winter Edition ’25 Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 3.63,
+   "end": 9.35,
+   "speaker": null,
+   "text": "Welcome to Practical AI, the podcast that makes artificial intelligence practical,"
+  },
+  {
+   "start": 9.73,
+   "end": 14.91,
+   "speaker": null,
+   "text": "productive, and accessible to all. If you like this show, you will love The Change Log. It's"
+  },
+  {
+   "start": 14.91,
+   "end": 20.13,
+   "speaker": null,
+   "text": "news on Mondays, deep technical interviews on Wednesdays, and on Fridays, an awesome talk show"
+  },
+  {
+   "start": 20.13,
+   "end": 25.83,
+   "speaker": null,
+   "text": "for your weekend enjoyment. Find us by searching for The Change Log wherever you get your podcasts."
+  },
+  {
+   "start": 26.01,
+   "end": 33.31,
+   "speaker": null,
+   "text": "Thanks to our partners at fly.io. Launch your AI apps in five minutes or less. Learn how at fly.io."
+  },
+  {
+   "start": 33.63,
+   "end": 40.67,
+   "speaker": null,
+   "text": "what's up friends i'm here with kurt mackie co-founder and ceo of fly as you know we love fly"
+  },
+  {
+   "start": 40.67,
+   "end": 46.69,
+   "speaker": null,
+   "text": "that is the home of changelog.com but kurt i want to know how you explain fly to developers do you"
+  },
+  {
+   "start": 46.69,
+   "end": 51.99,
+   "speaker": null,
+   "text": "tell them a story first how do you do it i kind of change how i explain it based on almost like"
+  },
+  {
+   "start": 51.99,
+   "end": 57.49,
+   "speaker": null,
+   "text": "the generation of developer i'm talking to so like for me i built and shipped apps on heroku which"
+  },
+  {
+   "start": 57.49,
+   "end": 61.37,
+   "speaker": null,
+   "text": "if you've never used heroku is roughly like building and shipping an app on versell today"
+  },
+  {
+   "start": 61.37,
+   "end": 66.27,
+   "speaker": null,
+   "text": "it's just it's 2024 instead of 2008 or whatever and what frustrated me about doing that was i"
+  },
+  {
+   "start": 66.27,
+   "end": 71.93,
+   "speaker": null,
+   "text": "didn't i got stuck you can build and ship a rails app with a postgres on heroku the same way you can"
+  },
+  {
+   "start": 71.93,
+   "end": 76.95,
+   "speaker": null,
+   "text": "build and ship a next js app on purcell but as soon as you want to do something interesting like"
+  },
+  {
+   "start": 76.95,
+   "end": 80.91,
+   "speaker": null,
+   "text": "as soon as you want to at the time i think one of the things i ran into is like i wanted to add"
+  },
+  {
+   "start": 80.91,
+   "end": 85.13,
+   "speaker": null,
+   "text": "what used to be like kind of the basis for elastic search i want to do full text search in"
+  },
+  {
+   "start": 85.13,
+   "end": 90.19,
+   "speaker": null,
+   "text": "my applications you kind of hit this wall with something like heroku where you can't really do"
+  },
+  {
+   "start": 90.19,
+   "end": 94.91,
+   "speaker": null,
+   "text": "that i think lately we've seen it with like people wanting to add llm's kind of inference stuff to"
+  },
+  {
+   "start": 94.91,
+   "end": 99.95,
+   "speaker": null,
+   "text": "their applications on versell or heroku or cloudflare or whoever these days they've they've"
+  },
+  {
+   "start": 99.95,
+   "end": 104.27,
+   "speaker": null,
+   "text": "started like releasing abstractions that sort of let you do this but i can't just run the model"
+  },
+  {
+   "start": 104.27,
+   "end": 109.87,
+   "speaker": null,
+   "text": "i'd run locally on these black box platforms that are very specialized for the people my age"
+  },
+  {
+   "start": 109.87,
+   "end": 114.35,
+   "speaker": null,
+   "text": "it's always like oh heroku was great but i outgrew it and one of the things that i felt like i should"
+  },
+  {
+   "start": 114.35,
+   "end": 118.75,
+   "speaker": null,
+   "text": "be able to do when i was using heroku was like run my app close to people in tokyo for users that"
+  },
+  {
+   "start": 118.75,
+   "end": 124.19,
+   "speaker": null,
+   "text": "were in tokyo and that was never possible for modern generation devs it's it's a lot more"
+  },
+  {
+   "start": 124.19,
+   "end": 128.59,
+   "speaker": null,
+   "text": "russell based it's a lot like russell is great right up until you hit one of their hard line"
+  },
+  {
+   "start": 128.59,
+   "end": 132.75,
+   "speaker": null,
+   "text": "boundaries and then you're kind of stuck there's the other one we've had someone within the company"
+  },
+  {
+   "start": 132.75,
+   "end": 136.91,
+   "speaker": null,
+   "text": "i can't remember the name of this game but the tagline was like five minutes to start forever"
+  },
+  {
+   "start": 136.91,
+   "end": 141.07,
+   "speaker": null,
+   "text": "to master that's sort of how our pitching fly is like you can get an app going in five minutes"
+  },
+  {
+   "start": 141.07,
+   "end": 144.59,
+   "speaker": null,
+   "text": "but there's so much depth to the platform that you're never going to run out of things you can"
+  },
+  {
+   "start": 144.59,
+   "end": 152.43,
+   "speaker": null,
+   "text": "do with it so unlike aws or heroku or versell which are all great platforms the cool thing we"
+  },
+  {
+   "start": 152.43,
+   "end": 158.75,
+   "speaker": null,
+   "text": "love here at changelog most about fly is that no matter what we want to do on the platform we have"
+  },
+  {
+   "start": 158.75,
+   "end": 166.27,
+   "speaker": null,
+   "text": "primitives we have abilities and we as developers can charge our own mission on fly it is a no"
+  },
+  {
+   "start": 166.27,
+   "end": 172.59,
+   "speaker": null,
+   "text": "limits platform built for developers and we think you should try it out go to fly.io to learn more"
+  },
+  {
+   "start": 172.59,
+   "end": 198.24,
+   "speaker": null,
+   "text": "launch your app in five minutes. Too easy. Once again, fly.io. Welcome to another edition of the"
+  },
+  {
+   "start": 198.24,
+   "end": 205.02,
+   "speaker": null,
+   "text": "Practical AI Podcast. This is Chris Benson. I am going solo today. Daniel's not able to join me,"
+  },
+  {
+   "start": 205.34,
+   "end": 212.1,
+   "speaker": null,
+   "text": "but we have two guests today. And I would like to introduce you to Mike Tamir, who is distinguished"
+  },
+  {
+   "start": 212.1,
+   "end": 218.0,
+   "speaker": null,
+   "text": "machine learning engineer and head of machine learning at Shopify, as well as his colleague,"
+  },
+  {
+   "start": 218.0,
+   "end": 222.54,
+   "speaker": null,
+   "text": "Mike Collier, who is the Director of Product Management for Sidekick. Gentlemen, welcome to"
+  },
+  {
+   "start": 222.54,
+   "end": 226.8,
+   "speaker": null,
+   "text": "the show. Thanks, Chris. Yeah, thanks for having us. Glad to have you on board. I know you guys"
+  },
+  {
+   "start": 226.8,
+   "end": 232.24,
+   "speaker": null,
+   "text": "are doing a lot of cool stuff in the AI space, and so thank you both for joining to cover the"
+  },
+  {
+   "start": 232.24,
+   "end": 237.64,
+   "speaker": null,
+   "text": "different aspects of it. For those who may be joining who probably have heard of Shopify but may"
+  },
+  {
+   "start": 237.64,
+   "end": 242.92,
+   "speaker": null,
+   "text": "not be users or may not be intimately familiar, can you guys talk a little bit before we dive"
+  },
+  {
+   "start": 242.92,
+   "end": 248.76,
+   "speaker": null,
+   "text": "into all the good the ai goodness could you guys talk a little bit about what shopify is as a"
+  },
+  {
+   "start": 248.76,
+   "end": 254.36,
+   "speaker": null,
+   "text": "company and kind of how you see the space that you're in what need are you fulfilling just some"
+  },
+  {
+   "start": 254.36,
+   "end": 259.06,
+   "speaker": null,
+   "text": "of the general understanding of your business before we get into into the ai stuff yeah i can"
+  },
+  {
+   "start": 259.06,
+   "end": 264.34,
+   "speaker": null,
+   "text": "jump in and then maybe i can add in sprinkle in some bits sure yeah shopify is one of those"
+  },
+  {
+   "start": 264.34,
+   "end": 268.98,
+   "speaker": null,
+   "text": "incredible companies that you might not be aware of but you've probably used it even if you aren't"
+  },
+  {
+   "start": 268.98,
+   "end": 273.48,
+   "speaker": null,
+   "text": "specifically aware of it so our mission is to create the retail operating system behind your"
+  },
+  {
+   "start": 273.48,
+   "end": 277.94,
+   "speaker": null,
+   "text": "favorite brands so you can think about it it's like there's the chain restaurants you go to right"
+  },
+  {
+   "start": 277.94,
+   "end": 282.42,
+   "speaker": null,
+   "text": "all around your hometown but then there's that your favorite coffee shop that's run by like a"
+  },
+  {
+   "start": 282.42,
+   "end": 286.5,
+   "speaker": null,
+   "text": "local operator right and like it's just there's something better about that coffee right and so"
+  },
+  {
+   "start": 286.5,
+   "end": 292.56,
+   "speaker": null,
+   "text": "shopify's goal on the internet is to enable those kinds of operators to have a successful business"
+  },
+  {
+   "start": 292.56,
+   "end": 298.02,
+   "speaker": null,
+   "text": "out there and so we power many brands online some of the ones that are out there that are more"
+  },
+  {
+   "start": 298.02,
+   "end": 305.04,
+   "speaker": null,
+   "text": "famous are like drake patel jim shark uh heinz just to name a few and so like some of the world's"
+  },
+  {
+   "start": 305.04,
+   "end": 309.42,
+   "speaker": null,
+   "text": "biggest brands are on there but also some of those entrepreneurs that are in your local area are too"
+  },
+  {
+   "start": 309.42,
+   "end": 316.18,
+   "speaker": null,
+   "text": "can you describe like what sets shopify apart from other you know like other processing i mean"
+  },
+  {
+   "start": 316.18,
+   "end": 321.42,
+   "speaker": null,
+   "text": "it has a very distinctive brand i know but can you share a little bit about what what makes it"
+  },
+  {
+   "start": 321.42,
+   "end": 326.22,
+   "speaker": null,
+   "text": "distinct from other things like credit card processors and you know cart processors i know"
+  },
+  {
+   "start": 326.22,
+   "end": 330.8,
+   "speaker": null,
+   "text": "you guys kind of have your own distinctive way of doing things yeah i mean it's a full soup to nuts"
+  },
+  {
+   "start": 330.8,
+   "end": 335.96,
+   "speaker": null,
+   "text": "kind of solution so like we do e-commerce so like we can help you build your site we can help you"
+  },
+  {
+   "start": 335.96,
+   "end": 341.26,
+   "speaker": null,
+   "text": "create merchandising around the products that you offer we also offer payment solutions so you don't"
+  },
+  {
+   "start": 341.26,
+   "end": 345.44,
+   "speaker": null,
+   "text": "have to set up a separate credit card processor but if you have one you can bring it too i think"
+  },
+  {
+   "start": 345.44,
+   "end": 349.66,
+   "speaker": null,
+   "text": "that's actually one of the most powerful things about the shopify platform is that it's got a"
+  },
+  {
+   "start": 349.66,
+   "end": 354.46,
+   "speaker": null,
+   "text": "very extensive developer ecosystem and so many of our merchants install apps from our partners"
+  },
+  {
+   "start": 354.46,
+   "end": 359.74,
+   "speaker": null,
+   "text": "to do specific things so if you've got a specific shipping provider you can use their app for it"
+  },
+  {
+   "start": 359.74,
+   "end": 363.94,
+   "speaker": null,
+   "text": "if you've got a specific email provider you can use your app for it for many of these categories"
+  },
+  {
+   "start": 363.94,
+   "end": 369.28,
+   "speaker": null,
+   "text": "we also have solutions but the ecosystem is definitely the richest part it sounds like you"
+  },
+  {
+   "start": 369.28,
+   "end": 374.28,
+   "speaker": null,
+   "text": "also do lots of different market segments from some of the large brands that you just talked about"
+  },
+  {
+   "start": 374.28,
+   "end": 379.84,
+   "speaker": null,
+   "text": "down to i know when i've when i've come across shopify in the past it's been in the context of"
+  },
+  {
+   "start": 379.84,
+   "end": 384.5,
+   "speaker": null,
+   "text": "kind of smaller business and e-commerce and mid-sized business and things like that."
+  },
+  {
+   "start": 384.58,
+   "end": 389.9,
+   "speaker": null,
+   "text": "So it sounds like you guys hit quite an array of different customer segments with technology"
+  },
+  {
+   "start": 389.9,
+   "end": 390.44,
+   "speaker": null,
+   "text": "solutions."
+  },
+  {
+   "start": 390.84,
+   "end": 392.3,
+   "speaker": null,
+   "text": "Yeah, I mean, maybe Mike, do you want to chime in?"
+  },
+  {
+   "start": 392.36,
+   "end": 394.8,
+   "speaker": null,
+   "text": "I feel like you work on more of them than I do these days."
+  },
+  {
+   "start": 394.8,
+   "end": 400.7,
+   "speaker": null,
+   "text": "If you think about all the things that Matt described, establishing a website, payment"
+  },
+  {
+   "start": 400.7,
+   "end": 405.76,
+   "speaker": null,
+   "text": "processing, that's the infrastructure for something you could provide for a large established"
+  },
+  {
+   "start": 405.76,
+   "end": 408.3,
+   "speaker": null,
+   "text": "brand all the way down to a smaller brand."
+  },
+  {
+   "start": 408.3,
+   "end": 418.16,
+   "speaker": null,
+   "text": "And more and more, especially in recent years, what Shopify has been focusing on is not just providing you with the website, but also providing you with kind of the tools for growth."
+  },
+  {
+   "start": 418.16,
+   "end": 426.04,
+   "speaker": null,
+   "text": "And this is where AI and the focus that we've had on moving to machine learning and AI has really made itself apparent."
+  },
+  {
+   "start": 426.44,
+   "end": 437.78,
+   "speaker": null,
+   "text": "So, for instance, we have our shop app where a new merchant who has no track record of sales or history can join that app."
+  },
+  {
+   "start": 437.78,
+   "end": 449.88,
+   "speaker": null,
+   "text": "And when we search, if we understand the backend machine learning and understanding, you know, how to do the retrieval and the ranking well, we can reveal a new fresh merchant to a customer right away."
+  },
+  {
+   "start": 450.4,
+   "end": 450.76,
+   "speaker": null,
+   "text": "Very cool."
+  },
+  {
+   "start": 451.06,
+   "end": 452.06,
+   "speaker": null,
+   "text": "Piggyback on what Mike was saying."
+  },
+  {
+   "start": 452.12,
+   "end": 455.46,
+   "speaker": null,
+   "text": "I think it's like a great example of how he worked in the AI component of it."
+  },
+  {
+   "start": 455.52,
+   "end": 459.3,
+   "speaker": null,
+   "text": "But like one of the core values of Shopify is that we keep merchants on the cutting edge."
+  },
+  {
+   "start": 459.3,
+   "end": 465.3,
+   "speaker": null,
+   "text": "so like we view our mission to like understand technology at a really deep level and always be"
+  },
+  {
+   "start": 465.3,
+   "end": 470.26,
+   "speaker": null,
+   "text": "out there scouring the best and then figuring out how we can apply it to our merchants businesses"
+  },
+  {
+   "start": 470.26,
+   "end": 475.14,
+   "speaker": null,
+   "text": "right and so like mike was talking about how can we help our merchants grow right and so how can"
+  },
+  {
+   "start": 475.14,
+   "end": 479.98,
+   "speaker": null,
+   "text": "we apply these machine learning models or these ai techniques and really help these people grow their"
+  },
+  {
+   "start": 479.98,
+   "end": 484.68,
+   "speaker": null,
+   "text": "business with you guys having that technology infrastructure that you've been supporting all"
+  },
+  {
+   "start": 484.68,
+   "end": 489.9,
+   "speaker": null,
+   "text": "these businesses with and everything. At what point did you start thinking about the fact that"
+  },
+  {
+   "start": 489.9,
+   "end": 495.72,
+   "speaker": null,
+   "text": "there were these AI technologies that have been on the rise in recent years? What was the turning"
+  },
+  {
+   "start": 495.72,
+   "end": 501.26,
+   "speaker": null,
+   "text": "point for the company where you started seriously looking at AI as a supporting factor in the"
+  },
+  {
+   "start": 501.26,
+   "end": 507.6,
+   "speaker": null,
+   "text": "business model? What made you say, I see an opportunity to go help our customer get done"
+  },
+  {
+   "start": 507.6,
+   "end": 511.82,
+   "speaker": null,
+   "text": "the things that we're trying to do that we've been doing for years? What was that turning point?"
+  },
+  {
+   "start": 511.82,
+   "end": 516.1,
+   "speaker": null,
+   "text": "How did that come about, and how did you start thinking about AI in the business?"
+  },
+  {
+   "start": 516.1,
+   "end": 544.18,
+   "speaker": null,
+   "text": "I mean, knowing the timeline, you know, I think that the turning point was, you know, we might be the chicken and not the egg, so to speak, in that, you know, Shopify, maybe historically was not as invested in machine learning and AI. But by 2022, I'd become interested in that and has certainly massively redirected our forces and the work that Matt and I joined and have focused on over the last several years."
+  },
+  {
+   "start": 544.18,
+   "end": 551.22,
+   "speaker": null,
+   "text": "And can you talk a little bit about that vision as you talk about, you know, you guys kind of coming into the company at that point and carrying that forward?"
+  },
+  {
+   "start": 551.66,
+   "end": 555.78,
+   "speaker": null,
+   "text": "How do you think about your the mission, if you will, that you're doing?"
+  },
+  {
+   "start": 555.94,
+   "end": 562.66,
+   "speaker": null,
+   "text": "How do you how do you contextualize it in terms of how you want to carry it forward and how you're going to serve your customers with that effort?"
+  },
+  {
+   "start": 562.98,
+   "end": 565.34,
+   "speaker": null,
+   "text": "I'll give you my product manager answer to this."
+  },
+  {
+   "start": 565.42,
+   "end": 566.2,
+   "speaker": null,
+   "text": "That sounds fine."
+  },
+  {
+   "start": 566.34,
+   "end": 568.6,
+   "speaker": null,
+   "text": "It was interesting hearing Mike's science answer to this."
+  },
+  {
+   "start": 569.4,
+   "end": 572.12,
+   "speaker": null,
+   "text": "I think it's about finding out what's out there in the world."
+  },
+  {
+   "start": 572.38,
+   "end": 577.16,
+   "speaker": null,
+   "text": "So to be quite honest, like in that time period, like if you all recall, it feels like, I don't"
+  },
+  {
+   "start": 577.16,
+   "end": 580.94,
+   "speaker": null,
+   "text": "know, a million years ago, but ChatGPT didn't exist like three years ago, right?"
+  },
+  {
+   "start": 581.1,
+   "end": 581.48,
+   "speaker": null,
+   "text": "That's right."
+  },
+  {
+   "start": 581.58,
+   "end": 583.52,
+   "speaker": null,
+   "text": "And we forget that that was a world, but it was."
+  },
+  {
+   "start": 583.9,
+   "end": 587.84,
+   "speaker": null,
+   "text": "And so like, I think we got enamored, like the folks that work with Shopify with that"
+  },
+  {
+   "start": 587.84,
+   "end": 589.48,
+   "speaker": null,
+   "text": "technology, just as much as everybody else did."
+  },
+  {
+   "start": 589.98,
+   "end": 594.24,
+   "speaker": null,
+   "text": "I definitely remember there was a peak ChatGPT moment where my mom was telling me about how"
+  },
+  {
+   "start": 594.24,
+   "end": 595.28,
+   "speaker": null,
+   "text": "she got it to write it a poem."
+  },
+  {
+   "start": 595.92,
+   "end": 600.46,
+   "speaker": null,
+   "text": "And so I think the whole world was just captivated by the fact that we had computers that could,"
+  },
+  {
+   "start": 600.54,
+   "end": 601.58,
+   "speaker": null,
+   "text": "you know, write us stories."
+  },
+  {
+   "start": 601.58,
+   "end": 604.68,
+   "speaker": null,
+   "text": "And so I think, I think that's kind of the culture of Shopify, right?"
+  },
+  {
+   "start": 604.7,
+   "end": 609.02,
+   "speaker": null,
+   "text": "Like we're all tinkerers and we like to build and we're all there getting messages from"
+  },
+  {
+   "start": 609.02,
+   "end": 611.56,
+   "speaker": null,
+   "text": "our moms about how they can write stories that they couldn't write before."
+  },
+  {
+   "start": 611.68,
+   "end": 615.38,
+   "speaker": null,
+   "text": "And they were like, naturally you're like, maybe, maybe there's a way to apply this"
+  },
+  {
+   "start": 615.38,
+   "end": 616.18,
+   "speaker": null,
+   "text": "to commerce, right?"
+  },
+  {
+   "start": 616.64,
+   "end": 619.28,
+   "speaker": null,
+   "text": "I'm curious as you talk about that, I like, I like the mom story."
+  },
+  {
+   "start": 619.28,
+   "end": 621.78,
+   "speaker": null,
+   "text": "Cause that literally holds true with me."
+  },
+  {
+   "start": 621.86,
+   "end": 627.08,
+   "speaker": null,
+   "text": "I have a mom, she's long since retired, but she, she was a technologist."
+  },
+  {
+   "start": 627.08,
+   "end": 630.22,
+   "speaker": null,
+   "text": "And so, yeah, we have those moments where she's like, well, I'm going to go try that"
+  },
+  {
+   "start": 630.22,
+   "end": 635.6,
+   "speaker": null,
+   "text": "thing out and do that. I'm kind of curious, um, as these new technologies were coming about and"
+  },
+  {
+   "start": 635.6,
+   "end": 639.58,
+   "speaker": null,
+   "text": "you guys are coming into the company and kind of carrying it forward, there were a lot of choices"
+  },
+  {
+   "start": 639.58,
+   "end": 643.68,
+   "speaker": null,
+   "text": "that you guys had to make, you know, in terms of like, there's obviously we talked about chat"
+  },
+  {
+   "start": 643.68,
+   "end": 649.6,
+   "speaker": null,
+   "text": "GPT, there's open source, there's a whole bunch of different approaches to how you're going to"
+  },
+  {
+   "start": 649.6,
+   "end": 654.14,
+   "speaker": null,
+   "text": "support your customers, uh, with different technologies and different, uh, ways of, of"
+  },
+  {
+   "start": 654.14,
+   "end": 660.0,
+   "speaker": null,
+   "text": "addressing, uh, what was your thinking both on the technical and on the product side in terms of how"
+  },
+  {
+   "start": 660.0,
+   "end": 668.16,
+   "speaker": null,
+   "text": "you might do that. I would describe our approach as unembarrassed with how pragmatic we are on"
+  },
+  {
+   "start": 668.16,
+   "end": 675.0,
+   "speaker": null,
+   "text": "these issues, whether it's open source or one of the commodity providers for LLMs. We tend to"
+  },
+  {
+   "start": 675.0,
+   "end": 679.72,
+   "speaker": null,
+   "text": "gravitate to whatever works, and we do keep multiple threads of experiments with all of"
+  },
+  {
+   "start": 679.72,
+   "end": 685.5,
+   "speaker": null,
+   "text": "these different options, technological options, open for solving every problem. I think that that"
+  },
+  {
+   "start": 685.5,
+   "end": 693.5,
+   "speaker": null,
+   "text": "pans out with what we currently have in production and active is a nice array of not just all of the"
+  },
+  {
+   "start": 693.5,
+   "end": 698.76,
+   "speaker": null,
+   "text": "foundation models that you might think the commodity options that are out there, but also"
+  },
+  {
+   "start": 698.76,
+   "end": 702.94,
+   "speaker": null,
+   "text": "being pretty aggressive with how we use the open source versions that are out there."
+  },
+  {
+   "start": 703.62,
+   "end": 709.18,
+   "speaker": null,
+   "text": "As we've talked about that, you bring up open source there, and we've talked about productized"
+  },
+  {
+   "start": 709.18,
+   "end": 715.9,
+   "speaker": null,
+   "text": "offerings uh such as chat gpt through api and stuff going into this and before you got to the"
+  },
+  {
+   "start": 715.9,
+   "end": 721.72,
+   "speaker": null,
+   "text": "point now where there are a number of of things that i know we're about to talk about how did you"
+  },
+  {
+   "start": 721.72,
+   "end": 728.52,
+   "speaker": null,
+   "text": "like from a strategic standpoint how did you parse that how did you say we have this you know"
+  },
+  {
+   "start": 728.52,
+   "end": 734.0,
+   "speaker": null,
+   "text": "challenge and that we're a big successful technology company um we're moving into the brave"
+  },
+  {
+   "start": 734.0,
+   "end": 739.56,
+   "speaker": null,
+   "text": "new world of AI and you had to kind of like figure out what do you want to do with foundation"
+  },
+  {
+   "start": 739.56,
+   "end": 744.24,
+   "speaker": null,
+   "text": "models? Are you hosting your own? Are you, are you going to go to APIs? How do you think about"
+  },
+  {
+   "start": 744.24,
+   "end": 749.56,
+   "speaker": null,
+   "text": "that? Like from, and not just from a technical standpoint, but from the perspective of serving"
+  },
+  {
+   "start": 749.56,
+   "end": 754.46,
+   "speaker": null,
+   "text": "your customers and stuff, like what are the, what, how do you see the strengths and the weaknesses"
+  },
+  {
+   "start": 754.46,
+   "end": 759.06,
+   "speaker": null,
+   "text": "of different, of different perspectives there? If you could share a little bit about your insight"
+  },
+  {
+   "start": 759.06,
+   "end": 763.0,
+   "speaker": null,
+   "text": "as you had to analyze on behalf of your own business. Echoing what Mike said, it's like,"
+  },
+  {
+   "start": 763.0,
+   "end": 765.38,
+   "speaker": null,
+   "text": "Like I think it's early innings in this industry, right?"
+  },
+  {
+   "start": 765.46,
+   "end": 766.8,
+   "speaker": null,
+   "text": "And so like at the beginning of an industry,"
+  },
+  {
+   "start": 766.8,
+   "end": 768.66,
+   "speaker": null,
+   "text": "it's like there's a lot of change"
+  },
+  {
+   "start": 768.66,
+   "end": 770.3,
+   "speaker": null,
+   "text": "and it happens very, very quickly."
+  },
+  {
+   "start": 771.04,
+   "end": 773.52,
+   "speaker": null,
+   "text": "And so I think it's hard to like pick any one solution."
+  },
+  {
+   "start": 773.72,
+   "end": 775.76,
+   "speaker": null,
+   "text": "Like I think what people thought at the beginning of this,"
+  },
+  {
+   "start": 775.84,
+   "end": 778.22,
+   "speaker": null,
+   "text": "like a new wave of technology is like,"
+  },
+  {
+   "start": 778.78,
+   "end": 780.56,
+   "speaker": null,
+   "text": "they're like maybe fine tuning was the answer, right?"
+  },
+  {
+   "start": 780.6,
+   "end": 782.44,
+   "speaker": null,
+   "text": "And it's like as modeled and context windows"
+  },
+  {
+   "start": 782.44,
+   "end": 784.38,
+   "speaker": null,
+   "text": "will be small forever and it will be expensive."
+  },
+  {
+   "start": 784.38,
+   "end": 787.9,
+   "speaker": null,
+   "text": "And like, I think it's blown everybody's expectations"
+  },
+  {
+   "start": 787.9,
+   "end": 788.98,
+   "speaker": null,
+   "text": "out of the water at how much,"
+  },
+  {
+   "start": 789.36,
+   "end": 792.22,
+   "speaker": null,
+   "text": "how quickly how things have gotten less expensive."
+  },
+  {
+   "start": 792.22,
+   "end": 796.74,
+   "speaker": null,
+   "text": "like i don't think anybody could have predicted that and so like i think it's just such a world"
+  },
+  {
+   "start": 796.74,
+   "end": 800.4,
+   "speaker": null,
+   "text": "of abundance both in like the operational cost but also the other thing i would say that's"
+  },
+  {
+   "start": 800.4,
+   "end": 806.14,
+   "speaker": null,
+   "text": "unpredicted is that the number of solutions out there is just unparalleled like i don't know"
+  },
+  {
+   "start": 806.14,
+   "end": 810.74,
+   "speaker": null,
+   "text": "without the leaking of the llama weights i forget back in like march of i don't know was it 23 or"
+  },
+  {
+   "start": 810.74,
+   "end": 814.82,
+   "speaker": null,
+   "text": "something i don't know that we'd have the open source community that we have today but like"
+  },
+  {
+   "start": 814.82,
+   "end": 820.42,
+   "speaker": null,
+   "text": "since that kind of cambrian explosion of open source models it's been like crazy uh like some"
+  },
+  {
+   "start": 820.42,
+   "end": 824.06,
+   "speaker": null,
+   "text": "of the innovation that's out there and so like i think i would like to think that we had a master"
+  },
+  {
+   "start": 824.06,
+   "end": 827.34,
+   "speaker": null,
+   "text": "plan we're like oh yes we saw exactly we were going to use these commodity models and then move"
+  },
+  {
+   "start": 827.34,
+   "end": 831.44,
+   "speaker": null,
+   "text": "to the open source models but like the reality of it is always messier than the historical written"
+  },
+  {
+   "start": 831.44,
+   "end": 836.3,
+   "speaker": null,
+   "text": "version i think and so i think the short answer to all of that is that um we try a bunch of stuff"
+  },
+  {
+   "start": 836.3,
+   "end": 839.98,
+   "speaker": null,
+   "text": "right and i think the people that win in this space are the people that try that most things"
+  },
+  {
+   "start": 839.98,
+   "end": 844.64,
+   "speaker": null,
+   "text": "the fastest and so i i'd say that's our overall strategy is we try a lot of different things and"
+  },
+  {
+   "start": 844.64,
+   "end": 848.72,
+   "speaker": null,
+   "text": "then like mike said like we have a rigorous way of determining which is the best but that"
+  },
+  {
+   "start": 848.72,
+   "end": 852.96,
+   "speaker": null,
+   "text": "frequently changes like one approach that worked three months ago like i don't i can't even count"
+  },
+  {
+   "start": 852.96,
+   "end": 857.48,
+   "speaker": null,
+   "text": "how many times on sidekick we've replaced the core underpinnings of it because we found a new"
+  },
+  {
+   "start": 857.48,
+   "end": 863.2,
+   "speaker": null,
+   "text": "approach that's better i'm not at all surprised by that and i appreciate that answer because i think"
+  },
+  {
+   "start": 863.2,
+   "end": 868.44,
+   "speaker": null,
+   "text": "that's a challenge that everyone out there a lot of folks listening to this are facing as well as"
+  },
+  {
+   "start": 868.44,
+   "end": 876.04,
+   "speaker": null,
+   "text": "it is moving so fast and what was expensive yesterday is is plunging and cost as new things"
+  },
+  {
+   "start": 876.04,
+   "end": 883.92,
+   "speaker": null,
+   "text": "are on the rise and such. And so I like your notion of experiment very fast, fail fast, I guess,"
+  },
+  {
+   "start": 883.96,
+   "end": 888.14,
+   "speaker": null,
+   "text": "in the process on your experiment so that you know what's working for you at least today"
+  },
+  {
+   "start": 888.14,
+   "end": 896.0,
+   "speaker": null,
+   "text": "until the next thing hits you tomorrow. Have there been any growing pains that come to mind that you"
+  },
+  {
+   "start": 896.0,
+   "end": 901.26,
+   "speaker": null,
+   "text": "can share that have been kind of like, oh, you know, where you plant your palm on your forehead"
+  },
+  {
+   "start": 901.26,
+   "end": 902.94,
+   "speaker": null,
+   "text": "and say, I wish I could have seen that coming."
+  },
+  {
+   "start": 903.52,
+   "end": 906.56,
+   "speaker": null,
+   "text": "So this is something that I think the entire community"
+  },
+  {
+   "start": 906.56,
+   "end": 909.72,
+   "speaker": null,
+   "text": "has been working out in real time."
+  },
+  {
+   "start": 910.3,
+   "end": 912.24,
+   "speaker": null,
+   "text": "Like Matt said, you can try different things"
+  },
+  {
+   "start": 912.24,
+   "end": 914.72,
+   "speaker": null,
+   "text": "and see which strategy works the best"
+  },
+  {
+   "start": 914.72,
+   "end": 915.68,
+   "speaker": null,
+   "text": "or which tactic works best"
+  },
+  {
+   "start": 915.68,
+   "end": 917.36,
+   "speaker": null,
+   "text": "or what combination of those tactics works best"
+  },
+  {
+   "start": 917.36,
+   "end": 918.54,
+   "speaker": null,
+   "text": "and change all the time."
+  },
+  {
+   "start": 918.56,
+   "end": 920.08,
+   "speaker": null,
+   "text": "Because we do know that new models"
+  },
+  {
+   "start": 920.08,
+   "end": 921.14,
+   "speaker": null,
+   "text": "are going to keep being released,"
+  },
+  {
+   "start": 921.62,
+   "end": 924.6,
+   "speaker": null,
+   "text": "large commodity ones, smaller open source ones,"
+  },
+  {
+   "start": 924.92,
+   "end": 925.92,
+   "speaker": null,
+   "text": "large open source ones."
+  },
+  {
+   "start": 926.5,
+   "end": 928.86,
+   "speaker": null,
+   "text": "And we're learning all the time in the research"
+  },
+  {
+   "start": 928.86,
+   "end": 934.64,
+   "speaker": null,
+   "text": "what sorts of tactics with, whether it's fine tuning or using long prompts or combinations"
+  },
+  {
+   "start": 934.64,
+   "end": 940.02,
+   "speaker": null,
+   "text": "of domain adaptation, that's all going to be in flux. And we should believe that that's going to"
+  },
+  {
+   "start": 940.02,
+   "end": 945.34,
+   "speaker": null,
+   "text": "be in flux for a very long time. And so if you have a mandate of, hey, we're open to anything"
+  },
+  {
+   "start": 945.34,
+   "end": 950.36,
+   "speaker": null,
+   "text": "and we'll use what works, we have to have a definition of what working looks like. And that"
+  },
+  {
+   "start": 950.36,
+   "end": 954.34,
+   "speaker": null,
+   "text": "means, and Matt's going to laugh because this is something that we've worked on quite a bit,"
+  },
+  {
+   "start": 954.34,
+   "end": 960.9,
+   "speaker": null,
+   "text": "you have to have your eval system dialed in. And that's the sort of work that we're moving into"
+  },
+  {
+   "start": 960.9,
+   "end": 965.76,
+   "speaker": null,
+   "text": "different formats for how you might eval, especially with unstructured text generation"
+  },
+  {
+   "start": 965.76,
+   "end": 971.54,
+   "speaker": null,
+   "text": "for figuring out this was a good answer, this was a bad answer, and being able to measure it in"
+  },
+  {
+   "start": 971.54,
+   "end": 976.22,
+   "speaker": null,
+   "text": "various ways. And there's all sorts of creative solutions depending on the context. But making"
+  },
+  {
+   "start": 976.22,
+   "end": 981.98,
+   "speaker": null,
+   "text": "sure that we have a way of measuring that versus saying two anecdotes is enough for me to think"
+  },
+  {
+   "start": 981.98,
+   "end": 987.02,
+   "speaker": null,
+   "text": "that all the swans are white um that's an important part of the process if we want to be"
+  },
+  {
+   "start": 987.02,
+   "end": 992.7,
+   "speaker": null,
+   "text": "pragmatic about our solutioning yeah we have like a i guess a story on the team we talk about it being"
+  },
+  {
+   "start": 992.7,
+   "end": 998.8,
+   "speaker": null,
+   "text": "the dark forest and um i think we're all grasping we wish we had our gps enabled phones of pinpointing"
+  },
+  {
+   "start": 998.8,
+   "end": 1002.68,
+   "speaker": null,
+   "text": "us on the map of how you get out of the dark forest but uh i think what we've had to settle"
+  },
+  {
+   "start": 1002.68,
+   "end": 1007.4,
+   "speaker": null,
+   "text": "for with eval is like a compass if you will like the metaphor here is that it's like everybody"
+  },
+  {
+   "start": 1007.4,
+   "end": 1013.0,
+   "speaker": null,
+   "text": "wishes we knew absolutely like this is how good the system is right but like what we've kind of"
+  },
+  {
+   "start": 1013.0,
+   "end": 1017.56,
+   "speaker": null,
+   "text": "settled for instead that's more practical is like well we know a is better than b right and so if"
+  },
+  {
+   "start": 1017.56,
+   "end": 1021.78,
+   "speaker": null,
+   "text": "you just make enough decisions in aggregate where a is always better than b you eventually find"
+  },
+  {
+   "start": 1021.78,
+   "end": 1025.98,
+   "speaker": null,
+   "text": "yourself out of the forest right but we wish we knew how long it would take the question is always"
+  },
+  {
+   "start": 1025.98,
+   "end": 1028.44,
+   "speaker": null,
+   "text": "like well when are you going to find your way out where it's like well we don't know we're just"
+  },
+  {
+   "start": 1028.44,
+   "end": 1044.42,
+   "speaker": null,
+   "text": "going to keep making the best next decision we can okay friends i'm with a good friend of mine"
+  },
+  {
+   "start": 1044.42,
+   "end": 1048.7,
+   "speaker": null,
+   "text": "Avthar, so within from Timescale, they're positioning Postgres for everything from"
+  },
+  {
+   "start": 1048.7,
+   "end": 1055.92,
+   "speaker": null,
+   "text": "IoT, sensors, AI, dev tools, crypto, and finance apps. So Avthar, help me understand why Timescale"
+  },
+  {
+   "start": 1055.92,
+   "end": 1062.26,
+   "speaker": null,
+   "text": "feels Postgres is most well positioned to be the database for AI applications. It's the most"
+  },
+  {
+   "start": 1062.26,
+   "end": 1067.1,
+   "speaker": null,
+   "text": "popular database according to the Stack Overflow Developer Survey. And Postgres, one of the"
+  },
+  {
+   "start": 1067.1,
+   "end": 1071.5,
+   "speaker": null,
+   "text": "distinguishing characteristics is that it's extensible. And so you can extend it for use"
+  },
+  {
+   "start": 1071.5,
+   "end": 1077.1,
+   "speaker": null,
+   "text": "cases beyond just relational and transactional data for use cases like time series and analytics"
+  },
+  {
+   "start": 1077.1,
+   "end": 1080.9,
+   "speaker": null,
+   "text": "that's kind of where timescale the company started as well as now more recently vector"
+  },
+  {
+   "start": 1080.9,
+   "end": 1085.98,
+   "speaker": null,
+   "text": "search and vector storage which are super impactful for applications like rag recommendation"
+  },
+  {
+   "start": 1085.98,
+   "end": 1090.22,
+   "speaker": null,
+   "text": "systems and even ai agents which we're seeing you know more and more of those things today"
+  },
+  {
+   "start": 1090.22,
+   "end": 1096.52,
+   "speaker": null,
+   "text": "yeah postgres is super powerful it's well loved by developers i feel like more devs because they"
+  },
+  {
+   "start": 1096.52,
+   "end": 1103.38,
+   "speaker": null,
+   "text": "know it, it can enable more developers to become AI developers, AI engineers, and build AI apps."
+  },
+  {
+   "start": 1103.6,
+   "end": 1108.46,
+   "speaker": null,
+   "text": "From our side, we think Postgres is really the no-brainer choice. You don't have to manage a"
+  },
+  {
+   "start": 1108.46,
+   "end": 1113.04,
+   "speaker": null,
+   "text": "different database. You don't have to deal with data synchronization and data isolation because"
+  },
+  {
+   "start": 1113.04,
+   "end": 1117.64,
+   "speaker": null,
+   "text": "you have like three different systems and three different sources of truth. And one area where"
+  },
+  {
+   "start": 1117.64,
+   "end": 1122.42,
+   "speaker": null,
+   "text": "we've done work in is around the performance and scalability. So we've built an extension called"
+  },
+  {
+   "start": 1122.42,
+   "end": 1127.34,
+   "speaker": null,
+   "text": "PG vector scale that enhances the performance and scalability of Postgres so that you can use it"
+  },
+  {
+   "start": 1127.34,
+   "end": 1133.1,
+   "speaker": null,
+   "text": "with confidence for large-scale AI applications like RAG and agents and such. And then also another"
+  },
+  {
+   "start": 1133.1,
+   "end": 1137.6,
+   "speaker": null,
+   "text": "area is, coming back to something that you said, enabling more and more developers to make the jump"
+  },
+  {
+   "start": 1137.6,
+   "end": 1142.34,
+   "speaker": null,
+   "text": "into building AI applications and become AI engineers using the expertise that they already"
+  },
+  {
+   "start": 1142.34,
+   "end": 1147.4,
+   "speaker": null,
+   "text": "have. And so that's where we built the PGAI extension that brings LLMs to Postgres to enable"
+  },
+  {
+   "start": 1147.4,
+   "end": 1152.46,
+   "speaker": null,
+   "text": "things like LLM reasoning on your Postgres data, as well as embedding creation. And for all those"
+  },
+  {
+   "start": 1152.46,
+   "end": 1156.04,
+   "speaker": null,
+   "text": "reasons, I think, you know, when you're building an AI application, you don't have to use something"
+  },
+  {
+   "start": 1156.04,
+   "end": 1161.28,
+   "speaker": null,
+   "text": "new. You can just use Postgres. Well, friends, learn how Timescale is making Postgres powerful."
+  },
+  {
+   "start": 1161.7,
+   "end": 1167.42,
+   "speaker": null,
+   "text": "Over 3 million Timescale databases power IoT, sensors, AI, dev tools, crypto and finance"
+  },
+  {
+   "start": 1167.42,
+   "end": 1172.34,
+   "speaker": null,
+   "text": "applications, and they do it all on Postgres. Timescale uses Postgres for everything,"
+  },
+  {
+   "start": 1172.34,
+   "end": 1178.36,
+   "speaker": null,
+   "text": "and now you can too. Learn more at timescale.com. Again, timescale.com."
+  },
+  {
+   "start": 1178.7,
+   "end": 1203.86,
+   "speaker": null,
+   "text": "So guys, I love the fact that you're kind of your notion of eval and finding your way back out of"
+  },
+  {
+   "start": 1203.86,
+   "end": 1211.9,
+   "speaker": null,
+   "text": "the forest. You kind of with that in mind, you have a lot of different products that you work"
+  },
+  {
+   "start": 1211.9,
+   "end": 1218.02,
+   "speaker": null,
+   "text": "with. And as you're bringing these new technologies in and you're doing these evals and you're trying"
+  },
+  {
+   "start": 1218.02,
+   "end": 1225.44,
+   "speaker": null,
+   "text": "to find your way out of the Black Forest through that and managing across multiple areas there,"
+  },
+  {
+   "start": 1226.1,
+   "end": 1232.94,
+   "speaker": null,
+   "text": "how does that look for you? How do you unify different products so that you can effectively"
+  },
+  {
+   "start": 1232.94,
+   "end": 1237.8,
+   "speaker": null,
+   "text": "serve your customers with these technologies? And how do you make all those Legos come together"
+  },
+  {
+   "start": 1237.8,
+   "end": 1244.42,
+   "speaker": null,
+   "text": "in a usable way? There are certain genres of problems, and it seems like one or more"
+  },
+  {
+   "start": 1244.42,
+   "end": 1251.32,
+   "speaker": null,
+   "text": "strategies for eval will be appropriate for each genre. So let me give an example. With search"
+  },
+  {
+   "start": 1251.32,
+   "end": 1257.68,
+   "speaker": null,
+   "text": "and evaluating search quality, there's been some good research that shows that LLMs tend to be"
+  },
+  {
+   "start": 1257.68,
+   "end": 1265.18,
+   "speaker": null,
+   "text": "better at rank ordering or labeling relevant, not relevant of a product to a query at a certain"
+  },
+  {
+   "start": 1265.18,
+   "end": 1272.44,
+   "speaker": null,
+   "text": "resolution. In fact, there's research that shows that the LLMs are better than a human at doing"
+  },
+  {
+   "start": 1272.44,
+   "end": 1280.58,
+   "speaker": null,
+   "text": "this. And you might ask yourself, why is that? You're a human, Chris. You searched for a white"
+  },
+  {
+   "start": 1280.58,
+   "end": 1285.08,
+   "speaker": null,
+   "text": "flower dress, and you're going to click on one of those, right? One of those is going to be the"
+  },
+  {
+   "start": 1285.08,
+   "end": 1289.64,
+   "speaker": null,
+   "text": "right answer for that query for you. And then I might search for a white flower dress, and you"
+  },
+  {
+   "start": 1289.64,
+   "end": 1294.7,
+   "speaker": null,
+   "text": "search for one because you wanted a dress with a white flower. And I didn't want to dress with a"
+  },
+  {
+   "start": 1294.7,
+   "end": 1299.84,
+   "speaker": null,
+   "text": "white flower. I wanted a white dress with colorful flowers. And both of these are completely"
+  },
+  {
+   "start": 1299.84,
+   "end": 1304.86,
+   "speaker": null,
+   "text": "legitimate answers to that query. And what we're seeing here is it's actually just a sampling"
+  },
+  {
+   "start": 1304.86,
+   "end": 1310.56,
+   "speaker": null,
+   "text": "problem. If you think about it, there's a distribution of appropriate products matching"
+  },
+  {
+   "start": 1310.56,
+   "end": 1317.06,
+   "speaker": null,
+   "text": "any query. And so every time we ask a human, we're getting a sample from that distribution. But if"
+  },
+  {
+   "start": 1317.06,
+   "end": 1322.38,
+   "speaker": null,
+   "text": "that distribution is very flat, then we're going to sample across a wide variety of different"
+  },
+  {
+   "start": 1322.38,
+   "end": 1327.34,
+   "speaker": null,
+   "text": "answers. And so what we've done with LLMs in this is, you know, you can think about this as an"
+  },
+  {
+   "start": 1327.34,
+   "end": 1334.64,
+   "speaker": null,
+   "text": "analogy. In the morning, I like fill in the blank, right? And there's a lot of good answers to that."
+  },
+  {
+   "start": 1334.74,
+   "end": 1339.7,
+   "speaker": null,
+   "text": "I like to exercise. I like coffee. I like breakfast. I like orange juice, whatever it is,"
+  },
+  {
+   "start": 1339.72,
+   "end": 1343.64,
+   "speaker": null,
+   "text": "right? There's a lot of ways of completing that sentence and they're all legitimate. It's just that"
+  },
+  {
+   "start": 1343.64,
+   "end": 1350.7,
+   "speaker": null,
+   "text": "it's a very flat distribution. And with language, what we do is we just overwhelm with sample after"
+  },
+  {
+   "start": 1350.7,
+   "end": 1355.7,
+   "speaker": null,
+   "text": "sample after sample after sample so that we can fill in that whole distribution. In the query"
+  },
+  {
+   "start": 1355.7,
+   "end": 1362.76,
+   "speaker": null,
+   "text": "product genre, it takes too much time and too much cost to fill in that distribution in mass"
+  },
+  {
+   "start": 1362.76,
+   "end": 1368.68,
+   "speaker": null,
+   "text": "that way, right? Until you get into implicit feedback. So you have to find another solution."
+  },
+  {
+   "start": 1368.8,
+   "end": 1374.06,
+   "speaker": null,
+   "text": "And this is one of the reasons why when you're using an LLM and replacing a typical Turker"
+  },
+  {
+   "start": 1374.06,
+   "end": 1379.96,
+   "speaker": null,
+   "text": "from filling in those answers, you get better results. Now, something important is something"
+  },
+  {
+   "start": 1379.96,
+   "end": 1384.8,
+   "speaker": null,
+   "text": "that Matt and I have seen in other contexts. You can't do this ungrounded. You can't just"
+  },
+  {
+   "start": 1384.8,
+   "end": 1391.12,
+   "speaker": null,
+   "text": "have the robots grade the robots and then hope for the best. You have to have different expert"
+  },
+  {
+   "start": 1391.12,
+   "end": 1398.14,
+   "speaker": null,
+   "text": "supervision to ground those answers, whether it's in a search context, a personalization context,"
+  },
+  {
+   "start": 1398.56,
+   "end": 1403.9,
+   "speaker": null,
+   "text": "in more of a chat context, like the sidekick product, you have to have that grounding. And"
+  },
+  {
+   "start": 1403.9,
+   "end": 1408.38,
+   "speaker": null,
+   "text": "once you inject that kind of like course correction, then you kind of get the best of"
+  },
+  {
+   "start": 1408.38,
+   "end": 1413.24,
+   "speaker": null,
+   "text": "both worlds. Could you talk a little bit about the different products? You talked about query,"
+  },
+  {
+   "start": 1413.24,
+   "end": 1425.06,
+   "speaker": null,
+   "text": "You talked about personalization, but are there any others there that you say are kind of very prominent in your world that you're thinking about applying LLMs or other AI technologies to?"
+  },
+  {
+   "start": 1425.6,
+   "end": 1429.76,
+   "speaker": null,
+   "text": "So we've got several products that are AI-enabled or magic-enabled Shopify."
+  },
+  {
+   "start": 1430.72,
+   "end": 1433.42,
+   "speaker": null,
+   "text": "So Sidekick is kind of the main one, which we'll talk more about."
+  },
+  {
+   "start": 1433.52,
+   "end": 1440.9,
+   "speaker": null,
+   "text": "But to give you a general idea, it's a tool that helps merchants find a way around Shopify, but also answer questions about their business."
+  },
+  {
+   "start": 1440.9,
+   "end": 1444.0,
+   "speaker": null,
+   "text": "So you can think of it as like the co-founder they wish they had."
+  },
+  {
+   "start": 1444.44,
+   "end": 1446.98,
+   "speaker": null,
+   "text": "That's available 24-7 and isn't judgmental."
+  },
+  {
+   "start": 1447.18,
+   "end": 1448.72,
+   "speaker": null,
+   "text": "So that's kind of like the sidekick idea."
+  },
+  {
+   "start": 1449.16,
+   "end": 1451.08,
+   "speaker": null,
+   "text": "And then we've got a variety of other ones as well."
+  },
+  {
+   "start": 1451.22,
+   "end": 1452.92,
+   "speaker": null,
+   "text": "So we have a lot of imagery."
+  },
+  {
+   "start": 1453.28,
+   "end": 1456.78,
+   "speaker": null,
+   "text": "So it turns out shopping, like people want to see what the thing is before they purchase it."
+  },
+  {
+   "start": 1457.04,
+   "end": 1458.18,
+   "speaker": null,
+   "text": "Not terribly surprising."
+  },
+  {
+   "start": 1458.68,
+   "end": 1469.14,
+   "speaker": null,
+   "text": "And one of the things that merchants often want to be able to do before they've scaled up to a whole team that has a studio and a photographer and the rest of it is they want to enhance the pictures that they do have."
+  },
+  {
+   "start": 1469.14,
+   "end": 1476.58,
+   "speaker": null,
+   "text": "Right. So like at the scale that they're at, this is where technology, again, bringing back like the best from the frontier and making it accessible to all of our merchants is exciting."
+  },
+  {
+   "start": 1477.32,
+   "end": 1481.92,
+   "speaker": null,
+   "text": "So like there is technology that's out there now that you can essentially describe what you want to do to an image."
+  },
+  {
+   "start": 1482.04,
+   "end": 1486.68,
+   "speaker": null,
+   "text": "You're like, hey, my background's a little bit messy. Can you replace it with a studio background instead?"
+  },
+  {
+   "start": 1486.76,
+   "end": 1491.18,
+   "speaker": null,
+   "text": "Because like we all know that the nice white studio background that looks like the objects floating in space."
+  },
+  {
+   "start": 1491.18,
+   "end": 1496.34,
+   "speaker": null,
+   "text": "Right. It's like you can do that in real life. It's just really hard and expensive and you have to know what you're doing."
+  },
+  {
+   "start": 1496.84,
+   "end": 1499.1,
+   "speaker": null,
+   "text": "And there are very few people who know how to do that well."
+  },
+  {
+   "start": 1499.14,
+   "end": 1503.04,
+   "speaker": null,
+   "text": "And so it turns out we've created models that can do it fairly well as well."
+  },
+  {
+   "start": 1503.7,
+   "end": 1509.96,
+   "speaker": null,
+   "text": "And so bringing that technology back, that's one of the products we do offer integrated into Shopify today is background generation."
+  },
+  {
+   "start": 1510.74,
+   "end": 1515.38,
+   "speaker": null,
+   "text": "So merchants can import an image that they already have, replace the background with something that's more on brand."
+  },
+  {
+   "start": 1515.68,
+   "end": 1519.76,
+   "speaker": null,
+   "text": "Like say they want to set their coffee to the background of like a jungle, right?"
+  },
+  {
+   "start": 1519.78,
+   "end": 1525.52,
+   "speaker": null,
+   "text": "They can place it on a table in front of a jungle if that's what they would prefer, or they could do it into the void of the white space."
+  },
+  {
+   "start": 1525.96,
+   "end": 1528.04,
+   "speaker": null,
+   "text": "So lots of exciting opportunities with that."
+  },
+  {
+   "start": 1528.48,
+   "end": 1535.8,
+   "speaker": null,
+   "text": "Another area that we've been investing in is that we have a product called Inbox, which allows our merchants to talk with the buyers that they have on their site."
+  },
+  {
+   "start": 1536.24,
+   "end": 1540.48,
+   "speaker": null,
+   "text": "And if a buyer has a question like, hey, what's your return policy or like, where's my order at?"
+  },
+  {
+   "start": 1540.76,
+   "end": 1542.58,
+   "speaker": null,
+   "text": "They can interact with the merchants through Inbox."
+  },
+  {
+   "start": 1542.9,
+   "end": 1552.36,
+   "speaker": null,
+   "text": "And so one of the things that we're offering today is that we look at all the merchants policies and all the other things that they've given to us and then can help formulate answers for those common questions."
+  },
+  {
+   "start": 1552.5,
+   "end": 1553.7,
+   "speaker": null,
+   "text": "Right. It's like, well, what's your return policy?"
+  },
+  {
+   "start": 1553.74,
+   "end": 1555.98,
+   "speaker": null,
+   "text": "It's like, well, we're pretty sure that this is the answer."
+  },
+  {
+   "start": 1556.54,
+   "end": 1559.58,
+   "speaker": null,
+   "text": "And then we can suggest that to a merchant who then says, yep, that's right."
+  },
+  {
+   "start": 1559.64,
+   "end": 1562.66,
+   "speaker": null,
+   "text": "Or if that's not right, they can adjust it to be correct and then send it."
+  },
+  {
+   "start": 1562.66,
+   "end": 1567.1,
+   "speaker": null,
+   "text": "And so merchants love that because it saves them time for answering a lot of those repetitive questions."
+  },
+  {
+   "start": 1567.26,
+   "end": 1571.12,
+   "speaker": null,
+   "text": "And then those ones that are a little bit harder, they can write them themselves just as they would before."
+  },
+  {
+   "start": 1571.96,
+   "end": 1581.26,
+   "speaker": null,
+   "text": "And then the last one that I'm thinking about is like, again, going back to that product and merchandising kind of task is that oftentimes merchants are uploading a lot of these at the same time."
+  },
+  {
+   "start": 1581.36,
+   "end": 1585.36,
+   "speaker": null,
+   "text": "Right. And so like they don't always capture all the metadata in the first go."
+  },
+  {
+   "start": 1585.36,
+   "end": 1588.68,
+   "speaker": null,
+   "text": "And so this is, again, where we've created models that actually can help with that."
+  },
+  {
+   "start": 1588.94,
+   "end": 1600.24,
+   "speaker": null,
+   "text": "So if you upload an image of a white flower dress, we have a model that can actually understand what that picture is and suggest that, hey, maybe this is a white flower dress and this should be categorized under dresses and under cotton."
+  },
+  {
+   "start": 1600.56,
+   "end": 1606.44,
+   "speaker": null,
+   "text": "Right. And like maybe it can suggest, oh, it turns out if you upload multiple different colors, it's like, well, maybe you want to create product variants."
+  },
+  {
+   "start": 1606.44,
+   "end": 1614.76,
+   "speaker": null,
+   "text": "And so that's some of the other technology that we're kind of working on today is like using the data that we have from merchants, enabling them to more expressively describe their products."
+  },
+  {
+   "start": 1615.36,
+   "end": 1621.26,
+   "speaker": null,
+   "text": "through our sites. With Inbox, is Inbox part of Sidekick or is it adjacent or parallel to Sidekick"
+  },
+  {
+   "start": 1621.26,
+   "end": 1626.7,
+   "speaker": null,
+   "text": "in the way that you see it? No, it's a completely separate offering. So merchants have to choose to"
+  },
+  {
+   "start": 1626.7,
+   "end": 1630.02,
+   "speaker": null,
+   "text": "install, again, going back to kind of a platform thing we talked about earlier, they choose to"
+  },
+  {
+   "start": 1630.02,
+   "end": 1635.22,
+   "speaker": null,
+   "text": "install the Inbox app, which Shopify builds. And then within the Inbox app, you can choose to use"
+  },
+  {
+   "start": 1635.22,
+   "end": 1640.48,
+   "speaker": null,
+   "text": "this behavior or not. You mentioned also the ecosystem a little while ago, and I'm curious"
+  },
+  {
+   "start": 1640.48,
+   "end": 1647.64,
+   "speaker": null,
+   "text": "As you have created these new AI-enabled products, how has the ecosystem been plugging into that?"
+  },
+  {
+   "start": 1647.76,
+   "end": 1649.28,
+   "speaker": null,
+   "text": "Is that something that's possible?"
+  },
+  {
+   "start": 1649.84,
+   "end": 1651.72,
+   "speaker": null,
+   "text": "What kind of interactions do they have together?"
+  },
+  {
+   "start": 1652.26,
+   "end": 1656.46,
+   "speaker": null,
+   "text": "So today we have a very extensive API through GraphQL that we expose."
+  },
+  {
+   "start": 1656.58,
+   "end": 1657.92,
+   "speaker": null,
+   "text": "Like that data we just talked about, right?"
+  },
+  {
+   "start": 1657.96,
+   "end": 1658.8,
+   "speaker": null,
+   "text": "The categorization."
+  },
+  {
+   "start": 1659.18,
+   "end": 1662.94,
+   "speaker": null,
+   "text": "So whatever the merchant decides, like we make a recommendation, they say, yes, that's correct."
+  },
+  {
+   "start": 1663.06,
+   "end": 1664.22,
+   "speaker": null,
+   "text": "This address is actually addressed."
+  },
+  {
+   "start": 1664.8,
+   "end": 1669.9,
+   "speaker": null,
+   "text": "Once they save that change, that information is then available through that product description API."
+  },
+  {
+   "start": 1669.9,
+   "end": 1684.28,
+   "speaker": null,
+   "text": "Matt covered a nice breadth of generative text, generative images, product understanding, all of which are kind of adjacent to or image generation is sort of a different algorithm under the hood."
+  },
+  {
+   "start": 1684.28,
+   "end": 1700.66,
+   "speaker": null,
+   "text": "There's also a direction where we can think about something that I've, it's been a gift that keeps on giving for all of my career is that the sorts of machine learning techniques that work with text often also work with commerce."
+  },
+  {
+   "start": 1700.66,
+   "end": 1707.68,
+   "speaker": null,
+   "text": "And so this goes back to old-fashioned matrix factorization for recommender engines was also useful for understanding text."
+  },
+  {
+   "start": 1708.34,
+   "end": 1714.08,
+   "speaker": null,
+   "text": "RNNs, useful for looking at sequences or sentences before Transformers took over."
+  },
+  {
+   "start": 1714.42,
+   "end": 1715.18,
+   "speaker": null,
+   "text": "Good for text also."
+  },
+  {
+   "start": 1715.4,
+   "end": 1716.72,
+   "speaker": null,
+   "text": "Boy, you're taking me way back."
+  },
+  {
+   "start": 1716.92,
+   "end": 1720.82,
+   "speaker": null,
+   "text": "We did many whole shows on RNNs, and that seems like the Stone Age now."
+  },
+  {
+   "start": 1721.04,
+   "end": 1723.4,
+   "speaker": null,
+   "text": "Yeah, the Stone Age of the 20-teens, right?"
+  },
+  {
+   "start": 1723.78,
+   "end": 1724.34,
+   "speaker": null,
+   "text": "That's right."
+  },
+  {
+   "start": 1724.34,
+   "end": 1734.28,
+   "speaker": null,
+   "text": "But that also, you know, a lot of the techniques, you know, is you could always just peek at what you're doing in language and come up with a cool idea for e-commerce and vice versa."
+  },
+  {
+   "start": 1734.28,
+   "end": 1753.98,
+   "speaker": null,
+   "text": "And so this has not stopped. I mean, transformers have kind of taken over everything, but, you know, there are not quite transformer architectures, but heavy attention method, transformer-like architectures that can look at sequences of behaviors of merchants, of buyers, the people that are shopping with our merchants."
+  },
+  {
+   "start": 1753.98,
+   "end": 1774.46,
+   "speaker": null,
+   "text": "Those are sequences too and can be processed in an analogous way in order to understand what is the next step on the journey for a merchant and how can we help them get to that journey? What are the likely ways we can simulate that? And that's been sort of one of our frontier cutting edge areas that we've been applying ML."
+  },
+  {
+   "start": 1774.46,
+   "end": 1780.46,
+   "speaker": null,
+   "text": "actually mike's answer reminded me i want to add one more product that always slips my mind here and"
+  },
+  {
+   "start": 1780.46,
+   "end": 1785.34,
+   "speaker": null,
+   "text": "it also blends with the ecosystem thing that we talked about um so as i'm sure you've talked with"
+  },
+  {
+   "start": 1785.34,
+   "end": 1789.42,
+   "speaker": null,
+   "text": "other folks on the show about um one of the exciting parts about llms is the ability to write"
+  },
+  {
+   "start": 1789.42,
+   "end": 1795.42,
+   "speaker": null,
+   "text": "code and we talked about the graphql api and so one of the other exciting applications that we've done"
+  },
+  {
+   "start": 1795.42,
+   "end": 1801.1,
+   "speaker": null,
+   "text": "is for our developer ecosystem is enhancing our developer docs in the way that like we now have"
+  },
+  {
+   "start": 1801.1,
+   "end": 1803.72,
+   "speaker": null,
+   "text": "have an integrated tool that assists developers"
+  },
+  {
+   "start": 1803.72,
+   "end": 1804.38,
+   "speaker": null,
+   "text": "in writing code."
+  },
+  {
+   "start": 1804.38,
+   "end": 1806.38,
+   "speaker": null,
+   "text": "You describe, you're like, hey, I'm"
+  },
+  {
+   "start": 1806.38,
+   "end": 1808.48,
+   "speaker": null,
+   "text": "looking to find the product category."
+  },
+  {
+   "start": 1808.48,
+   "end": 1810.12,
+   "speaker": null,
+   "text": "Can you write me the query to do it?"
+  },
+  {
+   "start": 1810.12,
+   "end": 1812.62,
+   "speaker": null,
+   "text": "And it will literally write you the GraphQL query."
+  },
+  {
+   "start": 1812.62,
+   "end": 1815.08,
+   "speaker": null,
+   "text": "You can copy and paste that, put you right in your application."
+  },
+  {
+   "start": 1815.08,
+   "end": 1817.78,
+   "speaker": null,
+   "text": "So I think we're still in the early days of figuring out"
+  },
+  {
+   "start": 1817.78,
+   "end": 1820.34,
+   "speaker": null,
+   "text": "how it's such a dramatic shift for engineering"
+  },
+  {
+   "start": 1820.34,
+   "end": 1822.2,
+   "speaker": null,
+   "text": "to figure out how we apply these elements."
+  },
+  {
+   "start": 1822.2,
+   "end": 1824.76,
+   "speaker": null,
+   "text": "And it's exciting to see these new applications"
+  },
+  {
+   "start": 1824.76,
+   "end": 1828.74,
+   "speaker": null,
+   "text": "to existing documentation sites and just unlocking the power"
+  },
+  {
+   "start": 1828.74,
+   "end": 1851.02,
+   "speaker": null,
+   "text": "making it more straightforward to develop apps what's up friends i love my eight sleep check"
+  },
+  {
+   "start": 1851.02,
+   "end": 1857.5,
+   "speaker": null,
+   "text": "them out eightsleep.com i've never slept better and you know i love biohacking i love sleep"
+  },
+  {
+   "start": 1857.5,
+   "end": 1864.76,
+   "speaker": null,
+   "text": "science and this is all about sleep science mixed with ai to keep you at your best while you sleep"
+  },
+  {
+   "start": 1864.76,
+   "end": 1869.76,
+   "speaker": null,
+   "text": "this technology is pushing the boundaries of what's possible in our bedrooms let me tell you"
+  },
+  {
+   "start": 1869.76,
+   "end": 1873.34,
+   "speaker": null,
+   "text": "about Eight Sleep and their cutting edge Pod 4 Ultra."
+  },
+  {
+   "start": 1873.34,
+   "end": 1875.5,
+   "speaker": null,
+   "text": "So what exactly is the Pod?"
+  },
+  {
+   "start": 1875.5,
+   "end": 1878.1,
+   "speaker": null,
+   "text": "Imagine a high-tech mattress cover"
+  },
+  {
+   "start": 1878.1,
+   "end": 1880.8,
+   "speaker": null,
+   "text": "that you can easily add to any bed,"
+  },
+  {
+   "start": 1880.8,
+   "end": 1883.7,
+   "speaker": null,
+   "text": "but this isn't just any cover."
+  },
+  {
+   "start": 1883.7,
+   "end": 1887.3,
+   "speaker": null,
+   "text": "It's packed with sensors, heating and cooling elements,"
+  },
+  {
+   "start": 1887.3,
+   "end": 1890.86,
+   "speaker": null,
+   "text": "and it's all controlled by sophisticated AI algorithms."
+  },
+  {
+   "start": 1890.86,
+   "end": 1893.82,
+   "speaker": null,
+   "text": "It's like having a sleep lab, a smart thermostat,"
+  },
+  {
+   "start": 1893.82,
+   "end": 1896.0,
+   "speaker": null,
+   "text": "and a personal sleep coach"
+  },
+  {
+   "start": 1896.0,
+   "end": 1898.08,
+   "speaker": null,
+   "text": "all rolled into one single device."
+  },
+  {
+   "start": 1898.08,
+   "end": 1903.94,
+   "speaker": null,
+   "text": "And the pod uses a network of sensors to track a wide array of biometrics while you sleep."
+  },
+  {
+   "start": 1903.94,
+   "end": 1909.14,
+   "speaker": null,
+   "text": "It tracks sleep stages, heart rate variability, respiratory rate, temperature, and more."
+  },
+  {
+   "start": 1909.66,
+   "end": 1910.98,
+   "speaker": null,
+   "text": "And the really cool part is this."
+  },
+  {
+   "start": 1911.14,
+   "end": 1914.66,
+   "speaker": null,
+   "text": "It does all this without you having to wear any devices."
+  },
+  {
+   "start": 1915.26,
+   "end": 1919.94,
+   "speaker": null,
+   "text": "The accuracy of this thing rivals what you would get in a professional sleep lab."
+  },
+  {
+   "start": 1920.3,
+   "end": 1922.18,
+   "speaker": null,
+   "text": "Now, let me tell you about my personal favorite thing."
+  },
+  {
+   "start": 1922.36,
+   "end": 1923.24,
+   "speaker": null,
+   "text": "Autopilot recap."
+  },
+  {
+   "start": 1923.24,
+   "end": 1928.6,
+   "speaker": null,
+   "text": "Every day, my Eat Sleep tells me what my autopilot did for me to help me sleep better at night."
+  },
+  {
+   "start": 1928.9,
+   "end": 1929.84,
+   "speaker": null,
+   "text": "Here's what it said last night."
+  },
+  {
+   "start": 1930.3,
+   "end": 1934.78,
+   "speaker": null,
+   "text": "Last night, autopilot made adjustments to boost your REM sleep by 62%."
+  },
+  {
+   "start": 1934.78,
+   "end": 1936.94,
+   "speaker": null,
+   "text": "Wow, 62%."
+  },
+  {
+   "start": 1936.94,
+   "end": 1942.64,
+   "speaker": null,
+   "text": "That means that it updated and changed my temperature to cool to warm"
+  },
+  {
+   "start": 1942.64,
+   "end": 1947.66,
+   "speaker": null,
+   "text": "and helped me fine tune exactly where I wanted to be with precision temperature control"
+  },
+  {
+   "start": 1947.66,
+   "end": 1950.26,
+   "speaker": null,
+   "text": "to get to that maximum REM sleep."
+  },
+  {
+   "start": 1950.26,
+   "end": 1954.46,
+   "speaker": null,
+   "text": "And sleep is the most important function we do every single day."
+  },
+  {
+   "start": 1954.56,
+   "end": 1957.34,
+   "speaker": null,
+   "text": "As you can probably tell, I'm a massive fan of my eight sleep,"
+  },
+  {
+   "start": 1957.38,
+   "end": 1958.22,
+   "speaker": null,
+   "text": "and I think you should get one."
+  },
+  {
+   "start": 1958.52,
+   "end": 1961.4,
+   "speaker": null,
+   "text": "So go to eight sleep.com slash changelog."
+  },
+  {
+   "start": 1961.5,
+   "end": 1965.0,
+   "speaker": null,
+   "text": "And right now they have an awesome deal for blind Friday going from November"
+  },
+  {
+   "start": 1965.0,
+   "end": 1967.04,
+   "speaker": null,
+   "text": "11th through December 14th."
+  },
+  {
+   "start": 1967.04,
+   "end": 1973.54,
+   "speaker": null,
+   "text": "The discount code changelog will get you up to $600 off the pod for ultra."
+  },
+  {
+   "start": 1973.68,
+   "end": 1975.16,
+   "speaker": null,
+   "text": "When you bundle it again,"
+  },
+  {
+   "start": 1975.16,
+   "end": 1980.08,
+   "speaker": null,
+   "text": "the code to use is changelog and that's from November 11th through December"
+  },
+  {
+   "start": 1980.08,
+   "end": 1986.12,
+   "speaker": null,
+   "text": "14th. Once again, that's eight sleep.com slash change log. I know you'll love it. I sleep on"
+  },
+  {
+   "start": 1986.12,
+   "end": 1990.32,
+   "speaker": null,
+   "text": "this thing every night and I absolutely love it. It's a game changer and it's going to change"
+  },
+  {
+   "start": 1990.32,
+   "end": 2010.43,
+   "speaker": null,
+   "text": "your game. Once again, eight sleep.com slash change log. Going back to something that you"
+  },
+  {
+   "start": 2010.43,
+   "end": 2015.91,
+   "speaker": null,
+   "text": "had mentioned earlier in the conversation, you had talked about magic and magic enabled and stuff."
+  },
+  {
+   "start": 2016.07,
+   "end": 2021.25,
+   "speaker": null,
+   "text": "Could you tell me a little bit about that? I may have misunderstood. Is that a product or"
+  },
+  {
+   "start": 2021.25,
+   "end": 2026.13,
+   "speaker": null,
+   "text": "supporting technology that you guys are using uh i mean it's a it's kind of the way we refer to"
+  },
+  {
+   "start": 2026.13,
+   "end": 2030.03,
+   "speaker": null,
+   "text": "things we should have done a better job explaining it um so all the things we just talked about we"
+  },
+  {
+   "start": 2030.03,
+   "end": 2035.99,
+   "speaker": null,
+   "text": "consider part of the magic brand at shopify so it's like the product taxonomy stuff the text"
+  },
+  {
+   "start": 2035.99,
+   "end": 2041.59,
+   "speaker": null,
+   "text": "generation the sidekick the image generation in the background so like those are all magic"
+  },
+  {
+   "start": 2041.59,
+   "end": 2048.89,
+   "speaker": null,
+   "text": "features that shopify offers gotcha so it's kind of the the ai enabling brand uh that's around all"
+  },
+  {
+   "start": 2048.89,
+   "end": 2053.89,
+   "speaker": null,
+   "text": "these things. So as you, you know, we've kind of talked a little bit about, about Sidekick and"
+  },
+  {
+   "start": 2053.89,
+   "end": 2058.09,
+   "speaker": null,
+   "text": "we've gone through, there was another thing I was wanting to ask you about, and that was"
+  },
+  {
+   "start": 2058.09,
+   "end": 2063.93,
+   "speaker": null,
+   "text": "how your current array of kind of AI enabled capabilities that we've been talking about,"
+  },
+  {
+   "start": 2064.47,
+   "end": 2068.99,
+   "speaker": null,
+   "text": "how are you thinking about that going forward? Where are you looking at? How are you, you know,"
+  },
+  {
+   "start": 2069.01,
+   "end": 2075.25,
+   "speaker": null,
+   "text": "are you going to add any more in there that are announceable yet or maybe at least alludeable to?"
+  },
+  {
+   "start": 2075.25,
+   "end": 2080.37,
+   "speaker": null,
+   "text": "how are you thinking about kind of where you're at today versus kind of some of the things you"
+  },
+  {
+   "start": 2080.37,
+   "end": 2084.61,
+   "speaker": null,
+   "text": "might be doing in you know in the fairly near future and stuff and we'll get into farther future"
+  },
+  {
+   "start": 2084.61,
+   "end": 2088.93,
+   "speaker": null,
+   "text": "a little bit later but i can't answer today unfortunately other announcements that are"
+  },
+  {
+   "start": 2088.93,
+   "end": 2091.99,
+   "speaker": null,
+   "text": "coming but i think we could talk about generalities of like what's interesting right"
+  },
+  {
+   "start": 2091.99,
+   "end": 2099.67,
+   "speaker": null,
+   "text": "that mike talked about of like you know applying old old techniques and new ways uh around commerce"
+  },
+  {
+   "start": 2099.67,
+   "end": 2104.99,
+   "speaker": null,
+   "text": "specific things like i think predictions and customization around that are interesting i'd"
+  },
+  {
+   "start": 2104.99,
+   "end": 2109.09,
+   "speaker": null,
+   "text": "say like me personally i think the thing that i get excited about is like the other modalities"
+  },
+  {
+   "start": 2109.09,
+   "end": 2113.91,
+   "speaker": null,
+   "text": "that are out there um so going back to that reference from earlier like chat gpt was cool"
+  },
+  {
+   "start": 2113.91,
+   "end": 2119.07,
+   "speaker": null,
+   "text": "i feel like i had a second uh bout of chat gpt when the voice mode came out i don't know if you've"
+  },
+  {
+   "start": 2119.07,
+   "end": 2123.83,
+   "speaker": null,
+   "text": "played with it chris but it's like absolutely incredible during the typical day i have an"
+  },
+  {
+   "start": 2123.83,
+   "end": 2128.95,
+   "speaker": null,
+   "text": "ongoing i probably i this is really terrible that i would say this but i i probably talked"
+  },
+  {
+   "start": 2128.95,
+   "end": 2134.65,
+   "speaker": null,
+   "text": "to chat gpt more than i talk to my wife you know that's i'm hoping to keep that between us thank"
+  },
+  {
+   "start": 2134.65,
+   "end": 2138.35,
+   "speaker": null,
+   "text": "goodness she doesn't want to hear me anymore than she already does so she won't hear this on the"
+  },
+  {
+   "start": 2138.35,
+   "end": 2144.99,
+   "speaker": null,
+   "text": "show so um but yes i i have an ongoing conversation about a plethora of topics so which beckons back"
+  },
+  {
+   "start": 2144.99,
+   "end": 2151.39,
+   "speaker": null,
+   "text": "to the fact that this is moving so fast um and you guys are as you guys are having to kind of"
+  },
+  {
+   "start": 2151.39,
+   "end": 2155.87,
+   "speaker": null,
+   "text": "match your customer needs with products that support with the technologies that are driving"
+  },
+  {
+   "start": 2155.87,
+   "end": 2161.47,
+   "speaker": null,
+   "text": "that forward. What are some of the things that you're thinking about now for maybe as you go"
+  },
+  {
+   "start": 2161.47,
+   "end": 2167.63,
+   "speaker": null,
+   "text": "forward into the future? And more specifically, how are you thinking about handling the risks"
+  },
+  {
+   "start": 2167.63,
+   "end": 2172.31,
+   "speaker": null,
+   "text": "associated with changing technology right now? We've talked a little bit about constant"
+  },
+  {
+   "start": 2172.31,
+   "end": 2175.99,
+   "speaker": null,
+   "text": "experimentation and everything, but there's also a point where you kind of have to make"
+  },
+  {
+   "start": 2175.99,
+   "end": 2181.73,
+   "speaker": null,
+   "text": "investments in different directions and trade-offs and stuff like that. Other than the experimentation"
+  },
+  {
+   "start": 2181.73,
+   "end": 2187.11,
+   "speaker": null,
+   "text": "of that to support as this increasing line of capabilities that you guys are offering,"
+  },
+  {
+   "start": 2187.51,
+   "end": 2192.85,
+   "speaker": null,
+   "text": "how are you thinking about that risk, directions and stuff? Do you think that commercial product"
+  },
+  {
+   "start": 2192.85,
+   "end": 2196.79,
+   "speaker": null,
+   "text": "offerings, for instance, one topic that comes up all the time on the show, do you think open source"
+  },
+  {
+   "start": 2196.79,
+   "end": 2202.47,
+   "speaker": null,
+   "text": "is going to overcome that and kind of take over since things are slowing a little bit on the"
+  },
+  {
+   "start": 2202.47,
+   "end": 2206.83,
+   "speaker": null,
+   "text": "frontier models in terms of the gains they're making and open source seems to be catching up"
+  },
+  {
+   "start": 2206.83,
+   "end": 2210.67,
+   "speaker": null,
+   "text": "faster? How are you guys thinking about problems like that as you're dealing with these business"
+  },
+  {
+   "start": 2210.67,
+   "end": 2214.95,
+   "speaker": null,
+   "text": "issues in your company? I think it will likely be hybrid. So like, I know we talked to kind of"
+  },
+  {
+   "start": 2214.95,
+   "end": 2220.11,
+   "speaker": null,
+   "text": "like our strategy is like everything all the time. So I can't imagine a world where the commercial"
+  },
+  {
+   "start": 2220.11,
+   "end": 2223.73,
+   "speaker": null,
+   "text": "offerings completely take over. And I really, I don't know if I can imagine a world where open"
+  },
+  {
+   "start": 2223.73,
+   "end": 2227.79,
+   "speaker": null,
+   "text": "source entirely takes over either. And I think that's probably a good thing for the world. Like,"
+  },
+  {
+   "start": 2227.81,
+   "end": 2231.19,
+   "speaker": null,
+   "text": "I think that's what drives the innovation, right? It's like a competition between the two."
+  },
+  {
+   "start": 2231.73,
+   "end": 2235.37,
+   "speaker": null,
+   "text": "And there are some things that one is good at and the other is not. So like, I can't imagine"
+  },
+  {
+   "start": 2235.37,
+   "end": 2240.07,
+   "speaker": null,
+   "text": "worlds where we aren't using both at Shopify. Can you talk a little bit about kind of how you"
+  },
+  {
+   "start": 2240.07,
+   "end": 2245.09,
+   "speaker": null,
+   "text": "see the strengths and weaknesses, recognizing it may change tomorrow, given how fast things are"
+  },
+  {
+   "start": 2245.09,
+   "end": 2249.49,
+   "speaker": null,
+   "text": "moving. But like when you look at that kind of what we might go with a commercial offering like"
+  },
+  {
+   "start": 2249.49,
+   "end": 2255.95,
+   "speaker": null,
+   "text": "ChatGPT or one of the other several biggest competitors versus the open source and probably"
+  },
+  {
+   "start": 2255.95,
+   "end": 2260.73,
+   "speaker": null,
+   "text": "the foundation infrastructure that you guys will have. How do you guys know where to go? Like how"
+  },
+  {
+   "start": 2260.73,
+   "end": 2265.33,
+   "speaker": null,
+   "text": "do you know to go to ChatGPT as an API versus using a foundation model you're storing in your"
+  },
+  {
+   "start": 2265.33,
+   "end": 2270.41,
+   "speaker": null,
+   "text": "infrastructure well i think it goes back to mike's favorite point from earlier of evals we got to have"
+  },
+  {
+   "start": 2270.41,
+   "end": 2274.59,
+   "speaker": null,
+   "text": "our compass because without the compass we're lost so that's how we answered which one but i think"
+  },
+  {
+   "start": 2274.59,
+   "end": 2278.99,
+   "speaker": null,
+   "text": "the other part of like you're asking like which one is good at what at this point and so like i"
+  },
+  {
+   "start": 2278.99,
+   "end": 2284.67,
+   "speaker": null,
+   "text": "think in general the way to frame it is like open source the the power is in the control it's like"
+  },
+  {
+   "start": 2284.67,
+   "end": 2289.19,
+   "speaker": null,
+   "text": "you're guaranteed to run this exact model with this exact set of training data with this exact"
+  },
+  {
+   "start": 2289.19,
+   "end": 2294.01,
+   "speaker": null,
+   "text": "outcome so it's very predictable you have way more control over the training process and like"
+  },
+  {
+   "start": 2294.01,
+   "end": 2299.55,
+   "speaker": null,
+   "text": "post-training process and like you just get a lot more knobs right but also with a great power comes"
+  },
+  {
+   "start": 2299.55,
+   "end": 2303.01,
+   "speaker": null,
+   "text": "great responsibility right like there's a cost to operating all those knobs and knowing what the"
+  },
+  {
+   "start": 2303.01,
+   "end": 2307.75,
+   "speaker": null,
+   "text": "correct values are for that so for problems that you have pretty fully defined and you know exactly"
+  },
+  {
+   "start": 2307.75,
+   "end": 2312.69,
+   "speaker": null,
+   "text": "how you want to do it it's like open source is great right the commercial models fewer knobs"
+  },
+  {
+   "start": 2312.69,
+   "end": 2317.07,
+   "speaker": null,
+   "text": "but um the thing that's great about that is like you know the defaults out of the box usually work"
+  },
+  {
+   "start": 2317.07,
+   "end": 2321.73,
+   "speaker": null,
+   "text": "pretty well right and so like i think if you're looking at things that are early on in prototyping"
+  },
+  {
+   "start": 2321.73,
+   "end": 2326.69,
+   "speaker": null,
+   "text": "like the commercial models work great right they can get you from zero to one real quick and then"
+  },
+  {
+   "start": 2326.69,
+   "end": 2331.11,
+   "speaker": null,
+   "text": "when you get to that one you realize you're like oh well i want to get to 2.0 and like sometimes"
+  },
+  {
+   "start": 2331.11,
+   "end": 2335.51,
+   "speaker": null,
+   "text": "it necessitates a need to that shift to an open source model to get that extra control out of it"
+  },
+  {
+   "start": 2335.51,
+   "end": 2339.69,
+   "speaker": null,
+   "text": "there's kind of this question of what size of a problem are you trying to solve if you're trying"
+  },
+  {
+   "start": 2339.69,
+   "end": 2345.73,
+   "speaker": null,
+   "text": "to solve a you know a central do everything you know the founder that you would the co-founder"
+  },
+  {
+   "start": 2345.73,
+   "end": 2351.65,
+   "speaker": null,
+   "text": "that you wish you had model we're going to need to pull out all the guns right and really put"
+  },
+  {
+   "start": 2351.65,
+   "end": 2358.49,
+   "speaker": null,
+   "text": "everything we can into making this, leveraging as much power as we can, right? And the question is"
+  },
+  {
+   "start": 2358.49,
+   "end": 2363.35,
+   "speaker": null,
+   "text": "just what is the most powerful for this task at this time? There's another side of things where"
+  },
+  {
+   "start": 2363.35,
+   "end": 2368.59,
+   "speaker": null,
+   "text": "maybe we're trying to solve problems that aren't supersized problems, but they're more manageable"
+  },
+  {
+   "start": 2368.59,
+   "end": 2374.11,
+   "speaker": null,
+   "text": "problems, right? Or maybe we need to do it at scale. And of course, the commercial models are"
+  },
+  {
+   "start": 2374.11,
+   "end": 2378.75,
+   "speaker": null,
+   "text": "getting faster and faster and cheaper and cheaper. But when you need to do something at scale,"
+  },
+  {
+   "start": 2378.75,
+   "end": 2386.15,
+   "speaker": null,
+   "text": "might be worthwhile to distill a model from some patterns and then run it at scale. We have"
+  },
+  {
+   "start": 2386.15,
+   "end": 2393.21,
+   "speaker": null,
+   "text": "billions of products, if you look over our entire history, doing that at scale for the product that"
+  },
+  {
+   "start": 2393.21,
+   "end": 2398.23,
+   "speaker": null,
+   "text": "Matt described, where we understand all the different attributes and the taxonomy and we"
+  },
+  {
+   "start": 2398.23,
+   "end": 2403.63,
+   "speaker": null,
+   "text": "normalize the description of those products. That's a true engineering feat that we need to work on."
+  },
+  {
+   "start": 2403.63,
+   "end": 2407.91,
+   "speaker": null,
+   "text": "And that may not be a great idea to send that to GPT-01, right?"
+  },
+  {
+   "start": 2408.87,
+   "end": 2409.31,
+   "speaker": null,
+   "text": "Absolutely."
+  },
+  {
+   "start": 2409.95,
+   "end": 2413.03,
+   "speaker": null,
+   "text": "One of the questions, I'm guessing, Mike, this is coming to you."
+  },
+  {
+   "start": 2413.03,
+   "end": 2419.19,
+   "speaker": null,
+   "text": "The last two, three years, we've been so focused on LLMs and generative AI capabilities."
+  },
+  {
+   "start": 2419.95,
+   "end": 2430.93,
+   "speaker": null,
+   "text": "And I know in general, the industry is starting to kind of also kind of pull back and look at some of the other things, things we used to talk about, other technologies in the AI space we talked about a lot."
+  },
+  {
+   "start": 2430.93,
+   "end": 2436.29,
+   "speaker": null,
+   "text": "It seems that some industries, things like reinforcement learning and CNNs and things"
+  },
+  {
+   "start": 2436.29,
+   "end": 2440.53,
+   "speaker": null,
+   "text": "like that, depending on the industry, I think in my own experience as I've talked to different"
+  },
+  {
+   "start": 2440.53,
+   "end": 2445.71,
+   "speaker": null,
+   "text": "people, some find utility in these other architectures with other purposes and some"
+  },
+  {
+   "start": 2445.71,
+   "end": 2446.13,
+   "speaker": null,
+   "text": "don't."
+  },
+  {
+   "start": 2446.69,
+   "end": 2447.37,
+   "speaker": null,
+   "text": "How are you guys?"
+  },
+  {
+   "start": 2447.49,
+   "end": 2453.57,
+   "speaker": null,
+   "text": "Are you really primarily focused on LLMs and generative or do you have use cases where"
+  },
+  {
+   "start": 2453.57,
+   "end": 2457.67,
+   "speaker": null,
+   "text": "some of the other technologies that we haven't talked about as much lately but are still"
+  },
+  {
+   "start": 2457.67,
+   "end": 2460.71,
+   "speaker": null,
+   "text": "very much out there in industry, are they coming into play for you guys?"
+  },
+  {
+   "start": 2460.93,
+   "end": 2465.35,
+   "speaker": null,
+   "text": "Yeah. So this might be where we peel the technology. I need one more layer, right?"
+  },
+  {
+   "start": 2466.13,
+   "end": 2471.13,
+   "speaker": null,
+   "text": "At a base level, any neural net is a universal approximator, right? And so if we have enough"
+  },
+  {
+   "start": 2471.13,
+   "end": 2476.45,
+   "speaker": null,
+   "text": "data, there is a big enough neural net that we'll solve. Just an MLP, right? A forward-connected"
+  },
+  {
+   "start": 2476.45,
+   "end": 2482.39,
+   "speaker": null,
+   "text": "neural network. And so the way I tend to think about it, whether it's a CNN or a heavy attention"
+  },
+  {
+   "start": 2482.39,
+   "end": 2489.71,
+   "speaker": null,
+   "text": "model or an RNN, whatever it is, all that's really in the business of doing is making it so"
+  },
+  {
+   "start": 2489.71,
+   "end": 2494.49,
+   "speaker": null,
+   "text": "that even though there is a number of neurons, it might be way too many neurons, right? And we"
+  },
+  {
+   "start": 2494.49,
+   "end": 2498.81,
+   "speaker": null,
+   "text": "might need way too much data in order to do that. And all of these are really just tactics for"
+  },
+  {
+   "start": 2498.81,
+   "end": 2504.55,
+   "speaker": null,
+   "text": "reducing the amount of data that we need in order to approximate the patterns that we want."
+  },
+  {
+   "start": 2505.07,
+   "end": 2510.37,
+   "speaker": null,
+   "text": "Right now, for sure, heavy attention models, whether it's traditional transformers or"
+  },
+  {
+   "start": 2510.37,
+   "end": 2515.93,
+   "speaker": null,
+   "text": "evolutions like you might see of the original 2017, attention is all you need transformer"
+  },
+  {
+   "start": 2515.93,
+   "end": 2520.45,
+   "speaker": null,
+   "text": "architecture to what you see in Llama, these are kind of like tweaks and they're still very"
+  },
+  {
+   "start": 2520.45,
+   "end": 2526.19,
+   "speaker": null,
+   "text": "multi-head attention focused. There are other techniques like the one I described for e-commerce"
+  },
+  {
+   "start": 2526.19,
+   "end": 2530.97,
+   "speaker": null,
+   "text": "that are making substantial changes, like removing the softmax out of multi-head attention, which is"
+  },
+  {
+   "start": 2530.97,
+   "end": 2537.31,
+   "speaker": null,
+   "text": "sort of like having the sigmoid as our activation function 10 years ago. It was just a mistake and"
+  },
+  {
+   "start": 2537.31,
+   "end": 2542.51,
+   "speaker": null,
+   "text": "a sociological mistake at that. So seeing small changes like that, that maybe move us out of"
+  },
+  {
+   "start": 2542.51,
+   "end": 2548.55,
+   "speaker": null,
+   "text": "transformer architectures, I think that we're definitely in an era where that makes sense."
+  },
+  {
+   "start": 2549.13,
+   "end": 2553.45,
+   "speaker": null,
+   "text": "There's also kind of combinations of things, right? So you mentioned reinforcement learning,"
+  },
+  {
+   "start": 2553.57,
+   "end": 2558.85,
+   "speaker": null,
+   "text": "there's GNN architectures, and these are actually compatible with vision transformers"
+  },
+  {
+   "start": 2558.85,
+   "end": 2565.49,
+   "speaker": null,
+   "text": "for planning and reinforcement learning, using transformers for your aggregation functions for"
+  },
+  {
+   "start": 2565.49,
+   "end": 2571.11,
+   "speaker": null,
+   "text": "a graph neural network. And so it's not an either or, it's that now we have another tool for"
+  },
+  {
+   "start": 2571.11,
+   "end": 2576.69,
+   "speaker": null,
+   "text": "either in the former case, modeling the world so that we can do a good job at our Q learning and"
+  },
+  {
+   "start": 2576.69,
+   "end": 2584.09,
+   "speaker": null,
+   "text": "our policy learning, or do a good job in capturing the right information when we have a graph"
+  },
+  {
+   "start": 2584.09,
+   "end": 2588.83,
+   "speaker": null,
+   "text": "structure of how we've organized the different kinds of nodes, the different kinds of, in our"
+  },
+  {
+   "start": 2588.83,
+   "end": 2594.99,
+   "speaker": null,
+   "text": "case, merchants and products and buyers. That being said, there's another way of taking your"
+  },
+  {
+   "start": 2594.99,
+   "end": 2598.71,
+   "speaker": null,
+   "text": "question, which is, look at when are Transformers going to be done and are they gone already?"
+  },
+  {
+   "start": 2598.71,
+   "end": 2603.47,
+   "speaker": null,
+   "text": "That was on my mind as well, actually, because everyone's talking about, okay,"
+  },
+  {
+   "start": 2603.49,
+   "end": 2605.93,
+   "speaker": null,
+   "text": "what does the post-Transformer world look like? So, yes."
+  },
+  {
+   "start": 2606.35,
+   "end": 2611.95,
+   "speaker": null,
+   "text": "I think I can say this, and I say this to my students pretty religiously. I'm going to make"
+  },
+  {
+   "start": 2611.95,
+   "end": 2616.43,
+   "speaker": null,
+   "text": "this claim with full understanding that you should never make a prediction that will be"
+  },
+  {
+   "start": 2616.43,
+   "end": 2621.23,
+   "speaker": null,
+   "text": "falsified in your lifetime. I'm pretty sure Transformers is not the last architecture out"
+  },
+  {
+   "start": 2621.23,
+   "end": 2628.63,
+   "speaker": null,
+   "text": "there. It seemed for a decade that CNN was almost synonymous with vision since 2012, right?"
+  },
+  {
+   "start": 2629.45,
+   "end": 2630.49,
+   "speaker": null,
+   "text": "And now it's not."
+  },
+  {
+   "start": 2630.81,
+   "end": 2635.55,
+   "speaker": null,
+   "text": "And if you would have asked me in the late 20-teens if I thought it was, I'd probably"
+  },
+  {
+   "start": 2635.55,
+   "end": 2636.39,
+   "speaker": null,
+   "text": "say the same thing."
+  },
+  {
+   "start": 2637.27,
+   "end": 2638.37,
+   "speaker": null,
+   "text": "It's a heavy thing."
+  },
+  {
+   "start": 2638.93,
+   "end": 2639.85,
+   "speaker": null,
+   "text": "It's a heavy bet."
+  },
+  {
+   "start": 2640.63,
+   "end": 2646.51,
+   "speaker": null,
+   "text": "CNN seemed to be the top of the hill, and they seem to do such a good job with image"
+  },
+  {
+   "start": 2646.51,
+   "end": 2647.21,
+   "speaker": null,
+   "text": "classification."
+  },
+  {
+   "start": 2648.01,
+   "end": 2652.83,
+   "speaker": null,
+   "text": "It's hard to imagine what will replace it, but probably it's not the last chapter of"
+  },
+  {
+   "start": 2652.83,
+   "end": 2653.11,
+   "speaker": null,
+   "text": "the story."
+  },
+  {
+   "start": 2653.17,
+   "end": 2656.01,
+   "speaker": null,
+   "text": "And I think that you could probably say the same thing for Transformers."
+  },
+  {
+   "start": 2656.81,
+   "end": 2661.51,
+   "speaker": null,
+   "text": "So with the, a little bit ironically, and you've sort of kind of covered this territory a little"
+  },
+  {
+   "start": 2661.51,
+   "end": 2667.73,
+   "speaker": null,
+   "text": "bit with that last answer, Mike, from each of you, we usually finish the show really wanting"
+  },
+  {
+   "start": 2667.73,
+   "end": 2672.51,
+   "speaker": null,
+   "text": "to get perspectives from our guests on kind of what the future looks like."
+  },
+  {
+   "start": 2672.51,
+   "end": 2677.99,
+   "speaker": null,
+   "text": "And with each of you addressing kind of different areas, you probably have somewhat different"
+  },
+  {
+   "start": 2677.99,
+   "end": 2680.11,
+   "speaker": null,
+   "text": "answers based on your focus and stuff."
+  },
+  {
+   "start": 2680.21,
+   "end": 2685.07,
+   "speaker": null,
+   "text": "And Mike, recognizing that you've already kind of touched a little bit on the future, but"
+  },
+  {
+   "start": 2685.07,
+   "end": 2690.01,
+   "speaker": null,
+   "text": "I'm actually, despite your, uh, your comment about not making predictions that might prove"
+  },
+  {
+   "start": 2690.01,
+   "end": 2694.13,
+   "speaker": null,
+   "text": "falsified in your lifetime, uh, I'm going to ask you both to kind of do that."
+  },
+  {
+   "start": 2694.25,
+   "end": 2698.59,
+   "speaker": null,
+   "text": "If you're looking out and I'll let you kind of decide on what timeframe works for you."
+  },
+  {
+   "start": 2698.59,
+   "end": 2704.73,
+   "speaker": null,
+   "text": "Uh, but maybe, you know, beyond the short term waxing poetic a little possibly, uh,"
+  },
+  {
+   "start": 2704.73,
+   "end": 2708.79,
+   "speaker": null,
+   "text": "and trying to say, you know, what would you, what do you think you're going to see?"
+  },
+  {
+   "start": 2708.89,
+   "end": 2714.23,
+   "speaker": null,
+   "text": "What, what do you want to see and how might your various jobs and how your company serves"
+  },
+  {
+   "start": 2714.23,
+   "end": 2719.51,
+   "speaker": null,
+   "text": "customers you know how do you see this fast moving their twists and turns all on the way"
+  },
+  {
+   "start": 2719.51,
+   "end": 2724.43,
+   "speaker": null,
+   "text": "that catch us all by surprise how do you see that playing out from each of you matt if you could uh"
+  },
+  {
+   "start": 2724.43,
+   "end": 2729.27,
+   "speaker": null,
+   "text": "if you could lead off and then mike i'll come back to you uh for that i think what's most exciting"
+  },
+  {
+   "start": 2729.27,
+   "end": 2733.93,
+   "speaker": null,
+   "text": "about this i mean when i grew up i remember when we first got the internet and like it was like the"
+  },
+  {
+   "start": 2733.93,
+   "end": 2738.79,
+   "speaker": null,
+   "text": "first isp out there and there was like a dial-up modem and there was like a bbs like it was just"
+  },
+  {
+   "start": 2738.79,
+   "end": 2742.91,
+   "speaker": null,
+   "text": "that was like the first wave of technology to me and like that's how i got into this field"
+  },
+  {
+   "start": 2742.91,
+   "end": 2747.89,
+   "speaker": null,
+   "text": "and then I feel like the mobile revolution caught me by surprise like I think at the moment like I"
+  },
+  {
+   "start": 2747.89,
+   "end": 2751.49,
+   "speaker": null,
+   "text": "knew when the first iPhone came out I was like I need to have one of those but what I didn't"
+  },
+  {
+   "start": 2751.49,
+   "end": 2757.07,
+   "speaker": null,
+   "text": "expect was like how much the world would change after that and it feels like this time around I"
+  },
+  {
+   "start": 2757.07,
+   "end": 2761.73,
+   "speaker": null,
+   "text": "wasn't a big believer in web 3 I was like what is this web 3 business but like I feel like this"
+  },
+  {
+   "start": 2761.73,
+   "end": 2767.11,
+   "speaker": null,
+   "text": "is again that same kind of shift um so I'm just gonna ignore web 3 I think this is the real web"
+  },
+  {
+   "start": 2767.11,
+   "end": 2771.27,
+   "speaker": null,
+   "text": "3 it's AI and so like how does this play out right like I don't think what's different this"
+  },
+  {
+   "start": 2771.27,
+   "end": 2776.09,
+   "speaker": null,
+   "text": "time is that like for the last i don't know 70 years that we've had computers like we as humans"
+  },
+  {
+   "start": 2776.09,
+   "end": 2781.29,
+   "speaker": null,
+   "text": "have had to conform to like how computers work like at first we wrote assembly code at first we"
+  },
+  {
+   "start": 2781.29,
+   "end": 2785.89,
+   "speaker": null,
+   "text": "wrote like literally bits then we wrote assembly code then we're like well maybe we should have"
+  },
+  {
+   "start": 2785.89,
+   "end": 2790.67,
+   "speaker": null,
+   "text": "languages and it's like okay so we're slowly crawling there and then the next revolution is"
+  },
+  {
+   "start": 2790.67,
+   "end": 2794.19,
+   "speaker": null,
+   "text": "like oh we should have point and click and so these boxes and so now we have a world where"
+  },
+  {
+   "start": 2794.19,
+   "end": 2798.45,
+   "speaker": null,
+   "text": "everybody spends you know eight hours a day clicking on little colored boxes and then typing"
+  },
+  {
+   "start": 2798.45,
+   "end": 2803.49,
+   "speaker": null,
+   "text": "to other colored boxes like characters on a keyboard and I think what's what's fascinating"
+  },
+  {
+   "start": 2803.49,
+   "end": 2808.75,
+   "speaker": null,
+   "text": "to me is that we've become we've shaped who we are to conform to how computers work today"
+  },
+  {
+   "start": 2808.75,
+   "end": 2813.97,
+   "speaker": null,
+   "text": "but I think this point in time and I'm sorry I'm giving me 10 years out from now no it's fine all"
+  },
+  {
+   "start": 2813.97,
+   "end": 2818.55,
+   "speaker": null,
+   "text": "that's gonna change like I think that whole like all these browsers that we click buttons on to"
+  },
+  {
+   "start": 2818.55,
+   "end": 2823.69,
+   "speaker": null,
+   "text": "like set settings like all that is gonna go away I think it's gonna be that we interact with like"
+  },
+  {
+   "start": 2823.69,
+   "end": 2828.89,
+   "speaker": null,
+   "text": "an agent or some you know amorphous entity that it's like and instead of you know listing all the"
+  },
+  {
+   "start": 2828.89,
+   "end": 2833.51,
+   "speaker": null,
+   "text": "steps of like first search for this then click on this link then do this thing it's like be like i"
+  },
+  {
+   "start": 2833.51,
+   "end": 2837.09,
+   "speaker": null,
+   "text": "would like to buy a box of toothpaste and it's like the agent's like great do you want to buy"
+  },
+  {
+   "start": 2837.09,
+   "end": 2841.57,
+   "speaker": null,
+   "text": "one for that ships tomorrow or do you want one that's like cheaper but ships next week and you're"
+  },
+  {
+   "start": 2841.57,
+   "end": 2845.91,
+   "speaker": null,
+   "text": "like the cheaper one and then it's like done right you didn't fill out a credit card form you"
+  },
+  {
+   "start": 2845.91,
+   "end": 2850.27,
+   "speaker": null,
+   "text": "didn't click through 10 sites you didn't do any of that so like i'm gonna put my bet on that it's"
+  },
+  {
+   "start": 2850.27,
+   "end": 2852.83,
+   "speaker": null,
+   "text": "Like, I just think the web will change again."
+  },
+  {
+   "start": 2853.03,
+   "end": 2855.35,
+   "speaker": null,
+   "text": "Like, I think we've gotten so used to SaaS and all these models."
+  },
+  {
+   "start": 2855.35,
+   "end": 2857.51,
+   "speaker": null,
+   "text": "And like, I'm just, I don't know how long it's going to take."
+  },
+  {
+   "start": 2857.57,
+   "end": 2858.55,
+   "speaker": null,
+   "text": "That's why I'm like 10 years out."
+  },
+  {
+   "start": 2858.61,
+   "end": 2858.85,
+   "speaker": null,
+   "text": "I don't know."
+  },
+  {
+   "start": 2858.95,
+   "end": 2861.35,
+   "speaker": null,
+   "text": "It might be three years out, but it might also be 20."
+  },
+  {
+   "start": 2861.67,
+   "end": 2864.69,
+   "speaker": null,
+   "text": "But I don't think we're going to be typing in boxes in 20 years from now."
+  },
+  {
+   "start": 2865.37,
+   "end": 2865.75,
+   "speaker": null,
+   "text": "Good answer."
+  },
+  {
+   "start": 2866.53,
+   "end": 2867.53,
+   "speaker": null,
+   "text": "Mike, back to you."
+  },
+  {
+   "start": 2868.05,
+   "end": 2870.99,
+   "speaker": null,
+   "text": "Yeah, I think I'm going to flank this from both directions."
+  },
+  {
+   "start": 2872.21,
+   "end": 2877.87,
+   "speaker": null,
+   "text": "So I spent a little bit of time in the self-driving space years ago."
+  },
+  {
+   "start": 2877.87,
+   "end": 2886.11,
+   "speaker": null,
+   "text": "and this was during the uh the i think the maximum hype period for self-driving where um you know"
+  },
+  {
+   "start": 2886.11,
+   "end": 2891.21,
+   "speaker": null,
+   "text": "everyone i talked to said oh well people won't even need to drive in five years and this was"
+  },
+  {
+   "start": 2891.21,
+   "end": 2898.23,
+   "speaker": null,
+   "text": "more than five years ago and on the one hand just across the bay waymo is giving rides to people"
+  },
+  {
+   "start": 2898.23,
+   "end": 2903.17,
+   "speaker": null,
+   "text": "right not at scale yet but it is right for sure you know a lot of people said my son would never"
+  },
+  {
+   "start": 2903.17,
+   "end": 2909.75,
+   "speaker": null,
+   "text": "need to get a license and he's about to get his driver's permit, right? So just to draw an analogy,"
+  },
+  {
+   "start": 2910.09,
+   "end": 2913.95,
+   "speaker": null,
+   "text": "I think it's reasonable to expect what Matt is expecting of having kind of like a self-driving"
+  },
+  {
+   "start": 2913.95,
+   "end": 2918.25,
+   "speaker": null,
+   "text": "assistant that can do that. I have all the respect for Matt in the world because he was"
+  },
+  {
+   "start": 2918.25,
+   "end": 2923.21,
+   "speaker": null,
+   "text": "careful about how he's going to do the time, not five years or whatever. There's probably going to"
+  },
+  {
+   "start": 2923.21,
+   "end": 2930.59,
+   "speaker": null,
+   "text": "be a little bit of difficulty smoothing down the edges for that. And luckily, a crash with"
+  },
+  {
+   "start": 2930.59,
+   "end": 2935.65,
+   "speaker": null,
+   "text": "a self-driving assistant is all far less dangerous than a self-driving car."
+  },
+  {
+   "start": 2935.81,
+   "end": 2938.85,
+   "speaker": null,
+   "text": "So it could be that we get imperfect models there."
+  },
+  {
+   "start": 2939.37,
+   "end": 2941.19,
+   "speaker": null,
+   "text": "I'll take an extra five boxes of toothpaste."
+  },
+  {
+   "start": 2941.43,
+   "end": 2942.93,
+   "speaker": null,
+   "text": "That seems like I'm okay for the person now."
+  },
+  {
+   "start": 2943.85,
+   "end": 2949.41,
+   "speaker": null,
+   "text": "So that's one side of flanking it is, you know, we very well will, right?"
+  },
+  {
+   "start": 2949.45,
+   "end": 2955.61,
+   "speaker": null,
+   "text": "There will be a self-driving moment for these assistants and how long out is completely on"
+  },
+  {
+   "start": 2955.61,
+   "end": 2958.81,
+   "speaker": null,
+   "text": "the same page with Matt, but that's, you know, we're going to hit some bumps before we actually"
+  },
+  {
+   "start": 2958.81,
+   "end": 2959.27,
+   "speaker": null,
+   "text": "get there."
+  },
+  {
+   "start": 2959.27,
+   "end": 2971.59,
+   "speaker": null,
+   "text": "One thing that I feel very confident of is that we are going to change the way we organize and access and utilize information."
+  },
+  {
+   "start": 2971.97,
+   "end": 2982.63,
+   "speaker": null,
+   "text": "This is going to be a forcing function that we really haven't seen since early search days for the Internet, which is also a way of just completely transforming how we organize and access information."
+  },
+  {
+   "start": 2982.63,
+   "end": 2993.13,
+   "speaker": null,
+   "text": "And, you know, a lot of people you will talk to will already say that they go to their favorite LLM first before they go to a search experience."
+  },
+  {
+   "start": 2993.53,
+   "end": 3000.51,
+   "speaker": null,
+   "text": "And there are also a whole host of product and interface and questions like that about what's going to be the best way of doing this."
+  },
+  {
+   "start": 3000.51,
+   "end": 3019.35,
+   "speaker": null,
+   "text": "But it is also, once again, piggybacking on something that Matt said, it is incredibly significant that we are now speaking in the same language, quite literally, when we want to access and refine the information we're looking for."
+  },
+  {
+   "start": 3019.43,
+   "end": 3021.59,
+   "speaker": null,
+   "text": "And that's something that's really never happened before."
+  },
+  {
+   "start": 3022.37,
+   "end": 3022.81,
+   "speaker": null,
+   "text": "Well said."
+  },
+  {
+   "start": 3023.51,
+   "end": 3026.23,
+   "speaker": null,
+   "text": "Well, gentlemen, thank you very much for coming on the show."
+  },
+  {
+   "start": 3026.31,
+   "end": 3027.39,
+   "speaker": null,
+   "text": "It was really interesting."
+  },
+  {
+   "start": 3028.11,
+   "end": 3029.27,
+   "speaker": null,
+   "text": "I learned a lot."
+  },
+  {
+   "start": 3029.27,
+   "end": 3032.27,
+   "speaker": null,
+   "text": "And thanks for sharing your perspectives going forward."
+  },
+  {
+   "start": 3032.37,
+   "end": 3037.83,
+   "speaker": null,
+   "text": "I hope you guys will come back as things evolve and you have more things that you want to share"
+  },
+  {
+   "start": 3037.83,
+   "end": 3038.85,
+   "speaker": null,
+   "text": "with the audience."
+  },
+  {
+   "start": 3039.11,
+   "end": 3040.03,
+   "speaker": null,
+   "text": "Thanks for coming on."
+  },
+  {
+   "start": 3040.51,
+   "end": 3041.03,
+   "speaker": null,
+   "text": "I'd be happy to."
+  },
+  {
+   "start": 3041.13,
+   "end": 3041.59,
+   "speaker": null,
+   "text": "Thanks, Chris."
+  },
+  {
+   "start": 3041.77,
+   "end": 3042.27,
+   "speaker": null,
+   "text": "Thanks, Chris."
+  },
+  {
+   "start": 3044.71,
+   "end": 3050.5,
+   "speaker": null,
+   "text": "All right."
+  },
+  {
+   "start": 3050.76,
+   "end": 3052.68,
+   "speaker": null,
+   "text": "That is our show for this week."
+  },
+  {
+   "start": 3053.06,
+   "end": 3058.98,
+   "speaker": null,
+   "text": "If you haven't checked out our ChangeLog newsletter, head to changelog.com slash news."
+  },
+  {
+   "start": 3058.98,
+   "end": 3066.42,
+   "speaker": null,
+   "text": "there you'll find 29 reasons yes 29 reasons why you should subscribe i'll tell you reason number"
+  },
+  {
+   "start": 3066.42,
+   "end": 3072.38,
+   "speaker": null,
+   "text": "17 you might actually start looking forward to mondays sounds like somebody's got a case of the"
+  },
+  {
+   "start": 3072.38,
+   "end": 3079.22,
+   "speaker": null,
+   "text": "mondays 28 more reasons are waiting for you at changelog.com slash news thanks again to our"
+  },
+  {
+   "start": 3079.22,
+   "end": 3085.08,
+   "speaker": null,
+   "text": "partners at fly.io to break master cylinder for the beats and to you for listening that is all for"
+  },
+  {
+   "start": 3085.08,
+   "end": 3086.98,
+   "speaker": null,
+   "text": "now but we'll talk to you again next time"
+  }
+ ]
+}

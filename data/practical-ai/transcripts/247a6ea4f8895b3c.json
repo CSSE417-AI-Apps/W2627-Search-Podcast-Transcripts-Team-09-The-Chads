@@ -1,0 +1,3330 @@
+{
+ "filename": "247a6ea4f8895b3c",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Video generation with realistic motion"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: We seem to be experiencing a surge of video generation tools, models, and applications. However, video generation models generally struggle with some basic physics, like realistic walking motion. This leaves some generated videos lacking true motion with disappointing,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "simplistic panning camera views. Genmo is focused on the motion side of video generation and has released some of the best open models. Paras joins us to discuss video generation and their journey at Genmo. Sponsors: Domo – The AI and data products platform. Strengthen your entire data journey with"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Domo’s AI and data products. Featuring: Paras Jain – LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Genmo Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 3.63,
+   "end": 11.45,
+   "speaker": null,
+   "text": "Welcome to Practical AI, the podcast that makes artificial intelligence practical, productive, and accessible to all."
+  },
+  {
+   "start": 11.83,
+   "end": 14.47,
+   "speaker": null,
+   "text": "If you like this show, you will love The Change Log."
+  },
+  {
+   "start": 14.67,
+   "end": 21.37,
+   "speaker": null,
+   "text": "It's news on Mondays, deep technical interviews on Wednesdays, and on Fridays, an awesome talk show for your weekend enjoyment."
+  },
+  {
+   "start": 21.85,
+   "end": 25.83,
+   "speaker": null,
+   "text": "Find us by searching for The Change Log wherever you get your podcasts."
+  },
+  {
+   "start": 26.05,
+   "end": 28.33,
+   "speaker": null,
+   "text": "Thanks to our partners at Fly.io."
+  },
+  {
+   "start": 28.69,
+   "end": 31.09,
+   "speaker": null,
+   "text": "Launch your AI apps in five minutes or less."
+  },
+  {
+   "start": 31.39,
+   "end": 33.33,
+   "speaker": null,
+   "text": "Learn how at Fly.io."
+  },
+  {
+   "start": 33.63,
+   "end": 52.9,
+   "speaker": null,
+   "text": "Welcome to another episode of the Practical AI Podcast. This is Daniel Whitenack. I am CEO at"
+  },
+  {
+   "start": 52.9,
+   "end": 59.76,
+   "speaker": null,
+   "text": "Prediction Guard, and I'm joined as always by my co-host, Chris Benson, who is a principal AI"
+  },
+  {
+   "start": 59.76,
+   "end": 62.34,
+   "speaker": null,
+   "text": "research engineer at Lockheed Martin. How are you doing, Chris?"
+  },
+  {
+   "start": 62.72,
+   "end": 66.4,
+   "speaker": null,
+   "text": "Doing great. Happy New Year. This is our first show of 2025."
+  },
+  {
+   "start": 66.84,
+   "end": 73.18,
+   "speaker": null,
+   "text": "Happy New Year. Yeah, this is the first one we're recording for the year. First time"
+  },
+  {
+   "start": 73.18,
+   "end": 80.4,
+   "speaker": null,
+   "text": "jumping back on the mics to talk about AI and definitely something that I think will be a"
+  },
+  {
+   "start": 80.4,
+   "end": 89.54,
+   "speaker": null,
+   "text": "theme in 2025, which will be, of course, multimodal AI in general. But I think something"
+  },
+  {
+   "start": 89.54,
+   "end": 96.64,
+   "speaker": null,
+   "text": "that a lot of people are wondering where it's going to go, I guess, in 2025, which is video"
+  },
+  {
+   "start": 96.64,
+   "end": 104.96,
+   "speaker": null,
+   "text": "generation. So we're very pleased to have Paras Jain with us today, who's CEO at Genmo. How you"
+  },
+  {
+   "start": 104.96,
+   "end": 110.16,
+   "speaker": null,
+   "text": "doing? I'm doing great. Happy New Year, everyone. It's really wonderful to be here. Yeah, welcome."
+  },
+  {
+   "start": 110.52,
+   "end": 114.78,
+   "speaker": null,
+   "text": "I know we've been trying to make this one happen for a little while, and I think the timing"
+  },
+  {
+   "start": 114.78,
+   "end": 120.68,
+   "speaker": null,
+   "text": "worked out well because, like I say, people are thinking a lot about video generation and"
+  },
+  {
+   "start": 120.68,
+   "end": 128.6,
+   "speaker": null,
+   "text": "how that will evolve in 2025. Maybe from someone that's working in this area and has been thinking"
+  },
+  {
+   "start": 128.6,
+   "end": 134.5,
+   "speaker": null,
+   "text": "about it deeply, maybe, you know, a lot of people, listeners have just started thinking about this"
+  },
+  {
+   "start": 134.5,
+   "end": 139.86,
+   "speaker": null,
+   "text": "topic recently, but you've been thinking about it deeply for some time. Could you give us a little"
+  },
+  {
+   "start": 139.86,
+   "end": 147.04,
+   "speaker": null,
+   "text": "bit of a sense of kind of what happened, what led up to video generation and kind of where it is in"
+  },
+  {
+   "start": 147.04,
+   "end": 152.98,
+   "speaker": null,
+   "text": "2024. And then kind of as we're entering this new year, what's the current state of video"
+  },
+  {
+   "start": 152.98,
+   "end": 158.82,
+   "speaker": null,
+   "text": "generation, I guess, more generally in terms of what people can access in actually released"
+  },
+  {
+   "start": 158.82,
+   "end": 164.08,
+   "speaker": null,
+   "text": "systems or released models? Yeah, absolutely. There's been a long path to kind of where we"
+  },
+  {
+   "start": 164.08,
+   "end": 169.42,
+   "speaker": null,
+   "text": "are today. I think, you know, given so much excitement in what you might call the left brain"
+  },
+  {
+   "start": 169.42,
+   "end": 175.0,
+   "speaker": null,
+   "text": "of AI, that is like language models, reasoning, your O series of models. You know, I think the"
+  },
+  {
+   "start": 175.0,
+   "end": 179.9,
+   "speaker": null,
+   "text": "right brain has kind of lagged progress for quite a while, right? Like people didn't really"
+  },
+  {
+   "start": 179.9,
+   "end": 184.6,
+   "speaker": null,
+   "text": "widely use kind of creative AI at a huge scale. And I think video is the ultimate creative modality"
+  },
+  {
+   "start": 184.6,
+   "end": 189.02,
+   "speaker": null,
+   "text": "here, right? If you think about it, so much of how we communicate as humans is through visual"
+  },
+  {
+   "start": 189.02,
+   "end": 194.82,
+   "speaker": null,
+   "text": "mediums and specifically just video through motion. And so I think it's incredibly exciting"
+  },
+  {
+   "start": 194.82,
+   "end": 199.74,
+   "speaker": null,
+   "text": "in video being this ultimate form of creative multimodal synthesis. It was always really"
+  },
+  {
+   "start": 199.74,
+   "end": 204.42,
+   "speaker": null,
+   "text": "exciting, but the technology really kind of was far behind, I think, what people really wanted from"
+  },
+  {
+   "start": 204.42,
+   "end": 210.72,
+   "speaker": null,
+   "text": "And so it's interesting, my co-founder worked on some of the earliest image generation models and then 3D generation."
+  },
+  {
+   "start": 210.9,
+   "end": 214.68,
+   "speaker": null,
+   "text": "And then video was always this kind of big modality we wanted to target."
+  },
+  {
+   "start": 215.12,
+   "end": 222.24,
+   "speaker": null,
+   "text": "What I think was really interesting in 2023 and 2024 was first the development of the image generation, which is kind of a precursor to video."
+  },
+  {
+   "start": 222.42,
+   "end": 227.02,
+   "speaker": null,
+   "text": "But even then, the gap from image generation models to video generation models was always really big."
+  },
+  {
+   "start": 227.02,
+   "end": 232.04,
+   "speaker": null,
+   "text": "Because if you think about it, an image might have thousands of pixels or even a million pixels."
+  },
+  {
+   "start": 232.04,
+   "end": 236.2,
+   "speaker": null,
+   "text": "but a video would have you know hundreds of millions or even billion pixels in it in just"
+  },
+  {
+   "start": 236.2,
+   "end": 241.82,
+   "speaker": null,
+   "text": "a short clip and so there was a huge gap to cross i mean so compute has scaled a lot and that has"
+  },
+  {
+   "start": 241.82,
+   "end": 247.9,
+   "speaker": null,
+   "text": "enabled larger models and so i think you know top of mind since we last you know rescheduled this"
+  },
+  {
+   "start": 247.9,
+   "end": 251.68,
+   "speaker": null,
+   "text": "podcast sora came to market right and i think that was really exciting that was a watershed moment"
+  },
+  {
+   "start": 251.68,
+   "end": 255.58,
+   "speaker": null,
+   "text": "for a lot of people to kind of see what was possible with video generation and to me i think"
+  },
+  {
+   "start": 255.58,
+   "end": 260.36,
+   "speaker": null,
+   "text": "this is a really early bellwether of like you know what is to come i think we're still really early"
+  },
+  {
+   "start": 260.36,
+   "end": 266.24,
+   "speaker": null,
+   "text": "here. Yeah. And for those that don't know, Sora is from OpenAI, right? Yeah, correct. Yeah. And"
+  },
+  {
+   "start": 266.24,
+   "end": 273.36,
+   "speaker": null,
+   "text": "I mean, you talk about some of the some of the challenges with video generation being a kind of"
+  },
+  {
+   "start": 273.36,
+   "end": 280.3,
+   "speaker": null,
+   "text": "different animal. I know that some people might, you know, if they've been longtime listeners of the"
+  },
+  {
+   "start": 280.3,
+   "end": 287.84,
+   "speaker": null,
+   "text": "of the show, we've had episodes talking about kind of stable diffusion and these sorts of models for"
+  },
+  {
+   "start": 287.84,
+   "end": 298.48,
+   "speaker": null,
+   "text": "image generation. What are the main, I guess, if you want to be a video generation model builder,"
+  },
+  {
+   "start": 299.18,
+   "end": 306.36,
+   "speaker": null,
+   "text": "what do you have to think of differently, both in terms of the type of model that you would use,"
+  },
+  {
+   "start": 306.36,
+   "end": 313.32,
+   "speaker": null,
+   "text": "and also the process that you'd have to go through in terms of curating data and that sort of thing?"
+  },
+  {
+   "start": 313.32,
+   "end": 343.3,
+   "speaker": null,
+   "text": "Mm hmm. Yeah, I mean, I think first and foremost, video data is really data intensive, right? Like you just think about it compared to even images or text, like text is tiny images were more expensive, but video is like 100x more in terms of data volume in a short clip than you might have for images. And so when you think about training these models, that's really the most important challenge is how do you build architectures, and then systems that can scale to process large data sets. That was a big ball neck for the community. I mean, again, at Genmo, we've been innovating heavily to actually make that"
+  },
+  {
+   "start": 343.32,
+   "end": 347.86,
+   "speaker": null,
+   "text": "possible but i think this was why progress took a little bit longer than say for images or language"
+  },
+  {
+   "start": 347.86,
+   "end": 352.0,
+   "speaker": null,
+   "text": "to come to market for companies that are training this though like again they're having to curate"
+  },
+  {
+   "start": 352.0,
+   "end": 357.96,
+   "speaker": null,
+   "text": "massive scale data sets easily in the you know petabytes of data essentially just to pre-train"
+  },
+  {
+   "start": 357.96,
+   "end": 361.7,
+   "speaker": null,
+   "text": "these models and that's really intensive many practitioners are beginning to find these"
+  },
+  {
+   "start": 361.7,
+   "end": 366.32,
+   "speaker": null,
+   "text": "models too but even that remains more challenging than your stable diffusion for example that's got"
+  },
+  {
+   "start": 366.32,
+   "end": 372.24,
+   "speaker": null,
+   "text": "to make it hard for new entrants to come into the into the field just just the sheer volume of what"
+  },
+  {
+   "start": 372.24,
+   "end": 378.82,
+   "speaker": null,
+   "text": "you have to get set up ahead of time to handle that is probably, I would imagine, beyond what"
+  },
+  {
+   "start": 378.82,
+   "end": 384.56,
+   "speaker": null,
+   "text": "most organizations are really able to do unless they have specific expertise or experience in"
+  },
+  {
+   "start": 384.56,
+   "end": 388.56,
+   "speaker": null,
+   "text": "the area or something. Yeah, absolutely. I mean, it took us a long time to get ready to pre-train"
+  },
+  {
+   "start": 388.56,
+   "end": 392.7,
+   "speaker": null,
+   "text": "models. We'll talk about this more, but we open source to one of the state of VR video generation"
+  },
+  {
+   "start": 392.7,
+   "end": 397.46,
+   "speaker": null,
+   "text": "models. And part of the goal here was to kind of let other people have a chance, right? Let them"
+  },
+  {
+   "start": 397.46,
+   "end": 402.26,
+   "speaker": null,
+   "text": "pick up a model and begin to fine tune it. And they're kind of skipping past like a massive"
+  },
+  {
+   "start": 402.26,
+   "end": 405.6,
+   "speaker": null,
+   "text": "volume of technical infrastructure they otherwise would have needed to have built."
+  },
+  {
+   "start": 406.5,
+   "end": 412.72,
+   "speaker": null,
+   "text": "And maybe talk a little bit about that data side, because I know that this is one of the things"
+  },
+  {
+   "start": 412.72,
+   "end": 418.04,
+   "speaker": null,
+   "text": "that's been, I mean, it has been a struggle on the tech side, but I think especially on the"
+  },
+  {
+   "start": 418.04,
+   "end": 424.58,
+   "speaker": null,
+   "text": "image and video side where there's a lot of questions about, hey, well, where can you"
+  },
+  {
+   "start": 424.58,
+   "end": 430.64,
+   "speaker": null,
+   "text": "actually source all of this video and imagery and um you know what are the what are the rights"
+  },
+  {
+   "start": 430.64,
+   "end": 437.22,
+   "speaker": null,
+   "text": "associated with that but i also imagine there's there's definite curation that's needed in terms of"
+  },
+  {
+   "start": 437.22,
+   "end": 445.6,
+   "speaker": null,
+   "text": "like all these prompts that that i've seen people do with like oh generate this you know it's shot"
+  },
+  {
+   "start": 445.6,
+   "end": 452.7,
+   "speaker": null,
+   "text": "with a canon dslr or whatever like all all of that sort of thing has to be has to be curated on the"
+  },
+  {
+   "start": 452.7,
+   "end": 457.62,
+   "speaker": null,
+   "text": "on the prompt side as well so yeah could you could you talk a little bit about that that data"
+  },
+  {
+   "start": 457.62,
+   "end": 464.64,
+   "speaker": null,
+   "text": "curation and what the the source of that kind of where where you could even get videos and then"
+  },
+  {
+   "start": 464.64,
+   "end": 470.28,
+   "speaker": null,
+   "text": "and then the the curation process yeah i mean i think pre-training in general and that's true for"
+  },
+  {
+   "start": 470.28,
+   "end": 475.3,
+   "speaker": null,
+   "text": "image models text models audio models and videos they rely on like you know large volumes of"
+  },
+  {
+   "start": 475.3,
+   "end": 479.76,
+   "speaker": null,
+   "text": "internet scale data but i think what's uniquely challenging with video is it's just you know it's"
+  },
+  {
+   "start": 479.76,
+   "end": 482.34,
+   "speaker": null,
+   "text": "easy to kind of get drowned out in the noise, right?"
+  },
+  {
+   "start": 482.42,
+   "end": 484.52,
+   "speaker": null,
+   "text": "And one angle here that I think is really interesting"
+  },
+  {
+   "start": 484.52,
+   "end": 486.36,
+   "speaker": null,
+   "text": "that we, for example, zeroed in on"
+  },
+  {
+   "start": 486.36,
+   "end": 488.64,
+   "speaker": null,
+   "text": "was how do we learn high quality motion"
+  },
+  {
+   "start": 488.64,
+   "end": 489.36,
+   "speaker": null,
+   "text": "with a video model?"
+  },
+  {
+   "start": 489.42,
+   "end": 491.7,
+   "speaker": null,
+   "text": "And it turns out the vast majority of video you find"
+  },
+  {
+   "start": 491.7,
+   "end": 493.2,
+   "speaker": null,
+   "text": "on the internet doesn't move."
+  },
+  {
+   "start": 493.32,
+   "end": 495.9,
+   "speaker": null,
+   "text": "It's like a static object or it's someone talking."
+  },
+  {
+   "start": 496.04,
+   "end": 497.2,
+   "speaker": null,
+   "text": "And if you think about that,"
+  },
+  {
+   "start": 497.24,
+   "end": 498.92,
+   "speaker": null,
+   "text": "that doesn't actually teach a generative model"
+  },
+  {
+   "start": 498.92,
+   "end": 500.14,
+   "speaker": null,
+   "text": "about the world."
+  },
+  {
+   "start": 500.26,
+   "end": 501.24,
+   "speaker": null,
+   "text": "It doesn't teach it about physics."
+  },
+  {
+   "start": 501.3,
+   "end": 502.98,
+   "speaker": null,
+   "text": "It doesn't teach it about how objects interact."
+  },
+  {
+   "start": 503.04,
+   "end": 505.14,
+   "speaker": null,
+   "text": "And so it's not gonna learn strong reasoning."
+  },
+  {
+   "start": 505.28,
+   "end": 506.32,
+   "speaker": null,
+   "text": "And so the way we think about it,"
+  },
+  {
+   "start": 506.32,
+   "end": 508.34,
+   "speaker": null,
+   "text": "it's really the goal with a video model"
+  },
+  {
+   "start": 508.34,
+   "end": 513.86,
+   "speaker": null,
+   "text": "is to learn physics and realism and the laws that govern our world. And so you might think about"
+  },
+  {
+   "start": 513.86,
+   "end": 519.86,
+   "speaker": null,
+   "text": "inertia, mass, optics, you know, fluid dynamics, all these kind of base properties and how they"
+  },
+  {
+   "start": 519.86,
+   "end": 524.28,
+   "speaker": null,
+   "text": "all interact. That's really the goal with video generations to learn an engine that can simulate"
+  },
+  {
+   "start": 524.28,
+   "end": 528.4,
+   "speaker": null,
+   "text": "this because the output is a video and we can consume it. It's creative and it's beautiful."
+  },
+  {
+   "start": 528.54,
+   "end": 533.64,
+   "speaker": null,
+   "text": "But the hard step here is finding data that can really help you learn these base rules of kind"
+  },
+  {
+   "start": 533.64,
+   "end": 538.78,
+   "speaker": null,
+   "text": "of the world. And this was one of the most fundamental gaps we had across. It's kind of"
+  },
+  {
+   "start": 538.78,
+   "end": 543.62,
+   "speaker": null,
+   "text": "non-trivial. I'm kind of curious as, you know, as you're describing that, I would imagine"
+  },
+  {
+   "start": 543.62,
+   "end": 548.78,
+   "speaker": null,
+   "text": "that some things that you're training for are harder for the model to learn than other areas."
+  },
+  {
+   "start": 549.0,
+   "end": 553.5,
+   "speaker": null,
+   "text": "And that, I mean, if you think about just, you know, narrow it down to just, you know,"
+  },
+  {
+   "start": 553.56,
+   "end": 558.28,
+   "speaker": null,
+   "text": "animals and mammals and humans, and they move differently. And the, you know, the physiology"
+  },
+  {
+   "start": 558.28,
+   "end": 563.54,
+   "speaker": null,
+   "text": "and the anatomy is a bit different across those. And that all has to somehow be inferred by the"
+  },
+  {
+   "start": 563.54,
+   "end": 568.4,
+   "speaker": null,
+   "text": "model if they're going to make a video that's realistic what have you in your experience as you"
+  },
+  {
+   "start": 568.4,
+   "end": 572.74,
+   "speaker": null,
+   "text": "you know you talked about motion being so important stuff what are some of the harder things it's been"
+  },
+  {
+   "start": 572.74,
+   "end": 578.52,
+   "speaker": null,
+   "text": "to get right uh over time not just in where you're at today but like for the industry what"
+  },
+  {
+   "start": 578.52,
+   "end": 582.68,
+   "speaker": null,
+   "text": "is the industry and and maybe early on what have you struggled with yeah i think it's a really"
+  },
+  {
+   "start": 582.68,
+   "end": 587.5,
+   "speaker": null,
+   "text": "it's kind of funny that one of the test cases people use now to test different video generators"
+  },
+  {
+   "start": 587.5,
+   "end": 592.36,
+   "speaker": null,
+   "text": "is gymnastics and i think the reason for this there's hilarious videos online you'll see of"
+  },
+  {
+   "start": 592.36,
+   "end": 594.92,
+   "speaker": null,
+   "text": "of Sora or other video generators doing gymnastics."
+  },
+  {
+   "start": 595.16,
+   "end": 596.2,
+   "speaker": null,
+   "text": "And I think one of the answers"
+  },
+  {
+   "start": 596.2,
+   "end": 598.3,
+   "speaker": null,
+   "text": "is video generation models just can't do it now."
+  },
+  {
+   "start": 598.68,
+   "end": 600.38,
+   "speaker": null,
+   "text": "And it's really complex human motion."
+  },
+  {
+   "start": 600.86,
+   "end": 601.74,
+   "speaker": null,
+   "text": "It's really rare."
+  },
+  {
+   "start": 601.92,
+   "end": 603.76,
+   "speaker": null,
+   "text": "So you talk about data curation, for example,"
+  },
+  {
+   "start": 603.86,
+   "end": 606.56,
+   "speaker": null,
+   "text": "like there isn't that much complex motion"
+  },
+  {
+   "start": 606.56,
+   "end": 608.4,
+   "speaker": null,
+   "text": "where you see people like doing twists and twirls"
+  },
+  {
+   "start": 608.4,
+   "end": 611.06,
+   "speaker": null,
+   "text": "and backflips and stuff in nature, right?"
+  },
+  {
+   "start": 611.4,
+   "end": 612.72,
+   "speaker": null,
+   "text": "And so it's kind of interesting is like,"
+  },
+  {
+   "start": 613.2,
+   "end": 615.32,
+   "speaker": null,
+   "text": "that requires fundamental understanding"
+  },
+  {
+   "start": 615.32,
+   "end": 617.7,
+   "speaker": null,
+   "text": "of how human kinematics behave"
+  },
+  {
+   "start": 617.7,
+   "end": 618.98,
+   "speaker": null,
+   "text": "for you to simulate that properly"
+  },
+  {
+   "start": 618.98,
+   "end": 620.1,
+   "speaker": null,
+   "text": "without it feeling disturbing."
+  },
+  {
+   "start": 620.36,
+   "end": 622.26,
+   "speaker": null,
+   "text": "And so this has been one of the challenges"
+  },
+  {
+   "start": 622.26,
+   "end": 626.3,
+   "speaker": null,
+   "text": "for people i mean for example early on when we were training i mean we've gone through three"
+  },
+  {
+   "start": 626.3,
+   "end": 631.12,
+   "speaker": null,
+   "text": "fundamental pre-training foundational models in our history of a company and what's interesting"
+  },
+  {
+   "start": 631.12,
+   "end": 636.88,
+   "speaker": null,
+   "text": "with with with mochi which is our latest model in the prior one replay was uh walking was actually"
+  },
+  {
+   "start": 636.88,
+   "end": 641.7,
+   "speaker": null,
+   "text": "a really basic thing that was really hard to nail it turned out most video generators early in kind"
+  },
+  {
+   "start": 641.7,
+   "end": 647.52,
+   "speaker": null,
+   "text": "of early to mid 2023 they would make humans kind of hover as if they're hover crafts like their"
+  },
+  {
+   "start": 647.52,
+   "end": 651.24,
+   "speaker": null,
+   "text": "feet would not move they would just kind of levitate off the ground and move and so the"
+  },
+  {
+   "start": 651.24,
+   "end": 655.96,
+   "speaker": null,
+   "text": "models were not capable of synthesizing forget gymnastics just walking and so that was one of"
+  },
+  {
+   "start": 655.96,
+   "end": 660.12,
+   "speaker": null,
+   "text": "the critical watershed moments we had to cross for example as a company i would suggest that"
+  },
+  {
+   "start": 660.12,
+   "end": 663.68,
+   "speaker": null,
+   "text": "might have been some folks that had a little too much bourbon in their eggnog over the holidays"
+  },
+  {
+   "start": 663.68,
+   "end": 671.42,
+   "speaker": null,
+   "text": "right there kind of that floating thing i've definitely seen the like jedi vibe um which is"
+  },
+  {
+   "start": 671.42,
+   "end": 677.74,
+   "speaker": null,
+   "text": "kind of cool in one respect but not that awesome if you don't want it one thing here is i think like"
+  },
+  {
+   "start": 677.74,
+   "end": 682.4,
+   "speaker": null,
+   "text": "we've invested heavily in evaluation infrastructure at general. And as part of it's like, how do you"
+  },
+  {
+   "start": 682.4,
+   "end": 687.1,
+   "speaker": null,
+   "text": "benchmark these capabilities? Like one of the test cases we have is, you know, you might have"
+  },
+  {
+   "start": 687.1,
+   "end": 691.26,
+   "speaker": null,
+   "text": "a woman drinking a glass of water with ice and you want to look that, hey, there's the ice move"
+  },
+  {
+   "start": 691.26,
+   "end": 695.44,
+   "speaker": null,
+   "text": "realistically, there's a water flow. But also like, you know, what's interesting is once in a blue"
+  },
+  {
+   "start": 695.44,
+   "end": 699.76,
+   "speaker": null,
+   "text": "moon, like the character will try to drink the water through the side of the glass, which is"
+  },
+  {
+   "start": 699.76,
+   "end": 702.94,
+   "speaker": null,
+   "text": "just not physically consistent. And you'll actually see this with some of our competitor"
+  },
+  {
+   "start": 702.94,
+   "end": 707.08,
+   "speaker": null,
+   "text": "models. It's something we had been trying to develop. And I think just that isolated test"
+  },
+  {
+   "start": 707.08,
+   "end": 711.56,
+   "speaker": null,
+   "text": "case alone communicates a lot about the video generation models capability to just understand"
+  },
+  {
+   "start": 711.56,
+   "end": 715.78,
+   "speaker": null,
+   "text": "the laws of, of, of reality, right? Like it's kind of, yeah, it's a Jedi mind trick. Like you just"
+  },
+  {
+   "start": 715.78,
+   "end": 722.88,
+   "speaker": null,
+   "text": "cannot, you should not be able to do that. Right. How, um, like when you're using those test cases"
+  },
+  {
+   "start": 722.88,
+   "end": 729.62,
+   "speaker": null,
+   "text": "that you've developed, is that a lot of human review or how, how does that, like, how do you"
+  },
+  {
+   "start": 729.62,
+   "end": 735.94,
+   "speaker": null,
+   "text": "create kind of the, the tooling around that? Because I know there's sort of like comparisons"
+  },
+  {
+   "start": 735.94,
+   "end": 741.74,
+   "speaker": null,
+   "text": "between this image and that image, right, or this frame and that frame, and you can compare"
+  },
+  {
+   "start": 741.74,
+   "end": 749.14,
+   "speaker": null,
+   "text": "closeness and all of that. But there could be a lot of sort of closeness in the overall image."
+  },
+  {
+   "start": 749.26,
+   "end": 755.38,
+   "speaker": null,
+   "text": "But if the woman is drinking from the side of the glass, there's kind of a major failure moment,"
+  },
+  {
+   "start": 755.38,
+   "end": 761.8,
+   "speaker": null,
+   "text": "even though maybe everything around is really good. Yeah, I mean, look, there's a lack of"
+  },
+  {
+   "start": 761.8,
+   "end": 765.36,
+   "speaker": null,
+   "text": "external publicly available quantitative benchmarks. I think one of the ones that are"
+  },
+  {
+   "start": 765.36,
+   "end": 769.18,
+   "speaker": null,
+   "text": "publicly available are there these leaderboards or artificial analysis has a video generation"
+  },
+  {
+   "start": 769.18,
+   "end": 773.04,
+   "speaker": null,
+   "text": "leaderboard i mean we are the number one open source model and kind of neck and neck with"
+  },
+  {
+   "start": 773.04,
+   "end": 776.64,
+   "speaker": null,
+   "text": "closed models there and that's just human preferences hundreds of thousands of people"
+  },
+  {
+   "start": 776.64,
+   "end": 779.9,
+   "speaker": null,
+   "text": "look at two videos side by side and they say this one's better or this one's better and you kind of"
+  },
+  {
+   "start": 779.9,
+   "end": 785.06,
+   "speaker": null,
+   "text": "get like a chest style elo rating and i think this has been one of the best or better public"
+  },
+  {
+   "start": 785.06,
+   "end": 789.38,
+   "speaker": null,
+   "text": "benchmarks um you know internally one of the ways we think about this though is as we're measuring"
+  },
+  {
+   "start": 789.38,
+   "end": 793.52,
+   "speaker": null,
+   "text": "these capabilities such as world understanding and physics it's very hard for a human actually"
+  },
+  {
+   "start": 793.52,
+   "end": 797.56,
+   "speaker": null,
+   "text": "to rate by that it turns out like when we as humans look at two videos side by side and you're"
+  },
+  {
+   "start": 797.56,
+   "end": 801.66,
+   "speaker": null,
+   "text": "saying which one do you prefer you often prefer the one that might have slightly higher resolution"
+  },
+  {
+   "start": 801.66,
+   "end": 804.9,
+   "speaker": null,
+   "text": "or more detail but if you actually think about if i'm going to use this in an actual production"
+  },
+  {
+   "start": 804.9,
+   "end": 809.32,
+   "speaker": null,
+   "text": "application like film production or gaming or something else like i probably actually care"
+  },
+  {
+   "start": 809.32,
+   "end": 814.22,
+   "speaker": null,
+   "text": "more about the motion and so we actually have to override the human intuition your first order"
+  },
+  {
+   "start": 814.22,
+   "end": 821.32,
+   "speaker": null,
+   "text": "intuition to say select for detail and use these test cases sort of like functional testing of how"
+  },
+  {
+   "start": 821.32,
+   "end": 825.06,
+   "speaker": null,
+   "text": "we can measure these capabilities you know i in my career i started out actually in self-driving"
+  },
+  {
+   "start": 825.06,
+   "end": 828.88,
+   "speaker": null,
+   "text": "i worked at one of the early companies applying deep learning to self-driving perception and"
+  },
+  {
+   "start": 828.88,
+   "end": 833.0,
+   "speaker": null,
+   "text": "you know i took a lot i take a lot of inspiration to how we built functional safety testing for"
+  },
+  {
+   "start": 833.0,
+   "end": 837.28,
+   "speaker": null,
+   "text": "example for deep learning systems right and in that way you're going to enumerate these test"
+  },
+  {
+   "start": 837.28,
+   "end": 841.64,
+   "speaker": null,
+   "text": "cases and use cases and you can actually say yes or no do you kind of pass that that test case"
+  },
+  {
+   "start": 841.64,
+   "end": 845.88,
+   "speaker": null,
+   "text": "scenario right and so you know whether it's a human has to do that review and we're starting"
+  },
+  {
+   "start": 845.88,
+   "end": 850.48,
+   "speaker": null,
+   "text": "to develop more automated metrics i mean it's just producing more structured forms of valuation i"
+  },
+  {
+   "start": 850.48,
+   "end": 854.34,
+   "speaker": null,
+   "text": "think are really important because otherwise the world is just too intricate for us to test"
+  },
+  {
+   "start": 854.34,
+   "end": 858.72,
+   "speaker": null,
+   "text": "everything right so we have to kind of go use case by use case and just measure progress and it turns"
+  },
+  {
+   "start": 858.72,
+   "end": 862.66,
+   "speaker": null,
+   "text": "out as you scale the models on scale the data sets we begin to see percentage completion rates"
+  },
+  {
+   "start": 862.66,
+   "end": 879.81,
+   "speaker": null,
+   "text": "improve and this gives us a semi-quantitative benchmark of progress well friends ai is"
+  },
+  {
+   "start": 879.81,
+   "end": 884.87,
+   "speaker": null,
+   "text": "transforming how we do business but we need ai solutions that are not only ambitious but practical"
+  },
+  {
+   "start": 884.87,
+   "end": 890.45,
+   "speaker": null,
+   "text": "and adaptable too that's where domos ai and data products platform comes into play it's built for"
+  },
+  {
+   "start": 890.45,
+   "end": 896.09,
+   "speaker": null,
+   "text": "the challenges of today's AI landscape. With Domo, you and your team can channel AI and data"
+  },
+  {
+   "start": 896.09,
+   "end": 900.67,
+   "speaker": null,
+   "text": "into innovative uses that deliver measurable impact. While many companies focus on narrow"
+  },
+  {
+   "start": 900.67,
+   "end": 906.95,
+   "speaker": null,
+   "text": "applications or single model solutions, Domo's all-in-one platform is more robust with trustworthy"
+  },
+  {
+   "start": 906.95,
+   "end": 913.09,
+   "speaker": null,
+   "text": "AI results without having to overhaul your entire data infrastructure, secure AI agents that"
+  },
+  {
+   "start": 913.09,
+   "end": 918.05,
+   "speaker": null,
+   "text": "connect, prepare, and automate your workflows, helping you and your team to gain insights,"
+  },
+  {
+   "start": 918.05,
+   "end": 923.93,
+   "speaker": null,
+   "text": "receive alerts, and act with ease through guided apps tailored to your role and the flexibility to"
+  },
+  {
+   "start": 923.93,
+   "end": 929.03,
+   "speaker": null,
+   "text": "choose which AI models you want to use. So Domo goes beyond productivity. It's designed to transform"
+  },
+  {
+   "start": 929.03,
+   "end": 934.11,
+   "speaker": null,
+   "text": "your processes, helping you make smarter and faster decisions that drive real growth. And it's"
+  },
+  {
+   "start": 934.11,
+   "end": 941.19,
+   "speaker": null,
+   "text": "all powered by Domo's trust, flexibility, and years of expertise in data and AI innovation. And of"
+  },
+  {
+   "start": 941.19,
+   "end": 945.49,
+   "speaker": null,
+   "text": "course, the best companies rely on Domo to make smarter decisions. See how Domo can unlock your"
+  },
+  {
+   "start": 945.49,
+   "end": 954.03,
+   "speaker": null,
+   "text": "data's full potential, learn more at ai.domo.com. That's ai.domo.com."
+  },
+  {
+   "start": 954.41,
+   "end": 967.95,
+   "speaker": null,
+   "text": "So Paras, I'm wondering, you mentioned this kind of history of pre-training at Genmo and the most"
+  },
+  {
+   "start": 967.95,
+   "end": 971.97,
+   "speaker": null,
+   "text": "recent model, which of course we want to talk about, but I'm sure that that most recent model"
+  },
+  {
+   "start": 971.97,
+   "end": 978.65,
+   "speaker": null,
+   "text": "is informed by things that you tried in the past and kind of your history there. So could you give"
+  },
+  {
+   "start": 978.65,
+   "end": 985.85,
+   "speaker": null,
+   "text": "a little bit of a snapshot of kind of the history of your team and how they, how they approached"
+  },
+  {
+   "start": 985.85,
+   "end": 991.37,
+   "speaker": null,
+   "text": "this problem, how you all approach this problem and the kind of generations that you went through"
+  },
+  {
+   "start": 991.37,
+   "end": 996.97,
+   "speaker": null,
+   "text": "with that? Absolutely. Um, so we're just about two years old at this point. Uh, we actually"
+  },
+  {
+   "start": 996.97,
+   "end": 1003.21,
+   "speaker": null,
+   "text": "started working on a company Christmas, 2022. So it was a holiday and there was a Jay and my, uh,"
+  },
+  {
+   "start": 1003.21,
+   "end": 1007.15,
+   "speaker": null,
+   "text": "I were both the co-founders of the company. First and foremost, we're brothers. I think that's"
+  },
+  {
+   "start": 1007.15,
+   "end": 1011.73,
+   "speaker": null,
+   "text": "really unique. That's awesome. So, you know, and we didn't really plan to start a company with"
+  },
+  {
+   "start": 1011.73,
+   "end": 1014.87,
+   "speaker": null,
+   "text": "brothers. I mean, it's a little weird. I mean, it's like, you know, normally you have sibling"
+  },
+  {
+   "start": 1014.87,
+   "end": 1018.61,
+   "speaker": null,
+   "text": "rivalries and things like that. I don't know. We didn't have much of that, but it turned out our"
+  },
+  {
+   "start": 1018.61,
+   "end": 1022.71,
+   "speaker": null,
+   "text": "skill sets were super complimentary. Both of us were doing our PhDs in UC Berkeley. I was working"
+  },
+  {
+   "start": 1022.71,
+   "end": 1027.47,
+   "speaker": null,
+   "text": "on large scale distributed systems, you know, in the UC Berkeley AMP lab and Rise lab. And this is"
+  },
+  {
+   "start": 1027.47,
+   "end": 1034.09,
+   "speaker": null,
+   "text": "the same lab that created Apache Spark and, you know, Ray and the AnyScale project. And so really"
+  },
+  {
+   "start": 1034.09,
+   "end": 1037.89,
+   "speaker": null,
+   "text": "hardcore machine learning systems for scaling large language models. That was what my"
+  },
+  {
+   "start": 1037.89,
+   "end": 1042.81,
+   "speaker": null,
+   "text": "dissertation topic was on. And concurrent to that, Ajay was working on the foundations of"
+  },
+  {
+   "start": 1042.81,
+   "end": 1048.77,
+   "speaker": null,
+   "text": "modern image generation. So, you know, he had joined Berkeley to work on early image generation"
+  },
+  {
+   "start": 1048.77,
+   "end": 1054.35,
+   "speaker": null,
+   "text": "models. This is kind of like in your Gann era. And I think for him, one deeply unsatisfying thing"
+  },
+  {
+   "start": 1054.35,
+   "end": 1058.63,
+   "speaker": null,
+   "text": "was a generative adversarial network was like a mirage. It wasn't actually like a grounded loss"
+  },
+  {
+   "start": 1058.63,
+   "end": 1063.85,
+   "speaker": null,
+   "text": "objective that was learning real motion or dynamics. It kind of was like this game, but"
+  },
+  {
+   "start": 1063.85,
+   "end": 1066.07,
+   "speaker": null,
+   "text": "But you got image generation and side artifacts."
+  },
+  {
+   "start": 1066.43,
+   "end": 1078.73,
+   "speaker": null,
+   "text": "So I think his story was really interesting in that he ended up kind of writing his paper, DDPM, or the Denoising Diffusion Propolistic Model paper, which is one of the foundations for how we think about image generation with diffusion today."
+  },
+  {
+   "start": 1078.89,
+   "end": 1081.33,
+   "speaker": null,
+   "text": "It's one of the most highly cited papers in this area."
+  },
+  {
+   "start": 1081.33,
+   "end": 1085.59,
+   "speaker": null,
+   "text": "That came from, I think, early inclination that how do we build video image models that"
+  },
+  {
+   "start": 1085.59,
+   "end": 1089.49,
+   "speaker": null,
+   "text": "understand physics and realism instead of just kind of like artificially playing this, you"
+  },
+  {
+   "start": 1089.49,
+   "end": 1093.99,
+   "speaker": null,
+   "text": "know, game that results in image generation, grounding it in real generative pre-training."
+  },
+  {
+   "start": 1094.13,
+   "end": 1097.47,
+   "speaker": null,
+   "text": "And so that's some of the early academic history of the company."
+  },
+  {
+   "start": 1097.57,
+   "end": 1102.11,
+   "speaker": null,
+   "text": "But starting the company, we decided to do video because like it seemed impossible back"
+  },
+  {
+   "start": 1102.11,
+   "end": 1102.59,
+   "speaker": null,
+   "text": "in 2022."
+  },
+  {
+   "start": 1103.19,
+   "end": 1105.29,
+   "speaker": null,
+   "text": "It was just completely outside the frontier."
+  },
+  {
+   "start": 1105.29,
+   "end": 1108.41,
+   "speaker": null,
+   "text": "And we said, fundamentally, we need a new architecture to solve this."
+  },
+  {
+   "start": 1108.41,
+   "end": 1115.91,
+   "speaker": null,
+   "text": "And so let us discover both from a systems perspective and distributed systems perspective, but also machine learning perspective, what the right approach to do that is."
+  },
+  {
+   "start": 1116.29,
+   "end": 1118.41,
+   "speaker": null,
+   "text": "I mean, so yeah, it's been about two years since founding."
+  },
+  {
+   "start": 1118.53,
+   "end": 1120.59,
+   "speaker": null,
+   "text": "We've gone through three large pre-training runs."
+  },
+  {
+   "start": 1120.65,
+   "end": 1127.39,
+   "speaker": null,
+   "text": "And in each time, we learn something new about the world and integrate that into our approach and our framework and architecture for how we train these models."
+  },
+  {
+   "start": 1127.67,
+   "end": 1130.45,
+   "speaker": null,
+   "text": "I think the single underpinning thing, though, is motion."
+  },
+  {
+   "start": 1130.45,
+   "end": 1138.33,
+   "speaker": null,
+   "text": "We always joke, like, Genmo doesn't really have an explanation, but we kind of retroactively apply this idea of generative motion, right, Genmo?"
+  },
+  {
+   "start": 1138.41,
+   "end": 1143.23,
+   "speaker": null,
+   "text": "is like we care so much about motion and video that that that that's really a core element of"
+  },
+  {
+   "start": 1143.23,
+   "end": 1148.21,
+   "speaker": null,
+   "text": "our founding history and our framework for how we approach video generation i'm wondering you you"
+  },
+  {
+   "start": 1148.21,
+   "end": 1152.49,
+   "speaker": null,
+   "text": "got me i had a question for a moment or two as you were talking through it you kind of talked"
+  },
+  {
+   "start": 1152.49,
+   "end": 1157.43,
+   "speaker": null,
+   "text": "about that evolution and you know kind of starting with gans the generative adversarial networks and"
+  },
+  {
+   "start": 1157.43,
+   "end": 1162.37,
+   "speaker": null,
+   "text": "and finding your way across kind of the architectural progression that you guys have"
+  },
+  {
+   "start": 1162.37,
+   "end": 1168.27,
+   "speaker": null,
+   "text": "found could you talk a little bit about that uh in terms of of like you know if you were coming"
+  },
+  {
+   "start": 1168.27,
+   "end": 1173.11,
+   "speaker": null,
+   "text": "into it during you know the age of gans right there and that was the thing but you know what"
+  },
+  {
+   "start": 1173.11,
+   "end": 1178.05,
+   "speaker": null,
+   "text": "did i'm kind of curious like at high level what was the problem with that why did that not work for"
+  },
+  {
+   "start": 1178.05,
+   "end": 1182.73,
+   "speaker": null,
+   "text": "you what did you look to next you know could you kind of give us kind of a highlight skip over the"
+  },
+  {
+   "start": 1182.73,
+   "end": 1187.33,
+   "speaker": null,
+   "text": "top of a couple of different major architectural twists and turns to give us a sense of what your"
+  },
+  {
+   "start": 1187.33,
+   "end": 1192.55,
+   "speaker": null,
+   "text": "journey might have been like yeah so i think the earliest form of image generation models they think"
+  },
+  {
+   "start": 1192.55,
+   "end": 1197.13,
+   "speaker": null,
+   "text": "started to work well were autoregressive image generation models so this is very similar to a"
+  },
+  {
+   "start": 1197.13,
+   "end": 1202.59,
+   "speaker": null,
+   "text": "large language model you you kind of take a you know you might take an image and you make it a"
+  },
+  {
+   "start": 1202.59,
+   "end": 1209.03,
+   "speaker": null,
+   "text": "single vector a line so if it's like uh you know 28 by 28 image now you have 784 pixels in a straight"
+  },
+  {
+   "start": 1209.03,
+   "end": 1213.49,
+   "speaker": null,
+   "text": "line and you just go one by one by one and decode the next one so that was the earliest form of"
+  },
+  {
+   "start": 1213.49,
+   "end": 1219.81,
+   "speaker": null,
+   "text": "image generation there are models like pixel rnn or pixel cnn or image gpt which were from open ai"
+  },
+  {
+   "start": 1219.81,
+   "end": 1224.07,
+   "speaker": null,
+   "text": "which were the earliest works here that worked well but the problem is like images have millions"
+  },
+  {
+   "start": 1224.07,
+   "end": 1229.03,
+   "speaker": null,
+   "text": "of pixels this would never scale to produce high resolution images i think what's interesting from"
+  },
+  {
+   "start": 1229.03,
+   "end": 1235.47,
+   "speaker": null,
+   "text": "when ajay was working on this like early on in 2018 2019 was um i think i remember he trained"
+  },
+  {
+   "start": 1235.47,
+   "end": 1239.71,
+   "speaker": null,
+   "text": "an autoregressive image generator model and the first models he trained were trained on like lsun"
+  },
+  {
+   "start": 1239.71,
+   "end": 1244.23,
+   "speaker": null,
+   "text": "which is a data set of bedrooms, basically. But what was so interesting is that in it would be"
+  },
+  {
+   "start": 1244.23,
+   "end": 1248.23,
+   "speaker": null,
+   "text": "like a little five by five or 10 by 10 pixel region, it would start to put artwork on the"
+  },
+  {
+   "start": 1248.23,
+   "end": 1252.87,
+   "speaker": null,
+   "text": "background of people's bedrooms. Why? Because that's just like what nature looks like. That's"
+  },
+  {
+   "start": 1252.87,
+   "end": 1257.99,
+   "speaker": null,
+   "text": "what real estate listings look like. But it was the first indication of AI generated art in some"
+  },
+  {
+   "start": 1257.99,
+   "end": 1262.61,
+   "speaker": null,
+   "text": "sense with an early image generation model. The problem is this would not scale, right? Because"
+  },
+  {
+   "start": 1262.61,
+   "end": 1266.97,
+   "speaker": null,
+   "text": "you're kind of going pixel by pixel by pixel. So it take hours to make a small image. I mean,"
+  },
+  {
+   "start": 1266.97,
+   "end": 1269.33,
+   "speaker": null,
+   "text": "And so GANs were the next kind of major approach."
+  },
+  {
+   "start": 1269.45,
+   "end": 1271.23,
+   "speaker": null,
+   "text": "I think that really worked well for this."
+  },
+  {
+   "start": 1271.75,
+   "end": 1274.93,
+   "speaker": null,
+   "text": "And GANs are trained, again, with this like generative adversarial objective."
+  },
+  {
+   "start": 1274.93,
+   "end": 1278.25,
+   "speaker": null,
+   "text": "It's kind of this like dueling game between a generator and a discriminator."
+  },
+  {
+   "start": 1278.35,
+   "end": 1279.67,
+   "speaker": null,
+   "text": "But they were really hard to train."
+  },
+  {
+   "start": 1280.23,
+   "end": 1283.79,
+   "speaker": null,
+   "text": "It turned out they were getting these bad, you know, states where, you know, you might"
+  },
+  {
+   "start": 1283.79,
+   "end": 1286.43,
+   "speaker": null,
+   "text": "get like mode collapse, for example, was one of the biggest issues."
+  },
+  {
+   "start": 1286.57,
+   "end": 1290.29,
+   "speaker": null,
+   "text": "It would mean you could produce images of like a single domain, but you couldn't like"
+  },
+  {
+   "start": 1290.29,
+   "end": 1292.17,
+   "speaker": null,
+   "text": "produce everything in the world with a GAN."
+  },
+  {
+   "start": 1292.49,
+   "end": 1296.35,
+   "speaker": null,
+   "text": "So you can get a really good model for making faces or a really good model for making, you"
+  },
+  {
+   "start": 1296.35,
+   "end": 1300.85,
+   "speaker": null,
+   "text": "know bedroom pictures or making a really good model of like tigers but it was really hard to"
+  },
+  {
+   "start": 1300.85,
+   "end": 1305.61,
+   "speaker": null,
+   "text": "say train a model on all of image net meaning cover thousands or uh thousands of different"
+  },
+  {
+   "start": 1305.61,
+   "end": 1310.75,
+   "speaker": null,
+   "text": "categories right and so diffusion models was a really exciting approach that j began to work on"
+  },
+  {
+   "start": 1310.75,
+   "end": 1316.03,
+   "speaker": null,
+   "text": "because it was it had the potential to provide that kind of mode coverage you could learn diverse"
+  },
+  {
+   "start": 1316.03,
+   "end": 1320.59,
+   "speaker": null,
+   "text": "representation in the world that generalized beyond just a single single domain like faces"
+  },
+  {
+   "start": 1320.59,
+   "end": 1326.15,
+   "speaker": null,
+   "text": "or animals to everything and so you know that that was what kind of resulted in ddpm and i think"
+  },
+  {
+   "start": 1326.15,
+   "end": 1329.79,
+   "speaker": null,
+   "text": "since then i mean you've had latent diffusion the stable diffusion approach and then video"
+  },
+  {
+   "start": 1329.79,
+   "end": 1333.95,
+   "speaker": null,
+   "text": "generation is i think the next major evolution but but the the learning paradigm has mostly"
+  },
+  {
+   "start": 1333.95,
+   "end": 1339.97,
+   "speaker": null,
+   "text": "remained um remained similar to this like learning through this like uh you know uh diffusion setup"
+  },
+  {
+   "start": 1339.97,
+   "end": 1343.69,
+   "speaker": null,
+   "text": "or kind of an iterative denoising right this is the formulation of this diffusion problem but like"
+  },
+  {
+   "start": 1343.69,
+   "end": 1351.57,
+   "speaker": null,
+   "text": "it's it's remarkable to see um how how far that has scaled like literally 10 000 x in in pixel"
+  },
+  {
+   "start": 1351.57,
+   "end": 1354.87,
+   "speaker": null,
+   "text": "scale from the earliest diffusion models to kind of where we are with video generation"
+  },
+  {
+   "start": 1354.87,
+   "end": 1372.21,
+   "speaker": null,
+   "text": "I guess on that front, how did you decide, I guess, because I know that part of what you've done, and I'm assuming what the intention was with the models that you've created, is to open source them in one way or another."
+  },
+  {
+   "start": 1372.21,
+   "end": 1378.69,
+   "speaker": null,
+   "text": "and as you mentioned earlier release things into a community where people could experiment and try"
+  },
+  {
+   "start": 1378.69,
+   "end": 1386.29,
+   "speaker": null,
+   "text": "things and fine-tune how did you think about kind of size of the model and and that sort of was that"
+  },
+  {
+   "start": 1386.29,
+   "end": 1393.67,
+   "speaker": null,
+   "text": "kind of purely driven by what was needed to produce kind of a certain size of video or certain"
+  },
+  {
+   "start": 1393.67,
+   "end": 1400.39,
+   "speaker": null,
+   "text": "resolution a certain kind of performance metric that you were after how did you make some of those"
+  },
+  {
+   "start": 1400.39,
+   "end": 1405.41,
+   "speaker": null,
+   "text": "I guess, trade-off decisions, maybe also the compute that you had had access to?"
+  },
+  {
+   "start": 1406.07,
+   "end": 1409.61,
+   "speaker": null,
+   "text": "Yeah. I mean, first of all, pre-training is incredibly GPU intensive. I mean, we have access"
+  },
+  {
+   "start": 1409.61,
+   "end": 1415.83,
+   "speaker": null,
+   "text": "to more than a thousand of H100 grade GPUs. And so, I mean, that is incredibly GPU intensive,"
+  },
+  {
+   "start": 1415.83,
+   "end": 1419.75,
+   "speaker": null,
+   "text": "but I think it's also a question of how you utilize that hardware effectively. And one of"
+  },
+  {
+   "start": 1419.75,
+   "end": 1424.37,
+   "speaker": null,
+   "text": "the critical challenges with video is they have really long sequence lengths. Like training a"
+  },
+  {
+   "start": 1424.37,
+   "end": 1429.41,
+   "speaker": null,
+   "text": "video generation model is equivalent to kind of training a million token length kind of context"
+  },
+  {
+   "start": 1429.41,
+   "end": 1433.93,
+   "speaker": null,
+   "text": "window for a new language model. And so this introduces a huge set of challenges that are"
+  },
+  {
+   "start": 1433.93,
+   "end": 1438.59,
+   "speaker": null,
+   "text": "kind of orthogonal to kind of parameter scalings you might see typically with large language models."
+  },
+  {
+   "start": 1439.11,
+   "end": 1443.35,
+   "speaker": null,
+   "text": "What I think is interesting is though, certain capabilities only emerge at certain parameter"
+  },
+  {
+   "start": 1443.35,
+   "end": 1447.95,
+   "speaker": null,
+   "text": "scales. So like I talked about walking, like, it's very difficult to get walking to work with"
+  },
+  {
+   "start": 1447.95,
+   "end": 1452.55,
+   "speaker": null,
+   "text": "like a, you know, a one or 2 billion parameter model or something smaller than that. It just"
+  },
+  {
+   "start": 1452.55,
+   "end": 1457.25,
+   "speaker": null,
+   "text": "like, you won't learn that capability. So you do need a certain amount of scale for it to work. But"
+  },
+  {
+   "start": 1457.25,
+   "end": 1485.03,
+   "speaker": null,
+   "text": "At the same time, you're not seeing models that are like 100 billion or trillion parameter scale, as you see kind of with the frontier grade language model. So we open source Mochi one, it's a 10 or 11 billion parameter scale model. So it's big, a lot bigger than your conventional grade, older grade of video generation models. But it again, still is runnable on a consumer grade GPU, people can access it, and they can use it. That was a very intentional choice by us to kind of right size it for the community while making sure it wasn't too small to limit its capabilities."
+  },
+  {
+   "start": 1485.03,
+   "end": 1502.77,
+   "speaker": null,
+   "text": "And what reasonably, I know one of the things that I've noticed over time as I've experimented with different video generation, either demos or products, there's definitely an element of it to where you can only generate so much."
+  },
+  {
+   "start": 1502.77,
+   "end": 1508.53,
+   "speaker": null,
+   "text": "I'm imagining that there, as you mentioned, there's a sequence that is being generated"
+  },
+  {
+   "start": 1508.53,
+   "end": 1514.79,
+   "speaker": null,
+   "text": "and in a way similar to a sequence that's generated out of a language model, there's"
+  },
+  {
+   "start": 1514.79,
+   "end": 1521.27,
+   "speaker": null,
+   "text": "iteratively or iterations of calling the model, which is more compute intensive, the more"
+  },
+  {
+   "start": 1521.27,
+   "end": 1522.11,
+   "speaker": null,
+   "text": "you generate."
+  },
+  {
+   "start": 1522.27,
+   "end": 1525.59,
+   "speaker": null,
+   "text": "Is that a true assumption about video models?"
+  },
+  {
+   "start": 1525.79,
+   "end": 1530.37,
+   "speaker": null,
+   "text": "Or is there, I think people are somewhat familiar, at least if they've been around"
+  },
+  {
+   "start": 1530.37,
+   "end": 1537.03,
+   "speaker": null,
+   "text": "the podcast or have done their own research in terms of how language models generate tokens,"
+  },
+  {
+   "start": 1537.43,
+   "end": 1544.61,
+   "speaker": null,
+   "text": "right? So I have a prompt, the model generates a token, and then that's added to my prompt. And"
+  },
+  {
+   "start": 1544.61,
+   "end": 1549.89,
+   "speaker": null,
+   "text": "then I iteratively generate another token. And so the model is being called the more that I"
+  },
+  {
+   "start": 1549.89,
+   "end": 1556.11,
+   "speaker": null,
+   "text": "more, the more that I'm generating. Is that same thing true for kind of generating these sequences"
+  },
+  {
+   "start": 1556.11,
+   "end": 1563.43,
+   "speaker": null,
+   "text": "of videos what are the kind of concerns around actual compute and usage of of these models in"
+  },
+  {
+   "start": 1563.43,
+   "end": 1567.83,
+   "speaker": null,
+   "text": "a realistic environment yeah i think video generation models share common elements with"
+  },
+  {
+   "start": 1567.83,
+   "end": 1572.37,
+   "speaker": null,
+   "text": "large language models but they also differ in some key ways so first and foremost a language model"
+  },
+  {
+   "start": 1572.37,
+   "end": 1578.49,
+   "speaker": null,
+   "text": "decodes tokens auto aggressively one at a time so if you want to generate you know a thousand tokens"
+  },
+  {
+   "start": 1578.49,
+   "end": 1584.97,
+   "speaker": null,
+   "text": "however many like whatever let's say 500 words you need to do 500 forward pass or a thousand"
+  },
+  {
+   "start": 1584.97,
+   "end": 1589.83,
+   "speaker": null,
+   "text": "forward passes of the model. In a video generation model, like every pixel is kind of generated"
+  },
+  {
+   "start": 1589.83,
+   "end": 1595.61,
+   "speaker": null,
+   "text": "at once. So each four pass produces all of the pixels that you see in your video across space"
+  },
+  {
+   "start": 1595.61,
+   "end": 1600.37,
+   "speaker": null,
+   "text": "and time. And we do multiple denoising steps. So you start with a kind of a pure noise sample and"
+  },
+  {
+   "start": 1600.37,
+   "end": 1607.25,
+   "speaker": null,
+   "text": "through maybe 50 or 100 four passes, all of those pixels eventually become full resolution. So you'll"
+  },
+  {
+   "start": 1607.25,
+   "end": 1612.71,
+   "speaker": null,
+   "text": "actually see if you use our product, we stream those pixels as they're getting denoised in real"
+  },
+  {
+   "start": 1612.71,
+   "end": 1616.97,
+   "speaker": null,
+   "text": "time to your browser so you'll see a full video like not just a frame but a full video but it's"
+  },
+  {
+   "start": 1616.97,
+   "end": 1622.13,
+   "speaker": null,
+   "text": "kind of blurry and slowly the video gets let you know sharper and sharper and the details begin to"
+  },
+  {
+   "start": 1622.13,
+   "end": 1626.05,
+   "speaker": null,
+   "text": "resolve like you'll see blobs that become more and more detailed and eventually you get fine"
+  },
+  {
+   "start": 1626.05,
+   "end": 1631.29,
+   "speaker": null,
+   "text": "details like hair or teeth or you know you know plant leaves and so on like that appears in the"
+  },
+  {
+   "start": 1631.29,
+   "end": 1635.57,
+   "speaker": null,
+   "text": "last stage of this and similarly the motion might start with coarse grain motion but eventually"
+  },
+  {
+   "start": 1635.57,
+   "end": 1640.71,
+   "speaker": null,
+   "text": "becomes much more detailed and realistic as the denoising process proceeds so it's kind of a"
+  },
+  {
+   "start": 1640.71,
+   "end": 1642.79,
+   "speaker": null,
+   "text": "a different axis in which we do the compute,"
+  },
+  {
+   "start": 1643.01,
+   "end": 1644.77,
+   "speaker": null,
+   "text": "just like you do tokens and decoding."
+  },
+  {
+   "start": 1644.97,
+   "end": 1646.97,
+   "speaker": null,
+   "text": "In video models, you have this denoising step."
+  },
+  {
+   "start": 1647.39,
+   "end": 1649.31,
+   "speaker": null,
+   "text": "But one really important thing to talk about architecturally,"
+  },
+  {
+   "start": 1649.63,
+   "end": 1651.61,
+   "speaker": null,
+   "text": "at least with Mochi as we open source it,"
+  },
+  {
+   "start": 1651.67,
+   "end": 1653.51,
+   "speaker": null,
+   "text": "is it's kind of a multi-stage model."
+  },
+  {
+   "start": 1654.13,
+   "end": 1656.47,
+   "speaker": null,
+   "text": "There's first what we call this variational autoencoder,"
+  },
+  {
+   "start": 1656.69,
+   "end": 1659.95,
+   "speaker": null,
+   "text": "or VAE, which refers to essentially video compression."
+  },
+  {
+   "start": 1660.43,
+   "end": 1662.03,
+   "speaker": null,
+   "text": "There's just too many pixels on video"
+  },
+  {
+   "start": 1662.03,
+   "end": 1664.17,
+   "speaker": null,
+   "text": "for us to learn over natively in the model."
+  },
+  {
+   "start": 1664.17,
+   "end": 1666.15,
+   "speaker": null,
+   "text": "It's just way too expensive."
+  },
+  {
+   "start": 1666.33,
+   "end": 1670.13,
+   "speaker": null,
+   "text": "So in Mochi, we train this 100x video compression model"
+  },
+  {
+   "start": 1670.13,
+   "end": 1672.87,
+   "speaker": null,
+   "text": "through the variational autoencoder setup"
+  },
+  {
+   "start": 1672.87,
+   "end": 1674.27,
+   "speaker": null,
+   "text": "that takes the input video"
+  },
+  {
+   "start": 1674.27,
+   "end": 1676.59,
+   "speaker": null,
+   "text": "and actually projects and makes that sequence"
+  },
+  {
+   "start": 1676.59,
+   "end": 1677.43,
+   "speaker": null,
+   "text": "that we talk about."
+  },
+  {
+   "start": 1677.95,
+   "end": 1679.49,
+   "speaker": null,
+   "text": "So you're going from something that's like,"
+  },
+  {
+   "start": 1679.49,
+   "end": 1681.21,
+   "speaker": null,
+   "text": "you know, hundreds of millions of pixels"
+  },
+  {
+   "start": 1681.21,
+   "end": 1682.49,
+   "speaker": null,
+   "text": "or something down to something"
+  },
+  {
+   "start": 1682.49,
+   "end": 1684.61,
+   "speaker": null,
+   "text": "that ends up effectively taking about,"
+  },
+  {
+   "start": 1684.71,
+   "end": 1687.03,
+   "speaker": null,
+   "text": "you know, 50,000 tokens equivalent,"
+  },
+  {
+   "start": 1687.35,
+   "end": 1689.93,
+   "speaker": null,
+   "text": "50 to 100,000 tokens equivalent in a language model."
+  },
+  {
+   "start": 1690.07,
+   "end": 1691.97,
+   "speaker": null,
+   "text": "And so we do that compression stage first."
+  },
+  {
+   "start": 1691.97,
+   "end": 1693.55,
+   "speaker": null,
+   "text": "And then in that latent space,"
+  },
+  {
+   "start": 1693.55,
+   "end": 1696.39,
+   "speaker": null,
+   "text": "that is actually what the diffusion model is learning, right?"
+  },
+  {
+   "start": 1696.43,
+   "end": 1697.87,
+   "speaker": null,
+   "text": "So that 10 billion parameter models"
+  },
+  {
+   "start": 1697.87,
+   "end": 1703.51,
+   "speaker": null,
+   "text": "learning to kind of reconstruct, you know, that 100x down sampled or compressed space."
+  },
+  {
+   "start": 1704.13,
+   "end": 1708.81,
+   "speaker": null,
+   "text": "Do you envision that there's ever a point, you know, with compute, you know, growing so fast,"
+  },
+  {
+   "start": 1709.25,
+   "end": 1712.41,
+   "speaker": null,
+   "text": "is there ever a point where you think compression will no longer be needed"
+  },
+  {
+   "start": 1712.41,
+   "end": 1718.87,
+   "speaker": null,
+   "text": "and you'll be able to do, you know, very large and detailed videos without the need for that"
+  },
+  {
+   "start": 1718.87,
+   "end": 1722.75,
+   "speaker": null,
+   "text": "just because compute is so available in the future? Or do you think that's unlikely and"
+  },
+  {
+   "start": 1722.75,
+   "end": 1725.71,
+   "speaker": null,
+   "text": "we're going to keep chasing it with compression and doing other things?"
+  },
+  {
+   "start": 1725.71,
+   "end": 1730.77,
+   "speaker": null,
+   "text": "so there was the first diffusion models actually were what we would call pixel space models so"
+  },
+  {
+   "start": 1730.77,
+   "end": 1734.49,
+   "speaker": null,
+   "text": "they were done at the full resolution of the sequence and so this is actually still doable"
+  },
+  {
+   "start": 1734.49,
+   "end": 1739.81,
+   "speaker": null,
+   "text": "for images i think what's interesting is that this like um latent diffusion setup has outperformed"
+  },
+  {
+   "start": 1739.81,
+   "end": 1744.93,
+   "speaker": null,
+   "text": "the pixel space approach even in images where it is feasible computationally still do that you know"
+  },
+  {
+   "start": 1744.93,
+   "end": 1749.51,
+   "speaker": null,
+   "text": "i think it is interesting though because like there has been a lot of hybridization of architectures"
+  },
+  {
+   "start": 1749.51,
+   "end": 1754.05,
+   "speaker": null,
+   "text": "between like auto aggressive setups and diffusion setups that was one trend at like for example"
+  },
+  {
+   "start": 1754.05,
+   "end": 1755.99,
+   "speaker": null,
+   "text": "our team went in Europe's this year"
+  },
+  {
+   "start": 1755.99,
+   "end": 1758.03,
+   "speaker": null,
+   "text": "into 2024 and you know"
+  },
+  {
+   "start": 1758.03,
+   "end": 1759.51,
+   "speaker": null,
+   "text": "several people have begun to explore"
+  },
+  {
+   "start": 1759.51,
+   "end": 1762.19,
+   "speaker": null,
+   "text": "combining different elements of autoregressive models"
+  },
+  {
+   "start": 1762.19,
+   "end": 1764.05,
+   "speaker": null,
+   "text": "diffusion models both in pixel space and latent"
+  },
+  {
+   "start": 1764.05,
+   "end": 1766.19,
+   "speaker": null,
+   "text": "space. I think it's like a really diverse"
+  },
+  {
+   "start": 1766.19,
+   "end": 1768.27,
+   "speaker": null,
+   "text": "space that like is just extremely"
+  },
+  {
+   "start": 1768.27,
+   "end": 1770.11,
+   "speaker": null,
+   "text": "underexplored. For example when we"
+  },
+  {
+   "start": 1770.11,
+   "end": 1772.07,
+   "speaker": null,
+   "text": "open source Mochi we actually"
+  },
+  {
+   "start": 1772.07,
+   "end": 1774.07,
+   "speaker": null,
+   "text": "developed a new architecture we call it the"
+  },
+  {
+   "start": 1774.07,
+   "end": 1776.19,
+   "speaker": null,
+   "text": "asymmetric dit. It was just an"
+  },
+  {
+   "start": 1776.19,
+   "end": 1778.17,
+   "speaker": null,
+   "text": "evolution on the kind of area that"
+  },
+  {
+   "start": 1778.17,
+   "end": 1780.25,
+   "speaker": null,
+   "text": "people were in. I mean people leveraged"
+  },
+  {
+   "start": 1780.25,
+   "end": 1782.35,
+   "speaker": null,
+   "text": "this diffusion transformer setup for the architecture"
+  },
+  {
+   "start": 1783.11,
+   "end": 1784.35,
+   "speaker": null,
+   "text": "It's part of why it's so expensive."
+  },
+  {
+   "start": 1784.49,
+   "end": 1788.17,
+   "speaker": null,
+   "text": "But, you know, we began to take some early steps to do architectural exploration."
+  },
+  {
+   "start": 1788.17,
+   "end": 1795.55,
+   "speaker": null,
+   "text": "So I hope we can eventually, long story short, like find some global optima between compression and the actual generation part."
+  },
+  {
+   "start": 1795.97,
+   "end": 1797.97,
+   "speaker": null,
+   "text": "Today, we kind of factorize it for computational reasons."
+  },
+  {
+   "start": 1797.97,
+   "end": 1801.61,
+   "speaker": null,
+   "text": "And I think it'll just get more and more blurry as we kind of combine these different elements."
+  },
+  {
+   "start": 1809.78,
+   "end": 1812.06,
+   "speaker": null,
+   "text": "Well, Paraz, you've mentioned Mochi."
+  },
+  {
+   "start": 1812.06,
+   "end": 1820.04,
+   "speaker": null,
+   "text": "We would, and you know, this is the latest wave of what you have created at Genmo."
+  },
+  {
+   "start": 1820.58,
+   "end": 1826.88,
+   "speaker": null,
+   "text": "Could you talk a little bit about Mochi in relation to previous models and also Mochi?"
+  },
+  {
+   "start": 1826.88,
+   "end": 1834.22,
+   "speaker": null,
+   "text": "I mean, you mentioned that Mochi is achieving kind of top performance on certain benchmarks."
+  },
+  {
+   "start": 1834.38,
+   "end": 1841.34,
+   "speaker": null,
+   "text": "Could you kind of help us understand where it fits into the ecosystem of video models"
+  },
+  {
+   "start": 1841.34,
+   "end": 1846.36,
+   "speaker": null,
+   "text": "out there and also kind of what it represents to you all in kind of progression from your last"
+  },
+  {
+   "start": 1846.36,
+   "end": 1850.74,
+   "speaker": null,
+   "text": "generation to this generation? First and foremost, before I dig into this, my belief is video"
+  },
+  {
+   "start": 1850.74,
+   "end": 1855.02,
+   "speaker": null,
+   "text": "generation is super early. I think we're 1% of the way there. So I think people look at this stuff"
+  },
+  {
+   "start": 1855.02,
+   "end": 1859.84,
+   "speaker": null,
+   "text": "and it's really surprising, but there's a huge gap between reality and where the state of video"
+  },
+  {
+   "start": 1859.84,
+   "end": 1864.32,
+   "speaker": null,
+   "text": "generation is, right? And I think that mindset is really important because when we looked at the"
+  },
+  {
+   "start": 1864.32,
+   "end": 1869.2,
+   "speaker": null,
+   "text": "field of video generation as of, you know, mid-2023, when we kind of had our last generation"
+  },
+  {
+   "start": 1869.2,
+   "end": 1875.8,
+   "speaker": null,
+   "text": "model um sorry mid 2024 when we had our last generation model replay was they would synthesize"
+  },
+  {
+   "start": 1875.8,
+   "end": 1880.18,
+   "speaker": null,
+   "text": "high resolution videos but they just wouldn't move they weren't that interesting right so you would"
+  },
+  {
+   "start": 1880.18,
+   "end": 1884.98,
+   "speaker": null,
+   "text": "see a video of a person and they would just stand there and maybe there was camera motion so the"
+  },
+  {
+   "start": 1884.98,
+   "end": 1889.4,
+   "speaker": null,
+   "text": "camera would kind of orbit the person or pan a little bit but but the subject wouldn't be moving"
+  },
+  {
+   "start": 1889.4,
+   "end": 1893.5,
+   "speaker": null,
+   "text": "and to us that would indicated some kind of learning failure with the video generation setup"
+  },
+  {
+   "start": 1893.5,
+   "end": 1899.02,
+   "speaker": null,
+   "text": "as of um and the last generation of these models and so that was first and foremost the most"
+  },
+  {
+   "start": 1899.02,
+   "end": 1903.28,
+   "speaker": null,
+   "text": "important thing we wanted to solve for video generation was solve motion and subject motion"
+  },
+  {
+   "start": 1903.28,
+   "end": 1908.62,
+   "speaker": null,
+   "text": "specifically. And so Mochi one is kind of neck and neck with the latest frontier grade kind of"
+  },
+  {
+   "start": 1908.62,
+   "end": 1913.42,
+   "speaker": null,
+   "text": "closed source models, your Google Veos or, you know, Sora is in that way, specifically by motion"
+  },
+  {
+   "start": 1913.42,
+   "end": 1917.78,
+   "speaker": null,
+   "text": "benchmarks, actually. And I think this is really important and subtle. But that was kind of the"
+  },
+  {
+   "start": 1917.78,
+   "end": 1922.42,
+   "speaker": null,
+   "text": "key component we wanted to solve with video generation. The second one that was really"
+  },
+  {
+   "start": 1922.42,
+   "end": 1927.66,
+   "speaker": null,
+   "text": "important for us to solve in Mochi was prompt adherence. It was really common. I think many"
+  },
+  {
+   "start": 1927.66,
+   "end": 1932.56,
+   "speaker": null,
+   "text": "people have this experience with video generation as you say i want i want x right like you might"
+  },
+  {
+   "start": 1932.56,
+   "end": 1938.56,
+   "speaker": null,
+   "text": "say you know i want uh you know a classic test for this is a is a you know like i i want a dog"
+  },
+  {
+   "start": 1938.56,
+   "end": 1943.1,
+   "speaker": null,
+   "text": "wearing a hat holding a teacup but it it'll make that but the order of those things and the"
+  },
+  {
+   "start": 1943.1,
+   "end": 1947.98,
+   "speaker": null,
+   "text": "composition of those elements is wrong right so they might be sitting next to it but not holding"
+  },
+  {
+   "start": 1947.98,
+   "end": 1953.42,
+   "speaker": null,
+   "text": "it we talked to a user and user study about video generation they described the state of video"
+  },
+  {
+   "start": 1953.42,
+   "end": 1959.3,
+   "speaker": null,
+   "text": "generation was kind of like pushing on a rope you kind of want the rope to go one way but you just"
+  },
+  {
+   "start": 1959.3,
+   "end": 1963.84,
+   "speaker": null,
+   "text": "can't get it to go right you just it's just really hard and so with mochi we also invested heavily"
+  },
+  {
+   "start": 1963.84,
+   "end": 1967.9,
+   "speaker": null,
+   "text": "in prompt adherence in addition to motion and so prompt following is i think is really important"
+  },
+  {
+   "start": 1967.9,
+   "end": 1973.28,
+   "speaker": null,
+   "text": "element that that will be critical to make these these systems practically usable we'd love to talk"
+  },
+  {
+   "start": 1973.28,
+   "end": 1977.38,
+   "speaker": null,
+   "text": "about like you know we open source this also because there was no good open model let alone"
+  },
+  {
+   "start": 1977.38,
+   "end": 1982.82,
+   "speaker": null,
+   "text": "close there was a few of these closed models you know runway um and sora had been kind of"
+  },
+  {
+   "start": 1982.82,
+   "end": 1988.08,
+   "speaker": null,
+   "text": "previewed in their blog for several months, but nobody had actually trained and released an open"
+  },
+  {
+   "start": 1988.08,
+   "end": 1992.06,
+   "speaker": null,
+   "text": "model. And so that was holding this field back. And because we're so early, our viewpoint is"
+  },
+  {
+   "start": 1992.06,
+   "end": 1995.88,
+   "speaker": null,
+   "text": "releasing this model and creating this bedrock foundation for people to actually do the research"
+  },
+  {
+   "start": 1995.88,
+   "end": 2000.3,
+   "speaker": null,
+   "text": "on aspects like motion and prompt adherence was going to be critical for the field. And"
+  },
+  {
+   "start": 2000.3,
+   "end": 2003.68,
+   "speaker": null,
+   "text": "it benefits us as a company because people are building on top of our models, right?"
+  },
+  {
+   "start": 2004.12,
+   "end": 2007.32,
+   "speaker": null,
+   "text": "So what kinds of things are you seeing people want to do with the model?"
+  },
+  {
+   "start": 2007.46,
+   "end": 2012.4,
+   "speaker": null,
+   "text": "And what are of the different categories of use cases that people might be addressing?"
+  },
+  {
+   "start": 2012.4,
+   "end": 2017.52,
+   "speaker": null,
+   "text": "what what are the ones that are the high value yeah i i think everyone's first experience is"
+  },
+  {
+   "start": 2017.52,
+   "end": 2021.36,
+   "speaker": null,
+   "text": "just play so like people just want to open it up and they want to see something wild right like"
+  },
+  {
+   "start": 2021.36,
+   "end": 2027.14,
+   "speaker": null,
+   "text": "um a baby riding a dog right and so i think that was always a funny one that was like uh you know"
+  },
+  {
+   "start": 2027.14,
+   "end": 2031.02,
+   "speaker": null,
+   "text": "you might have these things that just don't happen in the real world that you want to see the model"
+  },
+  {
+   "start": 2031.02,
+   "end": 2035.74,
+   "speaker": null,
+   "text": "do and then so people start with that and explore the surface area but when we look at actual real"
+  },
+  {
+   "start": 2035.74,
+   "end": 2039.5,
+   "speaker": null,
+   "text": "use cases i think what's really interesting is this video generation technology is beginning to work"
+  },
+  {
+   "start": 2039.5,
+   "end": 2044.6,
+   "speaker": null,
+   "text": "its way into like enterprise uh content creation workflows and i think of this as like creation"
+  },
+  {
+   "start": 2044.6,
+   "end": 2049.32,
+   "speaker": null,
+   "text": "and then there's like editing right and these are two kind of uh halves of practical application"
+  },
+  {
+   "start": 2049.32,
+   "end": 2053.98,
+   "speaker": null,
+   "text": "video generation so creation i mean first and foremost like many people are starting to begin"
+  },
+  {
+   "start": 2053.98,
+   "end": 2059.26,
+   "speaker": null,
+   "text": "to explore using video generation as a substitute for stock video like if you can't find exactly"
+  },
+  {
+   "start": 2059.26,
+   "end": 2063.08,
+   "speaker": null,
+   "text": "what you want a stock catalog you can just go generate it and it's going to come with all the"
+  },
+  {
+   "start": 2063.08,
+   "end": 2067.82,
+   "speaker": null,
+   "text": "right adequate licenses it's exclusive to you right no one else gets that video because because"
+  },
+  {
+   "start": 2067.82,
+   "end": 2071.74,
+   "speaker": null,
+   "text": "you made it right and it's n equals one and so that that's actually really powerful for a lot"
+  },
+  {
+   "start": 2071.74,
+   "end": 2076.42,
+   "speaker": null,
+   "text": "of content creation workflows video is just really hard and expensive also to iterate with right you"
+  },
+  {
+   "start": 2076.42,
+   "end": 2081.28,
+   "speaker": null,
+   "text": "shoot it once and if it's not perfect you know you might want to re-prompt and re-edit it and so"
+  },
+  {
+   "start": 2081.28,
+   "end": 2085.58,
+   "speaker": null,
+   "text": "i think that's an exciting application for example in the brainstorming and pre-visualization and"
+  },
+  {
+   "start": 2085.58,
+   "end": 2089.76,
+   "speaker": null,
+   "text": "storyboarding process of content production that goes way faster if you have a tool like a video"
+  },
+  {
+   "start": 2089.76,
+   "end": 2094.34,
+   "speaker": null,
+   "text": "generator in the loop and then editing actually it was that's exactly where i was about to go was"
+  },
+  {
+   "start": 2094.34,
+   "end": 2099.22,
+   "speaker": null,
+   "text": "on the editing is kind of how does that, how do you envision that fitting in as that becomes a"
+  },
+  {
+   "start": 2099.22,
+   "end": 2105.16,
+   "speaker": null,
+   "text": "problem that people are attacking aggressively? What does it mean to edit video, you know,"
+  },
+  {
+   "start": 2105.24,
+   "end": 2110.08,
+   "speaker": null,
+   "text": "in the context of video generation? You know, if you're generating the video from scratch,"
+  },
+  {
+   "start": 2110.76,
+   "end": 2115.36,
+   "speaker": null,
+   "text": "what does it mean to edit a video like that? And how might that be done? Is anyone really"
+  },
+  {
+   "start": 2115.36,
+   "end": 2120.12,
+   "speaker": null,
+   "text": "thinking about that right now? Is that on the table? So we released Mochi 1 as open source."
+  },
+  {
+   "start": 2120.22,
+   "end": 2123.68,
+   "speaker": null,
+   "text": "We didn't know what people would use it for. And one really exciting thing, within two weeks of"
+  },
+  {
+   "start": 2123.68,
+   "end": 2127.94,
+   "speaker": null,
+   "text": "open sourcing it one of the community members built this workflow called mochi edit it's a"
+  },
+  {
+   "start": 2127.94,
+   "end": 2132.76,
+   "speaker": null,
+   "text": "full video editing pipeline built on top of our open source model and with it you can add remove"
+  },
+  {
+   "start": 2132.76,
+   "end": 2137.64,
+   "speaker": null,
+   "text": "or change an object so it's a crazy video you can search up mochi edit on github and it what"
+  },
+  {
+   "start": 2137.64,
+   "end": 2142.48,
+   "speaker": null,
+   "text": "what was the demo that i think he showed me that was really cool is they took a video of a person"
+  },
+  {
+   "start": 2142.48,
+   "end": 2147.52,
+   "speaker": null,
+   "text": "talking and they said give him a hat and it actually put in a fully realistic exactly 3d"
+  },
+  {
+   "start": 2147.52,
+   "end": 2152.52,
+   "speaker": null,
+   "text": "tracked hat on him just look totally realistic and i think that full process with the conventional"
+  },
+  {
+   "start": 2152.52,
+   "end": 2156.72,
+   "speaker": null,
+   "text": "videoing and pipeline between tracking and rendering and compositing everything would"
+  },
+  {
+   "start": 2156.72,
+   "end": 2163.68,
+   "speaker": null,
+   "text": "have taken like you know two three weeks honestly very cool do you see i i'm i mean i know there's"
+  },
+  {
+   "start": 2163.68,
+   "end": 2170.4,
+   "speaker": null,
+   "text": "certain if i remember right uh coke did like a commercial coca-cola did a commercial"
+  },
+  {
+   "start": 2170.4,
+   "end": 2179.56,
+   "speaker": null,
+   "text": "for their winter advertisement with um with gen ai do you think well this is maybe a wider question"
+  },
+  {
+   "start": 2179.56,
+   "end": 2190.72,
+   "speaker": null,
+   "text": "But how do you think people kind of in 2025, you know, how are we going to experience video generation kind of at the general public level?"
+  },
+  {
+   "start": 2190.82,
+   "end": 2198.94,
+   "speaker": null,
+   "text": "Do you think it will start to like in what ways will it start to filter into people's everyday everyday lives?"
+  },
+  {
+   "start": 2198.94,
+   "end": 2204.82,
+   "speaker": null,
+   "text": "because I, Chris and I, well, everybody remembers like we are talking about lots of language models"
+  },
+  {
+   "start": 2204.82,
+   "end": 2210.9,
+   "speaker": null,
+   "text": "before chat GPT on the, on the podcast, but you know, we weren't talking about them at Thanksgiving"
+  },
+  {
+   "start": 2210.9,
+   "end": 2216.92,
+   "speaker": null,
+   "text": "dinner, right? No, not at all. And, and so you do have those moments of like the Coca-Cola video"
+  },
+  {
+   "start": 2216.92,
+   "end": 2224.16,
+   "speaker": null,
+   "text": "where people were talking about this more widely, but that's probably not like the chat GPT moment"
+  },
+  {
+   "start": 2224.16,
+   "end": 2230.28,
+   "speaker": null,
+   "text": "of video generation, any thoughts on kind of how general public will kind of start to"
+  },
+  {
+   "start": 2230.28,
+   "end": 2233.38,
+   "speaker": null,
+   "text": "intersect with this technology in the coming year?"
+  },
+  {
+   "start": 2234.14,
+   "end": 2238.4,
+   "speaker": null,
+   "text": "I mean, I think the early adopters are certainly here for video generation."
+  },
+  {
+   "start": 2238.58,
+   "end": 2242.04,
+   "speaker": null,
+   "text": "I mean, our platform has more than well past more than 2 million users who use it just"
+  },
+  {
+   "start": 2242.04,
+   "end": 2242.9,
+   "speaker": null,
+   "text": "beyond open source."
+  },
+  {
+   "start": 2243.0,
+   "end": 2245.66,
+   "speaker": null,
+   "text": "And open source is probably some many multiples of that."
+  },
+  {
+   "start": 2246.12,
+   "end": 2249.7,
+   "speaker": null,
+   "text": "But I think that still represents this like drop in the bucket compared to conventional"
+  },
+  {
+   "start": 2249.7,
+   "end": 2250.14,
+   "speaker": null,
+   "text": "media."
+  },
+  {
+   "start": 2250.14,
+   "end": 2254.86,
+   "speaker": null,
+   "text": "And I think one of the biggest limiters, like I shared, was your ability to control it."
+  },
+  {
+   "start": 2255.04,
+   "end": 2260.14,
+   "speaker": null,
+   "text": "And once you can actually get something out of it, the wow moment is almost instant."
+  },
+  {
+   "start": 2260.36,
+   "end": 2263.72,
+   "speaker": null,
+   "text": "You'll ask it for something that just couldn't exist in the real world, and you see it in front of your eyes."
+  },
+  {
+   "start": 2263.8,
+   "end": 2267.52,
+   "speaker": null,
+   "text": "I mean, that is a jaw-dropping experience for most people, right?"
+  },
+  {
+   "start": 2267.6,
+   "end": 2275.26,
+   "speaker": null,
+   "text": "But I think the hard part there is the tech has required too much expertise with prompting and understanding of how to actually get good results of the model to make it usable."
+  },
+  {
+   "start": 2275.26,
+   "end": 2284.56,
+   "speaker": null,
+   "text": "I think 2024 is the year that we will see, you know, instruction following and prompted here and solved here that make this makes this stuff actually follow what you want to say."
+  },
+  {
+   "start": 2284.72,
+   "end": 2297.84,
+   "speaker": null,
+   "text": "And I think of this as like going from GPT-3, which was just like a unaligned language model in some sense, which kind of would ramble about whatever topic at end, but not in a particularly useful way towards chat based instruction tuning."
+  },
+  {
+   "start": 2297.84,
+   "end": 2302.3,
+   "speaker": null,
+   "text": "right that that was the breakthrough moment for language models i think very similarly for video"
+  },
+  {
+   "start": 2302.3,
+   "end": 2306.52,
+   "speaker": null,
+   "text": "models it kind of comes to the moment where like somebody can pick it up and use it without being"
+  },
+  {
+   "start": 2306.52,
+   "end": 2312.42,
+   "speaker": null,
+   "text": "an ai expert you know today you many people are already talented and mid-journey or other kind of"
+  },
+  {
+   "start": 2312.42,
+   "end": 2317.14,
+   "speaker": null,
+   "text": "conventional forms of image generation that kind of translate into video um and i think this is"
+  },
+  {
+   "start": 2317.14,
+   "end": 2321.24,
+   "speaker": null,
+   "text": "really one of the critical moments that has to be solved for this to have like breakout exposure"
+  },
+  {
+   "start": 2321.24,
+   "end": 2326.18,
+   "speaker": null,
+   "text": "but but i mean i just imagine a world like i think in five years we're going to hit a point where"
+  },
+  {
+   "start": 2326.18,
+   "end": 2330.92,
+   "speaker": null,
+   "text": "you know there might be a poor kid in Mumbai or Kenya or something just has a phone and a good"
+  },
+  {
+   "start": 2330.92,
+   "end": 2336.36,
+   "speaker": null,
+   "text": "idea push the button on their phone and it wins an academy award right like that that's going to"
+  },
+  {
+   "start": 2336.36,
+   "end": 2341.68,
+   "speaker": null,
+   "text": "change the world I don't think we're that far from that to be honest yeah I think that there's"
+  },
+  {
+   "start": 2341.68,
+   "end": 2348.98,
+   "speaker": null,
+   "text": "I love how you've framed that in that kind of expanded agency sort of way so instead of like"
+  },
+  {
+   "start": 2348.98,
+   "end": 2355.86,
+   "speaker": null,
+   "text": "AI models generally I think the the way people think about them as a bummer is like oh these"
+  },
+  {
+   "start": 2355.86,
+   "end": 2359.68,
+   "speaker": null,
+   "text": "these things are going to automate everything every video I'm going to see I'm never going to"
+  },
+  {
+   "start": 2359.68,
+   "end": 2365.54,
+   "speaker": null,
+   "text": "see cool videos again because they're all going to be AI generated without creativity but I think"
+  },
+  {
+   "start": 2365.54,
+   "end": 2370.22,
+   "speaker": null,
+   "text": "the fact that you know what we're seeing with language models what we've seen even with image"
+  },
+  {
+   "start": 2370.22,
+   "end": 2376.78,
+   "speaker": null,
+   "text": "generation is there's there's so much creativity that the the human can bring into that but it also"
+  },
+  {
+   "start": 2376.78,
+   "end": 2384.98,
+   "speaker": null,
+   "text": "democratizes a lot of potential um you know production and that sort of thing to those that"
+  },
+  {
+   "start": 2384.98,
+   "end": 2392.96,
+   "speaker": null,
+   "text": "have amazing ideas, but maybe not access to a Hollywood film crew. So I love that there's still"
+  },
+  {
+   "start": 2392.96,
+   "end": 2401.94,
+   "speaker": null,
+   "text": "that element in your vision of that human agency being expanded upon and even people getting to"
+  },
+  {
+   "start": 2401.94,
+   "end": 2408.16,
+   "speaker": null,
+   "text": "tell stories that maybe they wouldn't otherwise. So I love that. I've got a question for you. It's"
+  },
+  {
+   "start": 2408.16,
+   "end": 2414.36,
+   "speaker": null,
+   "text": "a little bit of a random one, but interesting. People ask me this a lot. What does creativity"
+  },
+  {
+   "start": 2414.36,
+   "end": 2420.2,
+   "speaker": null,
+   "text": "mean as we go forward as we're having these tools and you know human creativity is coming to bear"
+  },
+  {
+   "start": 2420.2,
+   "end": 2425.5,
+   "speaker": null,
+   "text": "you're having these tools that you know some people consider them creative in a sense some"
+  },
+  {
+   "start": 2425.5,
+   "end": 2431.1,
+   "speaker": null,
+   "text": "people don't and all but what does that look like what is that that person and a tool together"
+  },
+  {
+   "start": 2431.1,
+   "end": 2437.24,
+   "speaker": null,
+   "text": "going and doing that that thing the kenyan boy is doing how do you think about that like how do"
+  },
+  {
+   "start": 2437.24,
+   "end": 2442.84,
+   "speaker": null,
+   "text": "you contextualize that you know i think human ingenuity and creativity is the root of all like"
+  },
+  {
+   "start": 2442.84,
+   "end": 2447.52,
+   "speaker": null,
+   "text": "interesting form of content like if you have ai like i know people are scared hey i was going to"
+  },
+  {
+   "start": 2447.52,
+   "end": 2452.4,
+   "speaker": null,
+   "text": "automate all this stuff but if you if you look at what like lms will just ramble on about it's just"
+  },
+  {
+   "start": 2452.4,
+   "end": 2456.16,
+   "speaker": null,
+   "text": "like uh the aggregate average of all their training inputs and that's not particularly"
+  },
+  {
+   "start": 2456.16,
+   "end": 2461.96,
+   "speaker": null,
+   "text": "interesting or novel to anybody right like i think the greatest films come from someone with a new"
+  },
+  {
+   "start": 2461.96,
+   "end": 2467.54,
+   "speaker": null,
+   "text": "idea right and a new lens on the world right a new interpretation of of what what it means to be"
+  },
+  {
+   "start": 2467.54,
+   "end": 2473.3,
+   "speaker": null,
+   "text": "human right and and live in the world that we do and and from that you have great media right there's"
+  },
+  {
+   "start": 2473.3,
+   "end": 2479.18,
+   "speaker": null,
+   "text": "some some and and i think that will forever be true the human's role here is always going to be"
+  },
+  {
+   "start": 2479.18,
+   "end": 2484.0,
+   "speaker": null,
+   "text": "pushing the frontier i mean language models learn and video models learn by just averaging and"
+  },
+  {
+   "start": 2484.0,
+   "end": 2487.92,
+   "speaker": null,
+   "text": "aggregating compressing all the information around them but in some sense they won't ever be able to"
+  },
+  {
+   "start": 2487.92,
+   "end": 2493.22,
+   "speaker": null,
+   "text": "really push the frontier alone like a human plus now a video model though is something an entirely"
+  },
+  {
+   "start": 2493.22,
+   "end": 2497.72,
+   "speaker": null,
+   "text": "different beast right now you have something i like to term creative amplification is possible"
+  },
+  {
+   "start": 2497.72,
+   "end": 2502.4,
+   "speaker": null,
+   "text": "right like the human alone is producing the creativity but with that video model it now"
+  },
+  {
+   "start": 2502.4,
+   "end": 2507.44,
+   "speaker": null,
+   "text": "amplifies in such a way that just wouldn't ever been possible with this old older older generation"
+  },
+  {
+   "start": 2507.44,
+   "end": 2512.86,
+   "speaker": null,
+   "text": "media in the older world right like that iteration cycle might have taken years an entire lifetime"
+  },
+  {
+   "start": 2512.86,
+   "end": 2517.68,
+   "speaker": null,
+   "text": "to kind of go through and discover an idea space and now somebody can do that you know within a"
+  },
+  {
+   "start": 2517.68,
+   "end": 2521.62,
+   "speaker": null,
+   "text": "matter of like months or weeks just just iterating on new ideas and testing them out and seeing them"
+  },
+  {
+   "start": 2521.62,
+   "end": 2527.82,
+   "speaker": null,
+   "text": "visualize for them. I guess that kind of leads us naturally into, that was a great kind of vision"
+  },
+  {
+   "start": 2527.82,
+   "end": 2536.1,
+   "speaker": null,
+   "text": "wider, but what is your vision for Genmo specifically? What keeps you up at night?"
+  },
+  {
+   "start": 2536.1,
+   "end": 2542.28,
+   "speaker": null,
+   "text": "What are you most excited about kind of as you move into a new year with a lot of new possibilities?"
+  },
+  {
+   "start": 2542.9,
+   "end": 2547.22,
+   "speaker": null,
+   "text": "So I think our vision has been very consistent over a long period of time, which is to build"
+  },
+  {
+   "start": 2547.22,
+   "end": 2551.68,
+   "speaker": null,
+   "text": "frontier models of video generation but the goal was to unlock the right brain of artificial general"
+  },
+  {
+   "start": 2551.68,
+   "end": 2556.32,
+   "speaker": null,
+   "text": "intelligence it's completely neglected i mean open ai and kind of these frontier models have"
+  },
+  {
+   "start": 2556.32,
+   "end": 2561.4,
+   "speaker": null,
+   "text": "taken over the left brain and we said hey this this other side is just as capable and just as"
+  },
+  {
+   "start": 2561.4,
+   "end": 2566.6,
+   "speaker": null,
+   "text": "important as left brain here and so you know i term that as like thinking imagine ai that can"
+  },
+  {
+   "start": 2566.6,
+   "end": 2571.9,
+   "speaker": null,
+   "text": "say anything possible or impossible right and i think the first step here is creativity is media"
+  },
+  {
+   "start": 2571.9,
+   "end": 2576.48,
+   "speaker": null,
+   "text": "people creating like you know you know like i described this vision of empowering creators"
+  },
+  {
+   "start": 2576.48,
+   "end": 2580.12,
+   "speaker": null,
+   "text": "but like longer term I actually think this is really interesting in that if we can explore"
+  },
+  {
+   "start": 2580.12,
+   "end": 2585.62,
+   "speaker": null,
+   "text": "this world of synthetic realities it'll unlock huge progress and you know I think like embodied"
+  },
+  {
+   "start": 2585.62,
+   "end": 2590.22,
+   "speaker": null,
+   "text": "AI for example and that's when this tech starts to become really powerful right like I started in"
+  },
+  {
+   "start": 2590.22,
+   "end": 2595.6,
+   "speaker": null,
+   "text": "self-driving in my career and the big problem is there's too many edge cases to simulate right and"
+  },
+  {
+   "start": 2595.6,
+   "end": 2599.98,
+   "speaker": null,
+   "text": "even if you get millions of miles on the road there's still new things that will happen but I"
+  },
+  {
+   "start": 2599.98,
+   "end": 2604.32,
+   "speaker": null,
+   "text": "think for the first time a video model will enable training robust agents that can operate in the"
+  },
+  {
+   "start": 2604.32,
+   "end": 2609.1,
+   "speaker": null,
+   "text": "real world and and actually understand all the possible realities that they can just simulate"
+  },
+  {
+   "start": 2609.1,
+   "end": 2613.42,
+   "speaker": null,
+   "text": "through that right like that that that's an entirely new paradigm that i think we're starting"
+  },
+  {
+   "start": 2613.42,
+   "end": 2619.9,
+   "speaker": null,
+   "text": "to see explored even in the reasoning with the 001 style of models as well but to me that's that's"
+  },
+  {
+   "start": 2619.9,
+   "end": 2623.58,
+   "speaker": null,
+   "text": "one of the most exciting long-term tenure potentials that we'll see for video generation"
+  },
+  {
+   "start": 2623.58,
+   "end": 2629.0,
+   "speaker": null,
+   "text": "and and we at genma are kind of like trying to work towards that future well thank you for how"
+  },
+  {
+   "start": 2629.0,
+   "end": 2635.4,
+   "speaker": null,
+   "text": "you're digging in in this space. It is truly inspirational and really appreciate you taking"
+  },
+  {
+   "start": 2635.4,
+   "end": 2643.38,
+   "speaker": null,
+   "text": "time to chat with us as you head into those innovations. Exciting stuff. Please come back"
+  },
+  {
+   "start": 2643.38,
+   "end": 2651.48,
+   "speaker": null,
+   "text": "when you release whatever the next is. You're welcome back to chat about it. Thank you so much,"
+  },
+  {
+   "start": 2651.84,
+   "end": 2654.82,
+   "speaker": null,
+   "text": "Paras. It's great to chat. Thank you, Daniel. Thank you, Chris."
+  },
+  {
+   "start": 2654.82,
+   "end": 2668.26,
+   "speaker": null,
+   "text": "all right that is our show for this week if you haven't checked out our changelog newsletter"
+  },
+  {
+   "start": 2668.26,
+   "end": 2676.84,
+   "speaker": null,
+   "text": "head to changelog.com slash news there you'll find 29 reasons yes 29 reasons why you should"
+  },
+  {
+   "start": 2676.84,
+   "end": 2682.62,
+   "speaker": null,
+   "text": "subscribe i'll tell you reason number 17 you might actually start looking forward to mondays"
+  },
+  {
+   "start": 2682.62,
+   "end": 2687.7,
+   "speaker": null,
+   "text": "sounds like somebody's got a case of the mondays 28 more reasons are waiting for you"
+  },
+  {
+   "start": 2687.7,
+   "end": 2690.42,
+   "speaker": null,
+   "text": "at changelog.com slash news."
+  },
+  {
+   "start": 2690.6,
+   "end": 2693.14,
+   "speaker": null,
+   "text": "Thanks again to our partners at Fly.io"
+  },
+  {
+   "start": 2693.14,
+   "end": 2695.3,
+   "speaker": null,
+   "text": "to Breakmaster Cylinder for the Beats"
+  },
+  {
+   "start": 2695.3,
+   "end": 2696.32,
+   "speaker": null,
+   "text": "and to you for listening."
+  },
+  {
+   "start": 2696.7,
+   "end": 2697.84,
+   "speaker": null,
+   "text": "That is all for now,"
+  },
+  {
+   "start": 2698.04,
+   "end": 2699.36,
+   "speaker": null,
+   "text": "but we'll talk to you again next time."
+  }
+ ]
+}

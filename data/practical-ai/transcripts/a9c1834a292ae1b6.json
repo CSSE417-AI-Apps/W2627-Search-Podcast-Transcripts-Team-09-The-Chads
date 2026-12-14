@@ -1,0 +1,3414 @@
+{
+ "filename": "a9c1834a292ae1b6",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: End-to-end cloud compute for AI/ML"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: We’ve all experienced pain moving from local development, to testing, and then on to production. This cycle can be long and tedious, especially as AI models and datasets are integrated. Modal is trying to make this loop of development as seamless as possible for AI"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "practitioners, and their platform is pretty incredible! Erik from Modal joins us in this episode to help us understand how we can run or deploy machine learning models, massively parallel compute jobs, task queues, web apps, and much more, without our own infrastructure. Sponsors: Fastly – Our"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy your apps and databases close to your users. In minutes you can run"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Featuring: Erik Bernhardsson – Website, GitHub, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "GitHub, X Show Notes: Modal Episode 142 discussing Erik’s “building a data team” article Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.65,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.93,
+   "end": 26.73,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.21,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 36.05,
+   "end": 50.82,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I'm a data scientist with SIL"
+  },
+  {
+   "start": 50.82,
+   "end": 56.56,
+   "speaker": null,
+   "text": "International and I'm joined as always by my co-host Chris Benson who is a tech strategist"
+  },
+  {
+   "start": 56.56,
+   "end": 60.74,
+   "speaker": null,
+   "text": "at Lockheed Martin. How are you doing Chris? I'm doing very well. How are you today Daniel?"
+  },
+  {
+   "start": 61.3,
+   "end": 67.46,
+   "speaker": null,
+   "text": "I'm actually doing amazing so I'm not in my normal location. I'm down in Orlando, Florida. So one"
+  },
+  {
+   "start": 67.46,
+   "end": 74.32,
+   "speaker": null,
+   "text": "thing is it's sunny outside and i can like be outside without suffering but also well i'm in"
+  },
+  {
+   "start": 74.32,
+   "end": 81.08,
+   "speaker": null,
+   "text": "like in-person meetings here with some of our collaborators and partners and they wanted me to"
+  },
+  {
+   "start": 81.08,
+   "end": 88.6,
+   "speaker": null,
+   "text": "do a demo today so i got up early this morning at like 6 a.m before hotel breakfast and i threw"
+  },
+  {
+   "start": 88.6,
+   "end": 97.16,
+   "speaker": null,
+   "text": "together a quick demo and i used modal for that and uh there's literally someone that stood up"
+  },
+  {
+   "start": 97.16,
+   "end": 100.96,
+   "speaker": null,
+   "text": "out of their like seat and clapped after the demo."
+  },
+  {
+   "start": 100.96,
+   "end": 105.46,
+   "speaker": null,
+   "text": "So our guest today is Eric Bernardson with Modal."
+  },
+  {
+   "start": 105.46,
+   "end": 109.32,
+   "speaker": null,
+   "text": "And so basically Eric is making me look good in all respects."
+  },
+  {
+   "start": 109.32,
+   "end": 112.78,
+   "speaker": null,
+   "text": "And I'm pretty excited to talk more about Modal"
+  },
+  {
+   "start": 112.78,
+   "end": 114.04,
+   "speaker": null,
+   "text": "and share it with everyone today."
+  },
+  {
+   "start": 114.04,
+   "end": 114.98,
+   "speaker": null,
+   "text": "Welcome, Eric."
+  },
+  {
+   "start": 114.98,
+   "end": 116.58,
+   "speaker": null,
+   "text": "Hi, thanks for having me."
+  },
+  {
+   "start": 116.58,
+   "end": 119.42,
+   "speaker": null,
+   "text": "I'm excited to talk about Modal or anything else."
+  },
+  {
+   "start": 119.42,
+   "end": 120.14,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 120.14,
+   "end": 122.98,
+   "speaker": null,
+   "text": "I think Chris, do you remember like quite a while ago,"
+  },
+  {
+   "start": 122.98,
+   "end": 124.8,
+   "speaker": null,
+   "text": "I don't remember when this was, maybe Eric,"
+  },
+  {
+   "start": 124.8,
+   "end": 127.04,
+   "speaker": null,
+   "text": "you remember, I think you wrote a blog post"
+  },
+  {
+   "start": 127.04,
+   "end": 131.1,
+   "speaker": null,
+   "text": "about building data teams or something like that."
+  },
+  {
+   "start": 131.1,
+   "end": 133.0,
+   "speaker": null,
+   "text": "I forget exactly what it was,"
+  },
+  {
+   "start": 133.0,
+   "end": 136.3,
+   "speaker": null,
+   "text": "but I remember Chris and I talking about it on the podcast."
+  },
+  {
+   "start": 136.3,
+   "end": 139.9,
+   "speaker": null,
+   "text": "I'll have to see if I can find it back in your blog."
+  },
+  {
+   "start": 139.9,
+   "end": 142.88,
+   "speaker": null,
+   "text": "Yeah, that was in the summer of 2021."
+  },
+  {
+   "start": 142.88,
+   "end": 143.72,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 143.72,
+   "end": 145.82,
+   "speaker": null,
+   "text": "So we should have had you on the show then,"
+  },
+  {
+   "start": 145.82,
+   "end": 148.1,
+   "speaker": null,
+   "text": "but I'm glad that we get to have you on the show now."
+  },
+  {
+   "start": 148.1,
+   "end": 153.18,
+   "speaker": null,
+   "text": "So you describe modal as an end-to-end stack"
+  },
+  {
+   "start": 153.18,
+   "end": 155.64,
+   "speaker": null,
+   "text": "for cloud compute."
+  },
+  {
+   "start": 155.64,
+   "end": 168.34,
+   "speaker": null,
+   "text": "So I guess one big question maybe to start things out is cloud compute isn't new, but it definitely can be complicated depending on what you're trying to do."
+  },
+  {
+   "start": 168.34,
+   "end": 174.78,
+   "speaker": null,
+   "text": "Like what got you starting to think about like the set of problems that you're addressing with modal?"
+  },
+  {
+   "start": 175.02,
+   "end": 177.8,
+   "speaker": null,
+   "text": "Like what what got you going down this path?"
+  },
+  {
+   "start": 177.8,
+   "end": 185.2,
+   "speaker": null,
+   "text": "yeah it's kind of a longer story maybe but i've been working with data for 15 years or maybe more"
+  },
+  {
+   "start": 185.2,
+   "end": 190.18,
+   "speaker": null,
+   "text": "most of my career initially i was at spotify for seven years i built the music recommendation"
+  },
+  {
+   "start": 190.18,
+   "end": 194.6,
+   "speaker": null,
+   "text": "system there and open source the vector database called annoying and a workload schedule called"
+  },
+  {
+   "start": 194.6,
+   "end": 200.34,
+   "speaker": null,
+   "text": "but they'd like kind of everything from like deep learning to like business intelligence to"
+  },
+  {
+   "start": 200.34,
+   "end": 206.0,
+   "speaker": null,
+   "text": "large-scale big data type like hadoop stuff and then i was just doing a company called better"
+  },
+  {
+   "start": 206.0,
+   "end": 210.9,
+   "speaker": null,
+   "text": "for six years uh managed data teams but also managed other teams and so as i was thinking"
+  },
+  {
+   "start": 210.9,
+   "end": 216.24,
+   "speaker": null,
+   "text": "about starting a company i kept coming back to data and my starting point was really just like"
+  },
+  {
+   "start": 216.24,
+   "end": 220.96,
+   "speaker": null,
+   "text": "it's hard to work with data and i feel like data teams don't have the tools they need"
+  },
+  {
+   "start": 220.96,
+   "end": 227.9,
+   "speaker": null,
+   "text": "and initially i was super agnostic as to like what to build i kind of frankly wanted to rebuild"
+  },
+  {
+   "start": 227.9,
+   "end": 233.34,
+   "speaker": null,
+   "text": "everything which is not particularly realistic maybe in a lifetime aspirational megalomaniac"
+  },
+  {
+   "start": 233.34,
+   "end": 239.18,
+   "speaker": null,
+   "text": "maybe uh but what i realized was that at least like you know if you want to rethink a lot of"
+  },
+  {
+   "start": 239.18,
+   "end": 244.4,
+   "speaker": null,
+   "text": "the data stack a good place to start is at the bottom so i almost like sometimes joke that i'm"
+  },
+  {
+   "start": 244.4,
+   "end": 250.82,
+   "speaker": null,
+   "text": "like kind of like grudgingly had to start you know it's like a spite startup like you know and"
+  },
+  {
+   "start": 250.82,
+   "end": 256.24,
+   "speaker": null,
+   "text": "doing this like work at now at like the most lowest level which is to you know solve the compute"
+  },
+  {
+   "start": 256.24,
+   "end": 261.54,
+   "speaker": null,
+   "text": "problem of like i have code and i want to deploy it in the cloud and like why is that so hard i"
+  },
+  {
+   "start": 261.54,
+   "end": 266.26,
+   "speaker": null,
+   "text": "don't know but you know it's a big problem for many data teams is you know just a problem of like"
+  },
+  {
+   "start": 266.26,
+   "end": 272.48,
+   "speaker": null,
+   "text": "you know taking code and and scaling it out or scheduling it or running it on gpus or you know"
+  },
+  {
+   "start": 272.48,
+   "end": 278.36,
+   "speaker": null,
+   "text": "setting up web endpoints or whatever it is uh and and really focusing on that problem as like you"
+  },
+  {
+   "start": 278.36,
+   "end": 283.62,
+   "speaker": null,
+   "text": "know building this core foundational layer uh that's very abstract and you know very general"
+  },
+  {
+   "start": 283.62,
+   "end": 287.78,
+   "speaker": null,
+   "text": "purpose so that's also why our website i think it's a little confusing the first time but in"
+  },
+  {
+   "start": 287.78,
+   "end": 294.18,
+   "speaker": null,
+   "text": "particular what i would say we've been focusing on the last six months is is online inference so"
+  },
+  {
+   "start": 294.18,
+   "end": 299.42,
+   "speaker": null,
+   "text": "it's a lot of machine learning ai models focusing on that use case as a sort of initial starting"
+  },
+  {
+   "start": 299.42,
+   "end": 304.26,
+   "speaker": null,
+   "text": "point but but model always always to me had this promise of you know running almost anything it's"
+  },
+  {
+   "start": 304.26,
+   "end": 310.88,
+   "speaker": null,
+   "text": "almost like a kubernetes in the cloud yeah and one of the interesting things to me i think where"
+  },
+  {
+   "start": 310.88,
+   "end": 317.34,
+   "speaker": null,
+   "text": "like maybe it took me a second for this to like sink in but once it did it like was a really"
+  },
+  {
+   "start": 317.34,
+   "end": 325.9,
+   "speaker": null,
+   "text": "encouraging thing for me was like I have my code locally and I know how to run it locally but then"
+  },
+  {
+   "start": 325.9,
+   "end": 333.62,
+   "speaker": null,
+   "text": "like you have this sort of concept of like these decorators within Python code that kind of take"
+  },
+  {
+   "start": 333.62,
+   "end": 340.5,
+   "speaker": null,
+   "text": "your code and like you run it like Python you know main.py whatever but actually something"
+  },
+  {
+   "start": 340.5,
+   "end": 346.44,
+   "speaker": null,
+   "text": "like the moment I realized okay well now this function is actually not running locally like"
+  },
+  {
+   "start": 346.44,
+   "end": 351.62,
+   "speaker": null,
+   "text": "I just did some sort of like batch inference or something with this script and didn't like,"
+  },
+  {
+   "start": 352.12,
+   "end": 356.72,
+   "speaker": null,
+   "text": "you know, my fans aren't going on my laptop because this is actually running somewhere"
+  },
+  {
+   "start": 356.72,
+   "end": 357.08,
+   "speaker": null,
+   "text": "else."
+  },
+  {
+   "start": 357.58,
+   "end": 364.3,
+   "speaker": null,
+   "text": "Could you describe like, I mean, there's a lot of ways that you could have gone about"
+  },
+  {
+   "start": 364.3,
+   "end": 369.3,
+   "speaker": null,
+   "text": "this sort of lower level of the problems that data teams face."
+  },
+  {
+   "start": 370.1,
+   "end": 375.28,
+   "speaker": null,
+   "text": "There's a really fundamental piece of this, which is like the local to cloud or local"
+  },
+  {
+   "start": 375.28,
+   "end": 384.16,
+   "speaker": null,
+   "text": "to deployment like cycle and with modal that seems very very quick like how did you zero in"
+  },
+  {
+   "start": 384.16,
+   "end": 390.38,
+   "speaker": null,
+   "text": "on that kind of workflow we built something that architecture looks something like aws lambda right"
+  },
+  {
+   "start": 390.38,
+   "end": 394.92,
+   "speaker": null,
+   "text": "like we you know it's like function as a service we take code and execute it in a serverless way"
+  },
+  {
+   "start": 394.92,
+   "end": 399.52,
+   "speaker": null,
+   "text": "in the cloud the starting point like the reason why i ended up going down this rabbit hole doing"
+  },
+  {
+   "start": 399.52,
+   "end": 403.98,
+   "speaker": null,
+   "text": "that you know really it's a whole like you know serverless you know runtime is really kind of"
+  },
+  {
+   "start": 403.98,
+   "end": 409.3,
+   "speaker": null,
+   "text": "thinking about like developer productivity and developer happiness and and my sort of philosophical"
+  },
+  {
+   "start": 409.3,
+   "end": 413.8,
+   "speaker": null,
+   "text": "observation as cto for many years is that developers developer productivity i think you"
+  },
+  {
+   "start": 413.8,
+   "end": 419.76,
+   "speaker": null,
+   "text": "know is very often like well understood in terms of feedback loops and so in particular there's a"
+  },
+  {
+   "start": 419.76,
+   "end": 423.28,
+   "speaker": null,
+   "text": "sort of you know as you write code there's like almost like a nested set of for loops it is the"
+  },
+  {
+   "start": 423.28,
+   "end": 427.22,
+   "speaker": null,
+   "text": "innermost loop of like you write some code then it's a syntax error then you fix it and then you"
+  },
+  {
+   "start": 427.22,
+   "end": 432.42,
+   "speaker": null,
+   "text": "run it maybe you have some unit tests but then like there's like these like outer loops they're"
+  },
+  {
+   "start": 432.42,
+   "end": 436.18,
+   "speaker": null,
+   "text": "often like okay let's like deploy this to the cloud or like you know let's like run this on"
+  },
+  {
+   "start": 436.18,
+   "end": 441.44,
+   "speaker": null,
+   "text": "massive data sets and that's when iteration speed gets like very very slow and so you look at data"
+  },
+  {
+   "start": 441.44,
+   "end": 445.54,
+   "speaker": null,
+   "text": "teams like they're often like particularly exposed to these feedback loops because they have to run"
+  },
+  {
+   "start": 445.54,
+   "end": 449.3,
+   "speaker": null,
+   "text": "large data sets or they always have to run things in production like you can't really run like"
+  },
+  {
+   "start": 449.3,
+   "end": 453.32,
+   "speaker": null,
+   "text": "things on like synthetic data as a data team like you have to kind of deploy it into production or"
+  },
+  {
+   "start": 453.32,
+   "end": 458.44,
+   "speaker": null,
+   "text": "like run it on a real data set and so it really frustrated a lot of data teams it's like that"
+  },
+  {
+   "start": 458.44,
+   "end": 463.08,
+   "speaker": null,
+   "text": "that sort of like very slow iteration speed it's like i write some code now i have to like you know"
+  },
+  {
+   "start": 463.08,
+   "end": 466.94,
+   "speaker": null,
+   "text": "create a container push it to the cloud then go and click on that interface or like you know"
+  },
+  {
+   "start": 466.94,
+   "end": 471.56,
+   "speaker": null,
+   "text": "merge you know some pull requests or whatever then like you know my container fails now i have"
+  },
+  {
+   "start": 471.56,
+   "end": 474.94,
+   "speaker": null,
+   "text": "to go and look at logs or whatever so i started thinking about like what if we bring the"
+  },
+  {
+   "start": 474.94,
+   "end": 479.36,
+   "speaker": null,
+   "text": "infrastructure into that like innermost loop like the the loop of like okay you just write"
+  },
+  {
+   "start": 479.36,
+   "end": 484.58,
+   "speaker": null,
+   "text": "code and then you like immediately run it but it actually runs in the cloud uh and you know in"
+  },
+  {
+   "start": 484.58,
+   "end": 489.46,
+   "speaker": null,
+   "text": "order to do that we realized we can't do this with kubernetes we can't do this using lambda like we"
+  },
+  {
+   "start": 489.46,
+   "end": 494.8,
+   "speaker": null,
+   "text": "basically have to build our own infrastructure that takes code and can launch containers maybe"
+  },
+  {
+   "start": 494.8,
+   "end": 500.06,
+   "speaker": null,
+   "text": "hundreds of containers in the cloud in a few seconds uh so we went very deep you know down"
+  },
+  {
+   "start": 500.06,
+   "end": 504.84,
+   "speaker": null,
+   "text": "that rabbit hole and built basically our own container runtime our own file system our own"
+  },
+  {
+   "start": 504.84,
+   "end": 510.3,
+   "speaker": null,
+   "text": "container builder uh luckily i'm not you know afraid to go deep and like solve like kind of"
+  },
+  {
+   "start": 510.3,
+   "end": 513.0,
+   "speaker": null,
+   "text": "of tricky, you know, container problems"
+  },
+  {
+   "start": 513.0,
+   "end": 514.92,
+   "speaker": null,
+   "text": "in dealing with Linux and file systems."
+  },
+  {
+   "start": 515.6,
+   "end": 517.82,
+   "speaker": null,
+   "text": "But that's like a lot of what we had to build"
+  },
+  {
+   "start": 517.82,
+   "end": 520.82,
+   "speaker": null,
+   "text": "in the last two years is that foundational level,"
+  },
+  {
+   "start": 521.0,
+   "end": 521.66,
+   "speaker": null,
+   "text": "like that runtime."
+  },
+  {
+   "start": 521.96,
+   "end": 523.98,
+   "speaker": null,
+   "text": "But the benefit is like now we have this, you know,"
+  },
+  {
+   "start": 524.26,
+   "end": 525.4,
+   "speaker": null,
+   "text": "super nice developer experience."
+  },
+  {
+   "start": 525.48,
+   "end": 526.72,
+   "speaker": null,
+   "text": "We can just take code locally."
+  },
+  {
+   "start": 526.88,
+   "end": 529.0,
+   "speaker": null,
+   "text": "You can spawn a hundred containers in the cloud"
+  },
+  {
+   "start": 529.0,
+   "end": 530.86,
+   "speaker": null,
+   "text": "in a few seconds, like running the latest code"
+  },
+  {
+   "start": 530.86,
+   "end": 531.68,
+   "speaker": null,
+   "text": "in the latest container."
+  },
+  {
+   "start": 532.4,
+   "end": 533.16,
+   "speaker": null,
+   "text": "It sounds fascinating."
+  },
+  {
+   "start": 533.32,
+   "end": 534.6,
+   "speaker": null,
+   "text": "I'm really interested in it."
+  },
+  {
+   "start": 534.6,
+   "end": 536.92,
+   "speaker": null,
+   "text": "But I want to ask you to step back for a second"
+  },
+  {
+   "start": 536.92,
+   "end": 540.14,
+   "speaker": null,
+   "text": "with a follow-up and bridge a gap of understanding for me."
+  },
+  {
+   "start": 540.3,
+   "end": 545.66,
+   "speaker": null,
+   "text": "you were saying like can't do it with kubernetes can't do it with aws lambda and i believe you but"
+  },
+  {
+   "start": 545.66,
+   "end": 549.78,
+   "speaker": null,
+   "text": "i don't know why and i'm imagining that maybe a few of our listeners don't know why either could"
+  },
+  {
+   "start": 549.78,
+   "end": 555.3,
+   "speaker": null,
+   "text": "you kind of tell us what it is like because a lot of them their companies are in one of those big"
+  },
+  {
+   "start": 555.3,
+   "end": 560.5,
+   "speaker": null,
+   "text": "three providers and to kind of show them you kind of demonstrated with the user experience"
+  },
+  {
+   "start": 560.5,
+   "end": 565.12,
+   "speaker": null,
+   "text": "quite well a moment ago but could you talk a little bit about like what was falling down"
+  },
+  {
+   "start": 565.12,
+   "end": 569.48,
+   "speaker": null,
+   "text": "in those kind of more mainstream, big three kind of approach,"
+  },
+  {
+   "start": 569.6,
+   "end": 574.54,
+   "speaker": null,
+   "text": "Google, AWS, and Azure, so that we kind of understand that?"
+  },
+  {
+   "start": 574.62,
+   "end": 575.4,
+   "speaker": null,
+   "text": "Because you made a statement."
+  },
+  {
+   "start": 575.6,
+   "end": 577.92,
+   "speaker": null,
+   "text": "I'm with you on that, but just bridging it."
+  },
+  {
+   "start": 578.32,
+   "end": 581.76,
+   "speaker": null,
+   "text": "Yeah, and first of all, I'm like the world's biggest AWS fan, right?"
+  },
+  {
+   "start": 581.84,
+   "end": 583.36,
+   "speaker": null,
+   "text": "Like, you know, we run everything on AWS."
+  },
+  {
+   "start": 583.66,
+   "end": 586.44,
+   "speaker": null,
+   "text": "Like, I love it for the capabilities it brings me as a developer"
+  },
+  {
+   "start": 586.44,
+   "end": 588.2,
+   "speaker": null,
+   "text": "to run things at scale."
+  },
+  {
+   "start": 589.34,
+   "end": 592.06,
+   "speaker": null,
+   "text": "Developer experience in AWS has never been particularly good."
+  },
+  {
+   "start": 592.06,
+   "end": 597.84,
+   "speaker": null,
+   "text": "And so, you know, like I've been banging my head, you know, for years against like, you know, AWS documentation."
+  },
+  {
+   "start": 597.84,
+   "end": 600.5,
+   "speaker": null,
+   "text": "And in the end, I usually figure it out, but it's a pejorning experience."
+  },
+  {
+   "start": 600.96,
+   "end": 614.78,
+   "speaker": null,
+   "text": "I think in particular, the problem with both Kubernetes and AWS, you know, or like Lambda or EC2, et cetera, that we saw, like, you know, either, you know, for users to use it directly or for us to build on top of that is just the iteration speed."
+  },
+  {
+   "start": 614.78,
+   "end": 620.66,
+   "speaker": null,
+   "text": "Like, so if, you know, for instance, in Kubernetes, let's say you want to run something in Kubernetes in production going from code locally."
+  },
+  {
+   "start": 620.66,
+   "end": 624.94,
+   "speaker": null,
+   "text": "well now you have to first build a container then you have to do some sort of docker push"
+  },
+  {
+   "start": 624.94,
+   "end": 630.0,
+   "speaker": null,
+   "text": "as a registry right then you have to kick off a kubernetes job then you know you have to go and"
+  },
+  {
+   "start": 630.0,
+   "end": 634.0,
+   "speaker": null,
+   "text": "look at the logs of that kubernetes job and by the way kicking off a kubernetes job like that often"
+  },
+  {
+   "start": 634.0,
+   "end": 640.76,
+   "speaker": null,
+   "text": "like entails like you know the kubelet worker like pulling down the docker image and so we were"
+  },
+  {
+   "start": 640.76,
+   "end": 644.02,
+   "speaker": null,
+   "text": "like looking under the hood and trying to understand how like docker works and docker"
+  },
+  {
+   "start": 644.02,
+   "end": 647.9,
+   "speaker": null,
+   "text": "you know it's an amazing piece of technology like you know for the sort of you know the"
+  },
+  {
+   "start": 647.9,
+   "end": 653.14,
+   "speaker": null,
+   "text": "new way of thinking that it brings to the table around like you know uh insulated containers but"
+  },
+  {
+   "start": 653.14,
+   "end": 658.94,
+   "speaker": null,
+   "text": "it's quite inefficient in starting containers like you know most containers end up having"
+  },
+  {
+   "start": 658.94,
+   "end": 664.92,
+   "speaker": null,
+   "text": "lots of data that's never actually read like there's like you know thousands of like time"
+  },
+  {
+   "start": 664.92,
+   "end": 669.84,
+   "speaker": null,
+   "text": "zone files of like you know locale information about you know time zones in uzbekistan or"
+  },
+  {
+   "start": 669.84,
+   "end": 673.98,
+   "speaker": null,
+   "text": "whatever like you're never going to read those right unless you're in uzbekistan sorry just"
+  },
+  {
+   "start": 673.98,
+   "end": 679.92,
+   "speaker": null,
+   "text": "getting that in there yeah and this you know whatever you know or uninhabited islands like"
+  },
+  {
+   "start": 679.92,
+   "end": 684.02,
+   "speaker": null,
+   "text": "there's like time zone information about uninhabited islands in in like you know the standard linux"
+  },
+  {
+   "start": 684.02,
+   "end": 688.78,
+   "speaker": null,
+   "text": "distribution like okay like great but like get them out of my docker container uh but the other"
+  },
+  {
+   "start": 688.78,
+   "end": 692.26,
+   "speaker": null,
+   "text": "thing is also docker is quite inefficient and like it has this like layer thing but like other"
+  },
+  {
+   "start": 692.26,
+   "end": 696.38,
+   "speaker": null,
+   "text": "than that you know it doesn't really deduplicate information and so what we realized is that"
+  },
+  {
+   "start": 696.38,
+   "end": 700.8,
+   "speaker": null,
+   "text": "what if we like rethink how you know those containers get pushed and pulled and we end"
+  },
+  {
+   "start": 700.8,
+   "end": 705.04,
+   "speaker": null,
+   "text": "up building your own file system, we deduplicate the content by computing a checksum of every"
+  },
+  {
+   "start": 705.04,
+   "end": 705.46,
+   "speaker": null,
+   "text": "file."
+  },
+  {
+   "start": 706.46,
+   "end": 710.74,
+   "speaker": null,
+   "text": "That's actually sort of similar to how Lambda works, but Lambda is also not fast enough in"
+  },
+  {
+   "start": 710.74,
+   "end": 714.5,
+   "speaker": null,
+   "text": "the sense that if you publish a new Lambda, it still takes about a minute for you to be"
+  },
+  {
+   "start": 714.5,
+   "end": 715.08,
+   "speaker": null,
+   "text": "able to run it."
+  },
+  {
+   "start": 715.38,
+   "end": 716.56,
+   "speaker": null,
+   "text": "Lambda also has other limitations."
+  },
+  {
+   "start": 716.76,
+   "end": 719.08,
+   "speaker": null,
+   "text": "It doesn't support GPU, it doesn't support long-running jobs, et cetera."
+  },
+  {
+   "start": 720.16,
+   "end": 724.12,
+   "speaker": null,
+   "text": "So those are all the reasons why we ended up deciding we can't build this on top of"
+  },
+  {
+   "start": 724.12,
+   "end": 728.06,
+   "speaker": null,
+   "text": "Kubernetes or Lambda or any existing solution, also not Docker."
+  },
+  {
+   "start": 728.06,
+   "end": 732.86,
+   "speaker": null,
+   "text": "we ended up using lower level primitives instead and building a lot of it ourselves."
+  },
+  {
+   "start": 733.54,
+   "end": 740.6,
+   "speaker": null,
+   "text": "And are there specific things about, and I sort of like in my own experience and using modal have"
+  },
+  {
+   "start": 740.6,
+   "end": 745.8,
+   "speaker": null,
+   "text": "experiences, but from your perspective, I would be interested to hear like you talked about kind"
+  },
+  {
+   "start": 745.8,
+   "end": 752.28,
+   "speaker": null,
+   "text": "of moving towards this use case, like the use cases around machine learning, around AI as being kind of"
+  },
+  {
+   "start": 752.28,
+   "end": 759.04,
+   "speaker": null,
+   "text": "like very well suited to this workflow of those types of workflows have any sort of like added"
+  },
+  {
+   "start": 759.04,
+   "end": 766.84,
+   "speaker": null,
+   "text": "benefits and or challenges that may be like, you know, running a web scraper or something like"
+  },
+  {
+   "start": 766.84,
+   "end": 771.94,
+   "speaker": null,
+   "text": "that, like some other sort of like use case, which is related to data, but maybe not involving sort"
+  },
+  {
+   "start": 771.94,
+   "end": 778.46,
+   "speaker": null,
+   "text": "of like serialized model files and inference and GPUs. Like what are those, those things about"
+  },
+  {
+   "start": 778.46,
+   "end": 784.38,
+   "speaker": null,
+   "text": "these machine learning or AI workflows where you think like either there's specific challenges"
+  },
+  {
+   "start": 784.38,
+   "end": 791.28,
+   "speaker": null,
+   "text": "that people have that are solved by this kind of quick cycle workflow versus just kind of like"
+  },
+  {
+   "start": 791.28,
+   "end": 797.98,
+   "speaker": null,
+   "text": "other data related workflows? Yeah, I think we focus a lot on online inference recently. So"
+  },
+  {
+   "start": 797.98,
+   "end": 801.88,
+   "speaker": null,
+   "text": "basically, you know, let's say you have a model could either be some off the shelf model from"
+  },
+  {
+   "start": 801.88,
+   "end": 806.7,
+   "speaker": null,
+   "text": "Hugging Face or some fine tuned model that you have yourself and you want to deploy that. And"
+  },
+  {
+   "start": 806.7,
+   "end": 811.46,
+   "speaker": null,
+   "text": "And in particular, if that model uses GPU, the set of vendors that support that is somewhat limited."
+  },
+  {
+   "start": 811.86,
+   "end": 815.38,
+   "speaker": null,
+   "text": "And the other reason why it's is also cost."
+  },
+  {
+   "start": 815.8,
+   "end": 824.32,
+   "speaker": null,
+   "text": "You know, traditionally, if you go through the Kubernetes or EC2 route, if you want to deploy a model inference endpoint, you have to spin up an instance that sits idle for most of the time."
+  },
+  {
+   "start": 824.64,
+   "end": 827.14,
+   "speaker": null,
+   "text": "You can set up autoscaling, but autoscaling is pretty slow."
+  },
+  {
+   "start": 827.68,
+   "end": 830.68,
+   "speaker": null,
+   "text": "So moving to serverless makes a lot of sense from a cost perspective."
+  },
+  {
+   "start": 831.24,
+   "end": 835.26,
+   "speaker": null,
+   "text": "And so I think that's the other reason why we've seen a lot of, you know, it's not just us."
+  },
+  {
+   "start": 835.26,
+   "end": 838.62,
+   "speaker": null,
+   "text": "has been i saw the banana was in the previous episode for instance like there's a couple of"
+  },
+  {
+   "start": 838.62,
+   "end": 843.22,
+   "speaker": null,
+   "text": "other vendors that also focus on this i think cost is driving a lot of that the demand for serverless"
+  },
+  {
+   "start": 843.22,
+   "end": 848.54,
+   "speaker": null,
+   "text": "vendors for gpu compute specifically i also think it's something that just came up in the last few"
+  },
+  {
+   "start": 848.54,
+   "end": 852.08,
+   "speaker": null,
+   "text": "months where like a lot of people ended up realizing like you know we're very good at"
+  },
+  {
+   "start": 852.08,
+   "end": 856.22,
+   "speaker": null,
+   "text": "trading models like building you know custom stuff we don't want to deal with infrastructure"
+  },
+  {
+   "start": 856.22,
+   "end": 861.9,
+   "speaker": null,
+   "text": "and running this in production and so there's been a lot of demand for vendors like modal where they"
+  },
+  {
+   "start": 861.9,
+   "end": 866.02,
+   "speaker": null,
+   "text": "can just take a model and publish it to modal and run it in production and not have to think about"
+  },
+  {
+   "start": 866.02,
+   "end": 871.48,
+   "speaker": null,
+   "text": "you know auto scaling policies and have to think about setting up you know web endpoints and"
+  },
+  {
+   "start": 871.48,
+   "end": 878.14,
+   "speaker": null,
+   "text": "dealing with uh security groups and uh and all that stuff uh that being said i mean modal kind"
+  },
+  {
+   "start": 878.14,
+   "end": 882.24,
+   "speaker": null,
+   "text": "of going back to its roots like we we did you know it's not just online inference like we we"
+  },
+  {
+   "start": 882.24,
+   "end": 886.74,
+   "speaker": null,
+   "text": "started out focusing a lot on what i think it was like embarrassingly parallel problem like this"
+  },
+  {
+   "start": 886.74,
+   "end": 891.68,
+   "speaker": null,
+   "text": "idea that like you have something you want to fan out and do a lot of stuff in parallel so besides"
+  },
+  {
+   "start": 891.68,
+   "end": 896.7,
+   "speaker": null,
+   "text": "online inference modal also does a fair amount of batch inference or sort of parallelizable"
+  },
+  {
+   "start": 896.7,
+   "end": 902.42,
+   "speaker": null,
+   "text": "things like like a lot of people actually use this for web scraping other people also use this for"
+  },
+  {
+   "start": 902.42,
+   "end": 908.24,
+   "speaker": null,
+   "text": "things like computational biotech uh large-scale test coding uh you know you can also use this for"
+  },
+  {
+   "start": 908.24,
+   "end": 911.82,
+   "speaker": null,
+   "text": "various types of simulations or back testing that kind of stuff so this is a pretty wide range of"
+  },
+  {
+   "start": 911.82,
+   "end": 917.08,
+   "speaker": null,
+   "text": "things that model as well but i think right now like the user experience of online inference is"
+  },
+  {
+   "start": 917.08,
+   "end": 921.76,
+   "speaker": null,
+   "text": "like 9 out of 10 I would say at modal the user experience for like batch inference and large"
+  },
+  {
+   "start": 921.76,
+   "end": 926.06,
+   "speaker": null,
+   "text": "scale like parallelism is like 8 out of 10 uh we're working on a lot of the other stuff like"
+  },
+  {
+   "start": 926.06,
+   "end": 930.04,
+   "speaker": null,
+   "text": "data pipelines like building more complex support for scheduling and that kind of stuff where right"
+  },
+  {
+   "start": 930.04,
+   "end": 935.12,
+   "speaker": null,
+   "text": "now like it's good but it's you know not quite yet where we want we think you know the long-term"
+  },
+  {
+   "start": 935.12,
+   "end": 942.92,
+   "speaker": null,
+   "text": "potential is so eric i i mentioned uh and full disclosure to everyone in the world i'm a huge fan"
+  },
+  {
+   "start": 942.92,
+   "end": 948.94,
+   "speaker": null,
+   "text": "of modal and have been using it a lot and building things in it, including the side project I'm"
+  },
+  {
+   "start": 948.94,
+   "end": 954.74,
+   "speaker": null,
+   "text": "working on prediction guard. And, um, I think I just counted I'm in the interface. Now I have"
+  },
+  {
+   "start": 954.74,
+   "end": 965.12,
+   "speaker": null,
+   "text": "129 modal apps deployed right now. Wow. So I want to try to like describe from my end, like it's"
+  },
+  {
+   "start": 965.12,
+   "end": 970.88,
+   "speaker": null,
+   "text": "hard because like, this is an audio podcast and like talking about how things work without like"
+  },
+  {
+   "start": 970.88,
+   "end": 975.1,
+   "speaker": null,
+   "text": "showing something visual is a little bit tough, but I want to do my best at trying to describe"
+  },
+  {
+   "start": 975.1,
+   "end": 981.0,
+   "speaker": null,
+   "text": "like how I would describe it. And then I'd love like you to fill in the gaps or correct me if"
+  },
+  {
+   "start": 981.0,
+   "end": 986.26,
+   "speaker": null,
+   "text": "I'm wrong at any point. So if you think about running something in modal, you can write a"
+  },
+  {
+   "start": 986.26,
+   "end": 992.7,
+   "speaker": null,
+   "text": "Python script, like let's say app.py or whatever, you can have functions in that script. And then"
+  },
+  {
+   "start": 992.7,
+   "end": 999.1,
+   "speaker": null,
+   "text": "actually one of the things I love is like dependencies is a really annoying part of"
+  },
+  {
+   "start": 999.1,
+   "end": 1007.46,
+   "speaker": null,
+   "text": "particularly AI and ML workflows. So you can decorate certain functions in your code with"
+  },
+  {
+   "start": 1007.46,
+   "end": 1012.82,
+   "speaker": null,
+   "text": "like stub dot function, and then define a modal stub in your code, which is essentially"
+  },
+  {
+   "start": 1012.82,
+   "end": 1019.0,
+   "speaker": null,
+   "text": "like referencing a container with certain dependencies in it. And then when you execute"
+  },
+  {
+   "start": 1019.0,
+   "end": 1025.86,
+   "speaker": null,
+   "text": "your code, you say Python app dot pi. And when it gets to executing that function in your code,"
+  },
+  {
+   "start": 1025.86,
+   "end": 1027.68,
+   "speaker": null,
+   "text": "which is decorated with the stub,"
+  },
+  {
+   "start": 1028.1,
+   "end": 1030.1,
+   "speaker": null,
+   "text": "it actually doesn't run it locally."
+  },
+  {
+   "start": 1030.72,
+   "end": 1032.9,
+   "speaker": null,
+   "text": "It spins up a container in modal"
+  },
+  {
+   "start": 1032.9,
+   "end": 1035.3,
+   "speaker": null,
+   "text": "and runs that in the cloud."
+  },
+  {
+   "start": 1035.3,
+   "end": 1039.3,
+   "speaker": null,
+   "text": "So you can do this either by just calling that function"
+  },
+  {
+   "start": 1039.3,
+   "end": 1042.52,
+   "speaker": null,
+   "text": "or you can actually deploy then your app"
+  },
+  {
+   "start": 1042.52,
+   "end": 1044.62,
+   "speaker": null,
+   "text": "and have that function be accessible"
+  },
+  {
+   "start": 1044.62,
+   "end": 1047.02,
+   "speaker": null,
+   "text": "as like a serverless function or a web endpoint"
+  },
+  {
+   "start": 1047.02,
+   "end": 1051.36,
+   "speaker": null,
+   "text": "for your other applications or your other APIs to access."
+  },
+  {
+   "start": 1052.04,
+   "end": 1055.16,
+   "speaker": null,
+   "text": "So I don't know if I did a great job at describing that, Eric."
+  },
+  {
+   "start": 1055.16,
+   "end": 1061.62,
+   "speaker": null,
+   "text": "that was my initial attempt uh feel free to make that more coherent no i think that's exactly right"
+  },
+  {
+   "start": 1061.62,
+   "end": 1067.56,
+   "speaker": null,
+   "text": "like i are i think you touched on a couple of points of modal you know where we maybe think"
+  },
+  {
+   "start": 1067.56,
+   "end": 1073.14,
+   "speaker": null,
+   "text": "different about infrastructure and other uh in particular this guy swix wrote a great blog post"
+  },
+  {
+   "start": 1073.14,
+   "end": 1077.82,
+   "speaker": null,
+   "text": "about it's called the self-provisioning runtime and i think that's like to me it's been kind of"
+  },
+  {
+   "start": 1077.82,
+   "end": 1082.62,
+   "speaker": null,
+   "text": "putting words to an idea that i always had around like it's sort of similar like if you ever use"
+  },
+  {
+   "start": 1082.62,
+   "end": 1086.06,
+   "speaker": null,
+   "text": "like a service like Pulumi for instance like you know or like Terraform or something like that"
+  },
+  {
+   "start": 1086.06,
+   "end": 1090.42,
+   "speaker": null,
+   "text": "this sort of idea that like infrastructure is code but like modal has always gone further than"
+  },
+  {
+   "start": 1090.42,
+   "end": 1095.64,
+   "speaker": null,
+   "text": "that it's also like infrastructure and the app code like put it together in the same code and"
+  },
+  {
+   "start": 1095.64,
+   "end": 1101.7,
+   "speaker": null,
+   "text": "have like the app itself define the infrastructure it needs to run and so with modal in code you"
+  },
+  {
+   "start": 1101.7,
+   "end": 1106.56,
+   "speaker": null,
+   "text": "define you know the containers you need including python dependencies or any other like binary"
+  },
+  {
+   "start": 1106.56,
+   "end": 1110.16,
+   "speaker": null,
+   "text": "dependencies you need you can have different functions using different containers calling"
+  },
+  {
+   "start": 1110.16,
+   "end": 1114.5,
+   "speaker": null,
+   "text": "each other just like python functions right and it just like provisions itself like you can say"
+  },
+  {
+   "start": 1114.5,
+   "end": 1119.28,
+   "speaker": null,
+   "text": "you know this function should run on a gpu this function should have 16 cpus available this other"
+  },
+  {
+   "start": 1119.28,
+   "end": 1125.0,
+   "speaker": null,
+   "text": "function needs 128 gigabytes of ram like in code there's zero config in modal there's like not a"
+  },
+  {
+   "start": 1125.0,
+   "end": 1129.42,
+   "speaker": null,
+   "text": "yaml file like there's nothing you can configure in modal like everything is in code and to me it's"
+  },
+  {
+   "start": 1129.42,
+   "end": 1133.8,
+   "speaker": null,
+   "text": "all you know goes back to this idea of like the how do you make developers productive in having"
+  },
+  {
+   "start": 1133.8,
+   "end": 1139.68,
+   "speaker": null,
+   "text": "the fast feedback loop is is i think traditionally we've had to give that up and basically make"
+  },
+  {
+   "start": 1139.68,
+   "end": 1144.82,
+   "speaker": null,
+   "text": "engineers run things locally in order to get the fast feedback loops they need but then the problem"
+  },
+  {
+   "start": 1144.82,
+   "end": 1150.84,
+   "speaker": null,
+   "text": "is like later they need then still need to deploy it to the cloud and then you have a whole set of"
+  },
+  {
+   "start": 1150.84,
+   "end": 1155.88,
+   "speaker": null,
+   "text": "issues that then break because the cloud is running in a different environment and so this"
+  },
+  {
+   "start": 1155.88,
+   "end": 1159.9,
+   "speaker": null,
+   "text": "goes back to what i said like maybe 20 minutes ago like what if you can take the infrastructure and"
+  },
+  {
+   "start": 1159.9,
+   "end": 1164.42,
+   "speaker": null,
+   "text": "bring it into the innermost loop of how you iterate then you solve this problem of having"
+  },
+  {
+   "start": 1164.42,
+   "end": 1168.72,
+   "speaker": null,
+   "text": "different environments because it's always running in the cloud and it's fast enough that like it"
+  },
+  {
+   "start": 1168.72,
+   "end": 1174.52,
+   "speaker": null,
+   "text": "It feels, you know, some people even say modal is faster than running things locally, even though it's running in the cloud."
+  },
+  {
+   "start": 1174.7,
+   "end": 1180.12,
+   "speaker": null,
+   "text": "You never, ever have to think about these environment conflicts because it's always running in the exact same container at any time."
+  },
+  {
+   "start": 1180.68,
+   "end": 1185.14,
+   "speaker": null,
+   "text": "And it's fast enough that you don't have to like this like frustrating thing where you have to build containers and push them around."
+  },
+  {
+   "start": 1185.14,
+   "end": 1187.28,
+   "speaker": null,
+   "text": "And like you sort of get the best of two worlds."
+  },
+  {
+   "start": 1187.4,
+   "end": 1197.04,
+   "speaker": null,
+   "text": "You get the developer productivity of running things locally, but you have, you know, the full power of the cloud, you know, and all the power of, you know, containers and GPUs and like whatever."
+  },
+  {
+   "start": 1197.2,
+   "end": 1197.42,
+   "speaker": null,
+   "text": "Right."
+  },
+  {
+   "start": 1197.42,
+   "end": 1202.82,
+   "speaker": null,
+   "text": "I don't know if that makes any sense yeah it's um so Chris and I have talked about this at like"
+  },
+  {
+   "start": 1202.82,
+   "end": 1210.36,
+   "speaker": null,
+   "text": "certain points in the podcast I have always like really had this disdain for like maintaining a"
+  },
+  {
+   "start": 1210.36,
+   "end": 1216.26,
+   "speaker": null,
+   "text": "whole bunch of like local environments as well like I'm not a condo user like I I have like"
+  },
+  {
+   "start": 1216.26,
+   "end": 1222.7,
+   "speaker": null,
+   "text": "very minimal setup locally on my machine and I one of the things I think I kind of grasped onto is"
+  },
+  {
+   "start": 1222.7,
+   "end": 1229.56,
+   "speaker": null,
+   "text": "like, oh, well, I can develop now locally with modal and just like import OS and import"
+  },
+  {
+   "start": 1229.56,
+   "end": 1233.62,
+   "speaker": null,
+   "text": "JSON and like kind of normal ish things and import modal."
+  },
+  {
+   "start": 1234.26,
+   "end": 1241.18,
+   "speaker": null,
+   "text": "But when I need to access transformers or PyTorch or like some random other package"
+  },
+  {
+   "start": 1241.18,
+   "end": 1247.94,
+   "speaker": null,
+   "text": "that like normalizes index scripts or something like I actually have like zero concern about"
+  },
+  {
+   "start": 1247.94,
+   "end": 1253.94,
+   "speaker": null,
+   "text": "like setting that up locally to test because I can just add that as a dependency in the modal"
+  },
+  {
+   "start": 1253.94,
+   "end": 1259.44,
+   "speaker": null,
+   "text": "function and that runs in the cloud in its own container. So I actually never even have to install"
+  },
+  {
+   "start": 1259.44,
+   "end": 1265.36,
+   "speaker": null,
+   "text": "that locally. Now I could do that maybe before like using like a local build of a Docker image or"
+  },
+  {
+   "start": 1265.36,
+   "end": 1270.48,
+   "speaker": null,
+   "text": "something, but that again, like you were talking about, Eric has another cycle associated with it,"
+  },
+  {
+   "start": 1270.52,
+   "end": 1275.96,
+   "speaker": null,
+   "text": "which is also annoying. Yeah. Yeah. It's kind of annoying. So yeah, I love that this, like I can"
+  },
+  {
+   "start": 1275.96,
+   "end": 1280.84,
+   "speaker": null,
+   "text": "just think through like my imports are minimal. Like I can even run like a pie test. Right. And"
+  },
+  {
+   "start": 1280.84,
+   "end": 1286.12,
+   "speaker": null,
+   "text": "it's just testing as it's going to run in production. Right. Because it's running in a"
+  },
+  {
+   "start": 1286.12,
+   "end": 1293.28,
+   "speaker": null,
+   "text": "container in the cloud already. It's running that function. Yeah. So that's kind of like a lot of"
+  },
+  {
+   "start": 1293.28,
+   "end": 1299.48,
+   "speaker": null,
+   "text": "my love. I feel like that I've enjoyed about it. What are the surprising ways that you've seen"
+  },
+  {
+   "start": 1299.48,
+   "end": 1307.92,
+   "speaker": null,
+   "text": "people use modal that maybe like have been unlocked for users that were really either"
+  },
+  {
+   "start": 1307.92,
+   "end": 1314.74,
+   "speaker": null,
+   "text": "difficult for them before or like oh I didn't expect people to do this with modal have you"
+  },
+  {
+   "start": 1314.74,
+   "end": 1321.18,
+   "speaker": null,
+   "text": "encountered any of those things that stand out I mean modal inference in itself like kind of you"
+  },
+  {
+   "start": 1321.18,
+   "end": 1324.48,
+   "speaker": null,
+   "text": "know was a little bit of a serendipitous thing for us like you know we didn't expect that people"
+  },
+  {
+   "start": 1324.48,
+   "end": 1328.5,
+   "speaker": null,
+   "text": "would do that in general like we thought of modal primarily initially as like more of like a batch"
+  },
+  {
+   "start": 1328.5,
+   "end": 1332.48,
+   "speaker": null,
+   "text": "workhorse like you know something that helps you scale out but but we've seen"
+  },
+  {
+   "start": 1332.48,
+   "end": 1338.52,
+   "speaker": null,
+   "text": "a lot of traction on online inference and model deployments and so for that reason we're focusing"
+  },
+  {
+   "start": 1338.52,
+   "end": 1343.28,
+   "speaker": null,
+   "text": "a lot on improving startup performance right now because when you're doing online inference you have"
+  },
+  {
+   "start": 1343.28,
+   "end": 1347.44,
+   "speaker": null,
+   "text": "to spin up containers very quickly you also have to load models very quickly and especially when"
+  },
+  {
+   "start": 1347.44,
+   "end": 1351.94,
+   "speaker": null,
+   "text": "you're dealing with gpus there's a lot of you know overhead of copying models and gpus etc so"
+  },
+  {
+   "start": 1351.94,
+   "end": 1357.72,
+   "speaker": null,
+   "text": "getting that down it's been a big focus of ours for the last few months i guess another thing i've"
+  },
+  {
+   "start": 1357.72,
+   "end": 1363.12,
+   "speaker": null,
+   "text": "been like sort of surprised by is we enable the functionality to set up web hooks pretty easily"
+  },
+  {
+   "start": 1363.12,
+   "end": 1368.78,
+   "speaker": null,
+   "text": "so in modal you can define oh like make this function exposed to the web and give it its own"
+  },
+  {
+   "start": 1368.78,
+   "end": 1375.82,
+   "speaker": null,
+   "text": "url and now you can call this a url and it triggers something in modal triggers some python code people"
+  },
+  {
+   "start": 1375.82,
+   "end": 1380.4,
+   "speaker": null,
+   "text": "started leveraging that for like building like full-blown web apps on mobile which i was kind"
+  },
+  {
+   "start": 1380.4,
+   "end": 1386.02,
+   "speaker": null,
+   "text": "of surprised by like graphical uis and all kinds of stuff like hosting whole uis because i never"
+  },
+  {
+   "start": 1386.02,
+   "end": 1389.86,
+   "speaker": null,
+   "text": "anticipated like that being like a use case i always thought of like oh well people are going"
+  },
+  {
+   "start": 1389.86,
+   "end": 1395.16,
+   "speaker": null,
+   "text": "to use like you know whatever like uh versell or heroku maybe for something like that but but"
+  },
+  {
+   "start": 1395.16,
+   "end": 1398.76,
+   "speaker": null,
+   "text": "that's been sort of interesting to see that a lot of people are using that and so it's pretty"
+  },
+  {
+   "start": 1398.76,
+   "end": 1402.38,
+   "speaker": null,
+   "text": "promising like maybe there's something more to be done there like i i tend to think like our"
+  },
+  {
+   "start": 1402.38,
+   "end": 1406.78,
+   "speaker": null,
+   "text": "our bread and butter is like machine learning and ai and like you know data pipelines so i don't"
+  },
+  {
+   "start": 1406.78,
+   "end": 1411.02,
+   "speaker": null,
+   "text": "want to get like all in on like sort of building more like a web hosting platform but i think"
+  },
+  {
+   "start": 1411.02,
+   "end": 1414.78,
+   "speaker": null,
+   "text": "there's something interesting it's sort of similar along the same lines a lot of people"
+  },
+  {
+   "start": 1414.78,
+   "end": 1419.92,
+   "speaker": null,
+   "text": "I'd be using those more for sort of job queues type things, like, you know, more like almost"
+  },
+  {
+   "start": 1419.92,
+   "end": 1424.88,
+   "speaker": null,
+   "text": "like as a replacement to salary. The idea that like they can create a modal function and then"
+  },
+  {
+   "start": 1424.88,
+   "end": 1429.58,
+   "speaker": null,
+   "text": "they can like enqueue work for it. And they never have to think about scaling or sort of deployment"
+  },
+  {
+   "start": 1429.58,
+   "end": 1434.14,
+   "speaker": null,
+   "text": "and productionization of salary, like job queues. And that was also something we didn't really think"
+  },
+  {
+   "start": 1434.14,
+   "end": 1436.94,
+   "speaker": null,
+   "text": "about, but a bunch of people have been telling us to actually do. So that's kind of cool."
+  },
+  {
+   "start": 1437.58,
+   "end": 1442.36,
+   "speaker": null,
+   "text": "So I got a follow-up question here. And you've both sort of covered it to some degree already,"
+  },
+  {
+   "start": 1442.36,
+   "end": 1447.82,
+   "speaker": null,
+   "text": "but as the person who has not yet had a chance to use it i'm really curious and i'm imagining there"
+  },
+  {
+   "start": 1447.82,
+   "end": 1453.24,
+   "speaker": null,
+   "text": "are a few people listening uh as well that are wondering could you take us eric like through"
+  },
+  {
+   "start": 1453.24,
+   "end": 1458.6,
+   "speaker": null,
+   "text": "kind of a classic workflow with modal um we've done that with with other technologies that you"
+  },
+  {
+   "start": 1458.6,
+   "end": 1463.68,
+   "speaker": null,
+   "text": "may have heard on other episodes and stuff but i'm trying to get in my mind daniel is is doing"
+  },
+  {
+   "start": 1463.68,
+   "end": 1467.94,
+   "speaker": null,
+   "text": "it all the time but i'm i've been left behind a little bit on this kind of just take us through a"
+  },
+  {
+   "start": 1467.94,
+   "end": 1473.24,
+   "speaker": null,
+   "text": "typical AI ML workflow on modal just verbally like what the steps are just to kind of show us"
+  },
+  {
+   "start": 1473.24,
+   "end": 1477.9,
+   "speaker": null,
+   "text": "that simplicity people probably get to be thinking about whatever they're on you know previously if"
+  },
+  {
+   "start": 1477.9,
+   "end": 1482.88,
+   "speaker": null,
+   "text": "they're on some other platform just as a point of comparison about how you're doing that I'm just"
+  },
+  {
+   "start": 1482.88,
+   "end": 1488.62,
+   "speaker": null,
+   "text": "kind of curious if you can any example is fine yeah I mean we've optimized a lot for the making"
+  },
+  {
+   "start": 1488.62,
+   "end": 1493.02,
+   "speaker": null,
+   "text": "it possible to deploy things and run things in the cloud in a few minutes so it's actually pretty"
+  },
+  {
+   "start": 1493.02,
+   "end": 1498.66,
+   "speaker": null,
+   "text": "straightforward like in in modal you basically take any python function so let's say you have"
+  },
+  {
+   "start": 1498.66,
+   "end": 1503.56,
+   "speaker": null,
+   "text": "a python function that maybe uses hugging face just as an example and it you know it uses some"
+  },
+  {
+   "start": 1503.56,
+   "end": 1508.2,
+   "speaker": null,
+   "text": "off-the-shelf model for maybe stable diffusion and so let's say you have a python function existing"
+  },
+  {
+   "start": 1508.2,
+   "end": 1512.66,
+   "speaker": null,
+   "text": "python function that uses hugging face and it takes a prompt and returns an image now you can"
+  },
+  {
+   "start": 1512.66,
+   "end": 1518.96,
+   "speaker": null,
+   "text": "decorate that python function in modal with a special decorator and then annotate it and say"
+  },
+  {
+   "start": 1518.96,
+   "end": 1524.76,
+   "speaker": null,
+   "text": "use this image and then define an image in code using a special modal syntax you can also give"
+  },
+  {
+   "start": 1524.76,
+   "end": 1528.74,
+   "speaker": null,
+   "text": "us a docker file but it's actually we support most almost everyone just does it in python"
+  },
+  {
+   "start": 1528.74,
+   "end": 1534.96,
+   "speaker": null,
+   "text": "internally so in code you can say basically you know use debian slim and then install these"
+  },
+  {
+   "start": 1534.96,
+   "end": 1540.9,
+   "speaker": null,
+   "text": "python packages like transformers and accelerate and diffusers and a few other things and then"
+  },
+  {
+   "start": 1540.9,
+   "end": 1545.16,
+   "speaker": null,
+   "text": "annotate the function to say use that image and then that's pretty much it now you can run on the"
+  },
+  {
+   "start": 1545.16,
+   "end": 1550.22,
+   "speaker": null,
+   "text": "command line you can do modal deploy or modal run and then it just takes that code builds the"
+  },
+  {
+   "start": 1550.22,
+   "end": 1555.28,
+   "speaker": null,
+   "text": "container if it doesn't exist and runs it in the cloud and that could typically take less than if"
+  },
+  {
+   "start": 1555.28,
+   "end": 1560.54,
+   "speaker": null,
+   "text": "the image is already built it typically takes about a second to take the code locally spot a"
+  },
+  {
+   "start": 1560.54,
+   "end": 1566.94,
+   "speaker": null,
+   "text": "container in the cloud running that code it works for any python function i mean that's dead simple"
+  },
+  {
+   "start": 1566.94,
+   "end": 1571.62,
+   "speaker": null,
+   "text": "right there yeah and it works for any python function and you can you know you can run pretty"
+  },
+  {
+   "start": 1571.62,
+   "end": 1575.44,
+   "speaker": null,
+   "text": "much any code you want because we support like you know fat containers like meaning you can install"
+  },
+  {
+   "start": 1575.44,
+   "end": 1580.7,
+   "speaker": null,
+   "text": "python packages you can you can install ffmpeg if you want to transcode some video like you can"
+  },
+  {
+   "start": 1580.7,
+   "end": 1585.72,
+   "speaker": null,
+   "text": "install you know whatever thing you want and we have a lot of functionality for manipulating images"
+  },
+  {
+   "start": 1585.72,
+   "end": 1590.92,
+   "speaker": null,
+   "text": "and building dependencies and doing pretty advanced stuff as a part of that too pre-baking"
+  },
+  {
+   "start": 1590.92,
+   "end": 1595.52,
+   "speaker": null,
+   "text": "models into images is something people want to do sometimes to optimize called start performance"
+  },
+  {
+   "start": 1595.52,
+   "end": 1600.94,
+   "speaker": null,
+   "text": "but yeah getting started with modal like we really we really optimized for having that sort"
+  },
+  {
+   "start": 1600.94,
+   "end": 1605.76,
+   "speaker": null,
+   "text": "like magic experience the first time you try modal like making it easy to just like you know"
+  },
+  {
+   "start": 1605.76,
+   "end": 1611.84,
+   "speaker": null,
+   "text": "install the python package set up a token uh and run code immediately in the cloud uh we want that"
+  },
+  {
+   "start": 1611.84,
+   "end": 1617.42,
+   "speaker": null,
+   "text": "first experience to be magic uh and sort of set a tone for like you know what modal is and like you"
+  },
+  {
+   "start": 1617.42,
+   "end": 1620.26,
+   "speaker": null,
+   "text": "know the fact that modal we think is a better way to work with the infrastructure in the cloud"
+  },
+  {
+   "start": 1620.26,
+   "end": 1626.98,
+   "speaker": null,
+   "text": "so one of the things i i was um wondering about which i guess it was a surprise to me like i didn't"
+  },
+  {
+   "start": 1626.98,
+   "end": 1632.96,
+   "speaker": null,
+   "text": "really think about it when i was first like using it so i don't know everybody has their different"
+  },
+  {
+   "start": 1632.96,
+   "end": 1637.8,
+   "speaker": null,
+   "text": "setup but usually i've got my like code editor over here and i've got like my terminal over here"
+  },
+  {
+   "start": 1637.8,
+   "end": 1643.54,
+   "speaker": null,
+   "text": "on maybe another monitor or something so i've got both up and i was like writing my it was a webhook"
+  },
+  {
+   "start": 1643.54,
+   "end": 1652.72,
+   "speaker": null,
+   "text": "in modal and i had it like you know python app whatever and when it's a webhook then like the"
+  },
+  {
+   "start": 1652.72,
+   "end": 1659.14,
+   "speaker": null,
+   "text": "code runs and then modal gives you this link where you can like ping like a development web hook and"
+  },
+  {
+   "start": 1659.14,
+   "end": 1663.86,
+   "speaker": null,
+   "text": "of course like i never get my code right the first time around so like i bring up postman or"
+  },
+  {
+   "start": 1663.86,
+   "end": 1670.46,
+   "speaker": null,
+   "text": "something and i like try to hit my web like that link and of course it like i get whatever error"
+  },
+  {
+   "start": 1670.46,
+   "end": 1675.2,
+   "speaker": null,
+   "text": "and kind of without realizing i just like went over to my code and i fixed it and i just saved"
+  },
+  {
+   "start": 1675.2,
+   "end": 1680.36,
+   "speaker": null,
+   "text": "the file and i saw over here in my terminal like it just redeployed and gave me like the link again"
+  },
+  {
+   "start": 1680.36,
+   "end": 1686.4,
+   "speaker": null,
+   "text": "I think that was like a really cool like surprise for me I guess is like oh I don't even have to"
+  },
+  {
+   "start": 1686.4,
+   "end": 1691.8,
+   "speaker": null,
+   "text": "like I can just like keep this up over here in the terminal how does that work exactly and like"
+  },
+  {
+   "start": 1691.8,
+   "end": 1697.92,
+   "speaker": null,
+   "text": "was that something that you stumbled upon or because I found that a really satisfying way"
+  },
+  {
+   "start": 1697.92,
+   "end": 1702.86,
+   "speaker": null,
+   "text": "to develop because where it's like oh I just keep this up I keep modifying the file and trying it"
+  },
+  {
+   "start": 1702.86,
+   "end": 1709.44,
+   "speaker": null,
+   "text": "until it works and then I can just like control c and say modal deploy and then I'm done right"
+  },
+  {
+   "start": 1709.84,
+   "end": 1710.4,
+   "speaker": null,
+   "text": "Yeah, for sure."
+  },
+  {
+   "start": 1710.9,
+   "end": 1712.1,
+   "speaker": null,
+   "text": "And I know I'm like harping on it,"
+  },
+  {
+   "start": 1712.14,
+   "end": 1713.96,
+   "speaker": null,
+   "text": "but like kind of think about like feedback loops"
+  },
+  {
+   "start": 1713.96,
+   "end": 1716.26,
+   "speaker": null,
+   "text": "and like, you know, the sort of iteration of speed."
+  },
+  {
+   "start": 1716.8,
+   "end": 1719.24,
+   "speaker": null,
+   "text": "As a CTO, I manage a lot of different teams."
+  },
+  {
+   "start": 1719.36,
+   "end": 1720.72,
+   "speaker": null,
+   "text": "I manage data teams and front-end teams"
+  },
+  {
+   "start": 1720.72,
+   "end": 1721.4,
+   "speaker": null,
+   "text": "and backend teams."
+  },
+  {
+   "start": 1721.6,
+   "end": 1722.74,
+   "speaker": null,
+   "text": "And it's sort of interesting,"
+  },
+  {
+   "start": 1722.86,
+   "end": 1724.3,
+   "speaker": null,
+   "text": "like how like different disciplines"
+  },
+  {
+   "start": 1724.3,
+   "end": 1725.66,
+   "speaker": null,
+   "text": "of software engineering have figured out"
+  },
+  {
+   "start": 1725.66,
+   "end": 1727.44,
+   "speaker": null,
+   "text": "their own iteration cycles,"
+  },
+  {
+   "start": 1727.44,
+   "end": 1729.44,
+   "speaker": null,
+   "text": "like the ability to get feedback loops very quickly."
+  },
+  {
+   "start": 1730.02,
+   "end": 1732.78,
+   "speaker": null,
+   "text": "Back-end engineers tend to write a lot of unit tests."
+  },
+  {
+   "start": 1732.96,
+   "end": 1733.74,
+   "speaker": null,
+   "text": "Like that's like their way."
+  },
+  {
+   "start": 1734.04,
+   "end": 1734.82,
+   "speaker": null,
+   "text": "Like they write some code"
+  },
+  {
+   "start": 1734.82,
+   "end": 1736.12,
+   "speaker": null,
+   "text": "and then they run all the unit tests"
+  },
+  {
+   "start": 1736.12,
+   "end": 1737.46,
+   "speaker": null,
+   "text": "or maybe they run a specific unit test"
+  },
+  {
+   "start": 1737.46,
+   "end": 1738.36,
+   "speaker": null,
+   "text": "that you know is going to break."
+  },
+  {
+   "start": 1738.36,
+   "end": 1741.92,
+   "speaker": null,
+   "text": "and they have that like sort of way to go to get the fast feedback loop you go to front end"
+  },
+  {
+   "start": 1741.92,
+   "end": 1745.52,
+   "speaker": null,
+   "text": "engineers they have kind of a setup like you just described they have like one monitor with the"
+  },
+  {
+   "start": 1745.52,
+   "end": 1750.5,
+   "speaker": null,
+   "text": "website and then one monitor where they like write code and when they save it's like hot release the"
+  },
+  {
+   "start": 1750.5,
+   "end": 1755.12,
+   "speaker": null,
+   "text": "code so uh i feel like sometimes like data and back end people don't give you know enough like"
+  },
+  {
+   "start": 1755.12,
+   "end": 1759.16,
+   "speaker": null,
+   "text": "credit to like front engineers like they have really figured out a lot of stuff around like"
+  },
+  {
+   "start": 1759.16,
+   "end": 1763.56,
+   "speaker": null,
+   "text": "software engineering for like fast feedback loops and actually if you look at like the modern"
+  },
+  {
+   "start": 1763.56,
+   "end": 1767.7,
+   "speaker": null,
+   "text": "tool chain for front engineer i actually think in many ways it's like more advanced than than any"
+  },
+  {
+   "start": 1767.7,
+   "end": 1772.6,
+   "speaker": null,
+   "text": "other part of software engineering and so that is the sort of feedback loop that i wanted to have"
+  },
+  {
+   "start": 1772.6,
+   "end": 1777.84,
+   "speaker": null,
+   "text": "with modal and like what i think makes engineers happy is that you know super snappy like feedback"
+  },
+  {
+   "start": 1777.84,
+   "end": 1782.5,
+   "speaker": null,
+   "text": "you just have to save code and then it's like live in the cloud yeah so so we built that specifically"
+  },
+  {
+   "start": 1782.5,
+   "end": 1787.64,
+   "speaker": null,
+   "text": "for the web serving part of modal uh because that's something you you kind of want to have"
+  },
+  {
+   "start": 1787.64,
+   "end": 1792.58,
+   "speaker": null,
+   "text": "is that ability to we don't you know it's maybe less like you sort of visual feedback but it's"
+  },
+  {
+   "start": 1792.58,
+   "end": 1795.94,
+   "speaker": null,
+   "text": "like the ability to like deploy something in the cloud and then you can like you know hit it with"
+  },
+  {
+   "start": 1795.94,
+   "end": 1801.7,
+   "speaker": null,
+   "text": "postman or curl or whatever immediately uh yeah i mean under the hood it's um it sounds super"
+  },
+  {
+   "start": 1801.7,
+   "end": 1806.1,
+   "speaker": null,
+   "text": "complex actually refactored yesterday it's kind of funny we just monitored the file system and then"
+  },
+  {
+   "start": 1806.1,
+   "end": 1813.86,
+   "speaker": null,
+   "text": "when we see that any file was updated we just reload the entire app uh in the sub process and"
+  },
+  {
+   "start": 1813.86,
+   "end": 1819.34,
+   "speaker": null,
+   "text": "live patched the app running in the cloud uh so it's pretty straightforward we had a lot of that"
+  },
+  {
+   "start": 1819.34,
+   "end": 1824.2,
+   "speaker": null,
+   "text": "already built so i think the problems you've been solving for like the past two years are"
+  },
+  {
+   "start": 1824.2,
+   "end": 1829.68,
+   "speaker": null,
+   "text": "probably really complicated for you to like loop that into like the category of really simple"
+  },
+  {
+   "start": 1829.68,
+   "end": 1835.24,
+   "speaker": null,
+   "text": "problems i think that would probably be quite complicated for many many people yeah for sure"
+  },
+  {
+   "start": 1835.24,
+   "end": 1839.48,
+   "speaker": null,
+   "text": "i guess like it's like simple in the sense that it's sort of you know we already built you know"
+  },
+  {
+   "start": 1839.48,
+   "end": 1844.62,
+   "speaker": null,
+   "text": "so much of the like underlying complexity to like make that easy relatively easy to support the"
+  },
+  {
+   "start": 1844.62,
+   "end": 1848.32,
+   "speaker": null,
+   "text": "hot reloading like the fact that we already built like so much complexity around like"
+  },
+  {
+   "start": 1848.32,
+   "end": 1853.2,
+   "speaker": null,
+   "text": "take code and deploy to the cloud and do that very quickly you know right that's a very nice"
+  },
+  {
+   "start": 1853.2,
+   "end": 1858.26,
+   "speaker": null,
+   "text": "foundation to then like leverage sort of bread and butter. Yeah. Yeah. Like building that, you"
+  },
+  {
+   "start": 1858.26,
+   "end": 1863.42,
+   "speaker": null,
+   "text": "know, fast container, fast file system stuff. Uh, it's a lot of cool stuff that that unlocks."
+  },
+  {
+   "start": 1864.16,
+   "end": 1869.42,
+   "speaker": null,
+   "text": "So this is a particularly interesting episode, I would argue for me and probably for quite a few"
+  },
+  {
+   "start": 1869.42,
+   "end": 1874.56,
+   "speaker": null,
+   "text": "of our listeners that listen regularly, because we're talking about something and Eric, we have"
+  },
+  {
+   "start": 1874.56,
+   "end": 1879.9,
+   "speaker": null,
+   "text": "the privilege of you as the person who's created this, but we also have Daniel, uh, whom I, you"
+  },
+  {
+   "start": 1879.9,
+   "end": 1884.14,
+   "speaker": null,
+   "text": "i've been working closely with and our listeners have been listening to and hearing daniel's passion"
+  },
+  {
+   "start": 1884.14,
+   "end": 1888.12,
+   "speaker": null,
+   "text": "and him building his own business on your platform and we talked to lots of different"
+  },
+  {
+   "start": 1888.12,
+   "end": 1895.14,
+   "speaker": null,
+   "text": "companies um and so it definitely has intrigued me in a way that not every different uh company"
+  },
+  {
+   "start": 1895.14,
+   "end": 1900.26,
+   "speaker": null,
+   "text": "owner if you would has i'm kind of curious i'm thinking about it from a slightly different"
+  },
+  {
+   "start": 1900.26,
+   "end": 1906.38,
+   "speaker": null,
+   "text": "perspective from daniel but you've really got me wondering like how to make this happen i work at"
+  },
+  {
+   "start": 1906.38,
+   "end": 1913.44,
+   "speaker": null,
+   "text": "a big company, as you know. We have big investments in kind of the big cloud providers as all large"
+  },
+  {
+   "start": 1913.44,
+   "end": 1920.6,
+   "speaker": null,
+   "text": "companies do. What are good strategies for companies to say, okay, we have so much in these"
+  },
+  {
+   "start": 1920.6,
+   "end": 1925.98,
+   "speaker": null,
+   "text": "other big names and stuff that are out there. How do we start using modal effectively? What are the"
+  },
+  {
+   "start": 1925.98,
+   "end": 1931.32,
+   "speaker": null,
+   "text": "kinds of things you've seen your larger customers do in terms of migration over or things that you"
+  },
+  {
+   "start": 1931.32,
+   "end": 1937.84,
+   "speaker": null,
+   "text": "might recommend that enable something of a migration to be more seamless, less painful,"
+  },
+  {
+   "start": 1937.84,
+   "end": 1943.0,
+   "speaker": null,
+   "text": "because normally when you think of large company migrations, they are almost always"
+  },
+  {
+   "start": 1943.0,
+   "end": 1947.26,
+   "speaker": null,
+   "text": "fraught with pain and misery and challenges for the IT crews."
+  },
+  {
+   "start": 1947.26,
+   "end": 1953.06,
+   "speaker": null,
+   "text": "So how do people get to this thing that we're hearing about today and mitigate all of those"
+  },
+  {
+   "start": 1953.06,
+   "end": 1953.52,
+   "speaker": null,
+   "text": "problems?"
+  },
+  {
+   "start": 1954.16,
+   "end": 1954.56,
+   "speaker": null,
+   "text": "Yeah, yeah."
+  },
+  {
+   "start": 1954.62,
+   "end": 1958.66,
+   "speaker": null,
+   "text": "I mean, first of all, like admittedly, like we're fairly early and, you know, so a lot"
+  },
+  {
+   "start": 1958.66,
+   "end": 1963.18,
+   "speaker": null,
+   "text": "of our customer base is early stage companies like starting from a clean slate who have absolutely"
+  },
+  {
+   "start": 1963.18,
+   "end": 1967.18,
+   "speaker": null,
+   "text": "zero infrastructure and that makes it a little bit easier it does in part because there's like"
+  },
+  {
+   "start": 1967.18,
+   "end": 1971.32,
+   "speaker": null,
+   "text": "nothing legacy that they have to port over in part also because they're just desperate for tools and"
+  },
+  {
+   "start": 1971.32,
+   "end": 1975.86,
+   "speaker": null,
+   "text": "so the sales process is a little bit easier for us i find that like the conversation when we talk"
+  },
+  {
+   "start": 1975.86,
+   "end": 1980.18,
+   "speaker": null,
+   "text": "to bigger customers is obviously like quite different first of all there's often an existing"
+  },
+  {
+   "start": 1980.18,
+   "end": 1984.92,
+   "speaker": null,
+   "text": "data platform that's already built in-house there's of course also security compliance"
+  },
+  {
+   "start": 1984.92,
+   "end": 1990.72,
+   "speaker": null,
+   "text": "question. And that's something we're working on that I think long-term there's a lot of really"
+  },
+  {
+   "start": 1990.72,
+   "end": 1997.0,
+   "speaker": null,
+   "text": "cool stuff you can do around VPC peering and other things to enable that, you know, big companies to"
+  },
+  {
+   "start": 1997.0,
+   "end": 2001.22,
+   "speaker": null,
+   "text": "have the security guarantees that they need. But I also think it's a separate conversation where"
+  },
+  {
+   "start": 2001.22,
+   "end": 2005.14,
+   "speaker": null,
+   "text": "like, you know, a bigger company, it's like there's one person who's a decision maker who"
+  },
+  {
+   "start": 2005.14,
+   "end": 2011.16,
+   "speaker": null,
+   "text": "has the credit card. There's another person who built a data platform who, you know, now we're"
+  },
+  {
+   "start": 2011.16,
+   "end": 2014.92,
+   "speaker": null,
+   "text": "saying oh actually we shouldn't use that we should use modal instead and so you know it's you know"
+  },
+  {
+   "start": 2014.92,
+   "end": 2018.54,
+   "speaker": null,
+   "text": "tougher conversation and then there's maybe a data scientist and a third you know third person is a"
+  },
+  {
+   "start": 2018.54,
+   "end": 2021.76,
+   "speaker": null,
+   "text": "data scientist who really want to deploy models they don't really care about the infrastructure"
+  },
+  {
+   "start": 2021.76,
+   "end": 2025.8,
+   "speaker": null,
+   "text": "but they heard good things about modal i i tend to think in those conversations it's about like"
+  },
+  {
+   "start": 2025.8,
+   "end": 2033.46,
+   "speaker": null,
+   "text": "finding like a niche use case that's like you know low risk that you know doesn't sit in sort"
+  },
+  {
+   "start": 2033.46,
+   "end": 2038.86,
+   "speaker": null,
+   "text": "of some sort of critical path of like you know the whole business relies on this and you know so it"
+  },
+  {
+   "start": 2038.86,
+   "end": 2042.64,
+   "speaker": null,
+   "text": "could be some sort of greenfield, you know, something new, you know, deploying a model"
+  },
+  {
+   "start": 2042.64,
+   "end": 2047.96,
+   "speaker": null,
+   "text": "or a very simple pipeline, something that, you know, maybe doesn't touch like super sensitive"
+  },
+  {
+   "start": 2047.96,
+   "end": 2050.32,
+   "speaker": null,
+   "text": "data or have like super critical, like guarantee."
+  },
+  {
+   "start": 2050.56,
+   "end": 2055.18,
+   "speaker": null,
+   "text": "So some like research project, like that's typically where I tend to start is, you know,"
+  },
+  {
+   "start": 2055.5,
+   "end": 2060.68,
+   "speaker": null,
+   "text": "and often trying to find people, you know, data scientists and machine learning engineers"
+  },
+  {
+   "start": 2060.68,
+   "end": 2063.5,
+   "speaker": null,
+   "text": "who feel like the platform team doesn't really have time for them."
+  },
+  {
+   "start": 2063.78,
+   "end": 2068.1,
+   "speaker": null,
+   "text": "Like, you know, they want something that lets them iterate quickly, you know, without having"
+  },
+  {
+   "start": 2068.1,
+   "end": 2071.96,
+   "speaker": null,
+   "text": "to bother the ops team those are probably the easiest conversations to have you know with like"
+  },
+  {
+   "start": 2071.96,
+   "end": 2076.82,
+   "speaker": null,
+   "text": "the bigger companies that's good guidance i appreciate that i think it's very fitting that"
+  },
+  {
+   "start": 2076.82,
+   "end": 2081.3,
+   "speaker": null,
+   "text": "like the platform is at least right now and please correct me if i'm wrong is it is very"
+  },
+  {
+   "start": 2081.3,
+   "end": 2087.78,
+   "speaker": null,
+   "text": "python centric in terms of like the development workflow and and what's supported do you see this"
+  },
+  {
+   "start": 2087.78,
+   "end": 2094.4,
+   "speaker": null,
+   "text": "being sort of like like you said that you can support so many different types of jobs in and"
+  },
+  {
+   "start": 2094.4,
+   "end": 2100.26,
+   "speaker": null,
+   "text": "apps in modal so you know on one side you could say well this could become like very general"
+  },
+  {
+   "start": 2100.26,
+   "end": 2108.84,
+   "speaker": null,
+   "text": "purpose in some ways or it could like fill a really niche uh gap that obviously it is starting"
+  },
+  {
+   "start": 2108.84,
+   "end": 2115.8,
+   "speaker": null,
+   "text": "to fill and just do that really well and like continue to kind of go deeper there what do you"
+  },
+  {
+   "start": 2115.8,
+   "end": 2121.7,
+   "speaker": null,
+   "text": "see as kind of the path forward or maybe it's a both and with you know something's coming sooner"
+  },
+  {
+   "start": 2121.7,
+   "end": 2126.9,
+   "speaker": null,
+   "text": "than later i think of modal is my 20-year project like i yeah you know like i'm finally building a"
+  },
+  {
+   "start": 2126.9,
+   "end": 2130.9,
+   "speaker": null,
+   "text": "tool i always wanted to have and like i want to spend you know rest of my career doing that ideally"
+  },
+  {
+   "start": 2130.9,
+   "end": 2137.24,
+   "speaker": null,
+   "text": "i i so my sort of end goal is to build you know very general purpose set of tools that have helped"
+  },
+  {
+   "start": 2137.24,
+   "end": 2140.98,
+   "speaker": null,
+   "text": "data teams be more productive that that being said kind of like what i said at the start of this"
+  },
+  {
+   "start": 2140.98,
+   "end": 2146.02,
+   "speaker": null,
+   "text": "show like i i sort of realized like that's a you know almost like make a little maniac vision like"
+  },
+  {
+   "start": 2146.02,
+   "end": 2151.36,
+   "speaker": null,
+   "text": "i i think it all comes down to like in practice to finding something that resonates with customers"
+  },
+  {
+   "start": 2151.36,
+   "end": 2153.84,
+   "speaker": null,
+   "text": "and, you know, drives growth and validates demand"
+  },
+  {
+   "start": 2153.84,
+   "end": 2155.12,
+   "speaker": null,
+   "text": "and then sort of sequencing,"
+  },
+  {
+   "start": 2155.38,
+   "end": 2157.88,
+   "speaker": null,
+   "text": "kind of layering all like sort of adjacent product over time."
+  },
+  {
+   "start": 2158.34,
+   "end": 2159.72,
+   "speaker": null,
+   "text": "We tend to think right now,"
+  },
+  {
+   "start": 2159.82,
+   "end": 2162.58,
+   "speaker": null,
+   "text": "like we have one sort of use case"
+  },
+  {
+   "start": 2162.58,
+   "end": 2163.72,
+   "speaker": null,
+   "text": "and one sort of target persona"
+  },
+  {
+   "start": 2163.72,
+   "end": 2164.86,
+   "speaker": null,
+   "text": "that works really well right now,"
+  },
+  {
+   "start": 2164.9,
+   "end": 2165.6,
+   "speaker": null,
+   "text": "which is, you know,"
+  },
+  {
+   "start": 2166.0,
+   "end": 2168.04,
+   "speaker": null,
+   "text": "deploying online machine learning inference."
+  },
+  {
+   "start": 2168.5,
+   "end": 2170.1,
+   "speaker": null,
+   "text": "That I think, you know,"
+  },
+  {
+   "start": 2170.16,
+   "end": 2172.18,
+   "speaker": null,
+   "text": "is an area where we see enormous amounts"
+  },
+  {
+   "start": 2172.18,
+   "end": 2173.12,
+   "speaker": null,
+   "text": "of demand and traction."
+  },
+  {
+   "start": 2173.74,
+   "end": 2176.28,
+   "speaker": null,
+   "text": "So kind of how that, you know, fits into sequencing."
+  },
+  {
+   "start": 2177.02,
+   "end": 2179.24,
+   "speaker": null,
+   "text": "I think, you know, an obvious next step for us"
+  },
+  {
+   "start": 2179.24,
+   "end": 2181.24,
+   "speaker": null,
+   "text": "is to make fine tuning and training easier."
+  },
+  {
+   "start": 2181.36,
+   "end": 2187.28,
+   "speaker": null,
+   "text": "to do in modal but also thinking about you know like pre-processing you know scheduling retraining"
+  },
+  {
+   "start": 2187.28,
+   "end": 2191.82,
+   "speaker": null,
+   "text": "sort of happens on a loop on a regular basis maybe thinking about like you know how do you move your"
+  },
+  {
+   "start": 2191.82,
+   "end": 2198.14,
+   "speaker": null,
+   "text": "data sets into modal to some extent to like hosting more like stateful applications uh i think"
+  },
+  {
+   "start": 2198.14,
+   "end": 2203.26,
+   "speaker": null,
+   "text": "there's like a long list of sort of you know like layering on like step by step more and more"
+  },
+  {
+   "start": 2203.26,
+   "end": 2207.6,
+   "speaker": null,
+   "text": "advanced features and gradually expand to take over and because i think the demand is there like"
+  },
+  {
+   "start": 2207.6,
+   "end": 2212.48,
+   "speaker": null,
+   "text": "Like, you know, no one wants to have this, like, 35 different point solutions that they have to integrate themselves, right?"
+  },
+  {
+   "start": 2212.52,
+   "end": 2215.78,
+   "speaker": null,
+   "text": "And a lot of the data landscape today, I think, is very fragmented."
+  },
+  {
+   "start": 2216.3,
+   "end": 2222.76,
+   "speaker": null,
+   "text": "And, you know, as a result, a lot of data teams have to integrate, like, so many different vendors and kind of duct tape them together."
+  },
+  {
+   "start": 2222.76,
+   "end": 2233.02,
+   "speaker": null,
+   "text": "Like, I think there's, you know, there's a big case to be made for either some sort of, you know, consolidation or some sort of, like, defragmentation of the space where fewer vendors do more."
+  },
+  {
+   "start": 2233.62,
+   "end": 2237.46,
+   "speaker": null,
+   "text": "So long term, that's absolutely my vision is to, you know, we're starting with this, like, place right now."
+  },
+  {
+   "start": 2237.6,
+   "end": 2256.14,
+   "speaker": null,
+   "text": "Similarly, in terms of languages, right, like you mentioned, you know, Python versus other languages, we think Python right now is a great place to start, because that's 90, you know, percent plus of data teams use Python, but definitely think long term, you know, a lot of the infrastructure that we built is, you know, low level, and it's written in Rust, it doesn't really care about what stuff is running."
+  },
+  {
+   "start": 2257.36,
+   "end": 2262.7,
+   "speaker": null,
+   "text": "We think it could be, you know, great to add support for TypeScript, or R, or Go, or Rust, or whatever."
+  },
+  {
+   "start": 2263.42,
+   "end": 2266.98,
+   "speaker": null,
+   "text": "So there's many different axes of this, like in terms of like how we think about sequencing and expansion."
+  },
+  {
+   "start": 2267.6,
+   "end": 2289.14,
+   "speaker": null,
+   "text": "I'm just saying, you saw me raise my hand. I love Rust. It's my current favorite language. Go and Rust are on the back end. But let me ask you a question that came to mind as you were going through that. As you're kind of exploring the world and you have certain areas of focus, but there's also some kind of able to stretch out depending on different parts of the strategy you have."
+  },
+  {
+   "start": 2289.14,
+   "end": 2296.58,
+   "speaker": null,
+   "text": "how do you see kind of to use a very generic open term the edge out there things that are not"
+  },
+  {
+   "start": 2296.58,
+   "end": 2303.12,
+   "speaker": null,
+   "text": "in the cloud do you see you doing anything in the future that would be kind of edge-based or do you"
+  },
+  {
+   "start": 2303.12,
+   "end": 2307.62,
+   "speaker": null,
+   "text": "see yourself more as the cloud partner for things that might be out on the edge and you have apis and"
+  },
+  {
+   "start": 2307.62,
+   "end": 2313.14,
+   "speaker": null,
+   "text": "such available to those how do you conceive either working with or including the edge in your overall"
+  },
+  {
+   "start": 2313.14,
+   "end": 2319.56,
+   "speaker": null,
+   "text": "strategy i think edge is primarily useful for like very very latency sensitive applications"
+  },
+  {
+   "start": 2319.56,
+   "end": 2325.42,
+   "speaker": null,
+   "text": "and that's probably a segment of the market that we just feel like that's not what model is going"
+  },
+  {
+   "start": 2325.42,
+   "end": 2330.18,
+   "speaker": null,
+   "text": "to be good at because you know if you do things in like wasm or v8 isolates like you know in that"
+  },
+  {
+   "start": 2330.18,
+   "end": 2334.82,
+   "speaker": null,
+   "text": "case you can make it like kind of fast enough but you know the way we focus on serverless right now"
+  },
+  {
+   "start": 2334.82,
+   "end": 2336.88,
+   "speaker": null,
+   "text": "is sort of fat traditional like Linux,"
+  },
+  {
+   "start": 2337.06,
+   "end": 2341.24,
+   "speaker": null,
+   "text": "you know, distributions in containers or VMs."
+  },
+  {
+   "start": 2341.56,
+   "end": 2343.68,
+   "speaker": null,
+   "text": "And that just has, you know,"
+  },
+  {
+   "start": 2343.76,
+   "end": 2345.36,
+   "speaker": null,
+   "text": "it's always going to have some non-shave overhead,"
+  },
+  {
+   "start": 2345.66,
+   "end": 2346.48,
+   "speaker": null,
+   "text": "you know, maybe a second,"
+  },
+  {
+   "start": 2346.6,
+   "end": 2347.86,
+   "speaker": null,
+   "text": "maybe like eventually we can get it"
+  },
+  {
+   "start": 2347.86,
+   "end": 2348.76,
+   "speaker": null,
+   "text": "to a few hundred milliseconds."
+  },
+  {
+   "start": 2349.32,
+   "end": 2351.08,
+   "speaker": null,
+   "text": "I think to sort of edge workloads"
+  },
+  {
+   "start": 2351.08,
+   "end": 2351.9,
+   "speaker": null,
+   "text": "that people talk about,"
+  },
+  {
+   "start": 2351.98,
+   "end": 2353.34,
+   "speaker": null,
+   "text": "like, you know, that's when you really need"
+  },
+  {
+   "start": 2353.34,
+   "end": 2354.94,
+   "speaker": null,
+   "text": "like one millisecond, right?"
+  },
+  {
+   "start": 2354.98,
+   "end": 2355.92,
+   "speaker": null,
+   "text": "Like, and you're really trying to,"
+  },
+  {
+   "start": 2356.18,
+   "end": 2358.56,
+   "speaker": null,
+   "text": "either you're doing some like IoT type,"
+  },
+  {
+   "start": 2358.68,
+   "end": 2360.86,
+   "speaker": null,
+   "text": "you know, like controlling like devices"
+  },
+  {
+   "start": 2360.86,
+   "end": 2362.32,
+   "speaker": null,
+   "text": "for manufacturing,"
+  },
+  {
+   "start": 2362.32,
+   "end": 2367.76,
+   "speaker": null,
+   "text": "or you're doing a high performance like CDN, like SEO type stuff, you know, where you want like"
+  },
+  {
+   "start": 2367.76,
+   "end": 2372.72,
+   "speaker": null,
+   "text": "your website to be absurdly fast. Those are the types of workloads I don't really think modal"
+  },
+  {
+   "start": 2372.72,
+   "end": 2378.22,
+   "speaker": null,
+   "text": "is suited super well for. And I'm more than happy to let other vendors dominate that space. We tend"
+  },
+  {
+   "start": 2378.22,
+   "end": 2383.34,
+   "speaker": null,
+   "text": "to think on the timescale of like a few hundred milliseconds and up, that's where we focus right"
+  },
+  {
+   "start": 2383.34,
+   "end": 2389.26,
+   "speaker": null,
+   "text": "now. No, that's a great answer. And definitely, I mean, trying to address every problem, you know,"
+  },
+  {
+   "start": 2389.26,
+   "end": 2395.04,
+   "speaker": null,
+   "text": "out there in the larger space isn't a successful approach. So hearing when I talk to people and I"
+  },
+  {
+   "start": 2395.04,
+   "end": 2399.96,
+   "speaker": null,
+   "text": "hear, no, we're not going to go there. I usually take that as a very good thing in terms of focus"
+  },
+  {
+   "start": 2399.96,
+   "end": 2406.34,
+   "speaker": null,
+   "text": "and good strategy. So good to hear that. Cool. Yeah. Kind of, as we wrap up here, I'd be curious"
+  },
+  {
+   "start": 2406.34,
+   "end": 2411.4,
+   "speaker": null,
+   "text": "to hear, like, obviously you're very passionate about this project. You want to work on it for"
+  },
+  {
+   "start": 2411.4,
+   "end": 2417.22,
+   "speaker": null,
+   "text": "20 years. Like this is your life's work. It sounds like, what are the things that are on"
+  },
+  {
+   "start": 2417.22,
+   "end": 2421.92,
+   "speaker": null,
+   "text": "your mind right now in terms of the things that you're excited about seeing happen in modal and"
+  },
+  {
+   "start": 2421.92,
+   "end": 2428.52,
+   "speaker": null,
+   "text": "like over the next year what are you like most excited about seeing come to pass as you continue"
+  },
+  {
+   "start": 2428.52,
+   "end": 2433.36,
+   "speaker": null,
+   "text": "working on the project the thing that i personally spend the most time on is probably figuring out"
+  },
+  {
+   "start": 2433.36,
+   "end": 2441.12,
+   "speaker": null,
+   "text": "the like ergonomics and of the sdk itself like in code like how do you express programs that like"
+  },
+  {
+   "start": 2441.12,
+   "end": 2445.82,
+   "speaker": null,
+   "text": "execute in a distributed way in the cloud and still making it feel like intuitive and easy"
+  },
+  {
+   "start": 2445.82,
+   "end": 2449.74,
+   "speaker": null,
+   "text": "to the user without having to think about the fact that, you know, this function runs in"
+  },
+  {
+   "start": 2449.74,
+   "end": 2451.36,
+   "speaker": null,
+   "text": "a different container than this function."
+  },
+  {
+   "start": 2451.86,
+   "end": 2455.0,
+   "speaker": null,
+   "text": "We've made that work reasonably well for online inference, but I think, you know, when"
+  },
+  {
+   "start": 2455.0,
+   "end": 2458.28,
+   "speaker": null,
+   "text": "you go to like training and start dealing with file systems, there's certain things"
+  },
+  {
+   "start": 2458.28,
+   "end": 2461.2,
+   "speaker": null,
+   "text": "that are like still a little bit like gnarly and I'm working a lot on that right now."
+  },
+  {
+   "start": 2461.4,
+   "end": 2466.04,
+   "speaker": null,
+   "text": "So like making that user experience good and sort of intuitive, I think it's really"
+  },
+  {
+   "start": 2466.04,
+   "end": 2466.28,
+   "speaker": null,
+   "text": "important."
+  },
+  {
+   "start": 2466.58,
+   "end": 2470.84,
+   "speaker": null,
+   "text": "On a similar note, like modal right now, it's like somewhat janky when you run it inside"
+  },
+  {
+   "start": 2470.84,
+   "end": 2475.06,
+   "speaker": null,
+   "text": "notebooks for some particular reasons, I'm not going to get into it, but it's something"
+  },
+  {
+   "start": 2475.06,
+   "end": 2479.3,
+   "speaker": null,
+   "text": "I definitely want to make you know the user experience like running modal inside a notebook"
+  },
+  {
+   "start": 2479.94,
+   "end": 2484.74,
+   "speaker": null,
+   "text": "I think should obviously be you know we need to fix that too it's fine it's not like terrible"
+  },
+  {
+   "start": 2484.74,
+   "end": 2489.62,
+   "speaker": null,
+   "text": "but you know I definitely don't think it's like quite yet where it is if you run modal in the script"
+  },
+  {
+   "start": 2489.62,
+   "end": 2494.18,
+   "speaker": null,
+   "text": "there's all this like back and stuff like we definitely need to like scale this up you know"
+  },
+  {
+   "start": 2494.18,
+   "end": 2499.46,
+   "speaker": null,
+   "text": "10x or 100x the scale we are like you know we see a lot of demand modal does not have a publicly"
+  },
+  {
+   "start": 2499.46,
+   "end": 2504.26,
+   "speaker": null,
+   "text": "available sign up right now like you sign up and you go on a wait list uh and part of it is that"
+  },
+  {
+   "start": 2504.26,
+   "end": 2507.78,
+   "speaker": null,
+   "text": "just that like we want to have a little bit more control over the scale like there's a lot of work"
+  },
+  {
+   "start": 2507.78,
+   "end": 2512.02,
+   "speaker": null,
+   "text": "we need to do on the back end to build the foundational you know architecture running"
+  },
+  {
+   "start": 2512.02,
+   "end": 2515.22,
+   "speaker": null,
+   "text": "all of this stuff it's a very hard problem like you know spelling you know essentially our own"
+  },
+  {
+   "start": 2515.22,
+   "end": 2522.58,
+   "speaker": null,
+   "text": "lambdas our own kubernetes uh there's a lot of work we need to do on gpu support and in particular"
+  },
+  {
+   "start": 2523.7,
+   "end": 2530.9,
+   "speaker": null,
+   "text": "cold start with gpu models uh and fast loading of gpu models so those are some there's a lot of"
+  },
+  {
+   "start": 2530.9,
+   "end": 2535.86,
+   "speaker": null,
+   "text": "of cool work we're spending a lot of time on there especially when it comes to like containers and"
+  },
+  {
+   "start": 2535.86,
+   "end": 2542.26,
+   "speaker": null,
+   "text": "in general like isolation and vms like you know turns out that like supporting gpus in a secure"
+  },
+  {
+   "start": 2542.26,
+   "end": 2548.18,
+   "speaker": null,
+   "text": "way in a multi-tenant environment is quite hard so we're going very deep and like you know i'm"
+  },
+  {
+   "start": 2548.18,
+   "end": 2552.4,
+   "speaker": null,
+   "text": "reading about linux device drivers and cuda and like trying to understand all those things"
+  },
+  {
+   "start": 2552.4,
+   "end": 2558.02,
+   "speaker": null,
+   "text": "yeah i mean those are all the things we're working on i think in a year's time like i think modal"
+  },
+  {
+   "start": 2558.02,
+   "end": 2562.02,
+   "speaker": null,
+   "text": "you know we'll see a lot more traction you know modal for like other things than just"
+  },
+  {
+   "start": 2562.02,
+   "end": 2565.74,
+   "speaker": null,
+   "text": "online inference like we're gonna see a lot of people using model for training we're gonna see"
+  },
+  {
+   "start": 2565.74,
+   "end": 2570.5,
+   "speaker": null,
+   "text": "a lot of people using model for like parallelization i think we're gonna have you know"
+  },
+  {
+   "start": 2570.5,
+   "end": 2574.6,
+   "speaker": null,
+   "text": "much more like sort of you know customers on the enterprise side right now like we're focusing"
+  },
+  {
+   "start": 2574.6,
+   "end": 2579.16,
+   "speaker": null,
+   "text": "very much on the startups but we're doing laying a lot of the security compliance work to be able to"
+  },
+  {
+   "start": 2579.16,
+   "end": 2585.4,
+   "speaker": null,
+   "text": "go up market uh yeah those are some of the things where i'm pretty excited about yeah yeah there's a"
+  },
+  {
+   "start": 2585.4,
+   "end": 2592.4,
+   "speaker": null,
+   "text": "lot to be excited about and yeah please uh pass on my personal thanks again to the modal team for"
+  },
+  {
+   "start": 2592.4,
+   "end": 2598.34,
+   "speaker": null,
+   "text": "making me look good uh today and recently and um yeah really excited about what you're doing and"
+  },
+  {
+   "start": 2598.34,
+   "end": 2602.86,
+   "speaker": null,
+   "text": "appreciate you taking time to chat with us yeah of course i'm also very excited about this so"
+  },
+  {
+   "start": 2602.86,
+   "end": 2617.73,
+   "speaker": null,
+   "text": "always happy to talk about it thank you for listening to practical ai your next step is to"
+  },
+  {
+   "start": 2617.73,
+   "end": 2623.25,
+   "speaker": null,
+   "text": "subscribe now if you haven't already and if you're a long-time listener of the show help us reach"
+  },
+  {
+   "start": 2623.25,
+   "end": 2627.89,
+   "speaker": null,
+   "text": "more people by sharing practical AI with your friends and colleagues. Thanks once again to"
+  },
+  {
+   "start": 2627.89,
+   "end": 2632.87,
+   "speaker": null,
+   "text": "Fastly and Fly for partnering with us to bring you all Change Talk podcasts. Check out what they're"
+  },
+  {
+   "start": 2632.87,
+   "end": 2638.91,
+   "speaker": null,
+   "text": "up to at Fastly.com and Fly.io. And to our Beat Freaking residents, Breakmaster Cylinder,"
+  },
+  {
+   "start": 2639.09,
+   "end": 2643.81,
+   "speaker": null,
+   "text": "for continuously cranking out the best beats in the biz. That's all for now. We'll talk to you"
+  },
+  {
+   "start": 2643.81,
+   "end": 2644.43,
+   "speaker": null,
+   "text": "again next time."
+  }
+ ]
+}

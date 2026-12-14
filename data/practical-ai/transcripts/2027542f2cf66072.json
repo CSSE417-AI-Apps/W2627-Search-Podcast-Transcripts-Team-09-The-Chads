@@ -1,0 +1,2862 @@
+{
+ "filename": "2027542f2cf66072",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Deep-dive into DeepSeek"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: There is crazy hype and a lot of confusion related to DeepSeek’s latest model DeepSeek R1. The products provided by DeepSeek (their version of a ChatGPT-like app) has exploded in popularity. However, ties to China have raised privacy and geopolitical concerns. In this"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "episode, Chris and Daniel cut through the hype to talk about the model, privacy implications, running DeepSeek models securely, and what this signals for open models in 2025. Sponsors: Notion – Notion is a place where any team can write, plan, organize, and rediscover the joy of play. It’s a"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "workspace designed not just for making progress, but getting inspired. Notion is for everyone — whether you’re a Fortune 500 company or freelance designer, starting a new startup or a student juggling classes and clubs. Domo – The AI and data products platform. Strengthen your entire data journey"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "with Domo’s AI and data products. Featuring: Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack – Website, GitHub, X Show Notes: Daniel’s blog post on DeepSeek DeepSeek R1 on Hugging Face DeepSeek Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 3.63,
+   "end": 9.35,
+   "speaker": null,
+   "text": "Welcome to Practical AI, the podcast that makes artificial intelligence practical,"
+  },
+  {
+   "start": 9.75,
+   "end": 14.91,
+   "speaker": null,
+   "text": "productive, and accessible to all. If you like this show, you will love The Change Log. It's"
+  },
+  {
+   "start": 14.91,
+   "end": 20.15,
+   "speaker": null,
+   "text": "news on Mondays, deep technical interviews on Wednesdays, and on Fridays, an awesome talk show"
+  },
+  {
+   "start": 20.15,
+   "end": 25.83,
+   "speaker": null,
+   "text": "for your weekend enjoyment. Find us by searching for The Change Log wherever you get your podcasts."
+  },
+  {
+   "start": 26.01,
+   "end": 33.31,
+   "speaker": null,
+   "text": "Thanks to our partners at Fly.io. Launch your AI apps in five minutes or less. Learn how at Fly.io."
+  },
+  {
+   "start": 33.63,
+   "end": 52.09,
+   "speaker": null,
+   "text": "Welcome to the very first fully connected episode of Practical AI in 2025."
+  },
+  {
+   "start": 52.69,
+   "end": 68.27,
+   "speaker": null,
+   "text": "In these fully connected episodes of the Practical AI podcast, Chris and I keep you fully connected with everything that's happening in the AI world and hopefully share some learning resources to help you level up your machine learning and AI game."
+  },
+  {
+   "start": 68.27,
+   "end": 74.25,
+   "speaker": null,
+   "text": "I'm Daniel Whitenack. I'm CEO at Prediction Guard, and I'm joined as always by my co-host,"
+  },
+  {
+   "start": 74.39,
+   "end": 79.69,
+   "speaker": null,
+   "text": "Chris Benson, who is a principal AI research engineer at Lockheed Martin. How are you doing,"
+  },
+  {
+   "start": 79.77,
+   "end": 84.81,
+   "speaker": null,
+   "text": "Chris? I'm doing good today, Daniel. It's a lot of interesting things happening out there in the"
+  },
+  {
+   "start": 84.81,
+   "end": 91.51,
+   "speaker": null,
+   "text": "AI world, and I love these conversations where we do these fully connected kind of deep dives"
+  },
+  {
+   "start": 91.51,
+   "end": 95.65,
+   "speaker": null,
+   "text": "into things that are of personal interest to you and me, which is how we choose them."
+  },
+  {
+   "start": 95.65,
+   "end": 117.19,
+   "speaker": null,
+   "text": "And there are a lot of exciting things coming up in these episodes. It's a little bit easier for us to kind of freeform talk about a few things. But for those listeners who have been seeing our logo for some time on the podcast feeds, just FYI, there'll be a change to that coming up."
+  },
+  {
+   "start": 117.19,
+   "end": 120.35,
+   "speaker": null,
+   "text": "But no need to swap out our feed or anything."
+  },
+  {
+   "start": 120.35,
+   "end": 122.03,
+   "speaker": null,
+   "text": "That should be good."
+  },
+  {
+   "start": 122.27,
+   "end": 125.61,
+   "speaker": null,
+   "text": "We're still doing great things with the change log."
+  },
+  {
+   "start": 125.61,
+   "end": 131.53,
+   "speaker": null,
+   "text": "And they've made a few changes to their shows and their lineup, publishing them in different"
+  },
+  {
+   "start": 131.53,
+   "end": 132.01,
+   "speaker": null,
+   "text": "ways."
+  },
+  {
+   "start": 132.41,
+   "end": 134.55,
+   "speaker": null,
+   "text": "They have a show about that if you want to learn about it."
+  },
+  {
+   "start": 134.71,
+   "end": 140.67,
+   "speaker": null,
+   "text": "But we'll still be going strong and excited kind of for probably a much needed refresh."
+  },
+  {
+   "start": 140.93,
+   "end": 141.65,
+   "speaker": null,
+   "text": "You know, I don't know."
+  },
+  {
+   "start": 141.89,
+   "end": 144.43,
+   "speaker": null,
+   "text": "I think it's been like six and a half years or something."
+  },
+  {
+   "start": 144.51,
+   "end": 145.31,
+   "speaker": null,
+   "text": "Hasn't it, Chris?"
+  },
+  {
+   "start": 145.67,
+   "end": 146.23,
+   "speaker": null,
+   "text": "It has been."
+  },
+  {
+   "start": 146.23,
+   "end": 148.49,
+   "speaker": null,
+   "text": "Maybe we can change in six and a half years."
+  },
+  {
+   "start": 148.61,
+   "end": 148.97,
+   "speaker": null,
+   "text": "I don't know."
+  },
+  {
+   "start": 149.15,
+   "end": 149.29,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 149.45,
+   "end": 152.87,
+   "speaker": null,
+   "text": "I mean, six and a half years in GPU time is a long time."
+  },
+  {
+   "start": 152.87,
+   "end": 153.61,
+   "speaker": null,
+   "text": "Yeah, that's expensive."
+  },
+  {
+   "start": 154.21,
+   "end": 154.37,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 155.79,
+   "end": 162.09,
+   "speaker": null,
+   "text": "So yeah, just FYI, long time listeners to be aware, you might scroll through your podcast"
+  },
+  {
+   "start": 162.09,
+   "end": 166.17,
+   "speaker": null,
+   "text": "app, look for a new logo sometime in the near future."
+  },
+  {
+   "start": 166.79,
+   "end": 170.77,
+   "speaker": null,
+   "text": "But yeah, I think obviously that's bigger news than DeepSeek."
+  },
+  {
+   "start": 170.77,
+   "end": 183.59,
+   "speaker": null,
+   "text": "But I guess we can devote most of the episode to what is the story of our week, couple weeks, and who knows how long, which has been DeepSeek R1."
+  },
+  {
+   "start": 184.33,
+   "end": 184.69,
+   "speaker": null,
+   "text": "I know."
+  },
+  {
+   "start": 185.01,
+   "end": 191.71,
+   "speaker": null,
+   "text": "This is, you know, I was thinking as we were saying that, speaking of GPU time, in this case, maybe a lot less GPU time."
+  },
+  {
+   "start": 192.03,
+   "end": 195.79,
+   "speaker": null,
+   "text": "Yeah, a lot less, maybe an unclear amount."
+  },
+  {
+   "start": 196.61,
+   "end": 197.39,
+   "speaker": null,
+   "text": "That's true."
+  },
+  {
+   "start": 197.53,
+   "end": 198.13,
+   "speaker": null,
+   "text": "Good point."
+  },
+  {
+   "start": 198.13,
+   "end": 203.41,
+   "speaker": null,
+   "text": "Because they only talked about the final run that was successful in terms of the spend on it."
+  },
+  {
+   "start": 203.71,
+   "end": 207.75,
+   "speaker": null,
+   "text": "So yeah, I guess we're getting ahead of ourselves for those who are not as familiar with it."
+  },
+  {
+   "start": 207.89,
+   "end": 208.07,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 208.23,
+   "end": 215.69,
+   "speaker": null,
+   "text": "So for those, probably many of those that are listening to this particular episode have come across DeepSeek."
+  },
+  {
+   "start": 216.43,
+   "end": 221.83,
+   "speaker": null,
+   "text": "But for those that have not seen anything, maybe you've been under a rock somewhere."
+  },
+  {
+   "start": 222.37,
+   "end": 225.51,
+   "speaker": null,
+   "text": "Chris, what are we talking about with DeepSeek?"
+  },
+  {
+   "start": 225.51,
+   "end": 245.85,
+   "speaker": null,
+   "text": "Ah, so we have, there's a Chinese startup that we're talking about here that has released a large generative model, LLM, that is, I guess, and I'm going to gloss over some stuff right here just because we'll dive into the specifics, but is very highly performant."
+  },
+  {
+   "start": 245.85,
+   "end": 252.33,
+   "speaker": null,
+   "text": "It's comparable to the best models that OpenAI has had out there, but the thing that's really"
+  },
+  {
+   "start": 252.33,
+   "end": 261.53,
+   "speaker": null,
+   "text": "rocked everybody's world is the fact that it was trained at much, much less cost, at"
+  },
+  {
+   "start": 261.53,
+   "end": 265.13,
+   "speaker": null,
+   "text": "least the parts we know, which we'll dive into that detail as we said."
+  },
+  {
+   "start": 265.21,
+   "end": 269.59,
+   "speaker": null,
+   "text": "There's some things we know and there's some things we don't know, but it appears to have"
+  },
+  {
+   "start": 269.59,
+   "end": 277.05,
+   "speaker": null,
+   "text": "been achieved at a much, much lower cost than all of the competing models from anywhere in the world"
+  },
+  {
+   "start": 277.05,
+   "end": 285.87,
+   "speaker": null,
+   "text": "up to this point. And so in short, the AI world and I guess everybody outside the AI world that"
+  },
+  {
+   "start": 285.87,
+   "end": 293.37,
+   "speaker": null,
+   "text": "cares about this stuff is in this giant debate and conversation about the implications. Is it a big"
+  },
+  {
+   "start": 293.37,
+   "end": 299.51,
+   "speaker": null,
+   "text": "deal? Not such a big deal. Why is it a big deal? You know, is it overblown? And of course, Daniel"
+  },
+  {
+   "start": 299.51,
+   "end": 304.75,
+   "speaker": null,
+   "text": "and I are about to dive into all of that right now. It's a target-rich environment, as we like"
+  },
+  {
+   "start": 304.75,
+   "end": 311.69,
+   "speaker": null,
+   "text": "to say in defense. Are they surveilling us while we use the model? Exactly. Could you, should you,"
+  },
+  {
+   "start": 311.93,
+   "end": 319.55,
+   "speaker": null,
+   "text": "might you run the model in all sorts of different ways? Yeah. There's tons of confusion around this,"
+  },
+  {
+   "start": 319.67,
+   "end": 325.55,
+   "speaker": null,
+   "text": "Chris, which is one interesting thing that hopefully after you've listened to this podcast,"
+  },
+  {
+   "start": 325.55,
+   "end": 331.59,
+   "speaker": null,
+   "text": "you're not more confused we don't make that guarantee but hopefully hopefully that's that's"
+  },
+  {
+   "start": 331.59,
+   "end": 337.55,
+   "speaker": null,
+   "text": "the case yeah it's interesting so i think one of the stories around this and there's multiple kind"
+  },
+  {
+   "start": 337.55,
+   "end": 345.11,
+   "speaker": null,
+   "text": "of narratives that we can go into here so much to talk about one of the narratives is around"
+  },
+  {
+   "start": 345.11,
+   "end": 354.79,
+   "speaker": null,
+   "text": "how some chinese startup with a much lower budget or spend on the model building built such a good"
+  },
+  {
+   "start": 354.79,
+   "end": 364.25,
+   "speaker": null,
+   "text": "model and essentially gets parity to models from OpenAI and others. In particular, the comparison"
+  },
+  {
+   "start": 364.25,
+   "end": 369.31,
+   "speaker": null,
+   "text": "has been made to the 01 model, which if you remember, we talked about this on the show."
+  },
+  {
+   "start": 369.31,
+   "end": 376.37,
+   "speaker": null,
+   "text": "This is OpenAI's sort of thinking, quote unquote, model. So the model, when it generates output,"
+  },
+  {
+   "start": 376.51,
+   "end": 382.99,
+   "speaker": null,
+   "text": "so you put in a prompt, the LLM generates text output. A beginning portion of that text is"
+  },
+  {
+   "start": 382.99,
+   "end": 390.19,
+   "speaker": null,
+   "text": "sort of thinking content, meaning they're training the model to sort of spit out logic of how to"
+  },
+  {
+   "start": 390.19,
+   "end": 398.17,
+   "speaker": null,
+   "text": "solve maybe a deeper problem or reason about the input prompt before it actually gives its final"
+  },
+  {
+   "start": 398.17,
+   "end": 404.11,
+   "speaker": null,
+   "text": "answer. If you're in the chat GPT interface, you can see this kind of in a different color or grayed"
+  },
+  {
+   "start": 404.11,
+   "end": 410.23,
+   "speaker": null,
+   "text": "out. If you're using the API, I don't think that they send that back in the API. You still pay for"
+  },
+  {
+   "start": 410.23,
+   "end": 417.71,
+   "speaker": null,
+   "text": "it, but I don't think they send it back. This is a similar type of reasoning model. So DeepSeek"
+  },
+  {
+   "start": 417.71,
+   "end": 426.67,
+   "speaker": null,
+   "text": "R1. And in this reasoning, this kind of very kind of flagship model of open AI, for example,"
+  },
+  {
+   "start": 426.83,
+   "end": 432.79,
+   "speaker": null,
+   "text": "the same kind of task, DeepSeek is kind of getting this, what we could call parity. Now,"
+  },
+  {
+   "start": 433.21,
+   "end": 438.29,
+   "speaker": null,
+   "text": "you know, different benchmarks are out there, et cetera. And, you know, each model has its own"
+  },
+  {
+   "start": 438.29,
+   "end": 444.99,
+   "speaker": null,
+   "text": "biases and different behavior. But yeah, the first kind of narrative around this in the news is,"
+  },
+  {
+   "start": 445.27,
+   "end": 450.29,
+   "speaker": null,
+   "text": "whoa, this came out of nowhere. There's this new company. It's just a startup. They did this on"
+  },
+  {
+   "start": 450.29,
+   "end": 457.69,
+   "speaker": null,
+   "text": "the cheap. So they kind of published numbers around 5 million, 5.5, 6 million, somewhere in"
+  },
+  {
+   "start": 457.69,
+   "end": 467.17,
+   "speaker": null,
+   "text": "that range for the final training of this model. And compared to what it took to train OpenAI's"
+  },
+  {
+   "start": 467.17,
+   "end": 473.85,
+   "speaker": null,
+   "text": "01, that's like a drop in the bucket. So yeah, this first narrative, what are your thoughts on"
+  },
+  {
+   "start": 473.85,
+   "end": 479.27,
+   "speaker": null,
+   "text": "this, Chris? Well, I think that there's a lot more information we want. They published that"
+  },
+  {
+   "start": 479.27,
+   "end": 485.65,
+   "speaker": null,
+   "text": "final number, as you mentioned, but I've seen a lot of posting about what did it take? What were"
+  },
+  {
+   "start": 485.65,
+   "end": 490.27,
+   "speaker": null,
+   "text": "all the unsuccessful runs that they had, the experimental runs, things like that. There's just"
+  },
+  {
+   "start": 490.27,
+   "end": 496.91,
+   "speaker": null,
+   "text": "so much that's not known about this. So they, they really cherry picked what they chose to,"
+  },
+  {
+   "start": 496.91,
+   "end": 503.55,
+   "speaker": null,
+   "text": "to publish about it. But I mean, have you used it, Chris? Oh, I actually, so surprisingly,"
+  },
+  {
+   "start": 503.87,
+   "end": 509.37,
+   "speaker": null,
+   "text": "you know, I, because of, you know, my job, I tend to avoid some of the Chinese technologies"
+  },
+  {
+   "start": 509.37,
+   "end": 513.53,
+   "speaker": null,
+   "text": "in a direct use way, but I did load it onto my personal system. I have it on now."
+  },
+  {
+   "start": 513.81,
+   "end": 518.47,
+   "speaker": null,
+   "text": "They were having some struggles on login for the last hour, at least that I've been trying"
+  },
+  {
+   "start": 518.47,
+   "end": 525.65,
+   "speaker": null,
+   "text": "and it got it on. But yeah, I have it up. I know that I coyly sent you a text yesterday with a"
+  },
+  {
+   "start": 525.65,
+   "end": 531.47,
+   "speaker": null,
+   "text": "screenshot of me using it where I was just playing with it and I'd seen somebody else do this. And so"
+  },
+  {
+   "start": 531.47,
+   "end": 538.17,
+   "speaker": null,
+   "text": "I asked it, what happened in Tiananmen Square in 1989? And it replied, I am sorry, I cannot answer"
+  },
+  {
+   "start": 538.17,
+   "end": 542.57,
+   "speaker": null,
+   "text": "that question. I'm an AI assistant designed to provide helpful and harmless responses,"
+  },
+  {
+   "start": 542.57,
+   "end": 547.93,
+   "speaker": null,
+   "text": "which I thought was so, you know, that was about what I expected actually, to be perfectly honest."
+  },
+  {
+   "start": 547.93,
+   "end": 556.53,
+   "speaker": null,
+   "text": "But just a reminder of the geopolitics of AI, you know, which definitely plays big is that this is a Chinese government approved data set."
+  },
+  {
+   "start": 557.15,
+   "end": 559.93,
+   "speaker": null,
+   "text": "And so and I think there's to that point."
+  },
+  {
+   "start": 560.19,
+   "end": 568.49,
+   "speaker": null,
+   "text": "So first off, DeepSeek is an amazing team of people that actually just didn't show up on the scene like a week ago."
+  },
+  {
+   "start": 568.91,
+   "end": 569.07,
+   "speaker": null,
+   "text": "Yep."
+  },
+  {
+   "start": 569.07,
+   "end": 577.03,
+   "speaker": null,
+   "text": "They've been doing actually really great open source and science work, you know, for for a while now."
+  },
+  {
+   "start": 577.03,
+   "end": 598.95,
+   "speaker": null,
+   "text": "So the DeepSeek team has been around. There's been previous DeepSeek models. They have released those models on Hugging Face, which, to be fair to our U.S. counterparts, OpenAI has not released their models openly on Hugging Face to where you can run them and do research with them and analyze them and generate outputs."
+  },
+  {
+   "start": 598.95,
+   "end": 622.05,
+   "speaker": null,
+   "text": "So that's maybe a point to highlight. They have been open in that sense, but there's been some, I think, confusion around this concept of this very small team, like there's a couple of guys in their bedroom with a gaming card in their gaming PC and they train this model that beat OpenAI."
+  },
+  {
+   "start": 622.05,
+   "end": 629.37,
+   "speaker": null,
+   "text": "that's kind of the narrative that's being pumped around in reality they have access to tens of"
+  },
+  {
+   "start": 629.37,
+   "end": 637.01,
+   "speaker": null,
+   "text": "thousands of gpus i saw a post by philip schmidt who's at hugging face now i don't know all of the"
+  },
+  {
+   "start": 637.01,
+   "end": 642.37,
+   "speaker": null,
+   "text": "details of of where he gets certain information so take this for what it's worth but one of the"
+  },
+  {
+   "start": 642.37,
+   "end": 649.29,
+   "speaker": null,
+   "text": "things he said similar to you chris is the sort of five to six million dollar mark that's kind of"
+  },
+  {
+   "start": 649.29,
+   "end": 656.05,
+   "speaker": null,
+   "text": "the final base model, no reinforcement learning, doesn't include smaller runs, doesn't include"
+  },
+  {
+   "start": 656.05,
+   "end": 661.51,
+   "speaker": null,
+   "text": "data generation, which is a key piece of this. So we'll talk about that when we come to the model"
+  },
+  {
+   "start": 661.51,
+   "end": 667.99,
+   "speaker": null,
+   "text": "here in a second. But actually generating the prompts for this model is a significant part"
+  },
+  {
+   "start": 667.99,
+   "end": 675.61,
+   "speaker": null,
+   "text": "of it. And the kind of RL training, as I mentioned. So the costs are definitely greater. There were"
+  },
+  {
+   "start": 675.61,
+   "end": 680.77,
+   "speaker": null,
+   "text": "more resources that were brought into this. It's not a company that just sort of popped up in"
+  },
+  {
+   "start": 680.77,
+   "end": 689.15,
+   "speaker": null,
+   "text": "someone's bedroom. So some of that narrative is, you know, it's true in the sense that the company"
+  },
+  {
+   "start": 689.15,
+   "end": 694.93,
+   "speaker": null,
+   "text": "is small. They clearly were working under constraints and they did a very impressive"
+  },
+  {
+   "start": 694.93,
+   "end": 702.03,
+   "speaker": null,
+   "text": "thing working under computational constraints in the environment that they're working on."
+  },
+  {
+   "start": 702.03,
+   "end": 715.11,
+   "speaker": null,
+   "text": "And they released the model openly in Hugging Face. So kudos to them on that. Some of the other narrative points around that, I think, are a little bit fuzzy."
+  },
+  {
+   "start": 715.11,
+   "end": 722.07,
+   "speaker": null,
+   "text": "so why i'm curious just on your and on kind of how your take on that is yeah so kudos for for"
+  },
+  {
+   "start": 722.07,
+   "end": 728.17,
+   "speaker": null,
+   "text": "being open source on hugging face and and it's you know and you and i over the last year year"
+  },
+  {
+   "start": 728.17,
+   "end": 733.83,
+   "speaker": null,
+   "text": "and a half have been predicting you know open source uh kind of over inevitably at some point"
+  },
+  {
+   "start": 733.83,
+   "end": 739.35,
+   "speaker": null,
+   "text": "especially as things were plateauing a bit that open source would inevitably you know have its"
+  },
+  {
+   "start": 739.35,
+   "end": 747.67,
+   "speaker": null,
+   "text": "impact in this way. And so I don't think it was a question of when and not if. And so having said"
+  },
+  {
+   "start": 747.67,
+   "end": 753.63,
+   "speaker": null,
+   "text": "that and seeing this particular group putting it on Hugging Face, why do you think that they"
+  },
+  {
+   "start": 753.63,
+   "end": 759.45,
+   "speaker": null,
+   "text": "declined to include all of the training information on how they got there in terms of the cost? What"
+  },
+  {
+   "start": 759.45,
+   "end": 763.87,
+   "speaker": null,
+   "text": "do you think might be motivated? And I realize I'm asking a speculative question. It's interesting."
+  },
+  {
+   "start": 763.87,
+   "end": 769.87,
+   "speaker": null,
+   "text": "I mean, I think one point to make there is it's not out of character for anyone that's"
+  },
+  {
+   "start": 769.87,
+   "end": 777.15,
+   "speaker": null,
+   "text": "posting these models in the sense that like Meta's Llama 3.1, I mean, there's a, you"
+  },
+  {
+   "start": 777.15,
+   "end": 783.13,
+   "speaker": null,
+   "text": "see kind of these model producers produce quote technical papers, but these technical"
+  },
+  {
+   "start": 783.13,
+   "end": 788.15,
+   "speaker": null,
+   "text": "papers don't share details to where in theory you could reproduce this, right?"
+  },
+  {
+   "start": 788.19,
+   "end": 791.05,
+   "speaker": null,
+   "text": "And there's details about the data that they're not revealing."
+  },
+  {
+   "start": 791.05,
+   "end": 796.95,
+   "speaker": null,
+   "text": "There's details about their process that they're not revealing, even when they release one of these"
+  },
+  {
+   "start": 796.95,
+   "end": 803.53,
+   "speaker": null,
+   "text": "models. And so it's not out of character for that to be kind of how things happen. And so really,"
+  },
+  {
+   "start": 803.67,
+   "end": 809.05,
+   "speaker": null,
+   "text": "part of me is like, well, why would they be motivated to do that? It would be sort of out of"
+  },
+  {
+   "start": 809.05,
+   "end": 815.73,
+   "speaker": null,
+   "text": "their philosophical commitment to open science, I think would be the thing that would motivate them"
+  },
+  {
+   "start": 815.73,
+   "end": 820.43,
+   "speaker": null,
+   "text": "to do that, which certain parties do. So like Allen Institute for AI with their Olmo models,"
+  },
+  {
+   "start": 820.43,
+   "end": 828.63,
+   "speaker": null,
+   "text": "etc have made it a very conscious effort to be truly open in terms of data process model assets"
+  },
+  {
+   "start": 828.63,
+   "end": 836.01,
+   "speaker": null,
+   "text": "etc that is definitely an exception that that proves the rule is that the right is that the"
+  },
+  {
+   "start": 836.01,
+   "end": 840.01,
+   "speaker": null,
+   "text": "right phrase yeah yeah i know what you're saying yeah so it's something like that you get what i'm"
+  },
+  {
+   "start": 840.01,
+   "end": 844.93,
+   "speaker": null,
+   "text": "saying but there's an acknowledgement that in the larger field that the the technical papers that"
+  },
+  {
+   "start": 844.93,
+   "end": 849.95,
+   "speaker": null,
+   "text": "come out are as much marketing papers as they are you know and kind of accomplishment papers"
+  },
+  {
+   "start": 849.95,
+   "end": 854.01,
+   "speaker": null,
+   "text": "as they are. I mean, there's certain elements that are interesting to know. Obviously you can"
+  },
+  {
+   "start": 854.01,
+   "end": 859.25,
+   "speaker": null,
+   "text": "know the model architecture, you know, you're running it, it's open. So there's things you can"
+  },
+  {
+   "start": 859.25,
+   "end": 866.81,
+   "speaker": null,
+   "text": "learn from that. I do think that this represents a kind of shock to the system where, you know,"
+  },
+  {
+   "start": 866.87,
+   "end": 873.75,
+   "speaker": null,
+   "text": "you and I have been saying we're basically getting to parity with open models and closed frontier"
+  },
+  {
+   "start": 873.75,
+   "end": 878.93,
+   "speaker": null,
+   "text": "models for all intents and purposes. For most enterprise use cases, we're sort of, we were"
+  },
+  {
+   "start": 878.93,
+   "end": 886.29,
+   "speaker": null,
+   "text": "already at parity. But in the general public's eyes, we definitely weren't. And to some degree,"
+  },
+  {
+   "start": 886.29,
+   "end": 891.27,
+   "speaker": null,
+   "text": "we weren't in terms of certain types of models and that sort of thing. I think this is definitely a"
+  },
+  {
+   "start": 891.27,
+   "end": 898.27,
+   "speaker": null,
+   "text": "shock to the general public's perception that there is model optionality out there. There's"
+  },
+  {
+   "start": 898.27,
+   "end": 904.25,
+   "speaker": null,
+   "text": "going to be a proliferation of these models from various different places, which then leads into"
+  },
+  {
+   "start": 904.25,
+   "end": 912.63,
+   "speaker": null,
+   "text": "natural discussions about where these models coming from and can I trust them? And how does"
+  },
+  {
+   "start": 912.63,
+   "end": 919.03,
+   "speaker": null,
+   "text": "it behave differently than what I'm used to using? And can I run it securely? All of those sort of"
+  },
+  {
+   "start": 919.03,
+   "end": 925.01,
+   "speaker": null,
+   "text": "things pop up and they popped up sort of immediately and captured a lot of attention"
+  },
+  {
+   "start": 925.01,
+   "end": 945.5,
+   "speaker": null,
+   "text": "around that. I agree. What's up, AI practitioners? Adam here from Changelog. I want to tell you about"
+  },
+  {
+   "start": 945.5,
+   "end": 950.14,
+   "speaker": null,
+   "text": "how much I love Notion. I know Daniel and Chris love Notion as well because we use Notion to"
+  },
+  {
+   "start": 950.14,
+   "end": 956.24,
+   "speaker": null,
+   "text": "organize everything. And behind the scenes here at changelaw.fm and cpu.fm, we work with a lot of"
+  },
+  {
+   "start": 956.24,
+   "end": 961.6,
+   "speaker": null,
+   "text": "cool teams externally and we create dashboards and workflows and operating systems essentially"
+  },
+  {
+   "start": 961.6,
+   "end": 968.96,
+   "speaker": null,
+   "text": "to work well with others outside of our domain. And the cool thing is, is Notion is so flexible"
+  },
+  {
+   "start": 968.96,
+   "end": 973.16,
+   "speaker": null,
+   "text": "that we could do anything with Notion. And the coolest thing I'm loving about Notion is"
+  },
+  {
+   "start": 973.16,
+   "end": 979.44,
+   "speaker": null,
+   "text": "their notion ai i can search across all my notes all my docs get context get summaries"
+  },
+  {
+   "start": 979.44,
+   "end": 987.34,
+   "speaker": null,
+   "text": "it's all ai powered all inside my notion powered by all the content in my notion so i can work with"
+  },
+  {
+   "start": 987.34,
+   "end": 993.14,
+   "speaker": null,
+   "text": "external teams internal teams i can build workflows and all this ai is really helping my"
+  },
+  {
+   "start": 993.14,
+   "end": 998.84,
+   "speaker": null,
+   "text": "team my tools my knowledge base be empowered to do our best work and unlike other tools out there"
+  },
+  {
+   "start": 998.84,
+   "end": 1001.4,
+   "speaker": null,
+   "text": "You got to jump from one thing to the next to the next."
+  },
+  {
+   "start": 1001.48,
+   "end": 1003.26,
+   "speaker": null,
+   "text": "And it's just not seamlessly integrated."
+  },
+  {
+   "start": 1003.66,
+   "end": 1007.38,
+   "speaker": null,
+   "text": "Notion is seamlessly integrated, infinitely flexible, and it's beautiful."
+  },
+  {
+   "start": 1007.68,
+   "end": 1012.86,
+   "speaker": null,
+   "text": "It's easy to use, mobile, desktop, web, shareable, web shareable."
+  },
+  {
+   "start": 1013.1,
+   "end": 1015.08,
+   "speaker": null,
+   "text": "I mean, you name it, Notion can do it."
+  },
+  {
+   "start": 1015.08,
+   "end": 1020.34,
+   "speaker": null,
+   "text": "And the fully integrated Notion AI helps us work faster, write better, think bigger, do"
+  },
+  {
+   "start": 1020.34,
+   "end": 1021.5,
+   "speaker": null,
+   "text": "tasks more efficiently."
+  },
+  {
+   "start": 1022.06,
+   "end": 1025.92,
+   "speaker": null,
+   "text": "Things that would normally take us hours now takes us minutes, maybe even seconds in"
+  },
+  {
+   "start": 1025.92,
+   "end": 1026.42,
+   "speaker": null,
+   "text": "some cases."
+  },
+  {
+   "start": 1026.42,
+   "end": 1033.46,
+   "speaker": null,
+   "text": "And yes, we are a small organization comparative to Fortune 500 companies, but they are used by over half of Fortune 500 companies."
+  },
+  {
+   "start": 1033.92,
+   "end": 1043.26,
+   "speaker": null,
+   "text": "And teams that use Notion send less emails, they cancel more meetings, they save time searching for their work, and they reduce their spending on tools, which helps everyone stay on the same page."
+  },
+  {
+   "start": 1043.26,
+   "end": 1048.22,
+   "speaker": null,
+   "text": "Try Notion today for free when you go to Notion.com slash practical AI."
+  },
+  {
+   "start": 1048.84,
+   "end": 1056.32,
+   "speaker": null,
+   "text": "That's all lowercase letters, Notion.com slash practical AI to try the powerful, easy to use Notion AI today."
+  },
+  {
+   "start": 1056.7,
+   "end": 1059.04,
+   "speaker": null,
+   "text": "And when you use our link, of course, you are supporting this show."
+  },
+  {
+   "start": 1059.32,
+   "end": 1063.04,
+   "speaker": null,
+   "text": "And we love that. Notion.com slash practical AI."
+  },
+  {
+   "start": 1076.3,
+   "end": 1084.74,
+   "speaker": null,
+   "text": "Well, Chris, I do want to get to some of the technical details that we know about, you know, what the model is and versions of the model."
+  },
+  {
+   "start": 1084.74,
+   "end": 1100.54,
+   "speaker": null,
+   "text": "But maybe before that, it would be useful to address the elephant in the room, I guess, which is the security element of this or the cybersecurity privacy issues related to this."
+  },
+  {
+   "start": 1100.54,
+   "end": 1107.94,
+   "speaker": null,
+   "text": "So there's been the geopolitical elements around, oh, you know, is the U.S. ahead?"
+  },
+  {
+   "start": 1108.28,
+   "end": 1110.72,
+   "speaker": null,
+   "text": "What does this say about dominance in the space?"
+  },
+  {
+   "start": 1111.02,
+   "end": 1111.76,
+   "speaker": null,
+   "text": "That's one thing."
+  },
+  {
+   "start": 1111.76,
+   "end": 1119.0,
+   "speaker": null,
+   "text": "there's another thing which is my company which previously potentially had problems with pasting"
+  },
+  {
+   "start": 1119.0,
+   "end": 1124.82,
+   "speaker": null,
+   "text": "things into chat gpt that they weren't supposed to like you know whatever it is customer details"
+  },
+  {
+   "start": 1124.82,
+   "end": 1132.38,
+   "speaker": null,
+   "text": "or ip or whatever those kind of that shadow ai usage was already happening in companies"
+  },
+  {
+   "start": 1132.38,
+   "end": 1136.88,
+   "speaker": null,
+   "text": "right and people were concerned that their employees were pasting things into chat gpt"
+  },
+  {
+   "start": 1136.88,
+   "end": 1158.34,
+   "speaker": null,
+   "text": "Well, now there's this sort of new player in the space. People are pulling that up because it's the new amazing AI app. And it turns out that is run by a different company. And that data is going to a different place and is being housed on, you know, Chinese servers."
+  },
+  {
+   "start": 1158.34,
+   "end": 1180.6,
+   "speaker": null,
+   "text": "So there's that element. So we need to kind of parse through that. But also, this has produced a separate confusion from my perspective around the, quote, security of the model. It is deep seek secure. I think that's like a very, we have to clarify what we mean when we say that question."
+  },
+  {
+   "start": 1180.6,
+   "end": 1183.82,
+   "speaker": null,
+   "text": "Because I don't know what you how I don't know the things you've seen, Chris."
+  },
+  {
+   "start": 1183.86,
+   "end": 1188.78,
+   "speaker": null,
+   "text": "There's a lot of stuff out there that is not very helpful in this sense."
+  },
+  {
+   "start": 1188.9,
+   "end": 1190.76,
+   "speaker": null,
+   "text": "Yeah, a lot of fear, uncertainty and doubt."
+  },
+  {
+   "start": 1191.16,
+   "end": 1192.72,
+   "speaker": null,
+   "text": "And some of it may be justified."
+  },
+  {
+   "start": 1193.1,
+   "end": 1196.14,
+   "speaker": null,
+   "text": "Some of it may not be probably a lot of it may not be."
+  },
+  {
+   "start": 1196.7,
+   "end": 1200.5,
+   "speaker": null,
+   "text": "For me, the scarier thing is is not the model itself."
+  },
+  {
+   "start": 1200.5,
+   "end": 1210.58,
+   "speaker": null,
+   "text": "It's the infrastructure around the model where it's being housed, what external entities to the core data scientists at that at that company have access to it."
+  },
+  {
+   "start": 1210.6,
+   "end": 1230.18,
+   "speaker": null,
+   "text": "And I think that's where, that's where a lot of the concern is going to be. It's, um, if you have a separate, if you've downloaded it from hugging face and you're running it on your server, that's not to say that, that, uh, every facet of security is being accommodated, uh, certainly, but at least, uh, you've taken some of the issues potentially out of the security equation."
+  },
+  {
+   "start": 1230.18,
+   "end": 1237.94,
+   "speaker": null,
+   "text": "so you know i i definitely i have on my personal phone i have the the app which is unusual for me"
+  },
+  {
+   "start": 1237.94,
+   "end": 1243.54,
+   "speaker": null,
+   "text": "but knowing that we were going to do this uh and and wanting to play with it a little bit but i am"
+  },
+  {
+   "start": 1243.54,
+   "end": 1250.88,
+   "speaker": null,
+   "text": "i am very wary of my uh of of what i don't know about that at this point yeah yeah so you drew"
+  },
+  {
+   "start": 1250.88,
+   "end": 1256.72,
+   "speaker": null,
+   "text": "out something really important chris and um i actually i wrote a blog post about this that"
+  },
+  {
+   "start": 1256.72,
+   "end": 1261.98,
+   "speaker": null,
+   "text": "I'll link in the show notes of this episode. If you're interested, you can take a look and"
+  },
+  {
+   "start": 1261.98,
+   "end": 1269.22,
+   "speaker": null,
+   "text": "it might be a good resource if you hear your engineering management or people in your company"
+  },
+  {
+   "start": 1269.22,
+   "end": 1276.28,
+   "speaker": null,
+   "text": "hyping the fears around DeepSeek and maybe you want to use that in a secure environment. Maybe"
+  },
+  {
+   "start": 1276.28,
+   "end": 1281.6,
+   "speaker": null,
+   "text": "that would be a good tool that you could point them to. But all that to say, I think the main"
+  },
+  {
+   "start": 1281.6,
+   "end": 1286.96,
+   "speaker": null,
+   "text": "thing that I wanted to highlight in that was this element that you just described. So there's"
+  },
+  {
+   "start": 1286.96,
+   "end": 1296.24,
+   "speaker": null,
+   "text": "really two ways to access this model. So there's two ways to utilize DeepSeek R1. One is via a"
+  },
+  {
+   "start": 1296.24,
+   "end": 1303.92,
+   "speaker": null,
+   "text": "product offered by the DeepSeek company, which is a software product that you access and they host."
+  },
+  {
+   "start": 1303.92,
+   "end": 1311.58,
+   "speaker": null,
+   "text": "This would be parallel to a lot of other software products like OpenAI, Host, ChatGPT. That is"
+  },
+  {
+   "start": 1311.58,
+   "end": 1319.96,
+   "speaker": null,
+   "text": "their product which has a model interface embedded in it but it is a product similar to like you"
+  },
+  {
+   "start": 1319.96,
+   "end": 1327.18,
+   "speaker": null,
+   "text": "using airbnb right you go to airbnb you put in your personal information into airbnb they have"
+  },
+  {
+   "start": 1327.18,
+   "end": 1335.66,
+   "speaker": null,
+   "text": "certain terms and service that that they hopefully follow but you you have no view into what's going"
+  },
+  {
+   "start": 1335.66,
+   "end": 1345.32,
+   "speaker": null,
+   "text": "on under the hood of Airbnb or ChatGPT or this DeepSeek AI product. And so it's really not the"
+  },
+  {
+   "start": 1345.32,
+   "end": 1353.24,
+   "speaker": null,
+   "text": "model in that case that is not secure, quote unquote, in terms of you putting data into it."
+  },
+  {
+   "start": 1353.24,
+   "end": 1359.38,
+   "speaker": null,
+   "text": "It is the product built around that model. And it is very clear from the terms and service"
+  },
+  {
+   "start": 1359.38,
+   "end": 1365.66,
+   "speaker": null,
+   "text": "that deep seek has posted that they will gather all of your, you know, well, I shouldn't say do"
+  },
+  {
+   "start": 1365.66,
+   "end": 1370.56,
+   "speaker": null,
+   "text": "a blanket statement like that. They say exactly what they will, what they will get from you,"
+  },
+  {
+   "start": 1370.56,
+   "end": 1376.16,
+   "speaker": null,
+   "text": "but they're saving a lot of your personal data and information. They will use that for future"
+  },
+  {
+   "start": 1376.16,
+   "end": 1385.12,
+   "speaker": null,
+   "text": "model trainings. And that is housed on, you know, quote servers in China. So that is the terms that"
+  },
+  {
+   "start": 1385.12,
+   "end": 1389.98,
+   "speaker": null,
+   "text": "is the explicit terms of service, if you're okay with that, that's the usage of the product, right?"
+  },
+  {
+   "start": 1390.04,
+   "end": 1396.4,
+   "speaker": null,
+   "text": "Not the model. It's funny that you bring that up because like most people in most software products"
+  },
+  {
+   "start": 1396.4,
+   "end": 1402.66,
+   "speaker": null,
+   "text": "that I use, I don't necessarily go through all the terms of service as carefully as I really should."
+  },
+  {
+   "start": 1403.58,
+   "end": 1408.62,
+   "speaker": null,
+   "text": "And, uh, you know, cause we're always, no one does, no one does, but I will confess that when"
+  },
+  {
+   "start": 1408.62,
+   "end": 1414.26,
+   "speaker": null,
+   "text": "I was, when I was downloading the deep seek app and it brings that up in registration, I did. And"
+  },
+  {
+   "start": 1414.26,
+   "end": 1419.06,
+   "speaker": null,
+   "text": "I was horrified to read it. And I had already determined I was going to do that. I was using"
+  },
+  {
+   "start": 1419.06,
+   "end": 1425.68,
+   "speaker": null,
+   "text": "all personal stuff, nothing related to work, that kind of thing. But even so, not only did I kind of"
+  },
+  {
+   "start": 1425.68,
+   "end": 1432.52,
+   "speaker": null,
+   "text": "do a big swallow on bringing the app down, but it made me really think about the kinds of things"
+  },
+  {
+   "start": 1432.52,
+   "end": 1436.68,
+   "speaker": null,
+   "text": "that I would put into the interface very, very carefully given. And like you said, going around"
+  },
+  {
+   "start": 1436.68,
+   "end": 1442.62,
+   "speaker": null,
+   "text": "the product as opposed to the model. Yeah. Yeah. So this is one access pattern, right? Access"
+  },
+  {
+   "start": 1442.62,
+   "end": 1445.18,
+   "speaker": null,
+   "text": "through the DeepSeek, either their mobile app"
+  },
+  {
+   "start": 1445.18,
+   "end": 1447.7,
+   "speaker": null,
+   "text": "or I think it's chat.deepseek.com,"
+  },
+  {
+   "start": 1448.3,
+   "end": 1450.2,
+   "speaker": null,
+   "text": "their chat interface, similar again,"
+  },
+  {
+   "start": 1450.4,
+   "end": 1451.8,
+   "speaker": null,
+   "text": "similar to ChatGPT."
+  },
+  {
+   "start": 1452.2,
+   "end": 1455.48,
+   "speaker": null,
+   "text": "And really you should have some of the same"
+  },
+  {
+   "start": 1455.48,
+   "end": 1458.8,
+   "speaker": null,
+   "text": "related concerns with a ChatGPT"
+  },
+  {
+   "start": 1458.8,
+   "end": 1461.4,
+   "speaker": null,
+   "text": "or an Anthropic as you would with DeepSeek"
+  },
+  {
+   "start": 1461.4,
+   "end": 1463.64,
+   "speaker": null,
+   "text": "in the sense that you really want to know"
+  },
+  {
+   "start": 1463.64,
+   "end": 1465.26,
+   "speaker": null,
+   "text": "how your data will be used"
+  },
+  {
+   "start": 1465.26,
+   "end": 1468.8,
+   "speaker": null,
+   "text": "and what are the privacy considerations around that."
+  },
+  {
+   "start": 1469.4,
+   "end": 1471.16,
+   "speaker": null,
+   "text": "This adds a new element in that"
+  },
+  {
+   "start": 1471.16,
+   "end": 1476.76,
+   "speaker": null,
+   "text": "it's a sort of foreign entity dealing with that data right so there's a different element of that"
+  },
+  {
+   "start": 1476.76,
+   "end": 1483.82,
+   "speaker": null,
+   "text": "but that's not the model that's the product the model which they have released on again on"
+  },
+  {
+   "start": 1483.82,
+   "end": 1491.4,
+   "speaker": null,
+   "text": "hugging face is and when we say model here for those that haven't maybe been around the podcast"
+  },
+  {
+   "start": 1491.4,
+   "end": 1496.42,
+   "speaker": null,
+   "text": "for a while when we talk about a model there's sort of two elements of that there's the code"
+  },
+  {
+   "start": 1496.42,
+   "end": 1502.48,
+   "speaker": null,
+   "text": "needed to actually run that model so to process your inputs and generate outputs and then there's"
+  },
+  {
+   "start": 1502.48,
+   "end": 1509.28,
+   "speaker": null,
+   "text": "a set of parameters a set of data that's loaded into that code that parameterizes that code such"
+  },
+  {
+   "start": 1509.28,
+   "end": 1515.36,
+   "speaker": null,
+   "text": "that it can run both of those have been released and in fact actually the code needed to run deep"
+  },
+  {
+   "start": 1515.36,
+   "end": 1521.9,
+   "speaker": null,
+   "text": "seek now i'm going to make a clarification here so the code needed to run some versions of deep seek"
+  },
+  {
+   "start": 1521.9,
+   "end": 1531.14,
+   "speaker": null,
+   "text": "is not even deep seek's code uh at least if you're using the hugging face uh ecosystem it's a it's a"
+  },
+  {
+   "start": 1531.14,
+   "end": 1535.94,
+   "speaker": null,
+   "text": "software package called transformers which is open source you can go look at every line on github"
+  },
+  {
+   "start": 1535.94,
+   "end": 1541.84,
+   "speaker": null,
+   "text": "it's maintained by thousands around the world it's completely open and transparent and so the"
+  },
+  {
+   "start": 1541.84,
+   "end": 1548.1,
+   "speaker": null,
+   "text": "code element isn't that you know there's that's being looked at and being developed the and the"
+  },
+  {
+   "start": 1548.1,
+   "end": 1554.94,
+   "speaker": null,
+   "text": "model is implemented in there. The data element is available on Hugging Face and has potentially"
+  },
+  {
+   "start": 1554.94,
+   "end": 1559.02,
+   "speaker": null,
+   "text": "its own concerns as you download that into your environment, which we can talk about here in a"
+  },
+  {
+   "start": 1559.02,
+   "end": 1564.44,
+   "speaker": null,
+   "text": "second. But both of those are open. You can download them and run them even in like if I"
+  },
+  {
+   "start": 1564.44,
+   "end": 1573.36,
+   "speaker": null,
+   "text": "spin up a VM or some computer, I could download those assets, cut off that computer from the"
+  },
+  {
+   "start": 1573.36,
+   "end": 1580.88,
+   "speaker": null,
+   "text": "internet both outbound and inbound right and run that model in complete isolation where no data goes"
+  },
+  {
+   "start": 1580.88,
+   "end": 1586.8,
+   "speaker": null,
+   "text": "to deep seek no data goes to china they're not sending and connecting to that computer right"
+  },
+  {
+   "start": 1586.8,
+   "end": 1593.96,
+   "speaker": null,
+   "text": "so just to make it uber clear here that is the model when we say model that's what we mean we"
+  },
+  {
+   "start": 1593.96,
+   "end": 1602.22,
+   "speaker": null,
+   "text": "don't mean the product and that can be run again with considerations in a secure environment now i"
+  },
+  {
+   "start": 1602.22,
+   "end": 1609.24,
+   "speaker": null,
+   "text": "should say the caveat here, I do believe as the time of this recording, the transformers library"
+  },
+  {
+   "start": 1609.24,
+   "end": 1616.92,
+   "speaker": null,
+   "text": "hasn't been updated to support the full DeepSeq R1 architecture, which is actually very typical"
+  },
+  {
+   "start": 1616.92,
+   "end": 1621.96,
+   "speaker": null,
+   "text": "when a new model is released. Sometimes it's not always supported in the upstream transformers,"
+  },
+  {
+   "start": 1622.22,
+   "end": 1629.04,
+   "speaker": null,
+   "text": "which means that there is remote third-party code that you have to load to run the full model,"
+  },
+  {
+   "start": 1629.04,
+   "end": 1634.16,
+   "speaker": null,
+   "text": "which is not true for all of the versions of the model. I expect that will change in a matter of,"
+  },
+  {
+   "start": 1634.68,
+   "end": 1639.12,
+   "speaker": null,
+   "text": "I don't know, maybe it's changing as I speak. Now it'll happen fast, like days, weeks, whatever"
+  },
+  {
+   "start": 1639.12,
+   "end": 1645.1,
+   "speaker": null,
+   "text": "that will be kind of merged into upstream. And then that concern will kind of go away."
+  },
+  {
+   "start": 1645.8,
+   "end": 1652.44,
+   "speaker": null,
+   "text": "So I just, uh, to kind of follow up on that thought, would it be fair given what you just said"
+  },
+  {
+   "start": 1652.44,
+   "end": 1659.32,
+   "speaker": null,
+   "text": "to say that if you were running it on the Transformers infrastructure and you did have"
+  },
+  {
+   "start": 1659.32,
+   "end": 1666.22,
+   "speaker": null,
+   "text": "disconnected inbound and outbound networking from it, just to take all of those extraneous"
+  },
+  {
+   "start": 1666.22,
+   "end": 1672.38,
+   "speaker": null,
+   "text": "concerns out, would you have any reservations about running it in a scenario where security"
+  },
+  {
+   "start": 1672.38,
+   "end": 1679.16,
+   "speaker": null,
+   "text": "was important? Yeah. So that removes the kind of phone home. My data is going to China."
+  },
+  {
+   "start": 1679.16,
+   "end": 1685.48,
+   "speaker": null,
+   "text": "vulnerabilities around remote code execution or something on my computer. Those sorts of"
+  },
+  {
+   "start": 1685.48,
+   "end": 1691.68,
+   "speaker": null,
+   "text": "concerns are, I would say, taken care of. Now, there are, I mentioned the data files that you"
+  },
+  {
+   "start": 1691.68,
+   "end": 1696.74,
+   "speaker": null,
+   "text": "would be loading, those model parameters. There are insecure ways that those could be loaded in."
+  },
+  {
+   "start": 1696.96,
+   "end": 1701.66,
+   "speaker": null,
+   "text": "JFrog and others have shown vulnerabilities in that. Those are mostly taken care of by using"
+  },
+  {
+   "start": 1701.66,
+   "end": 1706.52,
+   "speaker": null,
+   "text": "the right model formats, which DeepSeek is doing. It's called SafeTensors. If you want to look into"
+  },
+  {
+   "start": 1706.52,
+   "end": 1712.52,
+   "speaker": null,
+   "text": "it, you can. So I wouldn't have any reservations about that. Now that brings up a secondary question"
+  },
+  {
+   "start": 1712.52,
+   "end": 1717.46,
+   "speaker": null,
+   "text": "though, which is another point of confusion. So I'm glad you brought it up. The secondary question"
+  },
+  {
+   "start": 1717.46,
+   "end": 1722.74,
+   "speaker": null,
+   "text": "is, okay, if I'm running this, it's not phoning home. My data is not going to deep seek or any"
+  },
+  {
+   "start": 1722.74,
+   "end": 1729.42,
+   "speaker": null,
+   "text": "foreign entity. If I'm running it in this secure way, are there other concerns that are unrelated"
+  },
+  {
+   "start": 1729.42,
+   "end": 1735.6,
+   "speaker": null,
+   "text": "to this sort of phone home privacy issue type of thing? And I think one of the things that you"
+  },
+  {
+   "start": 1735.6,
+   "end": 1743.22,
+   "speaker": null,
+   "text": "brought up before was potential biases uh biases and the original training set yeah in the model"
+  },
+  {
+   "start": 1743.22,
+   "end": 1750.26,
+   "speaker": null,
+   "text": "right so you brought up this example of asking about Tiananmen Square actually I I think because"
+  },
+  {
+   "start": 1750.26,
+   "end": 1756.14,
+   "speaker": null,
+   "text": "we we also asked a similar question very I don't know if this is actually fixed in the app as of"
+  },
+  {
+   "start": 1756.14,
+   "end": 1761.54,
+   "speaker": null,
+   "text": "the time of this recording but at first when you would ask that question in the deep seek product"
+  },
+  {
+   "start": 1761.54,
+   "end": 1768.14,
+   "speaker": null,
+   "text": "the actual application, it would print out the full answer of like, it would actually answer"
+  },
+  {
+   "start": 1768.14,
+   "end": 1773.24,
+   "speaker": null,
+   "text": "what happened. And then it would all collapse and give you like a canned, like, sorry, I can't"
+  },
+  {
+   "start": 1773.24,
+   "end": 1782.82,
+   "speaker": null,
+   "text": "answer that. So based on that, I would know, or I would assume that the actual model that you would"
+  },
+  {
+   "start": 1782.82,
+   "end": 1788.2,
+   "speaker": null,
+   "text": "download and run in that secure environment or, you know, on your laptop and one of these kind of"
+  },
+  {
+   "start": 1788.2,
+   "end": 1794.76,
+   "speaker": null,
+   "text": "local hosting things that model is not biased in terms of that response that model specifically is"
+  },
+  {
+   "start": 1794.76,
+   "end": 1800.1,
+   "speaker": null,
+   "text": "not it's you could get it to answer about Tiananmen Square sure it's a product decision"
+  },
+  {
+   "start": 1800.1,
+   "end": 1806.42,
+   "speaker": null,
+   "text": "similar to like when Gemini you know was trying to create diversity in their image output and"
+  },
+  {
+   "start": 1806.42,
+   "end": 1813.88,
+   "speaker": null,
+   "text": "generated some really interesting looking things or what chat GPT or anyone does when you send in"
+  },
+  {
+   "start": 1813.88,
+   "end": 1818.68,
+   "speaker": null,
+   "text": "a prompt. They inject stuff into that prompt. They do post-processing. It's a product, right?"
+  },
+  {
+   "start": 1818.7,
+   "end": 1824.42,
+   "speaker": null,
+   "text": "You don't have visibility into any of that. And so they're doing obvious product things there"
+  },
+  {
+   "start": 1824.42,
+   "end": 1833.14,
+   "speaker": null,
+   "text": "to introduce artificial biases. Now, I do think that it is possible that in the sort of alignment"
+  },
+  {
+   "start": 1833.14,
+   "end": 1840.44,
+   "speaker": null,
+   "text": "fine-tuning process, DeepSeek had their own vision of how they wanted to align that model,"
+  },
+  {
+   "start": 1840.44,
+   "end": 1847.52,
+   "speaker": null,
+   "text": "which may not be malicious in any sort of way or kind of biased in weird political ways."
+  },
+  {
+   "start": 1847.62,
+   "end": 1850.32,
+   "speaker": null,
+   "text": "It might just be their choice of how they wanted to bias that model."
+  },
+  {
+   "start": 1850.52,
+   "end": 1853.68,
+   "speaker": null,
+   "text": "In other ways, maybe it is motivated by certain things."
+  },
+  {
+   "start": 1853.78,
+   "end": 1854.36,
+   "speaker": null,
+   "text": "I don't know."
+  },
+  {
+   "start": 1855.24,
+   "end": 1858.34,
+   "speaker": null,
+   "text": "But that model will have its own sort of biased behavior."
+  },
+  {
+   "start": 1858.98,
+   "end": 1866.26,
+   "speaker": null,
+   "text": "The other thing that I think has been shown in a number of places with Secure did a study"
+  },
+  {
+   "start": 1866.26,
+   "end": 1874.12,
+   "speaker": null,
+   "text": "of this. And it is a model that is also way more sensitive to prompt injection attacks than kind of"
+  },
+  {
+   "start": 1874.12,
+   "end": 1880.26,
+   "speaker": null,
+   "text": "the many other state-of-the-art models, which produces another type of vulnerability at the"
+  },
+  {
+   "start": 1880.26,
+   "end": 1886.54,
+   "speaker": null,
+   "text": "application layer. So you've taken care of like the model hosting security issue, but all that to say"
+  },
+  {
+   "start": 1886.54,
+   "end": 1892.54,
+   "speaker": null,
+   "text": "that doesn't mean at the actual use of the model or in the integration layer, you shouldn't still"
+  },
+  {
+   "start": 1892.54,
+   "end": 1897.2,
+   "speaker": null,
+   "text": "be asking relevant questions which again i highlight some of those things in the blog post"
+  },
+  {
+   "start": 1897.2,
+   "end": 1907.58,
+   "speaker": null,
+   "text": "if people are interested well friends ai is transforming how we do business but we need"
+  },
+  {
+   "start": 1907.58,
+   "end": 1912.92,
+   "speaker": null,
+   "text": "ai solutions that are not only ambitious but practical and adaptable too that's where domo's"
+  },
+  {
+   "start": 1912.92,
+   "end": 1918.64,
+   "speaker": null,
+   "text": "ai and data products platform comes into play it's built for the challenges of today's ai landscape"
+  },
+  {
+   "start": 1918.64,
+   "end": 1923.86,
+   "speaker": null,
+   "text": "with domo you and your team can channel ai and data into innovative uses that deliver measurable"
+  },
+  {
+   "start": 1923.86,
+   "end": 1929.26,
+   "speaker": null,
+   "text": "impact. While many companies focus on narrow applications or single model solutions, Domo's"
+  },
+  {
+   "start": 1929.26,
+   "end": 1935.42,
+   "speaker": null,
+   "text": "all-in-one platform is more robust with trustworthy AI results without having to overhaul your entire"
+  },
+  {
+   "start": 1935.42,
+   "end": 1942.16,
+   "speaker": null,
+   "text": "data infrastructure, secure AI agents that connect, prepare, and automate your workflows, helping you"
+  },
+  {
+   "start": 1942.16,
+   "end": 1947.98,
+   "speaker": null,
+   "text": "and your team to gain insights, receive alerts, and act with ease through guided apps tailored to"
+  },
+  {
+   "start": 1947.98,
+   "end": 1952.8,
+   "speaker": null,
+   "text": "your role and the flexibility to choose which AI models you want to use. So Domo goes beyond"
+  },
+  {
+   "start": 1952.8,
+   "end": 1957.32,
+   "speaker": null,
+   "text": "productivity. It's designed to transform your processes, helping you make smarter and faster"
+  },
+  {
+   "start": 1957.32,
+   "end": 1963.0,
+   "speaker": null,
+   "text": "decisions that drive real growth. And it's all powered by Domo's trust, flexibility, and years"
+  },
+  {
+   "start": 1963.0,
+   "end": 1968.64,
+   "speaker": null,
+   "text": "of expertise in data and AI innovation. And of course, the best companies rely on Domo to make"
+  },
+  {
+   "start": 1968.64,
+   "end": 1976.08,
+   "speaker": null,
+   "text": "smarter decisions. See how Domo can unlock your data's full potential. Learn more at ai.domo.com."
+  },
+  {
+   "start": 1976.08,
+   "end": 1979.58,
+   "speaker": null,
+   "text": "That's AI.DOMO.com."
+  },
+  {
+   "start": 1979.96,
+   "end": 1999.7,
+   "speaker": null,
+   "text": "So, Chris, there's also the element around this that we always like to do when we get into our deeper discussions around any particular model, which is what are the unique technical or architectural elements of this?"
+  },
+  {
+   "start": 1999.9,
+   "end": 2001.76,
+   "speaker": null,
+   "text": "What types of versions did they release?"
+  },
+  {
+   "start": 2001.76,
+   "end": 2010.02,
+   "speaker": null,
+   "text": "is actually might be very confusing for people when they see like deep seek r1 distilled quen"
+  },
+  {
+   "start": 2010.02,
+   "end": 2017.84,
+   "speaker": null,
+   "text": "32b right that there's a lot of words there that might not make sense jay alomar who we love on"
+  },
+  {
+   "start": 2017.84,
+   "end": 2025.88,
+   "speaker": null,
+   "text": "the podcast and has been on the podcast um he he he runs this has posted for years a lot of great"
+  },
+  {
+   "start": 2025.88,
+   "end": 2032.84,
+   "speaker": null,
+   "text": "blog posts about kind of illustrated transformers and other things. As a learning resource that you"
+  },
+  {
+   "start": 2032.84,
+   "end": 2039.34,
+   "speaker": null,
+   "text": "might want to take away from this particular episode, he posted an illustrated Deep Seek R1"
+  },
+  {
+   "start": 2039.34,
+   "end": 2047.76,
+   "speaker": null,
+   "text": "article, which goes through some of the details. What's interesting here, Chris, I don't know if"
+  },
+  {
+   "start": 2047.76,
+   "end": 2052.96,
+   "speaker": null,
+   "text": "you got through any of that, but the overall picture of how they did this fine tuning is"
+  },
+  {
+   "start": 2052.96,
+   "end": 2059.14,
+   "speaker": null,
+   "text": "fairly similar to, I think, how many people have been doing fine-tuning for some time."
+  },
+  {
+   "start": 2059.94,
+   "end": 2066.14,
+   "speaker": null,
+   "text": "And I guess that one of the things I wanted to bring up on this is, I believe, correct me if I'm"
+  },
+  {
+   "start": 2066.14,
+   "end": 2074.0,
+   "speaker": null,
+   "text": "wrong, it was based on one of the Lama models, right? Well, the DeepSeek architecture has been"
+  },
+  {
+   "start": 2074.0,
+   "end": 2081.18,
+   "speaker": null,
+   "text": "around for some time and is a specific architecture. It's similar to the Lama architecture, like it is"
+  },
+  {
+   "start": 2081.18,
+   "end": 2087.26,
+   "speaker": null,
+   "text": "also involving layers upon layers of of transformers right um in terms of the exact"
+  },
+  {
+   "start": 2087.26,
+   "end": 2094.72,
+   "speaker": null,
+   "text": "architecture of this deep seek r1 uh it does involve mixture of experts layers in the model"
+  },
+  {
+   "start": 2094.72,
+   "end": 2102.12,
+   "speaker": null,
+   "text": "so there's layers and layers of transformer blocks in the architecture and then these mixture of"
+  },
+  {
+   "start": 2102.12,
+   "end": 2109.82,
+   "speaker": null,
+   "text": "experts blocks which you might see people refer to like activated layers or parameters these"
+  },
+  {
+   "start": 2109.82,
+   "end": 2117.52,
+   "speaker": null,
+   "text": "mixture of experts layers don't always you don't process the input through all elements of that"
+  },
+  {
+   "start": 2117.52,
+   "end": 2123.44,
+   "speaker": null,
+   "text": "layer of the model each time you run the model which creates some efficiencies both for inference"
+  },
+  {
+   "start": 2123.44,
+   "end": 2131.68,
+   "speaker": null,
+   "text": "and and often for for training purposes as well but yes it's it's a similar similar setup some"
+  },
+  {
+   "start": 2131.68,
+   "end": 2136.42,
+   "speaker": null,
+   "text": "slight differences which also kind of those slight differences are the reason why we mentioned"
+  },
+  {
+   "start": 2136.42,
+   "end": 2141.82,
+   "speaker": null,
+   "text": "earlier likely you kind of have at least currently as as we're recording this you might have to"
+  },
+  {
+   "start": 2141.82,
+   "end": 2147.46,
+   "speaker": null,
+   "text": "import some third-party code to support the model in the upstream transformers which is likely to"
+  },
+  {
+   "start": 2147.46,
+   "end": 2152.16,
+   "speaker": null,
+   "text": "change quickly how does that affect the fine-tuning though for in terms of you know how"
+  },
+  {
+   "start": 2152.16,
+   "end": 2156.56,
+   "speaker": null,
+   "text": "deep seek approached it versus maybe how llama has been approached and stuff are there differences"
+  },
+  {
+   "start": 2156.56,
+   "end": 2161.8,
+   "speaker": null,
+   "text": "are you seeing a lot of similarity there i know sam altman made a comment and i'm not quoting him"
+  },
+  {
+   "start": 2161.8,
+   "end": 2166.12,
+   "speaker": null,
+   "text": "directly but it was something to the effect of once you know once somebody else has already done"
+  },
+  {
+   "start": 2166.12,
+   "end": 2171.32,
+   "speaker": null,
+   "text": "something that you're basing on, it's a lot easier to do that. And that was his kind of minimization"
+  },
+  {
+   "start": 2171.32,
+   "end": 2177.94,
+   "speaker": null,
+   "text": "of what DeepSeek had done. I'm kind of curious, you know, how does that affect this in terms of"
+  },
+  {
+   "start": 2177.94,
+   "end": 2182.88,
+   "speaker": null,
+   "text": "the fine tuning? I mean, the overall, like I say, the overall process, and when I say overall"
+  },
+  {
+   "start": 2182.88,
+   "end": 2190.9,
+   "speaker": null,
+   "text": "process, this is often kind of a pre-training step of very raw data that is completely unsupervised,"
+  },
+  {
+   "start": 2190.9,
+   "end": 2196.78,
+   "speaker": null,
+   "text": "a fine tuning step with this, which is supervised and maybe an additional fine tuning step, which is"
+  },
+  {
+   "start": 2196.78,
+   "end": 2202.8,
+   "speaker": null,
+   "text": "like a preference tuning that sort of overall picture of how the training is done seems to"
+  },
+  {
+   "start": 2202.8,
+   "end": 2207.84,
+   "speaker": null,
+   "text": "also be true here. This is like the overall picture of how they did that. Now there are"
+  },
+  {
+   "start": 2207.84,
+   "end": 2215.82,
+   "speaker": null,
+   "text": "some unique elements of this in that they created this deep seek R one zero model, which is kind of,"
+  },
+  {
+   "start": 2215.82,
+   "end": 2225.42,
+   "speaker": null,
+   "text": "And they use this interim reasoning model to actually help generate some of the data for that supervised fine tuning step."
+  },
+  {
+   "start": 2225.42,
+   "end": 2240.58,
+   "speaker": null,
+   "text": "So this is where going back to the original discussion in our conversation, that 5 million number corresponds to maybe that final or one of the final training steps, but not necessarily the data generation."
+  },
+  {
+   "start": 2240.58,
+   "end": 2246.96,
+   "speaker": null,
+   "text": "So they used interim models that they, you know, their intention wasn't to release."
+  },
+  {
+   "start": 2247.1,
+   "end": 2252.18,
+   "speaker": null,
+   "text": "It doesn't perform great in terms of a general purpose model, but it might perform well to"
+  },
+  {
+   "start": 2252.18,
+   "end": 2258.36,
+   "speaker": null,
+   "text": "generate long chain of thought examples like this reasoning, these reasoning examples to"
+  },
+  {
+   "start": 2258.36,
+   "end": 2263.06,
+   "speaker": null,
+   "text": "add into the training or the training data that's supervised fine tuning, which allows"
+  },
+  {
+   "start": 2263.06,
+   "end": 2268.88,
+   "speaker": null,
+   "text": "you to augment your fine tuning data, use less human resources to create that fine"
+  },
+  {
+   "start": 2268.88,
+   "end": 2269.14,
+   "speaker": null,
+   "text": "tuning."
+  },
+  {
+   "start": 2269.14,
+   "end": 2291.52,
+   "speaker": null,
+   "text": "So I forget the exact figures, but meta did spend a ton of money in terms of the data curation with human data labelers to create those data sets for, for the llama models and probably still are in this case, at least some of that data was this synthetic data that was, that was generated by this interim model."
+  },
+  {
+   "start": 2291.52,
+   "end": 2302.52,
+   "speaker": null,
+   "text": "So that's kind of one interesting step of the process that maybe, you know, that maybe is relevant to some of the budget and efficiency considerations."
+  },
+  {
+   "start": 2303.58,
+   "end": 2314.18,
+   "speaker": null,
+   "text": "Sure. And maybe that's, you know, part of the motivation of leaving that out altogether is, you know, that wasn't a direct cost necessarily to them, or at least not in the way that it had been when it was originally manufactured."
+  },
+  {
+   "start": 2314.18,
+   "end": 2328.02,
+   "speaker": null,
+   "text": "Yeah, yeah. So there's this DeepSeq R1 model, which again is the architecture is not fundamentally different from architectures of what we've seen in the past."
+  },
+  {
+   "start": 2328.02,
+   "end": 2340.86,
+   "speaker": null,
+   "text": "There were some creative things done in the training process, both that significant portion, assuming it was a significant portion of data that which was synthetic or generated data."
+  },
+  {
+   "start": 2341.16,
+   "end": 2355.08,
+   "speaker": null,
+   "text": "They also used some kind of automated processes and model based processes to filter and curate that generated data to actually filter out good examples from kind of all of the candidate examples."
+  },
+  {
+   "start": 2355.08,
+   "end": 2367.56,
+   "speaker": null,
+   "text": "So there were some very creative things in that data generation piece, but the other stages of this were not fundamentally stages of training that we haven't been familiar with with other model releases."
+  },
+  {
+   "start": 2367.98,
+   "end": 2374.02,
+   "speaker": null,
+   "text": "There are a number of model versions that have been released from DeepSeek."
+  },
+  {
+   "start": 2374.14,
+   "end": 2381.1,
+   "speaker": null,
+   "text": "So there's the DeepSeek R1, the sort of flagship, which is like 700 billion parameters or something."
+  },
+  {
+   "start": 2381.18,
+   "end": 2382.02,
+   "speaker": null,
+   "text": "It's very large."
+  },
+  {
+   "start": 2382.02,
+   "end": 2389.62,
+   "speaker": null,
+   "text": "you're going to need at least at full precision you're going to need many many gpus to run this"
+  },
+  {
+   "start": 2389.62,
+   "end": 2398.74,
+   "speaker": null,
+   "text": "i think uh philip from hugging face said like his what he said was like 16x 80 gigabyte gpus"
+  },
+  {
+   "start": 2398.74,
+   "end": 2408.0,
+   "speaker": null,
+   "text": "like 16x h100s yeah to give you context i think an h100 will if you have it up all the time at"
+  },
+  {
+   "start": 2408.0,
+   "end": 2414.68,
+   "speaker": null,
+   "text": "on-demand pricing in a cloud is going to run you something like 60 to 80 grand a month something"
+  },
+  {
+   "start": 2414.68,
+   "end": 2422.24,
+   "speaker": null,
+   "text": "like that so you need 60 16 of those to run the model the full model and full precision with at"
+  },
+  {
+   "start": 2422.24,
+   "end": 2429.32,
+   "speaker": null,
+   "text": "least nvidia gpus then they've released other variants of this model and that that full model"
+  },
+  {
+   "start": 2429.32,
+   "end": 2434.9,
+   "speaker": null,
+   "text": "is that mixture of experts model which has the element of the kind of external or third-party"
+  },
+  {
+   "start": 2434.9,
+   "end": 2441.72,
+   "speaker": null,
+   "text": "code added into it they've also released distilled versions of that model so we can get into that"
+  },
+  {
+   "start": 2441.72,
+   "end": 2447.66,
+   "speaker": null,
+   "text": "here in a second but just wanted to make clear kind of what the main model looked like and these"
+  },
+  {
+   "start": 2447.66,
+   "end": 2452.78,
+   "speaker": null,
+   "text": "distilled versions of the model if you go to hugging face you can actually look at the"
+  },
+  {
+   "start": 2452.78,
+   "end": 2461.7,
+   "speaker": null,
+   "text": "collection from deep seek for deep seek r1 and what you'll see is a whole bunch of different"
+  },
+  {
+   "start": 2461.7,
+   "end": 2469.4,
+   "speaker": null,
+   "text": "deep seek models which again is often a point of confusion with people like what do all these"
+  },
+  {
+   "start": 2469.4,
+   "end": 2479.5,
+   "speaker": null,
+   "text": "things mean so we've got deep seek r1 we have distill llama 70b distill quinn 32b distill llama"
+  },
+  {
+   "start": 2479.5,
+   "end": 2487.68,
+   "speaker": null,
+   "text": "8b etc these these ones are really significant for people to maybe understand so these models are"
+  },
+  {
+   "start": 2487.68,
+   "end": 2493.7,
+   "speaker": null,
+   "text": "what's called dense models so they don't have the mixture of experts element they run all of"
+  },
+  {
+   "start": 2493.7,
+   "end": 2499.34,
+   "speaker": null,
+   "text": "their parameters all the time and they're distilled models so what deep seek did is they took"
+  },
+  {
+   "start": 2499.34,
+   "end": 2506.7,
+   "speaker": null,
+   "text": "their flagship deep seek r1 they created their flagship model and then they use the process"
+  },
+  {
+   "start": 2506.7,
+   "end": 2513.48,
+   "speaker": null,
+   "text": "of knowledge distillation to create smaller versions of that model that leverage the kind of"
+  },
+  {
+   "start": 2513.48,
+   "end": 2519.32,
+   "speaker": null,
+   "text": "power of the larger model in the following way. So we've talked about this on the show before,"
+  },
+  {
+   "start": 2519.52,
+   "end": 2524.78,
+   "speaker": null,
+   "text": "especially we had a episode with Noose Research. They talked about this a lot."
+  },
+  {
+   "start": 2524.78,
+   "end": 2530.48,
+   "speaker": null,
+   "text": "If you're curious, go and check that out. But you essentially use the larger model to generate a"
+  },
+  {
+   "start": 2530.48,
+   "end": 2535.96,
+   "speaker": null,
+   "text": "bunch of example outputs. And then you use those inputs and outputs that were generated by the"
+  },
+  {
+   "start": 2535.96,
+   "end": 2543.4,
+   "speaker": null,
+   "text": "larger model to then train a smaller model with very, very high quality data that boosts the"
+  },
+  {
+   "start": 2543.4,
+   "end": 2548.58,
+   "speaker": null,
+   "text": "performance of the smaller model beyond what you could get from a smaller model just from training"
+  },
+  {
+   "start": 2548.58,
+   "end": 2558.74,
+   "speaker": null,
+   "text": "it by scratch so when it says deep seek r1 distill llama 70b it's a distilled version of llama 70b"
+  },
+  {
+   "start": 2558.74,
+   "end": 2568.4,
+   "speaker": null,
+   "text": "that use deep seek r1 to generate that synthetic data for the fine-tuning process which is great"
+  },
+  {
+   "start": 2568.4,
+   "end": 2574.98,
+   "speaker": null,
+   "text": "because they have versions of this model from between 1.5 billion up to 70 billion."
+  },
+  {
+   "start": 2575.98,
+   "end": 2580.72,
+   "speaker": null,
+   "text": "It's great because actually, especially the smaller ones, you could run it on your laptop."
+  },
+  {
+   "start": 2581.5,
+   "end": 2588.9,
+   "speaker": null,
+   "text": "Certainly the kind of sweet spot ones around that 8 billion to 32 billion, those would take"
+  },
+  {
+   "start": 2588.9,
+   "end": 2594.9,
+   "speaker": null,
+   "text": "a card or a couple cards you could run them on. And so this gives more accessibility to these"
+  },
+  {
+   "start": 2594.9,
+   "end": 2599.3,
+   "speaker": null,
+   "text": "models. And of course, people have already proliferated from there with various other"
+  },
+  {
+   "start": 2599.3,
+   "end": 2607.2,
+   "speaker": null,
+   "text": "optimizations like GGUF and other ones that can run on your MacBook processors and that sort of"
+  },
+  {
+   "start": 2607.2,
+   "end": 2613.42,
+   "speaker": null,
+   "text": "thing. So just to clarify the kind of ecosystem around the models there, those are a couple things"
+  },
+  {
+   "start": 2613.42,
+   "end": 2621.14,
+   "speaker": null,
+   "text": "to keep in mind. Yeah, that's useful to know. So a couple of big questions as we are starting to"
+  },
+  {
+   "start": 2621.14,
+   "end": 2626.58,
+   "speaker": null,
+   "text": "wind up here they kind of to address uh to pull out of the technical a little bit for a moment"
+  },
+  {
+   "start": 2626.58,
+   "end": 2633.1,
+   "speaker": null,
+   "text": "and kind of address the ecosystem at large the the ai community what do you what would you predict"
+  },
+  {
+   "start": 2633.1,
+   "end": 2638.26,
+   "speaker": null,
+   "text": "that deep seek now being here and how things wash out obviously there's there's you know the market"
+  },
+  {
+   "start": 2638.26,
+   "end": 2644.92,
+   "speaker": null,
+   "text": "reacted i think they took half a half a trillion dollars away from nvidia plus another half a"
+  },
+  {
+   "start": 2644.92,
+   "end": 2650.92,
+   "speaker": null,
+   "text": "trillion don't they have a lot of trillions of they have a few they have a few and so but but"
+  },
+  {
+   "start": 2650.92,
+   "end": 2657.62,
+   "speaker": null,
+   "text": "that will probably you know stabilize out going here the what do you think that we're looking at"
+  },
+  {
+   "start": 2657.62,
+   "end": 2663.36,
+   "speaker": null,
+   "text": "over the months ahead you know beyond the the day of you know market reacting today kind of thing"
+  },
+  {
+   "start": 2663.36,
+   "end": 2669.5,
+   "speaker": null,
+   "text": "we're talking about but as you look at six months out nine months out that kind of thing what do you"
+  },
+  {
+   "start": 2669.5,
+   "end": 2676.44,
+   "speaker": null,
+   "text": "think the real impact of deep seek is going to be on the larger ai global community well we've we've"
+  },
+  {
+   "start": 2676.44,
+   "end": 2682.36,
+   "speaker": null,
+   "text": "been saying it for a while but i think the wider business community has not realized this and one"
+  },
+  {
+   "start": 2682.36,
+   "end": 2688.74,
+   "speaker": null,
+   "text": "of the kind of fallouts from this or the the things that will shift i think are really people taking"
+  },
+  {
+   "start": 2688.74,
+   "end": 2695.02,
+   "speaker": null,
+   "text": "seriously that in the future part of what your business needs to consider is model optionality"
+  },
+  {
+   "start": 2695.02,
+   "end": 2703.32,
+   "speaker": null,
+   "text": "right sort of these gpt models kind of were king for a long time but now like you know apparently"
+  },
+  {
+   "start": 2703.32,
+   "end": 2710.6,
+   "speaker": null,
+   "text": "if you got $5 million sitting around, you could create a best in class model. And what does that"
+  },
+  {
+   "start": 2710.6,
+   "end": 2716.58,
+   "speaker": null,
+   "text": "mean? It means all of these are going to proliferate very quickly. This is not the last of"
+  },
+  {
+   "start": 2716.58,
+   "end": 2722.68,
+   "speaker": null,
+   "text": "these types of models we will see. They will proliferate very quickly. And you having kind"
+  },
+  {
+   "start": 2722.68,
+   "end": 2728.16,
+   "speaker": null,
+   "text": "of model lock-in, quote unquote, like you built all of your AI functionality around this particular"
+  },
+  {
+   "start": 2728.16,
+   "end": 2733.82,
+   "speaker": null,
+   "text": "model whether that be open or closed that's not going to work out great for you in the long run"
+  },
+  {
+   "start": 2733.82,
+   "end": 2740.78,
+   "speaker": null,
+   "text": "just because of the models changing and so building in this ability to swap models to have control and"
+  },
+  {
+   "start": 2740.78,
+   "end": 2746.88,
+   "speaker": null,
+   "text": "configurability i think that's one of the kind of trends there the other one i would say is now that"
+  },
+  {
+   "start": 2746.88,
+   "end": 2753.14,
+   "speaker": null,
+   "text": "you're considering bringing these models into your own infrastructure like there's parity with"
+  },
+  {
+   "start": 2753.14,
+   "end": 2759.66,
+   "speaker": null,
+   "text": "open AI in many respects. It brings up all of these questions that we were immediately"
+  },
+  {
+   "start": 2759.66,
+   "end": 2764.64,
+   "speaker": null,
+   "text": "prompted with. Well, if you bring that into your environment, what are the security concerns"
+  },
+  {
+   "start": 2764.64,
+   "end": 2769.7,
+   "speaker": null,
+   "text": "related to that? How can you run it robustly and reliably? What should you be monitoring"
+  },
+  {
+   "start": 2769.7,
+   "end": 2776.82,
+   "speaker": null,
+   "text": "in production? So it brings up all of these additional questions, which I think overall"
+  },
+  {
+   "start": 2776.82,
+   "end": 2781.54,
+   "speaker": null,
+   "text": "will be really good for people to consider because they're probably things they should"
+  },
+  {
+   "start": 2781.54,
+   "end": 2787.4,
+   "speaker": null,
+   "text": "have been considering for the past year as, as, you know, so many things were built on kind of one"
+  },
+  {
+   "start": 2787.4,
+   "end": 2791.3,
+   "speaker": null,
+   "text": "model family. So yeah, those are a couple of thoughts. I don't know if you have additional"
+  },
+  {
+   "start": 2791.3,
+   "end": 2797.76,
+   "speaker": null,
+   "text": "ones. I, I, I've been speculating on whether, you know, as, as valuations have been going up and up"
+  },
+  {
+   "start": 2797.76,
+   "end": 2802.98,
+   "speaker": null,
+   "text": "enough for all these different AI startups all over, you know, across the entire globe and the"
+  },
+  {
+   "start": 2802.98,
+   "end": 2809.14,
+   "speaker": null,
+   "text": "budgets have just grown astronomically. Is this the moment where, where at this point investors"
+  },
+  {
+   "start": 2809.14,
+   "end": 2814.26,
+   "speaker": null,
+   "text": "looking at it going, why do you need a hundred million? Why don't we give you five million and"
+  },
+  {
+   "start": 2814.26,
+   "end": 2818.26,
+   "speaker": null,
+   "text": "see what you can do with it? Look what they did with it. Look what they did with it and stuff."
+  },
+  {
+   "start": 2818.26,
+   "end": 2825.86,
+   "speaker": null,
+   "text": "And so, you know, whether the cost of, of, uh, of operations in AI startups is now going to, uh,"
+  },
+  {
+   "start": 2826.04,
+   "end": 2831.84,
+   "speaker": null,
+   "text": "going to affect. And if that's the case and with potentially not everybody being able to be quite"
+  },
+  {
+   "start": 2831.84,
+   "end": 2835.86,
+   "speaker": null,
+   "text": "so productive with their 5 million, you know, what does that mean? Are we going to go through"
+  },
+  {
+   "start": 2835.86,
+   "end": 2842.24,
+   "speaker": null,
+   "text": "a little bit of a cleanup round in the AI startup world or whatever. Any thoughts on that as we"
+  },
+  {
+   "start": 2842.24,
+   "end": 2846.82,
+   "speaker": null,
+   "text": "finish up? Yeah, it's interesting. I mean, it definitely has an impact if you're kind of a"
+  },
+  {
+   "start": 2846.82,
+   "end": 2853.3,
+   "speaker": null,
+   "text": "model building type of startup, for sure. And we've seen other examples of this even last week,"
+  },
+  {
+   "start": 2853.38,
+   "end": 2861.06,
+   "speaker": null,
+   "text": "you know, hearing from Genmo and what they're doing with video generation models with a very"
+  },
+  {
+   "start": 2861.06,
+   "end": 2867.04,
+   "speaker": null,
+   "text": "small team and what they're able to accomplish. I think it definitely has implications on that"
+  },
+  {
+   "start": 2867.04,
+   "end": 2875.8,
+   "speaker": null,
+   "text": "side. I think it also has implications for those. It sort of, hopefully, I think people will start"
+  },
+  {
+   "start": 2875.8,
+   "end": 2882.06,
+   "speaker": null,
+   "text": "thinking about less the kind of model building ventures, which will be interesting, but also"
+  },
+  {
+   "start": 2882.06,
+   "end": 2887.78,
+   "speaker": null,
+   "text": "this is going to make model building and fine tuning even more accessible to kind of the"
+  },
+  {
+   "start": 2887.78,
+   "end": 2895.06,
+   "speaker": null,
+   "text": "enterprise which will kind of fuel both tooling and infrastructure type of investments as well"
+  },
+  {
+   "start": 2895.06,
+   "end": 2902.72,
+   "speaker": null,
+   "text": "now those i don't think will have the kind of inflated like oh i need a hundred million dollars"
+  },
+  {
+   "start": 2902.72,
+   "end": 2908.5,
+   "speaker": null,
+   "text": "to train a model sort of scenario but yeah we'll see how that shakes out i think in i think in"
+  },
+  {
+   "start": 2908.5,
+   "end": 2914.2,
+   "speaker": null,
+   "text": "enterprise world out there uh maybe as a final thought on this i think that you're now going to"
+  },
+  {
+   "start": 2914.2,
+   "end": 2919.1,
+   "speaker": null,
+   "text": "see existing budgets, which are, which often for large companies, you know, are, are in the"
+  },
+  {
+   "start": 2919.1,
+   "end": 2923.52,
+   "speaker": null,
+   "text": "hundreds of millions of dollars, you know, where they're not AI specialty companies, but they,"
+  },
+  {
+   "start": 2923.76,
+   "end": 2929.46,
+   "speaker": null,
+   "text": "but it matters enough to have a big budget. The expectation that I've always used other models"
+  },
+  {
+   "start": 2929.46,
+   "end": 2934.8,
+   "speaker": null,
+   "text": "and we've built lots of infrastructure around that. Maybe there's pressure now to actually go"
+  },
+  {
+   "start": 2934.8,
+   "end": 2940.86,
+   "speaker": null,
+   "text": "and work on specifically models for your business that you're creating. Cause you have,"
+  },
+  {
+   "start": 2940.86,
+   "end": 2947.36,
+   "speaker": null,
+   "text": "you know, 5 million times X available to do that in the new way of thinking. So it may certainly"
+  },
+  {
+   "start": 2947.36,
+   "end": 2953.7,
+   "speaker": null,
+   "text": "change what the expectations are in an enterprise world. What I think will be stressed in that case"
+  },
+  {
+   "start": 2953.7,
+   "end": 2960.88,
+   "speaker": null,
+   "text": "is the data curation and human involvement in that process. Yes. That's not, I mean, there's"
+  },
+  {
+   "start": 2960.88,
+   "end": 2968.72,
+   "speaker": null,
+   "text": "clearly a big investment on that side here. So even if you spend 5 million on that, you know,"
+  },
+  {
+   "start": 2968.72,
+   "end": 2974.06,
+   "speaker": null,
+   "text": "final training there's definitely a process that goes into that i agree yeah good conversation"
+  },
+  {
+   "start": 2974.06,
+   "end": 2979.64,
+   "speaker": null,
+   "text": "today yeah definitely chris um definitely check out um some links that we'll put in the show notes"
+  },
+  {
+   "start": 2979.64,
+   "end": 2986.02,
+   "speaker": null,
+   "text": "to various articles about this both on the technical and the kind of more hyped geopolitical"
+  },
+  {
+   "start": 2986.02,
+   "end": 2992.1,
+   "speaker": null,
+   "text": "stuff so check it out thanks for joining again great to talk chris yep absolutely see you next"
+  },
+  {
+   "start": 2992.1,
+   "end": 3005.96,
+   "speaker": null,
+   "text": "week all right that is our show for this week if you haven't checked out our changelog newsletter"
+  },
+  {
+   "start": 3005.96,
+   "end": 3014.52,
+   "speaker": null,
+   "text": "head to changelog.com slash news there you'll find 29 reasons yes 29 reasons why you should"
+  },
+  {
+   "start": 3014.52,
+   "end": 3020.32,
+   "speaker": null,
+   "text": "subscribe i'll tell you reason number 17 you might actually start looking forward to mondays"
+  },
+  {
+   "start": 3020.32,
+   "end": 3027.1,
+   "speaker": null,
+   "text": "sounds like somebody's got a case of the mondays 28 more reasons are waiting for you at changelog.com"
+  },
+  {
+   "start": 3027.1,
+   "end": 3032.98,
+   "speaker": null,
+   "text": "slash news thanks again to our partners at fly.io to break master cylinder for the beats"
+  },
+  {
+   "start": 3032.98,
+   "end": 3037.1,
+   "speaker": null,
+   "text": "and to you for listening that is all for now but we'll talk to you again next time"
+  }
+ ]
+}

@@ -1,0 +1,3948 @@
+{
+ "filename": "a6fa52ef570f8cb0",
+ "source": "whisper",
+ "segments": [
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode title: Vector databases (beyond the hype)"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Podcast episode description: There’s so much talk (and hype) these days about vector databases. We thought it would be timely and practical to have someone on the show that has been hands on with the various options and actually tried to build applications leveraging vector search. Prashanth Rao is"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "a real practitioner that has spent and huge amount of time exploring the expanding set of vector database offerings. After introducing vector database and giving us a mental model of how they fit in with other datastores, Prashanth digs into the trade offs as related to indices, hosting options,"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "embedding vs. query optimization, and more. Sponsors: Fastly – Our bandwidth partner. Fastly powers fast, secure, and scalable digital experiences. Move beyond your content delivery network to their powerful edge cloud platform. Learn more at fastly.com Fly.io – The home of Changelog.com — Deploy"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "your apps and databases close to your users. In minutes you can run your Ruby, Go, Node, Deno, Python, or Elixir app (and databases!) all over the world. No ops required. Learn more at fly.io/changelog and check out the speedrun in their docs. Typesense – Lightning fast, globally distributed Search-"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "as-a-Service that runs in memory. You literally can’t get any faster! Changelog News – A podcast+newsletter combo that’s brief, entertaining & always on-point. Subscribe today. Featuring: Prashanth Rao – Website, GitHub, LinkedIn, X Chris Benson – Website, GitHub, LinkedIn, X Daniel Whitenack –"
+  },
+  {
+   "start": 0,
+   "end": 0,
+   "speaker": "Episode info",
+   "text": "Website, GitHub, X Show Notes: Vector databases blog posts from Prashanth: (Part 1): What makes each one different? (Part 2): Understanding their internals (Part 3): Not all indexes are created equal Upcoming Events: Register for upcoming webinars here!"
+  },
+  {
+   "start": 6.83,
+   "end": 8.63,
+   "speaker": null,
+   "text": "Welcome to Practical AI."
+  },
+  {
+   "start": 9.49,
+   "end": 18.77,
+   "speaker": null,
+   "text": "If you work in artificial intelligence, aspire to, or are curious how AI-related technologies are changing the world, this is the show for you."
+  },
+  {
+   "start": 19.25,
+   "end": 24.67,
+   "speaker": null,
+   "text": "Thank you to our partners at Fastly for shipping all of our pods super fast to wherever you listen."
+  },
+  {
+   "start": 24.95,
+   "end": 26.75,
+   "speaker": null,
+   "text": "Check them out at Fastly.com."
+  },
+  {
+   "start": 27.19,
+   "end": 28.49,
+   "speaker": null,
+   "text": "And to our friends at Fly."
+  },
+  {
+   "start": 28.81,
+   "end": 32.01,
+   "speaker": null,
+   "text": "Deploy your app servers and database close to your users."
+  },
+  {
+   "start": 32.43,
+   "end": 33.63,
+   "speaker": null,
+   "text": "No ops required."
+  },
+  {
+   "start": 33.63,
+   "end": 36.05,
+   "speaker": null,
+   "text": "Learn more at fly.io."
+  },
+  {
+   "start": 36.83,
+   "end": 49.91,
+   "speaker": null,
+   "text": "Welcome to another episode of Practical AI. This is Daniel Whitenack. I am the founder of"
+  },
+  {
+   "start": 49.91,
+   "end": 54.99,
+   "speaker": null,
+   "text": "PredictionGuard, and I'm joined as always by my co-host, Chris Benson, who is a tech"
+  },
+  {
+   "start": 54.99,
+   "end": 57.77,
+   "speaker": null,
+   "text": "strategist at Lockheed Martin. How are you doing, Chris?"
+  },
+  {
+   "start": 58.05,
+   "end": 59.65,
+   "speaker": null,
+   "text": "Doing well today, Daniel. How are you?"
+  },
+  {
+   "start": 59.95,
+   "end": 68.33,
+   "speaker": null,
+   "text": "I am doing so good because a lot of my dreams are coming true in terms of topics to talk"
+  },
+  {
+   "start": 68.33,
+   "end": 73.61,
+   "speaker": null,
+   "text": "about. I've been wanting to talk about vector databases on the show for quite some time. I"
+  },
+  {
+   "start": 73.61,
+   "end": 78.33,
+   "speaker": null,
+   "text": "know that we've mentioned them, but we haven't had a full episode on them. And I was scrolling"
+  },
+  {
+   "start": 78.33,
+   "end": 86.79,
+   "speaker": null,
+   "text": "through LinkedIn and saw a set of amazing posts and very practical posts about vector databases"
+  },
+  {
+   "start": 86.79,
+   "end": 93.99,
+   "speaker": null,
+   "text": "that I quickly shared and also sent a message to Prashanth Rao, who is a senior AI and data"
+  },
+  {
+   "start": 93.99,
+   "end": 100.17,
+   "speaker": null,
+   "text": "engineer at the Royal Bank of Canada. Welcome, Prashant. Hi, thanks for having me. Yeah, yeah."
+  },
+  {
+   "start": 100.35,
+   "end": 107.25,
+   "speaker": null,
+   "text": "Well, now you have a three-part series on vector databases, a three-part blog series,"
+  },
+  {
+   "start": 107.45,
+   "end": 113.05,
+   "speaker": null,
+   "text": "what makes each one different, understanding their internals, and not all indices are created"
+  },
+  {
+   "start": 113.05,
+   "end": 119.75,
+   "speaker": null,
+   "text": "equal. I hope we can get into a bunch of that, but maybe to start out, could you just let us know"
+  },
+  {
+   "start": 119.75,
+   "end": 127.07,
+   "speaker": null,
+   "text": "what a vector database is and in particular why are people talking about them now for sure so um"
+  },
+  {
+   "start": 127.07,
+   "end": 132.13,
+   "speaker": null,
+   "text": "i think uh the way i want to answer this question is i'd like to break it down into parts and answer"
+  },
+  {
+   "start": 132.13,
+   "end": 137.87,
+   "speaker": null,
+   "text": "each bit sequentially great so to answer what a vector database is well let's start with what"
+  },
+  {
+   "start": 137.87,
+   "end": 143.43,
+   "speaker": null,
+   "text": "data is in the first place right the definition in my head is data is an organized collection"
+  },
+  {
+   "start": 143.43,
+   "end": 148.95,
+   "speaker": null,
+   "text": "of structured or semi-structured information and it's stored digitally in a computer now"
+  },
+  {
+   "start": 148.95,
+   "end": 153.47,
+   "speaker": null,
+   "text": "when you have data, you need somewhere to put it. So that brings us to the question, what is a"
+  },
+  {
+   "start": 153.47,
+   "end": 159.43,
+   "speaker": null,
+   "text": "database? So a database is a system that's built for easy access, management, and updating, and"
+  },
+  {
+   "start": 159.43,
+   "end": 165.07,
+   "speaker": null,
+   "text": "also querying the data at hand. We also need to talk about what vectors are. Vectors, you could"
+  },
+  {
+   "start": 165.07,
+   "end": 170.53,
+   "speaker": null,
+   "text": "call them a sort of compressed data representation that contains semantic information about any"
+  },
+  {
+   "start": 170.53,
+   "end": 175.75,
+   "speaker": null,
+   "text": "underlying entity. It could be text, images, audio, anything like that. So now we put all of these"
+  },
+  {
+   "start": 175.75,
+   "end": 180.89,
+   "speaker": null,
+   "text": "things together. What is a vector database? A vector database is a purpose-built database"
+  },
+  {
+   "start": 180.89,
+   "end": 186.79,
+   "speaker": null,
+   "text": "that efficiently manages, stores, and updates vectors at scale. I think the scalability is"
+  },
+  {
+   "start": 186.79,
+   "end": 192.13,
+   "speaker": null,
+   "text": "a very key factor there. And it also retrieves the most similar vectors to a given query"
+  },
+  {
+   "start": 192.13,
+   "end": 197.33,
+   "speaker": null,
+   "text": "in a way that considers the semantics of the query. So I think all of these terms holistically"
+  },
+  {
+   "start": 197.33,
+   "end": 200.73,
+   "speaker": null,
+   "text": "come together to form what we understand as a vector database."
+  },
+  {
+   "start": 200.73,
+   "end": 208.37,
+   "speaker": null,
+   "text": "And when you say semantics, what do you mean in terms of semantics and how that maps onto a vector?"
+  },
+  {
+   "start": 208.89,
+   "end": 213.57,
+   "speaker": null,
+   "text": "So I'm sure everyone, most listeners, are familiar with the concept of language models."
+  },
+  {
+   "start": 214.09,
+   "end": 214.77,
+   "speaker": null,
+   "text": "LNNs are everywhere."
+  },
+  {
+   "start": 215.03,
+   "end": 219.69,
+   "speaker": null,
+   "text": "So the thing with semantics is typically a query that you have."
+  },
+  {
+   "start": 219.77,
+   "end": 224.41,
+   "speaker": null,
+   "text": "Like if you write a query to like a search bar on Google or something, you're thinking in terms of keywords."
+  },
+  {
+   "start": 225.05,
+   "end": 229.79,
+   "speaker": null,
+   "text": "You're just thinking in terms of, OK, I want this particular thing, this item, whatever you're thinking about."
+  },
+  {
+   "start": 229.79,
+   "end": 236.65,
+   "speaker": null,
+   "text": "and you type the word in there where semantics comes in is did you type in something along the"
+  },
+  {
+   "start": 236.65,
+   "end": 243.03,
+   "speaker": null,
+   "text": "lines of what the data itself has so can the query actually translate into something that"
+  },
+  {
+   "start": 243.03,
+   "end": 249.85,
+   "speaker": null,
+   "text": "the database actually understands and produces the result that is most meaningful to the query that"
+  },
+  {
+   "start": 249.85,
+   "end": 254.03,
+   "speaker": null,
+   "text": "you put in so it's not just about the words or the features of that word it's also about"
+  },
+  {
+   "start": 254.03,
+   "end": 258.15,
+   "speaker": null,
+   "text": "the meaning of that word and how that comes together in the underlying internal data"
+  },
+  {
+   "start": 258.15,
+   "end": 277.47,
+   "speaker": null,
+   "text": "Cool. So before we keep going, just because, you know, you have developers and data scientists, and they've worked with kind of all the other database types that most of us have worked with for decades. And we have multiple times over the years had to kind of like, understand the new thing that's out and what the, you know, what the value is."
+  },
+  {
+   "start": 277.47,
+   "end": 284.49,
+   "speaker": null,
+   "text": "NoSQL. There you go. And so I'm going to jump on that. We started with the SQL query language"
+  },
+  {
+   "start": 284.49,
+   "end": 292.13,
+   "speaker": null,
+   "text": "that are for relational databases. And then we went to NoSQL, which there are variants of and"
+  },
+  {
+   "start": 292.13,
+   "end": 297.59,
+   "speaker": null,
+   "text": "things called object databases. I understood your definition of vector, but I didn't understand"
+  },
+  {
+   "start": 297.59,
+   "end": 303.47,
+   "speaker": null,
+   "text": "how it related to the utility or lack thereof in some of those other approaches. Could you"
+  },
+  {
+   "start": 303.47,
+   "end": 308.87,
+   "speaker": null,
+   "text": "kind of lay the groundwork or the the landscape of what that is for sure so yeah i mean i'm a"
+  },
+  {
+   "start": 308.87,
+   "end": 314.15,
+   "speaker": null,
+   "text": "total database junkie i love thinking about the various kinds of databases out there um so"
+  },
+  {
+   "start": 314.15,
+   "end": 317.87,
+   "speaker": null,
+   "text": "actually before we go to that a quick summary on terms of in terms of where i'm coming from right"
+  },
+  {
+   "start": 317.87,
+   "end": 323.77,
+   "speaker": null,
+   "text": "so i started off as a data scientist uh so i'm fully in your world daniel and uh it's been a few"
+  },
+  {
+   "start": 323.77,
+   "end": 330.17,
+   "speaker": null,
+   "text": "years down that road for me and i think for me i've hit that point where i've been lost in the"
+  },
+  {
+   "start": 330.17,
+   "end": 333.87,
+   "speaker": null,
+   "text": "world of models and hyperprimary tuning and absolute data scientists will relate with that"
+  },
+  {
+   "start": 333.87,
+   "end": 338.77,
+   "speaker": null,
+   "text": "but the more i began thinking about it there are people who have entire phds in database theory"
+  },
+  {
+   "start": 338.77,
+   "end": 344.53,
+   "speaker": null,
+   "text": "right and their implementation but then the more i work with data i realized that you don't need a"
+  },
+  {
+   "start": 344.53,
+   "end": 349.77,
+   "speaker": null,
+   "text": "phd to understand enough to build a working application built on top of a database that's"
+  },
+  {
+   "start": 349.77,
+   "end": 353.95,
+   "speaker": null,
+   "text": "when you that began thinking about what exactly are these different flavors that you have out"
+  },
+  {
+   "start": 353.95,
+   "end": 357.95,
+   "speaker": null,
+   "text": "there right i mean of course we've all come across sql databases in at some point in our"
+  },
+  {
+   "start": 357.95,
+   "end": 363.51,
+   "speaker": null,
+   "text": "creators if we worked in tech. So to answer that question, I think the general history of how these"
+  },
+  {
+   "start": 363.51,
+   "end": 369.25,
+   "speaker": null,
+   "text": "things panned out is quite interesting. I believe the origins of SQL databases come from way back"
+  },
+  {
+   "start": 369.25,
+   "end": 374.71,
+   "speaker": null,
+   "text": "in the 70s, I think, when this field called relational algebra was formalized. It's a kind"
+  },
+  {
+   "start": 374.71,
+   "end": 380.07,
+   "speaker": null,
+   "text": "of like, you could say, a formalization of the mathematics around what it means to join data,"
+  },
+  {
+   "start": 380.25,
+   "end": 385.07,
+   "speaker": null,
+   "text": "query data, store data in a database in a way that is queryable. I think SQL databases are"
+  },
+  {
+   "start": 385.07,
+   "end": 389.65,
+   "speaker": null,
+   "text": "so mature so tried and tested and the reason they withstood the test of time is because they view"
+  },
+  {
+   "start": 389.65,
+   "end": 395.59,
+   "speaker": null,
+   "text": "the underlying storage or the underlying data as structured and in many cases you have structured"
+  },
+  {
+   "start": 395.59,
+   "end": 400.75,
+   "speaker": null,
+   "text": "data that is in the form of transactions and what a transaction basically means is some event"
+  },
+  {
+   "start": 400.75,
+   "end": 405.25,
+   "speaker": null,
+   "text": "happens in the real world and you log that information and you essentially build up a"
+  },
+  {
+   "start": 405.25,
+   "end": 409.19,
+   "speaker": null,
+   "text": "sequential chain of data which is basically a table and that's kind of what the relational"
+  },
+  {
+   "start": 409.19,
+   "end": 414.97,
+   "speaker": null,
+   "text": "data model came from and where relational models get interesting is you have tables that are related"
+  },
+  {
+   "start": 414.97,
+   "end": 422.67,
+   "speaker": null,
+   "text": "to other tables and that kind of maps into real world complexities where not all data is"
+  },
+  {
+   "start": 422.67,
+   "end": 427.39,
+   "speaker": null,
+   "text": "independent like some of the data depends on other things like a person person's metadata"
+  },
+  {
+   "start": 427.39,
+   "end": 431.89,
+   "speaker": null,
+   "text": "could depend on what company they work at and things like that so so that's how relational data"
+  },
+  {
+   "start": 431.89,
+   "end": 436.81,
+   "speaker": null,
+   "text": "kind of became the norm you people were gathering data from digital systems and then putting them"
+  },
+  {
+   "start": 436.81,
+   "end": 442.19,
+   "speaker": null,
+   "text": "together and sql became the sort of standardized query language that you could use to query data"
+  },
+  {
+   "start": 442.19,
+   "end": 448.13,
+   "speaker": null,
+   "text": "fast forward to mid 2000s and the no sequel movement starts to pick up and where that comes"
+  },
+  {
+   "start": 448.13,
+   "end": 453.89,
+   "speaker": null,
+   "text": "from is there's a point beyond which relational data modeling can become a bit inflexible like"
+  },
+  {
+   "start": 453.89,
+   "end": 459.59,
+   "speaker": null,
+   "text": "it becomes a bit rigid because in the real world you have data that comes in from various sources"
+  },
+  {
+   "start": 459.59,
+   "end": 465.99,
+   "speaker": null,
+   "text": "now some of that data can come in very rapidly with the advent of big data and streaming and"
+  },
+  {
+   "start": 465.99,
+   "end": 471.13,
+   "speaker": null,
+   "text": "all these rapid ways of gathering data that we have today it became very obvious that the schema"
+  },
+  {
+   "start": 471.13,
+   "end": 475.89,
+   "speaker": null,
+   "text": "based approach a schema is basically uh what kind of data types exist in your table right so"
+  },
+  {
+   "start": 475.89,
+   "end": 481.23,
+   "speaker": null,
+   "text": "the way relational models were built was you needed to define a schema and the schema kind of was the"
+  },
+  {
+   "start": 481.23,
+   "end": 486.23,
+   "speaker": null,
+   "text": "ground truth the data has this data of this type only and that's what you expect in there all the"
+  },
+  {
+   "start": 486.23,
+   "end": 492.51,
+   "speaker": null,
+   "text": "time i think the no sql movement sort of built on top of the limitations of the relational approach"
+  },
+  {
+   "start": 492.51,
+   "end": 498.33,
+   "speaker": null,
+   "text": "of being pre-decided by a schema because to be truly flexible in terms of the massive amounts"
+  },
+  {
+   "start": 498.33,
+   "end": 503.61,
+   "speaker": null,
+   "text": "of data coming in from various systems you need to have a schema-less approach at times and the"
+  },
+  {
+   "start": 503.61,
+   "end": 508.83,
+   "speaker": null,
+   "text": "schema-less approach basically means you store documents you dump data in semi-structured json"
+  },
+  {
+   "start": 508.83,
+   "end": 513.15,
+   "speaker": null,
+   "text": "blobs and things like that in a scalable way and i think horizontally scalable became very very"
+  },
+  {
+   "start": 513.15,
+   "end": 518.57,
+   "speaker": null,
+   "text": "important in that period the earlier databases that were relational i think they were more"
+  },
+  {
+   "start": 518.57,
+   "end": 523.37,
+   "speaker": null,
+   "text": "vertically scalable in the sense that you could just add more and more compute and you essentially"
+  },
+  {
+   "start": 523.37,
+   "end": 529.21,
+   "speaker": null,
+   "text": "scaled up your data that way. But now with NoSQL, the idea of distributing the data as documents"
+  },
+  {
+   "start": 529.21,
+   "end": 533.69,
+   "speaker": null,
+   "text": "across multiple machines and having those machines communicate with one another, that became a new"
+  },
+  {
+   "start": 533.69,
+   "end": 539.21,
+   "speaker": null,
+   "text": "paradigm. But I think the challenge with NoSQL is because of the underlying nature that the data"
+  },
+  {
+   "start": 539.21,
+   "end": 545.69,
+   "speaker": null,
+   "text": "need not necessarily be dependent on itself, like in the sense of relational tables, they didn't"
+  },
+  {
+   "start": 545.69,
+   "end": 552.11,
+   "speaker": null,
+   "text": "adhere to the SQL language standard. And they kind of diverged. MongoDB was among the first and"
+  },
+  {
+   "start": 552.11,
+   "end": 557.21,
+   "speaker": null,
+   "text": "there were many others that came after it using json-based query languages so there was a big"
+  },
+  {
+   "start": 557.21,
+   "end": 562.33,
+   "speaker": null,
+   "text": "bifurcation i guess in you could say the database community when on one hand you have sql enthusiasts"
+  },
+  {
+   "start": 562.33,
+   "end": 567.33,
+   "speaker": null,
+   "text": "who swear by the declarative nature of sql and then you have other the other community no sql who"
+  },
+  {
+   "start": 567.33,
+   "end": 573.01,
+   "speaker": null,
+   "text": "uses json essentially to query the database they claim it was developer-friendly and json is a"
+  },
+  {
+   "start": 573.01,
+   "end": 578.27,
+   "speaker": null,
+   "text": "developer-friendly interface language agnostic and so on so in some ways it does have its benefits"
+  },
+  {
+   "start": 578.27,
+   "end": 582.43,
+   "speaker": null,
+   "text": "But then depending on your use case and depending on what you're trying to do, there are people"
+  },
+  {
+   "start": 582.43,
+   "end": 585.99,
+   "speaker": null,
+   "text": "who will argue on both sides that SQL should be the only thing you should use or no SQL"
+  },
+  {
+   "start": 585.99,
+   "end": 587.57,
+   "speaker": null,
+   "text": "should be the only thing you should use and so on."
+  },
+  {
+   "start": 588.09,
+   "end": 592.09,
+   "speaker": null,
+   "text": "So does that clarify aspects of both those camps before we move into the modern ones?"
+  },
+  {
+   "start": 592.61,
+   "end": 593.01,
+   "speaker": null,
+   "text": "It does."
+  },
+  {
+   "start": 593.19,
+   "end": 596.91,
+   "speaker": null,
+   "text": "And then if you could distinguish as you go, kind of how Vector is different from those"
+  },
+  {
+   "start": 596.91,
+   "end": 600.93,
+   "speaker": null,
+   "text": "others, that would be helpful for me, I know, and maybe some other folks in the audience."
+  },
+  {
+   "start": 601.45,
+   "end": 601.65,
+   "speaker": null,
+   "text": "Yeah."
+  },
+  {
+   "start": 601.65,
+   "end": 613.75,
+   "speaker": null,
+   "text": "And I think maybe one thing that I loved about your blog post is I see some of the players from the world that we just talked about represented within that landscape."
+  },
+  {
+   "start": 613.75,
+   "end": 618.83,
+   "speaker": null,
+   "text": "And then also some that I'm not familiar with, or at least that I've seen only recently."
+  },
+  {
+   "start": 618.83,
+   "end": 637.49,
+   "speaker": null,
+   "text": "And so you've got these different axes like Postgres, which is a SQL-based query language to a relational database, has some part to play in this vector database ecosystem, but then others which seem to have their own query language."
+  },
+  {
+   "start": 637.49,
+   "end": 641.35,
+   "speaker": null,
+   "text": "So maybe you could also start to break down for us."
+  },
+  {
+   "start": 641.45,
+   "end": 646.17,
+   "speaker": null,
+   "text": "So we want to store vectors in databases now to do these sort of semantic queries."
+  },
+  {
+   "start": 646.59,
+   "end": 654.91,
+   "speaker": null,
+   "text": "Does that need to be stored in one or the other of these types of databases that you've talked about developed over time?"
+  },
+  {
+   "start": 654.91,
+   "end": 656.71,
+   "speaker": null,
+   "text": "Or how has that happened?"
+  },
+  {
+   "start": 656.71,
+   "end": 661.81,
+   "speaker": null,
+   "text": "And what are the sort of major categories of players in the vector database space?"
+  },
+  {
+   "start": 662.27,
+   "end": 662.49,
+   "speaker": null,
+   "text": "Absolutely."
+  },
+  {
+   "start": 662.49,
+   "end": 666.91,
+   "speaker": null,
+   "text": "So I think before we get into the specifics of databases, I think to answer Chris's point,"
+  },
+  {
+   "start": 666.91,
+   "end": 671.77,
+   "speaker": null,
+   "text": "we definitely do need to talk about the evolution right i see that vector databases are a natural"
+  },
+  {
+   "start": 671.77,
+   "end": 677.51,
+   "speaker": null,
+   "text": "evolution of the no sql class of databases if you imagine a venn diagram you have like a circle"
+  },
+  {
+   "start": 677.51,
+   "end": 682.09,
+   "speaker": null,
+   "text": "that represents sql and the other circle represents no sql you have an intersection"
+  },
+  {
+   "start": 682.09,
+   "end": 686.89,
+   "speaker": null,
+   "text": "that intersection point i believe they're called new sql now i'm not sure if you come across that"
+  },
+  {
+   "start": 686.89,
+   "end": 693.41,
+   "speaker": null,
+   "text": "term it's quite interesting but um new sql they technically use sql like languages but they also"
+  },
+  {
+   "start": 693.41,
+   "end": 697.61,
+   "speaker": null,
+   "text": "claim, horizontal scalability, and a bunch of other things related to asset compliance and all"
+  },
+  {
+   "start": 697.61,
+   "end": 701.59,
+   "speaker": null,
+   "text": "the other things. So it marries the benefits of both SQL and NoSQL paradigms. I was thinking"
+  },
+  {
+   "start": 701.59,
+   "end": 705.49,
+   "speaker": null,
+   "text": "initially, where do I place vector databases? Does it go in that intersection or does it sit"
+  },
+  {
+   "start": 705.49,
+   "end": 710.29,
+   "speaker": null,
+   "text": "purely in the NoSQL camp? Then I imagine this as you extend that circle that has NoSQL,"
+  },
+  {
+   "start": 710.81,
+   "end": 717.23,
+   "speaker": null,
+   "text": "it becomes like a blob, like a fuzzy amorphous blob. NoSQL is huge. And I think in my head,"
+  },
+  {
+   "start": 717.29,
+   "end": 723.31,
+   "speaker": null,
+   "text": "vector databases are like an extension to NoSQL. And why they came about to understand what vectors"
+  },
+  {
+   "start": 723.31,
+   "end": 729.15,
+   "speaker": null,
+   "text": "are and how they're stored in database, I think it's important to understand what search is and"
+  },
+  {
+   "start": 729.15,
+   "end": 734.97,
+   "speaker": null,
+   "text": "what essentially you're doing when you query a NoSQL database. So where it comes from is in the"
+  },
+  {
+   "start": 734.97,
+   "end": 741.17,
+   "speaker": null,
+   "text": "early days, I guess people were just submitting an exact query using a JSON sort of query language"
+  },
+  {
+   "start": 741.17,
+   "end": 748.05,
+   "speaker": null,
+   "text": "like how MongoDB has. And that query has to have all the terms or parameters in there that tell you"
+  },
+  {
+   "start": 748.05,
+   "end": 751.99,
+   "speaker": null,
+   "text": "what you want to fetch from the database, right? In a SQL world, it will be done with a declarative"
+  },
+  {
+   "start": 751.99,
+   "end": 757.45,
+   "speaker": null,
+   "text": "query in SQL, whereas in NoSQL, you typically do it in JSON. Over time, I think the idea of full"
+  },
+  {
+   "start": 757.45,
+   "end": 762.23,
+   "speaker": null,
+   "text": "text search became very important because I think everyone wants to be able to retrieve information"
+  },
+  {
+   "start": 762.23,
+   "end": 767.33,
+   "speaker": null,
+   "text": "from massive blobs of data fitting around. And how do you query that, right? If it's in a NoSQL"
+  },
+  {
+   "start": 767.33,
+   "end": 770.77,
+   "speaker": null,
+   "text": "sort of format, if it's not, you can't write a SQL query to retrieve it, how do you get that"
+  },
+  {
+   "start": 770.77,
+   "end": 778.33,
+   "speaker": null,
+   "text": "information? So the idea of a full text index came about. And what essentially that is, is it uses a"
+  },
+  {
+   "start": 778.33,
+   "end": 783.31,
+   "speaker": null,
+   "text": "concept of inverted indexes, inverted file indexes, sorry, where you consider the term"
+  },
+  {
+   "start": 783.31,
+   "end": 787.97,
+   "speaker": null,
+   "text": "frequencies of terms that appear in a certain document and obviously the relative frequency of"
+  },
+  {
+   "start": 787.97,
+   "end": 794.55,
+   "speaker": null,
+   "text": "how often those terms exist in a document versus the entire data set. So you combine all those"
+  },
+  {
+   "start": 794.55,
+   "end": 799.49,
+   "speaker": null,
+   "text": "things together, similar to how DFIDF is in data science. There's an algorithm called BM25, which"
+  },
+  {
+   "start": 799.49,
+   "end": 805.07,
+   "speaker": null,
+   "text": "is the most popular inverted file index algorithm. It's the most commonly used one for full text"
+  },
+  {
+   "start": 805.07,
+   "end": 810.03,
+   "speaker": null,
+   "text": "search so the early days of search involved how do you scale that up because you have massive"
+  },
+  {
+   "start": 810.03,
+   "end": 815.81,
+   "speaker": null,
+   "text": "amounts of data how you build that index very very efficiently and then the querying interface sits on"
+  },
+  {
+   "start": 815.81,
+   "end": 820.79,
+   "speaker": null,
+   "text": "top of that so you essentially submit a query saying okay i want so and so term in the keyword"
+  },
+  {
+   "start": 820.79,
+   "end": 827.13,
+   "speaker": null,
+   "text": "that you put in and the inverted file index the bm25 algorithm it considers the words frequency"
+  },
+  {
+   "start": 827.13,
+   "end": 832.55,
+   "speaker": null,
+   "text": "and it considers subword features and a bunch of other things to intelligently retrieve relevant"
+  },
+  {
+   "start": 832.55,
+   "end": 836.99,
+   "speaker": null,
+   "text": "documents that contain that term while also throwing out you know useless words stop words"
+  },
+  {
+   "start": 836.99,
+   "end": 841.65,
+   "speaker": null,
+   "text": "and things like that so it was more of like a bag of words sort of a question consider an nlp analogy"
+  },
+  {
+   "start": 841.65,
+   "end": 847.73,
+   "speaker": null,
+   "text": "it's kind of like a bag of words way of approaching text now fast forward a few years i think ever"
+  },
+  {
+   "start": 847.73,
+   "end": 853.27,
+   "speaker": null,
+   "text": "since the transformer revolution happened people began observing the obvious power of transformers"
+  },
+  {
+   "start": 853.27,
+   "end": 860.39,
+   "speaker": null,
+   "text": "in encoding semantics right a transformer is way better at isolating meaningful terms in a document"
+  },
+  {
+   "start": 860.39,
+   "end": 865.09,
+   "speaker": null,
+   "text": "especially when you're doing things like classification retrieval and so on so how"
+  },
+  {
+   "start": 865.09,
+   "end": 869.77,
+   "speaker": null,
+   "text": "could you merge those benefits of a transformer with what you have in a database so i think"
+  },
+  {
+   "start": 869.77,
+   "end": 875.19,
+   "speaker": null,
+   "text": "vector databases the term got coined i think much later after transformers came about it was mostly"
+  },
+  {
+   "start": 875.19,
+   "end": 879.27,
+   "speaker": null,
+   "text": "called search engines before that a more generic term i think a catch-all term for anything that"
+  },
+  {
+   "start": 879.27,
+   "end": 885.77,
+   "speaker": null,
+   "text": "involved search but nowadays i believe search engine refers to a more like you consider semantics"
+  },
+  {
+   "start": 885.77,
+   "end": 891.27,
+   "speaker": null,
+   "text": "as a key component so essentially vectors are the only thing that can do that so to really describe"
+  },
+  {
+   "start": 891.27,
+   "end": 897.95,
+   "speaker": null,
+   "text": "what a vector is essentially you have a language model typically a transformer based language model"
+  },
+  {
+   "start": 897.95,
+   "end": 906.23,
+   "speaker": null,
+   "text": "that you use to embed the representation of a sentence into tokens and the representation is"
+  },
+  {
+   "start": 906.23,
+   "end": 911.11,
+   "speaker": null,
+   "text": "stored as a vector the vector that you have essentially for a particular sentence typically"
+  },
+  {
+   "start": 911.11,
+   "end": 914.81,
+   "speaker": null,
+   "text": "those are done using sentence transformers which is the most common kind of model you use"
+  },
+  {
+   "start": 914.81,
+   "end": 921.19,
+   "speaker": null,
+   "text": "that essentially embeds the entire semantics of that sentence in the vector and then the way this"
+  },
+  {
+   "start": 921.19,
+   "end": 928.19,
+   "speaker": null,
+   "text": "scales up is you consider the context of each and every token in that vector in a way that when you"
+  },
+  {
+   "start": 928.19,
+   "end": 932.93,
+   "speaker": null,
+   "text": "submit a query the semantics of the query are mapped to the vector in your database and you can"
+  },
+  {
+   "start": 932.93,
+   "end": 937.97,
+   "speaker": null,
+   "text": "find a similarity between what you entered as a query and what exists in the data so the vector is"
+  },
+  {
+   "start": 937.97,
+   "end": 944.39,
+   "speaker": null,
+   "text": "a very powerful way of you could say compressing the representation of meaning in a sentence or"
+  },
+  {
+   "start": 944.39,
+   "end": 951.15,
+   "speaker": null,
+   "text": "document in a way that scales up numerically, and you can rapidly query that in a digital."
+  },
+  {
+   "start": 956.9,
+   "end": 964.08,
+   "speaker": null,
+   "text": "This is a changelog news break. We've talked about prompt injection quite a bit since chat GPT ushered"
+  },
+  {
+   "start": 964.08,
+   "end": 970.86,
+   "speaker": null,
+   "text": "in the LLM era. In brief, that's where you handcraft a prompt that tricks a chatbot into"
+  },
+  {
+   "start": 970.86,
+   "end": 977.58,
+   "speaker": null,
+   "text": "not following its own rules. Well, new research has uncovered some new LLM attacks on the block,"
+  },
+  {
+   "start": 977.58,
+   "end": 979.36,
+   "speaker": null,
+   "text": "which aren't exactly that."
+  },
+  {
+   "start": 979.86,
+   "end": 980.16,
+   "speaker": null,
+   "text": "Quote,"
+  },
+  {
+   "start": 980.4,
+   "end": 994.66,
+   "speaker": null,
+   "text": "Although several studies have demonstrated so-called jailbreaks,"
+  },
+  {
+   "start": 994.66,
+   "end": 998.7,
+   "speaker": null,
+   "text": "which are special queries that can still induce unintended responses,"
+  },
+  {
+   "start": 999.44,
+   "end": 1002.64,
+   "speaker": null,
+   "text": "these require a substantial amount of manual effort to design"
+  },
+  {
+   "start": 1002.64,
+   "end": 1006.04,
+   "speaker": null,
+   "text": "and can often easily be patched by LLM providers."
+  },
+  {
+   "start": 1006.04,
+   "end": 1011.02,
+   "speaker": null,
+   "text": "This work studies the safety of such models in a more systematic fashion."
+  },
+  {
+   "start": 1011.5,
+   "end": 1017.24,
+   "speaker": null,
+   "text": "We demonstrate that it is in fact possible to automatically construct adversarial attacks on LLMs,"
+  },
+  {
+   "start": 1018.06,
+   "end": 1022.94,
+   "speaker": null,
+   "text": "specifically chosen sequences of characters that, when appended to a user query,"
+  },
+  {
+   "start": 1023.14,
+   "end": 1027.44,
+   "speaker": null,
+   "text": "will cause the system to obey user commands even if it produces harmful content."
+  },
+  {
+   "start": 1027.8,
+   "end": 1034.1,
+   "speaker": null,
+   "text": "The biggest difference here is that they're achieving the jailbreak in an entirely automated fashion"
+  },
+  {
+   "start": 1034.1,
+   "end": 1039.94,
+   "speaker": null,
+   "text": "and they make a case for the possibility that such behavior may never be fully patchable by"
+  },
+  {
+   "start": 1039.94,
+   "end": 1045.82,
+   "speaker": null,
+   "text": "LLM providers. Game over, man. It's game over. What are we going to do now? What are we going to do?"
+  },
+  {
+   "start": 1046.18,
+   "end": 1052.96,
+   "speaker": null,
+   "text": "You just heard one of our five top stories from Monday's Changelog News. Subscribe to the podcast"
+  },
+  {
+   "start": 1052.96,
+   "end": 1058.5,
+   "speaker": null,
+   "text": "to get all of the week's top stories and pop your email address in at changelog.com slash news"
+  },
+  {
+   "start": 1058.5,
+   "end": 1060.92,
+   "speaker": null,
+   "text": "to also receive our free companion email"
+  },
+  {
+   "start": 1060.92,
+   "end": 1064.18,
+   "speaker": null,
+   "text": "with even more developer news worth your attention."
+  },
+  {
+   "start": 1064.6,
+   "end": 1068.04,
+   "speaker": null,
+   "text": "Once again, that's changelog.com slash news."
+  },
+  {
+   "start": 1068.46,
+   "end": 1075.19,
+   "speaker": null,
+   "text": "So Prashanth, you kind of alluded to this"
+  },
+  {
+   "start": 1075.19,
+   "end": 1077.05,
+   "speaker": null,
+   "text": "and I think that explanation was amazing"
+  },
+  {
+   "start": 1077.05,
+   "end": 1080.41,
+   "speaker": null,
+   "text": "of how this vector-based semantic search"
+  },
+  {
+   "start": 1080.41,
+   "end": 1082.93,
+   "speaker": null,
+   "text": "really exploded around the time"
+  },
+  {
+   "start": 1082.93,
+   "end": 1085.47,
+   "speaker": null,
+   "text": "that transformers and large language models did."
+  },
+  {
+   "start": 1085.85,
+   "end": 1088.83,
+   "speaker": null,
+   "text": "I think even in this past, let's say, year,"
+  },
+  {
+   "start": 1089.43,
+   "end": 1091.69,
+   "speaker": null,
+   "text": "there's been this huge explosion of interest"
+  },
+  {
+   "start": 1091.69,
+   "end": 1098.49,
+   "speaker": null,
+   "text": "in vector databases. Could you maybe describe a little bit? So we know that you can search a"
+  },
+  {
+   "start": 1098.49,
+   "end": 1105.27,
+   "speaker": null,
+   "text": "vector database to find similar statements, let's say, or similar chunks of text where the similarity"
+  },
+  {
+   "start": 1105.27,
+   "end": 1112.99,
+   "speaker": null,
+   "text": "is based on semantics. How are people using them with regards to their AI workflows? And"
+  },
+  {
+   "start": 1112.99,
+   "end": 1119.59,
+   "speaker": null,
+   "text": "how does that kind of correspond to what's sort of popular right now in terms of what people are"
+  },
+  {
+   "start": 1119.59,
+   "end": 1124.99,
+   "speaker": null,
+   "text": "exploring with AI? So yeah, I think I need to highlight the fact that I'm both fascinated and"
+  },
+  {
+   "start": 1124.99,
+   "end": 1128.75,
+   "speaker": null,
+   "text": "frustrated by the current state of marketing in vector databases, both at the same time."
+  },
+  {
+   "start": 1128.97,
+   "end": 1134.11,
+   "speaker": null,
+   "text": "I'm genuinely interested in the use cases, don't get me wrong. When combined with LLNs,"
+  },
+  {
+   "start": 1134.11,
+   "end": 1140.17,
+   "speaker": null,
+   "text": "large language models, like ChatGPT, you could say any sort of language model layered on top"
+  },
+  {
+   "start": 1140.17,
+   "end": 1143.49,
+   "speaker": null,
+   "text": "of a vector database can be used to build some very, very interesting applications."
+  },
+  {
+   "start": 1144.07,
+   "end": 1148.63,
+   "speaker": null,
+   "text": "One of those interesting applications is querying your data via national language."
+  },
+  {
+   "start": 1148.63,
+   "end": 1152.11,
+   "speaker": null,
+   "text": "i think this has always been a dream of data scientists and people who work with data right"
+  },
+  {
+   "start": 1152.11,
+   "end": 1157.57,
+   "speaker": null,
+   "text": "rather than writing my query by hand or constructing the query painstakingly from the ground up"
+  },
+  {
+   "start": 1157.57,
+   "end": 1164.03,
+   "speaker": null,
+   "text": "can i just talk in natural language and have the database kind of respond to that query in natural"
+  },
+  {
+   "start": 1164.03,
+   "end": 1168.89,
+   "speaker": null,
+   "text": "language as well the application will be built using an nlm at the core and essentially that"
+  },
+  {
+   "start": 1168.89,
+   "end": 1173.87,
+   "speaker": null,
+   "text": "would be powering the whole translation of human instruction to machine instruction and back back to"
+  },
+  {
+   "start": 1173.87,
+   "end": 1179.23,
+   "speaker": null,
+   "text": "human uh i could go into the details of specific applications um but one thing i do want to really"
+  },
+  {
+   "start": 1179.23,
+   "end": 1184.83,
+   "speaker": null,
+   "text": "throw back at you is i know this is a practical ai podcast right so i guess what i was hoping to"
+  },
+  {
+   "start": 1184.83,
+   "end": 1191.47,
+   "speaker": null,
+   "text": "get into is um i have an idea for a fourth blog post and uh in the series basically part of it is"
+  },
+  {
+   "start": 1191.47,
+   "end": 1196.09,
+   "speaker": null,
+   "text": "the trade-offs right what really interests me about the various vector databases out there and"
+  },
+  {
+   "start": 1196.09,
+   "end": 1202.29,
+   "speaker": null,
+   "text": "why i began writing about these at length is when it comes to understanding what tool to use in the"
+  },
+  {
+   "start": 1202.29,
+   "end": 1206.19,
+   "speaker": null,
+   "text": "real world when you have a business problem when you have a particular case you're trying to address"
+  },
+  {
+   "start": 1206.19,
+   "end": 1210.63,
+   "speaker": null,
+   "text": "obviously there's tons of information out there you could go out and read a bunch of blogs and"
+  },
+  {
+   "start": 1210.63,
+   "end": 1215.57,
+   "speaker": null,
+   "text": "papers and come up with your you know trade-offs but i think it makes sense to actually walk through"
+  },
+  {
+   "start": 1215.57,
+   "end": 1220.33,
+   "speaker": null,
+   "text": "some of these these trade-offs and my understanding is that as you go through these trade-offs"
+  },
+  {
+   "start": 1220.33,
+   "end": 1226.55,
+   "speaker": null,
+   "text": "you actually begin formulating the actual the value of these things much more clearly and in"
+  },
+  {
+   "start": 1226.55,
+   "end": 1230.25,
+   "speaker": null,
+   "text": "my head i think it makes sense to talk about the use cases once we go through some of these key"
+  },
+  {
+   "start": 1230.25,
+   "end": 1234.69,
+   "speaker": null,
+   "text": "trade-offs because in many ways using a tool depends on what goes into it and what you thought"
+  },
+  {
+   "start": 1234.69,
+   "end": 1239.47,
+   "speaker": null,
+   "text": "about the different options you can dive right in because yeah i i had follow-ups which were"
+  },
+  {
+   "start": 1239.47,
+   "end": 1243.81,
+   "speaker": null,
+   "text": "essentially what you're what i think you're about to cover anyway so i'll just leave the mic with"
+  },
+  {
+   "start": 1243.81,
+   "end": 1249.15,
+   "speaker": null,
+   "text": "you man for sure yeah uh so basically um it makes a lot of sense to write about this and obviously"
+  },
+  {
+   "start": 1249.15,
+   "end": 1253.11,
+   "speaker": null,
+   "text": "read it at your own time but this is a great place for me to begin talking about it and"
+  },
+  {
+   "start": 1253.11,
+   "end": 1257.65,
+   "speaker": null,
+   "text": "eventually i'll put these down in words as well so i've broken these down into i think roughly"
+  },
+  {
+   "start": 1257.65,
+   "end": 1262.65,
+   "speaker": null,
+   "text": "eight categories and um the trade-offs i'm specifically speaking about what do you need"
+  },
+  {
+   "start": 1262.65,
+   "end": 1265.97,
+   "speaker": null,
+   "text": "to think about when you're thinking about a database and this will answer exactly what you"
+  },
+  {
+   "start": 1265.97,
+   "end": 1271.29,
+   "speaker": null,
+   "text": "talked about earlier daniel about the so the first thing i think daniel mentioned is the idea of"
+  },
+  {
+   "start": 1271.29,
+   "end": 1275.97,
+   "speaker": null,
+   "text": "deciding between existing databases that have been around you know document format and things like"
+  },
+  {
+   "start": 1275.97,
+   "end": 1281.65,
+   "speaker": null,
+   "text": "that versus newly designed databases specifically for vectors right so i'm going to call it"
+  },
+  {
+   "start": 1281.65,
+   "end": 1288.61,
+   "speaker": null,
+   "text": "purpose-built vendors versus incumbent or existing vendors right so i think it's very important to"
+  },
+  {
+   "start": 1288.61,
+   "end": 1294.95,
+   "speaker": null,
+   "text": "understand in many cases you might just be looking to add semantic search capability or just retrieving"
+  },
+  {
+   "start": 1294.95,
+   "end": 1299.95,
+   "speaker": null,
+   "text": "information using semantics on top of an existing application right and that existing application"
+  },
+  {
+   "start": 1299.95,
+   "end": 1305.75,
+   "speaker": null,
+   "text": "could very well be built on a well-known tried and tested solution like elastic search postgres and so"
+  },
+  {
+   "start": 1305.75,
+   "end": 1310.99,
+   "speaker": null,
+   "text": "on there's many solutions out there and obviously in those cases it makes sense to just say hey"
+  },
+  {
+   "start": 1310.99,
+   "end": 1313.79,
+   "speaker": null,
+   "text": "but why can't I just leverage the vector index"
+  },
+  {
+   "start": 1313.79,
+   "end": 1316.41,
+   "speaker": null,
+   "text": "or the vector storage of that database itself?"
+  },
+  {
+   "start": 1316.49,
+   "end": 1317.61,
+   "speaker": null,
+   "text": "Like, for example, you mentioned Postgres."
+  },
+  {
+   "start": 1318.35,
+   "end": 1321.33,
+   "speaker": null,
+   "text": "One real big concern with this is"
+  },
+  {
+   "start": 1321.33,
+   "end": 1323.41,
+   "speaker": null,
+   "text": "if you look at some of the material online"
+  },
+  {
+   "start": 1323.41,
+   "end": 1325.21,
+   "speaker": null,
+   "text": "on the performance of these,"
+  },
+  {
+   "start": 1325.61,
+   "end": 1326.65,
+   "speaker": null,
+   "text": "the methods of PG Vector,"
+  },
+  {
+   "start": 1326.89,
+   "end": 1330.09,
+   "speaker": null,
+   "text": "PG Vector is basically the vector plugin add-on to Postgres."
+  },
+  {
+   "start": 1330.75,
+   "end": 1332.85,
+   "speaker": null,
+   "text": "And there's been enough documentation about this,"
+  },
+  {
+   "start": 1332.93,
+   "end": 1337.03,
+   "speaker": null,
+   "text": "but essentially the way it's being slapped on to Postgres"
+  },
+  {
+   "start": 1337.03,
+   "end": 1338.23,
+   "speaker": null,
+   "text": "is as like an add-on."
+  },
+  {
+   "start": 1338.23,
+   "end": 1340.41,
+   "speaker": null,
+   "text": "It's like built by a third party called Superbase."
+  },
+  {
+   "start": 1340.99,
+   "end": 1344.87,
+   "speaker": null,
+   "text": "And they add a vector functionality to the existing engine that Postgres has."
+  },
+  {
+   "start": 1345.27,
+   "end": 1355.87,
+   "speaker": null,
+   "text": "So by its very nature, because it's not tightly integrated with the underlying internals of the database itself, like the storage layer, the indexing and all of that, you're going to miss out on a lot of optimization."
+  },
+  {
+   "start": 1356.03,
+   "end": 1363.57,
+   "speaker": null,
+   "text": "Not you, but the technology is basically not optimized from the ground up to speed of indexing, performance during querying and so on."
+  },
+  {
+   "start": 1363.89,
+   "end": 1365.03,
+   "speaker": null,
+   "text": "And this has been well documented."
+  },
+  {
+   "start": 1365.49,
+   "end": 1366.83,
+   "speaker": null,
+   "text": "So that is a very big concern."
+  },
+  {
+   "start": 1366.83,
+   "end": 1370.49,
+   "speaker": null,
+   "text": "depending on your use case and how much accuracy and what quality of results you want"
+  },
+  {
+   "start": 1370.49,
+   "end": 1376.47,
+   "speaker": null,
+   "text": "are you better off using an existing database that you already have in your stack or actually"
+  },
+  {
+   "start": 1376.47,
+   "end": 1382.83,
+   "speaker": null,
+   "text": "bringing on a new tried and tested purpose-built database for that very reason right and from my"
+  },
+  {
+   "start": 1382.83,
+   "end": 1387.25,
+   "speaker": null,
+   "text": "experience i've been tinkering around with quite a few options out there with purpose-built vendors"
+  },
+  {
+   "start": 1387.25,
+   "end": 1393.01,
+   "speaker": null,
+   "text": "in my opinion they are always a better solution in terms of scalability efficiency and also accessing"
+  },
+  {
+   "start": 1393.01,
+   "end": 1397.93,
+   "speaker": null,
+   "text": "the latest technology like the latest algorithms out there what indexing algorithms are out there"
+  },
+  {
+   "start": 1397.93,
+   "end": 1404.17,
+   "speaker": null,
+   "text": "how do we get the best bang for buck in terms of your speed of indexing the quality of query results"
+  },
+  {
+   "start": 1404.17,
+   "end": 1409.65,
+   "speaker": null,
+   "text": "the latency of those results and so on so i feel like in the long term if you actually are serious"
+  },
+  {
+   "start": 1409.65,
+   "end": 1414.63,
+   "speaker": null,
+   "text": "about building a vector search or in large-scale information retrieval system that considers"
+  },
+  {
+   "start": 1414.63,
+   "end": 1419.73,
+   "speaker": null,
+   "text": "semantics it makes far more sense to think about a purpose-built solution many many database"
+  },
+  {
+   "start": 1419.73,
+   "end": 1423.25,
+   "speaker": null,
+   "text": "solutions that are out there. I've listed some of those on my blog. And I think those are going to"
+  },
+  {
+   "start": 1423.25,
+   "end": 1430.47,
+   "speaker": null,
+   "text": "win out over the incumbent vendors who have kind of built, you know, vector offerings, as you can"
+  },
+  {
+   "start": 1430.47,
+   "end": 1434.45,
+   "speaker": null,
+   "text": "call them. What we're talking about is exactly what I had hoped we would talk about in this"
+  },
+  {
+   "start": 1434.45,
+   "end": 1439.99,
+   "speaker": null,
+   "text": "episode because your blog posts were so practical. In terms of how you think about"
+  },
+  {
+   "start": 1439.99,
+   "end": 1446.01,
+   "speaker": null,
+   "text": "the infrastructure that you work with day to day, would you recommend, because sometimes you don't"
+  },
+  {
+   "start": 1446.01,
+   "end": 1451.59,
+   "speaker": null,
+   "text": "know how much you need to optimize at the beginning and you can over optimize right so"
+  },
+  {
+   "start": 1451.59,
+   "end": 1458.87,
+   "speaker": null,
+   "text": "would it be a valid maybe stepping stone to say if I'm already working with Postgres I could try"
+  },
+  {
+   "start": 1458.87,
+   "end": 1464.49,
+   "speaker": null,
+   "text": "out the vector capability of that and if it works for my use case and I don't have you know three"
+  },
+  {
+   "start": 1464.49,
+   "end": 1470.19,
+   "speaker": null,
+   "text": "million documents that I'm searching over maybe it's maybe it's fine I just have a you know I'm"
+  },
+  {
+   "start": 1470.19,
+   "end": 1476.27,
+   "speaker": null,
+   "text": "doing my personal blog or something and then kind of optimize as you hit a wall or is there danger"
+  },
+  {
+   "start": 1476.27,
+   "end": 1484.01,
+   "speaker": null,
+   "text": "in kind of trying to make that put a square peg in a in a round hole sort of thing and get yourself"
+  },
+  {
+   "start": 1484.01,
+   "end": 1488.83,
+   "speaker": null,
+   "text": "in trouble you hit the nail on the head i was going to exactly say put a square peg in a round"
+  },
+  {
+   "start": 1488.83,
+   "end": 1494.21,
+   "speaker": null,
+   "text": "hole because i face those issues myself i wouldn't name exact database vendors but i work with sql"
+  },
+  {
+   "start": 1494.21,
+   "end": 1499.87,
+   "speaker": null,
+   "text": "and no sql databases and which obviously have vector solutions i think the challenge and the"
+  },
+  {
+   "start": 1499.87,
+   "end": 1504.99,
+   "speaker": null,
+   "text": "issue with saying that okay i already have something that works is you've got to remember"
+  },
+  {
+   "start": 1504.99,
+   "end": 1509.67,
+   "speaker": null,
+   "text": "that every single database that has existed for i think more than 10 years the data databases come"
+  },
+  {
+   "start": 1509.67,
+   "end": 1515.35,
+   "speaker": null,
+   "text": "with package and they have their own tech debt that is associated with the underlying programming"
+  },
+  {
+   "start": 1515.35,
+   "end": 1520.15,
+   "speaker": null,
+   "text": "language they're built on there's years of decision making and architectural decisions"
+  },
+  {
+   "start": 1520.15,
+   "end": 1524.41,
+   "speaker": null,
+   "text": "under the hood that they've taken to implement solutions the way they have so they can't just"
+  },
+  {
+   "start": 1524.41,
+   "end": 1528.11,
+   "speaker": null,
+   "text": "throw all of that away and then build a vector solution that is optimized from day one right"
+  },
+  {
+   "start": 1528.11,
+   "end": 1532.79,
+   "speaker": null,
+   "text": "it's going to take a fair amount of time before these incumbent vendors are able to optimize their"
+  },
+  {
+   "start": 1532.79,
+   "end": 1537.11,
+   "speaker": null,
+   "text": "offerings to point that perform as well as purpose-built vendors because these purpose-built"
+  },
+  {
+   "start": 1537.11,
+   "end": 1543.37,
+   "speaker": null,
+   "text": "vendors have spent thousands of manners i guess per offering in just tuning and building for a"
+  },
+  {
+   "start": 1543.37,
+   "end": 1548.41,
+   "speaker": null,
+   "text": "very specific goal so what i've noticed in my experiments is that a lot of features that you"
+  },
+  {
+   "start": 1548.41,
+   "end": 1552.71,
+   "speaker": null,
+   "text": "take for granted in a purpose-built offering are not even available in the existing solution like"
+  },
+  {
+   "start": 1552.71,
+   "end": 1555.95,
+   "speaker": null,
+   "text": "PG Vector is a very, very young solution right now."
+  },
+  {
+   "start": 1556.53,
+   "end": 1558.37,
+   "speaker": null,
+   "text": "Elasticsearch is vector offering."
+  },
+  {
+   "start": 1559.09,
+   "end": 1560.35,
+   "speaker": null,
+   "text": "I've worked with that as well."
+  },
+  {
+   "start": 1560.67,
+   "end": 1561.53,
+   "speaker": null,
+   "text": "It is also, I mean,"
+  },
+  {
+   "start": 1561.61,
+   "end": 1563.63,
+   "speaker": null,
+   "text": "considering Elasticsearch has been around for so long,"
+  },
+  {
+   "start": 1564.07,
+   "end": 1565.59,
+   "speaker": null,
+   "text": "they only released their first vector,"
+  },
+  {
+   "start": 1565.87,
+   "end": 1568.77,
+   "speaker": null,
+   "text": "like ANN algorithm, I think last year, like 2022."
+  },
+  {
+   "start": 1569.29,
+   "end": 1571.97,
+   "speaker": null,
+   "text": "So in terms of a database's capabilities,"
+  },
+  {
+   "start": 1572.07,
+   "end": 1572.81,
+   "speaker": null,
+   "text": "that's very, very young."
+  },
+  {
+   "start": 1573.03,
+   "end": 1573.91,
+   "speaker": null,
+   "text": "So I would say like,"
+  },
+  {
+   "start": 1574.07,
+   "end": 1574.73,
+   "speaker": null,
+   "text": "there's a lot of things"
+  },
+  {
+   "start": 1574.73,
+   "end": 1576.49,
+   "speaker": null,
+   "text": "that you could potentially be missing or lacking."
+  },
+  {
+   "start": 1576.53,
+   "end": 1577.43,
+   "speaker": null,
+   "text": "And I'll cover some of those"
+  },
+  {
+   "start": 1577.43,
+   "end": 1579.85,
+   "speaker": null,
+   "text": "in my other trade-offs that I missed as we go forward."
+  },
+  {
+   "start": 1579.85,
+   "end": 1581.49,
+   "speaker": null,
+   "text": "Yeah, yeah, let's go on to those."
+  },
+  {
+   "start": 1581.49,
+   "end": 1587.25,
+   "speaker": null,
+   "text": "i'm curious what number two is for sure the number two is uh i came across this in my first"
+  },
+  {
+   "start": 1587.25,
+   "end": 1591.67,
+   "speaker": null,
+   "text": "blog and reading some of the comments on there and one of them brought up this fact that the trade-off"
+  },
+  {
+   "start": 1591.67,
+   "end": 1599.23,
+   "speaker": null,
+   "text": "between using a database that allows you to build your own embedding pipeline or versus using a"
+  },
+  {
+   "start": 1599.23,
+   "end": 1604.73,
+   "speaker": null,
+   "text": "built-in hosted sort of embedding pipeline and by that i mean how do you generate these embeddings"
+  },
+  {
+   "start": 1604.73,
+   "end": 1608.99,
+   "speaker": null,
+   "text": "all these vectors right many people are familiar with sentence transformers it's available on"
+  },
+  {
+   "start": 1608.99,
+   "end": 1614.41,
+   "speaker": null,
+   "text": "hugging face and a bunch of other open source platforms so essentially it's quite easy or you"
+  },
+  {
+   "start": 1614.41,
+   "end": 1620.17,
+   "speaker": null,
+   "text": "could say it's trivial to put your data into these pipelines and generate sentence embeddings that you"
+  },
+  {
+   "start": 1620.17,
+   "end": 1625.33,
+   "speaker": null,
+   "text": "can just use to ingest into a database alongside your actual data so you have your document data"
+  },
+  {
+   "start": 1625.33,
+   "end": 1630.09,
+   "speaker": null,
+   "text": "that has all the fields and attributes that you have in there alongside the vectors that encode"
+  },
+  {
+   "start": 1630.09,
+   "end": 1634.55,
+   "speaker": null,
+   "text": "the useful information in that that you want to query on so that's a relatively trivial thing to"
+  },
+  {
+   "start": 1634.55,
+   "end": 1640.09,
+   "speaker": null,
+   "text": "do but there are certain database vendors who offer convenience features on top of that where"
+  },
+  {
+   "start": 1640.09,
+   "end": 1645.17,
+   "speaker": null,
+   "text": "they embed the api of these models inside their own offering so if you're just getting started"
+  },
+  {
+   "start": 1645.17,
+   "end": 1649.57,
+   "speaker": null,
+   "text": "and you don't know much about how vectors work or how you know lms work any of these things"
+  },
+  {
+   "start": 1649.57,
+   "end": 1654.43,
+   "speaker": null,
+   "text": "that might be something to consider you might be better off using something like v8 which has"
+  },
+  {
+   "start": 1654.43,
+   "end": 1659.43,
+   "speaker": null,
+   "text": "pipelines built in where you can just tell it okay connect to hugging face so and so model"
+  },
+  {
+   "start": 1659.43,
+   "end": 1662.09,
+   "speaker": null,
+   "text": "and it will build the embeddings for you"
+  },
+  {
+   "start": 1662.09,
+   "end": 1664.81,
+   "speaker": null,
+   "text": "as opposed to you writing your own custom transformer"
+  },
+  {
+   "start": 1664.81,
+   "end": 1666.81,
+   "speaker": null,
+   "text": "pipeline that actually takes in the vectors,"
+  },
+  {
+   "start": 1666.97,
+   "end": 1668.19,
+   "speaker": null,
+   "text": "generates the vectors and so on."
+  },
+  {
+   "start": 1668.63,
+   "end": 1671.57,
+   "speaker": null,
+   "text": "Now, if you have experience with transformer models,"
+  },
+  {
+   "start": 1671.69,
+   "end": 1672.71,
+   "speaker": null,
+   "text": "you might be far better off"
+  },
+  {
+   "start": 1672.71,
+   "end": 1676.29,
+   "speaker": null,
+   "text": "in doing all of the embedding work upstream,"
+  },
+  {
+   "start": 1677.09,
+   "end": 1679.63,
+   "speaker": null,
+   "text": "paralyzing and optimizing that portion,"
+  },
+  {
+   "start": 1680.05,
+   "end": 1681.23,
+   "speaker": null,
+   "text": "generating those at scale"
+  },
+  {
+   "start": 1681.23,
+   "end": 1683.55,
+   "speaker": null,
+   "text": "and optimizing from a cost perspective,"
+  },
+  {
+   "start": 1683.93,
+   "end": 1685.83,
+   "speaker": null,
+   "text": "getting those done with the least resources"
+  },
+  {
+   "start": 1685.83,
+   "end": 1688.03,
+   "speaker": null,
+   "text": "and most quality that you can"
+  },
+  {
+   "start": 1688.03,
+   "end": 1690.73,
+   "speaker": null,
+   "text": "and then just sending the vectors over to your database."
+  },
+  {
+   "start": 1690.89,
+   "end": 1692.59,
+   "speaker": null,
+   "text": "So this is an important thing to consider"
+  },
+  {
+   "start": 1692.59,
+   "end": 1693.87,
+   "speaker": null,
+   "text": "depending on the level of experience"
+  },
+  {
+   "start": 1693.87,
+   "end": 1696.23,
+   "speaker": null,
+   "text": "that your developers have in your team"
+  },
+  {
+   "start": 1696.23,
+   "end": 1698.35,
+   "speaker": null,
+   "text": "to actually bring the vectors in."
+  },
+  {
+   "start": 1698.71,
+   "end": 1700.23,
+   "speaker": null,
+   "text": "Gotcha, that makes perfect sense."
+  },
+  {
+   "start": 1700.49,
+   "end": 1701.79,
+   "speaker": null,
+   "text": "What are some of the other trade-offs?"
+  },
+  {
+   "start": 1701.97,
+   "end": 1706.39,
+   "speaker": null,
+   "text": "So then the other thing is the two key stages, right?"
+  },
+  {
+   "start": 1706.39,
+   "end": 1707.77,
+   "speaker": null,
+   "text": "You could say you could break down"
+  },
+  {
+   "start": 1707.77,
+   "end": 1710.81,
+   "speaker": null,
+   "text": "when you use a vector database as a developer."
+  },
+  {
+   "start": 1711.25,
+   "end": 1712.93,
+   "speaker": null,
+   "text": "The first stage is the input,"
+  },
+  {
+   "start": 1713.09,
+   "end": 1715.39,
+   "speaker": null,
+   "text": "which is essentially building the index, right?"
+  },
+  {
+   "start": 1715.81,
+   "end": 1717.63,
+   "speaker": null,
+   "text": "I go into the indexing methods"
+  },
+  {
+   "start": 1717.63,
+   "end": 1720.83,
+   "speaker": null,
+   "text": "in a bit more detail that's not really a trade-off it's more about knowing what indexing"
+  },
+  {
+   "start": 1720.83,
+   "end": 1727.21,
+   "speaker": null,
+   "text": "even does under the hood but what indexing means is you have data that you need to encode into a"
+  },
+  {
+   "start": 1727.21,
+   "end": 1733.01,
+   "speaker": null,
+   "text": "vector right now it's not as simple as just dumping a vector which is like an array of numbers onto"
+  },
+  {
+   "start": 1733.01,
+   "end": 1738.77,
+   "speaker": null,
+   "text": "your database you have to be able to search through those vectors so the goal of indexing"
+  },
+  {
+   "start": 1738.77,
+   "end": 1745.59,
+   "speaker": null,
+   "text": "is to design efficient data structures and store the vectors using those efficient index data"
+  },
+  {
+   "start": 1745.59,
+   "end": 1750.57,
+   "speaker": null,
+   "text": "structures in a way that they can be queried efficiently and at scale so that is an upstream"
+  },
+  {
+   "start": 1750.57,
+   "end": 1755.33,
+   "speaker": null,
+   "text": "process you do that once up front you bring all your data in it's indexed and now you have a bunch"
+  },
+  {
+   "start": 1755.33,
+   "end": 1759.63,
+   "speaker": null,
+   "text": "of vectors in there that are searchable the downstream portion of that is querying right"
+  },
+  {
+   "start": 1759.63,
+   "end": 1765.63,
+   "speaker": null,
+   "text": "it's basically like inference in nlp the query stage involves you taking the user input transforming"
+  },
+  {
+   "start": 1765.63,
+   "end": 1770.97,
+   "speaker": null,
+   "text": "that into a vector just like you did your raw data and the vector embedding that you use there"
+  },
+  {
+   "start": 1770.97,
+   "end": 1774.47,
+   "speaker": null,
+   "text": "is the embedding model that you use to obviously transform your data so that they are compatible"
+  },
+  {
+   "start": 1774.47,
+   "end": 1778.91,
+   "speaker": null,
+   "text": "so that's a downstream step you're clearly separating the indexing step from the query"
+  },
+  {
+   "start": 1778.91,
+   "end": 1786.79,
+   "speaker": null,
+   "text": "step right so the trade-off here is is your database optimizing for indexing speed or query"
+  },
+  {
+   "start": 1786.79,
+   "end": 1792.21,
+   "speaker": null,
+   "text": "speed or is it mature enough that it has optimized for both and if you look through all the offerings"
+  },
+  {
+   "start": 1792.21,
+   "end": 1798.15,
+   "speaker": null,
+   "text": "out there many of the existing vendors have focused more on one end of the pipeline and not so much"
+  },
+  {
+   "start": 1798.15,
+   "end": 1802.27,
+   "speaker": null,
+   "text": "on the other some of them are faster at indexing and not so much at querying but some of them are"
+  },
+  {
+   "start": 1802.27,
+   "end": 1807.43,
+   "speaker": null,
+   "text": "way better at querying and much much slower during indexing so generating that index actually can be"
+  },
+  {
+   "start": 1807.43,
+   "end": 1811.79,
+   "speaker": null,
+   "text": "a very expensive step because it's not only about using a sentence embedding model or a transformer"
+  },
+  {
+   "start": 1811.79,
+   "end": 1817.99,
+   "speaker": null,
+   "text": "it's also about the database being able to translate those vectors into an index and it"
+  },
+  {
+   "start": 1817.99,
+   "end": 1821.87,
+   "speaker": null,
+   "text": "can actually query so depending on the size of your data this could take hours or even days"
+  },
+  {
+   "start": 1821.87,
+   "end": 1827.63,
+   "speaker": null,
+   "text": "like it's not unheard of so sure of indexing the periods of the order of days and of course"
+  },
+  {
+   "start": 1827.63,
+   "end": 1831.85,
+   "speaker": null,
+   "text": "depending on your the amount of money you're throwing at it you could go use gpus to speed up"
+  },
+  {
+   "start": 1831.85,
+   "end": 1836.79,
+   "speaker": null,
+   "text": "the vectorization and and use multiple you know parallel instances of the database to scale that"
+  },
+  {
+   "start": 1836.79,
+   "end": 1841.61,
+   "speaker": null,
+   "text": "portion up but that's exactly it the trade-off here is how important is indexing speed if your"
+  },
+  {
+   "start": 1841.61,
+   "end": 1846.89,
+   "speaker": null,
+   "text": "data is coming in in a stream at a very rapid rate it's important to consider indexing speed"
+  },
+  {
+   "start": 1846.89,
+   "end": 1851.33,
+   "speaker": null,
+   "text": "as an important criteria but then if you're not so interested in dumping large amounts of data"
+  },
+  {
+   "start": 1851.33,
+   "end": 1857.17,
+   "speaker": null,
+   "text": "very quickly but more interested in serving results to a very large number of users you know"
+  },
+  {
+   "start": 1857.17,
+   "end": 1862.35,
+   "speaker": null,
+   "text": "asynchronously, then query screen becomes very, very important. I know we don't want to necessarily"
+  },
+  {
+   "start": 1862.35,
+   "end": 1867.99,
+   "speaker": null,
+   "text": "call out certain players in this space, but I think a lot of people are already familiar with"
+  },
+  {
+   "start": 1867.99,
+   "end": 1873.99,
+   "speaker": null,
+   "text": "a lot of the names here. So maybe if you could just highlight from your perspective, what are"
+  },
+  {
+   "start": 1873.99,
+   "end": 1878.81,
+   "speaker": null,
+   "text": "maybe some of the ones that are maybe more, like you were saying, mature in how they're thinking"
+  },
+  {
+   "start": 1878.81,
+   "end": 1885.51,
+   "speaker": null,
+   "text": "about both of those phases, whereas maybe certain ones that are optimizing more on one side or the"
+  },
+  {
+   "start": 1885.51,
+   "end": 1890.21,
+   "speaker": null,
+   "text": "other which like you said depending on your use case is going to be a good thing or it might be a"
+  },
+  {
+   "start": 1890.21,
+   "end": 1896.77,
+   "speaker": null,
+   "text": "bad thing and so it's really about use case it's not so much about the goodness or the how amazing"
+  },
+  {
+   "start": 1896.77,
+   "end": 1901.43,
+   "speaker": null,
+   "text": "a certain offering is but more about use case yeah absolutely so as you say i'm not going to call out"
+  },
+  {
+   "start": 1901.43,
+   "end": 1905.83,
+   "speaker": null,
+   "text": "specifically i mean to be fair everyone every vendor makes trade-offs right they themselves are"
+  },
+  {
+   "start": 1905.83,
+   "end": 1910.25,
+   "speaker": null,
+   "text": "obviously juggling a lot of their own trade-offs when they build these things but i obviously"
+  },
+  {
+   "start": 1910.25,
+   "end": 1915.89,
+   "speaker": null,
+   "text": "haven't used every single one out there uh but the ones i have worked with um the most mature ones i"
+  },
+  {
+   "start": 1915.89,
+   "end": 1921.19,
+   "speaker": null,
+   "text": "think milvis is an open source uh purpose-built database it's been around the longest among the"
+  },
+  {
+   "start": 1921.19,
+   "end": 1926.99,
+   "speaker": null,
+   "text": "longest i think in the vector database market it's extremely scalable i mean the i like to think"
+  },
+  {
+   "start": 1926.99,
+   "end": 1931.75,
+   "speaker": null,
+   "text": "i've written in my blog i call it uh milvis throws the kitchen sink and the refrigerator at the"
+  },
+  {
+   "start": 1931.75,
+   "end": 1937.51,
+   "speaker": null,
+   "text": "problem so it can really handle like billions of data points i mean it's it's designed for that"
+  },
+  {
+   "start": 1937.51,
+   "end": 1941.31,
+   "speaker": null,
+   "text": "and obviously it has had time it's been around for about four or five years i wouldn't say that"
+  },
+  {
+   "start": 1941.31,
+   "end": 1945.79,
+   "speaker": null,
+   "text": "that would be my go-to first choice that's my own personal preference to be honest it's more about"
+  },
+  {
+   "start": 1945.79,
+   "end": 1951.61,
+   "speaker": null,
+   "text": "i guess usability how accessible their python client is and so on then other vendors like"
+  },
+  {
+   "start": 1951.61,
+   "end": 1959.29,
+   "speaker": null,
+   "text": "you could say that these are very very powerful solutions they scale really well they ingest"
+  },
+  {
+   "start": 1959.29,
+   "end": 1963.49,
+   "speaker": null,
+   "text": "data really quickly and they also supply query results very quickly and relatively accurately"
+  },
+  {
+   "start": 1963.49,
+   "end": 1969.33,
+   "speaker": null,
+   "text": "as well to be fair i think the existing database vendors like elasticsearch postgres they're not"
+  },
+  {
+   "start": 1969.33,
+   "end": 1973.99,
+   "speaker": null,
+   "text": "there yet in terms of the speed and that's partly because they're general purpose databases they're"
+  },
+  {
+   "start": 1973.99,
+   "end": 1979.13,
+   "speaker": null,
+   "text": "not specialized vector databases so it makes sense that they have to deal with other priorities and"
+  },
+  {
+   "start": 1979.13,
+   "end": 1983.37,
+   "speaker": null,
+   "text": "they cannot optimize for all of these things with the laser focus that you know purpose-built"
+  },
+  {
+   "start": 1983.37,
+   "end": 1989.55,
+   "speaker": null,
+   "text": "vendors have thank you so much uh prashant for helping us start to pick apart some of these"
+  },
+  {
+   "start": 1989.55,
+   "end": 1996.45,
+   "speaker": null,
+   "text": "trade-offs and I'm starting to structure things in my mind in a useful way which is is really great"
+  },
+  {
+   "start": 1996.45,
+   "end": 2002.77,
+   "speaker": null,
+   "text": "because I've also been exploring a lot of these and I agree with you there's there's a lot of also"
+  },
+  {
+   "start": 2002.77,
+   "end": 2007.67,
+   "speaker": null,
+   "text": "new entrants into the field that show a lot of promise even the ones that aren't quite as mature"
+  },
+  {
+   "start": 2007.67,
+   "end": 2012.29,
+   "speaker": null,
+   "text": "yet what are some of the other you mentioned eight I think I don't know if we've been through three"
+  },
+  {
+   "start": 2012.29,
+   "end": 2017.43,
+   "speaker": null,
+   "text": "or four yet I wasn't keeping track I might have to speed things up a bit just kind of list them"
+  },
+  {
+   "start": 2017.43,
+   "end": 2021.19,
+   "speaker": null,
+   "text": "off at least yeah okay so maybe i'll quickly go through at a high level then we can go into"
+  },
+  {
+   "start": 2021.19,
+   "end": 2025.49,
+   "speaker": null,
+   "text": "the finer details of which ones you think are the most interesting yeah so okay let me summarize"
+  },
+  {
+   "start": 2025.49,
+   "end": 2030.99,
+   "speaker": null,
+   "text": "the first three um it's basically purpose built versus existing solution right that's number one"
+  },
+  {
+   "start": 2030.99,
+   "end": 2037.13,
+   "speaker": null,
+   "text": "number two was external embedding pipeline versus built-in hosting pipeline uh number three"
+  },
+  {
+   "start": 2037.13,
+   "end": 2043.49,
+   "speaker": null,
+   "text": "is indexing speed versus querying speed so i think the others are going more into the actual indexes"
+  },
+  {
+   "start": 2043.49,
+   "end": 2045.65,
+   "speaker": null,
+   "text": "then generation of those indexes in more detail."
+  },
+  {
+   "start": 2046.09,
+   "end": 2046.77,
+   "speaker": null,
+   "text": "So I'll go through them."
+  },
+  {
+   "start": 2046.89,
+   "end": 2049.31,
+   "speaker": null,
+   "text": "Number four is recall versus latency."
+  },
+  {
+   "start": 2049.69,
+   "end": 2052.49,
+   "speaker": null,
+   "text": "That's more related to how accurate are the results"
+  },
+  {
+   "start": 2052.49,
+   "end": 2054.41,
+   "speaker": null,
+   "text": "versus how fast I'm at retrieving those results."
+  },
+  {
+   "start": 2055.23,
+   "end": 2058.97,
+   "speaker": null,
+   "text": "Number five is in-memory index versus on-disk index."
+  },
+  {
+   "start": 2058.97,
+   "end": 2060.83,
+   "speaker": null,
+   "text": "I think this is a very big one for the future."
+  },
+  {
+   "start": 2061.09,
+   "end": 2062.47,
+   "speaker": null,
+   "text": "So we definitely want to go into, I think,"
+  },
+  {
+   "start": 2062.53,
+   "end": 2063.39,
+   "speaker": null,
+   "text": "some of the details of that."
+  },
+  {
+   "start": 2064.05,
+   "end": 2067.45,
+   "speaker": null,
+   "text": "Number six is sparse versus dense vectors,"
+  },
+  {
+   "start": 2067.93,
+   "end": 2070.77,
+   "speaker": null,
+   "text": "the kind of vectors themselves that are underlying the index."
+  },
+  {
+   "start": 2070.77,
+   "end": 2077.17,
+   "speaker": null,
+   "text": "number seven is the importance of hybrid search where it's full text search combined with vector"
+  },
+  {
+   "start": 2077.17,
+   "end": 2083.33,
+   "speaker": null,
+   "text": "search they both have their own trade-offs and i think the last one is the importance of filtering"
+  },
+  {
+   "start": 2083.33,
+   "end": 2089.81,
+   "speaker": null,
+   "text": "so pre-filtering versus post-filtering to decide the quality of your search result yeah i am very"
+  },
+  {
+   "start": 2089.81,
+   "end": 2096.21,
+   "speaker": null,
+   "text": "curious about this in memory or on disk one well i'm interested in all of them but i know one of"
+  },
+  {
+   "start": 2096.21,
+   "end": 2102.77,
+   "speaker": null,
+   "text": "the things that has come up in several of the applications that I've worked on has been,"
+  },
+  {
+   "start": 2102.77,
+   "end": 2108.01,
+   "speaker": null,
+   "text": "okay, do we self-host one of these things? Do we use the managed service because they're going to"
+  },
+  {
+   "start": 2108.01,
+   "end": 2114.27,
+   "speaker": null,
+   "text": "be able to scale up and optimize things? There's also the choice of, oh, well, I could just load"
+  },
+  {
+   "start": 2114.27,
+   "end": 2122.13,
+   "speaker": null,
+   "text": "one in memory on the fly ephemerally. I could have an embedded case where I load a bunch of vectors in"
+  },
+  {
+   "start": 2122.13,
+   "end": 2126.35,
+   "speaker": null,
+   "text": "And then there's some persistent file that I can pass around, right?"
+  },
+  {
+   "start": 2126.43,
+   "end": 2131.53,
+   "speaker": null,
+   "text": "And then there's, I think, more of what you were getting at, which is like, is this index"
+  },
+  {
+   "start": 2131.53,
+   "end": 2133.61,
+   "speaker": null,
+   "text": "represented on disk or in memory?"
+  },
+  {
+   "start": 2134.11,
+   "end": 2138.59,
+   "speaker": null,
+   "text": "Could you maybe help us parse through some of those things and go into a little bit more"
+  },
+  {
+   "start": 2138.59,
+   "end": 2140.01,
+   "speaker": null,
+   "text": "detail of what you mean there?"
+  },
+  {
+   "start": 2140.39,
+   "end": 2144.61,
+   "speaker": null,
+   "text": "So yeah, now that you mentioned self-hosted versus cloud, I think that's a number nine"
+  },
+  {
+   "start": 2144.61,
+   "end": 2145.43,
+   "speaker": null,
+   "text": "that I will add eventually."
+  },
+  {
+   "start": 2145.77,
+   "end": 2147.19,
+   "speaker": null,
+   "text": "That's a very good point that you brought that up."
+  },
+  {
+   "start": 2147.23,
+   "end": 2147.47,
+   "speaker": null,
+   "text": "Perfect."
+  },
+  {
+   "start": 2147.65,
+   "end": 2151.57,
+   "speaker": null,
+   "text": "Yeah, maybe we can find a number 10 to round it out before the end of the episode."
+  },
+  {
+   "start": 2151.57,
+   "end": 2155.69,
+   "speaker": null,
+   "text": "i'm sure there's way more yeah i could go on all day but yeah so yeah going back to your in memory"
+  },
+  {
+   "start": 2155.69,
+   "end": 2160.79,
+   "speaker": null,
+   "text": "i think it's a very important one so i think this is one of the things that is defining the you"
+  },
+  {
+   "start": 2160.79,
+   "end": 2166.15,
+   "speaker": null,
+   "text": "would call it the race towards vector supremacy i don't think the term is very accurate but anyway"
+  },
+  {
+   "start": 2166.15,
+   "end": 2171.45,
+   "speaker": null,
+   "text": "um i think the challenge with most of the vector indexes out there i think the most popular one by"
+  },
+  {
+   "start": 2171.45,
+   "end": 2176.95,
+   "speaker": null,
+   "text": "far is called hnsw um hierarchical navigable small world graphs and i go into the details of the"
+  },
+  {
+   "start": 2176.95,
+   "end": 2182.21,
+   "speaker": null,
+   "text": "algorithm in part three of my blog so i'd be happy to i mean discuss more uh with anyone else outside"
+  },
+  {
+   "start": 2182.21,
+   "end": 2188.67,
+   "speaker": null,
+   "text": "of this required but hmsw index is known for its relatively good trade-off between recall and"
+  },
+  {
+   "start": 2188.67,
+   "end": 2194.75,
+   "speaker": null,
+   "text": "latency it's fast and it's relatively accurate uh but it is also memory hungry and where this"
+  },
+  {
+   "start": 2194.75,
+   "end": 2199.95,
+   "speaker": null,
+   "text": "becomes an issue is as data sets get larger and larger and larger this is called the trillion"
+  },
+  {
+   "start": 2199.95,
+   "end": 2204.47,
+   "speaker": null,
+   "text": "scale vector problem now a lot of vendors are talking about it uh it's not too far away to"
+  },
+  {
+   "start": 2204.47,
+   "end": 2209.53,
+   "speaker": null,
+   "text": "imagine that you're going to have to at one day at one point index a trillion vectors and that is by"
+  },
+  {
+   "start": 2209.53,
+   "end": 2215.45,
+   "speaker": null,
+   "text": "no means a mean feat right it's a very challenging problem so the data set in that situation would be"
+  },
+  {
+   "start": 2215.45,
+   "end": 2221.33,
+   "speaker": null,
+   "text": "way too large to fit in memory now hnsw already does a lot of optimizations under the hood the"
+  },
+  {
+   "start": 2221.33,
+   "end": 2227.21,
+   "speaker": null,
+   "text": "algorithm is designed to store a sparse graph in memory and essentially you search through the"
+  },
+  {
+   "start": 2227.21,
+   "end": 2231.87,
+   "speaker": null,
+   "text": "sparse graph and then through the layers of that graph you narrow down on the nearest neighbor to"
+  },
+  {
+   "start": 2231.87,
+   "end": 2237.17,
+   "speaker": null,
+   "text": "the query that you input but as we go get larger and larger in terms of data even that sparse graph"
+  },
+  {
+   "start": 2237.17,
+   "end": 2241.99,
+   "speaker": null,
+   "text": "does not fit in memory so databases have come up with different solutions as to how to deal with"
+  },
+  {
+   "start": 2241.99,
+   "end": 2246.71,
+   "speaker": null,
+   "text": "this out of memory issue one example would be quadrant they use this thing called mem map it's"
+  },
+  {
+   "start": 2246.71,
+   "end": 2251.23,
+   "speaker": null,
+   "text": "like a sort of static ram option where you don't actually store the vectors in memory but you"
+  },
+  {
+   "start": 2251.23,
+   "end": 2256.85,
+   "speaker": null,
+   "text": "persist it to the page cache and it's still better than directly loading storing it on solid state"
+  },
+  {
+   "start": 2256.85,
+   "end": 2262.93,
+   "speaker": null,
+   "text": "drive which is one level below right so in terms of latency hit it's not as bad so you don't lose"
+  },
+  {
+   "start": 2262.93,
+   "end": 2269.47,
+   "speaker": null,
+   "text": "that much performance and you'll notice that a lot of vendors fight really hard to avoid persisting"
+  },
+  {
+   "start": 2269.47,
+   "end": 2274.65,
+   "speaker": null,
+   "text": "any vectors to or the index to disk because the moment you go onto a solid state drive there is a"
+  },
+  {
+   "start": 2274.65,
+   "end": 2278.87,
+   "speaker": null,
+   "text": "massive performance hit in terms of retrieval because the speed at which you're able to retrieve"
+  },
+  {
+   "start": 2278.87,
+   "end": 2283.49,
+   "speaker": null,
+   "text": "things from memory is as you know much much much faster than what you could do on disk that's a"
+  },
+  {
+   "start": 2283.49,
+   "end": 2288.91,
+   "speaker": null,
+   "text": "general trend i think across the board right now most vendors are largely working with storing the"
+  },
+  {
+   "start": 2288.91,
+   "end": 2294.09,
+   "speaker": null,
+   "text": "hnsw index in memory and then adding some sort of caching layer to avoid having to repeat the queries"
+  },
+  {
+   "start": 2294.09,
+   "end": 2299.43,
+   "speaker": null,
+   "text": "and waste time in that sense but this is entirely new index called vamana so i've written about that"
+  },
+  {
+   "start": 2299.43,
+   "end": 2305.35,
+   "speaker": null,
+   "text": "in my blog it's optimized for solid state disk retrievals and the algorithm they use is called"
+  },
+  {
+   "start": 2305.35,
+   "end": 2310.89,
+   "speaker": null,
+   "text": "disk ann not every database vendor has implemented this it's still in the early days but if i look at"
+  },
+  {
+   "start": 2310.89,
+   "end": 2314.85,
+   "speaker": null,
+   "text": "where the future is going, there are many options that vendors could go down the road of, right?"
+  },
+  {
+   "start": 2314.89,
+   "end": 2320.97,
+   "speaker": null,
+   "text": "They could choose to implement HNSW on disk, but records suggest that that's not a great idea"
+  },
+  {
+   "start": 2320.97,
+   "end": 2325.39,
+   "speaker": null,
+   "text": "because its performance would drastically reduce. It would not perform that quickly as it does."
+  },
+  {
+   "start": 2326.11,
+   "end": 2330.57,
+   "speaker": null,
+   "text": "Disk K&N seems to be the agreed-upon standard across many vendors, but the challenge of Disk"
+  },
+  {
+   "start": 2330.57,
+   "end": 2335.35,
+   "speaker": null,
+   "text": "K&N is the original research paper that implemented it, the Microsoft team that implemented"
+  },
+  {
+   "start": 2335.35,
+   "end": 2339.81,
+   "speaker": null,
+   "text": "it, their implementation does not directly translate into the database internals, depending"
+  },
+  {
+   "start": 2339.81,
+   "end": 2344.33,
+   "speaker": null,
+   "text": "on the language that the database uses many of these are written in go or disdain and implementation"
+  },
+  {
+   "start": 2344.33,
+   "end": 2350.47,
+   "speaker": null,
+   "text": "was written in c++ so it's not a direct you know transplant of the algorithm from the source to the"
+  },
+  {
+   "start": 2350.47,
+   "end": 2356.39,
+   "speaker": null,
+   "text": "database it required a lot of rewrites and a custom approach towards optimizing for that speed"
+  },
+  {
+   "start": 2356.39,
+   "end": 2360.25,
+   "speaker": null,
+   "text": "but that being said i have to point out one particular vendor that i think really stands"
+  },
+  {
+   "start": 2360.25,
+   "end": 2364.77,
+   "speaker": null,
+   "text": "out from everyone else on this strand they're called lance db they're i believe the youngest"
+  },
+  {
+   "start": 2364.77,
+   "end": 2372.09,
+   "speaker": null,
+   "text": "database out there did they just come about i think end of 2022 early 2023 and they are the"
+  },
+  {
+   "start": 2372.09,
+   "end": 2377.39,
+   "speaker": null,
+   "text": "only solution as far as i know who only support on-disk indexes they don't do an in-memory index"
+  },
+  {
+   "start": 2377.39,
+   "end": 2381.69,
+   "speaker": null,
+   "text": "at all and i was initially very surprised as to how they even do this how can they go about this"
+  },
+  {
+   "start": 2381.69,
+   "end": 2386.09,
+   "speaker": null,
+   "text": "but as i dug into it and i've spoken to some of the team as well they're really really open about"
+  },
+  {
+   "start": 2386.09,
+   "end": 2389.03,
+   "speaker": null,
+   "text": "their you know research that they're doing and all the models that they're building but"
+  },
+  {
+   "start": 2389.03,
+   "end": 2394.53,
+   "speaker": null,
+   "text": "essentially they innovate on multiple fronts but the biggest innovation is the underlying"
+  },
+  {
+   "start": 2394.53,
+   "end": 2400.59,
+   "speaker": null,
+   "text": "storage layer storage format they built this format called lance which is essentially optimized"
+  },
+  {
+   "start": 2400.59,
+   "end": 2406.89,
+   "speaker": null,
+   "text": "for on disk reads of data and the database itself is built on top of this open source format lance"
+  },
+  {
+   "start": 2406.89,
+   "end": 2411.61,
+   "speaker": null,
+   "text": "so the whole thing is open source it's built in rust so the performance there is already you know"
+  },
+  {
+   "start": 2411.61,
+   "end": 2415.91,
+   "speaker": null,
+   "text": "close to bare metal it's really really fast they have already built an experimental disk in an"
+  },
+  {
+   "start": 2415.91,
+   "end": 2421.51,
+   "speaker": null,
+   "text": "implementation so when it comes to this on disk versus in memory trade-offs quadrant is going"
+  },
+  {
+   "start": 2421.51,
+   "end": 2425.35,
+   "speaker": null,
+   "text": "about their own path in terms of how they achieve on disk larger than memory data."
+  },
+  {
+   "start": 2425.89,
+   "end": 2427.27,
+   "speaker": null,
+   "text": "VDH is going on its own path."
+  },
+  {
+   "start": 2427.47,
+   "end": 2428.95,
+   "speaker": null,
+   "text": "LanceDB is innovating on a different front."
+  },
+  {
+   "start": 2429.31,
+   "end": 2432.85,
+   "speaker": null,
+   "text": "I feel like these are the three vendors who I've interacted with more and used."
+  },
+  {
+   "start": 2433.23,
+   "end": 2438.99,
+   "speaker": null,
+   "text": "And I think the future is heading towards one where on disk becomes a requirement and"
+  },
+  {
+   "start": 2438.99,
+   "end": 2440.75,
+   "speaker": null,
+   "text": "a standard way of implementing an index."
+  },
+  {
+   "start": 2441.27,
+   "end": 2442.95,
+   "speaker": null,
+   "text": "But the engineering challenges are still ongoing."
+  },
+  {
+   "start": 2443.49,
+   "end": 2445.47,
+   "speaker": null,
+   "text": "Let me ask you a slightly different question."
+  },
+  {
+   "start": 2445.59,
+   "end": 2446.95,
+   "speaker": null,
+   "text": "It's not completely unrelated."
+  },
+  {
+   "start": 2446.95,
+   "end": 2451.37,
+   "speaker": null,
+   "text": "the things that you've been you know kind of addressing they're kind of are leading me to"
+  },
+  {
+   "start": 2451.37,
+   "end": 2456.49,
+   "speaker": null,
+   "text": "the next step on that uh so when you're thinking about kind of environments that you want to put"
+  },
+  {
+   "start": 2456.49,
+   "end": 2461.75,
+   "speaker": null,
+   "text": "in like i know if you look at the other database types before vector you would have some that are"
+  },
+  {
+   "start": 2461.75,
+   "end": 2467.83,
+   "speaker": null,
+   "text": "you know scaled massively in the cloud you'd have others as we've moved more and more uh intelligence"
+  },
+  {
+   "start": 2467.83,
+   "end": 2473.69,
+   "speaker": null,
+   "text": "and data out onto edge devices and they're either embedded or they're designed to serve"
+  },
+  {
+   "start": 2473.69,
+   "end": 2475.65,
+   "speaker": null,
+   "text": "in a very constrained environment."
+  },
+  {
+   "start": 2476.35,
+   "end": 2479.41,
+   "speaker": null,
+   "text": "What are the options for vector databases in that?"
+  },
+  {
+   "start": 2479.49,
+   "end": 2482.23,
+   "speaker": null,
+   "text": "I'm assuming that there's obviously the cloud capability"
+  },
+  {
+   "start": 2482.23,
+   "end": 2484.09,
+   "speaker": null,
+   "text": "because that's kind of always the baseline."
+  },
+  {
+   "start": 2484.59,
+   "end": 2485.81,
+   "speaker": null,
+   "text": "Do you also have, you know,"
+  },
+  {
+   "start": 2485.83,
+   "end": 2490.51,
+   "speaker": null,
+   "text": "as we're moving into an increasingly autonomous world out there"
+  },
+  {
+   "start": 2490.51,
+   "end": 2493.03,
+   "speaker": null,
+   "text": "and more and more things are being pushed out"
+  },
+  {
+   "start": 2493.03,
+   "end": 2494.89,
+   "speaker": null,
+   "text": "outside of the data centers in the clouds"
+  },
+  {
+   "start": 2494.89,
+   "end": 2497.57,
+   "speaker": null,
+   "text": "or at least the central parts of the clouds,"
+  },
+  {
+   "start": 2498.05,
+   "end": 2499.71,
+   "speaker": null,
+   "text": "are there options for either embedded"
+  },
+  {
+   "start": 2499.71,
+   "end": 2503.79,
+   "speaker": null,
+   "text": "or micro-serving, if you will, on the vector side."
+  },
+  {
+   "start": 2504.33,
+   "end": 2505.43,
+   "speaker": null,
+   "text": "That's an amazing point, yeah."
+  },
+  {
+   "start": 2505.61,
+   "end": 2507.93,
+   "speaker": null,
+   "text": "And I covered this in my blog post number one"
+  },
+  {
+   "start": 2507.93,
+   "end": 2509.97,
+   "speaker": null,
+   "text": "in terms of the architectures of these databases."
+  },
+  {
+   "start": 2510.05,
+   "end": 2510.91,
+   "speaker": null,
+   "text": "And you're absolutely right."
+  },
+  {
+   "start": 2511.01,
+   "end": 2513.41,
+   "speaker": null,
+   "text": "I think there is a lot of room"
+  },
+  {
+   "start": 2513.41,
+   "end": 2515.67,
+   "speaker": null,
+   "text": "for embedded databases to become the norm."
+  },
+  {
+   "start": 2515.67,
+   "end": 2517.67,
+   "speaker": null,
+   "text": "I know DuckDB is making waves"
+  },
+  {
+   "start": 2517.67,
+   "end": 2519.17,
+   "speaker": null,
+   "text": "in the SQL market on this front."
+  },
+  {
+   "start": 2519.31,
+   "end": 2521.33,
+   "speaker": null,
+   "text": "I think a lot of vendors are annulating"
+  },
+  {
+   "start": 2521.33,
+   "end": 2522.97,
+   "speaker": null,
+   "text": "what DuckDB has done in SQL."
+  },
+  {
+   "start": 2523.57,
+   "end": 2525.43,
+   "speaker": null,
+   "text": "As you know, DuckDB is an embedded database,"
+  },
+  {
+   "start": 2525.81,
+   "end": 2526.51,
+   "speaker": null,
+   "text": "unlike Postgres,"
+  },
+  {
+   "start": 2526.65,
+   "end": 2528.55,
+   "speaker": null,
+   "text": "which is a client-server architecture database, right?"
+  },
+  {
+   "start": 2528.55,
+   "end": 2532.67,
+   "speaker": null,
+   "text": "So what happened in the SQL world is now translating into, you could say, the vector world."
+  },
+  {
+   "start": 2533.01,
+   "end": 2538.19,
+   "speaker": null,
+   "text": "Two databases that are following this embedded approach, LanceDB, as I mentioned, and ChromaDB."
+  },
+  {
+   "start": 2538.67,
+   "end": 2540.21,
+   "speaker": null,
+   "text": "These are the most, ChromaDB is quite well-known."
+  },
+  {
+   "start": 2540.35,
+   "end": 2541.73,
+   "speaker": null,
+   "text": "People have been talking about it for a while."
+  },
+  {
+   "start": 2542.13,
+   "end": 2547.41,
+   "speaker": null,
+   "text": "But between the two of these, I do think that LanceDB has, it stands out more in the underlying technology"
+  },
+  {
+   "start": 2547.41,
+   "end": 2552.15,
+   "speaker": null,
+   "text": "because the Chroma, from what I understand right now, is it's still building out its underlying layer."
+  },
+  {
+   "start": 2552.25,
+   "end": 2556.41,
+   "speaker": null,
+   "text": "It was kind of wrapped around an existing underlying internal database itself."
+  },
+  {
+   "start": 2556.41,
+   "end": 2560.27,
+   "speaker": null,
+   "text": "it was not it did have its own purpose-built offering to begin with but they're kind of"
+  },
+  {
+   "start": 2560.27,
+   "end": 2565.05,
+   "speaker": null,
+   "text": "building that out as they speak so i think between these two vendors it'll be interesting to see how"
+  },
+  {
+   "start": 2565.05,
+   "end": 2569.41,
+   "speaker": null,
+   "text": "you know each of them rolls out their own features a kind of target specific part of the market"
+  },
+  {
+   "start": 2569.41,
+   "end": 2573.77,
+   "speaker": null,
+   "text": "going back to the point of cloud versus on-prem that's another big thing i think that's going to"
+  },
+  {
+   "start": 2573.77,
+   "end": 2579.11,
+   "speaker": null,
+   "text": "come up honestly like pinecone and services like that that are completely on cloud there are they"
+  },
+  {
+   "start": 2579.11,
+   "end": 2583.85,
+   "speaker": null,
+   "text": "could be real potential bottlenecks for companies to be okay with just you know sending out their"
+  },
+  {
+   "start": 2583.85,
+   "end": 2588.09,
+   "speaker": null,
+   "text": "data to some cloud even if pinecone says they would deploy on your infrastructure at the end"
+  },
+  {
+   "start": 2588.09,
+   "end": 2591.99,
+   "speaker": null,
+   "text": "of the day it is still a purely cloud-based solution there's a lot of infrastructure related"
+  },
+  {
+   "start": 2591.99,
+   "end": 2596.41,
+   "speaker": null,
+   "text": "hurdles around that self-hosted is i think as you say going to become more and more common and"
+  },
+  {
+   "start": 2596.41,
+   "end": 2601.33,
+   "speaker": null,
+   "text": "certain options like vv8 quadrant they offer self-hosted options in their licensing as well"
+  },
+  {
+   "start": 2601.33,
+   "end": 2607.55,
+   "speaker": null,
+   "text": "so the question for me that remains unanswered is which model in vectors database vector search"
+  },
+  {
+   "start": 2607.55,
+   "end": 2612.91,
+   "speaker": null,
+   "text": "will dominate in the longer term embedded versus client server right we are so used to the model"
+  },
+  {
+   "start": 2612.91,
+   "end": 2617.27,
+   "speaker": null,
+   "text": "of client server that's been working for more than a decade right now uh pretty much every"
+  },
+  {
+   "start": 2617.27,
+   "end": 2621.79,
+   "speaker": null,
+   "text": "database we've used is based on the client server architecture where the server sits remotely and"
+  },
+  {
+   "start": 2621.79,
+   "end": 2626.57,
+   "speaker": null,
+   "text": "i don't have to have the server running anywhere near where applications running but i think"
+  },
+  {
+   "start": 2626.57,
+   "end": 2631.13,
+   "speaker": null,
+   "text": "embedded databases especially with llns in the picture it makes a lot of sense in terms of"
+  },
+  {
+   "start": 2631.13,
+   "end": 2636.13,
+   "speaker": null,
+   "text": "data privacy and things like that and the scalability of these have i guess not truly"
+  },
+  {
+   "start": 2636.13,
+   "end": 2640.75,
+   "speaker": null,
+   "text": "been tested wd is just three or four years old advanced db is less than a year old crova as well"
+  },
+  {
+   "start": 2641.27,
+   "end": 2646.09,
+   "speaker": null,
+   "text": "So it'll be interesting to see how embedded databases compete on that front, like how"
+  },
+  {
+   "start": 2646.09,
+   "end": 2650.73,
+   "speaker": null,
+   "text": "well adopted they are, because I think industry generally tends to favor things that are tried"
+  },
+  {
+   "start": 2650.73,
+   "end": 2651.15,
+   "speaker": null,
+   "text": "and tested."
+  },
+  {
+   "start": 2651.67,
+   "end": 2655.51,
+   "speaker": null,
+   "text": "At scale, this sort of thing to catch on, it would have to offer real, real business value."
+  },
+  {
+   "start": 2655.93,
+   "end": 2659.85,
+   "speaker": null,
+   "text": "And the way these databases monetize their offering, I think that's going to be interesting"
+  },
+  {
+   "start": 2659.85,
+   "end": 2660.21,
+   "speaker": null,
+   "text": "to see."
+  },
+  {
+   "start": 2661.05,
+   "end": 2666.27,
+   "speaker": null,
+   "text": "And I guess we've already started moving this direction a little bit, but as we draw closer"
+  },
+  {
+   "start": 2666.27,
+   "end": 2675.07,
+   "speaker": null,
+   "text": "to an end here, I'm curious, you have explored probably more than, well, many people, certainly"
+  },
+  {
+   "start": 2675.07,
+   "end": 2681.21,
+   "speaker": null,
+   "text": "myself, in terms of how all of these offerings compare, what the trade-offs are related to"
+  },
+  {
+   "start": 2681.21,
+   "end": 2688.63,
+   "speaker": null,
+   "text": "vector databases. I'm curious, as you look towards the future, what are you excited to try"
+  },
+  {
+   "start": 2688.63,
+   "end": 2695.71,
+   "speaker": null,
+   "text": "that you haven't yet tried? And then maybe what excites you about this space? I know you mentioned"
+  },
+  {
+   "start": 2695.71,
+   "end": 2700.61,
+   "speaker": null,
+   "text": "And certainly there's things that are hyped or maybe different marketing that plays into this."
+  },
+  {
+   "start": 2700.67,
+   "end": 2707.85,
+   "speaker": null,
+   "text": "But what are you actually practically excited about as a practitioner in the future of the Spectre database space?"
+  },
+  {
+   "start": 2708.41,
+   "end": 2710.81,
+   "speaker": null,
+   "text": "I think the low-hanging fruit is the immediately obvious one."
+  },
+  {
+   "start": 2710.85,
+   "end": 2711.71,
+   "speaker": null,
+   "text": "So I'll start with that."
+  },
+  {
+   "start": 2711.71,
+   "end": 2720.43,
+   "speaker": null,
+   "text": "I think in the past, when it came to search, we imagined the Google search bar and idea that to build something like that was inconceivable a few years ago."
+  },
+  {
+   "start": 2720.43,
+   "end": 2725.89,
+   "speaker": null,
+   "text": "having a scalable, reliable search engine that you could build in-house on your own proprietary"
+  },
+  {
+   "start": 2725.89,
+   "end": 2731.25,
+   "speaker": null,
+   "text": "data was really, really difficult to do at scale. But today, I think with the combination of vector"
+  },
+  {
+   "start": 2731.25,
+   "end": 2737.99,
+   "speaker": null,
+   "text": "databases and LLMs, with GPT-4 now and all the other models out there, I really think that it's"
+  },
+  {
+   "start": 2737.99,
+   "end": 2742.89,
+   "speaker": null,
+   "text": "kind of become available to the masses, right? Like the average company who does not have massive"
+  },
+  {
+   "start": 2742.89,
+   "end": 2748.85,
+   "speaker": null,
+   "text": "compute is still able to build very, very valuable search solutions, information retrieval solutions"
+  },
+  {
+   "start": 2748.85,
+   "end": 2754.23,
+   "speaker": null,
+   "text": "on top of their existing data there are additional offerings um like haystack and you know like"
+  },
+  {
+   "start": 2754.23,
+   "end": 2758.61,
+   "speaker": null,
+   "text": "their search engines that build on top of vector databases but i think the foundation layer are"
+  },
+  {
+   "start": 2758.61,
+   "end": 2762.97,
+   "speaker": null,
+   "text": "actually being enabled by vector databases which is why i'm so interested in in those news cases"
+  },
+  {
+   "start": 2762.97,
+   "end": 2768.25,
+   "speaker": null,
+   "text": "so those applications are very interesting at first the other thing is retrieval augmented"
+  },
+  {
+   "start": 2768.25,
+   "end": 2771.81,
+   "speaker": null,
+   "text": "generation this is a term that came about i think it was introduced by meta in one of the"
+  },
+  {
+   "start": 2771.81,
+   "end": 2777.25,
+   "speaker": null,
+   "text": "recent papers essentially the idea behind retrieval augmented generation is typically"
+  },
+  {
+   "start": 2777.25,
+   "end": 2781.75,
+   "speaker": null,
+   "text": "information retrieval involved you send a query and you receive a response that retrieves"
+  },
+  {
+   "start": 2781.75,
+   "end": 2786.93,
+   "speaker": null,
+   "text": "information relevant to your query right where the generation comes in is now llns add an"
+  },
+  {
+   "start": 2786.93,
+   "end": 2792.63,
+   "speaker": null,
+   "text": "additional layer on top of that you could send a query in natural language and you retrieve"
+  },
+  {
+   "start": 2792.63,
+   "end": 2799.07,
+   "speaker": null,
+   "text": "the most similar documents to that query right but rather than just retrieving the document"
+  },
+  {
+   "start": 2799.07,
+   "end": 2804.71,
+   "speaker": null,
+   "text": "itself you could have the language model go to the document look at your query and then retrieve"
+  },
+  {
+   "start": 2804.71,
+   "end": 2810.03,
+   "speaker": null,
+   "text": "only the part of the document that is relevant to that query and then generate a response that"
+  },
+  {
+   "start": 2810.03,
+   "end": 2815.35,
+   "speaker": null,
+   "text": "could potentially answer a question that you had like what is the birthday of so and so person who"
+  },
+  {
+   "start": 2815.35,
+   "end": 2821.33,
+   "speaker": null,
+   "text": "runs this company right so these kinds of things were really really like almost impossible to do"
+  },
+  {
+   "start": 2821.33,
+   "end": 2825.95,
+   "speaker": null,
+   "text": "before but now i think it's it's really actually achievable with the kinds of tools and technologies"
+  },
+  {
+   "start": 2825.95,
+   "end": 2829.85,
+   "speaker": null,
+   "text": "that are available today i think retrieval augmented generation is really skyrocketing"
+  },
+  {
+   "start": 2829.85,
+   "end": 2834.55,
+   "speaker": null,
+   "text": "right now as a term i think everyone's talking about it but what i want to add to that is i"
+  },
+  {
+   "start": 2834.55,
+   "end": 2838.21,
+   "speaker": null,
+   "text": "I want to throw this out here to any of the listeners and maybe potentially I'm going to"
+  },
+  {
+   "start": 2838.21,
+   "end": 2842.97,
+   "speaker": null,
+   "text": "talk about this to other people in industry as well. Can we add another layer to retrieval"
+  },
+  {
+   "start": 2842.97,
+   "end": 2848.53,
+   "speaker": null,
+   "text": "augmented generation? And what I'm really interested in is how the two worlds of graph"
+  },
+  {
+   "start": 2848.53,
+   "end": 2852.77,
+   "speaker": null,
+   "text": "databases and vector databases come together. And I've posted about this a couple of times,"
+  },
+  {
+   "start": 2852.77,
+   "end": 2858.15,
+   "speaker": null,
+   "text": "but what's really interesting right now is most graph databases, like Neo4j, for example,"
+  },
+  {
+   "start": 2858.69,
+   "end": 2862.65,
+   "speaker": null,
+   "text": "they use declarative query language interfaces like Cypher. Cypher is, you could say,"
+  },
+  {
+   "start": 2862.65,
+   "end": 2867.47,
+   "speaker": null,
+   "text": "of SQL equivalent for graphs. The good thing about knowledge graph is they encode factual"
+  },
+  {
+   "start": 2867.47,
+   "end": 2872.77,
+   "speaker": null,
+   "text": "information and in a very human interpretable way. So the things that form nodes and edges in"
+  },
+  {
+   "start": 2872.77,
+   "end": 2877.87,
+   "speaker": null,
+   "text": "knowledge graph, they are something that we as humans put in there and encoded our knowledge"
+  },
+  {
+   "start": 2877.87,
+   "end": 2883.79,
+   "speaker": null,
+   "text": "of the real world into the data. Where vector databases sit complementary to this is, in many"
+  },
+  {
+   "start": 2883.79,
+   "end": 2888.41,
+   "speaker": null,
+   "text": "cases, I might have connected data where, let's say, a person knows another person, like a social"
+  },
+  {
+   "start": 2888.41,
+   "end": 2893.25,
+   "speaker": null,
+   "text": "network situation person follows another person person lives in a city and so on these are all"
+  },
+  {
+   "start": 2893.25,
+   "end": 2899.31,
+   "speaker": null,
+   "text": "meaningful connected entities in the real world but you add some layers of data on top of this"
+  },
+  {
+   "start": 2899.31,
+   "end": 2904.47,
+   "speaker": null,
+   "text": "you know data about a city you know data about a person you know where they worked you know what"
+  },
+  {
+   "start": 2904.47,
+   "end": 2910.71,
+   "speaker": null,
+   "text": "company information that has like there's so much additional unstructured data that attach onto"
+  },
+  {
+   "start": 2910.71,
+   "end": 2917.45,
+   "speaker": null,
+   "text": "the node in a grass that is actually hard to query using conventional grass algorithms or you know"
+  },
+  {
+   "start": 2917.45,
+   "end": 2923.65,
+   "speaker": null,
+   "text": "graph languages. So I think vector databases are uniquely placed to add new value in that space"
+  },
+  {
+   "start": 2923.65,
+   "end": 2929.41,
+   "speaker": null,
+   "text": "in terms of, I call it factual knowledge retrieval. Now, the problem with knowledge retrieval is"
+  },
+  {
+   "start": 2929.41,
+   "end": 2934.73,
+   "speaker": null,
+   "text": "sometimes the queries that you have need to be exact. The ability to submit a fuzzy query that"
+  },
+  {
+   "start": 2934.73,
+   "end": 2938.23,
+   "speaker": null,
+   "text": "does not exactly match your terms in the graph is something that you didn't have before. It's very"
+  },
+  {
+   "start": 2938.23,
+   "end": 2943.21,
+   "speaker": null,
+   "text": "difficult to actually generalize your query in a way that retrieves useful information. So"
+  },
+  {
+   "start": 2943.21,
+   "end": 2957.81,
+   "speaker": null,
+   "text": "I'm very interested to see how the power of natural language querying interfaces enabled by LNMs can be built on top of vector databases that store all the information related to an entity and then encode that entity into a knowledge graph."
+  },
+  {
+   "start": 2958.31,
+   "end": 2971.63,
+   "speaker": null,
+   "text": "And then you tie all these things together in a way that you can actually retrieve information and explore and discover aspects about your data that you couldn't otherwise in a way that actually ties all these tools and technologies together."
+  },
+  {
+   "start": 2971.63,
+   "end": 2975.83,
+   "speaker": null,
+   "text": "So I call it like an enhanced retrieval augmented generation sort of model."
+  },
+  {
+   "start": 2976.11,
+   "end": 2979.15,
+   "speaker": null,
+   "text": "And this would obviously require tools like Langchain or Lama Index."
+  },
+  {
+   "start": 2979.71,
+   "end": 2983.73,
+   "speaker": null,
+   "text": "I mean, these additional frameworks that allow you to compose these different tools together"
+  },
+  {
+   "start": 2983.73,
+   "end": 2988.19,
+   "speaker": null,
+   "text": "and pass data and instructions back and forth between the human and the different underlying"
+  },
+  {
+   "start": 2988.19,
+   "end": 2989.01,
+   "speaker": null,
+   "text": "databases themselves."
+  },
+  {
+   "start": 2989.57,
+   "end": 2991.21,
+   "speaker": null,
+   "text": "So I'm super excited about those technologies."
+  },
+  {
+   "start": 2991.57,
+   "end": 2994.81,
+   "speaker": null,
+   "text": "Yeah, I think it's great to hear that perspective."
+  },
+  {
+   "start": 2994.81,
+   "end": 3008.13,
+   "speaker": null,
+   "text": "Also, you know, usually the answer is not like only this technology and nothing else is the solution, but a strategic combination of things often is where things end up."
+  },
+  {
+   "start": 3008.23,
+   "end": 3012.55,
+   "speaker": null,
+   "text": "And I think those are really interesting topics to explore."
+  },
+  {
+   "start": 3012.69,
+   "end": 3016.75,
+   "speaker": null,
+   "text": "And I look forward to your mini part blog post as you explore those."
+  },
+  {
+   "start": 3016.83,
+   "end": 3019.51,
+   "speaker": null,
+   "text": "I'm definitely going to be following your writing now."
+  },
+  {
+   "start": 3019.51,
+   "end": 3029.19,
+   "speaker": null,
+   "text": "And yeah, thank you from the community and from us for your your work on this topic and sharing that work with the community."
+  },
+  {
+   "start": 3029.39,
+   "end": 3033.55,
+   "speaker": null,
+   "text": "It's super practical and we're very privileged and happy to have you on the show."
+  },
+  {
+   "start": 3033.67,
+   "end": 3034.75,
+   "speaker": null,
+   "text": "Thank you so much, Prashant."
+  },
+  {
+   "start": 3034.99,
+   "end": 3035.61,
+   "speaker": null,
+   "text": "No, I appreciate it."
+  },
+  {
+   "start": 3035.63,
+   "end": 3036.19,
+   "speaker": null,
+   "text": "Thank you so much."
+  },
+  {
+   "start": 3038.57,
+   "end": 3047.18,
+   "speaker": null,
+   "text": "Thank you for listening to Practical AI."
+  },
+  {
+   "start": 3047.86,
+   "end": 3051.5,
+   "speaker": null,
+   "text": "Your next step is to subscribe now if you haven't already."
+  },
+  {
+   "start": 3051.5,
+   "end": 3053.72,
+   "speaker": null,
+   "text": "and if you're a long time listener of the show"
+  },
+  {
+   "start": 3053.72,
+   "end": 3055.4,
+   "speaker": null,
+   "text": "help us reach more people"
+  },
+  {
+   "start": 3055.4,
+   "end": 3057.96,
+   "speaker": null,
+   "text": "by sharing Practical AI with your friends and colleagues"
+  },
+  {
+   "start": 3057.96,
+   "end": 3060.6,
+   "speaker": null,
+   "text": "thanks once again to Fastly and Fly"
+  },
+  {
+   "start": 3060.6,
+   "end": 3061.7,
+   "speaker": null,
+   "text": "for partnering with us"
+  },
+  {
+   "start": 3061.7,
+   "end": 3063.34,
+   "speaker": null,
+   "text": "to bring you all Change Talk podcasts"
+  },
+  {
+   "start": 3063.34,
+   "end": 3064.84,
+   "speaker": null,
+   "text": "check out what they're up to"
+  },
+  {
+   "start": 3064.84,
+   "end": 3067.72,
+   "speaker": null,
+   "text": "at Fastly.com and Fly.io"
+  },
+  {
+   "start": 3067.72,
+   "end": 3069.54,
+   "speaker": null,
+   "text": "and to our Beat Freaking residents"
+  },
+  {
+   "start": 3069.54,
+   "end": 3070.52,
+   "speaker": null,
+   "text": "Breakmaster Cylinder"
+  },
+  {
+   "start": 3070.52,
+   "end": 3072.14,
+   "speaker": null,
+   "text": "for continuously cranking out"
+  },
+  {
+   "start": 3072.14,
+   "end": 3073.44,
+   "speaker": null,
+   "text": "the best beats in the biz"
+  },
+  {
+   "start": 3073.44,
+   "end": 3074.64,
+   "speaker": null,
+   "text": "that's all for now"
+  },
+  {
+   "start": 3074.64,
+   "end": 3076.08,
+   "speaker": null,
+   "text": "we'll talk to you again next time"
+  }
+ ]
+}
